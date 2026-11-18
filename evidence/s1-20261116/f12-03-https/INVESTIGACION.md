@@ -1,0 +1,9 @@
+# Investigación previa · paso46
+
+Se reutilizan el arnés nativo F09.04 y los tres flujos Edge/CDP existentes de login, reautenticación y recuperación. Sus fuentes y resultados anteriores permiten preparar el ensayo sin rehacer la GUI o añadir bibliotecas. La DLL del servidor nativo histórico es distinta: sus recibos no prueban la candidata44. Tampoco su callback TLS permisivo prueba validación de cadena en Edge.
+
+El shim de38archivos se conserva porque Program/csproj/lock/global coinciden con `development/windows-service`; el nuevo servidor y los48SQL vienen exclusivamente de44, con frontend final exacto mapeado a `server/wwwroot`. La composición prevista usa ProcessMfaHostIdentity/SYSTEM/Administradores y cuenta estándar nuevas, no el seam de DI del paso45.
+
+Fuentes primarias consultadas el16.11.2026: [New-SelfSignedCertificate, WindowsServer2025](https://learn.microsoft.com/en-us/powershell/module/pki/new-selfsignedcertificate?view=windowsserver2025-ps), [Import-Certificate](https://learn.microsoft.com/en-us/powershell/module/pki/import-certificate?view=windowsserver2025-ps), [CDP Network](https://chromedevtools.github.io/devtools-protocol/tot/Network/) y [CDP Security](https://chromedevtools.github.io/devtools-protocol/tot/Security/). No se cambia ninguna versión. El navegador existente usa Node/CDP de forma directa, sin instalar Playwright u otro paquete.
+
+Decisión: CA y leaf propias; sólo CA pública al CurrentUser del nuevo lector/navegador, con pin e identificación antes de importar y retirar. No LocalMachineRoot, no flags que ignoren certificados, no callback permisivo. El control de cadena .NET es de fixture offline sin revocación; el transporte del navegador debe validarse de verdad. Los resultados sólo se acreditarán después de ejecutar y medir esta preparación.

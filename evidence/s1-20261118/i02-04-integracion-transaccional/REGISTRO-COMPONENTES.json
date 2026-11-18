@@ -1,0 +1,128 @@
+{
+  "step": "55/I-02.04",
+  "state": "in_progress",
+  "notAnInverseApi": true,
+  "creditAdded": 0,
+  "vmAccessed": false,
+  "dAccessed": false,
+  "migrationsStill48": true,
+  "observedRuns": [
+    {
+      "record": "journal-rows-tx-green-latest.json",
+      "tests": 24,
+      "exitCode": 0,
+      "postgresql": "17.11",
+      "privateLogSha256": "2aacec84af64bd0aeb700b017b4a447406f0676790ae54044c503ba2c1210930"
+    },
+    {
+      "record": "repo-long-count-regression-latest.json",
+      "tests": {
+        "total": 8,
+        "executed": 8,
+        "passed": 8,
+        "failed": 0,
+        "error": 0,
+        "timeout": 0,
+        "aborted": 0,
+        "inconclusive": 0,
+        "passedButRunAborted": 0,
+        "notRunnable": 0,
+        "notExecuted": 0,
+        "disconnected": 0,
+        "warning": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      },
+      "exitCode": 0,
+      "postgresql": "17.11",
+      "privateLogSha256": "39cae50f51436e9aa6511c1ad81675f5947ebb8f7162642c44cdc4701a16cdc0"
+    },
+    {
+      "record": "legacy-long-count-regression-latest.json",
+      "tests": {
+        "total": 14,
+        "executed": 14,
+        "passed": 14,
+        "failed": 0,
+        "error": 0,
+        "timeout": 0,
+        "aborted": 0,
+        "inconclusive": 0,
+        "passedButRunAborted": 0,
+        "notRunnable": 0,
+        "notExecuted": 0,
+        "disconnected": 0,
+        "warning": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      },
+      "exitCode": 0,
+      "postgresql": "17.11",
+      "privateLogSha256": "c5985a661fdc8e41c2c86d4ae7e49fcf173b96085be12fb40177d3e1e6d8baaa"
+    },
+    {
+      "record": "authority-rc-green-latest.json",
+      "tests": {
+        "total": 19,
+        "executed": 19,
+        "passed": 19,
+        "failed": 0,
+        "error": 0,
+        "timeout": 0,
+        "aborted": 0,
+        "inconclusive": 0,
+        "passedButRunAborted": 0,
+        "notRunnable": 0,
+        "notExecuted": 0,
+        "disconnected": 0,
+        "warning": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      },
+      "exitCode": 0,
+      "postgresql": "17.11",
+      "privateLogSha256": "c2294699ab47b67d8dc0b74aa9238b801a17836045aa95c57a8e07c28481f31e"
+    }
+  ],
+  "componentPins": [
+    {
+      "path": "development/server/src/RackClick.Server/CompensationGroupEvidenceRepository.cs",
+      "sha256": "b7b4feaf4835f8cf0dae05b168f5fd6435d37c45844e203de904bafa2e6b69a3"
+    },
+    {
+      "path": "development/server/src/RackClick.Server/CompensationGroupTransition.cs",
+      "sha256": "074cebcdd96d76c94d3d2c57ec74b3db036c8904102dcdfc9a8b540162c9232e"
+    },
+    {
+      "path": "development/server/src/RackClick.Server/CompensationGroupLegacyAdapter.cs",
+      "sha256": "c446a465b4ab0852c8fb04a00aa210072bab26e7ede59c23d04a3c54f123e9c4"
+    },
+    {
+      "path": "development/server/src/RackClick.Server/CompensationConsentStore.cs",
+      "sha256": "c519e9af0ebf9bcf3a23992dc2bb46dacacb0c099cee33e2ab8e4d3f56789dce"
+    },
+    {
+      "path": "development/server/src/RackClick.Server/CompensationOperationStore.cs",
+      "sha256": "9761f86994de714aa12d76fd4ebc1cc5b270b95306e84946f1fac927fbb05f58"
+    },
+    {
+      "path": "development/server/src/RackClick.Server/InventoryInverseAuthority.cs",
+      "sha256": "409ec94e1924d823b6b009ee30c7e3937624a88e23eec4ac0718700629df6855"
+    },
+    {
+      "path": "development/server/src/RackClick.Server/CompensationRequestProtocol.cs",
+      "sha256": "687bc983803f8e25c40c15f809c59409aa7959af3e71f5b3bacc44a9dfcee896"
+    },
+    {
+      "path": "development/server/src/RackClick.Server/CompensationJournalEvidenceDocument.cs",
+      "sha256": "d1261d0af7b37af421e853ee7980c6ad1f7663ea4e4f9f28ca4d3fbcd45fc92c"
+    },
+    {
+      "path": "development/server/src/RackClick.Server/CompensationEvidenceTransport.cs",
+      "sha256": "70154ec96a20d2e31d914c57c7fd993396f206101a5158b047b44afdedc0234e"
+    }
+  ]
+}

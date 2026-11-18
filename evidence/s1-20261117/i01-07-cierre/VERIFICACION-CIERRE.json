@@ -1,0 +1,153 @@
+{
+  "step": 51,
+  "checkpoint": "I-01.07",
+  "status": "done",
+  "task": "I-01",
+  "taskTechnicalClosureMet": true,
+  "creditAdded": "5/14",
+  "closureBefore": "2759/84",
+  "closureAfter": "2789/84",
+  "roundedClosure": 33.2,
+  "globalProductPercentage": null,
+  "done": 74,
+  "pending": 206,
+  "inProgress": 0,
+  "weightedTasksTechnicallyComplete": 12,
+  "manualAcceptance": "pending_not_inferred",
+  "milestones": {
+    "definicion": "done",
+    "implementacion_completa": "done",
+    "pruebas_mismo_alcance": "done",
+    "revision_distinta": "done",
+    "integracion_candidata_actual": "done",
+    "aceptacion_objetivo": "pending"
+  },
+  "baseline": "RC-CIERRE-20261112-v4",
+  "frozenStructureSha256": "e7a85f3f5f95421bed4b4aecd190a2190910634be52f2208d3d8f59b101ae9ee",
+  "otherTasksAndCheckpointsUnchanged": true,
+  "reviewSha256": "796623c7bea00436c543ac9f7fa362f3e0b37bdd6121a426409d8cdfecd012b9",
+  "newProductExecutions": 0,
+  "priorRunsReused": {
+    "step49": {
+      "api": 20,
+      "node": 54,
+      "edgeScenarios": 1,
+      "edgeBlocks": 4,
+      "reviewerPg": 2
+    },
+    "step50": {
+      "python": 53,
+      "edgeScenarios": 1,
+      "edgeBlocks": 8,
+      "reviewerControls": 4
+    }
+  },
+  "priorEvidencePreserved": 162,
+  "sourceFilesPreserved": {
+    "root": 644,
+    "worktree": 656
+  },
+  "candidatePayloads": 2021,
+  "applicationEntries": 79,
+  "operators": 26,
+  "sqlFiles": 48,
+  "preservedCandidate20Archives": 5,
+  "qaCatalogAndBothGuidesAndToolUnchanged": true,
+  "userNotesRead": false,
+  "selectionChanged": false,
+  "productChanged": false,
+  "productBuilt": false,
+  "postgresqlRun": false,
+  "edgeOrNodeRun": false,
+  "vmAccessed": false,
+  "dAccessed": false,
+  "installed": false,
+  "commitsOrPush": false,
+  "published": false,
+  "prior46HarnessExitCode": 1,
+  "priorWholeRootRestoration": false,
+  "prior47ScannerRawFindings": 297,
+  "deliveryFilesScanned": 28,
+  "scannerRawFindings": 0,
+  "scannerUnreviewed": 0,
+  "closingDocumentDeltas": [
+    {
+      "path": "docs/PLAN-I0107-CIERRE-DESHACER-GRUPOS.md",
+      "reviewedSha256": "905301d99042df6b5fcf79c459c025ac521f075ebad7862f0a6e87184cb28403",
+      "finalSha256": "a3f9539aef55fda29629de5617714845d89d12c12f2c5b951758732a255cf86a",
+      "scope": "Estado/checklist/crédito/referencia a revisión; pruebas, criterio y límites conservados"
+    },
+    {
+      "path": "docs/PASO-051-CIERRE-DESHACER-GRUPOS.md",
+      "reviewedSha256": "e6406686302eb302db2e6cce30dab26d00e98323e7ead6de9010b4b116d81b23",
+      "finalSha256": "2e5d42c2cea260e6f51725ef0f529ccab9196a4411aec44e65fcc4f0323ff273",
+      "scope": "Estado/checklist/crédito/referencia a revisión; pruebas, criterio y límites conservados"
+    },
+    {
+      "path": "evidence/s1-20261117/i01-07-cierre/MATRIZ.md",
+      "reviewedSha256": "fa9bfda56c5f13654d68674c42fa28147ee64f53a98f31ec46f9c90a5a2b1b87",
+      "finalSha256": "96314283d42de594feed848669aa63b8c67d2c5814cab5045f49be2e6ac7401b",
+      "scope": "Estado/checklist/crédito/referencia a revisión; pruebas, criterio y límites conservados"
+    },
+    {
+      "path": "evidence/s1-20261117/i01-07-cierre/RESULTADOS.md",
+      "reviewedSha256": "b424381bb277b59ba13482474056c0c28b59c79b270672deb65b758a0dd83b7b",
+      "finalSha256": "c7bb2b05859a3009438e9982c32b559d6f809f116bbd0e7f874452d4167878aa",
+      "scope": "Estado/checklist/crédito/referencia a revisión; pruebas, criterio y límites conservados"
+    }
+  ],
+  "generatorChecks": [
+    {
+      "tree": "worktree",
+      "command": "tools/progress_report.py --check",
+      "exitCode": 0
+    },
+    {
+      "tree": "worktree",
+      "command": "tools/build_master_roadmap.py --check",
+      "exitCode": 0
+    },
+    {
+      "tree": "worktree",
+      "command": "tools/build_remaining_work_plan.py --check",
+      "exitCode": 0
+    },
+    {
+      "tree": "worktree",
+      "command": "tools/windows/qa_guide.py --check",
+      "exitCode": 0
+    },
+    {
+      "tree": "worktree",
+      "command": "tools/windows/qa_guide.py --profile rc9 --check",
+      "exitCode": 0
+    },
+    {
+      "tree": "root",
+      "command": "tools/progress_report.py --check",
+      "exitCode": 0
+    },
+    {
+      "tree": "root",
+      "command": "tools/build_master_roadmap.py --check",
+      "exitCode": 0
+    },
+    {
+      "tree": "root",
+      "command": "tools/build_remaining_work_plan.py --check",
+      "exitCode": 0
+    },
+    {
+      "tree": "root",
+      "command": "tools/windows/qa_guide.py --check",
+      "exitCode": 0
+    },
+    {
+      "tree": "root",
+      "command": "tools/windows/qa_guide.py --profile rc9 --check",
+      "exitCode": 0
+    }
+  ],
+  "nextStep": 52,
+  "nextCheckpoint": "I-02.01"
+}

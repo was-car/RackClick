@@ -52,7 +52,12 @@ export async function readPendingCommand(api:RackClickApi,operation:InventoryMut
  const authority=(uncertain=false)=>{if(signal?.aborted||!api.actorId||api.actorId!==operation.actorId)throw new ApiError(409,'actor_changed',uncertain)};
  authority();
  if(!compensationUuid(operation.customerId)||!compensationUuid(operation.requestId))throw new ApiError(422,'request_invalid');
- const {data}=await api.request('/customers/'+encodeURIComponent(operation.customerId)+'/operations/'+encodeURIComponent(operation.requestId),{method:'GET',signal});
+ const {data}=await api.request('/customers/'+encodeURIComponent(operation.customerId)+'/operations/'+encodeURIComponent(operation.requestId),{method:'GET',signal}).catch(error=>{
+  // This lookup reconciles an already uncertain write. A stale authentication
+  // response cannot turn its original intention into a confirmed rejection.
+  if(error.code==='actor_changed')throw new ApiError(409,'actor_changed',true);
+  throw error;
+ });
  authority(true);
  const keys=data&&typeof data==='object'?Object.keys(data).sort().join():'';
  const expectedKeys=data?.state==='cancelled'?'customerId,operation,operationId,requestId,revision,state':'customerId,operation,requestId,revision,state';

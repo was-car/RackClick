@@ -1,0 +1,107 @@
+{
+  "formatVersion": 1,
+  "kind": "RackClickMfaCandidateReviewDisposition",
+  "asOf": "2026-11-17",
+  "candidateId": "f12-schema48-authentication-01",
+  "state": "reviewed_internal_qa_not_enabled",
+  "updatesOnly": "Estado de revisión actual; no cambia el contenido o procedencia del registro congelado44.",
+  "originalRecord": "docs/F12-CANDIDATA-48-01.json",
+  "originalRecordSha256": "b57eb5360590628cfdd64297c40226e62ad206888bde9776064548e082254ae1",
+  "application": {
+    "frontendFiles": 18,
+    "frontendSha256": "f46d3b692a6c04a73753425ae29bf809090456992792bc39a2f0478d9181dff7",
+    "manifestSha256": "3ef5e4e923395fe0533bd0e40430ed78516984e453fdd3905e829988ad4b2e37",
+    "profileId": "schema48-authentication-01",
+    "schema": 48,
+    "serverFiles": 58,
+    "serverSha256": "768df75ea0db5afa349d4d8a4191856cd83b29a19b35ab4d1541b3b5f3f177bf"
+  },
+  "archive": {
+    "allMembersCompared": true,
+    "applicationFiles": 79,
+    "applicationManifestSha256": "3ef5e4e923395fe0533bd0e40430ed78516984e453fdd3905e829988ad4b2e37",
+    "candidateDescriptorSha256": "994c68dcc1c870e05893b3e5d9d19e8f7275657c9800e360750d6c2a52853d18",
+    "candidateSumsSha256": "67c435dda14db753e2b4670c30b10ac8b76d279ba2d5a5af4d3942d31edca228",
+    "contracts": 5,
+    "crtExcluded": true,
+    "dependencyFiles": 1907,
+    "labTestHostExcludedFromApplication": true,
+    "laboratoryContract": 1,
+    "licenseFiles": 2,
+    "operators": 26,
+    "original20Preserved": true,
+    "payloadFiles": 2021,
+    "readme": 1,
+    "reproducedIdentical": true,
+    "vmAccessed": false,
+    "zipBytes": 101690686,
+    "zipEntries": 2023,
+    "zipSha256": "db77c564477b6ea70a5fdc4bac29836d93a4a8088af25a2cc17475749ffdd789"
+  },
+  "guide": "docs/GUION-QA-MFA-F12-48-01.md",
+  "guideSha256": "2f2471501e13e35f61d202d787c16b1d35e1b19c265c1d2aa34ab1083fbf7bff",
+  "evidenceIndex": "evidence/s1-20261117/f12-05-guiones/REFERENCIAS.json",
+  "evidenceIndexSha256": "adc8120a8ad31083ae8634227fc7e57ddbd3f5506e5730817413b7ec4634edfb",
+  "priorCheckpointsReviewed": {
+    "F-12.01": "4b46bc86ab9d8722095db42a511433d77f652070eaf77a703dd002f1ca207765",
+    "F-12.02": "392ff4208679185f002239f3a65e9410a4820e67e7b2dd908e3d4ddaddbc6a38",
+    "F-12.03": "5dae0e632b48ad9f6a358f6e3eea08e169fe66e9051c7ae19eee6b08d0c4dc50",
+    "F-12.04": "b572a47899829ed7787f9831ada9378871012a310a1299e0da9fa6478f5cb253"
+  },
+  "qa": {
+    "enabledByThisWork": false,
+    "availableForInstalledManualQa": false,
+    "cases": [
+      "QA-181",
+      "QA-182",
+      "QA-183",
+      "QA-184",
+      "QA-185",
+      "QA-186"
+    ],
+    "feature": "planned",
+    "wascarAcceptance": "pending",
+    "requires": [
+      "Cadena Windows integrada con estos bytes y revisión/ensayo del paquete objetivo",
+      "Instalación de laboratorio identificada, HTTPS/custodia/cuentas y backups comprobados",
+      "Guiones y disponibilidad de casos conciliados con esa instalación",
+      "Autorización de habilitación y QA de Wascar, sin cambio automático de D"
+    ]
+  },
+  "policy": {
+    "graceDays": 45,
+    "newUsersFrom": "account_creation",
+    "existingUsersFrom": "persisted_policy_activation",
+    "exemptionGlobalCapabilities": [
+      "systemhaus.manage",
+      "security.manage"
+    ],
+    "deactivationRestartsGrace": false
+  },
+  "limits": {
+    "installer": false,
+    "newWindowsInstallation": false,
+    "newMfaHttpOrBrowserRuns": 0,
+    "originalHarness46ExitCode": 1,
+    "currentUserRootsRestored": false,
+    "machineRootStoreRestored": false,
+    "additionalRootCause": "not_measured",
+    "priorScanner47RawFindings": 297,
+    "priorScanner47Unresolved": 0,
+    "reproducer47NeedsOriginalPrivateLocation": true,
+    "allFrontendReauthFamiliesNativeProved": false
+  },
+  "preservation": {
+    "dAccessed": false,
+    "anyVmAccessed": false,
+    "productChanged": false,
+    "commitsOrPublication": false,
+    "priorEvidenceFiles": 98,
+    "qaCatalogAndGuideChanged": false
+  },
+  "independentReview": {
+    "path": "evidence/s1-20261117/f12-05-guiones/review/DICTAMEN.md",
+    "sha256": "acde617412bb3b47a3ac53a790dffa99137375b8a5520e8d6fa87de4cbbad383",
+    "scope": "F12.05: guiones y conciliación de44–48, requisito previo; no instalación, QA o adopción."
+  }
+}

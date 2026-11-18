@@ -1,0 +1,463 @@
+--- before/tools/windows/qa_guide.py
++++ after/tools/windows/qa_guide.py
+@@ -3,11 +3,78 @@
+ import hashlib
+ import html
+ import json
++import stat
+ from pathlib import Path
+ 
+ ROOT = Path(__file__).resolve().parents[2]
+ CATALOG = ROOT / 'docs/QA-CASOS-WASCAR.json'
+ OUTPUT = ROOT / 'GUIA-QA-WASCAR.html'
++
++
++def selected_candidate(directory, cfg):
++    """Measure a selected application snapshot, never its DB or private accounts.
++
++    This is an availability hint at generation time, not a running-host attestation.
++    Unknown/missing/redirected artifacts fail closed for candidate-bound cases only.
++    """
++    def plain(path):
++        for item in (path, *path.parents):
++            info = item.lstat()
++            if stat.S_ISLNK(info.st_mode) or getattr(info, 'st_file_attributes', 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT:
++                raise ValueError('Redirected QA artifact')
++        return path
++
++    def digest(path):
++        plain(path)
++        if not path.is_file():
++            raise ValueError('Missing QA artifact')
++        with path.open('rb') as stream:
++            return hashlib.file_digest(stream, 'sha256').hexdigest()
++
++    try:
++        original = Path(cfg.get('artifactDirectory', str(directory)))
++        if not original.is_absolute() or '..' in original.parts:
++            return None
++        artifacts = plain(original).resolve(strict=True)
++        if artifacts != directory and artifacts.parent != directory / 'versions':
++            return None
++        manifest = plain(artifacts / 'manifest.json')
++        if manifest.stat().st_size > 1_000_000:
++            return None
++        manifest_bytes = manifest.read_bytes()
++        data = json.loads(manifest_bytes)
++        if data.get('kind') != 'RackClickDistributionManifest' or set(data.get('distributions', {})) != {'server', 'frontend'}:
++            return None
++        expected = {}
++        for section, files in data['distributions'].items():
++            for name, value in files.items():
++                parts = name.split('/')
++                if not name or any(p in ('', '.', '..') or ':' in p or '\\' in p for p in parts):
++                    return None
++                expected[section + '/' + name] = value
++        if not 2 <= len(expected) <= 1000 or data.get('fileCount') != len(expected):
++            return None
++        actual = set()
++        pending = [artifacts / section for section in ('server', 'frontend')]
++        while pending:
++            folder = plain(pending.pop())
++            for child in folder.iterdir():
++                plain(child)
++                if child.is_dir():
++                    pending.append(child)
++                elif child.is_file():
++                    actual.add(child.relative_to(artifacts).as_posix())
++                else:
++                    return None
++        if actual != set(expected) or any(digest(artifacts / name) != value for name, value in expected.items()):
++            return None
++        pair = dict(bundle=expected['frontend/app.js'], dll=expected['server/RackClick.Server.dll'],
++                    manifest=hashlib.sha256(manifest_bytes).hexdigest(), schema=data['schema'], fileCount=len(expected))
++        if pair['bundle'] != cfg.get('bundleSha256') or pair['dll'] != cfg.get('dllSha256'):
++            return None
++        return pair
++    except (OSError, ValueError, TypeError, KeyError, AttributeError):
++        return None
+ 
+ 
+ def context(root=ROOT, profile='manual'):
+@@ -29,6 +96,7 @@
+                   configured=True)
+     restored = directory / 'RESTORE-ESTADO.json'
+     result['restored'] = profile == 'rc9' and restored.is_file() and json.loads(restored.read_text(encoding='utf-8')).get('restored') is True
++    result['selectedCandidate'] = selected_candidate(directory, cfg)
+     return result
+ 
+ 
+@@ -38,6 +106,9 @@
+         raise ValueError('Duplicate QA IDs')
+     rows = []
+     metadata = {}
++    group_candidate_available = (ctx['configured'] and ctx['roles'] and
++        any(ctx.get('selectedCandidate') == build and ctx['bundle'] == build['bundle'] and
++            ctx.get('dll') == build['dll'] for build in catalog.get('inventoryGroupUndoBuilds', [])))
+     member_builds = catalog.get('membersBuilds', [{'bundle': catalog.get('membersBundle'), 'dll': catalog.get('membersDll')}])
+     customer_member_builds = catalog.get('customerMembersBuilds', [{'bundle': catalog.get('customerMembersBundle'), 'dll': catalog.get('customerMembersDll')}])
+     grant_builds = catalog.get('grantBuilds', [])
+@@ -107,11 +178,13 @@
+     }
+     for case in cases:
+         feature = case['feature']
+-        if feature not in ('base', 'roles', 'groupsGui', 'membersGui', 'customerMembersGui', 'grantsGui', 'userStateGui', 'userPasswordGui', 'userSessionsGui', 'userEffectivePermissionsGui', 'auditGui', 'auditFiltersGui', 'auditDetailsGui', 'auditAdministrativeGui', 'adminNavigationGui', 'inventoryMovementGui', 'adminSelectionGui', 'inventoryDuplicateGui', 'inventoryPoeFaceGui', 'restored', 'planned') and feature not in additional_builds or not case['steps']:
++        if feature not in ('base', 'roles', 'groupsGui', 'membersGui', 'customerMembersGui', 'grantsGui', 'userStateGui', 'userPasswordGui', 'userSessionsGui', 'userEffectivePermissionsGui', 'auditGui', 'auditFiltersGui', 'auditDetailsGui', 'auditAdministrativeGui', 'adminNavigationGui', 'inventoryMovementGui', 'adminSelectionGui', 'inventoryDuplicateGui', 'inventoryPoeFaceGui', 'inventoryGroupUndoGui', 'restored', 'planned') and feature not in additional_builds or not case['steps']:
+             raise ValueError('Invalid QA case')
+         available = ctx['configured'] and (feature == 'base' or feature == 'roles' and ctx['roles'] or
+                     feature == 'groupsGui' and (ctx['bundle'] in catalog.get('groupsBundles', [catalog['groupsBundle']]) or any(ctx['bundle'] == build['bundle'] and ctx.get('dll') == build['dll'] for build in group_builds)) or feature == 'membersGui' and any(ctx['bundle'] == build['bundle'] and ctx.get('dll') == build['dll'] for build in member_builds) or feature == 'customerMembersGui' and any(ctx['bundle'] == build['bundle'] and ctx.get('dll') == build['dll'] for build in customer_member_builds) or feature == 'grantsGui' and any(ctx['bundle'] == build['bundle'] and ctx.get('dll') == build['dll'] for build in grant_builds) or feature == 'userStateGui' and any(ctx['bundle'] == build['bundle'] and ctx.get('dll') == build['dll'] for build in user_state_builds) or feature == 'userPasswordGui' and any(ctx['bundle'] == build['bundle'] and ctx.get('dll') == build['dll'] for build in user_password_builds) or feature == 'userSessionsGui' and any(ctx['bundle'] == build['bundle'] and ctx.get('dll') == build['dll'] for build in user_sessions_builds) or feature == 'userEffectivePermissionsGui' and ctx['roles'] and any(ctx['bundle'] == build['bundle'] and ctx.get('dll') == build['dll'] for build in user_effective_permissions_builds) or feature == 'auditGui' and ctx['roles'] and any(ctx['bundle'] == build['bundle'] and ctx.get('dll') == build['dll'] for build in audit_builds) or feature == 'auditFiltersGui' and ctx['roles'] and any(ctx['bundle'] == build['bundle'] and ctx.get('dll') == build['dll'] for build in audit_filter_builds) or feature == 'auditDetailsGui' and ctx['roles'] and any(ctx['bundle'] == build['bundle'] and ctx.get('dll') == build['dll'] for build in audit_detail_builds) or feature == 'auditAdministrativeGui' and ctx['roles'] and any(ctx['bundle'] == build['bundle'] and ctx.get('dll') == build['dll'] for build in audit_administrative_builds) or feature == 'adminNavigationGui' and ctx['roles'] and any(ctx['bundle'] == build['bundle'] and ctx.get('dll') == build['dll'] for build in admin_navigation_builds) or feature == 'inventoryMovementGui' and ctx['roles'] and any(ctx['bundle'] == build['bundle'] and ctx.get('dll') == build['dll'] for build in inventory_movement_builds) or feature == 'adminSelectionGui' and ctx['roles'] and any(ctx['bundle'] == build['bundle'] and ctx.get('dll') == build['dll'] for build in admin_selection_builds) or feature == 'inventoryDuplicateGui' and ctx['roles'] and any(ctx['bundle'] == build['bundle'] and ctx.get('dll') == build['dll'] for build in inventory_duplicate_builds) or feature == 'inventoryPoeFaceGui' and ctx['roles'] and any(ctx['bundle'] == build['bundle'] and ctx.get('dll') == build['dll'] for build in inventory_poe_face_builds) or feature == 'restored' and ctx.get('restored', False) or feature in additional_builds and ctx['roles'] and any(ctx['bundle'] == build['bundle'] and ctx.get('dll') == build['dll'] for build in additional_builds[feature]))
+         fingerprint = hashlib.sha256(json.dumps(case, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
++        if feature == 'inventoryGroupUndoGui':
++            available = group_candidate_available
+         metadata[case['id']] = {'hash': fingerprint, 'available': available}
+         e = html.escape
+         steps = ''.join('<li>' + e(s) + '</li>' for s in case['steps'])
+--- before/tools/tests/test_qa_group_guide.py
++++ after/tools/tests/test_qa_group_guide.py
+@@ -0,0 +1,167 @@
++"""Candidate-bound guide availability. Synthetic files; no database or user results."""
++import copy
++import hashlib
++import importlib.util
++import json
++from pathlib import Path
++import subprocess
++import tempfile
++import unittest
++from unittest.mock import patch
++
++ROOT = Path(__file__).resolve().parents[2]
++spec = importlib.util.spec_from_file_location('qa_group_guide', ROOT / 'tools/windows/qa_guide.py')
++guide = importlib.util.module_from_spec(spec)
++spec.loader.exec_module(guide)
++
++
++def digest(path):
++    return hashlib.sha256(path.read_bytes()).hexdigest()
++
++
++class SelectedGuideTests(unittest.TestCase):
++    def setUp(self):
++        self.temp = tempfile.TemporaryDirectory(prefix='rackclick-guide-')
++        self.addCleanup(self.temp.cleanup)
++        self.root = Path(self.temp.name)
++        self.lab = self.root / '.local/labs/manual-qa-synthetic'
++        self.artifacts = self.lab / 'versions/selected'
++        self.artifacts.mkdir(parents=True)
++        for name, value in [('server/RackClick.Server.dll', b'synthetic server'), ('frontend/app.js', b'synthetic app'), ('frontend/app.css', b'synthetic css')]:
++            p = self.artifacts / name
++            p.parent.mkdir(exist_ok=True)
++            p.write_bytes(value)
++        self.manifest = self.artifacts / 'manifest.json'
++        self.manifest.write_text(json.dumps(dict(kind='RackClickDistributionManifest', schema=48, fileCount=3,
++            distributions={s: {p.name: digest(p) for p in (self.artifacts/s).iterdir()} for s in ['server', 'frontend']})), 'utf-8')
++        self.pair = dict(bundle=digest(self.artifacts/'frontend/app.js'), dll=digest(self.artifacts/'server/RackClick.Server.dll'),
++                         manifest=digest(self.manifest), schema=48, fileCount=3)
++        self.cfg = dict(directory=str(self.lab), host='127.0.0.1', webPort=12345, artifactDirectory=str(self.artifacts),
++                        bundleSha256=self.pair['bundle'], dllSha256=self.pair['dll'])
++        pointer = self.root / '.local/qa-wascar/current.json'
++        pointer.parent.mkdir(parents=True)
++        pointer.write_text(json.dumps(dict(directory=str(self.lab))), 'utf-8')
++        (self.lab/'QA-CUENTAS-ESTADO.json').write_text('{"ready":true}', 'utf-8')
++        self.catalog = copy.deepcopy(json.loads(guide.CATALOG.read_text('utf-8')))
++        self.catalog['inventoryGroupUndoBuilds'] = [self.pair]
++        for c in self.catalog['cases']:
++            if c['id'] in [f'QA-{n}' for n in range(112,118)]:
++                c['feature'] = 'inventoryGroupUndoGui'
++        self.save()
++
++    def save(self):
++        (self.lab/'manual-qa.json').write_text(json.dumps(self.cfg), 'utf-8')
++
++    def context(self):
++        return guide.context(self.root)
++
++    def available(self, ctx=None):
++        html = guide.render(self.catalog, self.context() if ctx is None else ctx)
++        cases = json.loads(html.split('const guide=',1)[1].split(';',1)[0])['cases']
++        values = [cases[f'QA-{n}']['available'] for n in range(112,118)]
++        self.assertEqual(len(set(values)), 1)
++        return values[0]
++
++    def test_matching_selected_bytes_and_roles_enable_all_six(self):
++        self.assertEqual(self.context().get('selectedCandidate'), self.pair)
++        self.assertTrue(self.available())
++
++    def test_declared_hashes_without_measurement_cannot_enable(self):
++        self.assertFalse(self.available(dict(configured=True, origin='', bundle=self.pair['bundle'], dll=self.pair['dll'], roles=True)))
++
++    def test_each_side_of_declared_pair_must_match_actual(self):
++        for field in ['bundleSha256', 'dllSha256']:
++            with self.subTest(field=field):
++                original=self.cfg[field]; self.cfg[field]='0'*64; self.save()
++                self.assertFalse(self.available()); self.cfg[field]=original
++        self.save()
++
++    def test_missing_manifest_does_not_enable(self):
++        self.manifest.unlink()
++        self.assertFalse(self.available())
++
++    def test_altered_payload_does_not_enable(self):
++        (self.artifacts/'frontend/app.js').write_bytes(b'other app')
++        self.assertFalse(self.available())
++
++    def test_other_payload_missing_or_extra_does_not_enable(self):
++        p=self.artifacts/'frontend/extra.js';p.write_bytes(b'extra')
++        self.assertFalse(self.available());p.unlink()
++        (self.artifacts/'server/RackClick.Server.dll').unlink()
++        self.assertFalse(self.available())
++
++    def test_coordinated_manifest_and_payload_change_is_not_reviewed(self):
++        p=self.artifacts/'frontend/app.js';p.write_bytes(b'other app')
++        m=json.loads(self.manifest.read_text());m['distributions']['frontend']['app.js']=digest(p)
++        self.manifest.write_text(json.dumps(m),'utf-8');self.cfg['bundleSha256']=digest(p);self.save()
++        self.assertFalse(self.available())
++
++    def test_path_outside_lab_does_not_enable(self):
++        self.cfg['artifactDirectory']=str(self.root);self.save()
++        self.assertFalse(self.available())
++
++    def test_nested_version_is_not_selected_artifact_root(self):
++        self.cfg['artifactDirectory']=str(self.artifacts/'nested');self.save()
++        self.assertFalse(self.available())
++
++    def test_missing_roles_does_not_enable(self):
++        (self.lab/'QA-CUENTAS-ESTADO.json').unlink()
++        self.assertFalse(self.available())
++
++    def test_false_roles_does_not_enable(self):
++        (self.lab/'QA-CUENTAS-ESTADO.json').write_text('{"ready":false}','utf-8')
++        self.assertFalse(self.available())
++
++    def test_unconfigured_does_not_enable(self):
++        (self.root/'.local/qa-wascar/current.json').unlink()
++        self.assertFalse(self.available())
++
++    def test_unreviewed_manifest_does_not_enable(self):
++        self.manifest.write_text(self.manifest.read_text()+'\n','utf-8')
++        self.assertFalse(self.available())
++
++    def test_manifest_parse_and_hash_cannot_measure_different_versions(self):
++        approved=self.manifest.read_bytes()
++        css=self.artifacts/'frontend/app.css';css.write_bytes(b'unreviewed css')
++        data=json.loads(approved);data['distributions']['frontend']['app.css']=digest(css)
++        unreviewed=json.dumps(data).encode();self.manifest.write_bytes(unreviewed)
++        original=Path.read_bytes
++        def switch_after_read(path):
++            if path==self.manifest:
++                self.manifest.write_bytes(approved)
++                return unreviewed
++            return original(path)
++        with patch.object(Path,'read_bytes',switch_after_read):
++            self.assertFalse(self.available())
++
++    def test_artifact_junction_is_rejected_even_for_same_files(self):
++        link=self.lab/'versions/redirect'
++        result=subprocess.run(['cmd.exe','/d','/c','mklink','/J',str(link),str(self.artifacts)],capture_output=True)
++        self.assertEqual(result.returncode,0)
++        self.addCleanup(lambda: link.rmdir() if link.exists() else None)
++        self.cfg['artifactDirectory']=str(link);self.save()
++        self.assertFalse(self.available())
++
++    def test_child_junction_is_rejected(self):
++        target=self.root/'elsewhere'; (self.artifacts/'frontend').rename(target)
++        link=self.artifacts/'frontend'
++        result=subprocess.run(['cmd.exe','/d','/c','mklink','/J',str(link),str(target)],capture_output=True)
++        self.assertEqual(result.returncode,0)
++        self.addCleanup(lambda: link.rmdir() if link.exists() else None)
++        self.assertFalse(self.available())
++
++    def test_unsafe_manifest_path_does_not_enable(self):
++        m=json.loads(self.manifest.read_text());m['distributions']['frontend']={'../outside.js':'0'*64}
++        self.manifest.write_text(json.dumps(m),'utf-8')
++        self.assertFalse(self.available())
++
++    def test_case_and_result_storage_contracts_are_preserved(self):
++        old=json.loads(guide.CATALOG.read_text('utf-8'))
++        self.assertEqual([c['id'] for c in old['cases']], [c['id'] for c in self.catalog['cases']])
++        rendered=guide.render(self.catalog,self.context())
++        for text in ["RackClick.QA.Wascar.results.v1", "records={...records,...accepted}", "RackClick-QA-v1", "conservar notas y volver a probar"]:
++            self.assertIn(text,rendered)
++
++
++if __name__ == '__main__':
++    unittest.main()
+--- before/docs/QA-CASOS-WASCAR.json
++++ after/docs/QA-CASOS-WASCAR.json
+@@ -1,5 +1,5 @@
+ {
+-  "revision": "2026-11-16-f1104-visual-186",
++  "revision": "2026-11-17-i0106-candidata-186",
+   "groupsBundle": "c457e5860274dcf87ec68dbdb1f7fef60b2589adaba20a00f2410157dc05487c",
+   "cases": [
+     {
+@@ -1964,9 +1964,9 @@
+       "id": "QA-112",
+       "module": "2 · Inventario · Deshacer estructural",
+       "title": "Revisar y deshacer una ampliación pura de grupos/puertos",
+-      "feature": "planned",
+-      "steps": [
+-        "Caso planificado: todavía no está habilitado en tu candidata QA. Ejecútalo sólo cuando te indiquemos una versión que integre el Deshacer de grupos; no reinstales ni cambies de paquete para intentar encontrar el botón.",
++      "feature": "inventoryGroupUndoGui",
++      "steps": [
++        "Antes de empezar, este caso debe indicar DISPONIBLE EN TU SNAPSHOT. Abre la URL de la cabecera de esta guía, comprueba tu cuenta/cliente ficticio y la versión seleccionada; si no coinciden o el caso dice NO DISPONIBLE, marca Bloqueado y detente. No reinstales, cambies de candidata ni uses D para habilitarlo. La disponibilidad mide archivos al generar, no comprueba servidor encendido, permisos vivos ni que esta prueba ya haya pasado. Usa un equipo ficticio con un grupo existente y dos cuentas autorizadas más Lector, en perfiles separados.",
+         "Entra como Administrador con edición del cliente ficticio. En la columna izquierda selecciona ese cliente y, debajo, su rack. Abre el rack desde su tarjeta si todavía ves la lista de infraestructura. Usa un equipo de pruebas, sin datos reales.",
+         "En el lateral derecho del rack busca Editar grupos de puertos junto al nombre de ese equipo y pulsa ese botón. En el cuadro central identifica el grupo por su nombre, tipo y puertos seleccionados; los números pueden repetirse en otro grupo.",
+         "En ese grupo cambia solamente Puertos a añadir de 0 a 1. Conserva nombre, prefijo, tipo, orden y todas las casillas de puertos existentes. Pulsa Guardar, abajo a la derecha, y espera Guardado por el servidor.",
+@@ -1974,17 +1974,18 @@
+         "Con la casilla de confirmación vacía, pulsa Guardar abajo a la derecha: el navegador debe impedir el envío. Pulsa Cancelar abajo, vuelve a abrir Revisar Deshacer y comprueba que aparecen los mismos IDs y la casilla vuelve a estar vacía.",
+         "Marca He revisado estos IDs exactos y confirmo este Deshacer. Pulsa Guardar y espera Guardado por el servidor. El puerto añadido desaparece; los puertos anteriores y sus cables siguen iguales. El botón no debe ofrecer deshacer otra vez esa misma operación.",
+         "Recarga con Ctrl+R. En otro navegador o perfil separado entra con una cuenta autorizada al cliente y comprueba el mismo estado. Con Lector no debe aparecer Deshacer ni edición. No cambies permisos reales para forzar este caso.",
+-        "Anota versión, equipo/grupo de prueba, Pass/Not Pass y observación. Si aparece una operación pendiente, usa su recuperación exacta; no vuelvas a añadir puertos como sustituto."
+-      ],
+-      "expected": "Sólo la ampliación pura propia y confirmada ofrece revisión por IDs. La casilla es obligatoria; cancelar no escribe. El servidor elimina exclusivamente lo añadido, conserva los demás puertos/cables y la otra sesión observa la persistencia. El caso permanece no disponible hasta integrar una candidata real."
++        "Anota versión, equipo/grupo de prueba, Pass/Not Pass y observación. Si aparece una operación pendiente, usa su recuperación exacta; no vuelvas a añadir puertos como sustituto.",
++        "En esta guía elige Pass sólo si completaste y contrastaste el recorrido; ante fallo elige Not Pass. Sin preparación/disponibilidad elige Bloqueado y explica qué faltó. Escribe la observación a la derecha y pulsa Guardar copia de mis resultados en la barra superior. Para recuperarla usa Recuperar copia y elige tu JSON del mismo entorno; los casos anteriores y sus notas se conservan. No incluyas claves, cookies o tokens."
++      ],
++      "expected": "Sólo la ampliación pura propia y confirmada ofrece revisión por IDs. La casilla es obligatoria; cancelar no escribe. El servidor elimina exclusivamente lo añadido, conserva los demás puertos/cables y la otra sesión observa la persistencia. Sólo se ofrece como disponible en la selección con manifiesto y archivos revisados/medidos y marcador local de cuentas preparadas; no implica QA manual realizada ni adopción."
+     },
+     {
+       "id": "QA-113",
+       "module": "2 · Inventario · Deshacer estructural",
+       "title": "Restaurar un grupo eliminado y sus cables originales mediante Deshacer",
+-      "feature": "planned",
+-      "steps": [
+-        "Caso planificado, no disponible todavía en la candidata QA actual. Usa únicamente clientes y equipos ficticios de una futura versión identificada como preparada para esta prueba.",
++      "feature": "inventoryGroupUndoGui",
++      "steps": [
++        "Antes de empezar, este caso debe indicar DISPONIBLE EN TU SNAPSHOT. Abre la URL de la cabecera de esta guía, comprueba tu cuenta/cliente ficticio y la versión seleccionada; si no coinciden o el caso dice NO DISPONIBLE, marca Bloqueado y detente. No reinstales, cambies de candidata ni uses D para habilitarlo. La disponibilidad mide archivos al generar, no comprueba servidor encendido, permisos vivos ni que esta prueba ya haya pasado. Usa un equipo ficticio que permita añadir un último grupo; deja libres los extremos que usarás con Click-Click.",
+         "En el cliente ficticio abre un rack y, en el lateral derecho, pulsa Editar grupos de puertos junto a un equipo de pruebas. En el cuadro central pulsa Añadir grupo; deja ese grupo al final y crea 1 puerto. Guarda y espera confirmación del servidor. Este es un paso de preparación.",
+         "Si quieres probar el cable, conecta ese puerto nuevo a otro puerto libre mediante Click-Click. Revisa la nota, el estado de patch y los extremos del cable antes de continuar. No uses puertos reservados, defectuosos o de producción para esta prueba.",
+         "Vuelve a Editar grupos de puertos del mismo equipo. En el bloque del ÚLTIMO grupo pulsa Eliminar Grupo de puertos. No renombres, reordenes ni cambies ningún superviviente. Pulsa Revisar objetos afectados, abajo a la derecha. Contrasta los puertos y cables del preview del servidor; después pulsa Confirmar eliminación.",
+@@ -1993,18 +1994,19 @@
+         "Recarga con Ctrl+R y contrasta el mismo rack desde otro navegador o perfil independiente autorizado. Revisa el otro extremo del cable y su nota/patch. Dos pestañas normales del mismo perfil comparten sesión.",
+         "No necesitas provocar un corte de red. Si pierdes una respuesta, conserva la operación pendiente: tras recargar usa Recuperar operación pendiente y Reintentar confirmación. Se debe recuperar la misma solicitud y no duplicar grupo, puerto o cable.",
+         "Si otra sesión modifica el cliente, cambia la cuenta o pierdes permisos, Deshacer puede dejar de estar disponible o ser rechazado. Conserva el mensaje y tu observación; no liberes puertos ni borres otros cables para forzarlo.",
+-        "Registra Pass/Not Pass, versión y observación. No incluyas contraseñas ni tokens. La falta de disponibilidad de la versión actual no es un Pass de esta función."
+-      ],
+-      "expected": "El servidor restaura exclusivamente las filas originales demostradas por su evidencia. UUID, atributos, fechas y ambos extremos se conservan; conflictos no producen restauración parcial. Reintentar una operación ya confirmada no duplica el commit. Disponibilidad manual pendiente de candidata integrada."
++        "Registra Pass/Not Pass, versión y observación. No incluyas contraseñas ni tokens. La falta de disponibilidad de la versión actual no es un Pass de esta función.",
++        "En esta guía elige Pass sólo si completaste y contrastaste el recorrido; ante fallo elige Not Pass. Sin preparación/disponibilidad elige Bloqueado y explica qué faltó. Escribe la observación a la derecha y pulsa Guardar copia de mis resultados en la barra superior. Para recuperarla usa Recuperar copia y elige tu JSON del mismo entorno; los casos anteriores y sus notas se conservan. No incluyas claves, cookies o tokens."
++      ],
++      "expected": "El servidor restaura exclusivamente las filas originales demostradas por su evidencia. UUID, atributos, fechas y ambos extremos se conservan; conflictos no producen restauración parcial. Reintentar una operación ya confirmada no duplica el commit. Sólo se ofrece como disponible en la selección con manifiesto y archivos revisados/medidos y marcador local de cuentas preparadas; no implica QA manual realizada ni adopción."
+     },
+     {
+       "id": "QA-114",
+       "module": "2 · Inventario · Recuperación",
+       "title": "Consultar una operación pendiente sin reenviar la escritura",
+-      "feature": "planned",
+-      "steps": [
+-        "Caso planificado, no disponible en tu candidata QA actual. Espera una versión identificada como preparada. Usa sólo clientes y equipos ficticios. No reinstales para buscar este botón ni desconectes la red del servidor.",
+-        "Este caso necesita una operación pendiente por falta de respuesta. Si no aparece ninguna, registra No ejecutado; no es un Pass. No tienes que provocar un corte. Las interrupciones controladas ya forman parte de las pruebas técnicas.",
++      "feature": "inventoryGroupUndoGui",
++      "steps": [
++        "Antes de empezar, este caso debe indicar DISPONIBLE EN TU SNAPSHOT. Abre la URL de la cabecera de esta guía, comprueba tu cuenta/cliente ficticio y la versión seleccionada; si no coinciden o el caso dice NO DISPONIBLE, marca Bloqueado y detente. No reinstales, cambies de candidata ni uses D para habilitarlo. La disponibilidad mide archivos al generar, no comprueba servidor encendido, permisos vivos ni que esta prueba ya haya pasado. Necesitas una operación incierta real de prueba. Si no hay ninguna, marca Bloqueado y anota «No ejecutado: falta pendiente»; no cortes la red ni crees fallos.",
++        "Este caso necesita una operación pendiente por falta de respuesta. Si no aparece ninguna, marca Bloqueado y anota «No ejecutado»; no es un Pass. No tienes que provocar un corte. Las interrupciones controladas ya forman parte de las pruebas técnicas.",
+         "En la columna izquierda abre el cliente de esa operación. Debajo de la barra superior del inventario busca el aviso Operación pendiente de confirmación y pulsa Recuperar operación pendiente. Se abre un cuadro central con la solicitud original.",
+         "En la parte inferior del cuadro pulsa Consultar operación pendiente, a la izquierda de Cancelar operación pendiente. Este botón pregunta al servidor por el resultado; no vuelve a enviar Guardar ni crea una solicitud nueva.",
+         "Si el servidor ya guardó la operación, el cuadro se cierra y aparece Guardado por el servidor. Revisa el cambio, recarga con Ctrl+R y contrástalo desde otra sesión autorizada. En un Deshacer de grupos no deben duplicarse puertos, grupos ni cables.",
+@@ -2012,52 +2014,55 @@
+         "Para cancelar una solicitud aún pendiente usa Cancelar operación pendiente y confirma la pregunta del navegador. Si ya estaba guardada, el servidor recupera el resultado guardado en lugar de deshacerlo. Cerrar el cuadro por sí solo no solicita cancelación.",
+         "Variante opcional de consulta cancelada: antes de cancelar, deja el cuadro pendiente abierto en la primera pestaña. Abre la misma web en otra pestaña del MISMO perfil y usuario, recupera esa operación y cancélala allí. Regresa al cuadro de la primera pestaña y pulsa Consultar operación pendiente. Debe aparecer Cancelación confirmada por el servidor y quedar deshabilitado Reintentar confirmación. Dos pestañas de ese perfil comparten cuenta y registro local; no representan dos usuarios distintos.",
+         "Si cambia la cuenta, caduca la sesión o pierdes el acceso al cliente, conserva el aviso y la operación; un error de autorización o de red no debe mostrar un guardado ni borrar la intención pendiente. No cambies permisos reales para forzar el caso.",
+-        "Anota versión, rama observada (guardada, sin resultado o cancelada), Pass/Not Pass/No ejecutado y observación. No incluyas contraseñas ni tokens."
+-      ],
+-      "expected": "Consultar usa la solicitud original y no reenvía la escritura. Guardada recupera su recibo una sola vez; sin resultado conserva el registro y la incertidumbre; cancelada retira únicamente esa intención y no permite reintentar. Los errores no inventan éxito. Permanece no disponible hasta una candidata integrada real."
++        "Anota versión, rama observada (guardada, sin resultado o cancelada), Pass/Not Pass/Bloqueado (anota «No ejecutado» si falta preparación) y observación. No incluyas contraseñas ni tokens.",
++        "En esta guía elige Pass sólo si completaste y contrastaste el recorrido; ante fallo elige Not Pass. Sin preparación/disponibilidad elige Bloqueado y explica qué faltó. Escribe la observación a la derecha y pulsa Guardar copia de mis resultados en la barra superior. Para recuperarla usa Recuperar copia y elige tu JSON del mismo entorno; los casos anteriores y sus notas se conservan. No incluyas claves, cookies o tokens."
++      ],
++      "expected": "Consultar usa la solicitud original y no reenvía la escritura. Guardada recupera su recibo una sola vez; sin resultado conserva el registro y la incertidumbre; cancelada retira únicamente esa intención y no permite reintentar. Los errores no inventan éxito. Sólo se ofrece como disponible en la selección con manifiesto y archivos revisados/medidos y marcador local de cuentas preparadas; no implica QA manual realizada ni adopción."
+     },
+     {
+       "id": "QA-115",
+       "module": "2 · Inventario · Recuperación",
+       "title": "Conservar la operación original al cambiar de cuenta o cliente",
+-      "feature": "planned",
+-      "steps": [
+-        "Caso planificado, todavía no disponible en la candidata QA actual. Espera una versión identificada para esta prueba. Usa clientes y cuentas ficticios; no fuerces cortes ni cambies permisos reales. Las respuestas tardías y las esperas del registro local se prueban automáticamente.",
+-        "Necesitas una operación pendiente del usuario A en un cliente ficticio. Si no existe, registra No ejecutado; no es un Pass. En la columna izquierda abre ese cliente y, debajo de la barra superior del inventario, pulsa Recuperar operación pendiente.",
++      "feature": "inventoryGroupUndoGui",
++      "steps": [
++        "Antes de empezar, este caso debe indicar DISPONIBLE EN TU SNAPSHOT. Abre la URL de la cabecera de esta guía, comprueba tu cuenta/cliente ficticio y la versión seleccionada; si no coinciden o el caso dice NO DISPONIBLE, marca Bloqueado y detente. No reinstales, cambies de candidata ni uses D para habilitarlo. La disponibilidad mide archivos al generar, no comprueba servidor encendido, permisos vivos ni que esta prueba ya haya pasado. Necesitas una operación incierta de prueba del usuario A y cuentas A/B ficticias. Sin ella, marca Bloqueado y anota «No ejecutado: falta pendiente».",
++        "Necesitas una operación pendiente del usuario A en un cliente ficticio. Si no existe, marca Bloqueado y anota «No ejecutado»; no es un Pass. En la columna izquierda abre ese cliente y, debajo de la barra superior del inventario, pulsa Recuperar operación pendiente.",
+         "En el cuadro central revisa la intención. Pulsa Cerrar, abajo, para dejarla pendiente. Cerrar no significa Cancelar operación pendiente y no debe crear una nueva edición.",
+         "En la columna izquierda pulsa otro cliente ficticio autorizado y después vuelve al cliente original. El aviso pendiente debe seguir perteneciendo al original; no debe aparecer para el otro cliente. Recuperar debe conservar la intención, sin ofrecer Guardado por el servidor sólo por navegar.",
+         "Para comprobar otra cuenta sin compartir tu contraseña, abre una segunda pestaña del MISMO perfil de navegador. En esa pestaña pulsa Cerrar sesión, abajo en la columna izquierda, y entra como usuario B con sus propias credenciales privadas. Ambas pestañas comparten las cookies de ese perfil.",
+         "Regresa a la primera pestaña. En la cabecera del cliente, a la derecha del nombre y cerca de Todos los clientes, pulsa Actualizar. La parte inferior de la columna izquierda debe indicar usuario B. El inventario se vuelve a cargar: no deben reaparecer el cuadro ni la operación pendiente de A para B. B sólo puede abrir sus clientes autorizados.",
+         "En la segunda pestaña vuelve a entrar como A. En la primera pulsa otra vez Actualizar en la cabecera. Abre el cliente original: la intención pendiente de A debe seguir allí. Pulsa Recuperar operación pendiente y Consultar operación pendiente; sigue QA-114 según el resultado guardado, sin resultado o cancelado.",
+         "Si cambias de contexto mientras llega una respuesta, un cuadro antiguo no debe confirmar ni cerrar una operación de la cuenta nueva. No necesitas provocar esta carrera manualmente. Si aparece un mensaje de sesión cambiada, cierra el cuadro y recupera como el usuario original; no intentes recrear la operación.",
+-        "Anota versión, usuarios A/B (sin contraseñas), cliente ficticio, Pass/Not Pass/No ejecutado y observación. Dos pestañas de este perfil representan una cuenta activa compartida; para dos usuarios simultáneos independientes usa perfiles o navegadores distintos."
+-      ],
+-      "expected": "Los cambios de usuario/cliente no reutilizan una vista anterior ni adoptan su borrador. La intención incierta permanece ligada al actor, cliente, cuerpo, revisión y clave originales; las respuestas tardías no crean éxitos en el contexto nuevo. Recuperar requiere volver al usuario original. Disponibilidad pendiente de candidata integrada."
++        "Anota versión, usuarios A/B (sin contraseñas), cliente ficticio, Pass/Not Pass/Bloqueado (anota «No ejecutado» si falta preparación) y observación. Dos pestañas de este perfil representan una cuenta activa compartida; para dos usuarios simultáneos independientes usa perfiles o navegadores distintos.",
++        "En esta guía elige Pass sólo si completaste y contrastaste el recorrido; ante fallo elige Not Pass. Sin preparación/disponibilidad elige Bloqueado y explica qué faltó. Escribe la observación a la derecha y pulsa Guardar copia de mis resultados en la barra superior. Para recuperarla usa Recuperar copia y elige tu JSON del mismo entorno; los casos anteriores y sus notas se conservan. No incluyas claves, cookies o tokens."
++      ],
++      "expected": "Los cambios de usuario/cliente no reutilizan una vista anterior ni adoptan su borrador. La intención incierta permanece ligada al actor, cliente, cuerpo, revisión y clave originales; las respuestas tardías no crean éxitos en el contexto nuevo. Recuperar requiere volver al usuario original. Sólo se ofrece como disponible en la selección con manifiesto y archivos revisados/medidos y marcador local de cuentas preparadas; no implica QA manual realizada ni adopción."
+     },
+     {
+       "id": "QA-116",
+       "module": "2 · Inventario · Recuperación",
+       "title": "Bloquear un borrador al conocer otra revisión o perder acceso",
+-      "feature": "planned",
+-      "steps": [
+-        "Caso planificado: todavía no disponible en la candidata QA actual. Espera la versión identificada. Usa dos cuentas ficticias con escritura en el mismo cliente, en perfiles o navegadores separados; dos pestañas del mismo perfil comparten sesión.",
+-        "En el perfil A, abre el cliente desde la columna izquierda y un rack. Sigue QA-112 para añadir un puerto de prueba a un grupo y confirmar el guardado. Pulsa Deshacer de grupos de puertos, encima del inventario; marca la casilla de confirmación del cuadro central, pero no lo envíes todavía.",
++      "feature": "inventoryGroupUndoGui",
++      "steps": [
++        "Antes de empezar, este caso debe indicar DISPONIBLE EN TU SNAPSHOT. Abre la URL de la cabecera de esta guía, comprueba tu cuenta/cliente ficticio y la versión seleccionada; si no coinciden o el caso dice NO DISPONIBLE, marca Bloqueado y detente. No reinstales, cambies de candidata ni uses D para habilitarlo. La disponibilidad mide archivos al generar, no comprueba servidor encendido, permisos vivos ni que esta prueba ya haya pasado. Necesitas dos cuentas ficticias con escritura en el mismo cliente, en perfiles separados. No retires permisos del último administrador.",
++        "En el perfil A, abre el cliente desde la columna izquierda y un rack. Sigue QA-112 para añadir un puerto de prueba a un grupo y confirmar el guardado. Pulsa Revisar Deshacer de grupos de puertos, encima del inventario; marca la casilla de confirmación del cuadro central, pero no lo envíes todavía.",
+         "En el perfil B, abre el mismo cliente y modifica un dato ficticio del rack; confirma el guardado. Vuelve al perfil A sin recargar la página y espera el aviso de cambio confirmado en el servidor.",
+         "En el cuadro todavía abierto de A debe aparecer el conflicto de revisión; el botón de envío inferior derecho debe estar deshabilitado. El inventario no debe decir Guardado por el servidor para ese Deshacer ni eliminar el puerto que añadió A.",
+         "Pulsa Cancelar abajo en el cuadro de A y Actualizar en la barra del inventario. El Deshacer anterior no debe reaparecer como candidato válido. Comprueba que el dato de B y el puerto de A siguen presentes; una nueva edición requiere revisar el estado actual.",
+         "La retirada de permisos con un diálogo abierto se prueba automáticamente en laboratorio. No retires permisos de tu cuenta principal ni del último administrador para ejecutar este guion. Si ya tienes un escenario de permisos ficticios preparado, registra también el aviso de acceso perdido y el botón de envío bloqueado.",
+         "Si existe una operación pendiente anterior, no la recrees con otra clave ni revisión. Cierra el cuadro y sigue QA-114 para Consultar operación pendiente como su usuario original. Una revisión posterior no debe sustituir el cuerpo original ni impedir consultar su resultado cuando el servidor todavía autorice el acceso.",
+-        "Anota versión, cliente y cuentas ficticias (sin contraseñas), Pass/Not Pass/No ejecutado y observaciones. Si no dispones de dos perfiles y datos de prueba, marca No ejecutado."
+-      ],
+-      "expected": "Un borrador nuevo no se prepara ni se envía después de observar una revisión superior o una pérdida de autorización. Una intención ya registrada conserva cuerpo, actor, revisión y clave originales; consultar/cancelar sigue dependiendo de la autorización real del servidor. No se renueva automáticamente un Deshacer antiguo. Disponibilidad pendiente de candidata integrada."
++        "Anota versión, cliente y cuentas ficticias (sin contraseñas), Pass/Not Pass/Bloqueado (anota «No ejecutado» si falta preparación) y observaciones. Si no dispones de dos perfiles y datos de prueba, marca Bloqueado y anota «No ejecutado».",
++        "En esta guía elige Pass sólo si completaste y contrastaste el recorrido; ante fallo elige Not Pass. Sin preparación/disponibilidad elige Bloqueado y explica qué faltó. Escribe la observación a la derecha y pulsa Guardar copia de mis resultados en la barra superior. Para recuperarla usa Recuperar copia y elige tu JSON del mismo entorno; los casos anteriores y sus notas se conservan. No incluyas claves, cookies o tokens."
++      ],
++      "expected": "Un borrador nuevo no se prepara ni se envía después de observar una revisión superior o una pérdida de autorización. Una intención ya registrada conserva cuerpo, actor, revisión y clave originales; consultar/cancelar sigue dependiendo de la autorización real del servidor. No se renueva automáticamente un Deshacer antiguo. Sólo se ofrece como disponible en la selección con manifiesto y archivos revisados/medidos y marcador local de cuentas preparadas; no implica QA manual realizada ni adopción."
+     },
+     {
+       "id": "QA-117",
+       "module": "2 · Inventario · Recuperación",
+       "title": "Edición rápida de orden y recuperación de su operación original",
+-      "feature": "planned",
+-      "steps": [
+-        "Caso planificado: todavía no disponible en la candidata QA actual. Espera una versión identificada. Usa un rack ficticio con al menos dos equipos y dos cuentas de escritura; para comprobar usuarios independientes usa perfiles o navegadores distintos.",
++      "feature": "inventoryGroupUndoGui",
++      "steps": [
++        "Antes de empezar, este caso debe indicar DISPONIBLE EN TU SNAPSHOT. Abre la URL de la cabecera de esta guía, comprueba tu cuenta/cliente ficticio y la versión seleccionada; si no coinciden o el caso dice NO DISPONIBLE, marca Bloqueado y detente. No reinstales, cambies de candidata ni uses D para habilitarlo. La disponibilidad mide archivos al generar, no comprueba servidor encendido, permisos vivos ni que esta prueba ya haya pasado. Necesitas un rack ficticio con dos equipos y dos cuentas autorizadas; anota el orden inicial.",
+         "En la columna izquierda abre el cliente ficticio y, debajo de él, el rack. En el centro busca la cabecera del primer equipo. Sitúa el puntero sobre las flechas hasta ver el título Bajar y pulsa esa flecha una sola vez.",
+         "Es una edición rápida: no abre cuadro de confirmación. Espera a que la barra superior del inventario muestre Guardado por el servidor y se habiliten las acciones. Comprueba que el equipo quedó debajo del siguiente; si hay error, no lo registres como guardado.",
+         "Recarga la página con F5. Vuelve al mismo cliente y rack desde la columna izquierda: el orden debe conservarse. Desde el segundo perfil, entra con la otra cuenta autorizada, abre el mismo rack y comprueba el mismo orden. Si ya estaba abierto, pulsa Actualizar en la barra del inventario antes de comparar.",
+@@ -2065,9 +2070,10 @@
+         "Las respuestas tardías, el doble envío antes de actualizar los botones y los cortes controlados se prueban automáticamente en laboratorio. No apagues el servidor ni fuerces cortes para este caso. Si aparece de forma natural una operación pendiente, no repitas Bajar: pulsa Recuperar operación pendiente debajo de la barra superior.",
+         "En el cuadro central, Consultar operación pendiente debe resolver la solicitud original; sigue QA-114. Cancelar operación pendiente exige confirmación del servidor y no significa deshacer un orden ya guardado. Después de resolver el pendiente, las acciones rápidas deben volver a estar disponibles para ese usuario y cliente.",
+         "Si otra pestaña del mismo perfil cambia de cuenta, recuerda que comparten cookies: el usuario nuevo no debe heredar ni confirmar el pendiente del anterior. Vuelve al usuario original para resolverlo según QA-115. No necesitas provocar esta carrera manualmente.",
+-        "Anota versión, cliente/rack y cuentas ficticios (sin contraseñas), Pass/Not Pass/No ejecutado y observaciones. Conserva el orden inicial de los datos de prueba."
+-      ],
+-      "expected": "Un clic produce una única operación original, con guardado confirmado por el servidor y persistencia al recargar y leer desde otra cuenta. Una respuesta incierta conserva la intención y bloquea otra edición rápida hasta resolverla; una respuesta tardía no confirma otra vista. Subir/Bajar mantienen identidades, puertos y enlaces. Disponibilidad pendiente de candidata integrada."
++        "Anota versión, cliente/rack y cuentas ficticios (sin contraseñas), Pass/Not Pass/Bloqueado (anota «No ejecutado» si falta preparación) y observaciones. Conserva el orden inicial de los datos de prueba.",
++        "En esta guía elige Pass sólo si completaste y contrastaste el recorrido; ante fallo elige Not Pass. Sin preparación/disponibilidad elige Bloqueado y explica qué faltó. Escribe la observación a la derecha y pulsa Guardar copia de mis resultados en la barra superior. Para recuperarla usa Recuperar copia y elige tu JSON del mismo entorno; los casos anteriores y sus notas se conservan. No incluyas claves, cookies o tokens."
++      ],
++      "expected": "Un clic produce una única operación original, con guardado confirmado por el servidor y persistencia al recargar y leer desde otra cuenta. Una respuesta incierta conserva la intención y bloquea otra edición rápida hasta resolverla; una respuesta tardía no confirma otra vista. Subir/Bajar mantienen identidades, puertos y enlaces. Sólo se ofrece como disponible en la selección con manifiesto y archivos revisados/medidos y marcador local de cuentas preparadas; no implica QA manual realizada ni adopción."
+     },
+     {
+       "id": "QA-118",
+@@ -8258,5 +8264,14 @@
+       "bundle": "94340045725ba369379e7bde3fbde01ff2a9b6552aaada946d4c9e401e042569",
+       "dll": "15586afdd75f0c244dd5b8123aab33a6264c43ad7f62831f8e7442404dfa0f0d"
+     }
++  ],
++  "inventoryGroupUndoBuilds": [
++    {
++      "bundle": "f46d3b692a6c04a73753425ae29bf809090456992792bc39a2f0478d9181dff7",
++      "dll": "768df75ea0db5afa349d4d8a4191856cd83b29a19b35ab4d1541b3b5f3f177bf",
++      "manifest": "3ef5e4e923395fe0533bd0e40430ed78516984e453fdd3905e829988ad4b2e37",
++      "schema": 48,
++      "fileCount": 76
++    }
+   ]
+ }

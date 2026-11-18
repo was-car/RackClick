@@ -1,0 +1,708 @@
+{
+  "reviewId": "I0204-tanda2-independent-20261118",
+  "generatedUtc": "2026-11-18T09:38:06.581150+00:00",
+  "independentOfImplementer": true,
+  "productEditedByReviewer": false,
+  "newPackages": false,
+  "sdk": "10.0.401",
+  "runtime": {
+    "Microsoft.NETCore.App": "10.0.12",
+    "Microsoft.AspNetCore.App": "10.0.12",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "dictamen": "favorable_acotado_tras_corregir_M01",
+  "finding": {
+    "id": "M01",
+    "severity": "medium",
+    "status": "corrected_and_independently_retested",
+    "description": "Device name text was recognized despite violating schema48 CHECK length(btrim(name)) BETWEEN1AND100.",
+    "reproductionInitial": [
+      "empty",
+      "three_ascii_spaces",
+      "101_ascii"
+    ],
+    "finalProbeIncludes": [
+      "empty",
+      "three_ascii_spaces",
+      "101_ascii",
+      "101_emoji",
+      "100_emoji_with_outer_ascii_spaces"
+    ]
+  },
+  "scope": {
+    "oneMaterializedRow": true,
+    "fiveTables": true,
+    "twelveSections": true,
+    "documentCreateMetadataOnly": true,
+    "documentVerifyTransportAndUtf8Only": true,
+    "semanticStreaming": false,
+    "crossSectionGraph": false,
+    "authority": false,
+    "newInverseOrRedo": false
+  },
+  "reviewerRuns": {
+    "restoreExitCode": 0,
+    "initialBuildExitCode": 0,
+    "initialProbeExitCode": 1,
+    "initial": {
+      "total": 20,
+      "passed": 19,
+      "failed": 1,
+      "omitted": 0,
+      "cases": [
+        {
+          "id": "01_literal_unicode_and_extension_precision_preserved",
+          "passed": true
+        },
+        {
+          "id": "02_alien_customer_rejected",
+          "passed": true
+        },
+        {
+          "id": "03_external_anchor_cannot_be_local",
+          "passed": true
+        },
+        {
+          "id": "04_escaped_duplicate_root_rejected",
+          "passed": true
+        },
+        {
+          "id": "05_nested_escaped_duplicate_rejected",
+          "passed": true
+        },
+        {
+          "id": "06_invalid_surrogate_property_name_rejected",
+          "passed": true
+        },
+        {
+          "id": "07_null_boolean_rejected",
+          "passed": true
+        },
+        {
+          "id": "08_number_above90_without_rounding_rejected",
+          "passed": true
+        },
+        {
+          "id": "09_number_beyond_decimal_precision_rejected",
+          "passed": true
+        },
+        {
+          "id": "10_null_zero_and_exponent90_preserved",
+          "passed": true
+        },
+        {
+          "id": "11_nonUTC_timestamp_rejected",
+          "passed": true
+        },
+        {
+          "id": "12_derived_connector_family_rejected",
+          "passed": true
+        },
+        {
+          "id": "13_derived_hardware_revision_rejected",
+          "passed": true
+        },
+        {
+          "id": "14_self_mount_parent_rejected",
+          "passed": true
+        },
+        {
+          "id": "15_schema48_device_name_bounds_rejected",
+          "passed": false,
+          "error": "Exception",
+          "message": "Schema48 CHECK-invalid names accepted: empty,spaces,101_ascii"
+        },
+        {
+          "id": "16_duplicate_section_rejected",
+          "passed": true
+        },
+        {
+          "id": "17_mixed_document_customer_rejected",
+          "passed": true
+        },
+        {
+          "id": "18_tampered_last_section_bytes_rejected",
+          "passed": true
+        },
+        {
+          "id": "19_integrity_accepts_nonJSON_and_observes_no_rows",
+          "passed": true
+        },
+        {
+          "id": "20_precancellation_prevents_reader",
+          "passed": true
+        }
+      ]
+    },
+    "finalBuildExitCode": 0,
+    "finalProbeExitCode": 0,
+    "final": {
+      "total": 20,
+      "passed": 20,
+      "failed": 0,
+      "omitted": 0,
+      "cases": [
+        {
+          "id": "01_literal_unicode_and_extension_precision_preserved",
+          "passed": true
+        },
+        {
+          "id": "02_alien_customer_rejected",
+          "passed": true
+        },
+        {
+          "id": "03_external_anchor_cannot_be_local",
+          "passed": true
+        },
+        {
+          "id": "04_escaped_duplicate_root_rejected",
+          "passed": true
+        },
+        {
+          "id": "05_nested_escaped_duplicate_rejected",
+          "passed": true
+        },
+        {
+          "id": "06_invalid_surrogate_property_name_rejected",
+          "passed": true
+        },
+        {
+          "id": "07_null_boolean_rejected",
+          "passed": true
+        },
+        {
+          "id": "08_number_above90_without_rounding_rejected",
+          "passed": true
+        },
+        {
+          "id": "09_number_beyond_decimal_precision_rejected",
+          "passed": true
+        },
+        {
+          "id": "10_null_zero_and_exponent90_preserved",
+          "passed": true
+        },
+        {
+          "id": "11_nonUTC_timestamp_rejected",
+          "passed": true
+        },
+        {
+          "id": "12_derived_connector_family_rejected",
+          "passed": true
+        },
+        {
+          "id": "13_derived_hardware_revision_rejected",
+          "passed": true
+        },
+        {
+          "id": "14_self_mount_parent_rejected",
+          "passed": true
+        },
+        {
+          "id": "15_schema48_device_name_bounds_rejected",
+          "passed": true
+        },
+        {
+          "id": "16_duplicate_section_rejected",
+          "passed": true
+        },
+        {
+          "id": "17_mixed_document_customer_rejected",
+          "passed": true
+        },
+        {
+          "id": "18_tampered_last_section_bytes_rejected",
+          "passed": true
+        },
+        {
+          "id": "19_integrity_accepts_nonJSON_and_observes_no_rows",
+          "passed": true
+        },
+        {
+          "id": "20_precancellation_prevents_reader",
+          "passed": true
+        }
+      ]
+    },
+    "commands": {
+      "restore": "dotnet restore ./Probe.csproj --configfile ./NuGet.Config --packages ./packages -bl:PRIVATE/restore-{}.binlog",
+      "initialBuild": "dotnet build ./Probe.csproj -c Release --no-restore -bl:PRIVATE/build-{}.binlog",
+      "initialProbe": "dotnet ./bin/Release/net10.0/Probe.dll",
+      "finalBuild": "dotnet build ./Probe.csproj -c Release --no-restore -bl:PRIVATE/build-final-{}.binlog",
+      "finalProbe": "dotnet ./bin/Release/net10.0/Probe.dll"
+    }
+  },
+  "authorEvidenceOnlyRead": {
+    "reviewerReranAuthorSuites": false,
+    "runs": [
+      {
+        "mode": "build",
+        "label": "red",
+        "exitCode": 0,
+        "tests": null,
+        "ownClusterStopped": null,
+        "runtimeRestricted": null
+      },
+      {
+        "mode": "unit",
+        "label": "red",
+        "exitCode": 1,
+        "tests": {
+          "total": 233,
+          "executed": 233,
+          "passed": 0,
+          "failed": 233,
+          "error": 0,
+          "timeout": 0,
+          "aborted": 0,
+          "inconclusive": 0,
+          "passedButRunAborted": 0,
+          "notRunnable": 0,
+          "notExecuted": 0,
+          "disconnected": 0,
+          "warning": 0,
+          "completed": 0,
+          "inProgress": 0,
+          "pending": 0
+        },
+        "ownClusterStopped": null,
+        "runtimeRestricted": null
+      },
+      {
+        "mode": "build",
+        "label": "green1",
+        "exitCode": 0,
+        "tests": null,
+        "ownClusterStopped": null,
+        "runtimeRestricted": null
+      },
+      {
+        "mode": "unit",
+        "label": "green1",
+        "exitCode": 1,
+        "tests": {
+          "total": 235,
+          "executed": 235,
+          "passed": 233,
+          "failed": 2,
+          "error": 0,
+          "timeout": 0,
+          "aborted": 0,
+          "inconclusive": 0,
+          "passedButRunAborted": 0,
+          "notRunnable": 0,
+          "notExecuted": 0,
+          "disconnected": 0,
+          "warning": 0,
+          "completed": 0,
+          "inProgress": 0,
+          "pending": 0
+        },
+        "ownClusterStopped": null,
+        "runtimeRestricted": null
+      },
+      {
+        "mode": "build",
+        "label": "green",
+        "exitCode": 0,
+        "tests": null,
+        "ownClusterStopped": null,
+        "runtimeRestricted": null
+      },
+      {
+        "mode": "regression",
+        "label": "green",
+        "exitCode": 0,
+        "tests": {
+          "total": 398,
+          "executed": 398,
+          "passed": 398,
+          "failed": 0,
+          "error": 0,
+          "timeout": 0,
+          "aborted": 0,
+          "inconclusive": 0,
+          "passedButRunAborted": 0,
+          "notRunnable": 0,
+          "notExecuted": 0,
+          "disconnected": 0,
+          "warning": 0,
+          "completed": 0,
+          "inProgress": 0,
+          "pending": 0
+        },
+        "ownClusterStopped": null,
+        "runtimeRestricted": null
+      },
+      {
+        "mode": "build",
+        "label": "review-name-red",
+        "exitCode": 0,
+        "tests": null,
+        "ownClusterStopped": null,
+        "runtimeRestricted": null
+      },
+      {
+        "mode": "unit",
+        "label": "review-name-red",
+        "exitCode": 1,
+        "tests": {
+          "total": 240,
+          "executed": 240,
+          "passed": 236,
+          "failed": 4,
+          "error": 0,
+          "timeout": 0,
+          "aborted": 0,
+          "inconclusive": 0,
+          "passedButRunAborted": 0,
+          "notRunnable": 0,
+          "notExecuted": 0,
+          "disconnected": 0,
+          "warning": 0,
+          "completed": 0,
+          "inProgress": 0,
+          "pending": 0
+        },
+        "ownClusterStopped": null,
+        "runtimeRestricted": null
+      },
+      {
+        "mode": "build",
+        "label": "final",
+        "exitCode": 0,
+        "tests": null,
+        "ownClusterStopped": null,
+        "runtimeRestricted": null
+      },
+      {
+        "mode": "regression",
+        "label": "final",
+        "exitCode": 0,
+        "tests": {
+          "total": 403,
+          "executed": 403,
+          "passed": 403,
+          "failed": 0,
+          "error": 0,
+          "timeout": 0,
+          "aborted": 0,
+          "inconclusive": 0,
+          "passedButRunAborted": 0,
+          "notRunnable": 0,
+          "notExecuted": 0,
+          "disconnected": 0,
+          "warning": 0,
+          "completed": 0,
+          "inProgress": 0,
+          "pending": 0
+        },
+        "ownClusterStopped": null,
+        "runtimeRestricted": null
+      },
+      {
+        "mode": "pg",
+        "label": "before-M01",
+        "exitCode": 0,
+        "tests": {
+          "total": 15,
+          "executed": 15,
+          "passed": 15,
+          "failed": 0,
+          "error": 0,
+          "timeout": 0,
+          "aborted": 0,
+          "inconclusive": 0,
+          "passedButRunAborted": 0,
+          "notRunnable": 0,
+          "notExecuted": 0,
+          "disconnected": 0,
+          "warning": 0,
+          "completed": 0,
+          "inProgress": 0,
+          "pending": 0
+        },
+        "ownClusterStopped": true,
+        "runtimeRestricted": true
+      },
+      {
+        "mode": "pg",
+        "label": "final",
+        "exitCode": 0,
+        "tests": {
+          "total": 16,
+          "executed": 16,
+          "passed": 16,
+          "failed": 0,
+          "error": 0,
+          "timeout": 0,
+          "aborted": 0,
+          "inconclusive": 0,
+          "passedButRunAborted": 0,
+          "notRunnable": 0,
+          "notExecuted": 0,
+          "disconnected": 0,
+          "warning": 0,
+          "completed": 0,
+          "inProgress": 0,
+          "pending": 0
+        },
+        "ownClusterStopped": true,
+        "runtimeRestricted": true
+      }
+    ]
+  },
+  "notExecutedByReviewer": [
+    "author_full_unit_suite",
+    "PostgreSQL",
+    "HTTP",
+    "GUI",
+    "auth_login_MFA",
+    "effective_authorization_revocation",
+    "streaming_semantics_relations",
+    "inverse_Redo",
+    "restore_install_migrations",
+    "VM",
+    "D_drive"
+  ],
+  "consultedSourceFiles": [
+    {
+      "path": "development/server/src/RackClick.Server/CompensationGroupEvidenceRows.cs",
+      "sha256": "657ec8b4c922e3e0c8a93d05d01cdddf6b892b6c6ee8f4fbe2a7b3e47f7c953f",
+      "expectedSha256": "657ec8b4c922e3e0c8a93d05d01cdddf6b892b6c6ee8f4fbe2a7b3e47f7c953f",
+      "matches": true
+    },
+    {
+      "path": "development/server/src/RackClick.Server/CompensationGroupEvidenceDocument.cs",
+      "sha256": "71bd7bd43baa4105ae6e6eb5a6c3b7e0d41c9aedc7a97bb98205d77285371773",
+      "expectedSha256": "71bd7bd43baa4105ae6e6eb5a6c3b7e0d41c9aedc7a97bb98205d77285371773",
+      "matches": true
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/CompensationGroupEvidenceRowsTests.cs",
+      "sha256": "6b928684a724d6e3406812110a6f6f984e57fe648451d6f25e3d241b7b188f69",
+      "expectedSha256": "6b928684a724d6e3406812110a6f6f984e57fe648451d6f25e3d241b7b188f69",
+      "matches": true
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/CompensationGroupEvidenceRowsPostgresTests.cs",
+      "sha256": "3bb04f463b481112ae13f19446e518d026aac6c5680e402cec9e8a3c7de4e009",
+      "expectedSha256": "3bb04f463b481112ae13f19446e518d026aac6c5680e402cec9e8a3c7de4e009",
+      "matches": true
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/CompensationGroupEvidenceDocumentTests.cs",
+      "sha256": "847eb77fded4cd06f94730b5cf149c78fd3a1a0313d265541e5c6e8e14a3b153",
+      "expectedSha256": "847eb77fded4cd06f94730b5cf149c78fd3a1a0313d265541e5c6e8e14a3b153",
+      "matches": true
+    }
+  ],
+  "initialPins": {
+    "newFiles": [
+      {
+        "path": "development/server/src/RackClick.Server/CompensationGroupEvidenceRows.cs",
+        "sha256": "6bf6bf8360b7287cbb23ad1ef07f99fc9baaa1c7f7720b0fd4d151c31fb62e21"
+      },
+      {
+        "path": "development/server/src/RackClick.Server/CompensationGroupEvidenceDocument.cs",
+        "sha256": "71bd7bd43baa4105ae6e6eb5a6c3b7e0d41c9aedc7a97bb98205d77285371773"
+      },
+      {
+        "path": "development/server/tests/RackClick.Quality.Tests/CompensationGroupEvidenceRowsTests.cs",
+        "sha256": "38f91c530445dbabcb2632c791b7c88020f617254c68e11204b11622795475e6"
+      },
+      {
+        "path": "development/server/tests/RackClick.Quality.Tests/CompensationGroupEvidenceRowsPostgresTests.cs",
+        "sha256": "c21e0d78aa3ed38ba99769508af54e8d0548570de7e6ee0c672823b21c9fffe1"
+      },
+      {
+        "path": "development/server/tests/RackClick.Quality.Tests/CompensationGroupEvidenceDocumentTests.cs",
+        "sha256": "847eb77fded4cd06f94730b5cf149c78fd3a1a0313d265541e5c6e8e14a3b153"
+      }
+    ],
+    "serverDllSha256": "b96e2b597d7847cae9ad0448f6a31b95e1f7ab54232046ab1d246acf5d9e0905",
+    "testsDllSha256": "d063d3bc6409116b1c77258269180c42ff2c94b69f4a6201602fa20a90bab3d2",
+    "runtimeWired": false,
+    "rowsAndDocumentAreSeparateComponents": true,
+    "semanticStreamingOrCrossSectionGraphImplemented": false
+  },
+  "binaries": [
+    {
+      "path": "development/server/src/RackClick.Server/bin/Release/net10.0/RackClick.Server.dll",
+      "sha256": "c9159fc854bc449b060e47917cfcfe27b6ab956903cd0f9b5ede5a0174813f3e"
+    },
+    {
+      "path": "development/server/src/RackClick.Server/bin/Release/net10.0/RackClick.Domain.dll",
+      "sha256": "ad819ab7de06617e5b9c92a5713aa814efea6705ce9bcba304b1fff2c4cc03a2"
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/bin/Release/net10.0/RackClick.Quality.Tests.dll",
+      "sha256": "149642c5c45fd486015cfc2251e77036cf13a9848a93616c8cd9ac386e1cca14"
+    },
+    {
+      "path": "bin/Release/net10.0/Probe.dll",
+      "sha256": "9705e24c680f572f954c55a77b82f092ce33d737938d752736a1d982b1f03c9a"
+    }
+  ],
+  "authorEvidencePins": [
+    {
+      "path": "evidence/s1-20261118/i02-04-semantica/FUENTES.json",
+      "sha256": "7b8147a822d1a824c91ea6fe0e1d0d4d6fdab64d7fb3be655487eac724b9a7f1"
+    },
+    {
+      "path": "evidence/s1-20261118/i02-04-semantica/RESULTADOS.md",
+      "sha256": "196cbf717ee4af1430a460bd352ef9a8856f7e9801c5aa299dbc2dfb96df0f10"
+    },
+    {
+      "path": "evidence/s1-20261118/i02-04-semantica/INVESTIGACION.md",
+      "sha256": "04dcaddcba39d7818035eaa1f005e1597d319a798015dca12b4ff509da954a79"
+    },
+    {
+      "path": "evidence/s1-20261118/i02-04-semantica/EJECUCIONES.json",
+      "sha256": "85afc1201f65cd3875b6df854177f6f8555e3371a60197bf3b566f9d949dd4de"
+    },
+    {
+      "path": "evidence/s1-20261118/i02-04-semantica/ALCANCE-REVISION.json",
+      "sha256": "a8752f47074233e952dcfc27fa4407d1481ce12f68b0175be35562a8fbd00aae"
+    },
+    {
+      "path": "evidence/s1-20261118/i02-04-semantica/RESOLUCION-M01.md",
+      "sha256": "34de4aefc7696ef425c691ab24479baa2db4caf74cfce3063a90438177b9c402"
+    }
+  ],
+  "consultedContextPins": [
+    {
+      "path": "docs/PLAN-I0204-IMPLEMENTACION.md",
+      "sha256": "43f986e2d3085db8c388f1ee577f80651b4efc423f291750262cdfa545e66e0a"
+    },
+    {
+      "path": "docs/PLAN-I0204-SEMANTICA-02.md",
+      "sha256": "cab8a85d6678fa8cc4097c53f52aa7fcc339b4219c205a5f3965421c115c19bd"
+    },
+    {
+      "path": "docs/PERFIL-EVIDENCIA-GRUPOS-V2-I02.json",
+      "sha256": "e88674535a72e5305757e2eecc3c78657c1841f11910f2afeaa94365975436f8"
+    },
+    {
+      "path": "global.json",
+      "sha256": "6984258edab749de8d6427643583c743e63af54026a7f5601f1cfc34d319a4a9"
+    },
+    {
+      "path": "development/server/src/RackClick.Server/CompensationEvidenceTransport.cs",
+      "sha256": "d336e63bba83302fbfea16a112514570cd10ec32fddcf8a9a801a6a7f35325d1"
+    },
+    {
+      "path": "development/server/src/RackClick.Domain/InventoryRules.cs",
+      "sha256": "14e34ce9bca5b414ebeb096855413a12e3d07df11e522aef2573860418bc0c71"
+    },
+    {
+      "path": "development/server/database/002-inventory.sql",
+      "sha256": "d8fdd2541c5ee1eb837e41590a5f368ff22c672daac06cf53f7498ec5f1eb36b"
+    },
+    {
+      "path": "development/server/database/016-hardware-mounting.sql",
+      "sha256": "c2402ce8741bbb3ab24ecd11e2203263704297dd08330b0111e5e5a3cb89b6e0"
+    },
+    {
+      "path": "development/server/database/017-hardware-catalog.sql",
+      "sha256": "d037ef96c84ee8b7211b933bf2775da6a6e28b19451818c19ca3056516d21615"
+    },
+    {
+      "path": "development/server/database/036-physical-media.sql",
+      "sha256": "7ebd4d8b52313c0fa4707b6c90fe1a179fc465ab5208d0d07df974d7992706c5"
+    },
+    {
+      "path": "development/server/database/042-hardware-family-l.sql",
+      "sha256": "b2af3b7b5e1f232f1ff0565001a0dea81448b16353132f0207e565be69656f53"
+    }
+  ],
+  "privateArtifacts": [
+    {
+      "path": "build-20261118-093245--8748--8ljWza.binlog",
+      "sha256": "7bb3840255b42233ba1b865d26acf338cbdca0ac6c59d1946829d5a37fbd09b9"
+    },
+    {
+      "path": "build-final-20261118-093644--31148--keMozs.binlog",
+      "sha256": "3661dcbf2bd72091c233d4d7088a0359e3ccaff430320d184da6038076739095"
+    },
+    {
+      "path": "build-final.log",
+      "sha256": "7eb4cb0386c4f3ca81f765eb5679398fa7634b81213a01e31a6153aa64a9d96a"
+    },
+    {
+      "path": "build.log",
+      "sha256": "43e648e0d6b26cad90dc5dd9352361d895c36d4c40dbdb849904db4416f4c6eb"
+    },
+    {
+      "path": "FUENTES-initial.json",
+      "sha256": "d649d1212f65e43d3d5dda6e81626fe8eb2ac473281cd33600f8bebbe82e390e"
+    },
+    {
+      "path": "global.json",
+      "sha256": "289e45aafd6eb59adcc4b7dda4d6fe5f1924065345aa8ab75be4a0c2b9cb00db"
+    },
+    {
+      "path": "INITIAL-ARTIFACTS.json",
+      "sha256": "b296874cc93f1ee8db2271060aba1be8752cde185e5e5a6d71ff212111bf783f"
+    },
+    {
+      "path": "NuGet.Config",
+      "sha256": "2142cfb2dfa2c7feefbe40fabcc68b0dfecadafa99a1db9b70239d977cf2a7ef"
+    },
+    {
+      "path": "package-review.py",
+      "sha256": "ba67df3a577fcfc48273003432fb4d7c0134feda35ebd5f7b0aa51d0d7786876"
+    },
+    {
+      "path": "probe-final.log",
+      "sha256": "4eda0a2b3765616e251f932b48156b69003cca95e5b6da2355d63f2c61f5f177"
+    },
+    {
+      "path": "probe-initial-results.json",
+      "sha256": "08b1a631afeb5cafd4d1731335c46d26f3d36b97d9d607923050b34dbc89c90d"
+    },
+    {
+      "path": "probe-initial.log",
+      "sha256": "2a0cc1ce8bb26202b05ccc54839b4aa26d92179d5ef542041beeed237d747dfa"
+    },
+    {
+      "path": "probe-results.json",
+      "sha256": "5d479da547ce9e5ad7fcb7c212a43d8033c3331040c1dd18781bd07c755aa30d"
+    },
+    {
+      "path": "Probe.csproj",
+      "sha256": "da0dc9f39168d2ee11d9fcab25f1f585de5c587dfc177c1325cffb34fbdea293"
+    },
+    {
+      "path": "probe.log",
+      "sha256": "2a0cc1ce8bb26202b05ccc54839b4aa26d92179d5ef542041beeed237d747dfa"
+    },
+    {
+      "path": "Program-initial.cs.txt",
+      "sha256": "14f668c87978a0859164c577f69bbb5e8acbfa66c27d4b110d924cc061aa4f45"
+    },
+    {
+      "path": "Program.cs",
+      "sha256": "ea5122952224f6ac3536fe9a26b120a49b7bc1380b554da3a244af3d21f9ad2f"
+    },
+    {
+      "path": "restore-20261118-093237--18764--wRHvXV.binlog",
+      "sha256": "f573b847826647a5942ee967e12d9ac25cb138e5007fa5b13ce955ca66b8826f"
+    },
+    {
+      "path": "restore.log",
+      "sha256": "42ba2f8dc5de08d738a8b94f0089304bf38d4b5ff04d35cf0f8acc006686c388"
+    }
+  ],
+  "progress": {
+    "step55": "in_progress",
+    "step56": "in_progress",
+    "creditAdded": 0,
+    "remainingIndex": "1447/42 = 34.45/100",
+    "newGlobalPercentage": false
+  },
+  "writesLimitedTo": [
+    "evidence/s1-20261118/i02-04-semantica/review/",
+    "ROOT/.local/i0204b-20261118/review-private/"
+  ]
+}

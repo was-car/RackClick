@@ -1,0 +1,32 @@
+{
+  "kind": "Independent manual documentary assessment; no product tests",
+  "definitionOnly": true,
+  "scenarioCount": 24,
+  "productTestsExecuted": 0,
+  "assessments": [
+    {"id":"S01","assessment":"adequate_design","basis":"Contrato53 §1 separa UUID añadidos/retirados/supervivientes, compara after completo y exige mutación atómica.","productExecution":"pending_I-02.05"},
+    {"id":"S02","assessment":"adequate_design","basis":"Contrato53 §1 guarda gn y sort_order literales; UUID identifica, no gn ni posición visual.","productExecution":"pending_I-02.05"},
+    {"id":"S03","assessment":"adequate_design","basis":"Contrato53 Completitud preserva3072 por estado y reconoce necesidad de lectores/cuotas específicos frente a256/HTTP16384.","productExecution":"pending_I-02.05"},
+    {"id":"S04","assessment":"adequate_design","basis":"Cota conservadora derivada32×96; unión local64grupos/6144puertos, enlaces originales≤3072 porque el editor no crea cables.","productExecution":"pending_I-02.05"},
+    {"id":"S05","assessment":"adequate_design","basis":"Contrato53 Completitud requiere manifiesto/partes íntegros en mismo commit, rechaza ausentes/extra/duplicadas/alteradas y no admite downgrade.","productExecution":"pending_I-02.05"},
+    {"id":"S06","assessment":"adequate_design","basis":"Parte binaria≤65536 puede partir UTF8/registro; se exige recomposición incremental, no parseo independiente de cada fragmento.","productExecution":"pending_I-02.05"},
+    {"id":"S07","assessment":"adequate_design","basis":"Contrato53 §2 conserva reserved y exige igualdad del estado demostrado, ausencia de cable ajeno y reconocimiento del UUID remoto exacto.","productExecution":"pending_I-02.05"},
+    {"id":"S08","assessment":"adequate_design","basis":"Contrato53 §2 distingue fila local ausente a restaurar de puerto vivo; ausencia/UUID no reutilizado y estado objetivo demostrado sustituyen la comprobación imposible sobre fila inexistente.","productExecution":"pending_I-02.05"},
+    {"id":"S09","assessment":"adequate_design","basis":"Cambio de reserva invalida por revisión/estado; ACK no dispensa precondiciones ni libera reserva.","productExecution":"pending_I-02.05"},
+    {"id":"S10","assessment":"adequate_design","basis":"Contrato53 §§1–2 revalida estado, ocupación, conectores, roles y energía; sin desplazar/desconectar terceros.","productExecution":"pending_I-02.05"},
+    {"id":"S11","assessment":"adequate_design","basis":"Contrato53 §2 exige conjunto exacto sin duplicados/faltantes/extras y ACK condicional; vacío no significa confirmar todos.","productExecution":"pending_I-02.05"},
+    {"id":"S12","assessment":"adequate_design","basis":"Contrato53 §3 preview servidor→ACK autenticado→mutación; servidor conserva candidato y registro, navegador no suministra snapshots restaurables.","productExecution":"pending_I-02.05"},
+    {"id":"S13","assessment":"adequate_design","basis":"Contrato53 §§3–4 liga actor/sesión/Systemhaus/cliente/dispositivo/original/dirección/revisión/digests; UUID es referencia y autorizaciones continúan obligatorias.","productExecution":"pending_I-02.05"},
+    {"id":"S14","assessment":"adequate_design","basis":"Contrato53 §§3–4:300segundos desde preview completado, ACK no amplía, clock_timestamp tras locks y antes del commit.","productExecution":"pending_I-02.05"},
+    {"id":"S15","assessment":"adequate_design","basis":"Contrato53 §4 sólo una petición distinta puede consumir consentimiento; ganador ligado a requestId/digest con efectos/auditoría/recibo en mismo commit.","productExecution":"pending_I-02.05"},
+    {"id":"S16","assessment":"adequate_design","basis":"Contrato53 §4 reconoce replay confirmado antes de consumo/caducidad; devuelve recibo sin repetir efectos, manteniendo autorización vigente.","productExecution":"pending_I-02.05"},
+    {"id":"S17","assessment":"adequate_design","basis":"Contrato53 §4 rollback global: fallo de SQL/auditoría/persistencia no confirma consumo ni efectos; éxito sólo después del commit.","productExecution":"pending_I-02.05"},
+    {"id":"S18","assessment":"adequate_design","basis":"Contrato53 §4 y contrato52 separan consulta de resultado con lectura de replay/cancelación con escritura; revocación impide nuevos efectos.","productExecution":"pending_I-02.05"},
+    {"id":"S19","assessment":"adequate_design_after_clarification","basis":"Suplemento v1 es observación actual append-only ligada al digest exacto y fence causal52 bajo locks; no sustituye historia remota faltante ni reescribe auditoría.","productExecution":"pending_I-02.05"},
+    {"id":"S20","assessment":"adequate_design","basis":"Contrato53 Completitud/§3 conserva lector estricto v1, rechaza evidencia incompleta, exige camino v2 explícito y prohíbe ignorar referencia inválida.","productExecution":"pending_I-02.05"},
+    {"id":"S21","assessment":"adequate_design","basis":"Contrato53 §3 conserva cuerpo cerrado operationId; referencia pública externa incluida en digest/journal v2; sesión/CSRF/credenciales quedan fuera del journal.","productExecution":"pending_I-02.05"},
+    {"id":"S22","assessment":"adequate_design","basis":"Contrato53 §4 issuerEpoch invalida issued tras reinicio/Restore incluso PID conservado; replay confirmado sigue con sus reglas y no vuelve a ejecutar.","productExecution":"pending_I-02.05"},
+    {"id":"S23","assessment":"adequate_design","basis":"Contrato53 §§1–2 conserva restricciones del equipo genérico y hardware fijo; retype revalida dependencias y falla íntegro si incompatible.","productExecution":"pending_I-02.05"},
+    {"id":"S24","assessment":"adequate_design","basis":"Contrato53 §§3–4 conserva puras v1; cambio cuenta/cliente/A→B→A invalida draft y callbacks viejos, preservando identidad de intención incierta según52.","productExecution":"pending_I-02.05"}
+  ]
+}

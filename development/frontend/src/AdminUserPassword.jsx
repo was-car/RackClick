@@ -9,24 +9,28 @@ export const passwordWords = {
 };
 export function AdminUserPassword({api,actor,userName,lang,onChanged,selectedUserId,onSelectionGuard}) {
  const w=passwordWords[lang], [data,setData]=useState(null),[pending,setPending]=useState(null),[ready,setReady]=useState(false),[busy,setBusy]=useState(false),[userId,setUserId]=useState(''),[ack,setAck]=useState(false),[error,setError]=useState(null),[status,setStatus]=useState(null),[password,setPassword]=useState(''),[newPassword,setNewPassword]=useState('');
- const locked=useRef(false),live=useRef(false);
+ const scopeRef=useRef({actor,api,live:false,locked:{current:false}});
+ if(scopeRef.current.actor!==actor||scopeRef.current.api!==api)scopeRef.current={actor,api,live:false,locked:{current:false}};
+ const scope=scopeRef.current,locked=scope.locked;
+ const sameScope=()=>scopeRef.current===scope&&scope.live,current=()=>sameScope()&&api.actorId===actor;
+ React.useLayoutEffect(()=>{setData(null);setPending(null);setReady(false);setBusy(false);setUserId('');setAck(false);setError(null);setStatus(null);setPassword('');setNewPassword('')},[actor,api]);
  useAdminSelectionGuard('password',onSelectionGuard,busy||!ready||!data||!!pending||!!newPassword||!!password||ack,locked);
  React.useLayoutEffect(()=>{if(selectedUserId===undefined||pending||busy||newPassword||password||ack||userId===selectedUserId)return;setUserId(selectedUserId);setAck(false);setError(null);setStatus(null)},[selectedUserId,pending,busy,newPassword,password,ack,userId]);
- async function load(){const d=await readUsers(api);if(live.current)setData(d)}
- useEffect(()=>{live.current=true;setReady(false);passwordJournal('read',actor).then(p=>{if(live.current){setPending(p);setPassword('');setNewPassword('');setReady(true)}return load()}).catch(e=>{if(live.current)setError(e)});return()=>{live.current=false}},[actor]);
+ async function load(){if(!current())return;const d=await readUsers(api);if(current())setData(d)}
+ useEffect(()=>{scope.live=true;setReady(false);passwordJournal('read',actor).then(p=>{if(!current())return;setPending(p);setPassword('');setNewPassword('');setReady(true);return load()}).catch(e=>{if(current())setError(e)});return()=>{scope.live=false}},[actor,api]);
  useEffect(()=>{if(!pending)return;const warn=e=>{e.preventDefault();e.returnValue=''};window.addEventListener('beforeunload',warn);return()=>window.removeEventListener('beforeunload',warn)},[pending]);
  const own=(pending||{userId}).userId===actor;
- async function confirmed(result,current){await passwordJournal('remove',actor,current);if(!live.current)return;setPending(null);setAck(false);setStatus(result.state==='cancelled'?'cancelled':'saved');await load();await onChanged()}
+ async function confirmed(result,draft){if(!current())return;await passwordJournal('remove',actor,draft);if(!current())return;setPending(null);setAck(false);setStatus(result.state==='cancelled'?'cancelled':'saved');await load();if(current())await onChanged()}
  async function run(action){
-  if(locked.current||!ready||(!pending&&(!data?.users.some(u=>u.id===userId)||action!=='save'))||(action==='save'&&own&&!ack))return;
+  if(!current()||locked.current||!ready||(!pending&&(!data?.users.some(u=>u.id===userId)||action!=='save'))||(action==='save'&&own&&!ack))return;
   if(action==='save'&&(newPassword.length<16||newPassword.length>1024)){setError({code:'password_length'});return;}
   const secret=newPassword;setNewPassword('');
   locked.current=true;setBusy(true);setError(null);setStatus(null);
-  const current=pending||{actorId:actor,requestId:crypto.randomUUID(),userId,revision:data.revision};
-  try{if(action==='save'){await passwordJournal('write',actor,current);if(live.current)setPending(current);await confirmed(await resetUserPassword(api,current,secret),current)}else{const result=action==='check'?await passwordStatus(api,current):await cancelPassword(api,current);if(result)await confirmed(result,current);else if(live.current)setStatus('unknown')}}catch(e){if(live.current){setError(e);if(e.code==='draft_storage_unavailable')setReady(false)}}finally{locked.current=false;if(live.current)setBusy(false)}
+  const draft=pending||{actorId:actor,requestId:crypto.randomUUID(),userId,revision:data.revision};
+  try{if(action==='save'){await passwordJournal('write',actor,draft);if(!current())return;setPending(draft);await confirmed(await resetUserPassword(api,draft,secret),draft)}else{const result=action==='check'?await passwordStatus(api,draft):await cancelPassword(api,draft);if(!current())return;if(result)await confirmed(result,draft);else setStatus('unknown')}}catch(e){if(current()){setError(e);if(e.code==='draft_storage_unavailable')setReady(false)}}finally{if(sameScope()){locked.current=false;setBusy(false)}}
  }
- async function refresh(){if(locked.current)return;locked.current=true;setBusy(true);setError(null);try{await load()}catch(e){setError(e)}finally{locked.current=false;setBusy(false)}}
- async function login(e){e.preventDefault();if(locked.current||!password)return;locked.current=true;setBusy(true);setError(null);try{const secret=password;setPassword('');setNewPassword('');const identity=await api.login(userName,secret);if(identity.user.id!==actor){try{await api.logout()}finally{api.actorId='';api.csrf=''}throw {code:'actor_changed'}}await load()}catch(e){setError(e)}finally{locked.current=false;setBusy(false)}}
+ async function refresh(){if(!current()||locked.current)return;locked.current=true;setBusy(true);setError(null);try{await load()}catch(e){if(current())setError(e)}finally{if(sameScope()){locked.current=false;setBusy(false)}}}
+ async function login(e){e.preventDefault();if(!sameScope()||locked.current||!password)return;locked.current=true;setBusy(true);setError(null);try{const secret=password;setPassword('');setNewPassword('');const identity=await api.login(userName,secret);if(!sameScope())return;if(identity.user.id!==actor){const rejectedActor=api.actorId,rejectedCsrf=api.csrf;try{await api.logout()}finally{if(sameScope()&&api.actorId===rejectedActor&&api.csrf===rejectedCsrf){api.actorId='';api.csrf=''}}throw {code:'actor_changed'}}if(current())await load()}catch(e){if(sameScope())setError(e)}finally{if(sameScope()){locked.current=false;setBusy(false)}}}
  const expired=error?.status===401||error?.code==='actor_changed',message=error&&(expired?w.expired:error.status===403?w.denied:(error.status===412||error.status===409)?w.conflict:error.code==='password_length'?w.password_length:error.code==='draft_storage_unavailable'?w.storage:w.error),disabled=busy||!!pending||!ready;
  return <section className="rc-admin-password rc-group-creation"><h3>{w.title}</h3><p>{w.help}</p><AdminSelectionTarget lang={lang} id={pending?.userId||userId} users={data?.users}/><button data-refresh-password onClick={refresh} disabled={busy}>{w.refresh}</button>{status&&<p role="status" data-password-result>{w[status]}</p>}{message&&<p role="alert" className="rc-error">{message}</p>}
  {pending&&<div className="ir-warning" data-pending-password><p>{w.pending}</p><p>{data?.users.find(u=>u.id===pending.userId)?.userName||pending.userId} · {pending.userId}</p><button data-check-password onClick={()=>run('check')} disabled={busy||!ready}>{w.check}</button><p>{w.cancelHelp}</p><button data-cancel-password onClick={()=>run('cancel')} disabled={busy||!ready}>{w.cancel}</button></div>}

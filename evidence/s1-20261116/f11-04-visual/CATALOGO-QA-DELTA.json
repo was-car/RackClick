@@ -1,0 +1,126 @@
+{
+  "casesBefore": 183,
+  "casesAfter": 186,
+  "modifiedStepsOnly": [
+    {
+      "id": "QA-181",
+      "before": [
+        "Caso reservado para una candidata que integre F-11.01. La edición20 instalada conserva el frontend anterior; no cambiar D ni usarla para dar por probado el relevo corregido. Hasta disponer de esa candidata, registrar No disponible.",
+        "En una instalación de pruebas autorizada, abrir la URL HTTPS propia. Introducir usuario y contraseña de la cuenta sintética. Si requiere MFA, comprobar que todavía no aparecen la navegación de clientes ni permisos de administración.",
+        "Para una cuenta pendiente, pulsar Iniciar configuración en el diálogo del segundo factor, añadir el autenticador y confirmar el TOTP. Antes de la confirmación no debe abrirse la aplicación. Un código incorrecto permite corregirlo sin repetir automáticamente el envío.",
+        "Cerrar sesión y volver a entrar: ahora debe pedir Verificar con el autenticador. Completarlo una vez y comprobar que se abre la misma cuenta identificada; no compartir contraseña, secreto o código con el revisor.",
+        "En otra cuenta sintética con códigos de recuperación preparados, elegir recuperación en el diálogo de verificación y canjear un código. Debe exigir configurar y confirmar un autenticador nuevo antes de abrir clientes; el canje solo no inicia una sesión API.",
+        "Cancelar un desafío y volver a iniciar sesión. Una respuesta tardía del intento anterior no debe abrir la aplicación ni sustituir la cuenta nueva. Cambiar el idioma del diálogo entre EN, DE y ES sin traducir nombres propios.",
+        "El relevo /me con otra sesión y las respuestas Session incompletas se verifican con el foco automático authentication-coordinator.test.mjs, no pegando tokens ni manipulando producción. Deben mostrar respuesta no válida y exigir reiniciar el acceso, sin envío automático de escrituras."
+      ],
+      "after": [
+        "Caso reservado para una candidata que integre F-11.01. La entrega20 conserva el frontend anterior; no cambiar D ni usarla para dar por probado el relevo corregido. Hasta disponer de esa candidata, registrar No disponible.",
+        "En una instalación de pruebas autorizada, abrir la URL HTTPS propia. Introducir usuario y contraseña de la cuenta sintética. Si requiere MFA, comprobar que todavía no aparecen la navegación de clientes ni permisos de administración.",
+        "Para una cuenta pendiente, pulsar «Configurar autenticador» en el diálogo del segundo factor, añadir el autenticador y confirmar el TOTP. Antes de la confirmación no debe abrirse la aplicación. Un código incorrecto permite corregirlo sin repetir automáticamente el envío.",
+        "Cerrar sesión y volver a entrar: ahora debe pedir «Verificar e iniciar sesión». Completarlo una vez y comprobar que se abre la misma cuenta identificada; no compartir contraseña, secreto o código con el revisor.",
+        "En otra cuenta sintética con códigos de recuperación preparados, pulsar «Perdí mi autenticador» en el diálogo de verificación y canjear un código. Debe exigir configurar y confirmar un autenticador nuevo antes de abrir clientes; el canje solo no inicia una sesión API.",
+        "Cancelar un desafío y volver a iniciar sesión. Una respuesta tardía del intento anterior no debe abrir la aplicación ni sustituir la cuenta nueva. Cambiar el idioma del diálogo entre EN, DE y ES sin traducir nombres propios.",
+        "El relevo /me con otra sesión y las respuestas Session incompletas se verifican con el foco automático authentication-coordinator.test.mjs, no pegando tokens ni manipulando producción. Deben mostrar respuesta no válida y exigir reiniciar el acceso, sin envío automático de escrituras."
+      ]
+    },
+    {
+      "id": "QA-182",
+      "before": [
+        "Usar una futura candidata que integre F-11.02 en un laboratorio autorizado. El frontend de edición20 y D conservada no incorporan esta entrada nueva. Hasta integrar/instalar esa candidata registrar No disponible; no alterar D.",
+        "Con una cuenta sintética administradora y MFA configurado, abrir Administración → Usuarios. Esperar que termine la carga inicial y que Crear usuario esté habilitado antes de introducir el nombre y la contraseña nuevos.",
+        "Preparar una solicitud de alta sin respuesta confirmada y una sesión caducada en el laboratorio. Esta preparación la hace el arnés automático o un técnico con el caso de sesiones; no cortar servicios ni usar datos reales. Consultar resultado original: ante401 debe aparecer Iniciar sesión con el nombre fijo del operador.",
+        "Introducir la contraseña del operador en el formulario de reautenticación, distinta del campo Contraseña del usuario nuevo. Completar el diálogo MFA. Mientras espera, no debe reenviar el alta ni permitir continuar con otra identidad.",
+        "Al terminar MFA con el mismo actor, comprobar nombre/intención originales, lista actual leída del servidor y campo de contraseña nueva vacío. Reautenticar no crea otro usuario. Consultar resultado original o reintentar sólo mediante la acción explícita correspondiente; si quedó incierto, no iniciar una segunda alta.",
+        "En Clientes, repetir con una preferencia pendiente y sesión caducada: Iniciar sesión → MFA → consulta original. Debe conservar el actor y no reenviar automáticamente la preferencia. Si se cancela una solicitud no enviada, confirmar expresamente el cuadro nativo.",
+        "Las entradas de contraseña/estado/sesiones, favoritos, plantillas privadas/configuración/compartidas y paletas mantienen sus formularios y requieren el mismo coordinador. Los negativos de otra identidad, cancelación y callback fuera de scope se reproducen con reauthentication-families.test.mjs; no manipular tokens ni cuentas de producción para prepararlos.",
+        "Comprobar los mensajes EN, DE y ES de la nueva entrada siguiendo los casos de idioma. No traducir nombres propios ni marcar como pasada una familia que sólo se haya observado en el arnés de callbacks."
+      ],
+      "after": [
+        "Usar una futura candidata que integre F-11.02 en un laboratorio autorizado. El frontend de edición20 y D conservada no incorporan esta entrada nueva. Hasta integrar/instalar esa candidata registrar No disponible; no alterar D.",
+        "Con una cuenta sintética administradora y MFA configurado, pulsar el botón lateral «Usuarios». Esperar que termine la carga inicial y que Crear usuario esté habilitado antes de introducir el nombre y la contraseña nuevos.",
+        "Preparar una solicitud de alta sin respuesta confirmada y una sesión caducada en el laboratorio. Esta preparación la hace el arnés automático o un técnico con el caso de sesiones; no cortar servicios ni usar datos reales. Consultar resultado original: ante401 debe aparecer Iniciar sesión con el nombre fijo del operador.",
+        "Introducir la contraseña del operador en el formulario de reautenticación, distinta del campo Contraseña del usuario nuevo. Completar el diálogo MFA. Mientras espera, no debe reenviar el alta ni permitir continuar con otra identidad.",
+        "Al terminar MFA con el mismo actor, comprobar nombre/intención originales, lista actual leída del servidor y campo de contraseña nueva vacío. Reautenticar no crea otro usuario. Consultar resultado original o reintentar sólo mediante la acción explícita correspondiente; si quedó incierto, no iniciar una segunda alta.",
+        "En Clientes, repetir con una preferencia pendiente y sesión caducada: «Iniciar sesión de nuevo» → MFA → «Consultar original». Debe conservar el actor y no reenviar automáticamente la preferencia. Si se cancela una solicitud no enviada, confirmar expresamente el cuadro nativo.",
+        "Las entradas de contraseña/estado/sesiones, favoritos, plantillas privadas/configuración/compartidas y paletas mantienen sus formularios y requieren el mismo coordinador. Los negativos de otra identidad, cancelación y callback fuera de scope se reproducen con reauthentication-families.test.mjs; no manipular tokens ni cuentas de producción para prepararlos.",
+        "Comprobar los mensajes EN, DE y ES de la nueva entrada siguiendo los casos de idioma. No traducir nombres propios ni marcar como pasada una familia que sólo se haya observado en el arnés de callbacks."
+      ]
+    },
+    {
+      "id": "QA-183",
+      "before": [
+        "Usar una futura candidata que integre F-11.03 en un laboratorio autorizado. D y el instalador20 conservados no incorporan estos cambios. Hasta integrar e instalar esa candidata registrar No disponible, sin alterar D.",
+        "En Administración → Usuarios, esperar que termine la lectura inicial. Nombre de usuario y Contraseña nuevos permanecen bloqueados mientras se restaura lista/diario. Después escribir un nombre sintético; debe permanecer en la vista. No crear cuentas reales para este caso.",
+        "En Clientes, usar Idioma o Tema. El técnico prepara con el arnés browser-auth-recovery-context.mjs una respuesta perdida después del commit. No cortar servicios ni red de producción. Conservar la solicitud pendiente; no repetir por intuición.",
+        "Recargar la página: reaparece la intención con el mismo valor. No debe enviarse otro POST automáticamente. Abrir otra sesión de navegador independiente con el mismo usuario/MFA: debe ver el valor confirmado y puede cambiar otra preferencia.",
+        "Volver a la primera sesión y pulsar Consultar resultado original. Recupera el recibo histórico y relee la revisión actual, sin reescribir la petición ni duplicarla.",
+        "Con otra intención pendiente preparada antes del commit en el laboratorio, cerrar sesión y entrar como otro usuario en ese perfil. No aparece ni se puede ejecutar el diario del dueño anterior. Volver al usuario original y completar MFA: reaparece su intención.",
+        "Pulsar Consultar resultado original. Si dice no registrado, sigue pendiente; eso no confirma cancelación. Sólo al pulsar Reintentar original se envía la misma solicitud. Otra sesión debe ver el valor persistido.",
+        "Los cambios A→B→A/unmount/API durante esperas de journal/reauth/recibos se prueban con los arneses automáticos asignados. No manipular tokens ni secretos para simularlos. Al cerrar/cancelar expresamente un borrador no enviado puede descartarse; contraseñas/TOTP/blueprints no se guardan en el diario.",
+        "Conservar/exportar las observaciones de QA de Wascar. Los mensajes y el aspecto EN/DE/ES se contrastan en42/F11.04; este caso planned no acredita adopción instalada ni todos los journals mediante GUI."
+      ],
+      "after": [
+        "Usar una futura candidata que integre F-11.03 en un laboratorio autorizado. D y el instalador20 conservados no incorporan estos cambios. Hasta integrar e instalar esa candidata registrar No disponible, sin alterar D.",
+        "Tras pulsar el botón lateral «Usuarios», esperar que termine la lectura inicial. Nombre de usuario y Contraseña nuevos permanecen bloqueados mientras se restaura lista/diario. Después escribir un nombre sintético; debe permanecer en la vista. No crear cuentas reales para este caso.",
+        "En Clientes, usar Idioma o Tema. El técnico prepara con el arnés browser-auth-recovery-context.mjs una respuesta perdida después del commit. No cortar servicios ni red de producción. Conservar la solicitud pendiente; no repetir por intuición.",
+        "Recargar la página: reaparece la intención con el mismo valor. No debe enviarse otro POST automáticamente. Abrir otra sesión de navegador independiente con el mismo usuario/MFA: debe ver el valor confirmado y puede cambiar otra preferencia.",
+        "Volver a la primera sesión y pulsar «Consultar original». Recupera el recibo histórico y relee la revisión actual, sin reescribir la petición ni duplicarla.",
+        "Con otra intención pendiente preparada antes del commit en el laboratorio, cerrar sesión y entrar como otro usuario en ese perfil. No aparece ni se puede ejecutar el diario del dueño anterior. Volver al usuario original y completar MFA: reaparece su intención.",
+        "Pulsar «Consultar original». Si dice no registrado, sigue pendiente; eso no confirma cancelación. Sólo al pulsar Reintentar original se envía la misma solicitud. Otra sesión debe ver el valor persistido.",
+        "Los cambios A→B→A/unmount/API durante esperas de journal/reauth/recibos se prueban con los arneses automáticos asignados. No manipular tokens ni secretos para simularlos. Al cerrar/cancelar expresamente un borrador no enviado puede descartarse; contraseñas/TOTP/blueprints no se guardan en el diario.",
+        "Conservar/exportar las observaciones de QA de Wascar. Los mensajes y el aspecto EN/DE/ES se contrastan en42/F11.04; este caso planned no acredita adopción instalada ni todos los journals mediante GUI."
+      ]
+    }
+  ],
+  "added": [
+    {
+      "id": "QA-184",
+      "module": "Autenticación MFA",
+      "title": "Acceso y segundo factor en EN/DE/ES con teclado",
+      "feature": "planned",
+      "steps": [
+        "Caso reservado para la futura candidata que integre F11.01–.04. No está disponible por tener fuentes locales. D y el paquete20 se conservan; no usar este caso para afirmar que fueron actualizados.",
+        "En la URL de laboratorio autorizada, antes de iniciar sesión usar el selector superior Idioma / Language / Sprache y elegir English, Deutsch y Español. Comprobar etiquetas de usuario, contraseña y botón de acceso en cada idioma.",
+        "Entrar con una cuenta sintética pendiente de enrolamiento. Todavía no debe aparecer Clientes. En el selector del diálogo cambiar entre los tres idiomas; en español pulsar Configurar autenticador. La clave/QR sólo se maneja en privado, sin capturas ni notas.",
+        "Comprobar el campo Código de autenticación de seis dígitos y Confirmar autenticador e iniciar sesión. Confirmar un TOTP actual una vez. No reutilizar códigos aceptados. Tras entrar, Idioma cambia textos y conserva literalmente el nombre de usuario y Systemhaus.",
+        "Cerrar sesión y volver a entrar. En el diálogo Verifica tu inicio de sesión, recorrer EN/DE/ES: Verificar e iniciar sesión y Perdí mi autenticador. Esta última opción muestra Código de recuperación y Recuperar y configurar un autenticador nuevo; Usar código del autenticador vuelve al TOTP. No canjear un código real para una prueba meramente visual.",
+        "Usar Tab y Mayús+Tab dentro del diálogo y comprobar el foco visible. Escape no debe saltarse MFA ni abrir Clientes. Verificar que las acciones siguen accesibles a 1280px y en ventanas estrechas de320,360y390px; se permite scroll vertical del diálogo.",
+        "La recuperación real por código, nuevo enrolamiento y consumo se comprueba con QA-181 y el recorrido separado del paso39; no acreditarla por observar botones. No fotografiar QR, clave, contraseñas o códigos."
+      ],
+      "expected": "Mensajes y controles localizados, foco dentro del diálogo y sin desbordamiento horizontal de las pantallas de acceso contrastadas. Nombres propios sin traducción. Sin acceso por cambiar idioma, cancelar o escoger recuperación."
+    },
+    {
+      "id": "QA-185",
+      "module": "Autenticación MFA",
+      "title": "Ubicar las trece entradas de reautenticación",
+      "feature": "planned",
+      "steps": [
+        "Usar una futura candidata integrada con F11.01–.04 y cuentas sintéticas del ámbito apropiado. Mantener No disponible hasta que exista instalación identificada. Consultar docs/QA-F11-REAUTENTICACION-EN-DE-ES.md para rutas y etiquetas de las13entradas.",
+        "Fundamento: en Clientes pulsar Crear cliente, o en la barra lateral el nombre del Systemhaus. Inventario: abrir la tarjeta de un cliente y su rack; abrir la operación de edición o el aviso Recuperar operación pendiente. Preparar caducidad sólo con el técnico/arnés de laboratorio.",
+        "Usuarios: pulsar el botón lateral Usuarios; usar Secciones de administración y Crear cuenta, Restablecer contraseña, Activación de cuentas o Sesiones. Tras401, introducir contraseña del operador en su formulario, distinta de la contraseña nueva del usuario.",
+        "En un cliente, usar la barra de herramientas: Catálogo RC9 → Mis favoritos; Mis plantillas privadas → Crear configuración nueva; o Plantillas compartidas. Tras401, el formulario local dice Contraseña y Entrar como el usuario original.",
+        "En la cabecera Clientes: Idioma/Tema para preferencias; Paleta → Tipos de puerto o Parejas de categorías. Tras401 aparecen Contraseña e Iniciar sesión de nuevo. No confundir con el panel de métodos MFA.",
+        "Completar el diálogo MFA antes de continuar. El actor debe ser el original, sin cambio automático de UUID/body/revisión ni reenvío automático. Consultar o reintentar explícitamente desde la misma familia. Usar los casos181–183 para el comportamiento y las precondiciones.",
+        "Comprobar la ruta y los textos EN/DE/ES según el catálogo. Marcar sólo las familias realmente recorridas; una prueba de callbacks o de una preferencia no prueba las13interfaces montadas."
+      ],
+      "expected": "Cada entrada tiene ubicación, actor fijo, contraseña de operador separada, MFA común y recuperación explícita. La guía distingue las familias y las capacidades necesarias sin inventar menús o declarar instalación disponible."
+    },
+    {
+      "id": "QA-186",
+      "module": "Guía de QA",
+      "title": "Conservar observaciones al actualizar la guía de autenticación",
+      "feature": "planned",
+      "steps": [
+        "Antes de sustituir una guía, abrir GUIA-QA-WASCAR.html y pulsar Guardar copia de mis resultados. Conservar ese JSON privado; no incluir contraseñas ni códigos en observaciones. Este caso no habilita automáticamente los nuevos recorridos de producto.",
+        "Abrir la guía regenerada en el mismo perfil: deben seguir las observaciones anteriores. Los casos181–183 corregidos pueden avisar El caso o versión cambió; conservar notas y volver a probar. No se debe borrar ni marcar Pass por la actualización.",
+        "Comprobar que los casos F11 todavía planned muestran NO DISPONIBLE · pendiente. Usar Bloqueado si no existe candidata integrada; la disponibilidad de otros módulos no habilita estos casos.",
+        "Pulsar Recuperar copia y seleccionar el JSON propio. Leer y confirmar la importación: reemplaza sólo los casos incluidos y conserva los demás, también casos retirados para exportaciones futuras.",
+        "Para ensayar un archivo inválido usar únicamente una copia de datos sintéticos en un perfil de pruebas, nunca editar el original de Wascar. Un rechazo debe conservar todas las notas actuales. Volver a exportar y comprobar la copia."
+      ],
+      "expected": "No se sobrescriben resultados/observaciones por regenerar HTML o cambiar el texto de un caso. Exportación/importación explícitas; casos no integrados siguen no disponibles y las notas de versiones anteriores se conservan."
+    }
+  ],
+  "allOtherCasesUnchanged": true,
+  "observationStorageAccessed": false,
+  "guideGeneratorChanged": false
+}

@@ -1,0 +1,65 @@
+{
+  "local": [
+    {
+      "path": "development/server/src/RackClick.Server/MfaAccountManagement.cs",
+      "sha256": "0309a10a7ce310b5fd8add098f44bc679ed315f9f9cc7f05c8b8c55de9b45363"
+    },
+    {
+      "path": "development/server/src/RackClick.Server/MfaAccountEndpoints.cs",
+      "sha256": "12ced121733cdb613e684477a442bbdcebf3f894eb76caf434b82ee6d0df225f"
+    },
+    {
+      "path": "development/server/src/RackClick.Server/PostgresStore.cs",
+      "sha256": "238d09e683f3aec99213a3cd4639a48b84f05513670f651d07a7c3abac970d7a"
+    },
+    {
+      "path": "development/server/src/RackClick.Server/PostgresStore.Authentication.cs",
+      "sha256": "ab148d80144c3b0ba672e2a8ae80764de9a8a65cf84d4774d8305b8eafc683ab"
+    },
+    {
+      "path": "development/server/src/RackClick.Server/AdminGrantWrites.cs",
+      "sha256": "2d83ecb92e676c9545094a8d45001243dc230c1c9ab8c6157390d894c5e2a97b"
+    },
+    {
+      "path": "development/server/src/RackClick.Server/AdminGroupMembers.cs",
+      "sha256": "f8ea9b29b411cb24ca55f35c5e0670510a5a04680ed0e8286bb79bf067cb52c9"
+    },
+    {
+      "path": "development/server/src/RackClick.Server/MfaGraceEnforcement.cs",
+      "sha256": "acac645d660f0c5c2e051fbc206b5a123f9d37dc0fe57a070ba4867ed66a852c"
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/MfaAdministrationConcurrencyTests.cs",
+      "sha256": "a202195a1d70e7602f96cfd67876ad06e438e840cc02b5178071c0ef86cd15f2"
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/MfaAccountManagementTests.cs",
+      "sha256": "f00a7b1f6d25cb5c621824a7139730a1de0e56fd34f9b3a48b08dbeb10396a65"
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/MfaAdministrationClosureTests.cs",
+      "sha256": "160ee43b89f0fc1606cc1c12be7480448ee1dcba00841468452bf5444bb643c7"
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/MfaGraceEnforcementTests.cs",
+      "sha256": "702b6b88d2d2c5ac088eae77ad3b9fd28b844a0f3c2558bee03585d4310d780f"
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/MfaDashboardHttpTests.cs",
+      "sha256": "27f827ccae77b34868103a90a632a92b4082b81e8b7a10746a4432e0044f2f91"
+    }
+  ],
+  "official": [
+    {
+      "url": "https://www.postgresql.org/docs/17/explicit-locking.html",
+      "consulted": "2026-11-12",
+      "use": "Bloqueos de fila/advisory y duración transaccional."
+    },
+    {
+      "url": "https://www.postgresql.org/docs/17/monitoring-stats.html",
+      "consulted": "2026-11-12",
+      "use": "Observación de esperas por aplicación en pg_stat_activity, con consulta nueva por muestreo."
+    }
+  ],
+  "decision": "Reutilizar PostgresStore/Npgsql y laboratorio existente, sin dependencias ni cambios de producto."
+}

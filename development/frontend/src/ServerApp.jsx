@@ -19,7 +19,7 @@ function MfaDialog({ pending, lang, onComplete, onCancel }) {
  const dialog = useRef(null);
  const [dialogLang, setDialogLang] = useState(lang);
  useEffect(() => { dialog.current?.showModal(); }, []);
- return <dialog ref={dialog} lang={dialogLang} className="ir-dialog rc-mfa-dialog" aria-labelledby={'rc-mfa-title-' + pending.challenge.generation} onCancel={event => event.preventDefault()}><div className="rc-settings"><Language lang={dialogLang} onLanguage={setDialogLang}/></div><MfaChallengeForm api={api} challenge={pending.challenge} lang={dialogLang} onComplete={onComplete} onCancel={onCancel}/></dialog>;
+ return <dialog ref={dialog} lang={dialogLang} className="ir-dialog rc-mfa-dialog" aria-labelledby={'rc-mfa-title-' + pending.challenge.generation} onCancel={event => event.preventDefault()} onClose={() => onCancel(pending)}><div className="rc-settings"><Language lang={dialogLang} onLanguage={setDialogLang}/></div><MfaChallengeForm api={api} challenge={pending.challenge} lang={dialogLang} onComplete={onComplete} onCancel={() => onCancel(pending)}/></dialog>;
 }
 function Language({ lang, onLanguage, disabled }) {
  return <select aria-label={words[lang].language} disabled={disabled} value={lang} onChange={e => onLanguage(e.target.value)}><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option></select>;
@@ -54,34 +54,41 @@ function errorText(error, w) {
 function NameDialog({ draft, setDraft, onClose, onCommitted, reload, lang, onPendingChange }) {
  const w = words[lang], iw = inventoryWords[lang], [busy, setBusy] = useState(false), [error, setError] = useState(null), [operation, setOperation] = useState(draft.operation || null), [conflict, setConflict] = useState(false), [unconfirmed, setUnconfirmed] = useState(!!draft.operation), [reauthPassword, setReauthPassword] = useState('');
  const dialog = useRef(null), input = useRef(null);
- useEffect(() => { dialog.current.showModal(); input.current.focus(); return () => { dialog.current?.close(); }; }, []);
+ const context=draft.actorId+':'+draft.kind+':'+(draft.id||''),scopeRef=useRef({context,live:false});
+ if(scopeRef.current.context!==context)scopeRef.current={context,live:false};
+ const scope=scopeRef.current,sameScope=()=>scopeRef.current===scope&&scope.live,inContext=()=>sameScope()&&api.actorId===draft.actorId;
+ useEffect(() => { scope.live=true;const element=dialog.current,opener=globalThis.document?.activeElement;setBusy(false);setError(null);setOperation(draft.operation||null);setUnconfirmed(!!draft.operation);setConflict(false);setReauthPassword('');element.showModal(); input.current.focus(); return () => { scope.live=false;element.close();if(opener?.isConnected)opener.focus(); }; }, [scope]);
  useEffect(() => { const protect = e => { e.preventDefault(); e.returnValue = ''; }; window.addEventListener('beforeunload', protect); return () => window.removeEventListener('beforeunload', protect); }, []);
  async function submit(event) {
-  event.preventDefault(); if (busy || conflict) return;
+  event.preventDefault(); if (!sameScope() || busy || conflict) return;
   if ((error?.status === 401 || error?.code === 'actor_changed') && reauthPassword) { await reauthenticate(); return; }
+  if(!inContext()){setError(new ApiError(409,'actor_changed'));return;}
   setBusy(true); setError(null);
   const current = operation || api.prepare(draft.kind, draft.name, draft.revision, draft.id, draft.actorId);
   let confirmed = false;
   try {
-   if (!operation) { await pendingJournal.put(pendingRecord(current, draft.kind, draft.name)); setOperation(current); await onPendingChange(); }
-   const result = await api.execute(current); confirmed = true;
+   if (!operation) { await pendingJournal.put(pendingRecord(current, draft.kind, draft.name));if(!inContext())return;setOperation(current);await onPendingChange();if(!inContext())return; }
+   const result = await api.execute(current);if(!inContext())return;confirmed = true;
    try { await pendingJournal.remove(current.requestId, current.actorId); } catch {}
-   await onPendingChange(); onCommitted(result, draft.kind);
+   if(!inContext())return;await onPendingChange();if(!inContext())return;onCommitted(result, draft.kind);
   }
-  catch (e) { if (confirmed) { onClose(); return; } setError(e); const pending = mutationRemainsUnconfirmed(unconfirmed, e); setUnconfirmed(pending); if (!pending) { try { await pendingJournal.remove(current.requestId, current.actorId); } catch {} setOperation(null); await onPendingChange(); } if (e.status === 412 && !pending) setConflict(true); }
-  finally { setBusy(false); }
+  catch (e) { if(!inContext())return;if (confirmed) { onClose(); return; } setError(e); const pending = mutationRemainsUnconfirmed(unconfirmed, e); setUnconfirmed(pending); if (!pending) { try { await pendingJournal.remove(current.requestId, current.actorId); } catch {}if(!inContext())return;setOperation(null);await onPendingChange();if(!inContext())return; } if (e.status === 412 && !pending) setConflict(true); }
+  finally { if(sameScope())setBusy(false); }
  }
  async function reauthenticate() {
+  if(!sameScope()||busy)return;
   setBusy(true);
-  try { const identity = await api.login(draft.userName, reauthPassword); setReauthPassword(''); if (identity.user.id !== draft.actorId) { try { await api.logout(); } catch {} finally { api.csrf = ''; api.actorId = ''; } throw { status: 409, code: 'actor_changed' }; } setError(null); }
-  catch (e) { setError(e.status === 401 ? { ...e, code: 'credentials_invalid' } : e); }
-  finally { setBusy(false); }
+  const secret=reauthPassword;setReauthPassword('');
+  try { const identity = await api.login(draft.userName, secret);if(!sameScope())return;if (identity.user.id !== draft.actorId) { const rejectedActor=api.actorId,rejectedCsrf=api.csrf;try { await api.logout(); } catch {}if(!sameScope()||((api.actorId||api.csrf)&&(api.actorId!==rejectedActor||api.csrf!==rejectedCsrf)))return;api.csrf = ''; api.actorId = '';throw { status: 409, code: 'actor_changed' }; }if(inContext())setError(null); }
+  catch (e) { if(sameScope())setError(e.status === 401 ? { ...e, code: 'credentials_invalid' } : e); }
+  finally { if(sameScope())setBusy(false); }
  }
  async function rebase() {
+  if(!inContext()||busy)return;
   setBusy(true);
-  try { const snapshot = await reload(); const value = draft.kind === 'customer' ? snapshot.customers.find(c => c.id === draft.id) : snapshot.house; if (!value) throw { status: 403 }; setDraft({ ...draft, revision: value.revision, currentName: draft.kind === 'create' ? '' : value.name }); setConflict(false); setError(null); setOperation(null); }
-  catch (e) { setError(e); }
-  finally { setBusy(false); }
+  try { const snapshot = await reload();if(!inContext())return;const value = draft.kind === 'customer' ? snapshot.customers.find(c => c.id === draft.id) : snapshot.house; if (!value) throw { status: 403 }; setDraft({ ...draft, revision: value.revision, currentName: draft.kind === 'create' ? '' : value.name }); setConflict(false); setError(null); setOperation(null); }
+  catch (e) { if(inContext())setError(e); }
+  finally { if(sameScope())setBusy(false); }
  }
  const locked = busy || !!operation;
  return <dialog ref={dialog} className="ir-dialog" aria-labelledby="name-title" onCancel={e => { e.preventDefault(); if (!busy) onClose(); }}><form className="rc-form" onSubmit={submit}><div className="rc-dialog-title"><h2 id="name-title">{draft.kind === 'house' ? w.house : draft.kind === 'create' ? w.create : w.rename}</h2></div>{draft.currentName && <p>{w.current}: {draft.currentName}</p>}<label>{w.name}<input ref={input} name="name" required autoComplete="off" value={draft.name} disabled={locked} onChange={e => { setDraft({ ...draft, name: e.target.value }); setError(null); }}/></label><small className="rc-muted">{operation ? iw.pendingHelp : w.draft}</small>{error && <div role="alert" className="rc-error">{errorText(error, w)}</div>}{unconfirmed && !error?.uncertain && <p>{w.offline}</p>}{(error?.status === 401 || error?.code === 'actor_changed') && <div className="rc-form"><p>{w.identity}: {draft.userName}</p><label>{w.password}<input type="password" autoComplete="current-password" value={reauthPassword} onChange={e => setReauthPassword(e.target.value)}/></label><button type="button" onClick={reauthenticate} disabled={busy || !reauthPassword}>{w.signIn}</button></div>}<footer>{conflict && <button type="button" onClick={rebase} disabled={busy}>{w.reload}</button>}<button type="button" onClick={onClose} disabled={busy}>{operation ? iw.close : w.cancel}</button><button type="submit" disabled={busy || conflict || !draft.name.trim()}>{busy ? w.saving : operation ? w.retry : w.save}</button></footer></form></dialog>;
@@ -116,35 +123,38 @@ function ServerApp() {
   if (!pending || pending !== mfaPending) return;
   mfaPendingRef.current = null; setMfaPending(null); pending.resolve(identity);
  }
- function cancelMfa() {
+ function cancelMfa(expected = mfaPendingRef.current) {
   const pending = mfaPendingRef.current;
+  if (!pending || pending !== expected) return;
   mfaPendingRef.current = null; setMfaPending(null); api.cancelAuthentication();
   pending?.reject(new ApiError(401, 'mfa_cancelled')); forget(); setError(null);
  }
- function forget() { setPaletteOpen(false); setAdminPage(null); authEpoch.current++; setSession(null); setHouse(null); setCustomers([]); setActiveId(null); setDraft(null); setFoundationPending([]); setJournalReady(false); api.csrf = ''; api.actorId = ''; }
+ function forget() { api.cancelAuthentication();setAuthClosing(false);setLoading(false);setPaletteOpen(false); setAdminPage(null); authEpoch.current++; setSession(null); setHouse(null); setCustomers([]); setActiveId(null); setDraft(null); setFoundationPending([]); setJournalReady(false); }
+ function acceptIdentity(identity,expectedActor) { if(expectedActor&&identity.user.id!==expectedActor){const error=new ApiError(409,'actor_changed');forget();setError(error);throw error;} }
  async function refreshJournal(actorId = session?.user.id) {
   const epoch = authEpoch.current;
-  try { const items = await pendingJournal.list(actorId); if (epoch === authEpoch.current) { setFoundationPending(items.filter(item => !item.customerId)); setJournalReady(true); } }
-  catch (e) { if (epoch === authEpoch.current) { setJournalReady(false); setError(e); } }
+   try { const items = await pendingJournal.list(actorId); if (epoch === authEpoch.current && api.actorId===actorId) { setFoundationPending(items.filter(item => !item.customerId)); setJournalReady(true); } }
+   catch (e) { if (epoch === authEpoch.current && api.actorId===actorId) { setJournalReady(false); setError(e); } }
  }
  async function reload() {
-  const epoch = authEpoch.current;
+   const epoch = authEpoch.current,expectedActor=session?.user.id;
   const identity = await api.me();
+   if(epoch!==authEpoch.current)throw new ApiError(409,'authentication_changed');acceptIdentity(identity,expectedActor);
   const [nextHouse, nextCustomers] = await Promise.all([allows(identity, 'systemhaus.read') ? api.house() : Promise.resolve(null), api.customers()]);
   if (epoch === authEpoch.current) { setSession(identity); setHouse(nextHouse); setCustomers(nextCustomers); setActiveId(id => nextCustomers.some(c => c.id === id) ? id : null); await refreshJournal(identity.user.id); }
   return { house: nextHouse, customers: nextCustomers };
  }
- async function refresh() { setLoading(true); setError(null); try { await reload(); setStatus('loaded'); } catch (e) { setError(e); if (e.status === 401) forget(); } finally { setLoading(false); } }
+ async function refresh() { const epoch=authEpoch.current;setLoading(true); setError(null); try { await reload();if(epoch===authEpoch.current)setStatus('loaded'); } catch (e) { if(epoch===authEpoch.current){setError(e); if (e.status === 401) forget();} } finally { if(epoch===authEpoch.current)setLoading(false); } }
  useEffect(() => { refresh(); }, []);
  async function login(e) {
-  e.preventDefault(); setLoading(true); setError(null);
+   e.preventDefault();const epoch=++authEpoch.current;setLoading(true); setError(null);
   const enteredPassword = password; setPassword('');
-  try { await api.login(username, enteredPassword); await reload(); setStatus('loaded'); }
-  catch (e) { if (e.code !== 'mfa_cancelled' && e.code !== 'authentication_changed') setError(e.status === 401 ? { ...e, code: 'credentials_invalid' } : e); }
-  finally { setLoading(false); }
+   try { await api.login(username, enteredPassword);if(epoch!==authEpoch.current)return;await reload();if(epoch===authEpoch.current)setStatus('loaded'); }
+   catch (e) { if (epoch===authEpoch.current && e.code !== 'mfa_cancelled' && e.code !== 'authentication_changed') setError(e.status === 401 ? { ...e, code: 'credentials_invalid' } : e); }
+   finally { if(epoch===authEpoch.current)setLoading(false); }
  }
  function reauthenticateMfa() { const name=session?.user.userName||''; api.cancelAuthentication(); forget(); setUsername(name); setPassword(''); setError(null); setLoading(false); }
- async function logout() { authEpoch.current++; setAuthClosing(true); setLoading(true); setError(null); try { await api.logout(); forget(); } catch (e) { if (e.status === 401) forget(); else setError(e); } finally { setAuthClosing(false); setLoading(false); } }
+ async function logout() { const epoch=++authEpoch.current;setAuthClosing(true); setLoading(true); setError(null); try { await api.logout();if(epoch===authEpoch.current)forget(); } catch (e) { if(epoch===authEpoch.current){if (e.status === 401) forget(); else setError(e);} } finally { if(epoch===authEpoch.current){setAuthClosing(false);setLoading(false);} } }
  const inventoryDataEpoch = authEpoch.current;
  async function inventoryChanged(result) {
   const expectedActor = session?.user.id;
@@ -166,7 +176,7 @@ function ServerApp() {
   setDraft(null); setStatus('saved'); setError(null);
   // Refresh effective permissions after creation; a later read failure cannot erase the confirmed result.
   const epoch = authEpoch.current;
-  api.me().then(identity => { if (epoch === authEpoch.current) setSession(identity); }).catch(e => { if (epoch !== authEpoch.current) return; if (e.status === 401) forget(); else setError(e); });
+   const expectedActor=session?.user.id;api.me().then(identity => { if (epoch === authEpoch.current){acceptIdentity(identity,expectedActor);setSession(identity);} }).catch(e => { if (epoch !== authEpoch.current) return; if (e.status === 401) forget(); else setError(e); });
  }
  const actor = { actorId: session?.user.id, userName: session?.user.userName };
  const openHouse = () => setDraft({ ...actor, kind: 'house', name: house.name, currentName: house.name, revision: house.revision });

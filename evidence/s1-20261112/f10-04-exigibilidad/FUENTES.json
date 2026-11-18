@@ -1,0 +1,72 @@
+{
+  "date": "2026-11-12",
+  "local": [
+    {
+      "path": "development/server/src/RackClick.Server/MfaGraceEnforcement.cs",
+      "sha256": "acac645d660f0c5c2e051fbc206b5a123f9d37dc0fe57a070ba4867ed66a852c"
+    },
+    {
+      "path": "development/server/src/RackClick.Server/PostgresStore.cs",
+      "sha256": "238d09e683f3aec99213a3cd4639a48b84f05513670f651d07a7c3abac970d7a"
+    },
+    {
+      "path": "development/server/src/RackClick.Server/PostgresStore.Authentication.cs",
+      "sha256": "ab148d80144c3b0ba672e2a8ae80764de9a8a65cf84d4774d8305b8eafc683ab"
+    },
+    {
+      "path": "development/server/src/RackClick.Server/Program.cs",
+      "sha256": "4942bf5457ceedefff82b25adceb2bdf628a6f0bbb4d2cd637724a4273c35aeb"
+    },
+    {
+      "path": "development/server/src/RackClick.Server/MfaAccountManagement.cs",
+      "sha256": "0309a10a7ce310b5fd8add098f44bc679ed315f9f9cc7f05c8b8c55de9b45363"
+    },
+    {
+      "path": "development/server/src/RackClick.Server/MfaStore.cs",
+      "sha256": "7fdc78964f9d95d29ebeca09d98b100a2aae28680a72ee493f1ee5bc124b736a"
+    },
+    {
+      "path": "development/server/src/RackClick.Server/MfaStore.Enrollment.cs",
+      "sha256": "0333e5c96daf53b9fc5dae5f9765f7d33b9fe1a45c8a484be2ac36ea128d9727"
+    },
+    {
+      "path": "development/server/src/RackClick.Server/MfaStore.Recovery.cs",
+      "sha256": "4838087285a07629396ee42f767a091e6068055bf9cdf1a3b23db00d33a688f2"
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/MfaGraceAccessBoundaryTests.cs",
+      "sha256": "b336a3cf528de1a7ba87c47957433f266956b24bbb460ec1d761c531ea91b95f"
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/MfaGraceEnforcementTests.cs",
+      "sha256": "702b6b88d2d2c5ac088eae77ad3b9fd28b844a0f3c2558bee03585d4310d780f"
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/MfaAccountManagementTests.cs",
+      "sha256": "f00a7b1f6d25cb5c621824a7139730a1de0e56fd34f9b3a48b08dbeb10396a65"
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/MfaGraceTransitionTests.cs",
+      "sha256": "5a11b84a54f7a949e71c7a11a40d4191ac2ad9855c36229e7c767267cb4b4c7a"
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/MfaRestrictedRecoveryHttpTests.cs",
+      "sha256": "51e1bcaf6a03b06560b245c1344f0aea4ab079150896f40288c4767d848b6594"
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/MfaLastAdministratorRecoveryTests.cs",
+      "sha256": "cbf89d394abac2427cd7df5fdfb8de4950f0e67bf5ca1e32ae901d003b022c6f"
+    }
+  ],
+  "official": [
+    {
+      "url": "https://www.postgresql.org/docs/17/functions-datetime.html",
+      "use": "Reloj de base para vencimiento y cálculo TOTP; investigación vigente reutilizada del paso36."
+    },
+    {
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html",
+      "use": "Separar autenticación completa, desafíos y recuperación; no sustituye política45/exención confirmada."
+    }
+  ],
+  "decision": "Reutilizar middleware y almacenes MFA actuales. Añadir sólo cobertura de rutas y roles; sin dependencias ni cambios productivos."
+}

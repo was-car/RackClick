@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "candidateId": "i01-05-f12-48-01",
+  "references": [
+    {
+      "path": "evidence/s1-20261025/c2-gui-grupos-codex/CIERRE.md",
+      "sha256": "f17ade90c67e2467f6cfbe2464d6d86622878e7f1a87ff8a6b906ed8b2a93ad8",
+      "scope": "Referencia funcional antigua; DLL5eb/frontend33cf, no nueva ejecución actual"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-permission-codex/REVISION-I0103.md",
+      "sha256": "6517e8b1124cb928cd250b8c1b3a2eec683c4e9a5b75641769709ea343aad14b",
+      "scope": "Cobertura histórica de I01.03, no ejecutada de nuevo"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-01-candidata/EJECUCIONES.json",
+      "sha256": "9e173b3609744024f52dc61ff81c3336a3b9ab58450dbfae7d5b19818bd6ebbe",
+      "scope": "Aplicación/operadores/runtime/Stage coordinados por hashes"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-01-candidata/review/STAGING.json",
+      "sha256": "3a91eeda3dcff8549d965db2d1d885a94b7e8d9c7cddfac1026245f764045bc4",
+      "scope": "Staging exacto y rechazo de recibo externo alterado; no instalación"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-02-http/VERIFICACION-CIERRE.json",
+      "sha256": "7346be80f2779bf60b88f6fd29a2ec7f7b6a78e8084c787b159f3a9b180b9951",
+      "scope": "Matriz MFA final55,52HTTP+3auxiliares por mismos bytes"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-03-https/EJECUCION-NATIVA.json",
+      "sha256": "6a06eb1e727e2d260be3ebbfa5f39f3cff30f266a89bdd643581674386b3a03a",
+      "scope": "MFA normal/cuenta estándar/cadenaSCM/KestrelTLS de la candidata final,3recorridos/16bloques con observaciónexit1"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-03-https/PRESERVACION.json",
+      "sha256": "903bb9dd255d1cfb884c05462e86bda4405218791875a2cf346f556b43d6c47b",
+      "scope": "Parada y preservación final de servicios propios/anteriores, histórico46"
+    },
+    {
+      "path": "evidence/s1-20261117/f12-04-rutas/RUNTIME-RESULTADO.json",
+      "sha256": "a55e8bc0b26bdc80fc01aaa38c063d6b540caf7c917cd8685f3ee22e7558426b",
+      "scope": "Generador SQLproductivo,53relaciones/9protegidas/11denegaciones42501"
+    },
+    {
+      "path": "evidence/s1-20261117/f12-05-guiones/VERIFICACION-CIERRE.json",
+      "sha256": "4ff10cb99601a05259f01d121cbdb3af4e5b4b604242088b5153a5ee8dbcc758",
+      "scope": "Estado actual de revisión F12, sin habilitación QA ni nueva instalación"
+    }
+  ],
+  "sameFrozenApplication": true,
+  "operators26MatchCurrentSources": true,
+  "reusedNativeMfaProviderAndScm": true,
+  "reusedRuntimeStage": true,
+  "newWindowsInstaller": false,
+  "newWindowsInstallation": false,
+  "newGroupRunsMfaProviderEnabled": false,
+  "newGroupRunsTls": false,
+  "observations46": {
+    "harnessExitCode": 1,
+    "currentUserRootsRestored": false,
+    "machineRootStoreRestored": false,
+    "additionalRootCause": "not_measured"
+  },
+  "qaEnabled": false,
+  "wascarAcceptance": "pending"
+}

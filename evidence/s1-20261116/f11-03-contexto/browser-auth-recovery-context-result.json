@@ -1,0 +1,1423 @@
+{
+  "result": "PASS",
+  "checks": [
+    "Initial user inputs stay disabled until real read/journal restoration; a new in-view draft is then retained without sending.",
+    "A committed preference with a deliberately lost response survives actual page reload in IndexedDB; no automatic POST.",
+    "Independent MFA session observes the committed value and advances revision; explicit original lookup reconciles the historical receipt without re-sending.",
+    "Another identity in the same browser storage cannot see, send or remove A’s pending intention; a deliberate forged-actor API call is rejected.",
+    "Returning original actor completes MFA, restores original intent, keeps notRecorded pending and explicitly retries exact immutable request once; second session sees persistence."
+  ],
+  "requests": [
+    {
+      "label": "A1",
+      "path": "/app.css",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/vendor/react.production.min.js",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/vendor/react-dom.production.min.js",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/app.js",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/assets/fonts/ibm-plex-sans-latin-400-normal.woff2",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/assets/fonts/space-grotesk-latin-600-normal.woff2",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/assets/fonts/ibm-plex-mono-latin-400-normal.woff2",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/assets/fonts/ibm-plex-sans-latin-600-normal.woff2",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/me",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/favicon.ico",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/auth/login",
+      "method": "POST"
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/auth/mfa/enroll/start",
+      "method": "POST"
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/auth/mfa/enroll/confirm",
+      "method": "POST"
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/me",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/me",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/systemhaus",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/customers",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/me/mfa",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/me/category-colors",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/me/port-colors",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/me/preferences",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/me",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/admin/users",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/admin/users",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/admin/inventory-data",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/admin/users",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/admin/users",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/admin/users",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/me",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/admin/users",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/admin/users",
+      "method": "POST"
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/me",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/me/preferences",
+      "method": "POST",
+      "body": "{\"key\":\"theme\",\"value\":\"light\"}",
+      "actor": "18180e20-b6a1-4f51-8d60-d61031aa03ec",
+      "requestId": "7d889592-2372-451a-8349-451bd3d25a8c",
+      "revision": "\"preferences-0\""
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/systemhaus",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/customers",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/app.css",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/vendor/react.production.min.js",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/vendor/react-dom.production.min.js",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/app.js",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/me",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/assets/fonts/ibm-plex-sans-latin-400-normal.woff2",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/assets/fonts/space-grotesk-latin-600-normal.woff2",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/assets/fonts/ibm-plex-mono-latin-400-normal.woff2",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/assets/fonts/ibm-plex-sans-latin-600-normal.woff2",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/systemhaus",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/customers",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/me/mfa",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/me/category-colors",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/me/port-colors",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/me/preferences",
+      "method": "GET"
+    },
+    {
+      "label": "A2",
+      "path": "/app.css",
+      "method": "GET"
+    },
+    {
+      "label": "A2",
+      "path": "/vendor/react.production.min.js",
+      "method": "GET"
+    },
+    {
+      "label": "A2",
+      "path": "/vendor/react-dom.production.min.js",
+      "method": "GET"
+    },
+    {
+      "label": "A2",
+      "path": "/app.js",
+      "method": "GET"
+    },
+    {
+      "label": "A2",
+      "path": "/assets/fonts/ibm-plex-sans-latin-400-normal.woff2",
+      "method": "GET"
+    },
+    {
+      "label": "A2",
+      "path": "/assets/fonts/space-grotesk-latin-600-normal.woff2",
+      "method": "GET"
+    },
+    {
+      "label": "A2",
+      "path": "/assets/fonts/ibm-plex-mono-latin-400-normal.woff2",
+      "method": "GET"
+    },
+    {
+      "label": "A2",
+      "path": "/assets/fonts/ibm-plex-sans-latin-600-normal.woff2",
+      "method": "GET"
+    },
+    {
+      "label": "A2",
+      "path": "/api/v1/me",
+      "method": "GET"
+    },
+    {
+      "label": "A2",
+      "path": "/api/v1/auth/login",
+      "method": "POST"
+    },
+    {
+      "label": "A2",
+      "path": "/api/v1/auth/mfa/verify",
+      "method": "POST"
+    },
+    {
+      "label": "A2",
+      "path": "/api/v1/me",
+      "method": "GET"
+    },
+    {
+      "label": "A2",
+      "path": "/api/v1/me",
+      "method": "GET"
+    },
+    {
+      "label": "A2",
+      "path": "/api/v1/systemhaus",
+      "method": "GET"
+    },
+    {
+      "label": "A2",
+      "path": "/api/v1/customers",
+      "method": "GET"
+    },
+    {
+      "label": "A2",
+      "path": "/api/v1/me/mfa",
+      "method": "GET"
+    },
+    {
+      "label": "A2",
+      "path": "/api/v1/me/category-colors",
+      "method": "GET"
+    },
+    {
+      "label": "A2",
+      "path": "/api/v1/me/port-colors",
+      "method": "GET"
+    },
+    {
+      "label": "A2",
+      "path": "/api/v1/me/preferences",
+      "method": "GET"
+    },
+    {
+      "label": "A2",
+      "path": "/api/v1/me/preferences",
+      "method": "GET"
+    },
+    {
+      "label": "A2",
+      "path": "/api/v1/me/preferences",
+      "method": "POST",
+      "body": "{\"key\":\"theme\",\"value\":\"dark\"}",
+      "actor": "18180e20-b6a1-4f51-8d60-d61031aa03ec",
+      "requestId": "5c8a4619-e0e1-46bc-9b1b-a94055ac0cfe",
+      "revision": "\"preferences-1\""
+    },
+    {
+      "label": "A2",
+      "path": "/api/v1/me/preferences",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/me/preferences/operations/7d889592-2372-451a-8349-451bd3d25a8c",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/me/preferences",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/me/preferences",
+      "method": "POST",
+      "body": "{\"key\":\"language\",\"value\":\"es\"}",
+      "actor": "18180e20-b6a1-4f51-8d60-d61031aa03ec",
+      "requestId": "48caede3-0d5b-4be6-8e22-47b5c38d6d4c",
+      "revision": "\"preferences-2\""
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/me",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/auth/logout",
+      "method": "POST"
+    },
+    {
+      "label": "B",
+      "path": "/assets/fonts/ibm-plex-sans-latin-400-normal.woff2",
+      "method": "GET"
+    },
+    {
+      "label": "B",
+      "path": "/assets/fonts/space-grotesk-latin-600-normal.woff2",
+      "method": "GET"
+    },
+    {
+      "label": "B",
+      "path": "/assets/fonts/ibm-plex-mono-latin-400-normal.woff2",
+      "method": "GET"
+    },
+    {
+      "label": "B",
+      "path": "/assets/fonts/ibm-plex-sans-latin-600-normal.woff2",
+      "method": "GET"
+    },
+    {
+      "label": "B",
+      "path": "/api/v1/me",
+      "method": "GET"
+    },
+    {
+      "label": "B",
+      "path": "/api/v1/auth/login",
+      "method": "POST"
+    },
+    {
+      "label": "B",
+      "path": "/api/v1/me",
+      "method": "GET"
+    },
+    {
+      "label": "B",
+      "path": "/api/v1/me",
+      "method": "GET"
+    },
+    {
+      "label": "B",
+      "path": "/api/v1/customers",
+      "method": "GET"
+    },
+    {
+      "label": "B",
+      "path": "/api/v1/me/mfa",
+      "method": "GET"
+    },
+    {
+      "label": "B",
+      "path": "/api/v1/me/category-colors",
+      "method": "GET"
+    },
+    {
+      "label": "B",
+      "path": "/api/v1/me/port-colors",
+      "method": "GET"
+    },
+    {
+      "label": "B",
+      "path": "/api/v1/me/preferences",
+      "method": "GET"
+    },
+    {
+      "label": "B",
+      "path": "/api/v1/me",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/app.css",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/vendor/react.production.min.js",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/vendor/react-dom.production.min.js",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/app.js",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/assets/fonts/ibm-plex-sans-latin-400-normal.woff2",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/assets/fonts/space-grotesk-latin-600-normal.woff2",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/assets/fonts/ibm-plex-mono-latin-400-normal.woff2",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/assets/fonts/ibm-plex-sans-latin-600-normal.woff2",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/me",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/customers",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/me/mfa",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/me/preferences",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/me/port-colors",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/me/category-colors",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/me",
+      "method": "GET"
+    },
+    {
+      "label": "B",
+      "path": "/api/v1/me",
+      "method": "GET"
+    },
+    {
+      "label": "B",
+      "path": "/api/v1/me/preferences",
+      "method": "POST",
+      "body": "{\"key\":\"language\",\"value\":\"es\"}",
+      "actor": "18180e20-b6a1-4f51-8d60-d61031aa03ec",
+      "requestId": "48caede3-0d5b-4be6-8e22-47b5c38d6d4c",
+      "revision": "\"preferences-2\""
+    },
+    {
+      "label": "B",
+      "path": "/api/v1/me/preferences",
+      "method": "GET"
+    },
+    {
+      "label": "B",
+      "path": "/api/v1/me",
+      "method": "GET"
+    },
+    {
+      "label": "B",
+      "path": "/api/v1/auth/logout",
+      "method": "POST"
+    },
+    {
+      "label": "A1",
+      "path": "/",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/app.css",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/vendor/react.production.min.js",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/vendor/react-dom.production.min.js",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/app.js",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/assets/fonts/ibm-plex-sans-latin-400-normal.woff2",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/assets/fonts/space-grotesk-latin-600-normal.woff2",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/assets/fonts/ibm-plex-mono-latin-400-normal.woff2",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/assets/fonts/ibm-plex-sans-latin-600-normal.woff2",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/me",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/auth/login",
+      "method": "POST"
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/auth/mfa/verify",
+      "method": "POST"
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/me",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/me",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/systemhaus",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/customers",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/me/mfa",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/me/category-colors",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/me/port-colors",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/me/preferences",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/me/preferences/operations/48caede3-0d5b-4be6-8e22-47b5c38d6d4c",
+      "method": "GET"
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/me/preferences",
+      "method": "POST",
+      "body": "{\"key\":\"language\",\"value\":\"es\"}",
+      "actor": "18180e20-b6a1-4f51-8d60-d61031aa03ec",
+      "requestId": "48caede3-0d5b-4be6-8e22-47b5c38d6d4c",
+      "revision": "\"preferences-2\""
+    },
+    {
+      "label": "A1",
+      "path": "/api/v1/me/preferences",
+      "method": "GET"
+    },
+    {
+      "label": "A2",
+      "path": "/",
+      "method": "GET"
+    },
+    {
+      "label": "A2",
+      "path": "/app.css",
+      "method": "GET"
+    },
+    {
+      "label": "A2",
+      "path": "/vendor/react.production.min.js",
+      "method": "GET"
+    },
+    {
+      "label": "A2",
+      "path": "/vendor/react-dom.production.min.js",
+      "method": "GET"
+    },
+    {
+      "label": "A2",
+      "path": "/app.js",
+      "method": "GET"
+    },
+    {
+      "label": "A2",
+      "path": "/api/v1/me",
+      "method": "GET"
+    },
+    {
+      "label": "A2",
+      "path": "/assets/fonts/ibm-plex-sans-latin-400-normal.woff2",
+      "method": "GET"
+    },
+    {
+      "label": "A2",
+      "path": "/assets/fonts/space-grotesk-latin-600-normal.woff2",
+      "method": "GET"
+    },
+    {
+      "label": "A2",
+      "path": "/assets/fonts/ibm-plex-mono-latin-400-normal.woff2",
+      "method": "GET"
+    },
+    {
+      "label": "A2",
+      "path": "/assets/fonts/ibm-plex-sans-latin-600-normal.woff2",
+      "method": "GET"
+    },
+    {
+      "label": "A2",
+      "path": "/api/v1/systemhaus",
+      "method": "GET"
+    },
+    {
+      "label": "A2",
+      "path": "/api/v1/customers",
+      "method": "GET"
+    },
+    {
+      "label": "A2",
+      "path": "/api/v1/me/mfa",
+      "method": "GET"
+    },
+    {
+      "label": "A2",
+      "path": "/api/v1/me/category-colors",
+      "method": "GET"
+    },
+    {
+      "label": "A2",
+      "path": "/api/v1/me/port-colors",
+      "method": "GET"
+    },
+    {
+      "label": "A2",
+      "path": "/api/v1/me/preferences",
+      "method": "GET"
+    },
+    {
+      "label": "A2",
+      "path": "/api/v1/me/preferences",
+      "method": "GET"
+    }
+  ],
+  "responses": [
+    {
+      "path": "/",
+      "status": 200
+    },
+    {
+      "path": "/app.css",
+      "status": 200
+    },
+    {
+      "path": "/vendor/react.production.min.js",
+      "status": 200
+    },
+    {
+      "path": "/vendor/react-dom.production.min.js",
+      "status": 200
+    },
+    {
+      "path": "/app.js",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/ibm-plex-sans-latin-400-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/ibm-plex-mono-latin-400-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/space-grotesk-latin-600-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/ibm-plex-sans-latin-600-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 401
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 404
+    },
+    {
+      "path": "/api/v1/auth/login",
+      "status": 202
+    },
+    {
+      "path": "/api/v1/auth/mfa/enroll/start",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/mfa/enroll/confirm",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/systemhaus",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/mfa",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/category-colors",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/port-colors",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/preferences",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/inventory-data",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/users",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/users",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/users",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/users",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/users",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/users",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/users",
+      "status": 201
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/systemhaus",
+      "status": 200
+    },
+    {
+      "path": "/",
+      "status": 200
+    },
+    {
+      "path": "/app.css",
+      "status": 200
+    },
+    {
+      "path": "/vendor/react.production.min.js",
+      "status": 200
+    },
+    {
+      "path": "/vendor/react-dom.production.min.js",
+      "status": 200
+    },
+    {
+      "path": "/app.js",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/ibm-plex-sans-latin-400-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/space-grotesk-latin-600-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/ibm-plex-sans-latin-600-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/ibm-plex-mono-latin-400-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/systemhaus",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/mfa",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/preferences",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/category-colors",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/port-colors",
+      "status": 200
+    },
+    {
+      "path": "/",
+      "status": 200
+    },
+    {
+      "path": "/app.css",
+      "status": 200
+    },
+    {
+      "path": "/vendor/react.production.min.js",
+      "status": 200
+    },
+    {
+      "path": "/vendor/react-dom.production.min.js",
+      "status": 200
+    },
+    {
+      "path": "/app.js",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/ibm-plex-sans-latin-400-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/ibm-plex-mono-latin-400-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/ibm-plex-sans-latin-600-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/space-grotesk-latin-600-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/auth/login",
+      "status": 202
+    },
+    {
+      "path": "/api/v1/auth/mfa/verify",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/systemhaus",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/mfa",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/preferences",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/port-colors",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/category-colors",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/preferences",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/preferences",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/preferences",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/preferences/operations/7d889592-2372-451a-8349-451bd3d25a8c",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/preferences",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/logout",
+      "status": 204
+    },
+    {
+      "path": "/vendor/react-dom.production.min.js",
+      "status": 200
+    },
+    {
+      "path": "/app.js",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/ibm-plex-sans-latin-400-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/space-grotesk-latin-600-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/ibm-plex-mono-latin-400-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/ibm-plex-sans-latin-600-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/auth/login",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/mfa",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/preferences",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/category-colors",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/port-colors",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "path": "/",
+      "status": 200
+    },
+    {
+      "path": "/app.css",
+      "status": 200
+    },
+    {
+      "path": "/vendor/react.production.min.js",
+      "status": 200
+    },
+    {
+      "path": "/vendor/react-dom.production.min.js",
+      "status": 200
+    },
+    {
+      "path": "/app.js",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/ibm-plex-sans-latin-400-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/space-grotesk-latin-600-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/ibm-plex-mono-latin-400-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/ibm-plex-sans-latin-600-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/mfa",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/preferences",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/port-colors",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/category-colors",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/preferences",
+      "status": 409
+    },
+    {
+      "path": "/api/v1/me/preferences",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/logout",
+      "status": 204
+    },
+    {
+      "path": "/",
+      "status": 200
+    },
+    {
+      "path": "/app.css",
+      "status": 200
+    },
+    {
+      "path": "/vendor/react.production.min.js",
+      "status": 200
+    },
+    {
+      "path": "/vendor/react-dom.production.min.js",
+      "status": 200
+    },
+    {
+      "path": "/app.js",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/ibm-plex-sans-latin-400-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/space-grotesk-latin-600-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 401
+    },
+    {
+      "path": "/assets/fonts/ibm-plex-mono-latin-400-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/ibm-plex-sans-latin-600-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/login",
+      "status": 202
+    },
+    {
+      "path": "/api/v1/auth/mfa/verify",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/systemhaus",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/mfa",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/category-colors",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/port-colors",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/preferences",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/preferences/operations/48caede3-0d5b-4be6-8e22-47b5c38d6d4c",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/preferences",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/preferences",
+      "status": 200
+    },
+    {
+      "path": "/",
+      "status": 200
+    },
+    {
+      "path": "/app.css",
+      "status": 200
+    },
+    {
+      "path": "/vendor/react.production.min.js",
+      "status": 200
+    },
+    {
+      "path": "/vendor/react-dom.production.min.js",
+      "status": 200
+    },
+    {
+      "path": "/app.js",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/ibm-plex-sans-latin-400-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/space-grotesk-latin-600-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/ibm-plex-mono-latin-400-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/ibm-plex-sans-latin-600-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/systemhaus",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/category-colors",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/port-colors",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/mfa",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/preferences",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/preferences",
+      "status": 200
+    }
+  ],
+  "provider": "synthetic-test-DI",
+  "transport": "real-Kestrel-loopback-HTTP",
+  "serviceTokenTested": false,
+  "vmAccessed": false
+}

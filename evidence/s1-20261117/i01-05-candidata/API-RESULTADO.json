@@ -1,0 +1,150 @@
+{
+  "testsRun": 20,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "cases": [
+    {
+      "test": "test_group_edit_evidence.GroupEditEvidence.test_growth_captures_full_persisted_rows_and_scope",
+      "status": "passed",
+      "elapsedSeconds": 5.703
+    },
+    {
+      "test": "test_group_edit_evidence.GroupEditEvidence.test_reduction_replay_restart_and_inverse_restores_evidence",
+      "status": "passed",
+      "elapsedSeconds": 7.656
+    },
+    {
+      "test": "test_group_edit_evidence.GroupEditEvidence.test_audit_failure_rolls_back_edit_and_evidence",
+      "status": "passed",
+      "elapsedSeconds": 5.469
+    },
+    {
+      "test": "test_group_edit_evidence.GroupEditEvidence.test_oversize_evidence_is_explicitly_unavailable_as_a_pair",
+      "status": "passed",
+      "elapsedSeconds": 5.656
+    },
+    {
+      "test": "test_group_growth_compensation.GroupGrowthCompensation.test_pure_growth_restores_exact_rows_and_feed_has_no_fake_port_updates",
+      "status": "passed",
+      "elapsedSeconds": 5.688
+    },
+    {
+      "test": "test_group_growth_compensation.GroupGrowthCompensation.test_replay_committed_cancel_restart_and_second_inverse",
+      "status": "passed",
+      "elapsedSeconds": 7.125
+    },
+    {
+      "test": "test_group_growth_compensation.GroupGrowthCompensation.test_mixed_edit_and_incomplete_or_corrupt_evidence_fail_closed",
+      "status": "passed",
+      "elapsedSeconds": 7.562
+    },
+    {
+      "test": "test_group_growth_compensation.GroupGrowthCompensation.test_current_state_and_later_revision_conflicts_preserve_rows",
+      "status": "passed",
+      "elapsedSeconds": 6.266
+    },
+    {
+      "test": "test_group_growth_compensation.GroupGrowthCompensation.test_actor_client_scope_permissions_and_csrf",
+      "status": "passed",
+      "elapsedSeconds": 7.266
+    },
+    {
+      "test": "test_group_growth_compensation.GroupGrowthCompensation.test_audit_failure_and_concurrent_attempts_are_atomic",
+      "status": "passed",
+      "elapsedSeconds": 5.859
+    },
+    {
+      "test": "test_group_growth_compensation.GroupGrowthCompensation.test_permission_revoked_while_waiting_on_device_lock",
+      "status": "passed",
+      "elapsedSeconds": 8.719
+    },
+    {
+      "test": "test_group_reduction_compensation.GroupReductionCompensation.test_restores_exact_ids_rows_cables_dates_and_unavailable_feed_context",
+      "status": "passed",
+      "elapsedSeconds": 5.984
+    },
+    {
+      "test": "test_group_reduction_compensation.GroupReductionCompensation.test_no_cables_replay_committed_cancel_restart_and_latest_fence",
+      "status": "passed",
+      "elapsedSeconds": 7.235
+    },
+    {
+      "test": "test_group_reduction_compensation.GroupReductionCompensation.test_missing_incomplete_corrupt_evidence_and_mixed_rename_fail_closed",
+      "status": "passed",
+      "elapsedSeconds": 9.421
+    },
+    {
+      "test": "test_group_reduction_compensation.GroupReductionCompensation.test_changed_rows_reused_ids_and_later_revision_conflict_without_overwrite",
+      "status": "passed",
+      "elapsedSeconds": 7.063
+    },
+    {
+      "test": "test_group_reduction_compensation.GroupReductionCompensation.test_remote_reserved_blocked_occupied_or_missing_is_not_displaced",
+      "status": "passed",
+      "elapsedSeconds": 8.344
+    },
+    {
+      "test": "test_group_reduction_compensation.GroupReductionCompensation.test_actor_customer_scope_csrf_and_revoked_permission",
+      "status": "passed",
+      "elapsedSeconds": 7.906
+    },
+    {
+      "test": "test_group_reduction_compensation.GroupReductionCompensation.test_audit_failure_rolls_back_restoration_and_concurrent_attempts_commit_once",
+      "status": "passed",
+      "elapsedSeconds": 6.203
+    },
+    {
+      "test": "test_group_reduction_compensation.GroupReductionCompensation.test_session_expiring_during_device_wait_blocks_restoration",
+      "status": "passed",
+      "elapsedSeconds": 9.438
+    },
+    {
+      "test": "test_group_reduction_compensation.GroupReductionCompensation.test_all_groups_removed_power_pair_revalidated_before_exact_restore",
+      "status": "passed",
+      "elapsedSeconds": 6.609
+    }
+  ],
+  "selection": {
+    "test_group_edit_evidence": [
+      "test_growth_captures_full_persisted_rows_and_scope",
+      "test_reduction_replay_restart_and_inverse_restores_evidence",
+      "test_audit_failure_rolls_back_edit_and_evidence",
+      "test_oversize_evidence_is_explicitly_unavailable_as_a_pair"
+    ],
+    "test_group_growth_compensation": [
+      "test_pure_growth_restores_exact_rows_and_feed_has_no_fake_port_updates",
+      "test_replay_committed_cancel_restart_and_second_inverse",
+      "test_mixed_edit_and_incomplete_or_corrupt_evidence_fail_closed",
+      "test_current_state_and_later_revision_conflicts_preserve_rows",
+      "test_actor_client_scope_permissions_and_csrf",
+      "test_audit_failure_and_concurrent_attempts_are_atomic",
+      "test_permission_revoked_while_waiting_on_device_lock"
+    ],
+    "test_group_reduction_compensation": [
+      "test_restores_exact_ids_rows_cables_dates_and_unavailable_feed_context",
+      "test_no_cables_replay_committed_cancel_restart_and_latest_fence",
+      "test_missing_incomplete_corrupt_evidence_and_mixed_rename_fail_closed",
+      "test_changed_rows_reused_ids_and_later_revision_conflict_without_overwrite",
+      "test_remote_reserved_blocked_occupied_or_missing_is_not_displaced",
+      "test_actor_customer_scope_csrf_and_revoked_permission",
+      "test_audit_failure_rolls_back_restoration_and_concurrent_attempts_commit_once",
+      "test_session_expiring_during_device_wait_blocks_restoration",
+      "test_all_groups_removed_power_pair_revalidated_before_exact_restore"
+    ]
+  },
+  "postgresql": "17.11",
+  "mode": "api",
+  "exitCode": 0,
+  "applicationInputsUnchanged": true,
+  "serverSha256": "768df75ea0db5afa349d4d8a4191856cd83b29a19b35ab4d1541b3b5f3f177bf",
+  "frontendSha256": "f46d3b692a6c04a73753425ae29bf809090456992792bc39a2f0478d9181dff7",
+  "ownClusterStopped": true,
+  "dAccessed": false,
+  "vmAccessed": false,
+  "buildPerformed": false,
+  "groupLabMfaProvider": "explicitly disabled; final native MFA evidence reused by identical bytes",
+  "transport": "real local HTTP Development/PG17.11",
+  "applicationSchemaPinned": 48,
+  "reporterErratum": "Private wrapper used schema48Observed for a constant; it identifies the pinned application schema, not an additional measured query."
+}

@@ -1,0 +1,80 @@
+{
+  "id": "C3",
+  "title": "Author pins, references and historical/current attribution",
+  "status": "PASS",
+  "kind": "independent_documentary_static_control_not_product_test",
+  "facts": {
+    "catalogSha256": "4498ab9a34548df284a30f2618d2539ae9f706a04b5480fb958b151fd63dfa10",
+    "pinnedFilesChecked": 22,
+    "variantReferenceOccurrences": 12,
+    "references": [
+      {
+        "variant": "V01",
+        "path": "docs/API-COMPENSACION-POE-S1.md",
+        "sha256": "5b2c36fbd0a4f3b3367e05066c36e5d4f013b662b55dd7a22ec22da8d47c8ddf"
+      },
+      {
+        "variant": "V01",
+        "path": "development/server/src/RackClick.Server/InventoryCompensation.cs",
+        "sha256": "4f8ad51b31e9bc6ac104b3866576df4fe9e9ba5862f09598af3d0b84059335ed"
+      },
+      {
+        "variant": "V01",
+        "path": "development/server/tests/test_inventory_compensation.py",
+        "sha256": "eb23aad46a0ce62b0fa72b39911948a5806269c770112b165ed3555dc4d4743a"
+      },
+      {
+        "variant": "V02",
+        "path": "development/server/src/RackClick.Server/InventoryDevices.cs",
+        "sha256": "c1ffee953f32087ebbcb62e9851b2f9344cc0017de08093a62457413dfd4977c"
+      },
+      {
+        "variant": "V02",
+        "path": "development/server/src/RackClick.Server/InventoryCompensation.cs",
+        "sha256": "4f8ad51b31e9bc6ac104b3866576df4fe9e9ba5862f09598af3d0b84059335ed"
+      },
+      {
+        "variant": "V03",
+        "path": "evidence/s1-20261117/i01-05-candidata/RESULTADOS.md",
+        "sha256": "685c8e00f2e2acc24f1db03998a7ed1e73ed5a2c42f39fa4915784835dc5f708"
+      },
+      {
+        "variant": "V04",
+        "path": "evidence/s1-20261117/i01-05-candidata/RESULTADOS.md",
+        "sha256": "685c8e00f2e2acc24f1db03998a7ed1e73ed5a2c42f39fa4915784835dc5f708"
+      },
+      {
+        "variant": "V05",
+        "path": "development/server/src/RackClick.Server/InventoryGroupGrowthCompensation.cs",
+        "sha256": "e59e2315ca09a7cc5498e073157b45a2a873ca1bf15729ad30636876e14c770c"
+      },
+      {
+        "variant": "V05",
+        "path": "development/server/src/RackClick.Server/InventoryGroupReductionCompensation.cs",
+        "sha256": "c2ec88f5f0b55a77e05f613b3735a61726ec52921e350722d10d35ba79fe6cec"
+      },
+      {
+        "variant": "V06",
+        "path": "development/server/src/RackClick.Server/InventoryImpact.cs",
+        "sha256": "e0f95b90e0251cf086016dd969ff38b37b8212d31a1b554a62b532d51d6fa82a"
+      },
+      {
+        "variant": "V07",
+        "path": "development/server/src/RackClick.Server/InventoryImpact.cs",
+        "sha256": "e0f95b90e0251cf086016dd969ff38b37b8212d31a1b554a62b532d51d6fa82a"
+      },
+      {
+        "variant": "V08",
+        "path": "development/server/src/RackClick.Server/InventoryGroupReductionCompensation.cs",
+        "sha256": "c2ec88f5f0b55a77e05f613b3735a61726ec52921e350722d10d35ba79fe6cec"
+      }
+    ],
+    "attribution": {
+      "currentGroupEvidence": "I01.05 RESULTADOS 17.11.2026; reused, not rerun",
+      "attributeEvidence": "source + API contract + existing test definition; not a new PASS",
+      "historicalC2": "kept as historical, not current absence proof"
+    },
+    "sourceRoot": "R only; not equated with ROOT",
+    "limitation": "Reference existence and identity do not execute the referenced tests; candidate payloads not independently rerun or remeasured."
+  }
+}

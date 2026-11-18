@@ -1,0 +1,62 @@
+{
+  "date": "2026-11-16",
+  "checkpoint": "F-11.01",
+  "technicalClosure": true,
+  "creditAdded": "1/2",
+  "closureBefore": "2489/84",
+  "closureAfter": "2531/84",
+  "closureRounded": 30.13,
+  "globalProductPercentage": null,
+  "checkpointCounts": {
+    "done": 62,
+    "pending": 216,
+    "in_progress": 2
+  },
+  "completedTechnicalResults": 10,
+  "baseline": "RC-CIERRE-20261112-v4",
+  "frozenStructureSha256": "e7a85f3f5f95421bed4b4aecd190a2190910634be52f2208d3d8f59b101ae9ee",
+  "otherTasksUnchanged": true,
+  "fullF11MilestonesUnchanged": true,
+  "newFocusedNode": 17,
+  "newNodeRegression": {
+    "files": 91,
+    "passed": 1064,
+    "failed": 0,
+    "skipped": 0,
+    "includesNew17": true
+  },
+  "browserFacts": 2,
+  "browserChecks": 10,
+  "pgNewIsolated": true,
+  "ownClusterStopped": true,
+  "independentNodeFocused": 17,
+  "independentExtraProbes": 18,
+  "reviewSha256": "1938bbec5d8d1b9d943fc375720184e67e21181e56bfe7aa50d6fe816bd4c47d",
+  "frontendReferenceReproduced": true,
+  "correctedFrontendSha256": "cf25a02a8739707fafbdaddac570c722ba6e4fb34a40038204cccfa982736d29",
+  "frontendChangeOnly": "app.js",
+  "serverChanged": false,
+  "dependenciesChanged": false,
+  "preservedCandidate20Archives": 5,
+  "packageBuiltOrInstalled": false,
+  "vmAccessed": false,
+  "commitsOrPush": false,
+  "qaCaseAdded": "QA-181",
+  "qaFeature": "planned",
+  "qaPreviousCasesPreserved": true,
+  "nextCheckpoint": "F-11.02",
+  "checks": [
+    "progress_report",
+    "build_master_roadmap",
+    "build_remaining_work_plan",
+    "qa_guide",
+    "git diff --check",
+    "source_and_archive_hashes"
+  ],
+  "limits": [
+    "Edge loopback HTTP + synthetic DI, not TLS/service/DPAPI",
+    "Frontend hash was checked after execution, not in original browser startup receipt",
+    "Previous recovery browser intermittency not resolved",
+    "No all-family reauth/draft acceptance or new installer"
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "review": "I-02.02 independent security definition review",
+  "utc": "2026-11-17T13:49:04.500016+00:00",
+  "executedCommand": "C:/Python312/python.exe -B evidence/s1-20261117/i02-02-evidencia/review/controles_independientes.py",
+  "definitionOnly": true,
+  "productTestsExecuted": 0,
+  "status": "PASS",
+  "checks": [
+    {
+      "id": "R01",
+      "description": "Pinned review inputs and thirteen measured sources",
+      "status": "PASS",
+      "kind": "static_documentary",
+      "detail": {
+        "pinnedEntries": 22,
+        "files": [
+          {
+            "path": "docs/CONTRATO-EVIDENCIA-Y-CONSENTIMIENTO-GRUPOS-I02.md",
+            "sha256": "eaca13580f60123b93b6491cf499d4db3100709e0a9cbfa68c0f2e792f57f85b"
+          },
+          {
+            "path": "docs/PERFIL-EVIDENCIA-GRUPOS-V2-I02.json",
+            "sha256": "b36dbad319ddedd7a20c043fc4d9429fbc92806c2fbb287a454d73685d4a6abf"
+          },
+          {
+            "path": "docs/PLAN-I0202-EVIDENCIA-CONSENTIMIENTO.md",
+            "sha256": "b78788fa9bed03e0c467c9200a53434b7d840b7bf79dce680237b0e13adad4c1"
+          },
+          {
+            "path": "docs/PASO-053-EVIDENCIA-Y-CONSENTIMIENTO-GRUPOS.md",
+            "sha256": "759b78cd1085ad10bb6a358b3af95d0aecc40aef3d60e05aaa370644b9dbc70d"
+          },
+          {
+            "path": "evidence/s1-20261117/i02-02-evidencia/CONTROL-DEFINICION.json",
+            "sha256": "f7931b8c4ac3de33acacdb553a5dac50b688394a118971019587075e6ca5d675"
+          },
+          {
+            "path": "evidence/s1-20261117/i02-02-evidencia/ESCENARIOS-DE-DISENO.json",
+            "sha256": "8605274e52a17579970a8c51d8ab4e23cfca525014c9714a9ba3d524ac945bd2"
+          },
+          {
+            "path": "evidence/s1-20261117/i02-02-evidencia/FUENTES.json",
+            "sha256": "d2cbebaa374e361fdb5b76c33091c2844cac60bde61dc5d45f790772232114ed"
+          },
+          {
+            "path": "evidence/s1-20261117/i02-02-evidencia/INVESTIGACION.md",
+            "sha256": "8f03563a736aa089b543484c600950c4f70fc9c0f6837373553033315e20cb35"
+          },
+          {
+            "path": "evidence/s1-20261117/i02-02-evidencia/RESULTADOS.md",
+            "sha256": "dd27e76322693fc32b57f7e025ff2357e83e8085e6dbae87f9bbb3e6779f0a4f"
+          },
+          {
+            "path": "development/server/src/RackClick.Server/InventoryGroupEditEvidence.cs",
+            "sha256": "cbc26cca29182eb9e5dbe37a4a38dbb4539306a8f92c374397f196c200c4d059"
+          },
+          {
+            "path": "development/server/src/RackClick.Server/InventoryImpact.cs",
+            "sha256": "e0f95b90e0251cf086016dd969ff38b37b8212d31a1b554a62b532d51d6fa82a"
+          },
+          {
+            "path": "development/server/src/RackClick.Server/InventoryGroupGrowthCompensation.cs",
+            "sha256": "e59e2315ca09a7cc5498e073157b45a2a873ca1bf15729ad30636876e14c770c"
+          },
+          {
+            "path": "development/server/src/RackClick.Server/InventoryGroupReductionCompensation.cs",
+            "sha256": "c2ec88f5f0b55a77e05f613b3735a61726ec52921e350722d10d35ba79fe6cec"
+          },
+          {
+            "path": "development/server/src/RackClick.Server/InventoryConnections.cs",
+            "sha256": "84f041a0db9791d3050b8bd2aa8fe5cc0ecad94e6d19319e31bbcf3596415786"
+          },
+          {
+            "path": "development/server/src/RackClick.Server/InventoryJson.cs",
+            "sha256": "bb01981c2a47ebc29605d09ff5c72e719df97e4f7364f8677284f2b4fe294c84"
+          },
+          {
+            "path": "development/server/src/RackClick.Server/InventoryCompensation.cs",
+            "sha256": "4f8ad51b31e9bc6ac104b3866576df4fe9e9ba5862f09598af3d0b84059335ed"
+          },
+          {
+            "path": "development/server/src/RackClick.Server/InventoryStore.cs",
+            "sha256": "302f407acc7857dd97abb7ad7ea15272d88296ba50bee7c6b5fad67502c80d87"
+          },
+          {
+            "path": "development/server/src/RackClick.Server/Secrets.cs",
+            "sha256": "1523e54aa2041d8224747cdb4f0435e063c9d9b610db9b4b1898fe2b5f49d68f"
+          },
+          {
+            "path": "development/server/src/RackClick.Server/Program.cs",
+            "sha256": "4942bf5457ceedefff82b25adceb2bdf628a6f0bbb4d2cd637724a4273c35aeb"
+          },
+          {
+            "path": "docs/CONTRATO-SERVIDOR-v0.1.md",
+            "sha256": "e8d649c1c3269c222a35f9880d040b3cc02a9fb319b90d777ac53b841ebd9c8d"
+          },
+          {
+            "path": "docs/CATALOGO-COMPENSACIONES-I02.json",
+            "sha256": "f7fc6e68f401aaa04cf13a6fad7558274050b56990001e6ed68c1b213daaf793"
+          },
+          {
+            "path": "docs/CONTRATO-REHACER-COLABORATIVO-I02.md",
+            "sha256": "0af834469688fdf2b61ad42c25468efc9b7e4ba5cd2cc21b7803b59c8016795b"
+          }
+        ],
+        "inputManifestSha256": "73581d87e7a5acd7b900d0a4e32a276be153334e6b19b41143140e9185353916",
+        "additionalConsultedFiles": [
+          {
+            "path": "development/server/src/RackClick.Server/Program.cs",
+            "sha256": "4942bf5457ceedefff82b25adceb2bdf628a6f0bbb4d2cd637724a4273c35aeb"
+          },
+          {
+            "path": "development/server/src/RackClick.Server/PostgresStore.cs",
+            "sha256": "238d09e683f3aec99213a3cd4639a48b84f05513670f651d07a7c3abac970d7a"
+          }
+        ],
+        "externalPagesRefetched": false
+      }
+    },
+    {
+      "id": "R02",
+      "description": "Finite dispatch, legacy variants and all Redo pending",
+      "status": "PASS",
+      "kind": "static_documentary",
+      "detail": {
+        "commandsMatchedExactly": 33,
+        "variants": 8,
+        "existingBoundedUndoVariants": [
+          "V01",
+          "V03",
+          "V04"
+        ],
+        "newRedoDispatched": false
+      }
+    },
+    {
+      "id": "R03",
+      "description": "Forward-derived bounds, no truncation, transactional completeness",
+      "status": "PASS",
+      "kind": "static_documentary",
+      "detail": {
+        "derivedPortsPerState": 3072,
+        "groupUnion": 64,
+        "localPortUnion": 6144,
+        "rootIncidentConnections": 3072,
+        "reservedIdConservativeBound": 9216,
+        "partMaxBytes": 65536,
+        "note": "Logical bounds, not HTTP throughput or memory tests. Current Ids() defaults to256; ordinary HTTP body16384 remains an implementation dependency."
+      }
+    },
+    {
+      "id": "R04",
+      "description": "Strict v1, exact payload and both reserved endpoint cases",
+      "status": "PASS",
+      "kind": "static_documentary",
+      "detail": {
+        "strictV1AndPayloadObserved": true,
+        "legacyCaptureLimitBytes": 8388608,
+        "legacyAffectedIdBound": 256,
+        "legacyReservedStillRejected": true,
+        "reservedEndpointCases": [
+          "existingReservedUnchanged",
+          "restoredAbsentWithRecordedReservedTarget"
+        ],
+        "supplementIsCurrentObservationOnly": true,
+        "v2ReaderOrSupplementExecuted": false
+      }
+    },
+    {
+      "id": "R05",
+      "description": "Authorization, revocation, public reference, expiry and replay",
+      "status": "PASS",
+      "kind": "static_documentary",
+      "detail": {
+        "bindingFields": 21,
+        "ttlSeconds": 300,
+        "referenceIsCredential": false,
+        "journalContainsSessionOrCsrfSecretsByDesign": false,
+        "committedReplayPrecedesConsentExpiryConsumptionByDesign": true,
+        "replayStillRequiresCurrentAuthorization": true,
+        "liveSessionOrRevocationRequestsExecuted": false
+      }
+    },
+    {
+      "id": "R06",
+      "description": "Twenty-four design scenarios and no implemented transport/Redo claim",
+      "status": "PASS",
+      "kind": "static_documentary",
+      "detail": {
+        "documentaryScenariosReviewed": 24,
+        "productScenariosExecuted": 0,
+        "sourceFilesCheckedForProposedTransportOrRedo": 324,
+        "proposedTransportOrRedoObservedInProduct": false,
+        "creditIfAccepted": "953/28 =34.04/100; onlyI-02.02 +5/12",
+        "otherMilestonesRemainPending": true,
+        "globalCompletionPercentageRecomputed": false
+      }
+    }
+  ]
+}

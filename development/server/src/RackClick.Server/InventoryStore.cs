@@ -99,25 +99,42 @@ public sealed partial class InventoryStore(NpgsqlDataSource source)
         await using var tx = await db.BeginTransactionAsync(ct);
         try
         {
-            // Same lock protocol as foundation writes; different actors/keys/customers need no global row lock.
-            await PostgresStore.LockOperation(db, tx, actor, requestId, ct);
-            long revision = await Revision(db, tx, actor, customer, true, ct);
-            await PostgresStore.RequireCurrentSession(db, tx, actor, ct);
-            await RequireRead(db, tx, actor, customer, ct);
-            string capability = type.EndsWith(".delete", StringComparison.Ordinal) ? Capabilities.InventoryDelete : Capabilities.InventoryEdit;
-            if (!await PostgresStore.Can(db, tx, actor, customer, capability, ct)) throw new DomainError(403, "forbidden");
+            long revision = await InventoryInverseAuthority.AcquireAsync(db,tx,actor,customer,requestId,ct);
+            var priorMetadata=await ForwardReplayMetadata(db,tx,actor,customer,requestId,ct);
+            if(priorMetadata is not null)
+            {
+                await InventoryInverseAuthority.RequireReplayAsync(db,tx,actor,customer,priorMetadata,ct);
+                await CompensationOperationSources.AuthorizeAsync(db,tx,actor,customer,priorMetadata,priorMetadata.Mode=="redo",true,ct);
+            }
+            else
+            {
+                string capability = type.EndsWith(".delete", StringComparison.Ordinal) ? Capabilities.InventoryDelete : Capabilities.InventoryEdit;
+                if (!await PostgresStore.Can(db, tx, actor, customer, capability, ct)) throw new DomainError(403, "forbidden");
+            }
             await OperationCancellation.EnsureNotCanceled(db, tx, actor, requestId, requestHash, ct);
+            string? committedReplay=null;
             await using (var replay = Cmd(db, tx, "SELECT request_hash,result_json::text FROM operation WHERE systemhaus_id=@house AND actor_id=@actor AND request_id=@request",
                 ("house", actor.HouseId), ("actor", actor.Id), ("request", requestId)))
             await using (var row = await replay.ExecuteReaderAsync(ct))
                 if (await row.ReadAsync(ct))
                 {
                     if (row.GetString(0) != requestHash) throw new DomainError(409, "request_id_reused");
-                    return row.GetString(1);
+                    committedReplay=row.GetString(1);
                 }
+            if(committedReplay is not null)
+            {
+                await PostgresStore.RequireCurrentSession(db,tx,actor,ct);
+                await tx.CommitAsync(ct);return committedReplay;
+            }
             Revisions.Require(expected, revision);
+            await RequireLegacyControlSelection(db,tx,actor,customer,type,payload,ct);
             Guid operationId = Guid.NewGuid();
             var detailsBefore = await CaptureChangeDetails(db, tx, actor, customer, type, payload, null, true, ct);
+            CompensationGroupEvidenceDraft? groupEvidence=null;CompensationJournalCapture? journalEvidence=null;
+            if(type=="device.editPortGroups")
+                groupEvidence=await CompensationGroupEvidenceRepository.CaptureBeforeAsync(db,tx,actor.HouseId,customer,Id(payload,"deviceId"),ct);
+            else if(HasForwardCompensationProfile(type))
+                journalEvidence=await CompensationJournalEvidenceRepository.BeginAsync(db,tx,actor.HouseId,customer,actor.Id,requestId,operationId,type,ct);
             Change change = await Apply(db, tx, actor, customer, type, payload, revision, operationId, ct);
             var detailsAfter = await CaptureChangeDetails(db, tx, actor, customer, type, payload, change.ResourceId, false, ct);
             // Oversized descriptions must be unavailable as a pair, not misleadingly partial.
@@ -138,6 +155,8 @@ public sealed partial class InventoryStore(NpgsqlDataSource source)
                     changeDetails = DetailAudit(detailsAfter, actor, customer, type, change.ResourceId) }, Json)));
             await Exec(db, tx, "INSERT INTO operation(systemhaus_id,actor_id,request_id,request_hash,result_json) VALUES(@house,@actor,@request,@hash,CAST(@result AS jsonb))", ct,
                 ("house", actor.HouseId), ("actor", actor.Id), ("request", requestId), ("hash", requestHash), ("result", result));
+            await PublishForwardCompensationEvidence(db,tx,actor,customer,type,operationId,requestId,change,revision,next,requestHash,
+                groupEvidence,journalEvidence,ct);
             if (type == "operations.compensate") await RequireCompensationAuthorization(db, tx, actor, customer, ct);
             if (type == "device.createFromCatalog") await RequireCatalogCreateAuthorization(db, tx, actor, customer, ct);
             if (type == "device.createFromPrivateTemplate") await PrivateDeviceTemplates.Authorize(db, tx, actor, customer, true, ct);
@@ -160,18 +179,22 @@ public sealed partial class InventoryStore(NpgsqlDataSource source)
     {
         await using var db = await source.OpenConnectionAsync(ct);
         await using var tx = await db.BeginTransactionAsync(ct);
-        await PostgresStore.LockOperation(db, tx, actor, requestId, ct);
-        await PostgresStore.RequireCurrentSession(db, tx, actor, ct);
-        await RequireRead(db, tx, actor, customer, ct);
-        long revision = await Revision(db, tx, actor, customer, false, ct);
+        long revision=await InventoryInverseAuthority.AcquireAsync(db,tx,actor,customer,requestId,ct);
+        // Reading one's committed result is NOT resubmitting its effect. The
+        // contract preserves result lookup with current customer read even when
+        // write is revoked or the old template was removed. Validate any modern
+        // metadata/marker before loading the receipt; no source recreation.
+        _=await ForwardReplayMetadata(db,tx,actor,customer,requestId,ct);
         string? cancelled = await OperationCancellation.Read(db, tx, actor, customer, requestId, ct);
-        if (cancelled is not null) return cancelled;
+        if(cancelled is not null){await PostgresStore.RequireCurrentSession(db,tx,actor,ct);await tx.CommitAsync(ct);return cancelled;}
         await using var cmd = Cmd(db, tx, "SELECT result_json::text FROM operation WHERE systemhaus_id=@house AND actor_id=@actor AND request_id=@request",
             ("house", actor.HouseId), ("actor", actor.Id), ("request", requestId));
         var operation = await cmd.ExecuteScalarAsync(ct) is string json ? JsonNode.Parse(json) : null;
         if (operation is not null && operation["customerId"]?.GetValue<Guid>() != customer) throw new DomainError(404, "not_found");
-        return new JsonObject { ["state"] = operation is null ? "notRecorded" : "committed", ["customerId"] = customer,
+        string result=new JsonObject { ["state"] = operation is null ? "notRecorded" : "committed", ["customerId"] = customer,
             ["requestId"] = requestId, ["revision"] = revision, ["operation"] = operation }.ToJsonString();
+        await PostgresStore.RequireCurrentSession(db,tx,actor,ct);await RequireRead(db,tx,actor,customer,ct);
+        await tx.CommitAsync(ct);return result;
     }
 
     private static Task<Change> Apply(NpgsqlConnection db, NpgsqlTransaction tx, Actor actor, Guid customer, string type,

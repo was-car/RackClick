@@ -1,0 +1,532 @@
+[
+  {
+    "table": "app_mfa_challenge",
+    "select": true,
+    "insert": true,
+    "update": true,
+    "delete": true,
+    "truncate": false,
+    "trigger": false,
+    "references": false
+  },
+  {
+    "table": "app_mfa_factor",
+    "select": true,
+    "insert": true,
+    "update": true,
+    "delete": true,
+    "truncate": false,
+    "trigger": false,
+    "references": false
+  },
+  {
+    "table": "app_mfa_loss_startup_witness",
+    "select": true,
+    "insert": false,
+    "update": false,
+    "delete": false,
+    "truncate": false,
+    "trigger": false,
+    "references": false
+  },
+  {
+    "table": "app_mfa_policy",
+    "select": true,
+    "insert": true,
+    "update": true,
+    "delete": true,
+    "truncate": false,
+    "trigger": false,
+    "references": false
+  },
+  {
+    "table": "app_mfa_recovery_code",
+    "select": true,
+    "insert": true,
+    "update": true,
+    "delete": true,
+    "truncate": false,
+    "trigger": false,
+    "references": false
+  },
+  {
+    "table": "app_mfa_rotation_witness",
+    "select": true,
+    "insert": false,
+    "update": false,
+    "delete": false,
+    "truncate": false,
+    "trigger": false,
+    "references": false
+  },
+  {
+    "table": "app_mfa_user",
+    "select": true,
+    "insert": true,
+    "update": true,
+    "delete": true,
+    "truncate": false,
+    "trigger": false,
+    "references": false
+  },
+  {
+    "table": "app_session",
+    "select": true,
+    "insert": true,
+    "update": true,
+    "delete": true,
+    "truncate": false,
+    "trigger": false,
+    "references": false
+  },
+  {
+    "table": "app_user",
+    "select": true,
+    "insert": true,
+    "update": true,
+    "delete": true,
+    "truncate": false,
+    "trigger": false,
+    "references": false
+  },
+  {
+    "table": "audit_context",
+    "select": true,
+    "insert": true,
+    "update": true,
+    "delete": true,
+    "truncate": false,
+    "trigger": false,
+    "references": false
+  },
+  {
+    "table": "audit_context_object",
+    "select": true,
+    "insert": true,
+    "update": true,
+    "delete": true,
+    "truncate": false,
+    "trigger": false,
+    "references": false
+  },
+  {
+    "table": "audit_event",
+    "select": true,
+    "insert": true,
+    "update": true,
+    "delete": true,
+    "truncate": false,
+    "trigger": false,
+    "references": false
+  },
+  {
+    "table": "customer",
+    "select": true,
+    "insert": true,
+    "update": true,
+    "delete": true,
+    "truncate": false,
+    "trigger": false,
+    "references": false
+  },
+  {
+    "table": "customer_device_template",
+    "select": true,
+    "insert": true,
+    "update": true,
+    "delete": true,
+    "truncate": false,
+    "trigger": false,
+    "references": false
+  },
+  {
+    "table": "customer_device_template_operation",
+    "select": true,
+    "insert": true,
+    "update": true,
+    "delete": true,
+    "truncate": false,
+    "trigger": false,
+    "references": false
+  },
+  {
+    "table": "customer_device_templates",
+    "select": true,
+    "insert": true,
+    "update": true,
+    "delete": true,
+    "truncate": false,
+    "trigger": false,
+    "references": false
+  },
+  {
+    "table": "customer_group",
+    "select": true,
+    "insert": true,
+    "update": true,
+    "delete": true,
+    "truncate": false,
+    "trigger": false,
+    "references": false
+  },
+  {
+    "table": "customer_group_member",
+    "select": true,
+    "insert": true,
+    "update": true,
+    "delete": true,
+    "truncate": false,
+    "trigger": false,
+    "references": false
+  },
+  {
+    "table": "hardware_connector_template",
+    "select": true,
+    "insert": false,
+    "update": false,
+    "delete": false,
+    "truncate": false,
+    "trigger": false,
+    "references": false
+  },
+  {
+    "table": "hardware_definition",
+    "select": true,
+    "insert": false,
+    "update": false,
+    "delete": false,
+    "truncate": false,
+    "trigger": false,
+    "references": false
+  },
+  {
+    "table": "hardware_group_extension",
+    "select": true,
+    "insert": false,
+    "update": false,
+    "delete": false,
+    "truncate": false,
+    "trigger": false,
+    "references": false
+  },
+  {
+    "table": "hardware_group_template",
+    "select": true,
+    "insert": false,
+    "update": false,
+    "delete": false,
+    "truncate": false,
+    "trigger": false,
+    "references": false
+  },
+  {
+    "table": "hardware_mount_slot",
+    "select": true,
+    "insert": false,
+    "update": false,
+    "delete": false,
+    "truncate": false,
+    "trigger": false,
+    "references": false
+  },
+  {
+    "table": "hardware_passthrough",
+    "select": true,
+    "insert": false,
+    "update": false,
+    "delete": false,
+    "truncate": false,
+    "trigger": false,
+    "references": false
+  },
+  {
+    "table": "hardware_profile_extension",
+    "select": true,
+    "insert": false,
+    "update": false,
+    "delete": false,
+    "truncate": false,
+    "trigger": false,
+    "references": false
+  },
+  {
+    "table": "inventory_building",
+    "select": true,
+    "insert": true,
+    "update": true,
+    "delete": true,
+    "truncate": false,
+    "trigger": false,
+    "references": false
+  },
+  {
+    "table": "inventory_connection",
+    "select": true,
+    "insert": true,
+    "update": true,
+    "delete": true,
+    "truncate": false,
+    "trigger": false,
+    "references": false
+  },
+  {
+    "table": "inventory_connection_endpoint",
+    "select": true,
+    "insert": true,
+    "update": true,
+    "delete": true,
+    "truncate": false,
+    "trigger": false,
+    "references": false
+  },
+  {
+    "table": "inventory_device",
+    "select": true,
+    "insert": true,
+    "update": true,
+    "delete": true,
+    "truncate": false,
+    "trigger": false,
+    "references": false
+  },
+  {
+    "table": "inventory_port",
+    "select": true,
+    "insert": true,
+    "update": true,
+    "delete": true,
+    "truncate": false,
+    "trigger": false,
+    "references": false
+  },
+  {
+    "table": "inventory_port_group",
+    "select": true,
+    "insert": true,
+    "update": true,
+    "delete": true,
+    "truncate": false,
+    "trigger": false,
+    "references": false
+  },
+  {
+    "table": "inventory_rack",
+    "select": true,
+    "insert": true,
+    "update": true,
+    "delete": true,
+    "truncate": false,
+    "trigger": false,
+    "references": false
+  },
+  {
+    "table": "inventory_room",
+    "select": true,
+    "insert": true,
+    "update": true,
+    "delete": true,
+    "truncate": false,
+    "trigger": false,
+    "references": false
+  },
+  {
+    "table": "inventory_site",
+    "select": true,
+    "insert": true,
+    "update": true,
+    "delete": true,
+    "truncate": false,
+    "trigger": false,
+    "references": false
+  },
+  {
+    "table": "operation",
+    "select": true,
+    "insert": true,
+    "update": true,
+    "delete": true,
+    "truncate": false,
+    "trigger": false,
+    "references": false
+  },
+  {
+    "table": "operation_cancellation",
+    "select": true,
+    "insert": true,
+    "update": true,
+    "delete": true,
+    "truncate": false,
+    "trigger": false,
+    "references": false
+  },
+  {
+    "table": "permission_grant",
+    "select": true,
+    "insert": true,
+    "update": true,
+    "delete": true,
+    "truncate": false,
+    "trigger": false,
+    "references": false
+  },
+  {
+    "table": "schema_migration",
+    "select": true,
+    "insert": true,
+    "update": true,
+    "delete": true,
+    "truncate": false,
+    "trigger": false,
+    "references": false
+  },
+  {
+    "table": "systemhaus",
+    "select": true,
+    "insert": true,
+    "update": true,
+    "delete": true,
+    "truncate": false,
+    "trigger": false,
+    "references": false
+  },
+  {
+    "table": "user_catalog_favorite",
+    "select": true,
+    "insert": true,
+    "update": true,
+    "delete": true,
+    "truncate": false,
+    "trigger": false,
+    "references": false
+  },
+  {
+    "table": "user_catalog_favorite_operation",
+    "select": true,
+    "insert": true,
+    "update": true,
+    "delete": true,
+    "truncate": false,
+    "trigger": false,
+    "references": false
+  },
+  {
+    "table": "user_catalog_favorites",
+    "select": true,
+    "insert": true,
+    "update": true,
+    "delete": true,
+    "truncate": false,
+    "trigger": false,
+    "references": false
+  },
+  {
+    "table": "user_category_color_operation",
+    "select": true,
+    "insert": true,
+    "update": true,
+    "delete": true,
+    "truncate": false,
+    "trigger": false,
+    "references": false
+  },
+  {
+    "table": "user_category_colors",
+    "select": true,
+    "insert": true,
+    "update": true,
+    "delete": true,
+    "truncate": false,
+    "trigger": false,
+    "references": false
+  },
+  {
+    "table": "user_device_template",
+    "select": true,
+    "insert": true,
+    "update": true,
+    "delete": true,
+    "truncate": false,
+    "trigger": false,
+    "references": false
+  },
+  {
+    "table": "user_device_template_operation",
+    "select": true,
+    "insert": true,
+    "update": true,
+    "delete": true,
+    "truncate": false,
+    "trigger": false,
+    "references": false
+  },
+  {
+    "table": "user_device_templates",
+    "select": true,
+    "insert": true,
+    "update": true,
+    "delete": true,
+    "truncate": false,
+    "trigger": false,
+    "references": false
+  },
+  {
+    "table": "user_group",
+    "select": true,
+    "insert": true,
+    "update": true,
+    "delete": true,
+    "truncate": false,
+    "trigger": false,
+    "references": false
+  },
+  {
+    "table": "user_group_member",
+    "select": true,
+    "insert": true,
+    "update": true,
+    "delete": true,
+    "truncate": false,
+    "trigger": false,
+    "references": false
+  },
+  {
+    "table": "user_port_color_operation",
+    "select": true,
+    "insert": true,
+    "update": true,
+    "delete": true,
+    "truncate": false,
+    "trigger": false,
+    "references": false
+  },
+  {
+    "table": "user_port_colors",
+    "select": true,
+    "insert": true,
+    "update": true,
+    "delete": true,
+    "truncate": false,
+    "trigger": false,
+    "references": false
+  },
+  {
+    "table": "user_preference_operation",
+    "select": true,
+    "insert": true,
+    "update": true,
+    "delete": true,
+    "truncate": false,
+    "trigger": false,
+    "references": false
+  },
+  {
+    "table": "user_preferences",
+    "select": true,
+    "insert": true,
+    "update": true,
+    "delete": true,
+    "truncate": false,
+    "trigger": false,
+    "references": false
+  }
+]

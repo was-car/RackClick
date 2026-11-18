@@ -1,0 +1,133 @@
+{
+  "checkpoint": "F-12.01",
+  "status": "done",
+  "reviewSha256": "4b46bc86ab9d8722095db42a511433d77f652070eaf77a703dd002f1ca207765",
+  "creditAdded": "0",
+  "closurePoints": "2699/84",
+  "roundedClosure": 32.13,
+  "globalProductPercentage": null,
+  "done": 67,
+  "pending": 212,
+  "inProgress": 1,
+  "completedWeightedResults": 11,
+  "baseline": "RC-CIERRE-20261112-v4",
+  "frozenStructureSha256": "e7a85f3f5f95421bed4b4aecd190a2190910634be52f2208d3d8f59b101ae9ee",
+  "otherTasksAndMilestonesUnchanged": true,
+  "applicationManifestSha256": "3ef5e4e923395fe0533bd0e40430ed78516984e453fdd3905e829988ad4b2e37",
+  "zipSha256": "db77c564477b6ea70a5fdc4bac29836d93a4a8088af25a2cc17475749ffdd789",
+  "zipEntries": 2023,
+  "zipBytes": 101690686,
+  "reproducedIdentical": true,
+  "applicationPayload": 76,
+  "operatorFiles": 26,
+  "dependencyFiles": 1907,
+  "licenseFiles": 2,
+  "sqlFiles": 48,
+  "labFilesMeasured": 54,
+  "tests": {
+    "passed": 20,
+    "failed": 0,
+    "skipped": 0,
+    "newMfaHttpOrBrowserExecutions": 0,
+    "reusedNode1395": true,
+    "reusedBrowserFacts5": true
+  },
+  "native": {
+    "artifacts": "artifacts_verified",
+    "runtime": "requirements_present",
+    "stage": "artifacts_staged",
+    "staged": "staging_verified",
+    "postgresOrApplicationStarted": false
+  },
+  "independentControls": {
+    "application": 16,
+    "inventory": 16,
+    "staging": 2,
+    "metadata": 4
+  },
+  "reviewSealedFiles": 6,
+  "minorObservation": "README CRCRLF preserved; no functional effect",
+  "newInstaller": false,
+  "installedOrPublished": false,
+  "vmAccessed": false,
+  "commitsOrPush": false,
+  "crtIncluded": false,
+  "testHostInApplication": false,
+  "qaCatalogAndGuideUnchanged": true,
+  "wascarObservationsAccessed": false,
+  "preservedCandidate20Archives": 5,
+  "selectedScannedFiles": 33,
+  "rawScannerFindings": 0,
+  "reviewedNonSecretFindings": 0,
+  "unreviewedSecretFindings": 0,
+  "generatorChecks": [
+    {
+      "tree": "worktree",
+      "script": "tools/progress_report.py",
+      "exitCode": 0
+    },
+    {
+      "tree": "worktree",
+      "script": "tools/build_master_roadmap.py",
+      "exitCode": 0
+    },
+    {
+      "tree": "worktree",
+      "script": "tools/build_remaining_work_plan.py",
+      "exitCode": 0
+    },
+    {
+      "tree": "worktree",
+      "script": "tools/windows/qa_guide.py",
+      "exitCode": 0
+    },
+    {
+      "tree": "root",
+      "script": "tools/progress_report.py",
+      "exitCode": 0
+    },
+    {
+      "tree": "root",
+      "script": "tools/build_master_roadmap.py",
+      "exitCode": 0
+    },
+    {
+      "tree": "root",
+      "script": "tools/build_remaining_work_plan.py",
+      "exitCode": 0
+    },
+    {
+      "tree": "root",
+      "script": "tools/windows/qa_guide.py",
+      "exitCode": 0
+    }
+  ],
+  "closingDocumentStatusOnlyDeltas": [
+    {
+      "path": "docs/PLAN-F1201-CANDIDATA-COMPLETA.md",
+      "reviewedSha256": "f7d7434f2abb60a21ece451e1ea577386b60cade94b8c417f04722a980d5f218",
+      "finalSha256": "b5aeb9e6fa160c2d25284aaeb345d8fc0d8437d3ee3b02f39a4d5729f593def7",
+      "scope": "status/checklist/review reference only; frozen bytes unchanged"
+    },
+    {
+      "path": "docs/PASO-044-CANDIDATA-COMPLETA-MFA.md",
+      "reviewedSha256": "44794bf0bbe554de0b87fc4349ac7bf0d34073d47d145ce900aa5a6451fd2ef3",
+      "finalSha256": "a0a160c2ae87aec70ed29f429274acbf35f1c8c8538e1c6e5c6a3094e22908d2",
+      "scope": "status/checklist/review reference only; frozen bytes unchanged"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-01-candidata/RESULTADOS.md",
+      "reviewedSha256": "62147a1d8f09ad955e3ddc3e4127cb1d270e68a2e6c22fa02c6f3fc29f7449d9",
+      "finalSha256": "3200407d8e6842af59cae0d57b39a52237faf9cde6918d1f01be976c02cc04a5",
+      "scope": "status/checklist/review reference only; frozen bytes unchanged"
+    },
+    {
+      "path": "docs/F12-CANDIDATA-48-01.json",
+      "reviewedSha256": "18d2c79d4a5c6095ccdd000f29ab10d5876c237582d7eea8c407581886fa7343",
+      "finalSha256": "b57eb5360590628cfdd64297c40226e62ad206888bde9776064548e082254ae1",
+      "scope": "status/checklist/review reference only; frozen bytes unchanged"
+    }
+  ],
+  "nextCheckpoint": "F-12.02",
+  "verificationPreparationIncident": "Primer lector final esperaba SHA256SUMS sin extensión; el manifiesto del revisor es SHA256SUMS.txt. Sólo se corrigió la ruta del lector privado y se repitió toda la verificación con éxito; sin cambios en recibos/producto/candidata."
+}

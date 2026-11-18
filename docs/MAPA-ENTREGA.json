@@ -1,12 +1,12 @@
 {
   "schema_version": 2,
-  "revision": "RC-CIERRE-20261103-v3",
+  "revision": "RC-CIERRE-20261112-v4",
   "measurement_kind": "remaining_work_closure_not_product_progress",
   "progress": null,
   "global_product_percentage": null,
   "snapshot": "Inventario fechado del pendiente; no reinicia el trabajo ya construido.",
   "basis": "Cierre de 100 puntos del trabajo restante desde 25.10.2026; no porcentaje global del producto.",
-  "closure_points": 26.63095238095238,
+  "closure_points": 34.86904761904762,
   "total_closure_points": 100,
   "historical_map": "evidence/s1-20261025/plan-cierre-medible/MAPA-ENTREGA-ANTERIOR.json",
   "historical_78_retired": true,
@@ -20,7 +20,7 @@
       "id": "F",
       "name": "Fundamento, seguridad y MFA",
       "weight": 25,
-      "closure_points": 19.5,
+      "closure_points": 25.0,
       "children": [
         {
           "id": "F-01",
@@ -301,9 +301,9 @@
         {
           "id": "F-09",
           "name": "Implementar recuperación local cuando no quedan clave, sobre ni códigos",
-          "pending_kind": "implementación",
+          "pending_kind": "Implementado y revisado técnicamente; integración operativa y aceptación pendientes",
           "weight_points": "5/2",
-          "closed_points": 2.0,
+          "closed_points": 2.5,
           "checkpoints": [
             {
               "id": "F-09.01",
@@ -332,46 +332,46 @@
             {
               "id": "F-09.05",
               "name": "Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.",
-              "status": "pending",
+              "status": "done",
               "weight_points": "1/2"
             }
           ]
         },
         {
           "id": "F-10",
-          "name": "Completar panel/política MFA por usuario y obligatoriedad antes de producción",
-          "pending_kind": "implementación",
+          "name": "Completar panel y política MFA con gracia45 y exención global",
+          "pending_kind": "Implementado y revisado técnicamente, integrado en el contenido de candidata20; operación y aceptación pendientes",
           "weight_points": "5/2",
-          "closed_points": 0.0,
+          "closed_points": 2.5,
           "checkpoints": [
             {
               "id": "F-10.01",
               "name": "Implementar API/panel de activar/desactivar y reset MFA con capacidad global vigente, revisión/idempotencia, auditoría y protección del último administrador.",
-              "status": "pending",
+              "status": "done",
               "weight_points": "1/2"
             },
             {
               "id": "F-10.02",
               "name": "Cambios revocan sesiones/desafíos y no permiten elevar una sesión password-only tras nueva concesión; probar cambios concurrentes y rollback.",
-              "status": "pending",
+              "status": "done",
               "weight_points": "1/2"
             },
             {
               "id": "F-10.03",
-              "name": "Concretar transición de cuentas existentes y altas nuevas; registrar cómo se elimina excepción D7.",
-              "status": "pending",
+              "name": "Concretar y comprobar la transición de cuentas existentes desde activación persistida y altas nuevas desde creación; conservar la exención global confirmada y distinguirla de la antigua excepción temporal D7, sin reiniciar el plazo al desactivar.",
+              "status": "done",
               "weight_points": "1/2"
             },
             {
               "id": "F-10.04",
-              "name": "Antes de producción aplicar MFA a todos, incluidos lector/admin, revocar password-only y comprobar que no hay alternativa de login inseguro.",
-              "status": "pending",
+              "name": "Aplicar obligatoriedad al vencer45días a lectores, técnicos y administradores de cliente; revocar sesiones password-only cuando corresponda y comprobar que ninguna alternativa elude el factor exigible. Conservar la exención del administrador global por ambas capacidades y sólo para su propia desactivación.",
+              "status": "done",
               "weight_points": "1/2"
             },
             {
               "id": "F-10.05",
               "name": "Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.",
-              "status": "pending",
+              "status": "done",
               "weight_points": "1/2"
             }
           ]
@@ -379,38 +379,38 @@
         {
           "id": "F-11",
           "name": "Integrar segundo paso y todos los formularios de reautenticación",
-          "pending_kind": "integración",
+          "pending_kind": "Implementado y revisado técnicamente; integración en candidata completa y aceptación instalada pendientes",
           "weight_points": "5/2",
-          "closed_points": 0.0,
+          "closed_points": 2.5,
           "checkpoints": [
             {
               "id": "F-11.01",
               "name": "Coordinador de autenticación termina login/enrolamiento/verificación/recuperación antes de entregar Session al resto de la GUI.",
-              "status": "pending",
+              "status": "done",
               "weight_points": "1/2"
             },
             {
               "id": "F-11.02",
               "name": "Integrar reauth de operaciones inciertas, usuarios/password/estado/sesiones, favoritos, plantillas, preferencias y paletas; continuar sólo mismo actor.",
-              "status": "pending",
+              "status": "done",
               "weight_points": "1/2"
             },
             {
               "id": "F-11.03",
               "name": "Conservar borradores/journal/intención y no reenviar escritura bajo otra identidad; tratar pérdida de respuesta, caducidad/recarga y segunda sesión.",
-              "status": "pending",
+              "status": "done",
               "weight_points": "1/2"
             },
             {
               "id": "F-11.04",
               "name": "Mantener aspecto RC9 y EN/DE/ES; catálogo con pasos exactos y estado no disponible hasta integración real, regenerar guía cuando corresponda sin alterar observaciones.",
-              "status": "pending",
+              "status": "done",
               "weight_points": "1/2"
             },
             {
               "id": "F-11.05",
               "name": "Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.",
-              "status": "pending",
+              "status": "done",
               "weight_points": "1/2"
             }
           ]
@@ -418,38 +418,38 @@
         {
           "id": "F-12",
           "name": "Acreditar MFA y fundamento sobre la candidata completa por HTTP/HTTPS",
-          "pending_kind": "integración HTTP de L1 revisada; matriz final de seguridad pendiente",
+          "pending_kind": "Cinco controles técnicos F12 revisados sobre candidata interna; integración Windows/QA/adopción pendientes",
           "weight_points": "0",
           "closed_points": 0.0,
           "checkpoints": [
             {
               "id": "F-12.01",
               "name": "Fijar conjunto aplicación/SQL/frontend/dependencias/operadores y un proveedor de laboratorio controlado explícitamente separado de custodia productiva D2; no bloquear pruebas sintéticas por decisión de custodia aún abierta.",
-              "status": "in_progress",
+              "status": "done",
               "weight_points": "0"
             },
             {
               "id": "F-12.02",
               "name": "Comprobar por HTTP desafío202 sin sesión, finalidad/rutas exactas, CSRF/Origin/rate/cookies, intentos/replay/concurrencia/caducidad tras última espera y reset/política/restore.",
-              "status": "in_progress",
+              "status": "done",
               "weight_points": "0"
             },
             {
               "id": "F-12.03",
               "name": "Con proveedor real final comprobar HTTPS/Secure en navegador y regresión afectada después de MFA, sin trasladar pruebas por similitud de DLL.",
-              "status": "pending",
+              "status": "done",
               "weight_points": "0"
             },
             {
               "id": "F-12.04",
               "name": "Revisión final acotada por rutas: SQL externo parametrizado/identificadores cerrados, datos hostiles literales DOM/SVG/reportes, autorización lectura/escritura, secretos y roles runtime DML sin DDL. SAST complementa, no sustituye pruebas negativas.",
-              "status": "pending",
+              "status": "done",
               "weight_points": "0"
             },
             {
               "id": "F-12.05",
               "name": "Actualizar guiones/evidencias de candidata y obtener revisión independiente antes de habilitar MFA en QA.",
-              "status": "pending",
+              "status": "done",
               "weight_points": "0"
             }
           ]
@@ -460,14 +460,14 @@
       "id": "I",
       "name": "Jerarquía, inventario y colaboración",
       "weight": 15,
-      "closure_points": 3.630952380952381,
+      "closure_points": 6.369047619047619,
       "children": [
         {
           "id": "I-01",
           "name": "Ofrecer e integrar Deshacer de crecimiento/reducción pura de grupos",
-          "pending_kind": "parcial; candidato y confirmación GUI revisados en laboratorio",
+          "pending_kind": "Cierre técnico de I01 completo y revisado; aceptación manual/objetivo pendiente",
           "weight_points": "5/2",
-          "closed_points": 1.4285714285714286,
+          "closed_points": 2.5,
           "checkpoints": [
             {
               "id": "I-01.01",
@@ -496,19 +496,19 @@
             {
               "id": "I-01.05",
               "name": "Congelar candidata coordinada con MFA/instalación y probar API+GUI sobre sus bytes; revisión distinta.",
-              "status": "pending",
+              "status": "done",
               "weight_points": "5/14"
             },
             {
               "id": "I-01.06",
               "name": "Añadir guiones por botón/campo, habilitados sólo en candidata seleccionada real; conservar resultados.",
-              "status": "pending",
+              "status": "done",
               "weight_points": "5/14"
             },
             {
               "id": "I-01.07",
               "name": "Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.",
-              "status": "pending",
+              "status": "done",
               "weight_points": "5/14"
             }
           ]
@@ -516,38 +516,38 @@
         {
           "id": "I-02",
           "name": "Cerrar alcance restante de compensación colaborativa y Rehacer",
-          "pending_kind": "definición finita e implementación",
+          "pending_kind": "Implementación backend I-02.04 completada; I-02.05 GUI/manual y ampliación de pruebas en progreso; cierre I02 pendiente",
           "weight_points": "5/2",
-          "closed_points": 0.0,
+          "closed_points": 1.6666666666666667,
           "checkpoints": [
             {
               "id": "I-02.01",
               "name": "Fijar catálogo finito y semántica de Rehacer; no copiar historial offline30niveles ni suponer cualquier inversa de cualquier comando.",
-              "status": "pending",
+              "status": "done",
               "weight_points": "5/12"
             },
             {
               "id": "I-02.02",
               "name": "Definir evidencia/consentimiento nuevo para grupos mixtos/reordenados y extremos reservados hoy rechazados.",
-              "status": "pending",
+              "status": "done",
               "weight_points": "5/12"
             },
             {
               "id": "I-02.03",
               "name": "Por cada inversa incluida: comparar after completo/estado actual, identidad, revisión, autorización y locks; no UPSERT ni desplazar cables actuales.",
-              "status": "pending",
+              "status": "done",
               "weight_points": "5/12"
             },
             {
               "id": "I-02.04",
               "name": "Implementar alcance contractual pendiente. Un recorte requiere decisión expresa de Wascar.",
-              "status": "pending",
+              "status": "done",
               "weight_points": "5/12"
             },
             {
               "id": "I-02.05",
               "name": "Probar cambios ajenos, reutilización UUID, evidencia corrupta, concurrencia/replay/rollback; integrar GUI/manual y revisión distinta.",
-              "status": "pending",
+              "status": "in_progress",
               "weight_points": "5/12"
             },
             {

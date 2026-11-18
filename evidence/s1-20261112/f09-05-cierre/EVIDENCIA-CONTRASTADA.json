@@ -1,0 +1,239 @@
+{
+  "auditDate": "2026-11-12",
+  "historicalDate": "2026-11-11",
+  "historicalEvidenceSha256": "948defc3db5785f487f1572a84e99d4dc7443533f68bb470e85d1f12f82aaaf7",
+  "historicalNativeProductSha256": "d9366dbe9be377d4147417fd8c51e40aaa302b82c8d3bd9b830c67d68980b909",
+  "newNativeExecution": false,
+  "vmAccessed": false,
+  "originalFilesChanged": false,
+  "receipts": [
+    {
+      "name": "baseline-sanitized.json",
+      "sha256": "613121b1cad71f2291b23547c0c3d6de8843aeddc9f3b4e65f6786cf2f8e64d6",
+      "matchesHistorical": true
+    },
+    {
+      "name": "failed-start-sanitized.json",
+      "sha256": "7192d598ef5ae91478a14aee99ee747cce9c4aaed5dd99b4211fbc4e7ea522f4",
+      "matchesHistorical": true
+    },
+    {
+      "name": "loss-trigger-sanitized.json",
+      "sha256": "fa7ce0cdc3d262fbc830da74a3315be1f1cb83ecb50093a074bdd33aac702645",
+      "matchesHistorical": true
+    },
+    {
+      "name": "provision-sanitized.json",
+      "sha256": "bd1330f672d40a2828934785a13ee07598c45047197f5af9a8e57204df822a89",
+      "matchesHistorical": true
+    },
+    {
+      "name": "recovered-sanitized.json",
+      "sha256": "ffb85c1eec2db34dced5ab38b36235a9a04dbdf195a69beaec416fb913ef19ee",
+      "matchesHistorical": true
+    }
+  ],
+  "cliPhases": [
+    {
+      "action": "prepare",
+      "receiptSha256": "cd7ab8f90e7e7c42e11d83af69153fa6bcba9807077c4de4abf9385f52b1d745",
+      "matchesHistorical": true,
+      "sessionGranted": false,
+      "serviceVerified": false
+    },
+    {
+      "action": "export",
+      "receiptSha256": "9b41599c076db07acae4fbeebdd6e5eaa705739bcdae01f0047297b46bfa532b",
+      "matchesHistorical": true,
+      "sessionGranted": false,
+      "serviceVerified": false
+    },
+    {
+      "action": "apply",
+      "receiptSha256": "22ac49a92fe7069956d60bdb1696531a8d4a0cd5bd14663a3493bac19e3ac3a8",
+      "matchesHistorical": true,
+      "sessionGranted": false,
+      "serviceVerified": false
+    },
+    {
+      "action": "publish",
+      "receiptSha256": "a182a80e9f0b22de196abb276411b126666e78ccd7e00fcebb34e60464f0a417",
+      "matchesHistorical": true,
+      "sessionGranted": false,
+      "serviceVerified": false
+    },
+    {
+      "action": "complete",
+      "receiptSha256": "5cfb65427a779b4ef1f16be80e14428e0eb24f74dd3be454c938113f42727215",
+      "matchesHistorical": true,
+      "sessionGranted": false,
+      "serviceVerified": false
+    }
+  ],
+  "phases": [
+    {
+      "phase": "CatalogInitialize",
+      "parentResultSha256": "6041df3e9b345d68be886f995c452395674ea950cd3ca9992c13b64f3aa9cbd0",
+      "wrapperSha256": "3a7d767d6084b34271900e61563e9baec7380e0ed04b649fb195de570bdd5cee",
+      "observedStdoutSha256": "13cd3d00148cbb2a62d14e3c82e3747f44db7890b8c10ca1619878db11d4e7aa",
+      "executor": "SYSTEM",
+      "exitCode": 0,
+      "wrapperAndContentMatched": true
+    },
+    {
+      "phase": "StartAppInitial",
+      "parentResultSha256": "6041df3e9b345d68be886f995c452395674ea950cd3ca9992c13b64f3aa9cbd0",
+      "wrapperSha256": "3ef3d692a3496f77cda8f94d331e36f5a6b123971e586a66180adbf4b9a355a4",
+      "observedStdoutSha256": "cfa4294743ce33fc71d2e7ba85a7778c842e6e553fd419630ba00c286e2c4244",
+      "executor": "SYSTEM",
+      "exitCode": 0,
+      "wrapperAndContentMatched": true
+    },
+    {
+      "phase": "Baseline",
+      "parentResultSha256": "6041df3e9b345d68be886f995c452395674ea950cd3ca9992c13b64f3aa9cbd0",
+      "wrapperSha256": "462dc1df2d651209e6199b093fcb64be5e0a2fb7f87cc8609f2a28ad7eb40337",
+      "observedStdoutSha256": "32e276a190299a8412112d5f8a98c2cba469b1e3df4258a1f2dd6c23c3aee7fb",
+      "executor": "Administrator HTTP client",
+      "exitCode": 0,
+      "wrapperAndContentMatched": true
+    },
+    {
+      "phase": "StopBeforeLoss",
+      "parentResultSha256": "6041df3e9b345d68be886f995c452395674ea950cd3ca9992c13b64f3aa9cbd0",
+      "wrapperSha256": "77724101f6536c5650ccd0d751d712a3420c6af055cd480f1ac578dcebfe3e87",
+      "observedStdoutSha256": "b539f8d4e31d3163a4c507643b37ae8dbc986dce0b0e9a15cfcc84628fabcac4",
+      "executor": "SYSTEM",
+      "exitCode": 0,
+      "wrapperAndContentMatched": true
+    },
+    {
+      "phase": "RemoveKey1",
+      "parentResultSha256": "6041df3e9b345d68be886f995c452395674ea950cd3ca9992c13b64f3aa9cbd0",
+      "wrapperSha256": "4ef33fc891f89e26607e38427f49c040561f1d01d77d0ac99029596ab374c95d",
+      "observedStdoutSha256": "ea5b23354a0e3220986cc1e60d15a4198b5cdd563e7f327d656b5a87935454af",
+      "executor": "SYSTEM",
+      "exitCode": 0,
+      "wrapperAndContentMatched": true
+    },
+    {
+      "phase": "StartWithMissingKeyRequested",
+      "parentResultSha256": "6041df3e9b345d68be886f995c452395674ea950cd3ca9992c13b64f3aa9cbd0",
+      "wrapperSha256": "3ef3d692a3496f77cda8f94d331e36f5a6b123971e586a66180adbf4b9a355a4",
+      "observedStdoutSha256": "71737a23973970a10ea165975715747f99bf5c648d142923ed43acedced7c8d1",
+      "executor": "SYSTEM",
+      "exitCode": 0,
+      "wrapperAndContentMatched": true
+    },
+    {
+      "phase": "FailedStart",
+      "parentResultSha256": "6041df3e9b345d68be886f995c452395674ea950cd3ca9992c13b64f3aa9cbd0",
+      "wrapperSha256": "157c978e6ad8db9ab1c44b252ea583d25d4766c6f05b08b5fd9e7eac2f5e7ada",
+      "observedStdoutSha256": "0338437078d8d9c181ed1721938a268fc2e2bd40ae3b36804df32ff3264091c4",
+      "executor": "SYSTEM",
+      "exitCode": 0,
+      "wrapperAndContentMatched": true
+    },
+    {
+      "phase": "Prepare",
+      "parentResultSha256": "6041df3e9b345d68be886f995c452395674ea950cd3ca9992c13b64f3aa9cbd0",
+      "wrapperSha256": "9cd848d990ac0a7a62b09d8b21e6f16e131ade9e5cc4a979400ccfb7f2ed9dd6",
+      "observedStdoutSha256": "51946a33a03bb8b157f35f2e2473c952daefc7b91a3a49944c5f39ad41139140",
+      "executor": "SYSTEM",
+      "exitCode": 0,
+      "wrapperAndContentMatched": true
+    },
+    {
+      "phase": "Export",
+      "parentResultSha256": "6041df3e9b345d68be886f995c452395674ea950cd3ca9992c13b64f3aa9cbd0",
+      "wrapperSha256": "692aed44bfbdb8b76c873df6f9533f9399426d6ee8ffaef8fb1f6063b0ba70e4",
+      "observedStdoutSha256": "c4b875d0a333d13702c4bb6ae6d908266f0491280a1de71b1b3ca7cd12680d73",
+      "executor": "SYSTEM",
+      "exitCode": 0,
+      "wrapperAndContentMatched": true
+    },
+    {
+      "phase": "Apply",
+      "parentResultSha256": "6041df3e9b345d68be886f995c452395674ea950cd3ca9992c13b64f3aa9cbd0",
+      "wrapperSha256": "4a5f615e7e564483c26d4e6856995ff06ea2c9f26f320860c0d0f08088833579",
+      "observedStdoutSha256": "74121bd018635dc746ae2f440452c378be2b20cf1b9878703a296d80cd1bf27e",
+      "executor": "SYSTEM",
+      "exitCode": 0,
+      "wrapperAndContentMatched": true
+    },
+    {
+      "phase": "Publish",
+      "parentResultSha256": "6041df3e9b345d68be886f995c452395674ea950cd3ca9992c13b64f3aa9cbd0",
+      "wrapperSha256": "d042d881b70559b2a9aa5b48d88b3860313e7cf7867c4d9446a4ac5bec0b69d2",
+      "observedStdoutSha256": "2707eb8f9f5b14988804cfbfc0647f17334b1efe28b2b0a75b12167df157ed72",
+      "executor": "SYSTEM",
+      "exitCode": 0,
+      "wrapperAndContentMatched": true
+    },
+    {
+      "phase": "Complete",
+      "parentResultSha256": "6041df3e9b345d68be886f995c452395674ea950cd3ca9992c13b64f3aa9cbd0",
+      "wrapperSha256": "251286b6ba671a9c2b06bde41da4959cfcbe62b756e81faef3528a28cf147e36",
+      "observedStdoutSha256": "de9da866b148166bde5a7388c819435bc3bbd45fea4a2a7479d3f191b8a1738a",
+      "executor": "SYSTEM",
+      "exitCode": 0,
+      "wrapperAndContentMatched": true
+    },
+    {
+      "phase": "StartRecovered",
+      "parentResultSha256": "6041df3e9b345d68be886f995c452395674ea950cd3ca9992c13b64f3aa9cbd0",
+      "wrapperSha256": "3ef3d692a3496f77cda8f94d331e36f5a6b123971e586a66180adbf4b9a355a4",
+      "observedStdoutSha256": "7bb59ba299e778d4475b6bf9de685bcfa41cbbd02bd62e38a963f4f636706be8",
+      "executor": "SYSTEM",
+      "exitCode": 0,
+      "wrapperAndContentMatched": true
+    },
+    {
+      "phase": "Recovered",
+      "parentResultSha256": "6041df3e9b345d68be886f995c452395674ea950cd3ca9992c13b64f3aa9cbd0",
+      "wrapperSha256": "467fa58622965e0067b8ef7fd324891db3bacb89183d0ba8b89928703efc2cd1",
+      "observedStdoutSha256": "3b20c87deb2dc53e7dbfd4ea4a6b188c1f62ecc36b2e7312aec5620e2e0abbd9",
+      "executor": "Administrator HTTP client",
+      "exitCode": 0,
+      "wrapperAndContentMatched": true
+    },
+    {
+      "phase": "StopOwnApp",
+      "parentResultSha256": "6041df3e9b345d68be886f995c452395674ea950cd3ca9992c13b64f3aa9cbd0",
+      "wrapperSha256": "77724101f6536c5650ccd0d751d712a3420c6af055cd480f1ac578dcebfe3e87",
+      "observedStdoutSha256": "6ceafd9650f6eee0ee32a5b02ace1e65f6fa84deffb0dff6975e7eece707052f",
+      "executor": "SYSTEM",
+      "exitCode": 0,
+      "wrapperAndContentMatched": true
+    },
+    {
+      "phase": "StopOwnDatabase",
+      "parentResultSha256": "6041df3e9b345d68be886f995c452395674ea950cd3ca9992c13b64f3aa9cbd0",
+      "wrapperSha256": "30d959148a4810b90a4945a39d1b5ec92e77b539ea03cfb6f0bab4c3d032cb94",
+      "observedStdoutSha256": "9d33620fa39740e20988504a418c74fe650194cc956ac228da8c5942ae146d82",
+      "executor": "SYSTEM",
+      "exitCode": 0,
+      "wrapperAndContentMatched": true
+    }
+  ],
+  "identicalParentResultReason": "Each parent result contains only exitCode=0; identical hashes are expected, not unique phase receipts or authentication. Phase attribution also checks wrapper and stdout metadata.",
+  "originalLimits": [
+    "loss of key material with reliable metadata; no loss of all metadata",
+    "one loss operation, not a second independent loss",
+    "old challenge request uses an invalid TOTP; old recovery request uses an actual previous recovery code",
+    "no power-loss/reboot/installer48/Restore48/adoption test",
+    "SYSTEM HTTP client failures preserved; final HTTP client is Administrator",
+    "no physical off-server custody acceptance; new envelope stays in private synthetic custody directory",
+    "administrator maintenance without SYSTEM not exercised",
+    "retirement after loss without a new rotation not exercised"
+  ],
+  "finalState": {
+    "existingServicesRunningUnchangedProcessIds": 2,
+    "ownServicesStopped": 2,
+    "ownListeningPorts": 0,
+    "ownTemporaryTasksRemaining": 0,
+    "previousAttemptPreserved": true,
+    "vmPowerOrSnapshotsChanged": false,
+    "observationSha256": "bc4060940c0324d2b36f4e2b1c9c002b8c7c7dee5c0a965d3f5d0e762687fdf3"
+  }
+}

@@ -1,0 +1,269 @@
+{
+  "date": "2026-11-12",
+  "runs": [
+    {
+      "mode": "new",
+      "result": {
+        "mode": "new",
+        "exitCode": 0,
+        "counts": {
+          "total": "7",
+          "executed": "7",
+          "passed": "7",
+          "failed": "0",
+          "error": "0",
+          "timeout": "0",
+          "aborted": "0",
+          "inconclusive": "0",
+          "passedButRunAborted": "0",
+          "notRunnable": "0",
+          "notExecuted": "0",
+          "disconnected": "0",
+          "warning": "0",
+          "completed": "0",
+          "inProgress": "0",
+          "pending": "0"
+        },
+        "cases": [
+          {
+            "name": "RackClick.Quality.Tests.MfaAdministrationConcurrencyTests.ConcurrentIdenticalRequestReturnsOneReceiptAndDoesNotRepeatRevocationOrAudit",
+            "outcome": "Passed"
+          },
+          {
+            "name": "RackClick.Quality.Tests.MfaAdministrationConcurrencyTests.AuthorityOrSessionRevokedWhileWaitingCannotAuthorizeTheQueuedChange(revokeSession: True)",
+            "outcome": "Passed"
+          },
+          {
+            "name": "RackClick.Quality.Tests.MfaAdministrationConcurrencyTests.NewGlobalGrantsOrGroupMembershipNeverUpgradeAPasswordOnlySession(byMembership: True)",
+            "outcome": "Passed"
+          },
+          {
+            "name": "RackClick.Quality.Tests.MfaAdministrationConcurrencyTests.NewGlobalGrantsOrGroupMembershipNeverUpgradeAPasswordOnlySession(byMembership: False)",
+            "outcome": "Passed"
+          },
+          {
+            "name": "RackClick.Quality.Tests.MfaAdministrationConcurrencyTests.DifferentConcurrentChangesAtTheSameRevisionCommitOnlyOneAndRevokeAllTargetAccess",
+            "outcome": "Passed"
+          },
+          {
+            "name": "RackClick.Quality.Tests.MfaAdministrationConcurrencyTests.AuthorityOrSessionRevokedWhileWaitingCannotAuthorizeTheQueuedChange(revokeSession: False)",
+            "outcome": "Passed"
+          },
+          {
+            "name": "RackClick.Quality.Tests.MfaAdministrationConcurrencyTests.FailureInReceiptAfterAuditRollsBackEveryRevocationAndRevisionAndAllowsANewAttempt",
+            "outcome": "Passed"
+          }
+        ],
+        "serverSha256": "768df75ea0db5afa349d4d8a4191856cd83b29a19b35ab4d1541b3b5f3f177bf",
+        "testsSha256": "e1960017363d8e3588fcca7b0a9fe6c19a5ebba274148a57c4a303675dd77000",
+        "trxSha256": "23d8c206168495b0190d1d3bc8f4a19b347ffc1ca7cae31b9f50de1568a42533",
+        "newIsolatedPg": true,
+        "postgresql": "17.11",
+        "ownClusterStopped": true,
+        "provider": "synthetic DI only in HTTP/browser fixtures",
+        "vmAccessed": false
+      }
+    },
+    {
+      "mode": "foci",
+      "result": {
+        "mode": "foci",
+        "exitCode": 0,
+        "counts": {
+          "total": "33",
+          "executed": "33",
+          "passed": "33",
+          "failed": "0",
+          "error": "0",
+          "timeout": "0",
+          "aborted": "0",
+          "inconclusive": "0",
+          "passedButRunAborted": "0",
+          "notRunnable": "0",
+          "notExecuted": "0",
+          "disconnected": "0",
+          "warning": "0",
+          "completed": "0",
+          "inProgress": "0",
+          "pending": "0"
+        },
+        "cases": [
+          {
+            "name": "RackClick.Quality.Tests.MfaAccountManagementTests.NewAccountsHaveTheirOwnCreationDeadlineAndCannotExtendItByDisabling",
+            "outcome": "Passed"
+          },
+          {
+            "name": "RackClick.Quality.Tests.MfaGraceEnforcementTests.GlobalAdministratorIsExemptButClientScopedGrantsDoNotExemptAUser",
+            "outcome": "Passed"
+          },
+          {
+            "name": "RackClick.Quality.Tests.MfaDashboardHttpTests.SelfActivationOverHttpRevokesTheOldSessionAndRequiresEnrollmentBeforeApiAccess",
+            "outcome": "Passed"
+          },
+          {
+            "name": "RackClick.Quality.Tests.MfaAdministrationConcurrencyTests.AuthorityOrSessionRevokedWhileWaitingCannotAuthorizeTheQueuedChange(revokeSession: False)",
+            "outcome": "Passed"
+          },
+          {
+            "name": "RackClick.Quality.Tests.MfaGraceEnforcementTests.CompletedMfaSessionsContinueAfterGraceButUnavailableProviderCannotIssuePasswordSession",
+            "outcome": "Passed"
+          },
+          {
+            "name": "RackClick.Quality.Tests.MfaAdministrationClosureTests.AdminMayDisableAnotherFactorWithinGraceWithoutExtendingDeadlineAndReplayIsExact",
+            "outcome": "Passed"
+          },
+          {
+            "name": "RackClick.Quality.Tests.MfaAccountManagementTests.ExistingUsersHaveFortyFiveDaysFromRolloutAndNoInventedCreationDate",
+            "outcome": "Passed"
+          },
+          {
+            "name": "RackClick.Quality.Tests.MfaAccountManagementTests.OnlyTheGlobalAdministratorMayDisableTheirOwnFactorAfterDeadline",
+            "outcome": "Passed"
+          },
+          {
+            "name": "RackClick.Quality.Tests.MfaGraceEnforcementTests.GraceAllowsPasswordSessionAndNewAccountsDoNotInheritAnOldDeadline",
+            "outcome": "Passed"
+          },
+          {
+            "name": "RackClick.Quality.Tests.MfaGraceEnforcementTests.ExistingAccountsUseRolloutAndPasswordOnlySessionsLoseAccessAtExpiry",
+            "outcome": "Passed"
+          },
+          {
+            "name": "RackClick.Quality.Tests.MfaGraceEnforcementTests.RealProviderRolloutInitializationIsPersistedAndNeverRestarted",
+            "outcome": "Passed"
+          },
+          {
+            "name": "RackClick.Quality.Tests.MfaAdministrationConcurrencyTests.ConcurrentIdenticalRequestReturnsOneReceiptAndDoesNotRepeatRevocationOrAudit",
+            "outcome": "Passed"
+          },
+          {
+            "name": "RackClick.Quality.Tests.MfaAdministrationConcurrencyTests.NewGlobalGrantsOrGroupMembershipNeverUpgradeAPasswordOnlySession(byMembership: False)",
+            "outcome": "Passed"
+          },
+          {
+            "name": "RackClick.Quality.Tests.MfaAccountManagementTests.AdministratorMutationRequiresCurrentCompletedMfaAndCannotBypassOwnPasswordRoute",
+            "outcome": "Passed"
+          },
+          {
+            "name": "RackClick.Quality.Tests.MfaAccountManagementTests.AdministratorCannotDisableAnotherUsersFactorAfterTheirDeadline",
+            "outcome": "Passed"
+          },
+          {
+            "name": "RackClick.Quality.Tests.MfaAccountManagementTests.EnableReplayReturnsTheExactReceiptWithoutDuplicatingAuditOrRevision",
+            "outcome": "Passed"
+          },
+          {
+            "name": "RackClick.Quality.Tests.MfaAccountManagementTests.SelfChangingAnActiveFactorRequiresCompletedMfaAndCurrentGlobalPrivilegesAreRechecked",
+            "outcome": "Passed"
+          },
+          {
+            "name": "RackClick.Quality.Tests.MfaDashboardHttpTests.AdministrativeChangesRequireCompletedMfaAndTheAdminNeverReceivesAnotherUsersSeed",
+            "outcome": "Passed"
+          },
+          {
+            "name": "RackClick.Quality.Tests.MfaDashboardHttpTests.PersonalAndAdminHttpReadsArePrivateAndMutationsKeepOriginCsrfActorAndRevisionGuards",
+            "outcome": "Passed"
+          },
+          {
+            "name": "RackClick.Quality.Tests.MfaGraceEnforcementTests.ExpiredLoginCreatesEnrollmentChallengeWithoutAnApiSessionAndAuditsOnlyOnce",
+            "outcome": "Passed"
+          },
+          {
+            "name": "RackClick.Quality.Tests.MfaAccountManagementTests.AuditFailureRollsBackPolicyFactorSessionChallengeRecoveryAndRevision",
+            "outcome": "Passed"
+          },
+          {
+            "name": "RackClick.Quality.Tests.MfaGraceEnforcementTests.SessionRevalidationUsesDatabaseTimeAfterAnAccountLockWait",
+            "outcome": "Passed"
+          },
+          {
+            "name": "RackClick.Quality.Tests.MfaAdministrationConcurrencyTests.DifferentConcurrentChangesAtTheSameRevisionCommitOnlyOneAndRevokeAllTargetAccess",
+            "outcome": "Passed"
+          },
+          {
+            "name": "RackClick.Quality.Tests.MfaAccountManagementTests.OrdinaryUsersCannotDisableAfterDeadlineEvenWithACompletedMfaSession",
+            "outcome": "Passed"
+          },
+          {
+            "name": "RackClick.Quality.Tests.MfaAdministrationConcurrencyTests.NewGlobalGrantsOrGroupMembershipNeverUpgradeAPasswordOnlySession(byMembership: True)",
+            "outcome": "Passed"
+          },
+          {
+            "name": "RackClick.Quality.Tests.MfaAccountManagementTests.SelfEnableRevokesEverySessionAndChallengeAndRequiresEnrollmentWithoutAnApiSession",
+            "outcome": "Passed"
+          },
+          {
+            "name": "RackClick.Quality.Tests.MfaAccountManagementTests.ResetRevokesFactorSessionsChallengesAndRecoveryCodesAndPreservesMandatoryEnrollment",
+            "outcome": "Passed"
+          },
+          {
+            "name": "RackClick.Quality.Tests.MfaAccountManagementTests.SelfDisableWithinGraceRequiresPasswordAndCompletedMfaAndRevokesRecoveryMaterial",
+            "outcome": "Passed"
+          },
+          {
+            "name": "RackClick.Quality.Tests.MfaAccountManagementTests.ConflictsInvalidPasswordsUnavailableProviderAndForeignTargetsDoNotMutate",
+            "outcome": "Passed"
+          },
+          {
+            "name": "RackClick.Quality.Tests.MfaAdministrationConcurrencyTests.AuthorityOrSessionRevokedWhileWaitingCannotAuthorizeTheQueuedChange(revokeSession: True)",
+            "outcome": "Passed"
+          },
+          {
+            "name": "RackClick.Quality.Tests.MfaAccountManagementTests.ClientScopedAdministrativeGrantsDoNotCreateTheGlobalAdministratorException",
+            "outcome": "Passed"
+          },
+          {
+            "name": "RackClick.Quality.Tests.MfaAdministrationConcurrencyTests.FailureInReceiptAfterAuditRollsBackEveryRevocationAndRevisionAndAllowsANewAttempt",
+            "outcome": "Passed"
+          },
+          {
+            "name": "RackClick.Quality.Tests.MfaAdministrationClosureTests.OwnResetRequiresPasswordAndVerifiedMfaAndPreservesDeadlineWhileForcingEnrollment",
+            "outcome": "Passed"
+          }
+        ],
+        "serverSha256": "768df75ea0db5afa349d4d8a4191856cd83b29a19b35ab4d1541b3b5f3f177bf",
+        "testsSha256": "e1960017363d8e3588fcca7b0a9fe6c19a5ebba274148a57c4a303675dd77000",
+        "trxSha256": "257fcd181687add3757044a06ad3f120a5e13795d0d024dbb0537e021138f0f3",
+        "newIsolatedPg": true,
+        "postgresql": "17.11",
+        "ownClusterStopped": true,
+        "provider": "synthetic DI only in HTTP/browser fixtures",
+        "vmAccessed": false
+      }
+    }
+  ],
+  "builds": [
+    {
+      "mode": "build",
+      "exitCode": 0,
+      "serverSha256": "768df75ea0db5afa349d4d8a4191856cd83b29a19b35ab4d1541b3b5f3f177bf",
+      "testsSha256": "e1960017363d8e3588fcca7b0a9fe6c19a5ebba274148a57c4a303675dd77000",
+      "serverUnchanged": true,
+      "buildProjectReferences": false,
+      "binlogs": [
+        {
+          "name": "build-20261112-104628--13016--kB3dB9.binlog",
+          "sha256": "d27e827c90cd43f78ae971dbdeb6f87651cab5cb3a65f2e8961a506e3bd14ce9"
+        }
+      ]
+    },
+    {
+      "mode": "build",
+      "exitCode": 1,
+      "serverSha256": "768df75ea0db5afa349d4d8a4191856cd83b29a19b35ab4d1541b3b5f3f177bf",
+      "testsSha256": "1a08e27c0106a3bd7c916cc228969ebf92a09b7bce045db9230c78d205ec696d",
+      "serverUnchanged": true,
+      "buildProjectReferences": false,
+      "binlogs": [
+        {
+          "name": "build-20261112-104614--20492--biGq6p.binlog",
+          "sha256": "dc19017f32d47ce308e9e777999c20bb5f8e58051fa06f3095c4218ae6089eaa"
+        }
+      ]
+    }
+  ],
+  "note": "7 nuevos incluidos en 33; no sumar como40casos únicos. Primer build rechazado por analizador xUnit2031 en aserciones nuevas; corregido sólo test antes de compilar0errores/advertencias. No hubo defecto de producto ni fase roja de producto.",
+  "environment": "Windows, SDK10.0.401, PG17.11, bases nuevas, runtime separado sin DDL; clústeres propios detenidos.",
+  "vmAccessed": false,
+  "productChanged": false
+}

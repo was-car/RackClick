@@ -26,9 +26,10 @@ const edge = spawn(process.env.RACKCLICK_EDGE_PATH || 'C:/Program Files (x86)/Mi
  '--remote-debugging-port=' + port, '--user-data-dir=' + profile, 'about:blank',
 ], { windowsHide: true, stdio: 'ignore' });
 const sockets = [], checks = [], responses = [], exceptions = [];
-let ownIntention = null, browser, stage = 'browser_start', secretAdmin = '', secretOrdinary = '';
+let ownIntention = null, browser, diagnosticTab, stage = 'browser_start', lastWait = '', secretAdmin = '', secretOrdinary = '';
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 async function poll(action, label, timeout = 25000) {
+ lastWait = label;
  const end = Date.now() + timeout;
  while (Date.now() < end) { try { const value = await action(); if (value) return value; } catch {} await delay(80); }
  throw Error('Fixed stage failed: ' + label);
@@ -137,12 +138,12 @@ async function enroll(tab) {
  return secret;
 }
 async function confirmAction(tab, container, action, own) {
- await tab.wait(`!!document.querySelector(${JSON.stringify(container + ' [data-mfa-action="' + action + '"]')})&&!document.querySelector(${JSON.stringify(container + ' [data-mfa-action="' + action + '"]')}).disabled`, 'action available');
+ await tab.wait(`!!document.querySelector(${JSON.stringify(container + ' [data-mfa-action="' + action + '"]')})&&!document.querySelector(${JSON.stringify(container + ' [data-mfa-action="' + action + '"]')}).matches(':disabled')`, 'action available');
  await tab.click(container + ' [data-mfa-action="' + action + '"]');
  if (own) await tab.field(container + ' [data-mfa-password]', password);
  else assert.ok(await tab.evaluate(`!document.querySelector(${JSON.stringify(container + ' [data-mfa-password]')})`));
  await tab.click(container + ' [data-mfa-ack]');
- await tab.wait(`!document.querySelector(${JSON.stringify(container + ' [data-mfa-account-save]')}).disabled`, 'confirmation available');
+ await tab.wait(`!document.querySelector(${JSON.stringify(container + ' [data-mfa-account-save]')}).matches(':disabled')`, 'confirmation available');
  await tab.click(container + ' [data-mfa-account-save]');
 }
 
@@ -158,7 +159,7 @@ try {
  checks.push('ordinary_password_session_has_server_derived_35_day_notice');
 
  stage = 'admin_exemption_languages';
- const admin = await context(); await login(admin, username); await admin.wait(`!!document.querySelector('.ir-nav')`, 'admin grace session');
+ const admin = await context(); diagnosticTab = admin; await login(admin, username); await admin.wait(`!!document.querySelector('.ir-nav')`, 'admin grace session');
  await ownPanel(admin);
  stage = 'admin_exemption_status';
  assert.equal(await admin.evaluate(`fetch('/api/v1/me/mfa').then(r=>r.json()).then(s=>s.globalAdministratorExempt)`), true);
@@ -190,7 +191,7 @@ try {
 
  stage = 'admin_enable_ordinary';
  await admin.click('[data-admin-users]');
- await admin.wait(`!!document.querySelector('[name=adminSelectedUser]')&&!document.querySelector('[name=adminSelectedUser]').disabled`, 'shared user selection');
+ await admin.wait(`!!document.querySelector('[name=adminSelectedUser]')&&!document.querySelector('[name=adminSelectedUser]').matches(':disabled')`, 'shared user selection');
  await admin.field('[name=adminSelectedUser]', ordinaryId);
  await admin.wait(`!!document.querySelector('[data-mfa-account="admin"] [data-mfa-account-target="${ordinaryId}"]')`, 'selected user status');
  await confirmAction(admin, '[data-mfa-account="admin"]', 'enable', false);
@@ -233,7 +234,9 @@ try {
  await writeFile(path.join(output, 'browser-mfa-dashboard-result.json'), JSON.stringify({ result: 'PASS', checks, responses, browser: info.Browser, provider: 'synthetic-test-DI', transport: 'real-Kestrel-loopback-HTTP', serviceTokenTested: false, productionOrQaEnabled: false }, null, 2) + '\n');
  console.log(JSON.stringify({ result: 'PASS', checks: checks.length, provider: 'synthetic-test-DI' }));
 } catch {
- await writeFile(path.join(output, 'browser-mfa-dashboard-result.json'), JSON.stringify({ result: 'FAIL', checks, responses, failedStage: stage, runtimeExceptions: exceptions.length, provider: 'synthetic-test-DI', productionOrQaEnabled: false }, null, 2) + '\n');
+ let controls = null;
+ try { controls = await diagnosticTab?.evaluate(`(()=>{const panel=document.querySelector('[data-mfa-account="admin"]'),button=panel?.querySelector('[data-mfa-action="enable"]');return {adminPanelPresent:!!panel,enablePresent:!!button,enableDisabled:button?.disabled??null,enableEffectivelyDisabled:button?.matches(':disabled')??null,confirmationPresent:!!panel?.querySelector('[data-mfa-account-confirm]'),accountFieldsetDisabled:document.querySelector('[data-admin-account-controls]')?.disabled??null,inventoryBusy:document.querySelector('[data-admin-inventory-data]')?.getAttribute('aria-busy')??null,inventoryPending:!!document.querySelector('[data-inventory-data-pending]'),inventoryErrorPresent:!!document.querySelector('[data-inventory-data-error]')}})()`); } catch {}
+ await writeFile(path.join(output, 'browser-mfa-dashboard-result.json'), JSON.stringify({ result: 'FAIL', checks, responses, failedStage: stage, failedWait: lastWait, controls, runtimeExceptions: exceptions.length, provider: 'synthetic-test-DI', productionOrQaEnabled: false }, null, 2) + '\n');
  console.error('MFA dashboard browser scenario failed; sanitized stage retained.'); process.exitCode = 1;
 } finally {
  secretAdmin = ''; secretOrdinary = ''; ownIntention = null;

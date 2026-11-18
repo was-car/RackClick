@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "i0107_closure_review",
+  "date": "2026-11-17T12:29:35.702700+00:00",
+  "head": "25c6226e0c82696e496e483e506035cd7cade4fa",
+  "checkpoint": "I-01.07",
+  "numberedStep": 51,
+  "criterion": "Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.",
+  "taskClosure": "Ambas inversas puras funcionan en GUI con UUID/atributos/fechas/extremos exactos; conflictos/revocación/replay/rollback sin pérdida ni éxito falso; build/hash, prueba, revisión distinta y QA registrados.",
+  "criterionMet": false,
+  "taskTechnicalClosureMet": false,
+  "manualAcceptance": "pending",
+  "independentFromAuthor": true,
+  "productImplementedByReviewer": false,
+  "productChangedByReviewer": false,
+  "ledgerWritten": false,
+  "currentQaChanged": false,
+  "proposedMilestones": {
+    "definicion": "done",
+    "implementacion_completa": "done",
+    "pruebas_mismo_alcance": "done",
+    "revision_distinta": "done",
+    "integracion_candidata_actual": "done",
+    "aceptacion_objetivo": "pending"
+  },
+  "milestoneScope": "Literal I01: inverse of pure group growth/reduction in frozen candidate; no Redo or arbitrary inverse credited",
+  "controls": [
+    {
+      "id": "R51-C1-literal-contract",
+      "status": "FAIL",
+      "error": "AssertionError: "
+    },
+    {
+      "id": "R51-C2-input-integrity",
+      "status": "FAIL",
+      "error": "AssertionError: Hash mismatch: development/server/src/RackClick.Server/Program.cs"
+    },
+    {
+      "id": "R51-C3-frozen-candidate",
+      "status": "FAIL",
+      "error": "AssertionError: "
+    },
+    {
+      "id": "R51-C4-functional-trace",
+      "status": "PASS",
+      "detail": {
+        "reusedApiCases": 20,
+        "reusedNodeCases": 54,
+        "reusedEdgeScenarios": 1,
+        "reusedEdgeBlocks": 4,
+        "previousReviewerPgCases": 2,
+        "exactNineTablesBothInverses": true,
+        "testsResolvedToExistingPythonDefinitions": true,
+        "currentAuthorizationBeforeReplayAndBeforeCommit": true,
+        "ownProductExecutions": 0,
+        "method": "Receipt, hash, test-definition and selected source inspection; no runtime rerun"
+      },
+      "elapsedSeconds": 0.01701
+    },
+    {
+      "id": "R51-C5-honest-reuse",
+      "status": "PASS",
+      "detail": {
+        "prior46HarnessExit": 1,
+        "prior46Child": "failed",
+        "prior46RootFlags": [
+          false,
+          false
+        ],
+        "prior46ExtraRoot": 1,
+        "prior46RootCause": "not_measured",
+        "currentCertificateStateRead": false,
+        "prior47ScannerExit": 10,
+        "prior47RawMatches": 297,
+        "prior47ClassifiedCounts": {
+          "asignacion_dinamica_csrf": 10,
+          "identificador_catalogo": 286,
+          "comparacion_perfil_catalogo": 1
+        },
+        "prior50ManifestFinding": "resolved_verified_single_buffer",
+        "historicalC2Artifact": "Retains previous artifact; not a current-DLL runtime rerun",
+        "newProductExecutions": 0
+      },
+      "elapsedSeconds": 0.002992
+    },
+    {
+      "id": "R51-C6-qa-preservation",
+      "status": "PASS",
+      "detail": {
+        "catalogCases": 186,
+        "remainingCasesUnchangedReceipt": 180,
+        "guides": [
+          {
+            "path": "GUIA-QA-WASCAR.html",
+            "sha256": "212cc8d65ebbed255e2cbe159e209ce2a4c21c7b40e9da838c8fec00c206bd04",
+            "profile": "manual",
+            "newCasesAvailable": false
+          },
+          {
+            "path": "GUIA-QA-RESTAURADO.html",
+            "sha256": "cdbeb293f039af2dbd4f678d72dbf29c44eadac3f77494071e779eecbb0aac1a",
+            "profile": "rc9",
+            "newCasesAvailable": false
+          }
+        ],
+        "specificGuard": "configured+roles+measured manifest/schema/76payloads and exact pair",
+        "storageScriptUnchangedReceipt": true,
+        "personalResultsRead": false,
+        "qaPointersRead": false,
+        "selectionChanged": false,
+        "manualAcceptance": "pending",
+        "guideSnapshotIsNotLiveHealthAttestation": true
+      },
+      "elapsedSeconds": 0.012007
+    }
+  ],
+  "ownControlGroups": 6,
+  "ownProductTests": 0,
+  "finalInputsUnchanged": true,
+  "inputHashesManifest": {
+    "path": "HASHES-CONSULTADOS.json",
+    "sha256": "86e7013d8e6b8282e6f62687ddc4d116d954954af9b8de681b4f1dc79e08eab3",
+    "entries": 3667
+  },
+  "privateReviewScript": {
+    "path": ".local/i0107-20261117/review-private/review_controls.py",
+    "sha256": "988110e759a998ae89f0c7e75174412050de8012281804bdc880d05986bd5258"
+  },
+  "symbolsConsulted": [
+    {
+      "path": "development/server/src/RackClick.Server/InventoryGroupGrowthCompensation.cs",
+      "symbol": "InventoryStore.CompensateGroupGrowth",
+      "line": 11,
+      "sha256": "e59e2315ca09a7cc5498e073157b45a2a873ca1bf15729ad30636876e14c770c"
+    },
+    {
+      "path": "development/server/src/RackClick.Server/InventoryGroupReductionCompensation.cs",
+      "symbol": "InventoryStore.CompensateGroupReduction",
+      "line": 12,
+      "sha256": "c2ec88f5f0b55a77e05f613b3735a61726ec52921e350722d10d35ba79fe6cec"
+    },
+    {
+      "path": "development/server/src/RackClick.Server/InventoryCompensation.cs",
+      "symbol": "InventoryStore.CompensatePorts",
+      "line": 19,
+      "sha256": "4f8ad51b31e9bc6ac104b3866576df4fe9e9ba5862f09598af3d0b84059335ed"
+    },
+    {
+      "path": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "symbol": "InventoryStore.Execute",
+      "line": 92,
+      "sha256": "302f407acc7857dd97abb7ad7ea15272d88296ba50bee7c6b5fad67502c80d87"
+    },
+    {
+      "path": "development/frontend/src/inventory-compensation.ts",
+      "symbol": "compensationCandidate/groupCandidate",
+      "line": 16,
+      "sha256": "6778e215c3a14fd07cf31b69bbd0067f6e48beb7b4fb75d45e611793cd49f54a"
+    },
+    {
+      "path": "development/frontend/src/InventoryPanel.jsx",
+      "symbol": "undoPorts",
+      "line": 92,
+      "sha256": "9c0caa168ab1c1afa8c19892732183bf1e6da15921e92becff95383e8bddf9dd"
+    },
+    {
+      "path": "development/frontend/src/InventoryGroupCompensationScope.jsx",
+      "symbol": "InventoryGroupCompensationScope",
+      "line": 4,
+      "sha256": "9d0e5d3618de39ed73e9ad3dcc482762128f8ff6911370cfa6f274a9b2644dfd"
+    },
+    {
+      "path": "development/frontend/src/OperationDialog.jsx",
+      "symbol": "queryPending/requireWrite/submit/cancelPending",
+      "line": 47,
+      "sha256": "da47cf13c2c18494ebd9d087fe730ddd06f5944866e93069f9475e7dd69f42af"
+    },
+    {
+      "path": "tools/windows/qa_guide.py",
+      "symbol": "selected_candidate",
+      "line": 14,
+      "sha256": "19a6e0ad7f913a01bf7e78920d0631bd14d0313f1c3f9fe392716d187977a512"
+    }
+  ],
+  "notExecuted": [
+    "PostgreSQL/API",
+    "Node",
+    "Edge/browser",
+    "MFA",
+    "TLS/SCM/certificate-store access",
+    "VM/D",
+    "build",
+    "installation/New/Restore",
+    "live account or permission check",
+    "manual QA/acceptance",
+    "commits/push"
+  ],
+  "limitations": [
+    "Documentary review plus own SHA256/definition/source controls; previous runtime results remain attributed.",
+    "No universal RC9 parity or security audit; no current installed-availability or host-health assertion.",
+    "Historical C2 recovery/context runs retain their earlier artifact and are not rebranded current-DLL tests.",
+    "QA availability measured at guide generation is a snapshot; no continuous or whole-tree atomic guarantee.",
+    "E05 manual QA, installation/distribution, final acceptance/adoption retain their own closure requirements."
+  ],
+  "findings": [
+    {
+      "id": "R51-O1",
+      "severity": "media",
+      "blockingForI01TechnicalClosure": false,
+      "description": "46 retains harness exit1/child failed and both root-restored flags false; one additional root has unmeasured cause. Current certificate state not read."
+    },
+    {
+      "id": "R51-O2",
+      "severity": "baja",
+      "blockingForI01TechnicalClosure": false,
+      "description": "47 retains scanner exit10 and 297 classified matches (286 catalog IDs, 1 comparison, 10 dynamic CSRF), not scanner0."
+    },
+    {
+      "id": "R51-L1",
+      "severity": "informativa",
+      "blockingForI01TechnicalClosure": false,
+      "description": "Manual acceptance remains pending. Technical checkpoint/result counts do not count Wascar adoptions."
+    }
+  ],
+  "newBlockingFindings": [],
+  "creditChangedByReviewer": false,
+  "globalProductPercentage": null
+}

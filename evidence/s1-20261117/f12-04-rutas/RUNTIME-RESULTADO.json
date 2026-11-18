@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "result": "PASS",
+  "directRuntimeLogin": true,
+  "postgresql": "17.11",
+  "schemaVersionApplied": 48,
+  "productionGrantGeneratorSha256": "d8ca1d6e525c3050ccdfc2adb4d548f168968962895e5e9d47ec70e192b022dc",
+  "powerShellVersion": "5.1.26100.9818",
+  "invalidIdentifierRejected": true,
+  "individuallyCheckedProtectedTables": [
+    "hardware_definition",
+    "hardware_mount_slot",
+    "hardware_group_template",
+    "hardware_passthrough",
+    "hardware_connector_template",
+    "hardware_profile_extension",
+    "hardware_group_extension",
+    "app_mfa_rotation_witness",
+    "app_mfa_loss_startup_witness"
+  ],
+  "publicRelationsChecked": 53,
+  "privilegeChecks": {
+    "notOwner": true,
+    "noCreateDb": true,
+    "noCreateRole": true,
+    "noSuper": true,
+    "noReplication": true,
+    "noBypassRls": true,
+    "noSchemaCreate": true,
+    "noDbCreate": true,
+    "noTemp": true,
+    "canRead": true
+  },
+  "ddlAndRestrictedAccessDenied": [
+    "create_table",
+    "alter_table",
+    "create_schema",
+    "create_temp",
+    "create_role",
+    "drop_table",
+    "write_catalog",
+    "truncate_catalog",
+    "write_witness",
+    "read_private_archive",
+    "read_password_catalog"
+  ],
+  "expectedSqlState": "42501",
+  "missingRightsCount": 0,
+  "ownClusterStopped": true,
+  "vmAccessed": false,
+  "dAccessed": false,
+  "productSourceChanged": false
+}

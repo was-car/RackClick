@@ -119,6 +119,7 @@ try {
         $profiles48=@{
             'a7b622f917404bbe3ea2560e1fcc2dad008910395c6ab5fa8bc6875be2c88112'='schema48-maintenance-01'
             'f7b971f31dd5f424dbce35c9c18a4c6c75c8968f31d10c5df8bbfe215e5b8a53'='schema48-admin-data-01'
+            '3ef5e4e923395fe0533bd0e40430ed78516984e453fdd3905e829988ad4b2e37'='schema48-authentication-01'
         }
         if (-not $profiles48.ContainsKey($digest) -or $manifest.profileId -cne $profiles48[$digest]) {Stop-DistributionCheck 'manifest_distribution_unsupported'}
     }

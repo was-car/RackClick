@@ -1,0 +1,59 @@
+{
+  "date": "2026-11-12",
+  "checkpoint": "F-09.05",
+  "closed": true,
+  "independentReviewSha256": "6761b4c3a6b495415978d7d8c7e55c9ba810a86c17ed8013caba0fd453eea8b3",
+  "ledgerBeforeSha256": "59cafd8e03f8f4b05469b65cbf8bb37e930fddebb719fc67d43c9b0d4ed7e211",
+  "ledgerAfterSha256": "81927b335719aa7d891b18cfb3c1c5c4a88210bc820a51e045a41e1122137162",
+  "frozenScopeUnchanged": true,
+  "weightsUnchanged": true,
+  "counts": {
+    "results": 53,
+    "checkpoints": 280,
+    "numbered": 268,
+    "done": 56,
+    "pending": 222,
+    "inProgress": 2
+  },
+  "closureBefore": "2237/84",
+  "closureAfter": "2279/84",
+  "closureRounded": 27.13,
+  "globalProductPercentage": null,
+  "generatedChecks": [
+    {
+      "command": "tools/progress_report.py --check",
+      "exitCode": 0
+    },
+    {
+      "command": "tools/build_master_roadmap.py --check",
+      "exitCode": 0
+    },
+    {
+      "command": "tools/build_remaining_work_plan.py --check",
+      "exitCode": 0
+    },
+    {
+      "command": "tools/windows/qa_guide.py --check",
+      "exitCode": 0
+    }
+  ],
+  "productChanged": false,
+  "qa180Unchanged": true,
+  "historicalFunctionalRunsReused": [
+    378,
+    40
+  ],
+  "newFunctionalRuns": 0,
+  "vmAccessed": false,
+  "commitsOrPushPerformed": false,
+  "scan": {
+    "tool": "gitleaks8.30.1",
+    "files": 20,
+    "rawFindings": 0,
+    "rulesUnmodified": true
+  },
+  "limits": [
+    "Technical closure only; integration and acceptance pending.",
+    "No native emergency execution of current DLL or new loss simulation."
+  ]
+}

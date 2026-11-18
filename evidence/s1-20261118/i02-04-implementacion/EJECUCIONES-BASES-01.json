@@ -1,0 +1,303 @@
+{
+  "kind": "Actual component executions; not complete I02.04 or enabled inverse tests",
+  "runs": [
+    {
+      "invocation": "build-red",
+      "exitCode": 1,
+      "binlogs": 1,
+      "mode": "build",
+      "label": "red",
+      "vmAccessed": false,
+      "dAccessed": false,
+      "installed": false,
+      "privateExecutionLogSha256": "e9be7ec6419cbc7f92d6c8db7e09f09754784ea30cc834835bb42192e897724b",
+      "binlogHashes": [
+        "c0a7fd66febe660a930c84585daa9007289c8ab43b74fe34df52f74ba1f30785"
+      ]
+    },
+    {
+      "invocation": "build-red2",
+      "exitCode": 0,
+      "binlogs": 1,
+      "mode": "build",
+      "label": "red2",
+      "vmAccessed": false,
+      "dAccessed": false,
+      "installed": false,
+      "privateExecutionLogSha256": "e0eae6ff81e5f554b7a6fc3d6579343867a9f0e02e652ff19638942f6f5563fa",
+      "binlogHashes": [
+        "3156421fa40a200a77523237db4332e28f81eb5df941527e5120d788cfe8895b"
+      ]
+    },
+    {
+      "invocation": "build-red3",
+      "exitCode": 0,
+      "binlogs": 1,
+      "mode": "build",
+      "label": "red3",
+      "vmAccessed": false,
+      "dAccessed": false,
+      "installed": false,
+      "privateExecutionLogSha256": "d405ac4e3121eba95f55c2e3b38e14064503985a481ac44b4522fa76ecebde14",
+      "binlogHashes": [
+        "514665d7586c5d017fc048ee1ec8bc24c92e23565b7705fe94afdcb8640fb43f"
+      ]
+    },
+    {
+      "invocation": "unit-red",
+      "exitCode": 1,
+      "binlogs": 1,
+      "tests": {
+        "total": 159,
+        "executed": 159,
+        "passed": 0,
+        "failed": 159,
+        "error": 0,
+        "timeout": 0,
+        "aborted": 0,
+        "inconclusive": 0,
+        "passedButRunAborted": 0,
+        "notRunnable": 0,
+        "notExecuted": 0,
+        "disconnected": 0,
+        "warning": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      },
+      "mode": "unit",
+      "label": "red",
+      "vmAccessed": false,
+      "dAccessed": false,
+      "installed": false,
+      "privateExecutionLogSha256": "69b231cd75a8e3a99272b5f4f5a01ef417e16576024516f654e451b4e56326d9",
+      "binlogHashes": [
+        "bcabd74d9edf031e6761a54a3cee50ec510689ad975dcbcafe029c185a561e25"
+      ]
+    },
+    {
+      "invocation": "unit-red-enum",
+      "exitCode": 1,
+      "binlogs": 1,
+      "tests": {
+        "total": 4,
+        "executed": 4,
+        "passed": 0,
+        "failed": 4,
+        "error": 0,
+        "timeout": 0,
+        "aborted": 0,
+        "inconclusive": 0,
+        "passedButRunAborted": 0,
+        "notRunnable": 0,
+        "notExecuted": 0,
+        "disconnected": 0,
+        "warning": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      },
+      "mode": "unit",
+      "label": "red-enum",
+      "vmAccessed": false,
+      "dAccessed": false,
+      "installed": false,
+      "privateExecutionLogSha256": "90be7c931d77c25034f879c8e8b5116e8e6b16199d85185323befa47e49234f8",
+      "binlogHashes": [
+        "7a028d5b5d40313bb297eccd38e8526e1da277e33e1f8b8bbf7cd98af451cf27"
+      ]
+    },
+    {
+      "invocation": "pg-red",
+      "postgresql": "17.11",
+      "componentSchemaSqlSha256": "94a2ea6b22f828991606a67d5f69b597cb697557c8e869cfd0a5656cd2c116c2",
+      "runtimeRestricted": true,
+      "originalMigrations": "48 frozen; component SQL applied explicitly to new lab database, not registered in product",
+      "exitCode": 1,
+      "binlogs": 1,
+      "tests": {
+        "total": 9,
+        "executed": 9,
+        "passed": 0,
+        "failed": 9,
+        "error": 0,
+        "timeout": 0,
+        "aborted": 0,
+        "inconclusive": 0,
+        "passedButRunAborted": 0,
+        "notRunnable": 0,
+        "notExecuted": 0,
+        "disconnected": 0,
+        "warning": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      },
+      "ownClusterStopped": true,
+      "mode": "pg",
+      "label": "red",
+      "vmAccessed": false,
+      "dAccessed": false,
+      "installed": false,
+      "privateExecutionLogSha256": "0b452aa5a4f6099b24eb7bdf7787829f4068680e632bcd82f148b6d310f5a2ae",
+      "binlogHashes": [
+        "7dad75f10e2265ee2d748adc0d9811a7f2eda0cfd857398c733947de8719be27"
+      ]
+    },
+    {
+      "invocation": "pg-red2",
+      "postgresql": "17.11",
+      "componentSchemaSqlSha256": "94a2ea6b22f828991606a67d5f69b597cb697557c8e869cfd0a5656cd2c116c2",
+      "runtimeRestricted": true,
+      "originalMigrations": "48 frozen; component SQL applied explicitly to new lab database, not registered in product",
+      "exitCode": 1,
+      "binlogs": 1,
+      "tests": {
+        "total": 9,
+        "executed": 9,
+        "passed": 0,
+        "failed": 9,
+        "error": 0,
+        "timeout": 0,
+        "aborted": 0,
+        "inconclusive": 0,
+        "passedButRunAborted": 0,
+        "notRunnable": 0,
+        "notExecuted": 0,
+        "disconnected": 0,
+        "warning": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      },
+      "ownClusterStopped": true,
+      "mode": "pg",
+      "label": "red2",
+      "vmAccessed": false,
+      "dAccessed": false,
+      "installed": false,
+      "privateExecutionLogSha256": "178e9e026b1a1821bc40dfecf5bbd37edd7cb6f6c93a6c11141b6e3885b7bb5a",
+      "binlogHashes": [
+        "117258d7742ef1051e63e4f7b0f70a3d3073160874508816df8b4c96dbc728c8"
+      ]
+    },
+    {
+      "invocation": "build-green",
+      "exitCode": 0,
+      "binlogs": 1,
+      "mode": "build",
+      "label": "green",
+      "vmAccessed": false,
+      "dAccessed": false,
+      "installed": false,
+      "privateExecutionLogSha256": "65fd7766975180456f4576b75fe494230846a260117c43bc63fbfe87d290194f",
+      "binlogHashes": [
+        "ebc460a2182ff1b1441f26e6536f1e53f511ee98d660e6a47d822f5f2bd89893"
+      ]
+    },
+    {
+      "invocation": "unit-green",
+      "exitCode": 0,
+      "binlogs": 1,
+      "tests": {
+        "total": 163,
+        "executed": 163,
+        "passed": 163,
+        "failed": 0,
+        "error": 0,
+        "timeout": 0,
+        "aborted": 0,
+        "inconclusive": 0,
+        "passedButRunAborted": 0,
+        "notRunnable": 0,
+        "notExecuted": 0,
+        "disconnected": 0,
+        "warning": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      },
+      "mode": "unit",
+      "label": "green",
+      "vmAccessed": false,
+      "dAccessed": false,
+      "installed": false,
+      "privateExecutionLogSha256": "32d2c4bce3aee3bee5486a983751eaedd95cd7a00d13d637a4e987d6602bcd5d",
+      "binlogHashes": [
+        "6fefe2e30bd315ca69c18c7a7cd01c742a98b95c99f934e2202f60247abe63aa"
+      ]
+    },
+    {
+      "invocation": "pg-green",
+      "postgresql": "17.11",
+      "componentSchemaSqlSha256": "96ddf78da52e9ad23cacc69f93952ba8580834cd4a5947611211d927dc9f2793",
+      "runtimeRestricted": true,
+      "originalMigrations": "48 frozen; component SQL applied explicitly to new lab database, not registered in product",
+      "exitCode": 0,
+      "binlogs": 1,
+      "tests": {
+        "total": 9,
+        "executed": 9,
+        "passed": 9,
+        "failed": 0,
+        "error": 0,
+        "timeout": 0,
+        "aborted": 0,
+        "inconclusive": 0,
+        "passedButRunAborted": 0,
+        "notRunnable": 0,
+        "notExecuted": 0,
+        "disconnected": 0,
+        "warning": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      },
+      "ownClusterStopped": true,
+      "mode": "pg",
+      "label": "green",
+      "vmAccessed": false,
+      "dAccessed": false,
+      "installed": false,
+      "privateExecutionLogSha256": "5b9a52ffd89b59b48680347de82c9ed05fb7b5f5ced1b1f90ede922010ef0d34",
+      "binlogHashes": [
+        "3e1ebeca6ec16e1ef35aab270c5cac7b3de285f5cba4605ddaa758971adef8c4"
+      ]
+    }
+  ],
+  "unusableRuns": [
+    {
+      "invocation": "build-red",
+      "reason": "7 xUnit analyzer cancellation errors; no tests run"
+    },
+    {
+      "invocation": "pg-red",
+      "reason": "Fixture omitted required audit_event.resource_id; all9failed23502 before component, not useful RED"
+    }
+  ],
+  "validRed": [
+    {
+      "invocation": "unit-red",
+      "failed": 159,
+      "reason": "API stubs NotImplementedException"
+    },
+    {
+      "invocation": "unit-red-enum",
+      "failed": 4,
+      "reason": "New invalid-enum cases still NotImplementedException"
+    },
+    {
+      "invocation": "pg-red2",
+      "failed": 9,
+      "reason": "8stub methods;1completeness assertion got no exception under stubDDL"
+    }
+  ],
+  "green": {
+    "unitPassed": 163,
+    "pgPassed": 9,
+    "failed": 0,
+    "skipped": 0
+  },
+  "vmAccessed": false,
+  "dAccessed": false
+}

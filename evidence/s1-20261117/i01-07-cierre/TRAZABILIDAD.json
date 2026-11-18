@@ -1,0 +1,1107 @@
+{
+  "schemaVersion": 1,
+  "criterion": "Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.",
+  "closure": "Ambas inversas puras funcionan en GUI con UUID/atributos/fechas/extremos exactos; conflictos/revocación/replay/rollback sin pérdida ni éxito falso; build/hash, prueba, revisión distinta y QA registrados.",
+  "dependencies": [
+    "Candidata14/MFA estable coordinada"
+  ],
+  "criteria": [
+    "S-13",
+    "S-14",
+    "S-30",
+    "CRev4 C.0/C.10"
+  ],
+  "checkpointStates": [
+    {
+      "id": "I-01.01",
+      "status": "done",
+      "weight": "5/14",
+      "references": [
+        {
+          "path": "docs/C2-GUI-GRUPOS-25-10-2026.md",
+          "sha256": "5db3d509c920ab12c2f58f5f30a2914f1a2d2f88528ec615dc0c21cd92b55ca7"
+        },
+        {
+          "path": "evidence/s1-20261025/c2-gui-grupos-codex/CIERRE.md",
+          "sha256": "f17ade90c67e2467f6cfbe2464d6d86622878e7f1a87ff8a6b906ed8b2a93ad8"
+        },
+        {
+          "path": "evidence/s1-20261025/c2-gui-grupos-codex/REVISION.md",
+          "sha256": "712806d9615e50ec3fae9bc8fbaccd25178ca131c46a76066974241cc2460348"
+        },
+        {
+          "path": "evidence/s1-20261025/c2-gui-grupos-codex/EDGE-PG-GRUPOS.json",
+          "sha256": "8bd8e4e84e2b3f72c81ed690a2584fedf44abff3a786a3510ae272fe85833ece"
+        }
+      ]
+    },
+    {
+      "id": "I-01.02",
+      "status": "done",
+      "weight": "5/14",
+      "references": [
+        {
+          "path": "docs/C2-GUI-GRUPOS-25-10-2026.md",
+          "sha256": "5db3d509c920ab12c2f58f5f30a2914f1a2d2f88528ec615dc0c21cd92b55ca7"
+        },
+        {
+          "path": "evidence/s1-20261025/c2-gui-grupos-codex/CIERRE.md",
+          "sha256": "f17ade90c67e2467f6cfbe2464d6d86622878e7f1a87ff8a6b906ed8b2a93ad8"
+        },
+        {
+          "path": "evidence/s1-20261025/c2-gui-grupos-codex/REVISION.md",
+          "sha256": "712806d9615e50ec3fae9bc8fbaccd25178ca131c46a76066974241cc2460348"
+        },
+        {
+          "path": "evidence/s1-20261025/c2-gui-grupos-codex/EDGE-PG-GRUPOS.json",
+          "sha256": "8bd8e4e84e2b3f72c81ed690a2584fedf44abff3a786a3510ae272fe85833ece"
+        }
+      ]
+    },
+    {
+      "id": "I-01.03",
+      "status": "done",
+      "weight": "5/14",
+      "references": [
+        {
+          "path": "docs/C2-CONSULTA-PENDIENTE-25-10-2026.md",
+          "sha256": "abf4d13cc903e2a80e5d9ebf698a2bf4474d70fb0467de106137a9f425c241bb"
+        },
+        {
+          "path": "evidence/s1-20261025/c2-query-codex/CIERRE.md",
+          "sha256": "1208b6b1655283934ba571f187cb431e7030f1a188f6310ba71ce6fdf04bffa9"
+        },
+        {
+          "path": "evidence/s1-20261025/c2-query-codex/REVISION.md",
+          "sha256": "9cf819c2963dbca91a99922c5cfdcc25795666f7c5e38d4feae36d1bf8b333d8"
+        },
+        {
+          "path": "docs/C2-CONTEXTO-OPERACION-25-10-2026.md",
+          "sha256": "725a13550c1efed253a2f6ef5d19a50e36a301ae5edadf94191d0f338c3793a7"
+        },
+        {
+          "path": "evidence/s1-20261025/c2-context-codex/CIERRE.md",
+          "sha256": "95fbd53a50db906c4b10819c5e7847ca50e0b3542ae963d370e2e8407d95a77c"
+        },
+        {
+          "path": "evidence/s1-20261025/c2-context-codex/REVISION.md",
+          "sha256": "d3252277387b10983b97469d17b03476458ffc00331949e1cdfb145306145bc8"
+        },
+        {
+          "path": "docs/C2-REVISION-PERMISOS-25-10-2026.md",
+          "sha256": "26ca8dae45e0d27b729539baf13f8ddb75d03229e13039b6b51049c2f33dd2be"
+        },
+        {
+          "path": "evidence/s1-20261025/c2-eligibility-codex/CIERRE.md",
+          "sha256": "e96ad35b3e762e3bb5128c16377501cf2f400d648c67d7e27dd9c033c3a4ed41"
+        },
+        {
+          "path": "evidence/s1-20261025/c2-eligibility-codex/REVISION.md",
+          "sha256": "0ec8cfd4784027eaa9eff04c48f68bf674ffa2e91b6a9264162bb990df6ad365"
+        },
+        {
+          "path": "docs/C2-EDICIONES-RAPIDAS-25-10-2026.md",
+          "sha256": "780e1370e776eb28fea2a134ee42267385c6e561e5ec8afc02833b38611fdd63"
+        },
+        {
+          "path": "evidence/s1-20261025/c2-instant-codex/CIERRE.md",
+          "sha256": "604de83e3bb3f3b92dbf47eb4ac6d67c4a9af082ac54aac8770b6972a5778367"
+        },
+        {
+          "path": "evidence/s1-20261025/c2-instant-codex/REVISION.md",
+          "sha256": "b2c615c0eb61ae333fd42406fb49e5bfabaee25a4265ee3568b179d5bd27c78a"
+        },
+        {
+          "path": "docs/C2-MATRIZ-RECUPERACION-25-10-2026.md",
+          "sha256": "481b5443fc299d405ebd3bac22dcedfce0b3f16aa79eedbdc9d6417164b5aa81"
+        },
+        {
+          "path": "evidence/s1-20261025/c2-permission-codex/CIERRE.md",
+          "sha256": "8ae6244d6d28af69f3707b410164e1cfd537e15b460914d7a275aefebf1472e2"
+        },
+        {
+          "path": "evidence/s1-20261025/c2-permission-codex/EDGE-PG.json",
+          "sha256": "5ab1cf2e4945892ac016584198150efc6f360d36ebf25336c9a85317d655ad91"
+        },
+        {
+          "path": "evidence/s1-20261025/c2-permission-codex/REVISION-I0103.md",
+          "sha256": "6517e8b1124cb928cd250b8c1b3a2eec683c4e9a5b75641769709ea343aad14b"
+        }
+      ]
+    },
+    {
+      "id": "I-01.04",
+      "status": "done",
+      "weight": "5/14",
+      "references": [
+        {
+          "path": "docs/C2-GUI-GRUPOS-25-10-2026.md",
+          "sha256": "5db3d509c920ab12c2f58f5f30a2914f1a2d2f88528ec615dc0c21cd92b55ca7"
+        },
+        {
+          "path": "evidence/s1-20261025/c2-gui-grupos-codex/CIERRE.md",
+          "sha256": "f17ade90c67e2467f6cfbe2464d6d86622878e7f1a87ff8a6b906ed8b2a93ad8"
+        },
+        {
+          "path": "evidence/s1-20261025/c2-gui-grupos-codex/REVISION.md",
+          "sha256": "712806d9615e50ec3fae9bc8fbaccd25178ca131c46a76066974241cc2460348"
+        },
+        {
+          "path": "evidence/s1-20261025/c2-gui-grupos-codex/EDGE-PG-GRUPOS.json",
+          "sha256": "8bd8e4e84e2b3f72c81ed690a2584fedf44abff3a786a3510ae272fe85833ece"
+        }
+      ]
+    },
+    {
+      "id": "I-01.05",
+      "status": "done",
+      "weight": "5/14",
+      "references": [
+        {
+          "path": "docs/PLAN-I0105-CANDIDATA-DESHACER-GRUPOS.md",
+          "sha256": "4ae0809e66c43b34150f20b89b4178c4ad34b6692cd07f4814e9e7eeb82402d0"
+        },
+        {
+          "path": "docs/PASO-049-CANDIDATA-DESHACER-GRUPOS.md",
+          "sha256": "8f2dfb88315c603ad0f5d4815070d2ac90a5910ed74164190e0a29c2ea36a148"
+        },
+        {
+          "path": "evidence/s1-20261117/i01-05-candidata/API-RESULTADO.json",
+          "sha256": "e0cd0e805c94333f6b4f22b22f867495896cc017f9fe86ad6a86b93a88dd974b"
+        },
+        {
+          "path": "evidence/s1-20261117/i01-05-candidata/CANDIDATA.json",
+          "sha256": "9c346f48668d559de0d4ff732edf340794ec04ba72bb57749a541b1cb5e47e51"
+        },
+        {
+          "path": "evidence/s1-20261117/i01-05-candidata/COORDINACION.json",
+          "sha256": "a328f1bc73c85db4776b1f85b1f3183b290e45e1acab99d7011afae0a2fd22ee"
+        },
+        {
+          "path": "evidence/s1-20261117/i01-05-candidata/FUENTES.json",
+          "sha256": "7bfb351df34a09099cab3560b1567c3f0dfa3927c88d21020c8c741ccaf4718d"
+        },
+        {
+          "path": "evidence/s1-20261117/i01-05-candidata/GUI-RESULTADO.json",
+          "sha256": "ad9d1a06a8ec9c35e0f0a7b602a9b28a5110adf8f6066148b46f7215dc57048a"
+        },
+        {
+          "path": "evidence/s1-20261117/i01-05-candidata/INTEGRIDAD.json",
+          "sha256": "4010cf454511c785afbcd55ada4ee24aac756bf9837ea9dbc475739763c706cb"
+        },
+        {
+          "path": "evidence/s1-20261117/i01-05-candidata/INVESTIGACION.md",
+          "sha256": "bd7c4da2c244e4c18d80ec757a82966c1f90172687bc5018ecd0b34cf1052459"
+        },
+        {
+          "path": "evidence/s1-20261117/i01-05-candidata/MATRIZ.md",
+          "sha256": "377140bf6f96fb89e13b2c1521d798d828a47a62e0412c3b88953874bf624948"
+        },
+        {
+          "path": "evidence/s1-20261117/i01-05-candidata/NODE-RESULTADO.json",
+          "sha256": "2b64103a2ff6bbdcb70bb53a04545a961b07dce5f51cf9cda422e708ddbe8c22"
+        },
+        {
+          "path": "evidence/s1-20261117/i01-05-candidata/RESULTADOS.md",
+          "sha256": "685c8e00f2e2acc24f1db03998a7ed1e73ed5a2c42f39fa4915784835dc5f708"
+        },
+        {
+          "path": "evidence/s1-20261117/i01-05-candidata/review/DICTAMEN.md",
+          "sha256": "d04c4fdbd9d590812790205e759f472211f71cd6a9ad4f857566e0853445fba7"
+        },
+        {
+          "path": "evidence/s1-20261117/i01-05-candidata/review/SHA256SUMS",
+          "sha256": "cdab2e79a0f269d2918f1537e9e8e07b50056a1cab2a99b51e2cac3f55ba0f69"
+        },
+        {
+          "path": "evidence/s1-20261117/i01-05-candidata/review/VERIFICACION.json",
+          "sha256": "56debb57acf15ff2e6fbb46c0a46f5d20d583c3f3333ad1fc120f665c0e9d31a"
+        }
+      ]
+    },
+    {
+      "id": "I-01.06",
+      "status": "done",
+      "weight": "5/14",
+      "references": [
+        {
+          "path": "docs/PLAN-I0106-GUIONES-CANDIDATA.md",
+          "sha256": "26164696cfae10f45e2a24911485e1b59fe440bf8bc7c55b0c43577931fa271a"
+        },
+        {
+          "path": "docs/GUION-QA-I01-GRUPOS-CANDIDATA.md",
+          "sha256": "76d0148fe64b6f555bee10bc9448efa181130c73fc829961c9974909b85fa6ad"
+        },
+        {
+          "path": "docs/PASO-050-GUIONES-CANDIDATA.md",
+          "sha256": "a8b762adc4fb6db7769912615eaf97463d272b3d291efee1a121e17600c81854"
+        },
+        {
+          "path": "evidence/s1-20261117/i01-06-guiones/CAMBIOS.diff",
+          "sha256": "f58723c35110747c89b1b8e883a535175d3f39b5c8a0efe989e3b6436d5d6840"
+        },
+        {
+          "path": "evidence/s1-20261117/i01-06-guiones/CANDIDATA-GUIA.json",
+          "sha256": "199dfdb9d172a550df5b88d017baf1e3a48ebb4282b555f3a3f65ca8f88ac139"
+        },
+        {
+          "path": "evidence/s1-20261117/i01-06-guiones/CONSERVACION.json",
+          "sha256": "8d994447ad13d9e4acfe397fdfe504dcfcfcde892775afbf2ed6201690881ca6"
+        },
+        {
+          "path": "evidence/s1-20261117/i01-06-guiones/CORRECCION-MANIFIESTO.md",
+          "sha256": "e1394631c72c97c8ee5819b271d966f5b7ccdb9945ff06cb3a42a5865dea61ac"
+        },
+        {
+          "path": "evidence/s1-20261117/i01-06-guiones/EDGE-GUIA.json",
+          "sha256": "49f6a1997505ac23091b49b1c8d66675f193a3acfb2c5f47f0bdc6d2a963fc6e"
+        },
+        {
+          "path": "evidence/s1-20261117/i01-06-guiones/focos/browser-qa-group-guide.mjs",
+          "sha256": "2cdee5c90ac7759b73da0f36a636bacd7376accd43a3bf916561abeb2b7a06b1"
+        },
+        {
+          "path": "evidence/s1-20261117/i01-06-guiones/FUENTES.json",
+          "sha256": "37436d1148b6171255690739270dd9d6cb2c6400e23f0206cb1ee52ebca09ea8"
+        },
+        {
+          "path": "evidence/s1-20261117/i01-06-guiones/INVESTIGACION.md",
+          "sha256": "bb62029ab9f053e897366e389097ebafb2b75817c09d37f7944a4502c1cfe98d"
+        },
+        {
+          "path": "evidence/s1-20261117/i01-06-guiones/MUTACIONES.json",
+          "sha256": "36c123549d504e4e5d82f5bdf14be2a8f8b54a5347561b8be50c03c3d18d70d6"
+        },
+        {
+          "path": "evidence/s1-20261117/i01-06-guiones/PRUEBAS.json",
+          "sha256": "9f9cd5c0734028fed38ef2157aa1a2b59cc451cbf2f3e74089000cdb6d7c776c"
+        },
+        {
+          "path": "evidence/s1-20261117/i01-06-guiones/RESULTADOS.md",
+          "sha256": "18ab329d7799e6175bb72248b61678d9d8c8449fb05e3e9704c9beb4f21a81f6"
+        },
+        {
+          "path": "evidence/s1-20261117/i01-06-guiones/review/CONSULTADOS.json",
+          "sha256": "b92cc252f0968340bb25063dd3eadb99b43b10330917b379d8124ea99f610eda"
+        },
+        {
+          "path": "evidence/s1-20261117/i01-06-guiones/review/CONTROLES-ANTES.json",
+          "sha256": "5399adfa11db656a8fe609091c219e26cf010184b1d4714b19d4d799e69d8379"
+        },
+        {
+          "path": "evidence/s1-20261117/i01-06-guiones/review/CONTROLES-ANTES.log",
+          "sha256": "730e418094be3def891cb5bfe975d8f936a574e0cd85faaa3d1266c0f3cfaf9f"
+        },
+        {
+          "path": "evidence/s1-20261117/i01-06-guiones/review/CONTROLES-FINAL.json",
+          "sha256": "e9b5c3a24730fdba345d5ccbcc7b11bab35f035ec16bda415999618e1b1a116b"
+        },
+        {
+          "path": "evidence/s1-20261117/i01-06-guiones/review/CONTROLES-FINAL.log",
+          "sha256": "ce6b65ccd167102f965a33c30455b7fcff0d41ab321bc26026ee841ece8d378d"
+        },
+        {
+          "path": "evidence/s1-20261117/i01-06-guiones/review/DICTAMEN.md",
+          "sha256": "3781b3a608174e6760eaa63840488ba4044df712ec0426352fec12ba90296d39"
+        },
+        {
+          "path": "evidence/s1-20261117/i01-06-guiones/review/GENERADOS.json",
+          "sha256": "3bc07541332b7c34fb7e305f211709c9d97f31a7dd576339fb3ac5b94b276056"
+        },
+        {
+          "path": "evidence/s1-20261117/i01-06-guiones/review/PYTHON-SUITE-FINAL.log",
+          "sha256": "1a94bbe292b3641bb60868e113f78f67903745734aa8deabe772a8031d2eed17"
+        },
+        {
+          "path": "evidence/s1-20261117/i01-06-guiones/review/SHA256SUMS.txt",
+          "sha256": "c68117e192cdf30045b15608ad6aa6ea2dded9e8cc52708be753d6bb99805b60"
+        },
+        {
+          "path": "evidence/s1-20261117/i01-06-guiones/review/test_independent_i0106.py",
+          "sha256": "1f23775b78e28c150c73c5f9e34673e5c61591d157071baf4799bb118f767263"
+        },
+        {
+          "path": "evidence/s1-20261117/i01-06-guiones/review/VERIFICACION.json",
+          "sha256": "c326e8b1e5c48343b22fdcfcbd1eceb89ad4120a9af79af9610d74696e9a18e8"
+        }
+      ]
+    },
+    {
+      "id": "I-01.07",
+      "status": "pending",
+      "weight": "5/14",
+      "references": []
+    }
+  ],
+  "sourceFiles49": [
+    {
+      "path": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "sha256": "302f407acc7857dd97abb7ad7ea15272d88296ba50bee7c6b5fad67502c80d87"
+    },
+    {
+      "path": "development/server/src/RackClick.Server/InventoryCompensation.cs",
+      "sha256": "4f8ad51b31e9bc6ac104b3866576df4fe9e9ba5862f09598af3d0b84059335ed"
+    },
+    {
+      "path": "development/server/src/RackClick.Server/InventoryGroupGrowthCompensation.cs",
+      "sha256": "e59e2315ca09a7cc5498e073157b45a2a873ca1bf15729ad30636876e14c770c"
+    },
+    {
+      "path": "development/server/src/RackClick.Server/InventoryGroupReductionCompensation.cs",
+      "sha256": "c2ec88f5f0b55a77e05f613b3735a61726ec52921e350722d10d35ba79fe6cec"
+    },
+    {
+      "path": "development/server/src/RackClick.Server/InventoryImpact.cs",
+      "sha256": "e0f95b90e0251cf086016dd969ff38b37b8212d31a1b554a62b532d51d6fa82a"
+    },
+    {
+      "path": "development/server/src/RackClick.Server/Program.cs",
+      "sha256": "4942bf5457ceedefff82b25adceb2bdf628a6f0bbb4d2cd637724a4273c35aeb"
+    },
+    {
+      "path": "development/server/src/RackClick.Server/MfaWindowsHostComposition.cs",
+      "sha256": "48d6066eecfff80849c6012ea8d70af84cd463b155783abddbaa61d746e79f41"
+    },
+    {
+      "path": "development/frontend/src/InventoryPanel.jsx",
+      "sha256": "9c0caa168ab1c1afa8c19892732183bf1e6da15921e92becff95383e8bddf9dd"
+    },
+    {
+      "path": "development/frontend/src/OperationDialog.jsx",
+      "sha256": "da47cf13c2c18494ebd9d087fe730ddd06f5944866e93069f9475e7dd69f42af"
+    },
+    {
+      "path": "development/frontend/src/inventory-compensation.ts",
+      "sha256": "6778e215c3a14fd07cf31b69bbd0067f6e48beb7b4fb75d45e611793cd49f54a"
+    },
+    {
+      "path": "development/frontend/src/inventory-api.ts",
+      "sha256": "00ec2143c48361259f6452a6a0618663e1c4c4a3e783740016bfd8989189bf3c"
+    },
+    {
+      "path": "development/frontend/src/InventoryGroupCompensationScope.jsx",
+      "sha256": "9d0e5d3618de39ed73e9ad3dcc482762128f8ff6911370cfa6f274a9b2644dfd"
+    },
+    {
+      "path": "development/frontend/src/inventory-group-compensation-words.ts",
+      "sha256": "2cbea76411925c0515a646716123188790e65689d687a0519ddd05d37944d024"
+    },
+    {
+      "path": "development/server/tests/test_group_compensation_gui.py",
+      "sha256": "9ff0376a86f99629bae072ef7cfb027e01c4403e0f4b2a2850b329165fe75caf"
+    },
+    {
+      "path": "development/server/tests/test_group_edit_evidence.py",
+      "sha256": "657d49d0abdc6cb1fd00400cabe8da91d1e9a4fdfc47581318f7651957b4edf3"
+    },
+    {
+      "path": "development/server/tests/test_group_growth_compensation.py",
+      "sha256": "31c624d39f885a6b5fdb10b69f2e23ffc9c93e914de35c82929c28fa70dc7535"
+    },
+    {
+      "path": "development/server/tests/test_group_reduction_compensation.py",
+      "sha256": "c9bd3525393a33c8b8779687e6151395fe7b6dd591d212f5eef015c5289886d3"
+    },
+    {
+      "path": "development/server/tests/pg_support.py",
+      "sha256": "fa5da11b657660f5335b6b5aef17387f8d0ceca5a1b0b095d2b4a09c8cdb1de5"
+    },
+    {
+      "path": "development/server/tests/test_inventory_movement_gui.py",
+      "sha256": "1387fc84769a57addca0bad7da9aa974b659e84cbfc7f9a066386006ddfdae7e"
+    },
+    {
+      "path": "development/frontend/tests/group-compensation-candidate.test.mjs",
+      "sha256": "15d1333997ae8a289a7320d689a55418be84ac76fdce67d79fc7d6e1690ad17a"
+    },
+    {
+      "path": "development/frontend/tests/group-growth-compensation.test.mjs",
+      "sha256": "a1332df403fb4c692c822c1df313d3e7c097ea71e43d72dc98d814edc041bb1d"
+    },
+    {
+      "path": "development/frontend/tests/group-reduction-compensation.test.mjs",
+      "sha256": "9b5e817361f7ca2cc9c0958be4c226d40a30ef650c3d03bf7b4cb358c9b76d17"
+    },
+    {
+      "path": "development/frontend/tests/inventory-compensation.test.mjs",
+      "sha256": "df2e4746f41b3d1e0be6d5d3f25ac6e0156bd33816d33cd5085cb18016fc81e1"
+    },
+    {
+      "path": "development/frontend/tests/inventory-compensation-power.test.mjs",
+      "sha256": "7fb8567e3ebe7d0701d6b98094a8250c2d9be2bf1371e23e90a3a75c2d61d9c0"
+    },
+    {
+      "path": "development/frontend/tests/operation-dialog-context.test.mjs",
+      "sha256": "181d7c950d4ee24c859de8045ec56db58c0c296ee3d73caf2caecefcadf8230a"
+    },
+    {
+      "path": "development/frontend/tests/inventory-instant-context.test.mjs",
+      "sha256": "140ab4bd55d795b196172a61a4359ad1d5bee5c220083990c2889d1ed624d6ea"
+    },
+    {
+      "path": "development/frontend/tests/browser-group-compensation.mjs",
+      "sha256": "671a05ee67d11d2b6fb4948b8ca491d5ac15240659e40f444156c2edb7659436"
+    },
+    {
+      "path": "development/frontend/tests/browser-quince-support.mjs",
+      "sha256": "24d230a582c896a75938f038b2c4438235d3bd252963724bbf8a566b8f40c6c4"
+    }
+  ],
+  "receiptFiles": [
+    {
+      "path": "evidence/s1-20261025/c2-context-codex/CIERRE.md",
+      "sha256": "95fbd53a50db906c4b10819c5e7847ca50e0b3542ae963d370e2e8407d95a77c"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-context-codex/REVISION.md",
+      "sha256": "d3252277387b10983b97469d17b03476458ffc00331949e1cdfb145306145bc8"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-eligibility-codex/CIERRE.md",
+      "sha256": "e96ad35b3e762e3bb5128c16377501cf2f400d648c67d7e27dd9c033c3a4ed41"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-eligibility-codex/REVISION.md",
+      "sha256": "0ec8cfd4784027eaa9eff04c48f68bf674ffa2e91b6a9264162bb990df6ad365"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-gui-grupos-codex/CIERRE.md",
+      "sha256": "f17ade90c67e2467f6cfbe2464d6d86622878e7f1a87ff8a6b906ed8b2a93ad8"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-gui-grupos-codex/EDGE-PG-GRUPOS.json",
+      "sha256": "8bd8e4e84e2b3f72c81ed690a2584fedf44abff3a786a3510ae272fe85833ece"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-gui-grupos-codex/REVISION.md",
+      "sha256": "712806d9615e50ec3fae9bc8fbaccd25178ca131c46a76066974241cc2460348"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-instant-codex/CIERRE.md",
+      "sha256": "604de83e3bb3f3b92dbf47eb4ac6d67c4a9af082ac54aac8770b6972a5778367"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-instant-codex/REVISION.md",
+      "sha256": "b2c615c0eb61ae333fd42406fb49e5bfabaee25a4265ee3568b179d5bd27c78a"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-inversa-reduccion-codex/CIERRE.md",
+      "sha256": "d3fd47238dcd6c144070d469d7d55cfbca8ba36e56cafdfbe93749a8faab35d4"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-permission-codex/CIERRE.md",
+      "sha256": "8ae6244d6d28af69f3707b410164e1cfd537e15b460914d7a275aefebf1472e2"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-permission-codex/EDGE-PG.json",
+      "sha256": "5ab1cf2e4945892ac016584198150efc6f360d36ebf25336c9a85317d655ad91"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-permission-codex/REVISION-I0103.md",
+      "sha256": "6517e8b1124cb928cd250b8c1b3a2eec683c4e9a5b75641769709ea343aad14b"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-query-codex/CIERRE.md",
+      "sha256": "1208b6b1655283934ba571f187cb431e7030f1a188f6310ba71ce6fdf04bffa9"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-query-codex/REVISION.md",
+      "sha256": "9cf819c2963dbca91a99922c5cfdcc25795666f7c5e38d4feae36d1bf8b333d8"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/CAMBIOS.diff",
+      "sha256": "967838aae5e2c68b5dd16b8be604ffbf2f92edfbf24c49d2e38fb9df893155a2"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/EJECUCIONES.json",
+      "sha256": "c5821a45016deaf039daf6d6562fba3b1b1a831ac0ccd58a6ddae7b61cc9ab11"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/FRONTEND.json",
+      "sha256": "4d91275e5f8ec8fb4be24bbf5dc533e026da7b5cbf5bc81516b2df50b978fbcb"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/INTEGRIDAD.json",
+      "sha256": "43638f1e0e5938f7244c5faf048267874971e72655570877f1f8f103ad72872f"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/MATRIZ-CIERRE.md",
+      "sha256": "6ec922ceef60dcd823139e28aef81db246cb99f80b101657bbcec78bdddb737c"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/REPRODUCIR.json",
+      "sha256": "f59072a2deb126ff29f78ea946cc61304d473b4f46107a43e3b3feb8936dbda0"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/RESULTADOS.md",
+      "sha256": "0372d29d7d57392e7589304fc17c8f43f671d92fdcbb7c05996485ee8227b6fb"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/REUTILIZACION.json",
+      "sha256": "9f6ee45428af3e67b81a3ea38e44ab8cd579a6bc5fa125c71700010655d31df6"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/ROJO-VERDE.json",
+      "sha256": "0d31cbcfcc4bfee08710566326a2bed5915d5fc0f215711aecd2b8b5af5885ba"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/SINCRONIZACION-RAIZ.json",
+      "sha256": "586b5b58af379c415d95d072247ee809b7fd84e976c018a445a012a4b4140af7"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/VERIFICACION-CIERRE.json",
+      "sha256": "a33705f66ba968ae5421537cd7aeffbda3ed9795917d66d60cee7c20e90e0014"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/antes-correccion/EJECUCIONES.json",
+      "sha256": "2231ebbe0dfc6794394e9ec3f62572ac72dc7376e4ed04deb70db273e06b6c75"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/antes-correccion/INTEGRIDAD.json",
+      "sha256": "16e00e7b7439cf88fec89d0849757f39eadb1d9aa0a9379c8253b229490ca2ee"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/antes-correccion/REPRODUCIR.json",
+      "sha256": "5fa9f0718683186aee9774dec98238de81d6a75603516e38c1c1c40e166e2c36"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/antes-correccion/REUTILIZACION.json",
+      "sha256": "aef8ff3b88feb7c9b671e4764969f03386445c8395f97d4f97aeed096ae21e48"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/review/COMPROBACIONES.json",
+      "sha256": "c14c247f78e44ca6bf42c1f48cba8b13cc913cafe28f9e96f1f5b989ffccc144"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/review/DICTAMEN.md",
+      "sha256": "3ee61b9233c11530f612fabb1d5fc1430d2855dbd2ef882b4adde0dca2ca2633"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/review/SHA256SUMS",
+      "sha256": "6261964a57c674d0c78d560463ca6fbdfa285bdffb0a1ab2593d432004dd9b1b"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/review/SONDAS-PROPIAS.json",
+      "sha256": "3061cb4599c84192c2b6c3d44b593119ab6471f68f75e0361426bb2f4173a07d"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/review/operation-dialog-green.log",
+      "sha256": "26ab38d161cc49c991fa446995df7ed8cf31b76d9d7ab7b9267f59e4850739d0"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/review/operation-dialog-probe.mjs",
+      "sha256": "a1cd07069bf393e1e30520c0e9585e585468e9d65c766c43ac6d81c48f698ebf"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/review/operation-dialog-red.log",
+      "sha256": "8658796d7f03272ecb715eb5d5c0ebd8a37b7695269273754bd4cea57a28c48c"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/review/verify_closure.py",
+      "sha256": "2fde102b0cc8a8ebf061d09c3364aa7838d9817ecf6c1f435180f83a63d8a8b9"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-01-candidata/CAMBIOS.diff",
+      "sha256": "364ff11480e58af68add7a5eeb34fb7a71d01ad90cd7068b4c7c58b6f27ece6c"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-01-candidata/CONJUNTO.json",
+      "sha256": "994c68dcc1c870e05893b3e5d9d19e8f7275657c9800e360750d6c2a52853d18"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-01-candidata/DELTA-RAIZ.diff",
+      "sha256": "1f5033113657841e854f6b72a93920d72e32d01e2ec5aaa3d588266a6d100eeb"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-01-candidata/EJECUCIONES.json",
+      "sha256": "9e173b3609744024f52dc61ff81c3336a3b9ab58450dbfae7d5b19818bd6ebbe"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-01-candidata/INTEGRIDAD.json",
+      "sha256": "279b1b9f926efe287f94aeba58a418ae9b98b142b76ade8af47f8919d60fdc63"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-01-candidata/LABORATORIO.json",
+      "sha256": "446ca9488a87ba9075c2880638adc823afc99b9e63ab5cecdf0eaf43f1c98145"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-01-candidata/PROVEEDORES.json",
+      "sha256": "50707dda2f087029750cea01e3badd21fc11873dfc7c00661131ff721c5ecfe4"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-01-candidata/REPRODUCIR.md",
+      "sha256": "210b67aa7cdd486f84a488780f4dceec11b2299428410275f485a8b2242a4c48"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-01-candidata/RESULTADOS.md",
+      "sha256": "3200407d8e6842af59cae0d57b39a52237faf9cde6918d1f01be976c02cc04a5"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-01-candidata/REUTILIZACION.json",
+      "sha256": "2287bc5a4c3238697fab351164c8ecbb47ef41b1395c85ee97bc4fb475e45051"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-01-candidata/SINCRONIZACION-RAIZ.json",
+      "sha256": "f75bd6f89554ce55974acd558c50661e3c4ed1e97ee3fe973fa86e868e0141ed"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-01-candidata/VERIFICACION-CIERRE.json",
+      "sha256": "0a77ca880a884bff5f0a22bc49cf62a99e93fff6d4169f72c239dd2be3262511"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-01-candidata/review/APPLICATION.json",
+      "sha256": "604cb6eb9fff99d8ca31ed2cc10b3e8f3a926cc55ac1af722bbdde42552811d3"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-01-candidata/review/DICTAMEN.md",
+      "sha256": "4b46bc86ab9d8722095db42a511433d77f652070eaf77a703dd002f1ca207765"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-01-candidata/review/INVENTARIO.json",
+      "sha256": "f174f315dea695aef95edcc25dcddcd72d54f15ccb8a0892cb8b6c8439ae3487"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-01-candidata/review/METADATOS.json",
+      "sha256": "9e667f49566eb7173414767743d97b1f405a9069c52dc111c658f6aadae06450"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-01-candidata/review/REVISION.json",
+      "sha256": "67384c6bf30f84012840f01f7bad94bc656b4cd9a7cacea3bb478a78f6db0ba1"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-01-candidata/review/SHA256SUMS.txt",
+      "sha256": "3d4adc0054b59c55138314efea3692c676a5a9d5b022a80f3d1e2b75ee61f2fb"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-01-candidata/review/STAGING.json",
+      "sha256": "3a91eeda3dcff8549d965db2d1d885a94b7e8d9c7cddfac1026245f764045bc4"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-02-http/COMPILACION.json",
+      "sha256": "ba33735a314c4a5e4c1a47d8af81cd4610130f56168290ebf3fee8bf2435bdbf"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-02-http/EJECUCIONES.json",
+      "sha256": "5ef66dfcb34a26929c1b7428128107a4f51636f0d36b197532f7640454efb459"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-02-http/INTEGRIDAD.json",
+      "sha256": "e00bda918189092ae6cd5cb2c547744e4bb77fcaf0aac46b3d6503b4baa8825f"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-02-http/INTENTOS.json",
+      "sha256": "326c951b219703298a6ed73721025b9909543fda84c32191aa9aef3e37680f80"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-02-http/INVESTIGACION-Y-REUTILIZACION.md",
+      "sha256": "865f480d806a66ec592ec138c65cc0b080d4df7d2f60cc89376c4d68195a2c1f"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-02-http/MATRIZ.md",
+      "sha256": "015814c0283dc01514d310a27fa2463ad47601dba0cae80bd1a117c4dd3bcdd4"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-02-http/REPRODUCIR.md",
+      "sha256": "07500a8933261844b44a55ad2bc6cc865f366f61190aae3fa5cf89921cb72a3b"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-02-http/RESULTADOS.md",
+      "sha256": "982af6a7486788fba5af99361deb54805b04fe5707280271ba5bb2aa4c86f2e9"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-02-http/VERIFICACION-CIERRE.json",
+      "sha256": "7346be80f2779bf60b88f6fd29a2ec7f7b6a78e8084c787b159f3a9b180b9951"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-02-http/review/ARCHIVOS-Y-SIMBOLOS.md",
+      "sha256": "114d033ee953ab66457c04bd726e781062aad19df21c32fddf0f2b87617066f7"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-02-http/review/BUILD-INDEPENDIENTE.json",
+      "sha256": "9b2b5614dfd6f65e1a78696a1e1e23ade4627f9af6228a485d00cd866cab9661"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-02-http/review/CHECKS-REVISION.json",
+      "sha256": "b7bd476f672ba1465e4b238657507cfef9acd1f811fb1540cd7cebdb6e247336"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-02-http/review/DICTAMEN.md",
+      "sha256": "392ff4208679185f002239f3a65e9410a4820e67e7b2dd908e3d4ddaddbc6a38"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-02-http/review/IDENTIDADES-INDEPENDIENTES.json",
+      "sha256": "d79b105d3216b4902b2b0f1eb327f31fd8fe1738cbaaf6017fed8642ceb3150a"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-02-http/review/IndependentMfaHttpTests.cs",
+      "sha256": "7050c2ee21dcfe1f34462ae0b76c500d65de9d68d0e1634781566c82fff3214b"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-02-http/review/RESULTADOS-INDEPENDIENTES.json",
+      "sha256": "0792092eb2b77c59fa5a3407469191b7274aa0ab8ba117a57ab487ba6f3c5e0a"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-02-http/review/SHA256SUMS",
+      "sha256": "f3d6fd0e0d4dd25e12212d8f92d2876bf3393c09dd0d9906f4531273514c11c8"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-03-https/EJECUCION-NATIVA.json",
+      "sha256": "6a06eb1e727e2d260be3ebbfa5f39f3cff30f266a89bdd643581674386b3a03a"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-03-https/INTEGRIDAD.json",
+      "sha256": "18b9c1de5010e311607140faf132c1c069c2ec21936318e596c1b4966264b0b5"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-03-https/INVESTIGACION.md",
+      "sha256": "65c84c2696f3bbe6d1a256195ec9c0332b193ec340c5d36793734f5c1ad414c9"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-03-https/MATRIZ.md",
+      "sha256": "ade151ced293d23070ce66e43650696a672588d4b9a1cebfc0aa180b60be1ad0"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-03-https/PREPARACION.json",
+      "sha256": "ca363602bcb1a73aa897d1a390218bd3ade11dca7b38474a3624226c0dd7a59a"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-03-https/PRESERVACION.json",
+      "sha256": "903bb9dd255d1cfb884c05462e86bda4405218791875a2cf346f556b43d6c47b"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-03-https/RECONCILIACION-RAICES.json",
+      "sha256": "128391349dd4f666534916fcf07bcb27b018ff0c639c9b260fab1ca9c17aeadb"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-03-https/RECORRIDOS.json",
+      "sha256": "5f139391df5f5709d241470c9ef66b799b01ad70921814f370530e971cca6351"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-03-https/RESULTADOS.md",
+      "sha256": "2786892bf7873e01f459ef713855ecde6a78a3d4daa2f1397dfc171e72819dc0"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-03-https/REUTILIZACION.json",
+      "sha256": "673ffd93242e42a909f2688fabee8e59e1416df1e27ebe76ca68d31fb3d58327"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-03-https/SHA256SUMS",
+      "sha256": "2348d80a21e4bcd6800a3bdeb163abd70758535c5b886863e672d8a6da31f15a"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-03-https/VERIFICACION-CIERRE.json",
+      "sha256": "14c28fdd601a9db72e23f2243b14e6df51c5048abcf38b8d86a25974c5a61304"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-03-https/preparacion-inicial/RESULTADOS.md",
+      "sha256": "5b33d06c6a7859e219cce580ece80519122275caec0e6696567be7fc0bdea5f4"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-03-https/review/CONTROLES.json",
+      "sha256": "643c3fb2fc559fd000c72c6c6e265b3c8ecb03780600205ba1504576daeabccc"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-03-https/review/DICTAMEN.md",
+      "sha256": "5dae0e632b48ad9f6a358f6e3eea08e169fe66e9051c7ae19eee6b08d0c4dc50"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-03-https/review/SHA256SUMS",
+      "sha256": "8a6180cc1494c7ecc3a8f56a62cd965fb4323fcb762179da1bf8b8fefc18e7e2"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-03-https/review/check_evidence.py",
+      "sha256": "65aeaa131c3221b9714b07aa129d18dfa08ce35745085b393efb9e8ce12215b1"
+    },
+    {
+      "path": "evidence/s1-20261117/f12-04-rutas/BROWSER-RESULTADO.json",
+      "sha256": "6d51d2b11e35e3d73956bd641669880be0f99dc553fab4e7c0a630c6516f3465"
+    },
+    {
+      "path": "evidence/s1-20261117/f12-04-rutas/BUSQUEDAS.json",
+      "sha256": "9db1000bb69d8c37f631b50244add9ececdb477c6655898b7cc2f3317e30cfcd"
+    },
+    {
+      "path": "evidence/s1-20261117/f12-04-rutas/CANDIDATA.json",
+      "sha256": "74db3bf24c406113899e1118eff2f645204f31fd79de5aaa1466b2e4af9c5b10"
+    },
+    {
+      "path": "evidence/s1-20261117/f12-04-rutas/INTEGRIDAD-PREVIA.json",
+      "sha256": "b14c52fc1ef09ea461ea67e32574931d1279637faffaa16a54f3c722e5ffbd8a"
+    },
+    {
+      "path": "evidence/s1-20261117/f12-04-rutas/INVESTIGACION.md",
+      "sha256": "fc9029e91c3c757698824845b2352a4e486ae06961e1833f001fbfa51b9b3171"
+    },
+    {
+      "path": "evidence/s1-20261117/f12-04-rutas/MATRIZ.md",
+      "sha256": "41d4d228f617d2fbc3911178bb5d539b260d6b48b2e39ec75bcabf44bca8aab1"
+    },
+    {
+      "path": "evidence/s1-20261117/f12-04-rutas/NAVEGADOR-COMPROBACIONES.json",
+      "sha256": "851fc45063de50af40538e688b596ed7d6e2e7db8efa1ccbdca5e2ae3a97c702"
+    },
+    {
+      "path": "evidence/s1-20261117/f12-04-rutas/NODE-RESULTADO.json",
+      "sha256": "ff09eb8cceb4859d49cb019a32a0b3f6879a6c7691f371144884a9c31576244c"
+    },
+    {
+      "path": "evidence/s1-20261117/f12-04-rutas/PYTHON-RESULTADO.json",
+      "sha256": "3e9800970899fc199e58384fea3b1a92c29bb462bcc8f114a42f4bab6ff9a648"
+    },
+    {
+      "path": "evidence/s1-20261117/f12-04-rutas/QUALITY-RESULTADO.json",
+      "sha256": "fe23d6c8e0f7e9a1fd878b2646caa4b3dfe12117a18d37a8dc26f147bdc3c05e"
+    },
+    {
+      "path": "evidence/s1-20261117/f12-04-rutas/REPRODUCIR-run_checks.py",
+      "sha256": "53700e9310c720fe99cf7dfe34f0f329cd999751f2f6f0f2918505a905bc8600"
+    },
+    {
+      "path": "evidence/s1-20261117/f12-04-rutas/REPRODUCIR-runtime_profile.py",
+      "sha256": "f40e5b5f4ef95ebf142e94804048c8eef62080bbbcbeeb56dfcaca28d256f4d0"
+    },
+    {
+      "path": "evidence/s1-20261117/f12-04-rutas/REPRODUCIR-static_review.py",
+      "sha256": "6c5bebf6fe3aa825e6f7e9eb4045ac16aea3b108b1cc473e6c898c33ac0a53d0"
+    },
+    {
+      "path": "evidence/s1-20261117/f12-04-rutas/RESULTADOS.md",
+      "sha256": "967425e2556371199e45c1301a86a0495267ff465658ecb36d4778425d4a68f8"
+    },
+    {
+      "path": "evidence/s1-20261117/f12-04-rutas/RUNTIME-PRIVILEGIOS.json",
+      "sha256": "35fa23507383a312cfdd8e73664c3c593a3c5aa802cb6217d466580abb2d1388"
+    },
+    {
+      "path": "evidence/s1-20261117/f12-04-rutas/RUNTIME-RESULTADO.json",
+      "sha256": "a55e8bc0b26bdc80fc01aaa38c063d6b540caf7c917cd8685f3ee22e7558426b"
+    },
+    {
+      "path": "evidence/s1-20261117/f12-04-rutas/SHA256SUMS",
+      "sha256": "cacfd3c1b8a923cc8164d0dfbf2b916071043b6c67d12a0859a7f33a35ba0d6c"
+    },
+    {
+      "path": "evidence/s1-20261117/f12-04-rutas/SQL-INVENTARIO.json",
+      "sha256": "83ac9ed64f53b674ac35a46e349e5f6f20f4b86a37e1a86d209520d015d37da1"
+    },
+    {
+      "path": "evidence/s1-20261117/f12-04-rutas/VERIFICACION-CIERRE.json",
+      "sha256": "bcab6e454e84e90b6e061872bdd089e4d4831575a93a25837a502608824697e8"
+    },
+    {
+      "path": "evidence/s1-20261117/f12-04-rutas/review/DICTAMEN.md",
+      "sha256": "b572a47899829ed7787f9831ada9378871012a310a1299e0da9fa6478f5cb253"
+    },
+    {
+      "path": "evidence/s1-20261117/f12-04-rutas/review/SHA256SUMS",
+      "sha256": "a1a528e4983edae1b3cf08ab3d132e42a1aefaffffd2038b282b9e907f0ae495"
+    },
+    {
+      "path": "evidence/s1-20261117/f12-04-rutas/review/VERIFICACION.json",
+      "sha256": "df9443dc701296b5cd979e160cd5de4670c4df28e8331caeba67ebcfcd5aad6a"
+    },
+    {
+      "path": "evidence/s1-20261117/f12-05-guiones/CONTRASTE.json",
+      "sha256": "0a6d34107e5331ddc2ca112ff4f0b7ae29f0b17a5062632cad266c913d73eaee"
+    },
+    {
+      "path": "evidence/s1-20261117/f12-05-guiones/INVESTIGACION-Y-ALCANCE.md",
+      "sha256": "820c7bbd0238a2d9718e6979105b12dc1ec2558f4256241a11db0a081d186daf"
+    },
+    {
+      "path": "evidence/s1-20261117/f12-05-guiones/REFERENCIAS.json",
+      "sha256": "adc8120a8ad31083ae8634227fc7e57ddbd3f5506e5730817413b7ec4634edfb"
+    },
+    {
+      "path": "evidence/s1-20261117/f12-05-guiones/RESULTADOS.md",
+      "sha256": "b2d0fb2b4fba779d2d226e66a7e05d23b919a18b6a7e10a4b3074e6d48c127bc"
+    },
+    {
+      "path": "evidence/s1-20261117/f12-05-guiones/SHA256SUMS",
+      "sha256": "72bda264acafd4084c90220ea3c2fd672ad481b0ec3710b08676c1fa749b5cb5"
+    },
+    {
+      "path": "evidence/s1-20261117/f12-05-guiones/VERIFICACION-CIERRE.json",
+      "sha256": "4ff10cb99601a05259f01d121cbdb3af4e5b4b604242088b5153a5ee8dbcc758"
+    },
+    {
+      "path": "evidence/s1-20261117/f12-05-guiones/review/DICTAMEN.md",
+      "sha256": "acde617412bb3b47a3ac53a790dffa99137375b8a5520e8d6fa87de4cbbad383"
+    },
+    {
+      "path": "evidence/s1-20261117/f12-05-guiones/review/SHA256SUMS",
+      "sha256": "d8666e168286af749b4ea3a57729bcda4d765da36b81b24c67de533d7f8ff012"
+    },
+    {
+      "path": "evidence/s1-20261117/f12-05-guiones/review/VERIFICACION.json",
+      "sha256": "b5b7e06e71a77a0502493dd3a61f79c478447781be3b63c1510f0c638874d898"
+    },
+    {
+      "path": "evidence/s1-20261117/i01-05-candidata/API-RESULTADO.json",
+      "sha256": "e0cd0e805c94333f6b4f22b22f867495896cc017f9fe86ad6a86b93a88dd974b"
+    },
+    {
+      "path": "evidence/s1-20261117/i01-05-candidata/CANDIDATA.json",
+      "sha256": "9c346f48668d559de0d4ff732edf340794ec04ba72bb57749a541b1cb5e47e51"
+    },
+    {
+      "path": "evidence/s1-20261117/i01-05-candidata/COORDINACION.json",
+      "sha256": "a328f1bc73c85db4776b1f85b1f3183b290e45e1acab99d7011afae0a2fd22ee"
+    },
+    {
+      "path": "evidence/s1-20261117/i01-05-candidata/FUENTES.json",
+      "sha256": "7bfb351df34a09099cab3560b1567c3f0dfa3927c88d21020c8c741ccaf4718d"
+    },
+    {
+      "path": "evidence/s1-20261117/i01-05-candidata/GUI-RESULTADO.json",
+      "sha256": "ad9d1a06a8ec9c35e0f0a7b602a9b28a5110adf8f6066148b46f7215dc57048a"
+    },
+    {
+      "path": "evidence/s1-20261117/i01-05-candidata/INTEGRIDAD.json",
+      "sha256": "4010cf454511c785afbcd55ada4ee24aac756bf9837ea9dbc475739763c706cb"
+    },
+    {
+      "path": "evidence/s1-20261117/i01-05-candidata/INVESTIGACION.md",
+      "sha256": "bd7c4da2c244e4c18d80ec757a82966c1f90172687bc5018ecd0b34cf1052459"
+    },
+    {
+      "path": "evidence/s1-20261117/i01-05-candidata/MATRIZ.md",
+      "sha256": "377140bf6f96fb89e13b2c1521d798d828a47a62e0412c3b88953874bf624948"
+    },
+    {
+      "path": "evidence/s1-20261117/i01-05-candidata/NODE-RESULTADO.json",
+      "sha256": "2b64103a2ff6bbdcb70bb53a04545a961b07dce5f51cf9cda422e708ddbe8c22"
+    },
+    {
+      "path": "evidence/s1-20261117/i01-05-candidata/RESULTADOS.md",
+      "sha256": "685c8e00f2e2acc24f1db03998a7ed1e73ed5a2c42f39fa4915784835dc5f708"
+    },
+    {
+      "path": "evidence/s1-20261117/i01-05-candidata/review/DICTAMEN.md",
+      "sha256": "d04c4fdbd9d590812790205e759f472211f71cd6a9ad4f857566e0853445fba7"
+    },
+    {
+      "path": "evidence/s1-20261117/i01-05-candidata/review/SHA256SUMS",
+      "sha256": "cdab2e79a0f269d2918f1537e9e8e07b50056a1cab2a99b51e2cac3f55ba0f69"
+    },
+    {
+      "path": "evidence/s1-20261117/i01-05-candidata/review/VERIFICACION.json",
+      "sha256": "56debb57acf15ff2e6fbb46c0a46f5d20d583c3f3333ad1fc120f665c0e9d31a"
+    },
+    {
+      "path": "evidence/s1-20261117/i01-05-candidata/SHA256SUMS",
+      "sha256": "325e2e19a23144aa3badbddfc6b043e929eaf2b91e3ab4dddca7280f7a255a2e"
+    },
+    {
+      "path": "evidence/s1-20261117/i01-05-candidata/VERIFICACION-CIERRE.json",
+      "sha256": "4207321c2a743be6de5e41bc68738901b7146758e4d086a5b4c56ae71575b0c2"
+    },
+    {
+      "path": "evidence/s1-20261117/i01-06-guiones/CAMBIOS.diff",
+      "sha256": "f58723c35110747c89b1b8e883a535175d3f39b5c8a0efe989e3b6436d5d6840"
+    },
+    {
+      "path": "evidence/s1-20261117/i01-06-guiones/CANDIDATA-GUIA.json",
+      "sha256": "199dfdb9d172a550df5b88d017baf1e3a48ebb4282b555f3a3f65ca8f88ac139"
+    },
+    {
+      "path": "evidence/s1-20261117/i01-06-guiones/CONSERVACION.json",
+      "sha256": "8d994447ad13d9e4acfe397fdfe504dcfcfcde892775afbf2ed6201690881ca6"
+    },
+    {
+      "path": "evidence/s1-20261117/i01-06-guiones/CORRECCION-MANIFIESTO.md",
+      "sha256": "e1394631c72c97c8ee5819b271d966f5b7ccdb9945ff06cb3a42a5865dea61ac"
+    },
+    {
+      "path": "evidence/s1-20261117/i01-06-guiones/EDGE-GUIA.json",
+      "sha256": "49f6a1997505ac23091b49b1c8d66675f193a3acfb2c5f47f0bdc6d2a963fc6e"
+    },
+    {
+      "path": "evidence/s1-20261117/i01-06-guiones/focos/browser-qa-group-guide.mjs",
+      "sha256": "2cdee5c90ac7759b73da0f36a636bacd7376accd43a3bf916561abeb2b7a06b1"
+    },
+    {
+      "path": "evidence/s1-20261117/i01-06-guiones/FUENTES-FINALES.json",
+      "sha256": "8691f8e7568f684b4e8f45ee7493975e48830dfac773072afcab572091fa883e"
+    },
+    {
+      "path": "evidence/s1-20261117/i01-06-guiones/FUENTES.json",
+      "sha256": "37436d1148b6171255690739270dd9d6cb2c6400e23f0206cb1ee52ebca09ea8"
+    },
+    {
+      "path": "evidence/s1-20261117/i01-06-guiones/INVESTIGACION.md",
+      "sha256": "bb62029ab9f053e897366e389097ebafb2b75817c09d37f7944a4502c1cfe98d"
+    },
+    {
+      "path": "evidence/s1-20261117/i01-06-guiones/MUTACIONES.json",
+      "sha256": "36c123549d504e4e5d82f5bdf14be2a8f8b54a5347561b8be50c03c3d18d70d6"
+    },
+    {
+      "path": "evidence/s1-20261117/i01-06-guiones/PRUEBAS.json",
+      "sha256": "9f9cd5c0734028fed38ef2157aa1a2b59cc451cbf2f3e74089000cdb6d7c776c"
+    },
+    {
+      "path": "evidence/s1-20261117/i01-06-guiones/RESULTADOS.md",
+      "sha256": "18ab329d7799e6175bb72248b61678d9d8c8449fb05e3e9704c9beb4f21a81f6"
+    },
+    {
+      "path": "evidence/s1-20261117/i01-06-guiones/review/CONSULTADOS.json",
+      "sha256": "b92cc252f0968340bb25063dd3eadb99b43b10330917b379d8124ea99f610eda"
+    },
+    {
+      "path": "evidence/s1-20261117/i01-06-guiones/review/CONTROLES-ANTES.json",
+      "sha256": "5399adfa11db656a8fe609091c219e26cf010184b1d4714b19d4d799e69d8379"
+    },
+    {
+      "path": "evidence/s1-20261117/i01-06-guiones/review/CONTROLES-ANTES.log",
+      "sha256": "730e418094be3def891cb5bfe975d8f936a574e0cd85faaa3d1266c0f3cfaf9f"
+    },
+    {
+      "path": "evidence/s1-20261117/i01-06-guiones/review/CONTROLES-FINAL.json",
+      "sha256": "e9b5c3a24730fdba345d5ccbcc7b11bab35f035ec16bda415999618e1b1a116b"
+    },
+    {
+      "path": "evidence/s1-20261117/i01-06-guiones/review/CONTROLES-FINAL.log",
+      "sha256": "ce6b65ccd167102f965a33c30455b7fcff0d41ab321bc26026ee841ece8d378d"
+    },
+    {
+      "path": "evidence/s1-20261117/i01-06-guiones/review/DICTAMEN.md",
+      "sha256": "3781b3a608174e6760eaa63840488ba4044df712ec0426352fec12ba90296d39"
+    },
+    {
+      "path": "evidence/s1-20261117/i01-06-guiones/review/GENERADOS.json",
+      "sha256": "3bc07541332b7c34fb7e305f211709c9d97f31a7dd576339fb3ac5b94b276056"
+    },
+    {
+      "path": "evidence/s1-20261117/i01-06-guiones/review/PYTHON-SUITE-FINAL.log",
+      "sha256": "1a94bbe292b3641bb60868e113f78f67903745734aa8deabe772a8031d2eed17"
+    },
+    {
+      "path": "evidence/s1-20261117/i01-06-guiones/review/SHA256SUMS.txt",
+      "sha256": "c68117e192cdf30045b15608ad6aa6ea2dded9e8cc52708be753d6bb99805b60"
+    },
+    {
+      "path": "evidence/s1-20261117/i01-06-guiones/review/test_independent_i0106.py",
+      "sha256": "1f23775b78e28c150c73c5f9e34673e5c61591d157071baf4799bb118f767263"
+    },
+    {
+      "path": "evidence/s1-20261117/i01-06-guiones/review/VERIFICACION.json",
+      "sha256": "c326e8b1e5c48343b22fdcfcbd1eceb89ad4120a9af79af9610d74696e9a18e8"
+    },
+    {
+      "path": "evidence/s1-20261117/i01-06-guiones/SHA256SUMS",
+      "sha256": "efcada906acdafedf979268dd992b0cf92ec4c596a6423918ed6567a1b9ce117"
+    },
+    {
+      "path": "evidence/s1-20261117/i01-06-guiones/VERIFICACION-CIERRE.json",
+      "sha256": "5d3e87a000fa9f332a68464058688fe2d6f20c7bd082b0a4efe51c5eee32ed60"
+    }
+  ],
+  "reviewDisposition": "favorable_technical_closure",
+  "proposedTechnicalClosure": true,
+  "manualAcceptance": "pending_not_inferred",
+  "currentQaChanged": false,
+  "independentReview": "evidence/s1-20261117/i01-07-cierre/review/DICTAMEN.md",
+  "checkpointStatesMeasuredAt": "before I01.07 review credit; preserved audit snapshot",
+  "creditedStateRecord": "VERIFICACION-CIERRE.json"
+}

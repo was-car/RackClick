@@ -1,0 +1,138 @@
+{
+  "date": "2026-11-16",
+  "scope": "F-11.03 only",
+  "independentReviewer": true,
+  "productEdited": false,
+  "sourceHashes": [
+    {
+      "path": "development/frontend/src/api.ts",
+      "sha256": "4947de39548464463f79782e6923ac5ec7bd1f56d116c19b53f67a2df7c35126"
+    },
+    {
+      "path": "development/frontend/src/admin-users.ts",
+      "sha256": "12fd1479ee456270710db4cebf50928457af8d5794ef78721a758571cc5cad63"
+    },
+    {
+      "path": "development/frontend/src/inventory-api.ts",
+      "sha256": "00ec2143c48361259f6452a6a0618663e1c4c4a3e783740016bfd8989189bf3c"
+    },
+    {
+      "path": "development/frontend/src/AdminUsers.jsx",
+      "sha256": "bb5eda04dd8d9d8086cb6d6f9b120f7da2a52e85bf530740db84425f3040ee95"
+    },
+    {
+      "path": "development/frontend/src/ServerApp.jsx",
+      "sha256": "580a8a60b69ab69817329ac5fa1f3bd69079a63e9e95afe3860e61e69a75e55f"
+    },
+    {
+      "path": "development/frontend/src/AdminUserPassword.jsx",
+      "sha256": "f747cf4f06bbdff8f81c9d323544b267912444e7ed286323a639a9877854e085"
+    },
+    {
+      "path": "development/frontend/src/AdminUserState.jsx",
+      "sha256": "aa4ee39fd25e00b39d1c5624dc349eaeed11dd50c74f5fc9b48e8c1abc233571"
+    },
+    {
+      "path": "development/frontend/src/AdminUserSessions.jsx",
+      "sha256": "2317ea41952c0e467fe00fdf7a04dfe7dcae107596c0e241eadb90a0bcb25544"
+    },
+    {
+      "path": "development/frontend/src/InventoryCatalogFavorites.jsx",
+      "sha256": "c9471b371355d7b15d72632b8b2b62f2b4c12751347e106301ff2075d15360c7"
+    },
+    {
+      "path": "development/frontend/src/InventoryPrivateTemplates.jsx",
+      "sha256": "74733cb051322b227d5614dab403451f305d30cce112bfde93c52403dd5318b5"
+    },
+    {
+      "path": "development/frontend/src/InventorySharedTemplates.jsx",
+      "sha256": "b75fbefc093cf7ba7e24c55865bed5ee10e61eed2f52858eac25403eba68d6c6"
+    },
+    {
+      "path": "development/frontend/src/InventoryPrivateTemplateEditor.jsx",
+      "sha256": "2e5446c534000776af48ad2e9b90ba265c51f2bf86c6e8dc8e171b070af3abde"
+    }
+  ],
+  "beforeManifestValidatedProductSnapshots": 11,
+  "inventoryBeforeReconstructedAndMatchedHead": true,
+  "ownRuns": [
+    {
+      "stage": "initial focal: four existing files",
+      "files": [
+        "authentication-request-scope.test.mjs",
+        "foundation-auth-scope.test.mjs",
+        "admin-actor-lifecycle.test.mjs",
+        "catalog-journal-lifecycle.test.mjs"
+      ],
+      "unmatchedPlanArgumentNotCounted": "admin-user-recovery-scope.test.mjs",
+      "tests": 229,
+      "passed": 229,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "privateLog": ".local/f1103-review-20261116/node-focal-01.private.log"
+    },
+    {
+      "stage": "same-actor replacement via real me; before correction",
+      "tests": 3,
+      "passed": 1,
+      "failed": 2,
+      "skipped": 0,
+      "exitCode": 1,
+      "apiSha256": "01e721b6bc41490000424568df6b53df8081ea450df506be8469ebc083733bff",
+      "privateLog": ".local/f1103-review-20261116/transport-probes-01.private.log"
+    },
+    {
+      "stage": "corrected transport24 + families43 + independent probes3",
+      "tests": 70,
+      "passed": 70,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "privateLog": ".local/f1103-review-20261116/transport-and-families-02.private.log"
+    },
+    {
+      "stage": "inventory-operation-status after new lookup adapter correction",
+      "tests": 9,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "privateLog": ".local/f1103-review-20261116/inventory-status-03.private.log"
+    }
+  ],
+  "readOnlyOtherRuns": {
+    "node": {
+      "files": 98,
+      "passed": 1364,
+      "failed": 0,
+      "skipped": 0,
+      "executedByReviewer": false
+    },
+    "browser": {
+      "run": "browser-regression-57a1b7a294334143ac94242d6c13b956",
+      "factsPassed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "checks": 14,
+      "newRecoveryChecks": 5,
+      "executedByReviewer": false,
+      "inputManifestSha256": "c0123cc8e7f91dcf30acb911ec4f39443b88a76b1c4049dd3b26f94bbcddf604",
+      "manifestAndCurrentInputFilesMatched": 26,
+      "frontendSha256": "071daedebccbde39f93a65756819a894e6e4ceeeccab1e6acc391d3b512e58b7",
+      "provider": "synthetic DI",
+      "transport": "Kestrel loopback HTTP",
+      "postgresql": "17.11",
+      "nativeTlsDpapiServiceTested": false
+    }
+  },
+  "finding": {
+    "severity": "medium",
+    "description": "same-actor new cookie observed by me did not invalidate old request/logout because csrf was omitted from context",
+    "status": "corrected by coordinator and independently verified"
+  },
+  "result": "Favorable limited to F-11.03",
+  "fullF11Accepted": false,
+  "native20Accepted": false,
+  "ledgerChanged": false
+}

@@ -1,0 +1,128 @@
+{
+  "checkpoint": "I-02.05",
+  "step": 56,
+  "status": "in_progress",
+  "checkpointComplete": false,
+  "creditAdded": 0,
+  "closure": "1447/42",
+  "roundedClosure": 34.45,
+  "globalProductPercentage": null,
+  "done": 77,
+  "pending": 201,
+  "inProgress": 2,
+  "technicallyCompleteResults": 12,
+  "frozenStructureSha256": "e7a85f3f5f95421bed4b4aecd190a2190910634be52f2208d3d8f59b101ae9ee",
+  "otherCriteriaAndMilestonesUnchanged": true,
+  "step55StillInProgress": true,
+  "newTestFiles": 1,
+  "productionSourceEdited": false,
+  "previousSourceFilesPreserved": {
+    "root": 651,
+    "worktree": 663
+  },
+  "rootAndRCompositionsNotEquated": true,
+  "buildValidatedTree": "R; new test mirrored into root; prior root composition not rebuilt",
+  "authorNewPgPassed": 4,
+  "authorLegacyHttpPassed": 20,
+  "authorLegacyGuiScenarios": 1,
+  "authorLegacyGuiBlocks": 4,
+  "authorFailuresOrSkippedFinal": 0,
+  "ownThreeClustersStopped": true,
+  "guiNineSqlTablesExactlyRestored": true,
+  "guiPersistenceAfterServerRestart": true,
+  "serverDllSha256": "346867a0b14e3aec243b3a788e13181e733beba9ebad918a281a9a2799de47f2",
+  "frontendSha256": "f46d3b692a6c04a73753425ae29bf809090456992792bc39a2f0478d9181dff7",
+  "snapshotInputsUnchanged": true,
+  "semanticV2NotImplemented": true,
+  "newInverseOrRedoEnabled": false,
+  "migrationRegistered": false,
+  "migrationsStill48": true,
+  "installerUpdated": false,
+  "qaCatalogGuidesToolAndObservationsUnchanged": true,
+  "userNotesRead": false,
+  "dAccessed": false,
+  "vmAccessed": false,
+  "existingServicesAccountsOrCertificatesChanged": false,
+  "commitsPushOrPublication": false,
+  "oldEvidencePreserved": 244,
+  "frozenPayloadsPreserved": 2021,
+  "preservedCandidate20Archives": 5,
+  "reviewSha256": "f7bc2842e2cfc18e56429b9338c85ed02845fac2a60c14fb623e56e5af5a0299",
+  "reviewVerificationSha256": "d39eb26d574a1fcbd9c8dfaad72639204b19b3123a92d392557776436f1e727b",
+  "filesScanned": 25,
+  "scannerRawFindings": 0,
+  "scannerUnreviewed": 0,
+  "closingDocumentDeltas": [
+    {
+      "path": "docs/PLAN-I0205-PRUEBAS.md",
+      "reviewedSha256": "c2123c487afdb8824b91a13415638e03a07b81f2c31051663b42980af5a0d2b2",
+      "finalSha256": "01b589525f4e8865532ac77b2a8a4afcd11a23b0a43790f78faaf18c6a7868e1",
+      "scope": "Estado/enlace de revisión, sin ampliar disponibilidad"
+    },
+    {
+      "path": "evidence/s1-20261118/i02-05-pruebas/RESULTADOS.md",
+      "reviewedSha256": "c53463f88119e6a1ab1a7cd612010c7faa2689a0ecb6b347a768bb439152b449",
+      "finalSha256": "253d70a4f563690daafc32e415d038856899d5d68aa2e6c6cd054b444724a577",
+      "scope": "Estado/enlace de revisión, sin ampliar disponibilidad"
+    },
+    {
+      "path": "evidence/s1-20261118/i02-05-pruebas/COBERTURA.json",
+      "reviewedSha256": "fe022edf88432b8247711e88c05ba87fe6a60c7cc93fff09b76b79e40646b84b",
+      "finalSha256": "55666fc531c263e541882bd6ecf26dac18f7c2de64dfe2cf717bd35a5ecaaa4a",
+      "scope": "Distinguir revisión de tanda y futura revisión de integración completa"
+    }
+  ],
+  "generatorChecks": [
+    {
+      "tree": "worktree",
+      "command": "tools/progress_report.py --check",
+      "exitCode": 0
+    },
+    {
+      "tree": "worktree",
+      "command": "tools/build_master_roadmap.py --check",
+      "exitCode": 0
+    },
+    {
+      "tree": "worktree",
+      "command": "tools/build_remaining_work_plan.py --check",
+      "exitCode": 0
+    },
+    {
+      "tree": "worktree",
+      "command": "tools/windows/qa_guide.py --check",
+      "exitCode": 0
+    },
+    {
+      "tree": "worktree",
+      "command": "tools/windows/qa_guide.py --profile rc9 --check",
+      "exitCode": 0
+    },
+    {
+      "tree": "root",
+      "command": "tools/progress_report.py --check",
+      "exitCode": 0
+    },
+    {
+      "tree": "root",
+      "command": "tools/build_master_roadmap.py --check",
+      "exitCode": 0
+    },
+    {
+      "tree": "root",
+      "command": "tools/build_remaining_work_plan.py --check",
+      "exitCode": 0
+    },
+    {
+      "tree": "root",
+      "command": "tools/windows/qa_guide.py --check",
+      "exitCode": 0
+    },
+    {
+      "tree": "root",
+      "command": "tools/windows/qa_guide.py --profile rc9 --check",
+      "exitCode": 0
+    }
+  ],
+  "next": "Complete I-02.04 full implementation then complete I-02.05 integration; no full56 claim"
+}

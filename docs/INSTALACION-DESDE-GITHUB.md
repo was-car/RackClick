@@ -1,3 +1,5 @@
+> Estado 18.11.2026: main usa ahora esquema 49. Este lanzador histórico de demo sigue fijado a 48 y rechaza49. Para probar usa la descarga Windows Online20; para verificar el backend49 consulta docs/I02-04-VERIFICACION-REPRODUCIBLE.md.
+
 # Compilar y probar RackClick desde GitHub
 
 **[English](GETTING-STARTED.en.md) · [Deutsch](GETTING-STARTED.de.md) · [Español](INSTALACION-DESDE-GITHUB.md)**

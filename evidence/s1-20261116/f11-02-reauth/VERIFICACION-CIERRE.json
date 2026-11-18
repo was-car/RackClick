@@ -1,0 +1,73 @@
+{
+  "date": "2026-11-16",
+  "checkpoint": "F-11.02",
+  "technicalClosure": true,
+  "creditAdded": "1/2",
+  "closureBefore": "2531/84",
+  "closureAfter": "2573/84",
+  "closureRounded": 30.63,
+  "globalProductPercentage": null,
+  "checkpointCounts": {
+    "done": 63,
+    "pending": 215,
+    "in_progress": 2
+  },
+  "completedTechnicalResults": 10,
+  "baseline": "RC-CIERRE-20261112-v4",
+  "frozenStructureSha256": "e7a85f3f5f95421bed4b4aecd190a2190910634be52f2208d3d8f59b101ae9ee",
+  "otherTasksUnchanged": true,
+  "fullF11MilestonesUnchanged": true,
+  "focusedCallbackCases": 41,
+  "callbackFamilies": 13,
+  "newNodeRegression": {
+    "files": 94,
+    "passed": 1129,
+    "failed": 0,
+    "skipped": 0,
+    "includesFocalAndOnboarding": true
+  },
+  "newBrowserFacts": 1,
+  "newBrowserChecks": 3,
+  "reusedLoginFacts": 1,
+  "reusedLoginChecks": 6,
+  "reusedLoginFromPartialRun": true,
+  "jointTwoFactFinalPass": false,
+  "independentFocusedCases": 41,
+  "independentExtraProbes": 6,
+  "reviewSha256": "8221268a401f6fc2a4be5a5fdda538498da2aa1439e8b60696c4d627bba5d395",
+  "serverChanged": false,
+  "dependenciesChanged": false,
+  "productFilesChanged": [
+    "development/frontend/src/AdminUsers.jsx"
+  ],
+  "frontendSha256": "9d62405299e167f941f693f8754a5329abfe120ab91ccd9b7614f37f4293d079",
+  "inputsMeasuredBeforeBrowser": true,
+  "packageBuiltOrInstalled": false,
+  "vmAccessed": false,
+  "commitsOrPush": false,
+  "preservedCandidate20Archives": 5,
+  "qaNewCase": "QA-182",
+  "qaAvailability": "planned",
+  "previousQaCasesPreserved": true,
+  "nextCheckpoint": "F-11.03",
+  "checks": [
+    "progress_report",
+    "build_master_roadmap",
+    "build_remaining_work_plan",
+    "qa_guide",
+    "git diff --check",
+    "source_and_archive_pins"
+  ],
+  "limits": [
+    "Callbacks extracted with setter/scope/journal seams; not thirteen mounted React/browser flows",
+    "New Edge checks two operation families, synthetic DI, Kestrel loopback HTTP; no service/DPAPI/TLS",
+    "Session invalidated through real logout, not temporal clock expiry; lost response before commit",
+    "Historical/partial browser runs preserved and not counted as fully green",
+    "F11.03 general journal/reload/lifecycle and F11.04/.05 remain pending"
+  ],
+  "rootVariantSha256": "64609f586fb24c9ce3563b35f286eee01e5868da8fce95aefae87ce17a484912",
+  "rootOlderCompositionPreserved": true,
+  "rootDeltaNodeChecks": 41,
+  "fullRootGuiTested": false,
+  "rootDeltaReviewSha256": "a54366142620860f280449d30a1cb47c9b165b82feb38a31a20fdd234a8f44bf"
+}

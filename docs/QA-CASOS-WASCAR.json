@@ -1,5 +1,5 @@
 {
-  "revision": "2026-11-12-admin-inventory-data-180",
+  "revision": "2026-11-17-i0106-candidata-186",
   "groupsBundle": "c457e5860274dcf87ec68dbdb1f7fef60b2589adaba20a00f2410157dc05487c",
   "cases": [
     {
@@ -1964,9 +1964,9 @@
       "id": "QA-112",
       "module": "2 · Inventario · Deshacer estructural",
       "title": "Revisar y deshacer una ampliación pura de grupos/puertos",
-      "feature": "planned",
+      "feature": "inventoryGroupUndoGui",
       "steps": [
-        "Caso planificado: todavía no está habilitado en tu candidata QA. Ejecútalo sólo cuando te indiquemos una versión que integre el Deshacer de grupos; no reinstales ni cambies de paquete para intentar encontrar el botón.",
+        "Antes de empezar, este caso debe indicar DISPONIBLE EN TU SNAPSHOT. Abre la URL de la cabecera de esta guía, comprueba tu cuenta/cliente ficticio y la versión seleccionada; si no coinciden o el caso dice NO DISPONIBLE, marca Bloqueado y detente. No reinstales, cambies de candidata ni uses D para habilitarlo. La disponibilidad mide archivos al generar, no comprueba servidor encendido, permisos vivos ni que esta prueba ya haya pasado. Usa un equipo ficticio con un grupo existente y dos cuentas autorizadas más Lector, en perfiles separados.",
         "Entra como Administrador con edición del cliente ficticio. En la columna izquierda selecciona ese cliente y, debajo, su rack. Abre el rack desde su tarjeta si todavía ves la lista de infraestructura. Usa un equipo de pruebas, sin datos reales.",
         "En el lateral derecho del rack busca Editar grupos de puertos junto al nombre de ese equipo y pulsa ese botón. En el cuadro central identifica el grupo por su nombre, tipo y puertos seleccionados; los números pueden repetirse en otro grupo.",
         "En ese grupo cambia solamente Puertos a añadir de 0 a 1. Conserva nombre, prefijo, tipo, orden y todas las casillas de puertos existentes. Pulsa Guardar, abajo a la derecha, y espera Guardado por el servidor.",
@@ -1974,17 +1974,18 @@
         "Con la casilla de confirmación vacía, pulsa Guardar abajo a la derecha: el navegador debe impedir el envío. Pulsa Cancelar abajo, vuelve a abrir Revisar Deshacer y comprueba que aparecen los mismos IDs y la casilla vuelve a estar vacía.",
         "Marca He revisado estos IDs exactos y confirmo este Deshacer. Pulsa Guardar y espera Guardado por el servidor. El puerto añadido desaparece; los puertos anteriores y sus cables siguen iguales. El botón no debe ofrecer deshacer otra vez esa misma operación.",
         "Recarga con Ctrl+R. En otro navegador o perfil separado entra con una cuenta autorizada al cliente y comprueba el mismo estado. Con Lector no debe aparecer Deshacer ni edición. No cambies permisos reales para forzar este caso.",
-        "Anota versión, equipo/grupo de prueba, Pass/Not Pass y observación. Si aparece una operación pendiente, usa su recuperación exacta; no vuelvas a añadir puertos como sustituto."
+        "Anota versión, equipo/grupo de prueba, Pass/Not Pass y observación. Si aparece una operación pendiente, usa su recuperación exacta; no vuelvas a añadir puertos como sustituto.",
+        "En esta guía elige Pass sólo si completaste y contrastaste el recorrido; ante fallo elige Not Pass. Sin preparación/disponibilidad elige Bloqueado y explica qué faltó. Escribe la observación a la derecha y pulsa Guardar copia de mis resultados en la barra superior. Para recuperarla usa Recuperar copia y elige tu JSON del mismo entorno; los casos anteriores y sus notas se conservan. No incluyas claves, cookies o tokens."
       ],
-      "expected": "Sólo la ampliación pura propia y confirmada ofrece revisión por IDs. La casilla es obligatoria; cancelar no escribe. El servidor elimina exclusivamente lo añadido, conserva los demás puertos/cables y la otra sesión observa la persistencia. El caso permanece no disponible hasta integrar una candidata real."
+      "expected": "Sólo la ampliación pura propia y confirmada ofrece revisión por IDs. La casilla es obligatoria; cancelar no escribe. El servidor elimina exclusivamente lo añadido, conserva los demás puertos/cables y la otra sesión observa la persistencia. Sólo se ofrece como disponible en la selección con manifiesto y archivos revisados/medidos y marcador local de cuentas preparadas; no implica QA manual realizada ni adopción."
     },
     {
       "id": "QA-113",
       "module": "2 · Inventario · Deshacer estructural",
       "title": "Restaurar un grupo eliminado y sus cables originales mediante Deshacer",
-      "feature": "planned",
+      "feature": "inventoryGroupUndoGui",
       "steps": [
-        "Caso planificado, no disponible todavía en la candidata QA actual. Usa únicamente clientes y equipos ficticios de una futura versión identificada como preparada para esta prueba.",
+        "Antes de empezar, este caso debe indicar DISPONIBLE EN TU SNAPSHOT. Abre la URL de la cabecera de esta guía, comprueba tu cuenta/cliente ficticio y la versión seleccionada; si no coinciden o el caso dice NO DISPONIBLE, marca Bloqueado y detente. No reinstales, cambies de candidata ni uses D para habilitarlo. La disponibilidad mide archivos al generar, no comprueba servidor encendido, permisos vivos ni que esta prueba ya haya pasado. Usa un equipo ficticio que permita añadir un último grupo; deja libres los extremos que usarás con Click-Click.",
         "En el cliente ficticio abre un rack y, en el lateral derecho, pulsa Editar grupos de puertos junto a un equipo de pruebas. En el cuadro central pulsa Añadir grupo; deja ese grupo al final y crea 1 puerto. Guarda y espera confirmación del servidor. Este es un paso de preparación.",
         "Si quieres probar el cable, conecta ese puerto nuevo a otro puerto libre mediante Click-Click. Revisa la nota, el estado de patch y los extremos del cable antes de continuar. No uses puertos reservados, defectuosos o de producción para esta prueba.",
         "Vuelve a Editar grupos de puertos del mismo equipo. En el bloque del ÚLTIMO grupo pulsa Eliminar Grupo de puertos. No renombres, reordenes ni cambies ningún superviviente. Pulsa Revisar objetos afectados, abajo a la derecha. Contrasta los puertos y cables del preview del servidor; después pulsa Confirmar eliminación.",
@@ -1993,18 +1994,19 @@
         "Recarga con Ctrl+R y contrasta el mismo rack desde otro navegador o perfil independiente autorizado. Revisa el otro extremo del cable y su nota/patch. Dos pestañas normales del mismo perfil comparten sesión.",
         "No necesitas provocar un corte de red. Si pierdes una respuesta, conserva la operación pendiente: tras recargar usa Recuperar operación pendiente y Reintentar confirmación. Se debe recuperar la misma solicitud y no duplicar grupo, puerto o cable.",
         "Si otra sesión modifica el cliente, cambia la cuenta o pierdes permisos, Deshacer puede dejar de estar disponible o ser rechazado. Conserva el mensaje y tu observación; no liberes puertos ni borres otros cables para forzarlo.",
-        "Registra Pass/Not Pass, versión y observación. No incluyas contraseñas ni tokens. La falta de disponibilidad de la versión actual no es un Pass de esta función."
+        "Registra Pass/Not Pass, versión y observación. No incluyas contraseñas ni tokens. La falta de disponibilidad de la versión actual no es un Pass de esta función.",
+        "En esta guía elige Pass sólo si completaste y contrastaste el recorrido; ante fallo elige Not Pass. Sin preparación/disponibilidad elige Bloqueado y explica qué faltó. Escribe la observación a la derecha y pulsa Guardar copia de mis resultados en la barra superior. Para recuperarla usa Recuperar copia y elige tu JSON del mismo entorno; los casos anteriores y sus notas se conservan. No incluyas claves, cookies o tokens."
       ],
-      "expected": "El servidor restaura exclusivamente las filas originales demostradas por su evidencia. UUID, atributos, fechas y ambos extremos se conservan; conflictos no producen restauración parcial. Reintentar una operación ya confirmada no duplica el commit. Disponibilidad manual pendiente de candidata integrada."
+      "expected": "El servidor restaura exclusivamente las filas originales demostradas por su evidencia. UUID, atributos, fechas y ambos extremos se conservan; conflictos no producen restauración parcial. Reintentar una operación ya confirmada no duplica el commit. Sólo se ofrece como disponible en la selección con manifiesto y archivos revisados/medidos y marcador local de cuentas preparadas; no implica QA manual realizada ni adopción."
     },
     {
       "id": "QA-114",
       "module": "2 · Inventario · Recuperación",
       "title": "Consultar una operación pendiente sin reenviar la escritura",
-      "feature": "planned",
+      "feature": "inventoryGroupUndoGui",
       "steps": [
-        "Caso planificado, no disponible en tu candidata QA actual. Espera una versión identificada como preparada. Usa sólo clientes y equipos ficticios. No reinstales para buscar este botón ni desconectes la red del servidor.",
-        "Este caso necesita una operación pendiente por falta de respuesta. Si no aparece ninguna, registra No ejecutado; no es un Pass. No tienes que provocar un corte. Las interrupciones controladas ya forman parte de las pruebas técnicas.",
+        "Antes de empezar, este caso debe indicar DISPONIBLE EN TU SNAPSHOT. Abre la URL de la cabecera de esta guía, comprueba tu cuenta/cliente ficticio y la versión seleccionada; si no coinciden o el caso dice NO DISPONIBLE, marca Bloqueado y detente. No reinstales, cambies de candidata ni uses D para habilitarlo. La disponibilidad mide archivos al generar, no comprueba servidor encendido, permisos vivos ni que esta prueba ya haya pasado. Necesitas una operación incierta real de prueba. Si no hay ninguna, marca Bloqueado y anota «No ejecutado: falta pendiente»; no cortes la red ni crees fallos.",
+        "Este caso necesita una operación pendiente por falta de respuesta. Si no aparece ninguna, marca Bloqueado y anota «No ejecutado»; no es un Pass. No tienes que provocar un corte. Las interrupciones controladas ya forman parte de las pruebas técnicas.",
         "En la columna izquierda abre el cliente de esa operación. Debajo de la barra superior del inventario busca el aviso Operación pendiente de confirmación y pulsa Recuperar operación pendiente. Se abre un cuadro central con la solicitud original.",
         "En la parte inferior del cuadro pulsa Consultar operación pendiente, a la izquierda de Cancelar operación pendiente. Este botón pregunta al servidor por el resultado; no vuelve a enviar Guardar ni crea una solicitud nueva.",
         "Si el servidor ya guardó la operación, el cuadro se cierra y aparece Guardado por el servidor. Revisa el cambio, recarga con Ctrl+R y contrástalo desde otra sesión autorizada. En un Deshacer de grupos no deben duplicarse puertos, grupos ni cables.",
@@ -2012,52 +2014,55 @@
         "Para cancelar una solicitud aún pendiente usa Cancelar operación pendiente y confirma la pregunta del navegador. Si ya estaba guardada, el servidor recupera el resultado guardado en lugar de deshacerlo. Cerrar el cuadro por sí solo no solicita cancelación.",
         "Variante opcional de consulta cancelada: antes de cancelar, deja el cuadro pendiente abierto en la primera pestaña. Abre la misma web en otra pestaña del MISMO perfil y usuario, recupera esa operación y cancélala allí. Regresa al cuadro de la primera pestaña y pulsa Consultar operación pendiente. Debe aparecer Cancelación confirmada por el servidor y quedar deshabilitado Reintentar confirmación. Dos pestañas de ese perfil comparten cuenta y registro local; no representan dos usuarios distintos.",
         "Si cambia la cuenta, caduca la sesión o pierdes el acceso al cliente, conserva el aviso y la operación; un error de autorización o de red no debe mostrar un guardado ni borrar la intención pendiente. No cambies permisos reales para forzar el caso.",
-        "Anota versión, rama observada (guardada, sin resultado o cancelada), Pass/Not Pass/No ejecutado y observación. No incluyas contraseñas ni tokens."
+        "Anota versión, rama observada (guardada, sin resultado o cancelada), Pass/Not Pass/Bloqueado (anota «No ejecutado» si falta preparación) y observación. No incluyas contraseñas ni tokens.",
+        "En esta guía elige Pass sólo si completaste y contrastaste el recorrido; ante fallo elige Not Pass. Sin preparación/disponibilidad elige Bloqueado y explica qué faltó. Escribe la observación a la derecha y pulsa Guardar copia de mis resultados en la barra superior. Para recuperarla usa Recuperar copia y elige tu JSON del mismo entorno; los casos anteriores y sus notas se conservan. No incluyas claves, cookies o tokens."
       ],
-      "expected": "Consultar usa la solicitud original y no reenvía la escritura. Guardada recupera su recibo una sola vez; sin resultado conserva el registro y la incertidumbre; cancelada retira únicamente esa intención y no permite reintentar. Los errores no inventan éxito. Permanece no disponible hasta una candidata integrada real."
+      "expected": "Consultar usa la solicitud original y no reenvía la escritura. Guardada recupera su recibo una sola vez; sin resultado conserva el registro y la incertidumbre; cancelada retira únicamente esa intención y no permite reintentar. Los errores no inventan éxito. Sólo se ofrece como disponible en la selección con manifiesto y archivos revisados/medidos y marcador local de cuentas preparadas; no implica QA manual realizada ni adopción."
     },
     {
       "id": "QA-115",
       "module": "2 · Inventario · Recuperación",
       "title": "Conservar la operación original al cambiar de cuenta o cliente",
-      "feature": "planned",
+      "feature": "inventoryGroupUndoGui",
       "steps": [
-        "Caso planificado, todavía no disponible en la candidata QA actual. Espera una versión identificada para esta prueba. Usa clientes y cuentas ficticios; no fuerces cortes ni cambies permisos reales. Las respuestas tardías y las esperas del registro local se prueban automáticamente.",
-        "Necesitas una operación pendiente del usuario A en un cliente ficticio. Si no existe, registra No ejecutado; no es un Pass. En la columna izquierda abre ese cliente y, debajo de la barra superior del inventario, pulsa Recuperar operación pendiente.",
+        "Antes de empezar, este caso debe indicar DISPONIBLE EN TU SNAPSHOT. Abre la URL de la cabecera de esta guía, comprueba tu cuenta/cliente ficticio y la versión seleccionada; si no coinciden o el caso dice NO DISPONIBLE, marca Bloqueado y detente. No reinstales, cambies de candidata ni uses D para habilitarlo. La disponibilidad mide archivos al generar, no comprueba servidor encendido, permisos vivos ni que esta prueba ya haya pasado. Necesitas una operación incierta de prueba del usuario A y cuentas A/B ficticias. Sin ella, marca Bloqueado y anota «No ejecutado: falta pendiente».",
+        "Necesitas una operación pendiente del usuario A en un cliente ficticio. Si no existe, marca Bloqueado y anota «No ejecutado»; no es un Pass. En la columna izquierda abre ese cliente y, debajo de la barra superior del inventario, pulsa Recuperar operación pendiente.",
         "En el cuadro central revisa la intención. Pulsa Cerrar, abajo, para dejarla pendiente. Cerrar no significa Cancelar operación pendiente y no debe crear una nueva edición.",
         "En la columna izquierda pulsa otro cliente ficticio autorizado y después vuelve al cliente original. El aviso pendiente debe seguir perteneciendo al original; no debe aparecer para el otro cliente. Recuperar debe conservar la intención, sin ofrecer Guardado por el servidor sólo por navegar.",
         "Para comprobar otra cuenta sin compartir tu contraseña, abre una segunda pestaña del MISMO perfil de navegador. En esa pestaña pulsa Cerrar sesión, abajo en la columna izquierda, y entra como usuario B con sus propias credenciales privadas. Ambas pestañas comparten las cookies de ese perfil.",
         "Regresa a la primera pestaña. En la cabecera del cliente, a la derecha del nombre y cerca de Todos los clientes, pulsa Actualizar. La parte inferior de la columna izquierda debe indicar usuario B. El inventario se vuelve a cargar: no deben reaparecer el cuadro ni la operación pendiente de A para B. B sólo puede abrir sus clientes autorizados.",
         "En la segunda pestaña vuelve a entrar como A. En la primera pulsa otra vez Actualizar en la cabecera. Abre el cliente original: la intención pendiente de A debe seguir allí. Pulsa Recuperar operación pendiente y Consultar operación pendiente; sigue QA-114 según el resultado guardado, sin resultado o cancelado.",
         "Si cambias de contexto mientras llega una respuesta, un cuadro antiguo no debe confirmar ni cerrar una operación de la cuenta nueva. No necesitas provocar esta carrera manualmente. Si aparece un mensaje de sesión cambiada, cierra el cuadro y recupera como el usuario original; no intentes recrear la operación.",
-        "Anota versión, usuarios A/B (sin contraseñas), cliente ficticio, Pass/Not Pass/No ejecutado y observación. Dos pestañas de este perfil representan una cuenta activa compartida; para dos usuarios simultáneos independientes usa perfiles o navegadores distintos."
+        "Anota versión, usuarios A/B (sin contraseñas), cliente ficticio, Pass/Not Pass/Bloqueado (anota «No ejecutado» si falta preparación) y observación. Dos pestañas de este perfil representan una cuenta activa compartida; para dos usuarios simultáneos independientes usa perfiles o navegadores distintos.",
+        "En esta guía elige Pass sólo si completaste y contrastaste el recorrido; ante fallo elige Not Pass. Sin preparación/disponibilidad elige Bloqueado y explica qué faltó. Escribe la observación a la derecha y pulsa Guardar copia de mis resultados en la barra superior. Para recuperarla usa Recuperar copia y elige tu JSON del mismo entorno; los casos anteriores y sus notas se conservan. No incluyas claves, cookies o tokens."
       ],
-      "expected": "Los cambios de usuario/cliente no reutilizan una vista anterior ni adoptan su borrador. La intención incierta permanece ligada al actor, cliente, cuerpo, revisión y clave originales; las respuestas tardías no crean éxitos en el contexto nuevo. Recuperar requiere volver al usuario original. Disponibilidad pendiente de candidata integrada."
+      "expected": "Los cambios de usuario/cliente no reutilizan una vista anterior ni adoptan su borrador. La intención incierta permanece ligada al actor, cliente, cuerpo, revisión y clave originales; las respuestas tardías no crean éxitos en el contexto nuevo. Recuperar requiere volver al usuario original. Sólo se ofrece como disponible en la selección con manifiesto y archivos revisados/medidos y marcador local de cuentas preparadas; no implica QA manual realizada ni adopción."
     },
     {
       "id": "QA-116",
       "module": "2 · Inventario · Recuperación",
       "title": "Bloquear un borrador al conocer otra revisión o perder acceso",
-      "feature": "planned",
+      "feature": "inventoryGroupUndoGui",
       "steps": [
-        "Caso planificado: todavía no disponible en la candidata QA actual. Espera la versión identificada. Usa dos cuentas ficticias con escritura en el mismo cliente, en perfiles o navegadores separados; dos pestañas del mismo perfil comparten sesión.",
-        "En el perfil A, abre el cliente desde la columna izquierda y un rack. Sigue QA-112 para añadir un puerto de prueba a un grupo y confirmar el guardado. Pulsa Deshacer de grupos de puertos, encima del inventario; marca la casilla de confirmación del cuadro central, pero no lo envíes todavía.",
+        "Antes de empezar, este caso debe indicar DISPONIBLE EN TU SNAPSHOT. Abre la URL de la cabecera de esta guía, comprueba tu cuenta/cliente ficticio y la versión seleccionada; si no coinciden o el caso dice NO DISPONIBLE, marca Bloqueado y detente. No reinstales, cambies de candidata ni uses D para habilitarlo. La disponibilidad mide archivos al generar, no comprueba servidor encendido, permisos vivos ni que esta prueba ya haya pasado. Necesitas dos cuentas ficticias con escritura en el mismo cliente, en perfiles separados. No retires permisos del último administrador.",
+        "En el perfil A, abre el cliente desde la columna izquierda y un rack. Sigue QA-112 para añadir un puerto de prueba a un grupo y confirmar el guardado. Pulsa Revisar Deshacer de grupos de puertos, encima del inventario; marca la casilla de confirmación del cuadro central, pero no lo envíes todavía.",
         "En el perfil B, abre el mismo cliente y modifica un dato ficticio del rack; confirma el guardado. Vuelve al perfil A sin recargar la página y espera el aviso de cambio confirmado en el servidor.",
         "En el cuadro todavía abierto de A debe aparecer el conflicto de revisión; el botón de envío inferior derecho debe estar deshabilitado. El inventario no debe decir Guardado por el servidor para ese Deshacer ni eliminar el puerto que añadió A.",
         "Pulsa Cancelar abajo en el cuadro de A y Actualizar en la barra del inventario. El Deshacer anterior no debe reaparecer como candidato válido. Comprueba que el dato de B y el puerto de A siguen presentes; una nueva edición requiere revisar el estado actual.",
         "La retirada de permisos con un diálogo abierto se prueba automáticamente en laboratorio. No retires permisos de tu cuenta principal ni del último administrador para ejecutar este guion. Si ya tienes un escenario de permisos ficticios preparado, registra también el aviso de acceso perdido y el botón de envío bloqueado.",
         "Si existe una operación pendiente anterior, no la recrees con otra clave ni revisión. Cierra el cuadro y sigue QA-114 para Consultar operación pendiente como su usuario original. Una revisión posterior no debe sustituir el cuerpo original ni impedir consultar su resultado cuando el servidor todavía autorice el acceso.",
-        "Anota versión, cliente y cuentas ficticias (sin contraseñas), Pass/Not Pass/No ejecutado y observaciones. Si no dispones de dos perfiles y datos de prueba, marca No ejecutado."
+        "Anota versión, cliente y cuentas ficticias (sin contraseñas), Pass/Not Pass/Bloqueado (anota «No ejecutado» si falta preparación) y observaciones. Si no dispones de dos perfiles y datos de prueba, marca Bloqueado y anota «No ejecutado».",
+        "En esta guía elige Pass sólo si completaste y contrastaste el recorrido; ante fallo elige Not Pass. Sin preparación/disponibilidad elige Bloqueado y explica qué faltó. Escribe la observación a la derecha y pulsa Guardar copia de mis resultados en la barra superior. Para recuperarla usa Recuperar copia y elige tu JSON del mismo entorno; los casos anteriores y sus notas se conservan. No incluyas claves, cookies o tokens."
       ],
-      "expected": "Un borrador nuevo no se prepara ni se envía después de observar una revisión superior o una pérdida de autorización. Una intención ya registrada conserva cuerpo, actor, revisión y clave originales; consultar/cancelar sigue dependiendo de la autorización real del servidor. No se renueva automáticamente un Deshacer antiguo. Disponibilidad pendiente de candidata integrada."
+      "expected": "Un borrador nuevo no se prepara ni se envía después de observar una revisión superior o una pérdida de autorización. Una intención ya registrada conserva cuerpo, actor, revisión y clave originales; consultar/cancelar sigue dependiendo de la autorización real del servidor. No se renueva automáticamente un Deshacer antiguo. Sólo se ofrece como disponible en la selección con manifiesto y archivos revisados/medidos y marcador local de cuentas preparadas; no implica QA manual realizada ni adopción."
     },
     {
       "id": "QA-117",
       "module": "2 · Inventario · Recuperación",
       "title": "Edición rápida de orden y recuperación de su operación original",
-      "feature": "planned",
+      "feature": "inventoryGroupUndoGui",
       "steps": [
-        "Caso planificado: todavía no disponible en la candidata QA actual. Espera una versión identificada. Usa un rack ficticio con al menos dos equipos y dos cuentas de escritura; para comprobar usuarios independientes usa perfiles o navegadores distintos.",
+        "Antes de empezar, este caso debe indicar DISPONIBLE EN TU SNAPSHOT. Abre la URL de la cabecera de esta guía, comprueba tu cuenta/cliente ficticio y la versión seleccionada; si no coinciden o el caso dice NO DISPONIBLE, marca Bloqueado y detente. No reinstales, cambies de candidata ni uses D para habilitarlo. La disponibilidad mide archivos al generar, no comprueba servidor encendido, permisos vivos ni que esta prueba ya haya pasado. Necesitas un rack ficticio con dos equipos y dos cuentas autorizadas; anota el orden inicial.",
         "En la columna izquierda abre el cliente ficticio y, debajo de él, el rack. En el centro busca la cabecera del primer equipo. Sitúa el puntero sobre las flechas hasta ver el título Bajar y pulsa esa flecha una sola vez.",
         "Es una edición rápida: no abre cuadro de confirmación. Espera a que la barra superior del inventario muestre Guardado por el servidor y se habiliten las acciones. Comprueba que el equipo quedó debajo del siguiente; si hay error, no lo registres como guardado.",
         "Recarga la página con F5. Vuelve al mismo cliente y rack desde la columna izquierda: el orden debe conservarse. Desde el segundo perfil, entra con la otra cuenta autorizada, abre el mismo rack y comprueba el mismo orden. Si ya estaba abierto, pulsa Actualizar en la barra del inventario antes de comparar.",
@@ -2065,9 +2070,10 @@
         "Las respuestas tardías, el doble envío antes de actualizar los botones y los cortes controlados se prueban automáticamente en laboratorio. No apagues el servidor ni fuerces cortes para este caso. Si aparece de forma natural una operación pendiente, no repitas Bajar: pulsa Recuperar operación pendiente debajo de la barra superior.",
         "En el cuadro central, Consultar operación pendiente debe resolver la solicitud original; sigue QA-114. Cancelar operación pendiente exige confirmación del servidor y no significa deshacer un orden ya guardado. Después de resolver el pendiente, las acciones rápidas deben volver a estar disponibles para ese usuario y cliente.",
         "Si otra pestaña del mismo perfil cambia de cuenta, recuerda que comparten cookies: el usuario nuevo no debe heredar ni confirmar el pendiente del anterior. Vuelve al usuario original para resolverlo según QA-115. No necesitas provocar esta carrera manualmente.",
-        "Anota versión, cliente/rack y cuentas ficticios (sin contraseñas), Pass/Not Pass/No ejecutado y observaciones. Conserva el orden inicial de los datos de prueba."
+        "Anota versión, cliente/rack y cuentas ficticios (sin contraseñas), Pass/Not Pass/Bloqueado (anota «No ejecutado» si falta preparación) y observaciones. Conserva el orden inicial de los datos de prueba.",
+        "En esta guía elige Pass sólo si completaste y contrastaste el recorrido; ante fallo elige Not Pass. Sin preparación/disponibilidad elige Bloqueado y explica qué faltó. Escribe la observación a la derecha y pulsa Guardar copia de mis resultados en la barra superior. Para recuperarla usa Recuperar copia y elige tu JSON del mismo entorno; los casos anteriores y sus notas se conservan. No incluyas claves, cookies o tokens."
       ],
-      "expected": "Un clic produce una única operación original, con guardado confirmado por el servidor y persistencia al recargar y leer desde otra cuenta. Una respuesta incierta conserva la intención y bloquea otra edición rápida hasta resolverla; una respuesta tardía no confirma otra vista. Subir/Bajar mantienen identidades, puertos y enlaces. Disponibilidad pendiente de candidata integrada."
+      "expected": "Un clic produce una única operación original, con guardado confirmado por el servidor y persistencia al recargar y leer desde otra cuenta. Una respuesta incierta conserva la intención y bloquea otra edición rápida hasta resolverla; una respuesta tardía no confirma otra vista. Subir/Bajar mantienen identidades, puertos y enlaces. Sólo se ofrece como disponible en la selección con manifiesto y archivos revisados/medidos y marcador local de cuentas preparadas; no implica QA manual realizada ni adopción."
     },
     {
       "id": "QA-118",
@@ -3096,6 +3102,103 @@
         "Ante respuesta incierta usar la consulta de la solicitud original, incluida después de recargar. No repetir elPOST ni borrar datos."
       ],
       "expected": "Restauración atómica del inventario con identidades y cables conservados; destino propio y seguridad invariable. Preview sin mutaciones y errores sin carga parcial. No habilita Restore48 de PostgreSQL/Windows. Caso planned hasta QA real en instalación20."
+    },
+    {
+      "id": "QA-181",
+      "module": "Autenticación MFA",
+      "title": "Coordinador de acceso completo antes de abrir la aplicación",
+      "feature": "planned",
+      "steps": [
+        "Caso reservado para una candidata que integre F-11.01. La entrega20 conserva el frontend anterior; no cambiar D ni usarla para dar por probado el relevo corregido. Hasta disponer de esa candidata, registrar No disponible.",
+        "En una instalación de pruebas autorizada, abrir la URL HTTPS propia. Introducir usuario y contraseña de la cuenta sintética. Si requiere MFA, comprobar que todavía no aparecen la navegación de clientes ni permisos de administración.",
+        "Para una cuenta pendiente, pulsar «Configurar autenticador» en el diálogo del segundo factor, añadir el autenticador y confirmar el TOTP. Antes de la confirmación no debe abrirse la aplicación. Un código incorrecto permite corregirlo sin repetir automáticamente el envío.",
+        "Cerrar sesión y volver a entrar: ahora debe pedir «Verificar e iniciar sesión». Completarlo una vez y comprobar que se abre la misma cuenta identificada; no compartir contraseña, secreto o código con el revisor.",
+        "En otra cuenta sintética con códigos de recuperación preparados, pulsar «Perdí mi autenticador» en el diálogo de verificación y canjear un código. Debe exigir configurar y confirmar un autenticador nuevo antes de abrir clientes; el canje solo no inicia una sesión API.",
+        "Cancelar un desafío y volver a iniciar sesión. Una respuesta tardía del intento anterior no debe abrir la aplicación ni sustituir la cuenta nueva. Cambiar el idioma del diálogo entre EN, DE y ES sin traducir nombres propios.",
+        "El relevo /me con otra sesión y las respuestas Session incompletas se verifican con el foco automático authentication-coordinator.test.mjs, no pegando tokens ni manipulando producción. Deben mostrar respuesta no válida y exigir reiniciar el acceso, sin envío automático de escrituras."
+      ],
+      "expected": "Session sólo después del factor exigible y /me de la sesión recién emitida, con contrato válido. Recuperación restringida hasta nuevo factor; cancelación/generación previa sin autoridad tardía. Caso planned, no equivale a adopción, todas las familias de reauth o prueba Windows del proveedor."
+    },
+    {
+      "id": "QA-182",
+      "module": "Autenticación MFA",
+      "title": "Reautenticación del actor original antes de continuar una operación",
+      "feature": "planned",
+      "steps": [
+        "Usar una futura candidata que integre F-11.02 en un laboratorio autorizado. El frontend de edición20 y D conservada no incorporan esta entrada nueva. Hasta integrar/instalar esa candidata registrar No disponible; no alterar D.",
+        "Con una cuenta sintética administradora y MFA configurado, pulsar el botón lateral «Usuarios». Esperar que termine la carga inicial y que Crear usuario esté habilitado antes de introducir el nombre y la contraseña nuevos.",
+        "Preparar una solicitud de alta sin respuesta confirmada y una sesión caducada en el laboratorio. Esta preparación la hace el arnés automático o un técnico con el caso de sesiones; no cortar servicios ni usar datos reales. Consultar resultado original: ante401 debe aparecer Iniciar sesión con el nombre fijo del operador.",
+        "Introducir la contraseña del operador en el formulario de reautenticación, distinta del campo Contraseña del usuario nuevo. Completar el diálogo MFA. Mientras espera, no debe reenviar el alta ni permitir continuar con otra identidad.",
+        "Al terminar MFA con el mismo actor, comprobar nombre/intención originales, lista actual leída del servidor y campo de contraseña nueva vacío. Reautenticar no crea otro usuario. Consultar resultado original o reintentar sólo mediante la acción explícita correspondiente; si quedó incierto, no iniciar una segunda alta.",
+        "En Clientes, repetir con una preferencia pendiente y sesión caducada: «Iniciar sesión de nuevo» → MFA → «Consultar original». Debe conservar el actor y no reenviar automáticamente la preferencia. Si se cancela una solicitud no enviada, confirmar expresamente el cuadro nativo.",
+        "Las entradas de contraseña/estado/sesiones, favoritos, plantillas privadas/configuración/compartidas y paletas mantienen sus formularios y requieren el mismo coordinador. Los negativos de otra identidad, cancelación y callback fuera de scope se reproducen con reauthentication-families.test.mjs; no manipular tokens ni cuentas de producción para prepararlos.",
+        "Comprobar los mensajes EN, DE y ES de la nueva entrada siguiendo los casos de idioma. No traducir nombres propios ni marcar como pasada una familia que sólo se haya observado en el arnés de callbacks."
+      ],
+      "expected": "MFA completo antes de continuar y actor original verificado. Reauth sólo relee autorización/lista/diario, sin alta o escritura automática ni contraseñas persistidas. Caso planned: no acredita todas las carreras de journal/recarga ni adopción nativa."
+    },
+    {
+      "id": "QA-183",
+      "module": "Autenticación MFA",
+      "title": "Conservar intención al recargar y cambiar de sesión",
+      "feature": "planned",
+      "steps": [
+        "Usar una futura candidata que integre F-11.03 en un laboratorio autorizado. D y el instalador20 conservados no incorporan estos cambios. Hasta integrar e instalar esa candidata registrar No disponible, sin alterar D.",
+        "Tras pulsar el botón lateral «Usuarios», esperar que termine la lectura inicial. Nombre de usuario y Contraseña nuevos permanecen bloqueados mientras se restaura lista/diario. Después escribir un nombre sintético; debe permanecer en la vista. No crear cuentas reales para este caso.",
+        "En Clientes, usar Idioma o Tema. El técnico prepara con el arnés browser-auth-recovery-context.mjs una respuesta perdida después del commit. No cortar servicios ni red de producción. Conservar la solicitud pendiente; no repetir por intuición.",
+        "Recargar la página: reaparece la intención con el mismo valor. No debe enviarse otro POST automáticamente. Abrir otra sesión de navegador independiente con el mismo usuario/MFA: debe ver el valor confirmado y puede cambiar otra preferencia.",
+        "Volver a la primera sesión y pulsar «Consultar original». Recupera el recibo histórico y relee la revisión actual, sin reescribir la petición ni duplicarla.",
+        "Con otra intención pendiente preparada antes del commit en el laboratorio, cerrar sesión y entrar como otro usuario en ese perfil. No aparece ni se puede ejecutar el diario del dueño anterior. Volver al usuario original y completar MFA: reaparece su intención.",
+        "Pulsar «Consultar original». Si dice no registrado, sigue pendiente; eso no confirma cancelación. Sólo al pulsar Reintentar original se envía la misma solicitud. Otra sesión debe ver el valor persistido.",
+        "Los cambios A→B→A/unmount/API durante esperas de journal/reauth/recibos se prueban con los arneses automáticos asignados. No manipular tokens ni secretos para simularlos. Al cerrar/cancelar expresamente un borrador no enviado puede descartarse; contraseñas/TOTP/blueprints no se guardan en el diario.",
+        "Conservar/exportar las observaciones de QA de Wascar. Los mensajes y el aspecto EN/DE/ES se contrastan en42/F11.04; este caso planned no acredita adopción instalada ni todos los journals mediante GUI."
+      ],
+      "expected": "Intención original por actor, sin envío automático ni respuestas tardías sobre nueva sesión. Recarga/segunda sesión y recuperación explícita conservan UUID/body/revisión. El nuevo usuario no ve ni continúa diarios ajenos. No secretos persistidos ni edición offline del servidor."
+    },
+    {
+      "id": "QA-184",
+      "module": "Autenticación MFA",
+      "title": "Acceso y segundo factor en EN/DE/ES con teclado",
+      "feature": "planned",
+      "steps": [
+        "Caso reservado para la futura candidata que integre F11.01–.04. No está disponible por tener fuentes locales. D y el paquete20 se conservan; no usar este caso para afirmar que fueron actualizados.",
+        "En la URL de laboratorio autorizada, antes de iniciar sesión usar el selector superior Idioma / Language / Sprache y elegir English, Deutsch y Español. Comprobar etiquetas de usuario, contraseña y botón de acceso en cada idioma.",
+        "Entrar con una cuenta sintética pendiente de enrolamiento. Todavía no debe aparecer Clientes. En el selector del diálogo cambiar entre los tres idiomas; en español pulsar Configurar autenticador. La clave/QR sólo se maneja en privado, sin capturas ni notas.",
+        "Comprobar el campo Código de autenticación de seis dígitos y Confirmar autenticador e iniciar sesión. Confirmar un TOTP actual una vez. No reutilizar códigos aceptados. Tras entrar, Idioma cambia textos y conserva literalmente el nombre de usuario y Systemhaus.",
+        "Cerrar sesión y volver a entrar. En el diálogo Verifica tu inicio de sesión, recorrer EN/DE/ES: Verificar e iniciar sesión y Perdí mi autenticador. Esta última opción muestra Código de recuperación y Recuperar y configurar un autenticador nuevo; Usar código del autenticador vuelve al TOTP. No canjear un código real para una prueba meramente visual.",
+        "Usar Tab y Mayús+Tab dentro del diálogo y comprobar el foco visible. Escape no debe saltarse MFA ni abrir Clientes. Verificar que las acciones siguen accesibles a 1280px y en ventanas estrechas de320,360y390px; se permite scroll vertical del diálogo.",
+        "La recuperación real por código, nuevo enrolamiento y consumo se comprueba con QA-181 y el recorrido separado del paso39; no acreditarla por observar botones. No fotografiar QR, clave, contraseñas o códigos."
+      ],
+      "expected": "Mensajes y controles localizados, foco dentro del diálogo y sin desbordamiento horizontal de las pantallas de acceso contrastadas. Nombres propios sin traducción. Sin acceso por cambiar idioma, cancelar o escoger recuperación."
+    },
+    {
+      "id": "QA-185",
+      "module": "Autenticación MFA",
+      "title": "Ubicar las trece entradas de reautenticación",
+      "feature": "planned",
+      "steps": [
+        "Usar una futura candidata integrada con F11.01–.04 y cuentas sintéticas del ámbito apropiado. Mantener No disponible hasta que exista instalación identificada. Consultar docs/QA-F11-REAUTENTICACION-EN-DE-ES.md para rutas y etiquetas de las13entradas.",
+        "Fundamento: en Clientes pulsar Crear cliente, o en la barra lateral el nombre del Systemhaus. Inventario: abrir la tarjeta de un cliente y su rack; abrir la operación de edición o el aviso Recuperar operación pendiente. Preparar caducidad sólo con el técnico/arnés de laboratorio.",
+        "Usuarios: pulsar el botón lateral Usuarios; usar Secciones de administración y Crear cuenta, Restablecer contraseña, Activación de cuentas o Sesiones. Tras401, introducir contraseña del operador en su formulario, distinta de la contraseña nueva del usuario.",
+        "En un cliente, usar la barra de herramientas: Catálogo RC9 → Mis favoritos; Mis plantillas privadas → Crear configuración nueva; o Plantillas compartidas. Tras401, el formulario local dice Contraseña y Entrar como el usuario original.",
+        "En la cabecera Clientes: Idioma/Tema para preferencias; Paleta → Tipos de puerto o Parejas de categorías. Tras401 aparecen Contraseña e Iniciar sesión de nuevo. No confundir con el panel de métodos MFA.",
+        "Completar el diálogo MFA antes de continuar. El actor debe ser el original, sin cambio automático de UUID/body/revisión ni reenvío automático. Consultar o reintentar explícitamente desde la misma familia. Usar los casos181–183 para el comportamiento y las precondiciones.",
+        "Comprobar la ruta y los textos EN/DE/ES según el catálogo. Marcar sólo las familias realmente recorridas; una prueba de callbacks o de una preferencia no prueba las13interfaces montadas."
+      ],
+      "expected": "Cada entrada tiene ubicación, actor fijo, contraseña de operador separada, MFA común y recuperación explícita. La guía distingue las familias y las capacidades necesarias sin inventar menús o declarar instalación disponible."
+    },
+    {
+      "id": "QA-186",
+      "module": "Guía de QA",
+      "title": "Conservar observaciones al actualizar la guía de autenticación",
+      "feature": "planned",
+      "steps": [
+        "Antes de sustituir una guía, abrir GUIA-QA-WASCAR.html y pulsar Guardar copia de mis resultados. Conservar ese JSON privado; no incluir contraseñas ni códigos en observaciones. Este caso no habilita automáticamente los nuevos recorridos de producto.",
+        "Abrir la guía regenerada en el mismo perfil: deben seguir las observaciones anteriores. Los casos181–183 corregidos pueden avisar El caso o versión cambió; conservar notas y volver a probar. No se debe borrar ni marcar Pass por la actualización.",
+        "Comprobar que los casos F11 todavía planned muestran NO DISPONIBLE · pendiente. Usar Bloqueado si no existe candidata integrada; la disponibilidad de otros módulos no habilita estos casos.",
+        "Pulsar Recuperar copia y seleccionar el JSON propio. Leer y confirmar la importación: reemplaza sólo los casos incluidos y conserva los demás, también casos retirados para exportaciones futuras.",
+        "Para ensayar un archivo inválido usar únicamente una copia de datos sintéticos en un perfil de pruebas, nunca editar el original de Wascar. Un rechazo debe conservar todas las notas actuales. Volver a exportar y comprobar la copia."
+      ],
+      "expected": "No se sobrescriben resultados/observaciones por regenerar HTML o cambiar el texto de un caso. Exportación/importación explícitas; casos no integrados siguen no disponibles y las notas de versiones anteriores se conservan."
     }
   ],
   "membersBundle": "efc8bda2405174feced0792048f7c65a2bfdba6665d7220b440589dcdea8ecd7",
@@ -8160,6 +8263,15 @@
     {
       "bundle": "94340045725ba369379e7bde3fbde01ff2a9b6552aaada946d4c9e401e042569",
       "dll": "15586afdd75f0c244dd5b8123aab33a6264c43ad7f62831f8e7442404dfa0f0d"
+    }
+  ],
+  "inventoryGroupUndoBuilds": [
+    {
+      "bundle": "f46d3b692a6c04a73753425ae29bf809090456992792bc39a2f0478d9181dff7",
+      "dll": "768df75ea0db5afa349d4d8a4191856cd83b29a19b35ab4d1541b3b5f3f177bf",
+      "manifest": "3ef5e4e923395fe0533bd0e40430ed78516984e453fdd3905e829988ad4b2e37",
+      "schema": 48,
+      "fileCount": 76
     }
   ]
 }

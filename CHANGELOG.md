@@ -1,4 +1,325 @@
+## 2026-11-18 · Publicación de fuentes hasta55
+
+Preparada selección revisada para GitHub: fuentes49, evidencia/pruebas, README EN/DE/ES y conservación de Demo50/catálogo. Sin nueva Release Windows, despliegue o cambio de visibilidad. Ver docs/PUBLICACION-GITHUB-18-11-2026.md. Índice34,87/100 del cierre restante, sin crédito por publicar.
+
+## 2026-11-18 · I-02.04 backend33/8 completado
+
+Evidencia semántica/transaccional, autoridad/consentimiento e inversas/Redo integrados con API, elegibilidad, migración49 y contrato backup/Restore. Pruebas reales y revisión: ver docs/PASO-055-IMPLEMENTACION-REHACER.md. D/VM/QA/paquetes48 conservados; GUI/manual56 y candidata49 Windows pendientes. Sin commits/push. Cierre restante34,87/100; no porcentaje global nuevo.
+
 # S1 Windows · 28.09.2026 — fundamento comprobado; inventario en desarrollo
+
+## 18.11.2026 · Paso55 / I-02.04, tanda2: filas y raíz documental
+
+Implementados y revisados dos componentes separados: reconocedor de una fila esquema48 para cinco tablas/doce secciones, y manifiesto documental jerárquico de las doce raíces con contexto idéntico, snapshot defensivo y verificación de partes.403unitarias PASS(240nuevas+163anteriores repetidas),16PG17.11 PASS(3nuevas de compatibilidad+13anteriores repetidas),0omitidas. Rojo233stubs, dos negativos de redondeo y cuatro nombres inválidosM01 reproducidos/corregidos. M01 fue señalado por revisión;100emoji conespacios conservados y predicado contrastado conPG. Build final0errores/avisos,cluster propio detenido; controles del revisor registrados aparte.
+
+El reconocedor recibe un JsonElement ya materializado, conserva literales/NULL/alias/decimales exactos del forward y rechaza campos/tipos/ámbitos inválidos. No es lector incremental, validador de conjuntos/FK/subgrafo o autoridad. Create documental sólo comprueba metadatos; Verify comprueba integridad/UTF8, no JSON o conteos de filas observados. La raíz no está persistida. Cinco fuentes/tests nuevos, sin cambiar código de producto anterior, migrador48, dependencias, API/GUI o paquetes. Las254evidencias anteriores,652fuentes raíz/664R y candidata congelada se conservan. D/VM/QA sin acceso; sin instalación,cuentas/certificados,commits/push/publicación.
+
+**55 y56 siguen en progreso,crédito0**. Falta el productor/lector semántico completo en transacción, raíz persistida/adaptadorv1, metadatos/locks/consentimiento e inversas/Redo33/8/API, después integración GUI/manual y guardas por familia de56. No se marca completa ninguna casilla principal por compilar estos componentes. Índice del cierre restante **1447/42=34,45/100**,77done/201pending/2in_progress;12resultados técnicos,pesos/hitos/baselinev4 intactos. Sin porcentaje global nuevo.
+
+[Plan de la tanda](docs/PLAN-I0204-SEMANTICA-02.md) · [resultados](evidence/s1-20261118/i02-04-semantica/RESULTADOS.md) · [revisión](evidence/s1-20261118/i02-04-semantica/review/DICTAMEN.md).
+
+
+## 18.11.2026 · Paso56 / I-02.05: pruebas de componente y regresión v1
+
+Tanda1 revisada:4casos nuevos PG17.11 PASS con runtime restringido, espera real de bloqueo commit/abort para una misma identidad de evidencia, claves independientes y fallo externo de auditoría con rollback exacto.20casos HTTP v1 repetidos PASS;1escenario Edge/4bloques PASS, confirmación/cancelación, respuesta confirmada perdida, recarga/replay, segunda sesión/lector,9tablas exactas y persistencia al reiniciar su servidor de laboratorio. Build0errores/avisos; sin fallos/omisiones finales del autor. Los163unit+9PG+24controles de55 son evidencia reutilizada, no ejecución nueva; la reproducción del revisor se atribuye aparte.
+
+Sólo un archivo nuevo de pruebas, suplemento manual y matriz de cobertura; ningún código de producto o comportamiento visible cambiado. SQL de componente aún fuera del migrador48. La copia del servidor de desarrollo usada para regresión está identificada por hash, no es una distribución nueva. No hay nuevas inversas v2/Redo disponibles ni se convierte un422enUndo. CatálogoQA,guías y resultados personales conservados; D y todas lasVM sin acceso, sin instaladores/despliegue/cuentas/certificados o commits/push.
+
+**55 y56 siguen en progreso, crédito0**: falta completar semántica/raíz/autoridad/consentimiento/inversas/Redo33/8/API en55 y después la integración GUI/manual EN/DE/ES y guardas por familia de56. Índice del cierre restante **1447/42=34,45/100**,77done/201pending/2in_progress;12resultados técnicos,baselinev4,pesos/hitos intactos. No se anuncia un porcentaje global nuevo.
+
+[Plan56](docs/PLAN-I0205-PRUEBAS.md) · [manual y cobertura](docs/I02-05-MANUAL-Y-COBERTURA.md) · [resultados](evidence/s1-20261118/i02-05-pruebas/RESULTADOS.md) · [revisión](evidence/s1-20261118/i02-05-pruebas/review/DICTAMEN.md).
+
+
+## 18.11.2026 · Paso 55 / I-02.04 en curso: bases de evidencia v2
+
+Primera tanda de implementación y revisión independiente: perfiles cerrados33/12 de capacidad por efecto, transporte incremental de una sección con partes64KiB/UTF8estricto/contexto/raíz y almacénNpgsql con savepoint propio, manifiesto final, relectura y completitud transaccional.163unitarios y9PG17.11 realesPASS,sinomitidas. No son nuevas inversas, autoridad de inventario o evidencia completa12secciones: falta integraciónsemántica/causal/consentimiento/Redo/alcance33/8. SQL en database/components todavía fuera del migrador48/instaladores; sin dependencia nueva.
+
+Rojo válido159stubs+4enum,PG9tras corregir fixture. Primerbuild tuvo7errores xUnit1051 yprimerPG9fallos23502 por resource_id omitido: preparaciónconservada,no prueba de defecto deproducto. Build final0errores/avisos. Los controles del revisor se atribuyen a su dictamen, separados de los172 del autor. Logs/binlogs/conexiones quedan privados; sólo resultados sanitizados y hashes son entrega.
+
+Siete archivos fuente/prueba/SQL nuevos;227evidencias y644fuentesraíz/656R anteriores/candidata48/paquetes preservados. D y todas lasVM sinacceso; sin cambios en endpoints/migrador/QA/guías/resultadospersonales,servicios/cuentas/certificados, instalación,commits/push/publicación. No se declara nueva disponibilidad por compilar clases sin wiring.
+
+I-02.04 pending→in_progress, **crédito0**. Índice **1447/42=34,45/100**,77done/202pending/1in_progress;12resultados técnicos,hitos/criterios/pesos/baselinev4intactos. No cerrar55/I02ni inventar porcentaje global o aceptación.
+
+[Plan55](docs/PLAN-I0204-IMPLEMENTACION.md) · [resultados](evidence/s1-20261118/i02-04-implementacion/RESULTADOS-BASES-01.md) · [revisión](evidence/s1-20261118/i02-04-implementacion/review/DICTAMEN.md). Continuar **55/I-02.04** con productor/lector semántico y raíz completa, metadatos/consentimiento e inversas pendientes, sin recorte del catálogo.
+
+
+## 18.11.2026 · Paso 54 / I-02.03: protocolo de guardas por inversa
+
+I-02.03 concretado y revisado independientemente, según separación52/53: protocolo y contraste de guardas aquí, implementación pendiente en55. Matriz exacta33órdenes/8variantes,12perfiles por efecto y12guardas: after/estado actual de filas y conjuntos completos, identidades/ausencias, revisión causal, autorización y locks. Sin UPSERT, cascades ajenos, liberación de reservas o desplazamiento de cables. Entidades borradas exigen delete; grupos siguen read+edit; las fuentes privadas/compartidas/catálogo mantienen su autorización adicional.
+
+Orden nuevo propuesto request→casa SHARE→cliente UPDATE→identidad→consent→tablas/UUID/endpoints ordenados; se declara que Execute actual no toma casa SHARE. Cierre de carreras con administración, dependencias físicas, ausencia, replay antes de TTL/consumo y commit atómico descritos; pruebas e integración reales aún pendientes. Se concretan evidencia v2, adaptador, perfil de digest y transporte por tipo/DTO para55 sin alterar código/DDL o límites actuales. Tres representaciones JSON extremas calculadas; no son pruebas HTTP.
+
+Reutilizadas210evidencias,644fuentes raíz/656R,2021payloads congelados/26operadores/48SQL y cinco archivosOnline20. V01/03/04 contrastadas en fuente y resultado49 previo; otras variantes/todoRedo permanecen pendientes. Investigación primaria proporcional PostgreSQL17 locks/aislamiento; sin dependencias nuevas. Veinte escenarios son obligaciones futuras, no pruebas ejecutadas. Observaciones46/47 conservadas.
+
+D y todas las VM sin acceso; fuentes/DB/SQL/build/paquetes, servicios/cuentas/certificados, catálogo/guías/selecciones/resultados QA intactos. Sin nuevas pruebas de producto, instalación, commits/push/publicación. El protocolo no habilita nuevas inversas ni acredita implementación universal.
+
+Sólo I-02.03 pending→done, peso fijo **5/12**: **953/28 →2894/84=1447/42 =34,04→34,45/100 del cierre restante**.77done/203pending/0in_progress;12resultados técnicos completos. HitosI02 sin cambios (sólo definición done); baselinev4/criterios/pesos/otras tareas preservados. No cierreI02, aceptación o porcentaje global nuevo.
+
+[Paso54](docs/PASO-054-GUARDAS-INVERSAS.md) · [matriz](docs/MATRIZ-GUARDAS-INVERSAS-I02.json) · [protocolo](docs/CONTRATO-GUARDAS-INVERSAS-I02.md) · [resultados](evidence/s1-20261118/i02-03-guardas/RESULTADOS.md). Siguiente **55/I-02.04**, implementar el alcance contractual pendiente sin recorte.
+
+
+## 17.11.2026 · Paso 53 / I-02.02: evidencia y consentimiento de grupos
+
+I-02.02 definido y revisado independientemente. Evidencia v2 para mixtos, metadatos/orden, retype compatible y reservas: filas completas antes/después, anclas externas y deltas por UUID. Manifiesto/partes transaccionales de 64 KiB sin truncar el alcance del forward (32 grupos/3072 puertos por estado; unión 64/6144). V1 y catálogo/contrato 52 intactos; suplemento de reserva sólo como elegibilidad actual, nunca historia inventada.
+
+Consentimiento propuesto: preview → reconocimiento explícito → mutación con consumo transaccional, ligado a actor/sesión/ámbito/dirección/revisión/evidencia/impacto/lista exacta. Referencia pública no es credencial. Caducidad de 300 segundos por reloj PG tras locks y antes de commit; ACK no extiende vigencia. Replay confirmado conserva recibo y autorización, sin nuevo consentimiento o efectos. Payload sólo operationId; cabecera y digest v2 son diseño pendiente. Reserva existente o ausente a restaurar no se libera ni desplaza cables de terceros. La revisión precisó el fence causal del suplemento (recibo inmediato elegible, no historia remota) y la necesidad de DTO/lectores/cuotas específicos frente a los límites actuales de 16384 bytes HTTP y 256 IDs, sin relajación global o recorte.
+
+Investigación proporcional en fuente y evidencia previa, OWASP y PostgreSQL 17; sin dependencias nuevas. Control estático/documental y 24 escenarios de diseño, no nuevas pruebas de producto. El auxiliar documental requirió corregir un typo, un literal espaciado y usar UTF8; esos fallos son del auxiliar, no del servidor. Se preservan 194 evidencias previas, 644 fuentes raíz/656 R, 2021 payloads congelados y cinco archivos Online20. Se mantienen las observaciones históricas de 46/47.
+
+D y las VM sin acceso; aplicación, SQL, compilaciones, paquetes, servicios/cuentas/certificados, QA/guías/selecciones/resultados de Wascar intactos. Sin instalación, commits, push o publicación. No se habilitan evidencia v2, consentimientos o nuevas inversas por definirlos.
+
+Sólo I-02.02 pending→done, peso fijo **5/12**: **706/21 → 2859/84 = 953/28 = 33,62 → 34,04/100 del cierre restante**. 76 done / 204 pending / 0 in_progress; 12 resultados técnicos completos. Los seis hitos de I02 no cambian (sólo definición done); baseline v4, criterios y pesos congelados. No cierre de I02, aceptación o porcentaje global nuevo.
+
+[Paso53](docs/PASO-053-EVIDENCIA-Y-CONSENTIMIENTO-GRUPOS.md) · [contrato](docs/CONTRATO-EVIDENCIA-Y-CONSENTIMIENTO-GRUPOS-I02.md) · [perfil](docs/PERFIL-EVIDENCIA-GRUPOS-V2-I02.json) · [resultados](evidence/s1-20261117/i02-02-evidencia/RESULTADOS.md). Siguiente **54 / I-02.03**: comparación completa, identidad/revisión/autorización/locks por inversa, sin UPSERT ni desplazar cables.
+
+
+## 17.11.2026 · Paso 52 / I-02.01: catálogo finito y semántica de Rehacer
+
+I02.01 definido, contrastado yrevisado independientemente.33comandos actuales de InventoryStore.Apply y8variantes con estado/motivo/evidencia/capacidades; ningún comando ausente/extra ni exclusión de alcance. Se preservan atributos6campos+alias ygrupospuros deI01. Roles/properties, mixtos/reorden/retype, movimientos/borrados/cables/otrasfamilias ytodoRehacer siguen pendientes. Un422seguro no acreditaUndo.
+
+Semántica técnica fijada: Rnuevo enlazado aUpropio confirmado, O/evidencias delservidor, nueva identidad/revisión/auditoría, estadoAftercompleto yfencecliente/permisosdel efecto real, freshconsent/impacto yocupaciónreservas sin desplazar terceros. Consulta/reintento/cancelación originales separados deRehacer; recarga/cadena tipada sinpila30niveles, snapshotglobal o inversa arbitraria. operations.redo es sólo nombre de diseño, no nuevo comando/ruta/API/GUI. Implementación/consentimiento/evidencia/pruebas enI02.02–.06 siguen pendientes.
+
+Se reutilizaron contrato§6,C2eI01 antes de definir; MicrosoftLearncompensatingtransaction yRFC9110 como referencias conceptuales, sinmotor/distribución/deps nuevas. Control documental33/33+8variantes,176evidencias previas,644fuentesraíz/656R y2021payloads preservados. Primercontrol detectó referencia histórica no presenteenR: se sustituyó sólo la referencia nueva por fuente/contrato/testdefinition existentes, sin simularPASS. Revisiones/fallos/observaciones históricas se conservan; no nueva ejecución deproducto/PG/Node/Edge.
+
+D yVMsinacceso, aplicación/SQL/locks/versiones/paquetes intactos. CatálogoQA/ambasguías/selecciones/notas deWascar sin cambios; sin autenticaciones, servicios/cuentas/certificados, instalación, commits/push/publicación. Raíz yRconservan sus composiciones anteriores distintas. Rehacer no está disponible.
+
+SóloI02.01 pending→done, peso fijo **5/12**; sólohito definicionI02 pasa done: **2789/84→2824/84=706/21 =33,20→33,62/100 del cierre restante**.75done/205pending/0in_progress;12resultados técnicos completos sin incremento. Baselinev4/pesos/criterios/fingerprint/otras tareas ycheckpoints intactos. No cierre deI02, aceptación o porcentaje global nuevo.
+
+[Paso52](docs/PASO-052-CATALOGO-Y-SEMANTICA-REHACER.md) · [catálogo](docs/CATALOGO-COMPENSACIONES-I02.json) · [contrato](docs/CONTRATO-REHACER-COLABORATIVO-I02.md) · [resultados](evidence/s1-20261117/i02-01-catalogo/RESULTADOS.md). Siguiente **53/I-02.02**.
+
+
+## 17.11.2026 · Paso 51 / I-01.07: cierre técnico conjunto de Deshacer grupos
+
+I-01.07 completado con revisión independiente favorable del resultado I01. Se coteja su cierre literal contra I01.01–.06, S13/S14/S30 y CRev4C0/C10: inversas puras desdeGUI, UUID/atributos/fechas/extremos exactos, conflictos/revocación/replay/rollback sin pérdida, candidata/hashes/pruebas/revisión/QA registrados. No hizo falta cambiar código ni reejecutar producto.
+
+Contraste fresco:162evidencias previas en ambos árboles,644fuentesraíz/656worktree y2021payloads/79aplicación/48SQL/26operadores idénticos. Se reutilizan los20API/54Node/Edge4bloques de49 y2casosPGpropios de su revisor, y53Python/Edgeguía8bloques/4controles propios50. Son resultados previos atribuidos, no nuevas pruebas51. C2contexto/query/eligibility/instant/permission conserva su entorno y artefacto anterior. El primer colector privado tuvo SyntaxError de preparación corregido antes de ejecutar producto; se conserva el intento.
+
+Hitos técnicos deI01 conciliados por evidencia; **aceptacion_objetivo permanecepending**. QA112–117, catálogo/guías/selecciones y observaciones personales intactos. No Pass inventado deWascar, disponibilidad instalada o adopción. E05/QAmanual y entrega final conservan sus requisitos; Redo/Rehacer sigue enI02. Se conservan46exit1/raícesfalse/raíz adicionalnoatribuida y297coincidencias47clasificadas, sin declarar salud actual de certificados.
+
+D y todas las VM sin acceso. Sin PostgreSQL/Node/Edge/HTTP nuevos, builds, fuentes/SQL/locks/dependencias cambiadas, cuentas/servicios/certificados, instalación, commits/push o publicación. La candidata interna no se presenta como un instalador nuevo.
+
+SóloI01.07 pending→done, peso fijo **5/14**: **2759/84→2789/84 =32,85→33,20/100 del cierre restante**.74done/206pending/0in_progress y12resultados técnicamente completos; no12adoptados. Baselinev4/pesos/criterios/fingerprint/otros checkpoints e hitos intactos; únicamente se concilian los hitos técnicos deI01 con aceptaciónpendiente. No porcentaje global nuevo.
+
+[Paso51](docs/PASO-051-CIERRE-DESHACER-GRUPOS.md) · [matriz](evidence/s1-20261117/i01-07-cierre/MATRIZ.md) · [resultado y revisión](evidence/s1-20261117/i01-07-cierre/RESULTADOS.md). Siguiente **52/I-02.01**.
+
+
+## 17.11.2026 · Paso 50 / I-01.06: guiones ligados a candidata y notas conservadas
+
+I-01.06 completado técnicamente con revisión independiente favorable. Se reutilizaron antes QA112–117 y la candidata/evidencia49; no se reconstruye o repite producto. Los seis guiones detallan ubicación/botón/campo, preparación sintética, rechazo, recuperación, recarga/otra cuenta y copia de resultados. El resto de180casos y los186IDs se conservan.
+
+La compuerta específica mide manifiesto y76payloads reales de la selección local, incluidos48SQL, y exige parDLL/frontend revisado más rolesready. No habilita por hashes declarados, archivos ausentes/alterados/extra o reparse. Las selecciones actuales de raíz/worktree manual/RC9 no cambian y estos seis casos siguen no disponibles en ellas. La medición al generar no es salud/autenticidad del host ni permisos vivos; no activa QA automáticamente ni instala nada.
+
+Pruebas Python y Edge sintético, mutaciones y controles con copia real de candidata en la evidencia. JS de almacenamiento/formato de notas intactos; Edge conserva registro completo tras caso/versión/disponibilidad y mantiene manual/RC9 separados, exportación/importación y casos retirados. No se leen resultados personales. Rojo inicial: función no admitida; primer arnés Edge sin padre de salida falló antes de iniciar navegador, conservado. Guía RC9 nueva sólo en worktree donde no existía.
+
+D y todas las VM sin acceso;643fuentes previas de raíz/655worktree idénticas, única excepción autorizada qa_guide.py en ambos árboles;137evidencias previas y aplicación/paquetes conservados. Sin PG nuevo, build/SQL/MFA/servicios/certificados/selección QA/instalación/commits/push/publicación. Se conserva la observación46exit1/raícesfalse sin medir estado actual.
+
+Sólo I01.06 pending→done, peso fijo **5/14**: **2729/84→2759/84 =32,49→32,85/100 del cierre restante**.73done/207pending/0in_progress,11resultados ponderados completos. Pesos/criterios/fingerprint/demás checkpoints e hitos intactos. No porcentaje global nuevo, cierre deI01.07 ni aceptación deWascar.
+
+[Paso50](docs/PASO-050-GUIONES-CANDIDATA.md) · [guion](docs/GUION-QA-I01-GRUPOS-CANDIDATA.md) · [resultados](evidence/s1-20261117/i01-06-guiones/RESULTADOS.md). Siguiente **51/I-01.07**.
+
+
+## 17.11.2026 · Paso 49 / I-01.05: Deshacer grupos en candidata coordinada
+
+I-01.05 completado técnicamente con revisión independiente favorable. Se reutilizaron primero I01.01–.04 y F12.01–.05. Candidata F12-48-01 fijada por aplicación/SQL/frontend/dependencias/26operadores: servidor768,frontendf46d,SQL48. Se coordinan por identidad los recibos Stage/runtime44 y MFA/cuenta estándar/cadenaSCM/KestrelTLS46, sin convertir el conjunto interno en un instalador o una nueva instalación Windows.
+
+**Pruebas nuevas:**20/20API PostgreSQL17.11 (4evidencia,7crecimiento,9reducción),54/54Node y un escenario Edge/cuatro bloquesPASS22.92s. Ambas inversas restauran exactamente9tablas conUUID/atributos/fechas/extremos, casilla/alcance/cancelar, respuesta200perdida/recarga/replay, otra sesión/Lector y persistencia tras reiniciar proceso. No hubo que cambiar producto. Preparación: SyntaxError del wrapper antes de iniciar laboratorios y un nombre supuesto de fuente en colector corregidos; etiqueta de esquema corregida a pin de aplicación, no consultaSQL inventada. No son negativos ni defectos de producto.
+
+Los escenarios nuevos de grupos sonHTTPDevelopment y proveedorMFA desactivado; las pruebasMFA55 y3recorridosWindows/TLS por los mismos bytes se identifican como reutilización. Observación46exit1/hijofailed/flagsraícesfalse y raízadicionalnoatribuida preservadas; no se consulta su estado actual. Fuentes644raíz/656worktree,122evidencias previas,candidata2021payloads ypaquetes conservados. D yVMsinacceso, clústeres/procesos propios detenidos; sinbuild/SQLcambiado/instalación/commits/push/publicación. QA112–117planned y resultados personales intactos.
+
+**Corrección de referencia:** el plan numerado y Wascar seleccionan49/I01.05. La mención anterior49/A01.01 en el cierre48 fue un error del coordinador; se conserva su acta y se corrige por esta adenda, sin renumerar o cerrar A01.01.
+
+Sólo I01.05 pending→done, crédito fijo **5/14**: **2699/84→2729/84 =32,13→32,49/100 del cierre restante**.72done/208pending/0in_progress,11resultados ponderados completos; pesos/criterios/fingerprint y demás checkpoints/hitos intactos. No porcentaje global nuevo ni cierre deI01.06/.07,QA o aceptación deWascar.
+
+[Paso49](docs/PASO-049-CANDIDATA-DESHACER-GRUPOS.md) · [matriz](evidence/s1-20261117/i01-05-candidata/MATRIZ.md) · [resultados](evidence/s1-20261117/i01-05-candidata/RESULTADOS.md). Siguiente **50/I-01.06**.
+
+
+## 17.11.2026 · Paso 48 / F-12.05: guiones y revisión de candidata
+
+F-12.05 completado técnicamente con revisión independiente favorable. Nuevo guion vigente de acceso/MFA, seguridad personal/administrativa, reautenticación y recuperación: precondiciones, ubicación/botón/campo, esperado, EN/DE/ES, parada y registro privado. Nuevo registro de disposición actual enlaza44–47 sin reescribir su historia ni modificar la candidata. La gracia45/exención global/D2 se conservan.
+
+Se reutilizan los resultados anteriores por identidad:55casos45(52HTTP+3auxiliares), tres recorridosTLS/Windows46 con16bloques y los resultados/revisión47. **Cero ejecuciones nuevas de MFA/HTTP/PG/Edge/TLS y cero builds.** El contraste fresco comprende3.514 comprobaciones de evidencia/integridad/etiquetas, no pruebas nuevas de producto ni puntos. En44/45 el sello es del revisor;46/47 tienen sello de carpeta completa. El primer lector esperaba un sello global44 inexistente; se corrigió su alcance y el contraste completo pasó, sin fabricar manifest o cambiar evidencia.
+
+Se conservan arnésexit1/hijofailed/flagsfalse de raíces46 y raíz adicional de causa no medida;48 no consulta ni declara el estado actual de certificados. Scanner47 mantiene297coincidencias clasificadas, no scanner0, y arnesesarchivados conservan la dependencia de su ubicación privada. Fuentes644raíz/656worktree,98evidencias previas,2021payloads/48SQL/Quality/ZIP44 y cincoZIP20 intactos. D y todas las VM sin acceso, sin cuentas/servicios/claves/certificados modificados, commits/push o publicación.
+
+**No se habilita MFA en QA ni se entrega un instalador.** El ZIP internoCANDIDATE.json no es OfflineBundle/Online20. QA181–186 siguenplanned, catálogo/HTML y observaciones deWascar intactos. Cadena Windows integrada/ensayada, disponibilidad instalada y aceptación deWascar conservan sus requisitos. El guion explica cuándo registrar No disponible y parar.
+
+SóloF12.05 pending→done, **peso0**: **2699/84 =32,13/100 del cierre restante sin incremento**,71done/209pending/0in_progress,11resultados ponderados completos. Cinco checkpoints técnicosF12done; los hitos más amplios y otros checkpoints/pesos/criterios/fingerprint quedan intactos. No porcentaje global nuevo ni adopción.
+
+[Paso48](docs/PASO-048-GUIONES-Y-REVISION-MFA.md) · [guion](docs/GUION-QA-MFA-F12-48-01.md) · [disposición actual](docs/F12-DISPOSICION-QA-48-01.json) · [resultados](evidence/s1-20261117/f12-05-guiones/RESULTADOS.md). Siguiente **49/A-01.01**.
+
+
+## 17.11.2026 · Paso 47 / F-12.04: revisión final acotada por rutas
+
+F-12.04 completado técnicamente con revisión independiente favorable. Se reutilizó la evidencia existente antes de ejecutar los negativos necesarios sobre la misma candidata interna: servidor768, SQL48 y frontendf46d, sin reconstruir producto. Matriz de familias auth/MFA, clientes, inventario, plantillas, administración/datos y reportes; valores SQL parametrizados y origen cerrado de identificadores/fragmentos, texto hostil literal, ámbito y sesión vigentes en lectura/escritura/replay, secretos y separación owner/runtime.
+
+**Nuevas ejecuciones:**26 pruebas Python HTTP/PostgreSQL17.11,28Quality (10cabeceras puras y18integración DataAdmin),64Node, un escenario Edge con dos bloques y tres SVG pasivos/bytes exactos. Sonda con generadores productivos:53 relaciones, siete privilegios individuales, nueve relaciones protegidas y11 sentencias denegadas42501. Se conserva el límite del test antiguo de privilegios combinados; no se modifica el producto. Dos intentos fallidos de la sonda (columna inexistente y DELETE estructuralmente inválido de vista) se conservan y no cuentan como negativos de permiso.
+
+Búsquedas complementarias:53 sitios SQL en18 archivos revisados por sus llamadas; gitleaks323 archivos produce297 coincidencias clasificadas (286identificadores de catálogo, una comparación de perfil y diez asignaciones dinámicas de CSRF), cero secretos confirmados/pendientes. Se conserva el exit10 del escáner; no se declara cero coincidencias ni una auditoría universal. Logs/credenciales/respuestas privadas permanecen en .local. La corrección del lector de informe GUI no repite ni sustituye el PASS original fixture.json/browser.json.
+
+Los55 casos de45 (52HTTP+3auxiliares) y tres recorridos TLS/Windows de46 (16bloques) son reutilizados por hash, no nuevas ejecuciones. Se preservan exit1/flagsfalse de raíces del arnés46 y la raíz adicional no atribuida. En47 no se accedió a ninguna VM/D, servicios o certificados. Fuentes644raíz/656worktree,76evidencias anteriores, candidata/SQL48/Quality/binarios/paquetes preservados. Sin cambios de producto/SQL/locks/GUI/QA, instalación, commits ni publicación.
+
+Sólo F12.04 pending→done, **peso0**: **2699/84 =32,13/100 del cierre restante, sin incremento**.70done/210pending/0in_progress;11resultados ponderados completos. Baselinev4, criterios/pesos/fingerprint y demás checkpoints/hitos intactos. No es un porcentaje global nuevo ni adopción deWascar.
+
+[Paso47](docs/PASO-047-REVISION-SEGURIDAD.md) · [matriz y alcance](evidence/s1-20261117/f12-04-rutas/MATRIZ.md) · [resultados](evidence/s1-20261117/f12-04-rutas/RESULTADOS.md). Siguiente **48/F-12.05**.
+
+
+## 16.11.2026 · Paso 46 / F-12.03: HTTPS y proveedor Windows real
+
+F-12.03 completado técnicamente con revisión independiente favorable y observaciones. Candidata44 exacta: servidor768/SQL48/frontendf46d, sin build de producto. Laboratorio separado de E, cuenta estándar y proveedor Windows normal con confianza fija; SID/cadenaSCM y metadatos elevados contrastados. **Tres recorridos Edge/CDP,16 bloques funcionales PASS**: enrolamiento y siguiente login, reautenticación de alta/preferencias y recuperación hacia factor nuevo. TLS real/leaf y raíz pinados, cookies Secure/HttpOnly/Strict, sin bypass o proveedor sintético. Los55 casos de la matriz de45 (52 HTTP y3 auxiliares) se reutilizan por hash; no cuentan como ejecución nueva.
+
+**El arnés conservaexit1 y el hijo statusfailed** por snapshots de raíces diferentes, aunque los3JSON funcionales son PASS. CA pública propia temporal en MachineRoot de E con journal/recuperación, retirada y ausencia fresca comprobadas;17 raíces previas aún presentes y1 raíz adicional con SubjectMicrosoft cuya causa no se atribuye. CurrentUserRootsRestored/MachineRootStoreRestored siguenfalse. No se fabrica recibo verde, no se borra la raíz ajena ni se declara restauración global exacta. Observación compatible con el criterio técnico y documentada para el cierre posterior.
+
+Ambos servicios propios detenidos/manuales,0 tareas, servidor terminaexit0porStop normal. Los4 servicios previos mantienen estados/modos; PID cambió tras apagado externo y nuevo encendido deWascar. Agente sinpower/snapshot ni acceso aD. Fuentes644raíz/656worktree,2021 payloadsC/ZIP44,48 SQL,Quality774/54 archivos,5 ZIP20 y59 evidencias43–45 conservados. Sólo guiones privados, evidencias y documentación de46; no nuevoinstalador/commits/push/QA. Se conservan los fallos y el parcial04.
+
+Sólo F12.03 pending→done, **peso0**: **2699/84 =32,13/100 del cierre restante sin incremento**;69done/211pending/0in_progress,11resultados ponderados completos. Baselinev4/pesos/criterios/fingerprint y demás checkpoints/hitos intactos. No porcentaje global nuevo ni adopción deWascar. F12.04/.05 e integración/aceptación instalada siguen pendientes.
+
+[Paso46](docs/PASO-046-HTTPS-PROVEEDOR-REAL.md) · [matriz](evidence/s1-20261116/f12-03-https/MATRIZ.md) · [resultados y observaciones](evidence/s1-20261116/f12-03-https/RESULTADOS.md). Siguiente **47/F-12.04**.
+
+
+## 16.11.2026 · Paso 45 / F-12.02: matriz HTTP de MFA contrastada
+
+F-12.02 completado con revisión independiente favorable. Se reutiliza la candidata44 fijada y sólo se añaden dos archivos de prueba. Regresión final **55/55**, cero fallos y omitidas:27 casos nuevos +28 existentes;52 con solicitudes HTTP,1 limpieza de fixture y2 transaccionales de recuperación. Referencia Quality774 previa28/28 conservada; nueva Qualitya545 identificada por separado. Build de pruebas SDK10.0.401 sin errores/advertencias, sin compilar producto ni cambiar locks.
+
+Desafío202 sin sesión, finalidad/rutas exactas con cookie-CSRF-OTP válidos, atributos de cookies/Origin/CSRF/rate, cinco intentos/replay/concurrencia, caducidad de enroll/verify después de bloqueos observados en PostgreSQL y controles no caducados. Reset de contraseña/factor HTTP y revisión de política invalidan desafíos; restore real48→48 mediante pg_dump/pg_restore y RecoveryAdministrator revoca cookies/desafíos anteriores y exige login MFA nuevo, conservando el origen. Nuevos hosts con rol restringido y DDL42501; la clase histórica MfaHttpTests usa administrador, declarado. Revisor distinto **4/4** propios sobre rutas y CSRF cruzado, en otro clúster detenido.
+
+Se conservan fallos iniciales del arnés (ruta propia de reset405, pg_restore sin --dbname y preparación de referencias/apphost/cancelación); no son defectos de producto ni una fase roja de seguridad. Revisión mejoró la cobertura aislando rutas de la cookie renombrada. Servidor768/48SQL/frontendf46d, Quality774/54archivos,2023entradas de candidata44/ZIPdb77,5ZIP20 y42evidencias43–44 contrastados e intactos. Raíz recibe sólo tests nuevos, documentación y metadatos; composición Data20 previa preservada.
+
+TestServer/proveedorDI sintético no acredita TLS/TCP/browser/SCM/DPAPI/token de servicio. D/VM/cuentas/servicios instalados sin acceso; clústeres propios detenidos. Sin commits, push, publicación ni instalador nuevo. No cambia GUI o disponibilidad QA; catálogo/guía y observaciones personales se conservan.
+
+SóloF12.02 in_progress→done, **peso0**: **2699/84 =32,13/100 del cierre restante sin incremento**,68done/212pending/0in_progress,11resultados técnicos ponderados. Baselinev4/pesos/criterios/fingerprint, demás checkpoints e hitos intactos; no nuevo porcentaje global. F12.03–.05 siguen pendientes. [Paso45](docs/PASO-045-MATRIZ-HTTP-MFA.md), [matriz](evidence/s1-20261116/f12-02-http/MATRIZ.md), [resultados y revisión](evidence/s1-20261116/f12-02-http/RESULTADOS.md). Siguiente **46/F-12.03**.
+
+
+## 16.11.2026 · Paso44 / F-12.01: candidata completa identificada
+
+F12.01completo con revisión independiente favorable. Perfil cerrado48-authentication-01/manifiesto3ef5e4e9…; servidor768/58archivosserver-SQL20 yfrontendf46d/18archivosF11.05 exactos, sinbuild deproducto o versiones nuevas.26operadoresactuales,1907dependencias.NET10.0.12/PG17.11,2licenciasadicionales/avisosoriginales,5contratos,proveedor/README:2021payloads/2023entradas. ZIPinternodb77c564…(101690686bytes),dosconstruccionesidénticas/todosmiembroscomparados.
+
+Rojo2perfil+1nativoantes; regresiónfinal20/20Python/WinPS5.1sinomitidas. Application76/runtime/stagingnuevo/stagingverificadoPASSsinarrancarPG/app. Revisor34controlespropios+4documentalesPASSincluyejunction,testhostextra ypinrecibo;1909deps/licenciascomparadas con20desde mismohandlebloqueado. READMECRCRLFmenorconservado, sinreconstruirporcosmética. Calidad774/54archivos+lock medidosaparte,4DLLy48SQLidénticos;DI sóloConfigureTestServices, proveedorWindows/D2realnoactivado/modificado. NohayCRT,testhostenserver,claves,cuentas,DB/configinstalada.
+
+Conjuntointernodepruebas, **noOfflineBundle/instaladorWindows/nuevaRelease**. CadenaOnline20y5ZIPhistóricosintactos; integraciónWindows/HTTPSreal/token/DPAPI/aceptaciónsiguenpendientes.120evidencias39–43/locks/fuentesdeapp/QAguíasconservados;1395Node/5Facts24bloques43reutilizadosporhash,noHTTP/HTTPSnuevo44. D/VM/SCM/servicios/cuentassinacceso. Sincommits/push/publicación. Raíz sólo perfil/deltaspropios44, conserva composición previaData20;3unit+native76PASS.
+
+SóloF12.01in_progress→done, **peso0 porresultado transversal no ponderado**. Índice **2699/84=32,13/100 del cierre restante sin cambios**;67done/212pending/1in_progress,11resultados técnicos ponderadoscompletos. Baselinev4/pesos/criterios/fingerprint ytodoslosotroscheckpoints/hitosintactos; no porcentajeglobalnuevo. F12.02siguein_progress,.03–.05pending. [Paso44](docs/PASO-044-CANDIDATA-COMPLETA-MFA.md), [componentes](docs/CANDIDATA-MFA-F12-48-01.md), [evidencia](evidence/s1-20261116/f12-01-candidata/RESULTADOS.md). Siguiente **45/F-12.02**.
+
+
+## 16.11.2026 · Paso43 / F-11.05: cierre conjunto de reautenticación
+
+F11.05 cerrado técnicamente con revisión independiente favorable, tras contrastar39–42 contra el cierrev4: sesión sólo tras factor/mismoactor,13entradas, borrador/journal, respuesta incierta/recarga/segunda sesión, RC9/ENDEES/teclado y guía honesta.
+
+La revisión encontróR01: limpieza manual de logout obsoleto enOperationDialog borraba una nueva sesión local. Unalíneaproducto captura actor+CSRF; conserva reemplazo/renovación y mantiene rechazo sinreemplazo. Rojo propio2PASS4FAIL→6PASS; foco47/47, revisor8/8; regresión final1395/1395Node101archivos,0omitidas. CincoFacts finalesEdge/Kestrel/PG17.11/24bloquesPASS sobrefrontendprivadof46d/18archivos; login/enroll/verify, reauth, pérdida/recarga/A2/B/regresoA, idiomas/teclado/guía y canje de recuperación hacia nuevofactor. Primera pasada953conservada como precorrección, no cierre ni doblecómputo. Clústerpropio detenido; proveedorDI/HTTPloopback, noSCM/DPAPI/TLS/VM.
+
+97evidencias39–42 y siete dictámenes/adendas sellados,78fuentesprevias+testnuevo,17recursosfrontend y5ZIP20 contrastados. Servidor768/Quality774 sincompilar.NET, backend/SQL/versiones/CSS/diccionariosintactos. Raíz sólo deltaOperation/test,47focales; composiciónData20/QAobservacionesconservadas. Ningún acceso aD ni cuentas/servicios instalados. No commits/push/paquete/publicación.
+
+SóloF11.05pending→done,1/2existente:2657/84→2699/84, **31,63→32,13/100 del cierre restante**.66done/212pending/2in_progress,11resultados técnicos completos;53resultados/280checkpoints/268números/100puntos, baselinev4/criterios/pesos/fingerprint sin cambios. Implementación/pruebas/revisiónF11done; **integración en candidata completa y aceptación instalada pendientes**.20sigueapp035, nuevosbytesf46dprivados; QA181–186planned. No porcentaje global nuevo.
+
+[Paso43](docs/PASO-043-CIERRE-REAUTENTICACION.md), [matriz](evidence/s1-20261116/f11-05-cierre/MATRIZ-CIERRE.md), [evidencia](evidence/s1-20261116/f11-05-cierre/RESULTADOS.md). Siguiente **44/F-12.01**, fijar candidata completa antes de acreditarHTTP/HTTPS, conservandoD.
+
+
+## 16.11.2026 · Paso42 / F-11.04: aspecto RC9, idiomas y guía QA
+
+F11.04 cerrado técnicamente con revisión independiente favorable. Se reutilizan RC9/CSS/vendor y diccionarios; no se rediseña la GUI. Catálogo de13entradas con rutas y etiquetas EN/DE/ES; instrucciones181–183 corregidas y184–186planned. La guía conserva notas/versiones/casos retirados en exportación/importación comprobada con perfil sintético nuevo; no se accedió al almacenamiento de Wascar.
+
+Dos fallos reproducidos de teclado corregidos sólo en ServerApp: cierre nativo no cancelable de MFA dejaba desafío invisible y login bloqueado; se cancela sólo el pending capturado, ignorando cierres tardíos/duplicados. Cleanup de NameDialog captura su propio elemento y devuelve foco sólo al abridor conectado. CSS, traducciones, backend/SQL/versiones intactos.
+
+Regresión100archivos1389/1389Node y6/6PythonQA. Nuevo Fact Edge/Kestrel/PG17.11:6bloquesPASS,37geometrías1280/390/360/320 y11capturas públicas sintéticas;3imágenes inspeccionadas por coordinador y revisión visual distinta. Login/enroll/verify y modo recuperación EN/DE/ES, nombres literales, teclado/modal anidado, reauth alemana y guía con notas conservadas. Canarios nativos separan el sentinelBODY de Tab del cierre real por Escape; errores de arnés y rojos previos conservados. No13navegadores, canje nuevo, WCAGglobal ni otros motores.
+
+Frontend privado953a0e42…/18archivos, sóloapp.js distinto respecto41; pruebas77440399…/servidor768intacto,5ZIP20invariantes. DI/loopbackHTTP/noSCM/DPAPI/TLS/VM; D y cuentas instaladas sin acceso. Raíz recibe sólo delta propio con adenda favorable, conserva composición anteriorData20. Sin commits/push/paquete/despliegue. Guía regenerada sin borrar observaciones; no disponibilidad instalada nueva.
+
+SóloF11.04pending→done con1/2existente:2615/84→2657/84, **31,13→31,63/100 del cierre restante**.65done/213pending/2in_progress,10resultados técnicos completos;53resultados/280checkpoints/268números/100puntos y baselinev4/fingerprint/criterios/pesos intactos. F11.05/hitos completos/aceptación instalada siguen pendientes. No porcentaje global nuevo. [Paso42](docs/PASO-042-ASPECTO-IDIOMAS-Y-QA.md), [catálogo](docs/QA-F11-REAUTENTICACION-EN-DE-ES.md), [evidencia](evidence/s1-20261116/f11-04-visual/RESULTADOS.md). Siguiente **43/F-11.05**.
+
+
+## 16.11.2026 · Paso41 / F-11.03: intención y cambios de sesión
+
+F11.03 cerrado técnicamente con revisión independiente favorable. Se reutilizan journals/recibos y los controles ya válidos; se corrigen barreras tras write durable, respuestas antiguas y callbacks/locks/limpieza fuera de scope. Transporte ligado a generación, actor y CSRF; misma identidad con cookie renovada también invalida respuestas antiguas. Alta inicial espera restauración de lista/diario antes de editar; consulta de inventario mantiene uncertain=true. No reenvío automático ni cambio del UUID/body/revisión original, y notRecorded no es cancelación.
+
+Regresión final98archivos1364/1364Node,0omitidas; tresFactsEdge/Kestrel/PG17.11nuevo14checksPASS conjuntos: login/enroll6,reauth3,contexto5. Nuevo: postcommit sin respuesta, recarga real/IndexedDB, A2 con almacenamiento independiente, otro dueñoB y regresoA conMFA/consulta/retryexacto/persistencia. TokenSQLsinDDL, DI/loopbackHTTP; no WindowsService/DPAPI/TLS/VM. Los arneses de13familias no son13navegadores; caducidad/logout401 reutilizados de40. Negativos rojos, revisión y fallos de arnés conservados.
+
+Frontend privado071daede…/18archivos, sóloapp.js distinto respecto40; Quality0172d4bc… con nuevoFact, servidor768/SQL/dependencias y5ZIP20intactos. D/VM/SCM/cuentas sin acceso; sin commits/push/paquete/despliegue. Raíz recibe sólo deltas propios; dos variantes conservan composición anteriorData20 y tienen adenda distinta favorable, sin GUI completa raíz. QA-183planned/guía y registros actualizados sin tocar observaciones deWascar.
+
+SóloF11.03pending→done con1/2existente:2573/84→2615/84, **30,63→31,13/100 del cierre restante**.64done/214pending/2in_progress;10resultados técnicos completos.53resultados/280checkpoints/268números/100puntos ybaselinev4/fingerprint/criterios/pesos conservados. F11.04/.05/hitosfull y aceptación instalada siguen pendientes. No porcentaje global nuevo. [Paso41](docs/PASO-041-BORRADORES-Y-SESIONES.md), [evidencia](evidence/s1-20261116/f11-03-contexto/RESULTADOS.md). Siguiente **42/F-11.04**.
+
+
+## 16.11.2026 · Paso 40 / F-11.02: reautenticación por familias y actor original
+
+F11.02 cerrado técnicamente con revisión independiente favorable.12entradas existentes reutilizan el coordinador39 sin reimplementación; se añade altaAdminUsers local tras401/actor_changed: contraseñaoperador separada/efímera, MFA completo, actor/scope y lectura de autorización/lista/diario, sin envío automático. Dosajustes de revisión reproducidos/corregidos: callbackfuera descope no cierraotraidentidad y resetactor/API limpia contraseña. API39,12callers, backend,SQL ydependencias intactos; clasesRC9/textosENDEES conservados.
+
+13callbacks reales extraídos conRackClickApireal202/verify/me:referencia36PASS/3FAIL,41/41finales; setters/scope/journal/readseams declarados, noReactmontado. Regresión94archivos1129/1129sinomitidas, incluye41y24onboarding/receipt. BuildQuality0errores/advertencias conbinlogprivado,249cc298…,servidor768intacto. Edge/PG17.11nuevo1Fact3checksPASS: alta/preferenciasexpiradas,MFA,mismoactor,noPOSTautomático,consulta/cancel explícitos. Logincomún1Fact6checksreutilizado derunparcialconidénticaapp/DLL, no conjunto2Factsverdeinventado. Inputs de fuente/DLL/frontend medidos antesdeEdge; DI/loopbackHTTP,noservicioDPAPI/TLS. Fallos de arnés y límites conservados.
+
+SóloAdminUsersproductocambiado; varianteprivadafrontend9d624052…(18files, sóloapp.jsdistinto respecto39cf25). Noempaquetada/publicada/instalada; cincoZIP20,D/VM/SCM/cuentas intactos. QA-182planned, guía/changelog/continuidad actualizados sin alterar observacionespersonales. Sin commits/push/deploy. F11.03 mantiene borradores/journal/recarga/segunda sesión y focosuserStatustrasawait/ediciónantesdecarga; F11.04/.05/hitosfull pendientes.
+
+La raíz conserva una composición anterior a Data20. El guard de sincronización detectó la diferencia antes de copiar: se aplica allí únicamente el delta de reauth, sin incorporar ni retirar módulos ajenos. Candidato raíz64609f58… contrastado con41callbacks y adenda distinta favorable; no GUI completa raíz. La candidata integrada/Edge sigue siendo la del worktree9d624052…. [Delta y límite de raíz](evidence/s1-20261116/f11-02-reauth/SINCRONIZACION-RAIZ.json).
+
+SóloF11.02 pending→done:+1/2existente,2531/84→2573/84, **30,13→30,63/100 del cierre restante**.63done/215pending/2in_progress,10resultados técnicos completos;53resultados/280checkpoints/268números/100puntos,v4/fingerprint/pesos/criterios intactos. No porcentaje global nuevo del producto. [Paso40](docs/PASO-040-REAUTENTICACION-FAMILIAS.md), [evidencia y dictamen](evidence/s1-20261116/f11-02-reauth/RESULTADOS.md). Siguiente **41/F-11.03**.
+
+
+## 16.11.2026 · Paso 39 / F-11.01: coordinador de autenticación y entrega de Session
+
+F11.01 cerrado técnicamente con revisión independiente favorable. Coordinador existente reutilizado: login, enrolamiento, verificación y códigos de recuperación terminan antes de entregar Session. Dos defectos reproducidos corregidos en api.ts: relevo /me de otra sesión y estructura Session incompleta. CSRF final ligado al /me, sin comparar nombres normalizados ni adelantar autoridad; cancelación/login posterior conservan sus guardias. Backend, SQL, dependencias y GUI sin cambios.
+
+Rojo17=6PASS/11FAIL→verde17/17; regresión frontend91archivos1064/1064 sin omitidas. Dos Facts Edge/PG17.11 nuevo,10comprobacionesPASS: enrolamiento/siguiente verify y códigos/canje/nuevofactor. Proveedor DI y loopbackHTTP, no tokenWindows/TLS. El reciboBrowser no mide hashfrontend al arranque: enlace por ejecutor/inputs/fuentes y comprobación posterior de bytes, declarado. PASS fresco no borra intermitencia histórica F08.05.
+
+Referencia frontend20 reproducida byte a byte03537b7f…; variante privada cf25a02a…, sóloapp.js distinto, no empaquetada/publicada/instalada. CincoZIP20 y servidor768/tests3ed conservados. QA-181 planned; no se habilita una instalación por código nuevo. D/VM/cuentas/servicios sin acceso, sin commits/push/deploy. Raíz recibe sólo cambios propios y adendas; historial/evidencias previas y QA personal conservados.
+
+Sólo F11.01 pending→done:+1/2existente,2489/84→2531/84, **29,63→30,13/100 del cierre restante**.62done/216pending/2in_progress;10resultados técnicos completos.53resultados/280checkpoints/268números/100puntos,baselinev4/fingerprint/criterios/pesos intactos. F11.02–.05 y los hitos del resultado completo conservan estado; no porcentaje global nuevo del producto. [Paso39](docs/PASO-039-COORDINADOR-AUTENTICACION.md), [evidencia y dictamen](evidence/s1-20261116/f11-01-coordinador/RESULTADOS.md). Siguiente **40/F-11.02**, familias de reautenticación y mismo actor.
+
+
+## 16.11.2026 · Paso 38 / F-10.05: cierre técnico conjunto de política y administración MFA
+
+F10.01–.05 cerrados técnicamente tras revisión conjunta distinta. Se contrastaron panel/API, autoridad y reautenticación, revisión/idempotencia/auditoría, último administrador, revocación, grants sin elevar sesiones de contraseña, concurrencia/rollback, transición y exigibilidad45. Se conservan exención global por ambas capacidades sólo para factor propio y pending protegido. La verificación fresca de26fuentes/48SQL, recibos y cuatro dictámenes permite reutilizar51casosPGdistintos(44del37+7disjuntosdel35),66Node y Edge1/8; no nuevas ejecuciones ni suma de regresiones superpuestas. Fallos de guiones/fixtures previos conservados.
+
+Contenido de candidata20 integrado:79entradas de aplicación, cinco ZIP y relaciones anidadas exactas con servidor768df75e… yfrontend03537b7f… ya probados. Hitos técnicos y contenido integrado conciliados; **target_acceptance y operación nativa20 permanecen pendientes**. No se atribuye New20/reinicio/Restore48 ni TOTP aB19; la prueba administrativa de Wascar enMFA10 es parcial histórica. F07/F08/F09/F11 conservan sus propios estados, sin crédito cruzado.
+
+Sólo F10.05 pending→done:+1/2existente,2447/84→2489/84, **29,13→29,63/100 del cierre restante**.61done/217pending/2in_progress,10resultados técnicos completos;53resultados/280checkpoints/268números/100puntos y baselinev4/pesos invariables. Hitos sin puntos nuevos; no porcentaje global del producto.
+
+No se modificó producto ni se hizo build, DB, VM, SCM, instalación, commit o push. D y QA personal conservados. Base de trabajo autoritativa: `.local/github-installable-20261112/worktree`, HEAD25c6226 con33–37preservados; raíz recibe sólo documentación/evidencia propia y metadatos regenerados. [Paso38](docs/PASO-038-CIERRE-POLITICA-MFA.md), [resultados y dictamen](evidence/s1-20261116/f10-05-cierre/RESULTADOS.md). Siguiente **39/F-11.01**, según su criterio.
+
+
+## 12.11.2026 · Paso 37 / F-10.04: exigibilidad MFA y fronteras de acceso
+
+Seis casos nuevos incluidos en44/44PG17.11PASS, sin omitidos; revisor distinto repitió6/6en otro clúster, detenido. Lectores, técnicos y administradores de cliente con permisos reales pierden acceso por cookie anterior sólo de contraseña al vencer45días, incluso si la fila permanece; las sesiones ya verificadas mantienen su vigencia. Tras contraseña válida, la transición materializa requisito, elimina sesiones y consume desafíos. Login202enroll/verify y start no conceden API; sólo TOTP confirmado crea sesión/CSRF nuevos. Login histórico y proveedor ausente no eluden requisito; subrutas/cookie renombrada rechazadas. Recuperación restringida2yúltimo administrador5repetidos; exención propia global por ambas capacidades conservada.
+
+F10.04 pending→done con el1/2existente:2405/84→2447/84, **28,63→29,13/100 del cierre restante**.60done/218pending/2in_progress;53resultados/280checkpoints/268números y100puntos conservados, baselinev4/fingerprint intactos. Sin nuevo porcentaje global ni crédito por cantidad de tests. F10.05, hitos completos e integración/aceptación mantienen evaluación propia.
+
+Sólo código nuevo de pruebas MfaGraceAccessBoundaryTests.cs. Primer intento3PASS/3FAIL por Actor sintético obsoleto del guion; corregida consulta para usar identidad HTTP real, sin producto. Dos builds0errores/advertencias; servidor768df75e… intacto y pruebas finales3ed63348…. HTTP TestServer/DI sintética y calendarios de fixture, TOTP real con material de laboratorio; no TLS nativo/SCM/DPAPI/VM ni instalación. GUI34/concurrencia35 reutilizadas por invariancia. D/servicios instalados sin acceso; sin commits/push/adopción.
+
+[Paso37](docs/PASO-037-EXIGIBILIDAD-MFA.md), [resultados y revisión](evidence/s1-20261112/f10-04-exigibilidad/RESULTADOS.md). Siguiente **38/F-10.05**, revisión conjunta y cierre del resultado MFA, conservandoD y evidencia.
+
+
+## 12.11.2026 · Paso 36 / F-10.03: transición de cuentas y gracia MFA
+
+Se contrastó la implementación existente sin modificar producto: cinco casos nuevos incluidos en31/31PG17.11PASS, sin omitidos; revisor distinto repitió5/5en otro clúster, detenido. Migración auténtica14→48 conserva la fecha antigua desconocida NULL y no activa política. Altas HTTP anteriores al rollout usan activación+45; posteriores, creación+45. Replay, desactivación y nueva fuente/Store no renuevan fechas. La exención propia global sigue ambas capacidades actuales, no antigua excepción temporal D7; retirar una capacidad por API termina exención sin apagar la política.
+
+F10.03 pending→done con el1/2ya asignado:2363/84→2405/84, **28,13→28,63/100 del cierre restante**.59done/219pending/2in_progress,53resultados/280checkpoints/268números y100puntos conservados. Baselinev4/fingerprint intactos; no porcentaje global nuevo ni crédito por cantidad de pruebas. F10.04/.05 e hitos completos/integración/aceptación pendientes.
+
+Único código nuevo: MfaGraceTransitionTests.cs. Dos builds con0errores/advertencias. Primer intento4PASS/1FAIL por reconstruir la conexión del fixture desde una cadena que omitía contraseña; corregido sólo en su preparación, sin relajar PersistSecurityInfo y conservando el fallo. Servidor768df75e… intacto, pruebas finalesb7a92362…. Calendarios/factores/sesiones de fixture, HTTP de alta con proveedor desactivado; no reinicio real de Windows, DPAPI, SCM ni instalador. Edge34/concurrencia35 reutilizados por invariancia. D/VM/servicios instalados sin acceso; sin commits/push/adopción.
+
+[Paso36](docs/PASO-036-TRANSICION-GRACIA-MFA.md), [resultados y revisión](evidence/s1-20261112/f10-03-transicion/RESULTADOS.md). Siguiente **37/F-10.04**, obligatoriedad al vencer45días y rutas alternativas; conservarD y reutilizar evidencia.
+
+
+## 12.11.2026 · Paso35/F-10.02: revocación, concesiones y concurrencia MFA
+
+Comportamiento existente contrastado sin cambiar producto:7focos nuevos incluidos en33/33PG17.11PASS,0omitidos. Concesiones por grant/afiliación no verifican una sesión password-only; misma revisión concurrente da un commit/un412, mismo request devuelve recibo exacto único; autoridad/sesión retirada durante espera ya no autoriza; fallo tardío de recibo revierte auditoría/revocaciones/revisión. Esperas observadas enPG, no concurrencia inferida de pausas. Revisor distinto repitió7/7enotroclúster, detenido. Sesiones/factores sintéticos; sin atribuir TOTP/DPAPI/SCM a estas pruebas. Panel/Edge34 reutilizados por invariancia; sin nuevo instalador.
+
+F10.02 pending→done:+1/2ya asignado;2321/84→2363/84, **27,63→28,13/100 del cierre restante**.58done/220pending/2in_progress;53resultados/280checkpoints/268números y100puntos conservados. Baselinev4/fingerprinte7a85f3f…intactos; sin nuevo porcentaje global ni puntos por cantidad de pruebas. F10.03–.05 e hitos completos/integración/aceptación pendientes.
+
+Único código nuevo: MfaAdministrationConcurrencyTests.cs; buildfinal0errores/advertencias, primer intento conservado por xUnit2031. Mismo servidor768df75e…, tests e1960017…. No se accedió a D/VM/servicios instalados; sin commits/push/adopción. [Paso35](docs/PASO-035-REVOCACION-CONCURRENCIA-MFA.md), [resultados y revisión](evidence/s1-20261112/f10-02-revocacion/RESULTADOS.md). Siguiente **36/F-10.03**, transición/fechas de gracia.
+
+
+## 12.11.2026 · Paso34/F-10.01: administración MFA contrastada y v4 alineada
+
+Se conserva API/panel de Mi seguridad y métodos del usuario seleccionado: enable/disable/reset, autoridad global vigente, contraseña propia/sesiónMFA, revisión/idempotencia/auditoría y último administrador protegido. No hubo cambio de producto: dos Facts de reset propio/disable ajeno durante gracia amplían cobertura;24/24PG(14+3HTTP+5lastAdmin+2new),66/66Node yBrowser1/1con8checks PASS,0omitidos. DosBrowserprevios fallaron al tratar como disponible un control deshabilitado por fieldset; diagnóstico y tres esperas del guion corregidos, aserciones/límites conservados. Mismos servidor768/frontend035; tests1a08. Revisor distinto2/2PGpropios y dictamen favorable. Clústeres propios detenidos; D sin acceso.
+
+Versión explicada RC-CIERRE-20261112-v4: sólo título/cierreF10 y textos.03/.04 alineados con45días/exención global confirmados29.10. Snapshotv3 completo conservado; fingerprint nuevoe7a85f3f… y diff explícito,53IDs/280checkpoints/100puntos/pesos y estados previos preservados,0crédito por rebase. Sólo después F10.01 pending→done:+1/2,2279/84→2321/84=27,630952…, **27,63/100 del cierre restante**.57done/221pending/2in_progress y268números. Sin porcentaje global nuevo ni crédito por pruebas.
+
+F10.02–.05/hitos completos e integración/aceptación pendientes. Proveedor de prueba sólo DI, no nueva custodia/SCM/instalación/actualizaciónD o adopción. Sin commits/push ni nuevo instalador. [Resultados y revisión](evidence/s1-20261112/f10-01-administracion/RESULTADOS.md), [paso34](docs/PASO-034-ADMINISTRACION-MFA.md), [v4](docs/CONCILIACION-F10-GRACIA45-V4.md). Siguiente **35/F-10.02**, revocación/concesiones/concurrencia/rollback, reutilizando lo probado.
+
+
+## 12.11.2026 · Paso33/F-09.05: revisión conjunta de emergencia cerrada
+
+F-09.01–.05 cerrados técnicamente. Criterio contrastado: pérdida de claves con metadatos fiables, arranque cerrado, cinco fases locales sin sesión, conservación del inventario/autoridad y regreso del último administrador sólo tras TOTP nuevo; seguridad anterior revocada y sin bypass remoto. Se reutilizan378/378,40/40 y el ensayo SCM/PG17/DPAPI/HTTPS de E, sin repetir la pérdida ni acceder a D/E. Hoy se comprobaron514fuentes/577binarios sellados,97/98fuentes de protocolo y20/21clases exactas más un cambio exclusivo de contraseña de fixture; Program conserva CLI prehost y sólo incorpora datos de inventario. Cinco recibos sanitizados/cincoCLI/16fases originales contrastados; parent exit-only idénticos por contenido, no firmas. Revisión conjunta distinta favorable.
+
+Sin cambios de producto, GUI, SQL, dependencias, instaladores, cuentas, servicios o VM. Código en20 no equivale a emergencia nativa20 ensayada. Cuatro hitos técnicos acreditados; integración operativa/aceptación, manual/operador de entrega, custodia efectiva, Admin sinSYSTEM, segunda pérdida/retirada posterior y pérdida de metadatos/reinicio siguen pendientes. [Resultados y límites](evidence/s1-20261112/f09-05-cierre/RESULTADOS.md), [paso33](docs/PASO-033-CIERRE-EMERGENCIA-MFA.md).
+
+Sólo F-09.05 pending→done:+1/2,2237/84→2279/84=27,130952…, **27,13/100 del cierre restante**.53resultados/280checkpoints/268números,56done/222pending/2in_progress; estructura y pesos intactos. No porcentaje global nuevo ni crédito por recuentos de pruebas. Siguiente **paso34/F-10.01**, política y administración MFA conforme a gracia45. D conservada; sin commits/push ni adopción.
+
 
 ## 12.11.2026 · Administración: Demo50 y copias/restauración de inventario
 
@@ -2153,3 +2474,8 @@ Contrato docs/CONTRATO-INVENTARIO-RETENCION-MFA-v1.md y guía docs/PASO-020-INVE
 Wascar autoriza actualizar was-car/RackClick. Selección en clon separado de main, con esquema48/SQL046–048, mantenimiento y recuperación MFA revisados, operadores18, catálogo884revisiones/877modelos y50clientes ficticios(17EN/17DE/16ES). A ya conserva50datos tras reinicio; esNew17 másfinalizaciónacotada, no coldNew18. Fallo inicial delverificadorautomáticoHTTPS yéxitomanualposterior se mantienen diferenciados. Restore48/cambiodeRed48 deshabilitados.
 
 Demo10 separada: rojoPG realrechazó48; añadido sólo perfil48/digest exacto conservando15/45 ynegativos. Demo50 conserva8colecciones,fuente43,868revisiones y2553comandos;sinseguridad. Investigación/reutilización ylímites:docs/PUBLICACION-GITHUB-12-11-2026.md. Resultados reales,escaneo, revisión independiente ycommit remoto seevidencian enevidence/s1-20261112/github-update/. Instaladoresbinarios,fotos,reposajenos,credenciales,DB,claves/sobres,CAparticular,binlogs yrawlogs excluidos. D/E/A yestadosVM nooperadospara publicar. Métrica26,63/100 delcierrestante sinincremento niadopción.
+
+
+## 18.11.2026 · Paso55: integración transaccional en ejecución
+
+Continúa la integración de evidencia/consentimiento/autoridad y captura nativa, con revisiones distintas de componentes. No está habilitada la nueva vía universal de inversas: faltan alcance33/8, controlador/API y migración/Restore y revisión final. D/VM/candidata48 conservadas, sin commits/push ni crédito nuevo. Índice34,45/100 del cierre restante; no porcentaje global nuevo. Detalle: evidence/s1-20261118/i02-04-integracion-transaccional/AVANCE-COMPONENTES.md.

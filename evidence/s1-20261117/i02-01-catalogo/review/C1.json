@@ -1,0 +1,182 @@
+{
+  "id": "C1",
+  "title": "Exact dispatcher, handlers and command capabilities",
+  "status": "PASS",
+  "kind": "independent_documentary_static_control_not_product_test",
+  "facts": {
+    "uniqueCommands": 33,
+    "handlerMatches": 33,
+    "capabilityMatches": 33,
+    "missing": [],
+    "extra": [],
+    "dispatcherSha256": "302f407acc7857dd97abb7ad7ea15272d88296ba50bee7c6b5fad67502c80d87",
+    "rows": [
+      {
+        "command": "building.create",
+        "handler": "Hierarchy",
+        "capability": "inventory.edit"
+      },
+      {
+        "command": "building.delete",
+        "handler": "Hierarchy",
+        "capability": "inventory.delete"
+      },
+      {
+        "command": "building.update",
+        "handler": "Hierarchy",
+        "capability": "inventory.edit"
+      },
+      {
+        "command": "connections.create",
+        "handler": "Connections",
+        "capability": "inventory.edit"
+      },
+      {
+        "command": "connections.createBatch",
+        "handler": "Connections",
+        "capability": "inventory.edit"
+      },
+      {
+        "command": "connections.disconnect",
+        "handler": "Connections",
+        "capability": "inventory.edit"
+      },
+      {
+        "command": "connections.reconnect",
+        "handler": "Connections",
+        "capability": "inventory.edit"
+      },
+      {
+        "command": "connections.update",
+        "handler": "Connections",
+        "capability": "inventory.edit"
+      },
+      {
+        "command": "device.create",
+        "handler": "Device",
+        "capability": "inventory.edit"
+      },
+      {
+        "command": "device.createFromCatalog",
+        "handler": "CreateFromCatalog",
+        "capability": "inventory.edit"
+      },
+      {
+        "command": "device.createFromPrivateTemplate",
+        "handler": "CreateFromPrivateTemplate",
+        "capability": "inventory.edit"
+      },
+      {
+        "command": "device.createFromSharedTemplate",
+        "handler": "CreateFromSharedTemplate",
+        "capability": "inventory.edit"
+      },
+      {
+        "command": "device.createHardware",
+        "handler": "CreateHardware",
+        "capability": "inventory.edit"
+      },
+      {
+        "command": "device.delete",
+        "handler": "DeleteInventory",
+        "capability": "inventory.delete"
+      },
+      {
+        "command": "device.editPortGroups",
+        "handler": "EditPortGroups",
+        "capability": "inventory.edit"
+      },
+      {
+        "command": "device.move",
+        "handler": "Device",
+        "capability": "inventory.edit"
+      },
+      {
+        "command": "device.reorder",
+        "handler": "Device",
+        "capability": "inventory.edit"
+      },
+      {
+        "command": "device.update",
+        "handler": "Device",
+        "capability": "inventory.edit"
+      },
+      {
+        "command": "devices.delete",
+        "handler": "DeleteInventory",
+        "capability": "inventory.delete"
+      },
+      {
+        "command": "operations.compensate",
+        "handler": "CompensatePorts",
+        "capability": "inventory.edit"
+      },
+      {
+        "command": "ports.update",
+        "handler": "UpdatePorts",
+        "capability": "inventory.edit"
+      },
+      {
+        "command": "rack.assignRoom",
+        "handler": "Hierarchy",
+        "capability": "inventory.edit"
+      },
+      {
+        "command": "rack.create",
+        "handler": "Hierarchy",
+        "capability": "inventory.edit"
+      },
+      {
+        "command": "rack.createHardware",
+        "handler": "CreateRackHardware",
+        "capability": "inventory.edit"
+      },
+      {
+        "command": "rack.delete",
+        "handler": "DeleteInventory",
+        "capability": "inventory.delete"
+      },
+      {
+        "command": "rack.duplicate",
+        "handler": "DuplicateRack",
+        "capability": "inventory.edit"
+      },
+      {
+        "command": "rack.update",
+        "handler": "Hierarchy",
+        "capability": "inventory.edit"
+      },
+      {
+        "command": "room.create",
+        "handler": "Hierarchy",
+        "capability": "inventory.edit"
+      },
+      {
+        "command": "room.delete",
+        "handler": "Hierarchy",
+        "capability": "inventory.delete"
+      },
+      {
+        "command": "room.update",
+        "handler": "Hierarchy",
+        "capability": "inventory.edit"
+      },
+      {
+        "command": "site.create",
+        "handler": "Hierarchy",
+        "capability": "inventory.edit"
+      },
+      {
+        "command": "site.delete",
+        "handler": "Hierarchy",
+        "capability": "inventory.delete"
+      },
+      {
+        "command": "site.update",
+        "handler": "Hierarchy",
+        "capability": "inventory.edit"
+      }
+    ],
+    "limitation": "Extractor bound to the inspected literal switch, not a general C# parser; no endpoint requests."
+  }
+}

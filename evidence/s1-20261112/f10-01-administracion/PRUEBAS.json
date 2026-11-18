@@ -1,0 +1,933 @@
+{
+  "build": {
+    "mode": "build",
+    "exitCode": 0,
+    "serverSha256": "768df75ea0db5afa349d4d8a4191856cd83b29a19b35ab4d1541b3b5f3f177bf",
+    "testsSha256": "1a08e27c0106a3bd7c916cc228969ebf92a09b7bce045db9230c78d205ec696d",
+    "serverUnchanged": true,
+    "buildProjectReferences": false
+  },
+  "foci": {
+    "mode": "foci",
+    "exitCode": 0,
+    "counts": {
+      "total": "24",
+      "executed": "24",
+      "passed": "24",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": [
+      {
+        "name": "RackClick.Quality.Tests.MfaLastAdministratorRecoveryTests.DisableCannotCancelRecoveryPendingEvenWithAnAuthorizedMfaSession(selfGlobal: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaDashboardHttpTests.SelfActivationOverHttpRevokesTheOldSessionAndRequiresEnrollmentBeforeApiAccess",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaAccountManagementTests.ConflictsInvalidPasswordsUnavailableProviderAndForeignTargetsDoNotMutate",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaLastAdministratorRecoveryTests.ValidCodesDoNotReactivateAnInactiveAccountOrBypassAFactorLock(factorLocked: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaAccountManagementTests.SelfChangingAnActiveFactorRequiresCompletedMfaAndCurrentGlobalPrivilegesAreRechecked",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaAccountManagementTests.ResetRevokesFactorSessionsChallengesAndRecoveryCodesAndPreservesMandatoryEnrollment",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaLastAdministratorRecoveryTests.ValidCodesDoNotReactivateAnInactiveAccountOrBypassAFactorLock(factorLocked: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaAccountManagementTests.AdministratorMutationRequiresCurrentCompletedMfaAndCannotBypassOwnPasswordRoute",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaAccountManagementTests.ExistingUsersHaveFortyFiveDaysFromRolloutAndNoInventedCreationDate",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaAccountManagementTests.NewAccountsHaveTheirOwnCreationDeadlineAndCannotExtendItByDisabling",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaDashboardHttpTests.PersonalAndAdminHttpReadsArePrivateAndMutationsKeepOriginCsrfActorAndRevisionGuards",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaLastAdministratorRecoveryTests.DisableCannotCancelRecoveryPendingEvenWithAnAuthorizedMfaSession(selfGlobal: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaAccountManagementTests.SelfEnableRevokesEverySessionAndChallengeAndRequiresEnrollmentWithoutAnApiSession",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaAccountManagementTests.ClientScopedAdministrativeGrantsDoNotCreateTheGlobalAdministratorException",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaAdministrationClosureTests.AdminMayDisableAnotherFactorWithinGraceWithoutExtendingDeadlineAndReplayIsExact",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaAccountManagementTests.OnlyTheGlobalAdministratorMayDisableTheirOwnFactorAfterDeadline",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaAccountManagementTests.EnableReplayReturnsTheExactReceiptWithoutDuplicatingAuditOrRevision",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaAccountManagementTests.AuditFailureRollsBackPolicyFactorSessionChallengeRecoveryAndRevision",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaDashboardHttpTests.AdministrativeChangesRequireCompletedMfaAndTheAdminNeverReceivesAnotherUsersSeed",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaAdministrationClosureTests.OwnResetRequiresPasswordAndVerifiedMfaAndPreservesDeadlineWhileForcingEnrollment",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaAccountManagementTests.SelfDisableWithinGraceRequiresPasswordAndCompletedMfaAndRevokesRecoveryMaterial",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaAccountManagementTests.AdministratorCannotDisableAnotherUsersFactorAfterTheirDeadline",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaLastAdministratorRecoveryTests.TheOnlyGlobalAdministratorRecoversWithoutAnotherAdministratorAndKeepsAuthority",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaAccountManagementTests.OrdinaryUsersCannotDisableAfterDeadlineEvenWithACompletedMfaSession",
+        "outcome": "Passed"
+      }
+    ],
+    "serverSha256": "768df75ea0db5afa349d4d8a4191856cd83b29a19b35ab4d1541b3b5f3f177bf",
+    "testsSha256": "1a08e27c0106a3bd7c916cc228969ebf92a09b7bce045db9230c78d205ec696d",
+    "trxSha256": "6d0f7e058f4ebf06f8b35c6e0bb0e0197f6e081add84daf672df180ca5c0a429",
+    "newIsolatedPg": true,
+    "postgresql": "17.11",
+    "ownClusterStopped": true,
+    "provider": "synthetic DI only in HTTP/browser fixtures",
+    "vmAccessed": false
+  },
+  "node": {
+    "mode": "node",
+    "exitCode": 0,
+    "passedLine": [],
+    "counts": {
+      "tests": 66,
+      "pass": 66,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  "browser": {
+    "mode": "browser",
+    "exitCode": 0,
+    "counts": {
+      "total": "1",
+      "executed": "1",
+      "passed": "1",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": [
+      {
+        "name": "RackClick.Quality.Tests.MfaDashboardHttpTests.BrowserDashboardShowsGraceAndManagesPersonalAndSelectedUserMfa",
+        "outcome": "Passed"
+      }
+    ],
+    "serverSha256": "768df75ea0db5afa349d4d8a4191856cd83b29a19b35ab4d1541b3b5f3f177bf",
+    "testsSha256": "1a08e27c0106a3bd7c916cc228969ebf92a09b7bce045db9230c78d205ec696d",
+    "trxSha256": "b78bf7bab295cac17dbb41e17244125f080d3844a73532f827583be5a7e73049",
+    "newIsolatedPg": true,
+    "postgresql": "17.11",
+    "ownClusterStopped": true,
+    "provider": "synthetic DI only in HTTP/browser fixtures",
+    "vmAccessed": false
+  },
+  "browserAttempts": [
+    {
+      "result": {
+        "mode": "browser",
+        "exitCode": 1,
+        "counts": {
+          "total": "1",
+          "executed": "1",
+          "passed": "0",
+          "failed": "1",
+          "error": "0",
+          "timeout": "0",
+          "aborted": "0",
+          "inconclusive": "0",
+          "passedButRunAborted": "0",
+          "notRunnable": "0",
+          "notExecuted": "0",
+          "disconnected": "0",
+          "warning": "0",
+          "completed": "0",
+          "inProgress": "0",
+          "pending": "0"
+        },
+        "cases": [
+          {
+            "name": "RackClick.Quality.Tests.MfaDashboardHttpTests.BrowserDashboardShowsGraceAndManagesPersonalAndSelectedUserMfa",
+            "outcome": "Failed"
+          }
+        ],
+        "serverSha256": "768df75ea0db5afa349d4d8a4191856cd83b29a19b35ab4d1541b3b5f3f177bf",
+        "testsSha256": "1a08e27c0106a3bd7c916cc228969ebf92a09b7bce045db9230c78d205ec696d",
+        "trxSha256": "61e2f3283f2fab9158d49e6e974ff8d2675dc06bdd0ff8e4ee281d7752a71d25",
+        "newIsolatedPg": true,
+        "postgresql": "17.11",
+        "ownClusterStopped": true,
+        "provider": "synthetic DI only in HTTP/browser fixtures",
+        "vmAccessed": false
+      },
+      "gui": {
+        "result": "FAIL",
+        "checks": [
+          "ordinary_password_session_has_server_derived_35_day_notice",
+          "global_admin_exemption_and_security_instructions_in_en_de_es",
+          "self_activation_requires_password_and_server_commit_then_private_enrollment",
+          "historical_self_receipt_does_not_log_out_new_mfa_session"
+        ],
+        "responses": [
+          {
+            "route": "current_session",
+            "status": 401
+          },
+          {
+            "route": "password_login",
+            "status": 200
+          },
+          {
+            "route": "current_session",
+            "status": 200
+          },
+          {
+            "route": "current_session",
+            "status": 200
+          },
+          {
+            "route": "self_status",
+            "status": 200
+          },
+          {
+            "route": "preferences",
+            "status": 200
+          },
+          {
+            "route": "self_status",
+            "status": 200
+          },
+          {
+            "route": "self_status",
+            "status": 200
+          },
+          {
+            "route": "current_session",
+            "status": 401
+          },
+          {
+            "route": "password_login",
+            "status": 200
+          },
+          {
+            "route": "current_session",
+            "status": 200
+          },
+          {
+            "route": "current_session",
+            "status": 200
+          },
+          {
+            "route": "self_status",
+            "status": 200
+          },
+          {
+            "route": "preferences",
+            "status": 200
+          },
+          {
+            "route": "self_status",
+            "status": 200
+          },
+          {
+            "route": "self_status",
+            "status": 200
+          },
+          {
+            "route": "preferences",
+            "status": 200
+          },
+          {
+            "route": "preferences",
+            "status": 200
+          },
+          {
+            "route": "preferences",
+            "status": 200
+          },
+          {
+            "route": "preferences",
+            "status": 200
+          },
+          {
+            "route": "preferences",
+            "status": 200
+          },
+          {
+            "route": "preferences",
+            "status": 200
+          },
+          {
+            "route": "mfa_change",
+            "status": 200
+          },
+          {
+            "route": "password_login",
+            "status": 202
+          },
+          {
+            "route": "current_session",
+            "status": 401
+          },
+          {
+            "route": "mfa_authentication",
+            "status": 200
+          },
+          {
+            "route": "mfa_authentication",
+            "status": 200
+          },
+          {
+            "route": "current_session",
+            "status": 200
+          },
+          {
+            "route": "current_session",
+            "status": 200
+          },
+          {
+            "route": "self_status",
+            "status": 200
+          },
+          {
+            "route": "preferences",
+            "status": 200
+          },
+          {
+            "route": "current_session",
+            "status": 200
+          },
+          {
+            "route": "self_status",
+            "status": 200
+          },
+          {
+            "route": "mfa_operation_status",
+            "status": 200
+          },
+          {
+            "route": "self_status",
+            "status": 200
+          },
+          {
+            "route": "current_session",
+            "status": 200
+          },
+          {
+            "route": "admin_status",
+            "status": 200
+          }
+        ],
+        "failedStage": "admin_enable_ordinary",
+        "runtimeExceptions": 0,
+        "provider": "synthetic-test-DI",
+        "productionOrQaEnabled": false
+      },
+      "guiSha256": "d366341cf2ae5f99c25a2bb456078345e5d00e8ed406742268a49c8493f24341"
+    },
+    {
+      "result": {
+        "mode": "browser",
+        "exitCode": 1,
+        "counts": {
+          "total": "1",
+          "executed": "1",
+          "passed": "0",
+          "failed": "1",
+          "error": "0",
+          "timeout": "0",
+          "aborted": "0",
+          "inconclusive": "0",
+          "passedButRunAborted": "0",
+          "notRunnable": "0",
+          "notExecuted": "0",
+          "disconnected": "0",
+          "warning": "0",
+          "completed": "0",
+          "inProgress": "0",
+          "pending": "0"
+        },
+        "cases": [
+          {
+            "name": "RackClick.Quality.Tests.MfaDashboardHttpTests.BrowserDashboardShowsGraceAndManagesPersonalAndSelectedUserMfa",
+            "outcome": "Failed"
+          }
+        ],
+        "serverSha256": "768df75ea0db5afa349d4d8a4191856cd83b29a19b35ab4d1541b3b5f3f177bf",
+        "testsSha256": "1a08e27c0106a3bd7c916cc228969ebf92a09b7bce045db9230c78d205ec696d",
+        "trxSha256": "53c778e6a6a7fa509c36943d353b055de97490e542dc8ef509377ce2c71cba33",
+        "newIsolatedPg": true,
+        "postgresql": "17.11",
+        "ownClusterStopped": true,
+        "provider": "synthetic DI only in HTTP/browser fixtures",
+        "vmAccessed": false
+      },
+      "gui": {
+        "result": "FAIL",
+        "checks": [
+          "ordinary_password_session_has_server_derived_35_day_notice",
+          "global_admin_exemption_and_security_instructions_in_en_de_es",
+          "self_activation_requires_password_and_server_commit_then_private_enrollment",
+          "historical_self_receipt_does_not_log_out_new_mfa_session"
+        ],
+        "responses": [
+          {
+            "route": "current_session",
+            "status": 401
+          },
+          {
+            "route": "password_login",
+            "status": 200
+          },
+          {
+            "route": "current_session",
+            "status": 200
+          },
+          {
+            "route": "current_session",
+            "status": 200
+          },
+          {
+            "route": "self_status",
+            "status": 200
+          },
+          {
+            "route": "preferences",
+            "status": 200
+          },
+          {
+            "route": "self_status",
+            "status": 200
+          },
+          {
+            "route": "self_status",
+            "status": 200
+          },
+          {
+            "route": "current_session",
+            "status": 401
+          },
+          {
+            "route": "password_login",
+            "status": 200
+          },
+          {
+            "route": "current_session",
+            "status": 200
+          },
+          {
+            "route": "current_session",
+            "status": 200
+          },
+          {
+            "route": "self_status",
+            "status": 200
+          },
+          {
+            "route": "preferences",
+            "status": 200
+          },
+          {
+            "route": "self_status",
+            "status": 200
+          },
+          {
+            "route": "self_status",
+            "status": 200
+          },
+          {
+            "route": "preferences",
+            "status": 200
+          },
+          {
+            "route": "preferences",
+            "status": 200
+          },
+          {
+            "route": "preferences",
+            "status": 200
+          },
+          {
+            "route": "preferences",
+            "status": 200
+          },
+          {
+            "route": "preferences",
+            "status": 200
+          },
+          {
+            "route": "preferences",
+            "status": 200
+          },
+          {
+            "route": "mfa_change",
+            "status": 200
+          },
+          {
+            "route": "password_login",
+            "status": 202
+          },
+          {
+            "route": "current_session",
+            "status": 401
+          },
+          {
+            "route": "mfa_authentication",
+            "status": 200
+          },
+          {
+            "route": "mfa_authentication",
+            "status": 200
+          },
+          {
+            "route": "current_session",
+            "status": 200
+          },
+          {
+            "route": "current_session",
+            "status": 200
+          },
+          {
+            "route": "self_status",
+            "status": 200
+          },
+          {
+            "route": "preferences",
+            "status": 200
+          },
+          {
+            "route": "current_session",
+            "status": 200
+          },
+          {
+            "route": "self_status",
+            "status": 200
+          },
+          {
+            "route": "mfa_operation_status",
+            "status": 200
+          },
+          {
+            "route": "self_status",
+            "status": 200
+          },
+          {
+            "route": "current_session",
+            "status": 200
+          },
+          {
+            "route": "admin_status",
+            "status": 200
+          }
+        ],
+        "failedStage": "admin_enable_ordinary",
+        "failedWait": "action available",
+        "controls": {
+          "adminPanelPresent": true,
+          "enablePresent": true,
+          "enableDisabled": false,
+          "enableEffectivelyDisabled": true,
+          "confirmationPresent": false,
+          "accountFieldsetDisabled": true,
+          "inventoryBusy": "true",
+          "inventoryPending": false,
+          "inventoryErrorPresent": false
+        },
+        "runtimeExceptions": 0,
+        "provider": "synthetic-test-DI",
+        "productionOrQaEnabled": false
+      },
+      "guiSha256": "6a12c28684e3af8d9c0dafb6c2a682a5dc0bea5c3975456ed2971454ca3fa44b"
+    },
+    {
+      "result": {
+        "mode": "browser",
+        "exitCode": 0,
+        "counts": {
+          "total": "1",
+          "executed": "1",
+          "passed": "1",
+          "failed": "0",
+          "error": "0",
+          "timeout": "0",
+          "aborted": "0",
+          "inconclusive": "0",
+          "passedButRunAborted": "0",
+          "notRunnable": "0",
+          "notExecuted": "0",
+          "disconnected": "0",
+          "warning": "0",
+          "completed": "0",
+          "inProgress": "0",
+          "pending": "0"
+        },
+        "cases": [
+          {
+            "name": "RackClick.Quality.Tests.MfaDashboardHttpTests.BrowserDashboardShowsGraceAndManagesPersonalAndSelectedUserMfa",
+            "outcome": "Passed"
+          }
+        ],
+        "serverSha256": "768df75ea0db5afa349d4d8a4191856cd83b29a19b35ab4d1541b3b5f3f177bf",
+        "testsSha256": "1a08e27c0106a3bd7c916cc228969ebf92a09b7bce045db9230c78d205ec696d",
+        "trxSha256": "b78bf7bab295cac17dbb41e17244125f080d3844a73532f827583be5a7e73049",
+        "newIsolatedPg": true,
+        "postgresql": "17.11",
+        "ownClusterStopped": true,
+        "provider": "synthetic DI only in HTTP/browser fixtures",
+        "vmAccessed": false
+      },
+      "gui": {
+        "result": "PASS",
+        "checks": [
+          "ordinary_password_session_has_server_derived_35_day_notice",
+          "global_admin_exemption_and_security_instructions_in_en_de_es",
+          "self_activation_requires_password_and_server_commit_then_private_enrollment",
+          "historical_self_receipt_does_not_log_out_new_mfa_session",
+          "mfa_verified_admin_enables_selected_user_without_receiving_user_secrets_and_revokes_old_session",
+          "ordinary_next_login_requires_and_completes_private_enrollment_before_access",
+          "administrator_reset_revokes_other_session_and_requires_new_private_setup",
+          "subsequent_admin_login_requires_totp_and_has_no_browser_runtime_exception"
+        ],
+        "responses": [
+          {
+            "route": "current_session",
+            "status": 401
+          },
+          {
+            "route": "password_login",
+            "status": 200
+          },
+          {
+            "route": "current_session",
+            "status": 200
+          },
+          {
+            "route": "current_session",
+            "status": 200
+          },
+          {
+            "route": "self_status",
+            "status": 200
+          },
+          {
+            "route": "self_status",
+            "status": 200
+          },
+          {
+            "route": "self_status",
+            "status": 200
+          },
+          {
+            "route": "preferences",
+            "status": 200
+          },
+          {
+            "route": "current_session",
+            "status": 401
+          },
+          {
+            "route": "password_login",
+            "status": 200
+          },
+          {
+            "route": "current_session",
+            "status": 200
+          },
+          {
+            "route": "current_session",
+            "status": 200
+          },
+          {
+            "route": "self_status",
+            "status": 200
+          },
+          {
+            "route": "preferences",
+            "status": 200
+          },
+          {
+            "route": "self_status",
+            "status": 200
+          },
+          {
+            "route": "self_status",
+            "status": 200
+          },
+          {
+            "route": "preferences",
+            "status": 200
+          },
+          {
+            "route": "preferences",
+            "status": 200
+          },
+          {
+            "route": "preferences",
+            "status": 200
+          },
+          {
+            "route": "preferences",
+            "status": 200
+          },
+          {
+            "route": "preferences",
+            "status": 200
+          },
+          {
+            "route": "preferences",
+            "status": 200
+          },
+          {
+            "route": "mfa_change",
+            "status": 200
+          },
+          {
+            "route": "password_login",
+            "status": 202
+          },
+          {
+            "route": "current_session",
+            "status": 401
+          },
+          {
+            "route": "mfa_authentication",
+            "status": 200
+          },
+          {
+            "route": "mfa_authentication",
+            "status": 200
+          },
+          {
+            "route": "current_session",
+            "status": 200
+          },
+          {
+            "route": "current_session",
+            "status": 200
+          },
+          {
+            "route": "self_status",
+            "status": 200
+          },
+          {
+            "route": "preferences",
+            "status": 200
+          },
+          {
+            "route": "current_session",
+            "status": 200
+          },
+          {
+            "route": "self_status",
+            "status": 200
+          },
+          {
+            "route": "mfa_operation_status",
+            "status": 200
+          },
+          {
+            "route": "self_status",
+            "status": 200
+          },
+          {
+            "route": "current_session",
+            "status": 200
+          },
+          {
+            "route": "admin_status",
+            "status": 200
+          },
+          {
+            "route": "mfa_change",
+            "status": 200
+          },
+          {
+            "route": "admin_status",
+            "status": 200
+          },
+          {
+            "route": "current_session",
+            "status": 401
+          },
+          {
+            "route": "current_session",
+            "status": 401
+          },
+          {
+            "route": "password_login",
+            "status": 202
+          },
+          {
+            "route": "current_session",
+            "status": 401
+          },
+          {
+            "route": "mfa_authentication",
+            "status": 200
+          },
+          {
+            "route": "mfa_authentication",
+            "status": 200
+          },
+          {
+            "route": "current_session",
+            "status": 200
+          },
+          {
+            "route": "current_session",
+            "status": 200
+          },
+          {
+            "route": "self_status",
+            "status": 200
+          },
+          {
+            "route": "current_session",
+            "status": 200
+          },
+          {
+            "route": "preferences",
+            "status": 200
+          },
+          {
+            "route": "self_status",
+            "status": 200
+          },
+          {
+            "route": "self_status",
+            "status": 200
+          },
+          {
+            "route": "self_status",
+            "status": 200
+          },
+          {
+            "route": "admin_status",
+            "status": 200
+          },
+          {
+            "route": "mfa_change",
+            "status": 200
+          },
+          {
+            "route": "admin_status",
+            "status": 200
+          },
+          {
+            "route": "current_session",
+            "status": 401
+          },
+          {
+            "route": "current_session",
+            "status": 401
+          },
+          {
+            "route": "password_login",
+            "status": 202
+          },
+          {
+            "route": "current_session",
+            "status": 401
+          },
+          {
+            "route": "password_login",
+            "status": 202
+          },
+          {
+            "route": "mfa_authentication",
+            "status": 200
+          },
+          {
+            "route": "current_session",
+            "status": 200
+          },
+          {
+            "route": "current_session",
+            "status": 200
+          },
+          {
+            "route": "self_status",
+            "status": 200
+          },
+          {
+            "route": "preferences",
+            "status": 200
+          },
+          {
+            "route": "current_session",
+            "status": 200
+          }
+        ],
+        "browser": "Edg/157.0.4341.46",
+        "provider": "synthetic-test-DI",
+        "transport": "real-Kestrel-loopback-HTTP",
+        "serviceTokenTested": false,
+        "productionOrQaEnabled": false
+      },
+      "guiSha256": "53040b2a8a687fb7fd0f3a4e03012fd0730f021473cd73b2f6b75baed999fbee"
+    }
+  ],
+  "testsAreSeparateCounts": true,
+  "old378NotReexecuted": true,
+  "newTwoTestsPassOnExistingApplication": true
+}

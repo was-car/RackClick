@@ -1,0 +1,196 @@
+{
+  "testsRun": 26,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "cases": [
+    {
+      "test": "test_postgres.FoundationPostgres.test_customer_isolation_direct_and_group_union_read_write",
+      "status": "passed",
+      "elapsedSeconds": 5.859
+    },
+    {
+      "test": "test_postgres.FoundationPostgres.test_group_membership_revocation_immediate_without_logout",
+      "status": "passed",
+      "elapsedSeconds": 5.344
+    },
+    {
+      "test": "test_postgres.FoundationPostgres.test_no_membership_me_empty_and_all_customer_reads_filtered",
+      "status": "passed",
+      "elapsedSeconds": 4.188
+    },
+    {
+      "test": "test_postgres.FoundationPostgres.test_csrf_valid_session_missing_foreign_correct_and_origin",
+      "status": "passed",
+      "elapsedSeconds": 4.609
+    },
+    {
+      "test": "test_postgres.FoundationPostgres.test_login_malformed_json_unicode_rejected_without_session",
+      "status": "passed",
+      "elapsedSeconds": 4.406
+    },
+    {
+      "test": "test_postgres.FoundationPostgres.test_runtime_role_separate_minimum_privileges_no_ddl",
+      "status": "passed",
+      "elapsedSeconds": 4.844
+    },
+    {
+      "test": "test_postgres.FoundationPostgres.test_me_effective_permissions_only_readable_customers_and_own_sources",
+      "status": "passed",
+      "elapsedSeconds": 5.078
+    },
+    {
+      "test": "test_postgres.FoundationPostgres.test_original_actor_guard_prevents_cross_identity_retry",
+      "status": "passed",
+      "elapsedSeconds": 4.906
+    },
+    {
+      "test": "test_inventory_postgres.InventoryPostgres.test_customer_scopes_read_write_and_group_revocation",
+      "status": "passed",
+      "elapsedSeconds": 5.344
+    },
+    {
+      "test": "test_inventory_postgres.InventoryPostgres.test_cross_customer_parent_and_placement_rejected",
+      "status": "passed",
+      "elapsedSeconds": 5.516
+    },
+    {
+      "test": "test_inventory_postgres.InventoryPostgres.test_connections_cross_customer_port_rejected",
+      "status": "passed",
+      "elapsedSeconds": 5.781
+    },
+    {
+      "test": "test_inventory_postgres.InventoryPostgres.test_cancel_requires_current_scope_capability_actor_and_csrf",
+      "status": "passed",
+      "elapsedSeconds": 5.125
+    },
+    {
+      "test": "test_inventory_read_views.InventoryReadViewsPostgres.test_search_unicode_homonyms_input_readonly",
+      "status": "passed",
+      "elapsedSeconds": 9.375
+    },
+    {
+      "test": "test_inventory_read_views.InventoryReadViewsPostgres.test_groups_scope_and_foreign_customer",
+      "status": "passed",
+      "elapsedSeconds": 8.281
+    },
+    {
+      "test": "test_inventory_reports.InventoryReportsPostgres.test_csv_ports_connections_unicode_formulas_exact_bytes",
+      "status": "passed",
+      "elapsedSeconds": 9.125
+    },
+    {
+      "test": "test_inventory_reports.InventoryReportsPostgres.test_revocation_expiry_and_generic_bypass",
+      "status": "passed",
+      "elapsedSeconds": 25.219
+    },
+    {
+      "test": "test_inventory_printable_reports.InventoryPrintableReportsPostgres.test_printable_three_kinds_unicode_context_csp_identity",
+      "status": "passed",
+      "elapsedSeconds": 9.812
+    },
+    {
+      "test": "test_inventory_printable_reports.InventoryPrintableReportsPostgres.test_printable_authorization_revocation_expiry_generic_guards",
+      "status": "passed",
+      "elapsedSeconds": 25.922
+    },
+    {
+      "test": "test_inventory_rack_svg.InventoryRackSvgPostgres.test_01_faces_unicode_identities_passive_geometry",
+      "status": "passed",
+      "elapsedSeconds": 15.266
+    },
+    {
+      "test": "test_inventory_rack_svg.InventoryRackSvgPostgres.test_03_authorization_revocation_expiry_and_generic_guards",
+      "status": "passed",
+      "elapsedSeconds": 25.984
+    },
+    {
+      "test": "test_rc9_excel_reports.Rc9ExcelPostgres.test_projection_literal_source_groups_intra_cross_room_and_office_fixture",
+      "status": "passed",
+      "elapsedSeconds": 9.406
+    },
+    {
+      "test": "test_rc9_excel_reports.Rc9ExcelPostgres.test_permissions_scope_other_actor_formats_and_generic_denials",
+      "status": "passed",
+      "elapsedSeconds": 8.141
+    },
+    {
+      "test": "test_private_device_templates.PrivateDeviceTemplatesPostgres.test_03_scope_roles_validation_csrf_revocation_and_expiry",
+      "status": "passed",
+      "elapsedSeconds": 30.734
+    },
+    {
+      "test": "test_shared_device_templates.SharedDeviceTemplatesPostgres.test_02_role_union_customer_groups_isolation_csrf_closed_contract",
+      "status": "passed",
+      "elapsedSeconds": 7.703
+    },
+    {
+      "test": "test_admin_users.AdminPostgres.test_admin_replay_password_and_audit_no_secrets",
+      "status": "passed",
+      "elapsedSeconds": 5.235
+    },
+    {
+      "test": "test_admin_users.AdminPostgres.test_admin_groups_require_global_permission_and_revocation",
+      "status": "passed",
+      "elapsedSeconds": 4.562
+    }
+  ],
+  "selection": {
+    "test_postgres.FoundationPostgres": [
+      "test_customer_isolation_direct_and_group_union_read_write",
+      "test_group_membership_revocation_immediate_without_logout",
+      "test_no_membership_me_empty_and_all_customer_reads_filtered",
+      "test_csrf_valid_session_missing_foreign_correct_and_origin",
+      "test_login_malformed_json_unicode_rejected_without_session",
+      "test_runtime_role_separate_minimum_privileges_no_ddl",
+      "test_me_effective_permissions_only_readable_customers_and_own_sources",
+      "test_original_actor_guard_prevents_cross_identity_retry"
+    ],
+    "test_inventory_postgres.InventoryPostgres": [
+      "test_customer_scopes_read_write_and_group_revocation",
+      "test_cross_customer_parent_and_placement_rejected",
+      "test_connections_cross_customer_port_rejected",
+      "test_cancel_requires_current_scope_capability_actor_and_csrf"
+    ],
+    "test_inventory_read_views.InventoryReadViewsPostgres": [
+      "test_search_unicode_homonyms_input_readonly",
+      "test_groups_scope_and_foreign_customer"
+    ],
+    "test_inventory_reports.InventoryReportsPostgres": [
+      "test_csv_ports_connections_unicode_formulas_exact_bytes",
+      "test_revocation_expiry_and_generic_bypass"
+    ],
+    "test_inventory_printable_reports.InventoryPrintableReportsPostgres": [
+      "test_printable_three_kinds_unicode_context_csp_identity",
+      "test_printable_authorization_revocation_expiry_generic_guards"
+    ],
+    "test_inventory_rack_svg.InventoryRackSvgPostgres": [
+      "test_01_faces_unicode_identities_passive_geometry",
+      "test_03_authorization_revocation_expiry_and_generic_guards"
+    ],
+    "test_rc9_excel_reports.Rc9ExcelPostgres": [
+      "test_projection_literal_source_groups_intra_cross_room_and_office_fixture",
+      "test_permissions_scope_other_actor_formats_and_generic_denials"
+    ],
+    "test_private_device_templates.PrivateDeviceTemplatesPostgres": [
+      "test_03_scope_roles_validation_csrf_revocation_and_expiry"
+    ],
+    "test_shared_device_templates.SharedDeviceTemplatesPostgres": [
+      "test_02_role_union_customer_groups_isolation_csrf_closed_contract"
+    ],
+    "test_admin_users.AdminPostgres": [
+      "test_admin_replay_password_and_audit_no_secrets",
+      "test_admin_groups_require_global_permission_and_revocation"
+    ]
+  },
+  "mode": "python",
+  "exitCode": 0,
+  "inputsUnchanged": true,
+  "serverSha256": "768df75ea0db5afa349d4d8a4191856cd83b29a19b35ab4d1541b3b5f3f177bf",
+  "frontendSha256": "f46d3b692a6c04a73753425ae29bf809090456992792bc39a2f0478d9181dff7",
+  "ownClusterStopped": true,
+  "vmAccessed": false,
+  "dAccessed": false,
+  "buildPerformed": false,
+  "transport": "local development HTTP/in-memory; TLS reused from46"
+}

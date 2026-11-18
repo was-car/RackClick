@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "sourceSha256": "19a6e0ad7f913a01bf7e78920d0631bd14d0313f1c3f9fe392716d187977a512",
+  "sourceNeverModified": true,
+  "mutations": [
+    {
+      "mutation": "declared_hashes_only",
+      "tests": 18,
+      "failed": 11,
+      "errors": 0,
+      "detected": true,
+      "cases": [
+        "test_altered_payload_does_not_enable (group_tests.SelectedGuideTests.test_altered_payload_does_not_enable)",
+        "test_artifact_junction_is_rejected_even_for_same_files (group_tests.SelectedGuideTests.test_artifact_junction_is_rejected_even_for_same_files)",
+        "test_child_junction_is_rejected (group_tests.SelectedGuideTests.test_child_junction_is_rejected)",
+        "test_declared_hashes_without_measurement_cannot_enable (group_tests.SelectedGuideTests.test_declared_hashes_without_measurement_cannot_enable)",
+        "test_manifest_parse_and_hash_cannot_measure_different_versions (group_tests.SelectedGuideTests.test_manifest_parse_and_hash_cannot_measure_different_versions)",
+        "test_missing_manifest_does_not_enable (group_tests.SelectedGuideTests.test_missing_manifest_does_not_enable)",
+        "test_nested_version_is_not_selected_artifact_root (group_tests.SelectedGuideTests.test_nested_version_is_not_selected_artifact_root)",
+        "test_other_payload_missing_or_extra_does_not_enable (group_tests.SelectedGuideTests.test_other_payload_missing_or_extra_does_not_enable)",
+        "test_path_outside_lab_does_not_enable (group_tests.SelectedGuideTests.test_path_outside_lab_does_not_enable)",
+        "test_unreviewed_manifest_does_not_enable (group_tests.SelectedGuideTests.test_unreviewed_manifest_does_not_enable)",
+        "test_unsafe_manifest_path_does_not_enable (group_tests.SelectedGuideTests.test_unsafe_manifest_path_does_not_enable)"
+      ]
+    },
+    {
+      "mutation": "ignore_reparse",
+      "tests": 18,
+      "failed": 2,
+      "errors": 0,
+      "detected": true,
+      "cases": [
+        "test_artifact_junction_is_rejected_even_for_same_files (group_tests.SelectedGuideTests.test_artifact_junction_is_rejected_even_for_same_files)",
+        "test_child_junction_is_rejected (group_tests.SelectedGuideTests.test_child_junction_is_rejected)"
+      ]
+    },
+    {
+      "mutation": "skip_payload_hashes",
+      "tests": 18,
+      "failed": 1,
+      "errors": 0,
+      "detected": true,
+      "cases": [
+        "test_altered_payload_does_not_enable (group_tests.SelectedGuideTests.test_altered_payload_does_not_enable)"
+      ]
+    }
+  ]
+}

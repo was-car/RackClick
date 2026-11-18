@@ -1,0 +1,198 @@
+{
+  "distributionTests": {
+    "passed": 20,
+    "failed": 0,
+    "skipped": 0,
+    "logSha256": "5b4e9c8f714d16ca5df09c3e4c8c0cd291128959a770e183b5a090e07533530e"
+  },
+  "redGreen": [
+    {
+      "file": "profile-red.private.log",
+      "sha256": "f2f1a317c393004dda3d5dc23de759e78e7fea1a7275d9f64f3dccccecb73a6c",
+      "summary": [
+        "Ran 3 tests in 0.024s",
+        "FAILED (failures=2)"
+      ]
+    },
+    {
+      "file": "profile-green.private.log",
+      "sha256": "79ffb81559702e34959667a6bfce9722d5bf9e3b3b283ee3e57380680f86c360",
+      "summary": [
+        "Ran 3 tests in 0.024s",
+        "OK"
+      ]
+    },
+    {
+      "file": "native-red.private.log",
+      "sha256": "2a92d9c031a9edbdf49be721aa2457c4eea7d2f492afb0394ceaa3dc10a94fcb",
+      "summary": [
+        "Ran 1 test in 0.650s",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "file": "distribution-final.private.log",
+      "sha256": "35c50abb6bea4dcbcc59f40707065443c48b7923ea8ca50e4317d65afe79f3ae",
+      "summary": [
+        "Ran 20 tests in 20.680s",
+        "OK"
+      ]
+    },
+    {
+      "file": "distribution-definitive.private.log",
+      "sha256": "5b4e9c8f714d16ca5df09c3e4c8c0cd291128959a770e183b5a090e07533530e",
+      "summary": [
+        "Ran 20 tests in 17.155s",
+        "OK"
+      ]
+    },
+    {
+      "file": "root-profile-green.private.log",
+      "sha256": "7d4980533fb9ded4fe611c54f097468c3583a27125b4c3362d7bfb3a3b399d3c",
+      "summary": [
+        "Ran 3 tests in 0.002s",
+        "OK"
+      ]
+    }
+  ],
+  "native": {
+    "integrity": {
+      "schemaVersion": 1,
+      "valid": true,
+      "exitCode": 0,
+      "code": "artifacts_verified",
+      "manifestSha256": "3ef5e4e923395fe0533bd0e40430ed78516984e453fdd3905e829988ad4b2e37",
+      "verifiedFiles": 76,
+      "serverFiles": 58,
+      "frontendFiles": 18,
+      "scope": "Artifact integrity only; not installation, authenticity or application acceptance",
+      "schema": 48
+    },
+    "runtime": {
+      "schemaVersion": 1,
+      "ready": true,
+      "exitCode": 0,
+      "code": "requirements_present",
+      "scope": "Read-only dependency inventory, not application startup or installation acceptance",
+      "target": "win-x64/net10.0",
+      "requiredFrameworkVersion": "10.0.0",
+      "postgresRequiredVersion": "17.11",
+      "frameworks": [
+        {
+          "version": "10.0.12",
+          "name": "Microsoft.AspNetCore.App"
+        },
+        {
+          "version": "10.0.12",
+          "name": "Microsoft.NETCore.App"
+        }
+      ],
+      "postgres": [
+        {
+          "version": "17.11",
+          "name": "postgres"
+        },
+        {
+          "version": "17.11",
+          "name": "pg_dump"
+        },
+        {
+          "version": "17.11",
+          "name": "pg_restore"
+        }
+      ],
+      "missing": [],
+      "sdkRequired": false,
+      "nodeRequired": false,
+      "gitRequired": false,
+      "pythonRequired": false,
+      "runtimeConfigSha256": "41442586a8262bc96a1c80f82f4d9384c03bfd465d221cbf01fb3563170f9e65"
+    },
+    "stage": {
+      "schemaVersion": 1,
+      "valid": true,
+      "exitCode": 0,
+      "code": "artifacts_staged",
+      "destinationPath": "C:\\RackClick_SVR\\.local\\f1201-20261116\\native-a943c32439014122b5e2d5a0ce8732a6\\staged",
+      "stageId": "2457007f-fdc4-44a6-b132-8321654a301d",
+      "receiptSha256": "31d7cfc7eb9cdaa702b9c4489e0bee884e642f2dcea835c1aa13a5a85234fcaf",
+      "verifiedFiles": 76,
+      "scope": "Staging only; not installation or application acceptance"
+    },
+    "staged": {
+      "schemaVersion": 1,
+      "valid": true,
+      "exitCode": 0,
+      "code": "staging_verified",
+      "destinationPath": "C:\\RackClick_SVR\\.local\\f1201-20261116\\native-a943c32439014122b5e2d5a0ce8732a6\\staged",
+      "stageId": "2457007f-fdc4-44a6-b132-8321654a301d",
+      "receiptSha256": "31d7cfc7eb9cdaa702b9c4489e0bee884e642f2dcea835c1aa13a5a85234fcaf",
+      "verifiedFiles": 76,
+      "scope": "Read-only staging integrity; not current runtime or installation acceptance"
+    },
+    "operatorsUsed": [
+      {
+        "path": "Test-ServerDistribution.ps1",
+        "sha256": "88ff37a72a9ca7943d0fa0e4675e5156b187c8d66b528a264845b3a5a04c1e17"
+      },
+      {
+        "path": "Test-RuntimePrerequisites.ps1",
+        "sha256": "1254d0147fcbb3bcc0e5515cb1e87b9bc7404ed558c325af08abd6a9b2c4b399"
+      },
+      {
+        "path": "Stage-ServerDistribution.ps1",
+        "sha256": "869254bc4eccb9dd2e0f15f3af96c636950b4b0b0c92be2b9e6d0a1ae587d35e"
+      },
+      {
+        "path": "Test-StagedDistribution.ps1",
+        "sha256": "e1c53bc27eead873b17d4123ac6c5864a84dc172219f0955a5385c5e67574a35"
+      },
+      {
+        "path": "RackClick.Stage.ps1",
+        "sha256": "9d7f2b5fdb9744d68518bf973da09c5c77f2bfdab5d24b7ef796c13298a71891"
+      }
+    ],
+    "postgresStarted": false,
+    "applicationStarted": false,
+    "vmAccessed": false,
+    "installed": false
+  },
+  "rootNative": {
+    "schemaVersion": 1,
+    "valid": true,
+    "exitCode": 0,
+    "code": "artifacts_verified",
+    "manifestSha256": "3ef5e4e923395fe0533bd0e40430ed78516984e453fdd3905e829988ad4b2e37",
+    "verifiedFiles": 76,
+    "serverFiles": 58,
+    "frontendFiles": 18,
+    "scope": "Artifact integrity only; not installation, authenticity or application acceptance",
+    "schema": 48
+  },
+  "assembly": {
+    "allMembersCompared": true,
+    "applicationFiles": 79,
+    "applicationManifestSha256": "3ef5e4e923395fe0533bd0e40430ed78516984e453fdd3905e829988ad4b2e37",
+    "candidateDescriptorSha256": "994c68dcc1c870e05893b3e5d9d19e8f7275657c9800e360750d6c2a52853d18",
+    "candidateSumsSha256": "67c435dda14db753e2b4670c30b10ac8b76d279ba2d5a5af4d3942d31edca228",
+    "contracts": 5,
+    "crtExcluded": true,
+    "dependencyFiles": 1907,
+    "labTestHostExcludedFromApplication": true,
+    "laboratoryContract": 1,
+    "licenseFiles": 2,
+    "operators": 26,
+    "original20Preserved": true,
+    "payloadFiles": 2021,
+    "readme": 1,
+    "reproducedIdentical": true,
+    "vmAccessed": false,
+    "zipBytes": 101690686,
+    "zipEntries": 2023,
+    "zipSha256": "db77c564477b6ea70a5fdc4bac29836d93a4a8088af25a2cc17475749ffdd789"
+  },
+  "dotnetBuildExecuted": false,
+  "frontendBuildExecuted": false,
+  "applicationOrPgStarted": false,
+  "vmAccessed": false
+}

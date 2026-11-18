@@ -39,6 +39,7 @@ export async function createUser(api: RackClickApi, draft: UserDraft, password: 
 export async function userStatus(api: RackClickApi, draft: UserDraft) {
  if (api.actorId !== draft.actorId) throw new ApiError(409, 'actor_changed');
  const { data } = await api.request('/admin/users/operations/' + draft.requestId);
+ if (api.actorId !== draft.actorId) throw new ApiError(409, 'actor_changed');
  return userOutcome(data, draft);
 }
 function userOutcome(data: any, draft: UserDraft) {

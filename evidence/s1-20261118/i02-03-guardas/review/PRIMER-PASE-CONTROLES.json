@@ -1,0 +1,82 @@
+{
+  "kind": "Independent static/documentary controls, not product tests",
+  "checks": [
+    {
+      "id": "C1-pins",
+      "status": "PASS",
+      "kind": "static_documentary",
+      "detail": {
+        "scopeFiles": 10,
+        "sourceFiles": 22,
+        "allPinsMatch": true
+      }
+    },
+    {
+      "id": "C2-exhaustiveness",
+      "status": "PASS",
+      "kind": "static_documentary",
+      "detail": {
+        "dispatchCommands": 33,
+        "catalogCommands": 33,
+        "matrixCommands": 33,
+        "variants": 8,
+        "effectProfiles": 12,
+        "commonGuards": 12,
+        "missing": []
+      }
+    },
+    {
+      "id": "C3-effects-capabilities",
+      "status": "PASS",
+      "kind": "static_documentary",
+      "detail": {
+        "allCommandEffectsIndependentlyClassified": true,
+        "profilesByCount": {
+          "entityCreate": 11,
+          "entityDelete": 6,
+          "entityUpdate": 6,
+          "linkCreate": 2,
+          "linkDelete": 1,
+          "linkReconnect": 1,
+          "linkUpdate": 1,
+          "groups": 1,
+          "deviceMove": 1,
+          "deviceOrder": 1,
+          "causalControl": 1,
+          "ports": 1
+        },
+        "permissionsByResolvedEffect": true,
+        "typedTableNamesExist": true,
+        "redoNotDispatched": true
+      }
+    },
+    {
+      "id": "C4-current-source",
+      "status": "FAIL",
+      "kind": "static_documentary",
+      "detail": ""
+    },
+    {
+      "id": "C5-transport-storage",
+      "status": "FAIL",
+      "kind": "static_documentary",
+      "detail": "length1..65536"
+    },
+    {
+      "id": "C6-scope-credit",
+      "status": "PASS",
+      "kind": "static_documentary",
+      "detail": {
+        "onlyProtocolReviewed": true,
+        "all20ScenariosPendingRuntime": true,
+        "ledgerAtReviewStillPending03to06": true,
+        "allSixMilestonesUnchanged": true,
+        "conditionalCreditAfterAcceptedReview": "953/28 + 5/12 = 1447/42",
+        "noGlobalProductPercentClaim": true
+      }
+    }
+  ],
+  "passed": 4,
+  "failed": 2,
+  "productTestsExecuted": 0
+}

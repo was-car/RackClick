@@ -1,0 +1,967 @@
+{
+  "date": "2026-11-16",
+  "sources": [
+    {
+      "path": "tools/build_server_distribution.py",
+      "sha256": "f3b50141102881a5804412054019adffa2969ed80ed1e7e6c33bc81a521e2558",
+      "beforeSha256": "a8955d81353132d6c335b38826bcc4918453c4938df4ad0285642481f6815ce8"
+    },
+    {
+      "path": "tools/windows/Test-ServerDistribution.ps1",
+      "sha256": "88ff37a72a9ca7943d0fa0e4675e5156b187c8d66b528a264845b3a5a04c1e17",
+      "beforeSha256": "a48aecd3647b01a8c08947cfb10b0d21ad86360a100007d679135cb6fc763e3d"
+    },
+    {
+      "path": "tools/tests/test_distribution48_authentication.py",
+      "sha256": "755a13bee6db99792064fdb8ff3df05a703e3c66c672d024c2ff714e2ea3fe87",
+      "beforeSha256": null
+    },
+    {
+      "path": "docs/DISTRIBUCION48-AUTHENTICATION-PERFIL.json",
+      "sha256": "aeba73fe81b49ea8b11b95adad6086a3c28c31ec22fda65e57ef874ab462b3d7",
+      "beforeSha256": null
+    }
+  ],
+  "sourceSnapshots": {
+    "root": {
+      "files": 562,
+      "changed": [
+        "tools/windows/Test-ServerDistribution.ps1"
+      ]
+    },
+    "worktree": {
+      "files": 573,
+      "changed": [
+        "tools/windows/Test-ServerDistribution.ps1"
+      ]
+    }
+  },
+  "locksUnchanged": [
+    {
+      "path": "development/toolchain.lock.json",
+      "sha256": "8c4942bd9078c59692915481774955ff033ab9497f03238e5fa3ce7dc7340865"
+    },
+    {
+      "path": "development/server/global.json",
+      "sha256": "4aac93707b8c388e75e091fbc60da769735b508884e77fc405fff8f1c43b9a26"
+    },
+    {
+      "path": "development/server/src/RackClick.Server/packages.lock.json",
+      "sha256": "2bc8d93cf1533039db76046cb0d31be4c1c59a26542c2313d33354758fe0a0cc"
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/packages.lock.json",
+      "sha256": "be4935819a1d1aa3105c4f8400e2c6b2f5ee754c513c5e8359149f4dda9d9ffa"
+    },
+    {
+      "path": "development/offline-bundle14.sources.json",
+      "sha256": "96c0aebf3679156b66819a8bbfd5d125ffccd88a6e087929b4c1505d84f9e0d2"
+    },
+    {
+      "path": "development/online-installer20.sources.json",
+      "sha256": "7b47bf9d6bda91bbbfb6ec1aa177a2c8f2cae14b0db86374fb4008d0c1ea226e"
+    },
+    {
+      "path": "docs/DISTRIBUCION48-ADMIN-DATA-PERFIL.json",
+      "sha256": "9bdca1ac85baef6758bc15043ca581587130b713722a004fb4d831d7c0ae1db7"
+    }
+  ],
+  "sealedEvidenceUnchanged": [
+    {
+      "path": "evidence/s1-20261116/f11-01-coordinador/CAMBIOS.diff",
+      "sha256": "5833756279e666f7917b08f18c391e706b932a8fb549ba2f73e6a7b62629bd1f"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-01-coordinador/EJECUCIONES.json",
+      "sha256": "3418d7dc0adb6eb0f70e98ce37607404c7fe8429068a4785e54e76cf42c40f42"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-01-coordinador/FRONTEND-LABORATORIO.json",
+      "sha256": "776f8512dce0e3776f1dd2f2f24aa445178ec338aa10d3a65e93f35a018749c7"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-01-coordinador/INTEGRIDAD.json",
+      "sha256": "a356cdeee584b173cdb631748299ba64e007b385acb6a6de0e5a5f01e73f103c"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-01-coordinador/NAVEGADOR-LOGIN.json",
+      "sha256": "6e53f72b9813587768a0a570d6e8fa12fc77b36ea245a49a0a80c2cc85872733"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-01-coordinador/NAVEGADOR-RECUPERACION.json",
+      "sha256": "b928a06f84e7b64add624dedf14a7616c64b89bf63ed56af2b5a6d05424531f3"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-01-coordinador/REPRODUCIR.md",
+      "sha256": "1d801bd67fefbab633d6918f50d3ad5d92b5242d207b365f602690ceb5019d27"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-01-coordinador/RESULTADOS.md",
+      "sha256": "61e7806423efac5a968ec5601e7659af2858255b83a862709a7275ee3610b8d6"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-01-coordinador/review/DICTAMEN.md",
+      "sha256": "1938bbec5d8d1b9d943fc375720184e67e21181e56bfe7aa50d6fe816bd4c47d"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-01-coordinador/review/RESULTADOS-INDEPENDIENTES.json",
+      "sha256": "309dc031fb923e5b188d0f3529ba8c921c113704ff6e326d11f91bc144fa77d7"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-01-coordinador/ROJO-VERDE.txt",
+      "sha256": "bc83876c220ff168a39443569e505205b95f440dc2d7602028c2e1ef953c48df"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-01-coordinador/VERIFICACION-CIERRE.json",
+      "sha256": "d1a66e0658497430ca833c221ba92e7fe5c726d35d11a32c8f922428c1e5735c"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-02-reauth/BROWSER-CORRECTED.json",
+      "sha256": "a1d490ec8d02e381cc56028c204e9031ed4462fb2152645a1b7bab98b17bec94"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-02-reauth/BROWSER-REFERENCE.json",
+      "sha256": "cbe81ebaca8331ce4637d3b2628039bd1ec54a5ffd1937ddca6bf2801f053fcc"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-02-reauth/CAMBIOS.diff",
+      "sha256": "00c7c24a19d0455915c0050d8c80c1e687d7f11b3f49f9f7a4dc623b52dbab61"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-02-reauth/DELTA-RAIZ.diff",
+      "sha256": "b1d3b363d01873d1ce60463cbccaa334e4431dd2ca3acbcd5271c4bf8e026a6a"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-02-reauth/EJECUCIONES.json",
+      "sha256": "2302027582d0019c01dc2835ae043e163266f9917c6141aebfe674eb33750913"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-02-reauth/FRONTEND-LABORATORIO.json",
+      "sha256": "cbddaee08565d3398795a0a846ef6de30a0524593e31bf917947d80653904b7e"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-02-reauth/INTEGRIDAD.json",
+      "sha256": "023a04b07cece757dc5ff39101b78e14eccd95d5f30016312755bd477bdb3fb5"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-02-reauth/INTENTOS-NAVEGADOR.json",
+      "sha256": "fc70aeb0f2585ca72249eff760c667e4f59288a7b751ce5dfc1de1f9ad930849"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-02-reauth/MATRIZ-FAMILIAS.md",
+      "sha256": "e638d37f43fddd85a4c0877351740b27a2fa5e960e30d2fe2815502cb11f2f98"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-02-reauth/NAVEGADOR-REAUTH.json",
+      "sha256": "59957cb81cdba80164b43b8b74dd21d59a72e1609cbf96d2fcd8871809b1c773"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-02-reauth/NAVEGADOR-REGRESION-LOGIN.json",
+      "sha256": "439246db7d64b53678e5a2018fd5b4c2fbaa4e8d4b245418fec9829cb97f5ec4"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-02-reauth/RESULTADOS.md",
+      "sha256": "28a9c980184d42be847754ee47c148ff8e12d930e8a11705daf260283aba2888"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-02-reauth/review/ADENDA-RAIZ.md",
+      "sha256": "a54366142620860f280449d30a1cb47c9b165b82feb38a31a20fdd234a8f44bf"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-02-reauth/review/DICTAMEN.md",
+      "sha256": "8221268a401f6fc2a4be5a5fdda538498da2aa1439e8b60696c4d627bba5d395"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-02-reauth/review/RESULTADOS-INDEPENDIENTES.json",
+      "sha256": "6a77507e7621f5db47e259ed0f15945d1cd074c9177150002f6feb9ccac48958"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-02-reauth/ROJO-VERDE.json",
+      "sha256": "48fb659c5923950b6a78f153f6a0260bb729e3e38369ee240920404d266df3bd"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-02-reauth/SINCRONIZACION-RAIZ.json",
+      "sha256": "d783065d7a71439b10e45002e4c9e01233685efc5d078a9f7748b199e31bc087"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-02-reauth/VERIFICACION-CIERRE.json",
+      "sha256": "597cb977429d3edec8de38b14d1c266d05e2ac9577fede4b8bdbc9be0db99606"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-03-contexto/admin/CAMBIOS.diff",
+      "sha256": "34fb5828c6f7db5ba7f4051d65eac0ce9b1594b9eec2e3bd470972f896a59b0c"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-03-contexto/admin/HASHES.json",
+      "sha256": "a023118c97a6f59cb4e947ca7027eef120eef186e2c9c71027976e1c5ce2c5e1"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-03-contexto/admin/RESULTADO.md",
+      "sha256": "7e91581993ffc7c10e5e786e977c1768386b0c6dae003d7d79cd60c82b154e5c"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-03-contexto/browser-auth-recovery-context-result.json",
+      "sha256": "3d9a9031828aa9c9a049adc25df5c658f8ee0cdbf6ecb1b7512d153c7293fa5a"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-03-contexto/browser-mfa-reauthentication-result.json",
+      "sha256": "eb8fd85082595b46af2dea99ba4d2992f991b18fb52b732c4489f7a1ef612432"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-03-contexto/browser-mfa-result.json",
+      "sha256": "74f4342199fd413181d2f15ecfa86d35da551c19fbee882568e3ef874ece8b6d"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-03-contexto/CAMBIOS.diff",
+      "sha256": "38a9d7c71e91c78996048d1a61aaa83f50547c5bf392fab4d6bc478770f7f1d1"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-03-contexto/catalog/CAMBIOS.diff",
+      "sha256": "a47aa47538b79b3bf10af0694f875ee1bec6f37bed41120377422a30ddc7d16c"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-03-contexto/catalog/HASHES.json",
+      "sha256": "68e24bf48475bff4a051db8a7abc9d95c74f6833496d0bec8f8bb8453792518f"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-03-contexto/catalog/RESULTADOS.md",
+      "sha256": "ad4e53acfa752d0b541df8f02d23e27d874c28b3aced5e68efa92dedca9b9cac"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-03-contexto/EJECUCIONES.json",
+      "sha256": "3d78b2f9fdd514b85af345667b0b00bba0e5927964bf911bdfdf8d9b5b4f4972"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-03-contexto/FRONTEND-LABORATORIO.json",
+      "sha256": "aad5c3976cf5f4f6a43db9c707892202783875e2849b276b248f0a287d0172bd"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-03-contexto/INTEGRIDAD.json",
+      "sha256": "1b48b57335c760b6c70a679de00790c061c1918c4c8602a6f9c8e8ae4dc6b6dc"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-03-contexto/INTENTOS-NAVEGADOR.json",
+      "sha256": "6c3a5a304cf125f20a1d6b83727e9684fe1faabfee3a2b0dbc4465e107f71124"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-03-contexto/MATRIZ-REUTILIZACION.md",
+      "sha256": "11d72e887117a9fbb8490edb918c7b8b67e37f13c2e3475a8f4fcb0e937ff1d8"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-03-contexto/RESULTADOS.md",
+      "sha256": "b9082f564e6c16a88a34fd0ff25bdc554f7513b45b780e5e4809f0dc207a9079"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-03-contexto/review/ADENDA-RAIZ.md",
+      "sha256": "4c04dfd8c179a8d8b426b90255cd498b343f42806c053f01505a9f7d2b74c7f8"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-03-contexto/review/DICTAMEN.md",
+      "sha256": "744d0d3fa2351c0e3e8817766f330e6d483af26565a7fa821fb40854b0d6b523"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-03-contexto/review/RESULTADOS-INDEPENDIENTES.json",
+      "sha256": "a189ade6a74b98c3f6aca7db2624f71eadc8b63d89ae01c023982cb56c13c6dc"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-03-contexto/ROJO-VERDE-COORDINADOR.json",
+      "sha256": "de0ea15b9089a3d3fcc2623eb042f62a8bb98727f2edac2b54b1b0f70054fe4c"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-03-contexto/SINCRONIZACION-RAIZ.json",
+      "sha256": "26b948ceceaed330de075bd0b9aa428b111f51ec75d8b22442b7837590f891bc"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-03-contexto/VERIFICACION-CIERRE.json",
+      "sha256": "2c43c8c6845132bc7a35a2bac46a893358b260a35feb4b18fde00c8fc7ab0d0b"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/CAMBIOS.diff",
+      "sha256": "8e32e27f3367f007c65153789ce77aea9b41d9ae7b1b1e979180975c2bd8859b"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/capturas/admin-reauth-de-390.png",
+      "sha256": "4ce65bf09617909920b04600c83cc242656e173d11c0858990e733c14447f390"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/capturas/enroll-de-320.png",
+      "sha256": "d90187058af7bdf0a69bf6b57fa8a5e3e4ba726a8a026a5509318ee68fc05c11"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/capturas/enroll-de.png",
+      "sha256": "025cab27c2e031401b2b65ac0393aee6fc711a4f552d5681ed5c758041cd4e3a"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/capturas/enroll-en.png",
+      "sha256": "a8029b5d10b33371cdf8d926e4df3f8b6a183b8d6b0d9c46d34a1d479a2261fc"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/capturas/enroll-es.png",
+      "sha256": "df8524c7362b24b2482b5897d935c6104295245c70b5933630cfd3bf79b5ac38"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/capturas/login-de.png",
+      "sha256": "dfeb87c744f5578985834c3f181b06fcc2393bf895387eff3dcf7f2ad8b1782e"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/capturas/login-en.png",
+      "sha256": "37190c3a5c2ee89dd1fd87cb24160a8a75fb5c76a89770914640990718634540"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/capturas/login-es.png",
+      "sha256": "6a4708c2bf46da60ce7aff3f38f4e7b8a2907c733f54e9d155c3164c7c7708e2"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/capturas/verify-de.png",
+      "sha256": "d67690ddb85de694ecc641a4243ecbc175f025c187b04a80603720b58b846c52"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/capturas/verify-en.png",
+      "sha256": "3ec9ba5ab2482f6ae55c1118adc89dada7e3bd9fe5c3d2c70bddc2fde2950b56"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/capturas/verify-es.png",
+      "sha256": "5c96bea2048a2b886a7bacc2df9acca9ec2cc6add185c1f433c747836df82dab"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/CAPTURAS.json",
+      "sha256": "0b69a9879bed019eb4f78b43f5fb9fc8e838914ca590394dfb451b410d97d8b1"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/CATALOGO-QA-DELTA.json",
+      "sha256": "f8f49e559feeb0192846a0f5288263343339ab4e4ea0d3cee0f11af131bb8c01"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/DELTA-RAIZ.diff",
+      "sha256": "7a9228aae6008965ef5f6004c397128efc5cb7c44284a288e9558372873737c7"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/EJECUCIONES.json",
+      "sha256": "835df06adaea4e3c7d87146079937fd1fe5d61d0c2c2302ab9e71f6fb8dea912"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/FRONTEND.json",
+      "sha256": "2779ba6cdb3e9446c24ffcd080dfdedfa11c70f5cb3e74bd93ec2b78f3a32183"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/INTEGRIDAD.json",
+      "sha256": "abda3b8abfad7d55296f41247a0043a4a1b93bdb649fd6cc1a0aa5da9a1177b2"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/INTENTOS.json",
+      "sha256": "e61954b7473002e3b3d32027525bc108a4ac572ba59395859160634deb7a5230"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/INVESTIGACION.json",
+      "sha256": "7d2589b554abb8ffff8bd2eb31f97387c6ab515641ab395ccc04c394eb3283f6"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/native-dialog-escape-canary.json",
+      "sha256": "20d5ab9439fb77c6d64ed31b69aa1eeded0c9e7ec6be8ee8d2fc0c6fd6de8d62"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/native-dialog-focus-canary.json",
+      "sha256": "47cab9f42e20249f6e05b712a4470774e49e8323fa13c2f818df9281c6bbb180"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/NAVEGADOR.json",
+      "sha256": "03b66fd329a4b398c1ce71634f5b1d2d43fba40e48a64eab7c32900e21bff553"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/RESULTADOS.md",
+      "sha256": "f1295221d864689233bf2ac28a135bbd22c8f105b1cb30c3e818c888677a6a81"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/review/ADENDA-RAIZ.md",
+      "sha256": "0d1802e811fdddca83d5729e0f407a2bc652e39e47b61c9ea1c89cc936b8cb7f"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/review/ARCHIVOS-Y-SIMBOLOS.md",
+      "sha256": "f884fd3a69053824c6b6964696cf90324d8cff3b4da1a56170cfa75f04033232"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/review/DICTAMEN.md",
+      "sha256": "a2c714150d95dca2304b52cd57b520caf83d8b7b35edc38f6edc24f96a220f58"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/review/INVARIANCE-PROBE.JSON",
+      "sha256": "060a726e8d1ab4e386b162d58fc58d919c02a16589694fcf9ebbf8526f23dfc9"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/review/LOCALE-PROBE.JSON",
+      "sha256": "a3fca6c0733c5df474bfb873840544f435e433c897a677a00007dd660a42d68e"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/review/NAME-FOCUS-BEFORE42.JSON",
+      "sha256": "41f25912c3ea9bc10ff7d607b99e072664dc86737740efd2041383f95332e8ae"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/review/NAME-FOCUS-CORRECTED42V2.JSON",
+      "sha256": "3cf909a80bbd87f4c49f101534e9f5e5bbd28856a98a9e0424ebaf4d6b2bafa9"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/review/NAME-FOCUS-ROOT42.JSON",
+      "sha256": "c18254d0f60cb85ac7487d8cd8e821357d17ce6e3c29e8dd802560c32fcaa4d5"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/review/NATIVE-CLOSE-BEFORE42.JSON",
+      "sha256": "9710d8b9356888e5f98bd138126c66904b32e5ffc38639ffb7f98f6ddc6190aa"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/review/NATIVE-CLOSE-CORRECTED42.JSON",
+      "sha256": "4648ed810095c5b6a67a43b608f3a889c173bd0ec6ee37bde045c8b6a50e40ab"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/review/NATIVE-CLOSE-CORRECTED42V2.JSON",
+      "sha256": "9fa0a2ae8b87d61683520014ce7f3bd69211392cbc5ae57e5c35ab95a7a867e6"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/review/NATIVE-CLOSE-ROOT42.JSON",
+      "sha256": "75acd5a4ac28aaf1c6a7c001337dd7392923a8a992a57f0949be809501b17672"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/review/PRODUCTO-REVISADO.diff",
+      "sha256": "a12260227a0dbcda86791b377e184bd62f795c6be9a5d841754e4521fbbb050d"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/review/ROOT-DELTA-CHECK.json",
+      "sha256": "3b4528d4d663bf11b096cf73cbee3b12ffc3d2e5926c583c086d5d25f0609fa5"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/review/SHA256SUMS-REVIEW.txt",
+      "sha256": "1949db5be7b9945328289acd3b6ee6effe0c5c6e7f083eaefc398d0bb158014f"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/review/SONDAS-PROPIAS.json",
+      "sha256": "a302ce2f68cba57916d199a2218f2b6d555ccf5b847ef2ee38929a091f6b3cd5"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/review/SOURCE-PROBE.JSON",
+      "sha256": "dc322d37c43f4adf439b333b1c0b0612352cd91ee111fb20b4c897cb952d66ce"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/review/VERIFICACION-FINAL.json",
+      "sha256": "9cbea0da22acf315f33654a03c897ec822bf76bda520ddd6844bc5a0e70ff6fa"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/ROJO-VERDE.json",
+      "sha256": "899b1560b79d85aac0b10c681a16b4e14d22b78bb3f9d95fcc26770fcfc48e12"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/SINCRONIZACION-RAIZ.json",
+      "sha256": "4a847d50f3402b34fb5dbd87bbb82d65b433448de39474102fbfdb89f609423f"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/VERIFICACION-CIERRE.json",
+      "sha256": "30ef608b422f8e825c7f77729beb0cbc198dde7f9a699f92b25b59f9baae20ab"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/antes-correccion/EJECUCIONES.json",
+      "sha256": "2231ebbe0dfc6794394e9ec3f62572ac72dc7376e4ed04deb70db273e06b6c75"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/antes-correccion/INTEGRIDAD.json",
+      "sha256": "16e00e7b7439cf88fec89d0849757f39eadb1d9aa0a9379c8253b229490ca2ee"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/antes-correccion/REPRODUCIR.json",
+      "sha256": "5fa9f0718683186aee9774dec98238de81d6a75603516e38c1c1c40e166e2c36"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/antes-correccion/REUTILIZACION.json",
+      "sha256": "aef8ff3b88feb7c9b671e4764969f03386445c8395f97d4f97aeed096ae21e48"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/CAMBIOS.diff",
+      "sha256": "967838aae5e2c68b5dd16b8be604ffbf2f92edfbf24c49d2e38fb9df893155a2"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/EJECUCIONES.json",
+      "sha256": "c5821a45016deaf039daf6d6562fba3b1b1a831ac0ccd58a6ddae7b61cc9ab11"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/FRONTEND.json",
+      "sha256": "4d91275e5f8ec8fb4be24bbf5dc533e026da7b5cbf5bc81516b2df50b978fbcb"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/INTEGRIDAD.json",
+      "sha256": "43638f1e0e5938f7244c5faf048267874971e72655570877f1f8f103ad72872f"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/MATRIZ-CIERRE.md",
+      "sha256": "6ec922ceef60dcd823139e28aef81db246cb99f80b101657bbcec78bdddb737c"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/REPRODUCIR.json",
+      "sha256": "f59072a2deb126ff29f78ea946cc61304d473b4f46107a43e3b3feb8936dbda0"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/RESULTADOS.md",
+      "sha256": "0372d29d7d57392e7589304fc17c8f43f671d92fdcbb7c05996485ee8227b6fb"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/REUTILIZACION.json",
+      "sha256": "9f6ee45428af3e67b81a3ea38e44ab8cd579a6bc5fa125c71700010655d31df6"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/review/COMPROBACIONES.json",
+      "sha256": "c14c247f78e44ca6bf42c1f48cba8b13cc913cafe28f9e96f1f5b989ffccc144"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/review/DICTAMEN.md",
+      "sha256": "3ee61b9233c11530f612fabb1d5fc1430d2855dbd2ef882b4adde0dca2ca2633"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/review/operation-dialog-green.log",
+      "sha256": "26ab38d161cc49c991fa446995df7ed8cf31b76d9d7ab7b9267f59e4850739d0"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/review/operation-dialog-probe.mjs",
+      "sha256": "a1cd07069bf393e1e30520c0e9585e585468e9d65c766c43ac6d81c48f698ebf"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/review/operation-dialog-red.log",
+      "sha256": "8658796d7f03272ecb715eb5d5c0ebd8a37b7695269273754bd4cea57a28c48c"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/review/SHA256SUMS",
+      "sha256": "6261964a57c674d0c78d560463ca6fbdfa285bdffb0a1ab2593d432004dd9b1b"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/review/SONDAS-PROPIAS.json",
+      "sha256": "3061cb4599c84192c2b6c3d44b593119ab6471f68f75e0361426bb2f4173a07d"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/review/verify_closure.py",
+      "sha256": "2fde102b0cc8a8ebf061d09c3364aa7838d9817ecf6c1f435180f83a63d8a8b9"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/ROJO-VERDE.json",
+      "sha256": "0d31cbcfcc4bfee08710566326a2bed5915d5fc0f215711aecd2b8b5af5885ba"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/SINCRONIZACION-RAIZ.json",
+      "sha256": "586b5b58af379c415d95d072247ee809b7fd84e976c018a445a012a4b4140af7"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/VERIFICACION-CIERRE.json",
+      "sha256": "a33705f66ba968ae5421537cd7aeffbda3ed9795917d66d60cee7c20e90e0014"
+    }
+  ],
+  "sqlChain": [
+    {
+      "path": "development/server/database/001-foundation.sql",
+      "sha256": "7dde6df0ff55b44e86bf98195bd603073767a5b9e816f182c5378bea03eba77d",
+      "candidateAndQualityIdentical": true
+    },
+    {
+      "path": "development/server/database/002-inventory.sql",
+      "sha256": "d8fdd2541c5ee1eb837e41590a5f368ff22c672daac06cf53f7498ec5f1eb36b",
+      "candidateAndQualityIdentical": true
+    },
+    {
+      "path": "development/server/database/003-operation-cancellation.sql",
+      "sha256": "c6c27f6943915baffe85efc19bce338a4999637cb4da1063c3e5deb5f9d724ea",
+      "candidateAndQualityIdentical": true
+    },
+    {
+      "path": "development/server/database/004-session-identity.sql",
+      "sha256": "6946d04d10d735f9d992500f604468ad8b78888e82b07534af9d6d680a803767",
+      "candidateAndQualityIdentical": true
+    },
+    {
+      "path": "development/server/database/005-audit-context.sql",
+      "sha256": "614e7dbe6cc69331d782175122f5241d2ec5fbf4567f675d73b471329f001d25",
+      "candidateAndQualityIdentical": true
+    },
+    {
+      "path": "development/server/database/006-audit-state-intent.sql",
+      "sha256": "7494e4e44073e198756ec4ae73b138ce6972aa885eb2d5281c915e52ecc37961",
+      "candidateAndQualityIdentical": true
+    },
+    {
+      "path": "development/server/database/007-audit-context-families.sql",
+      "sha256": "f125aa941552d23360644a6ea10327d2c477ff2847ab4f9c02716f06ed3b3d8b",
+      "candidateAndQualityIdentical": true
+    },
+    {
+      "path": "development/server/database/008-user-catalog-favorites.sql",
+      "sha256": "e23e0cc7b57375e06acf401ca2e8e5e7fe0a38f84d6b681f40210200d8c0401f",
+      "candidateAndQualityIdentical": true
+    },
+    {
+      "path": "development/server/database/009-private-device-templates.sql",
+      "sha256": "a5240911a702980dbba9ed0d978f822418e32b2fc14e68fb8fcf9ca6e219d96c",
+      "candidateAndQualityIdentical": true
+    },
+    {
+      "path": "development/server/database/010-customer-shared-device-templates.sql",
+      "sha256": "4fd9ba9d005cc7bba49a2d1bcfc089e6d613f25a043895a252daf99b09b3ea07",
+      "candidateAndQualityIdentical": true
+    },
+    {
+      "path": "development/server/database/011-user-preferences.sql",
+      "sha256": "1bce7225069f3511e240ebea28ef66a1317ef04048b24bf88f7b886fde136d74",
+      "candidateAndQualityIdentical": true
+    },
+    {
+      "path": "development/server/database/012-user-port-colors.sql",
+      "sha256": "3f740b4e7eb57dc630fcb737f5bb330970bc2d27bfdd33cec3dcfabf720b2820",
+      "candidateAndQualityIdentical": true
+    },
+    {
+      "path": "development/server/database/013-user-category-colors.sql",
+      "sha256": "908021ef7d6d2d1a4d33168ae151fa9343e993e1948b82b19838b30c85eb765c",
+      "candidateAndQualityIdentical": true
+    },
+    {
+      "path": "development/server/database/014-mfa.sql",
+      "sha256": "4a2e93311093d2372f33ff00c8318f63d7d773552540c83371754aa83ba1eba8",
+      "candidateAndQualityIdentical": true
+    },
+    {
+      "path": "development/server/database/015-mfa-account-policy.sql",
+      "sha256": "36534bccce71bd0e8792d91ad916003642412d927156109e24e44682dc1b6ade",
+      "candidateAndQualityIdentical": true
+    },
+    {
+      "path": "development/server/database/016-hardware-mounting.sql",
+      "sha256": "c2402ce8741bbb3ab24ecd11e2203263704297dd08330b0111e5e5a3cb89b6e0",
+      "candidateAndQualityIdentical": true
+    },
+    {
+      "path": "development/server/database/017-hardware-catalog.sql",
+      "sha256": "d037ef96c84ee8b7211b933bf2775da6a6e28b19451818c19ca3056516d21615",
+      "candidateAndQualityIdentical": true
+    },
+    {
+      "path": "development/server/database/018-commercial-hardware.sql",
+      "sha256": "71b9151c7ddd8b2c8b28f2de49f4ef312b3ca6d406f1054685424392c85535ad",
+      "candidateAndQualityIdentical": true
+    },
+    {
+      "path": "development/server/database/019-aruba-hardware.sql",
+      "sha256": "9db0bace668df025e81684fe60439229d9124da053d62c741af9ba0cba2c79f7",
+      "candidateAndQualityIdentical": true
+    },
+    {
+      "path": "development/server/database/020-fortinet-hardware.sql",
+      "sha256": "9cbb64c1c4d53f495dfd04ea2eb00453b2abc9d22ebd7d622583243feb2d24b9",
+      "candidateAndQualityIdentical": true
+    },
+    {
+      "path": "development/server/database/021-synology-hardware.sql",
+      "sha256": "fbfcc6a922c1d07e8633fee50f20a954d0c38e657de6a8d0e75da990cbff31b4",
+      "candidateAndQualityIdentical": true
+    },
+    {
+      "path": "development/server/database/022-diskstation-hardware.sql",
+      "sha256": "d67794d0a82461d2056cbc384f3913762261629ff878a33b8c835ad80629d877",
+      "candidateAndQualityIdentical": true
+    },
+    {
+      "path": "development/server/database/023-qnap-hardware.sql",
+      "sha256": "d7d2a1466813da72cff26051ae29c84f9f980b9f6479743d7ed420ce3d897694",
+      "candidateAndQualityIdentical": true
+    },
+    {
+      "path": "development/server/database/024-batch50-hardware.sql",
+      "sha256": "b7fecc598251da6b5c28e52db21d9b0fe4c44f3813de24b368e1799963915abc",
+      "candidateAndQualityIdentical": true
+    },
+    {
+      "path": "development/server/database/025-batch50b-hardware.sql",
+      "sha256": "be311295d6cd1dd50318a91bc6b9cad2e4689e06842d12e405119946821562dc",
+      "candidateAndQualityIdentical": true
+    },
+    {
+      "path": "development/server/database/026-batch100-hardware.sql",
+      "sha256": "b3f9047f237c1f0597aab565bb1751e9ce3c58209b8385bd85609b42a40c42e5",
+      "candidateAndQualityIdentical": true
+    },
+    {
+      "path": "development/server/database/027-batch100b-hardware.sql",
+      "sha256": "fd6bb3534915d8a717c0203cbe71f0273413ef6748652b1770ef23a40764e8b4",
+      "candidateAndQualityIdentical": true
+    },
+    {
+      "path": "development/server/database/028-batch100c-hardware.sql",
+      "sha256": "049a472b6c5e4334f17d096a10bc524de967d3ead46e1c89725bf0b396a663cd",
+      "candidateAndQualityIdentical": true
+    },
+    {
+      "path": "development/server/database/029-selected506a-hardware.sql",
+      "sha256": "7046bc379ff8a74a3c73136e10f5c957c17bee5568e168ad8f612d3067d54034",
+      "candidateAndQualityIdentical": true
+    },
+    {
+      "path": "development/server/database/030-selected506b-hardware.sql",
+      "sha256": "7b8b868b61e3409c6ac53d5cc6ccbf299a2c9cdd978b92d10274d9f9ce5610df",
+      "candidateAndQualityIdentical": true
+    },
+    {
+      "path": "development/server/database/031-selected506c-hardware.sql",
+      "sha256": "477480d0d28c40d5294f0c16d2f5d0db947d98c5bed64bfb0d869f86cb510446",
+      "candidateAndQualityIdentical": true
+    },
+    {
+      "path": "development/server/database/032-selected506d-hardware.sql",
+      "sha256": "66ff8cedfc5de135f214482b6ec0689664eabca7b67839b1a85d868a7bc54604",
+      "candidateAndQualityIdentical": true
+    },
+    {
+      "path": "development/server/database/033-selected506e-hardware.sql",
+      "sha256": "041fb68477a9af37d155e54a5e3d7d1c5b8fcfafe1ca2f40dc067d93e90f0eed",
+      "candidateAndQualityIdentical": true
+    },
+    {
+      "path": "development/server/database/034-selected506f-hardware.sql",
+      "sha256": "7114b3189380f15fa99c57daaaa0023ab5c38c06321dceb50c79243da85bfa3c",
+      "candidateAndQualityIdentical": true
+    },
+    {
+      "path": "development/server/database/035-selected506g-hardware.sql",
+      "sha256": "6a2aa1917cf526f79b975e6ca4f36abc641aefbffaf602433d63a7560140563b",
+      "candidateAndQualityIdentical": true
+    },
+    {
+      "path": "development/server/database/036-physical-media.sql",
+      "sha256": "7ebd4d8b52313c0fa4707b6c90fe1a179fc465ab5208d0d07df974d7992706c5",
+      "candidateAndQualityIdentical": true
+    },
+    {
+      "path": "development/server/database/037-selected506h-hardware.sql",
+      "sha256": "932f8987402aad179b4e7cb50d7da2002e194ef50a8c1e84197e66ef221ad3ed",
+      "candidateAndQualityIdentical": true
+    },
+    {
+      "path": "development/server/database/038-selected506i-hardware.sql",
+      "sha256": "3c56b15d2c8c46262a79b702689faedabea979a5c65d4453bc965b529969aab7",
+      "candidateAndQualityIdentical": true
+    },
+    {
+      "path": "development/server/database/039-selected506j-hardware.sql",
+      "sha256": "217d2c16bdd38bc6cf88fa74abe93dd90ca651e129ad98570e3709202697b0e9",
+      "candidateAndQualityIdentical": true
+    },
+    {
+      "path": "development/server/database/040-hardware-families.sql",
+      "sha256": "7ac5d01fc5cd283828f63972d70b58ddfa5bcb0399c4debe98bf4e3a5ee5eee5",
+      "candidateAndQualityIdentical": true
+    },
+    {
+      "path": "development/server/database/041-selected506k-hardware.sql",
+      "sha256": "126f19c37209fec296d5229b5d457587b28a85b24f0b6d8b1f2b4f5510127620",
+      "candidateAndQualityIdentical": true
+    },
+    {
+      "path": "development/server/database/042-hardware-family-l.sql",
+      "sha256": "b2af3b7b5e1f232f1ff0565001a0dea81448b16353132f0207e565be69656f53",
+      "candidateAndQualityIdentical": true
+    },
+    {
+      "path": "development/server/database/043-selected506l-hardware.sql",
+      "sha256": "be28876d62a2067a1ccc95220af14e1a7f11b8b78735ab51127df2e2bd13fef6",
+      "candidateAndQualityIdentical": true
+    },
+    {
+      "path": "development/server/database/044-german-cpe-hardware.sql",
+      "sha256": "503a69c8878b526d1c1341bf98427c4ad8c958c439e7504d66a9c17d5eb2c277",
+      "candidateAndQualityIdentical": true
+    },
+    {
+      "path": "development/server/database/045-german-repeaters-hardware.sql",
+      "sha256": "ebba463b7e3118c2b851b404ae7e895e46d671d5ca712b6dd9792cce6991f590",
+      "candidateAndQualityIdentical": true
+    },
+    {
+      "path": "development/server/database/046-mfa-key-rotation.sql",
+      "sha256": "70339aac225c7540d6f04c93245ab738fdc60ac9a56aa6462158ab369963bbc2",
+      "candidateAndQualityIdentical": true
+    },
+    {
+      "path": "development/server/database/047-mfa-loss-reset.sql",
+      "sha256": "579d6f8602441c915cb34963e3847d534345b2209dc2df56411e3381057d1e46",
+      "candidateAndQualityIdentical": true
+    },
+    {
+      "path": "development/server/database/048-mfa-loss-startup.sql",
+      "sha256": "e730ac80059aac986a086aa6c7737bdd0c3f8a24c3c653cc365c2ea9c3d7e210",
+      "candidateAndQualityIdentical": true
+    }
+  ],
+  "operatorSources": [
+    {
+      "path": "tools/windows/Install-RackClickOfflineBundle.ps1",
+      "sha256": "abcf96cb6e0ab1e865526fda34b994cfcf603a9c31f512ecfec2f831f857ef45",
+      "sourceMatches": true
+    },
+    {
+      "path": "tools/windows/Invoke-RackClickPrivateDeployment.ps1",
+      "sha256": "b308606218cff345ce48b9711d2abf2e5dc8cd319cdb6473da167671051d9077",
+      "sourceMatches": true
+    },
+    {
+      "path": "tools/windows/New-RackClickDatabaseBackup.ps1",
+      "sha256": "5029089c5993296e86fce5a376db621d1636613b14947d1d9c0a8f76f17b513e",
+      "sourceMatches": true
+    },
+    {
+      "path": "tools/windows/New-RackClickLabHttpsProfile.ps1",
+      "sha256": "08d2e645d6952789da88c26d8833f5073513d687858778fda0fc8faa28af6eca",
+      "sourceMatches": true
+    },
+    {
+      "path": "tools/windows/New-RackClickLabInstance.ps1",
+      "sha256": "36785ab6b382797f49d6d58174ac1a3e6e9e6e9928ee3b946ac7494b91a596ed",
+      "sourceMatches": true
+    },
+    {
+      "path": "tools/windows/New-RackClickPrivateDeployment.ps1",
+      "sha256": "0cbbe540883b98cec5f256264f2f5193a9ab8d7fc825c6e1339bba16113c1cf8",
+      "sourceMatches": true
+    },
+    {
+      "path": "tools/windows/New-RackClickRecoveredInstance.ps1",
+      "sha256": "9a0d50755aa51da6e116845393f8f279b624717f22489ad86b62fa80415f4394",
+      "sourceMatches": true
+    },
+    {
+      "path": "tools/windows/RackClick.Backup.ps1",
+      "sha256": "d7dc34347c48a1e3af85fd824feb127af3d1308c0f9b723adabddcc684bdef06",
+      "sourceMatches": true
+    },
+    {
+      "path": "tools/windows/RackClick.Deployment.ps1",
+      "sha256": "6cf3816dee65ecf8ad5f04506ce45aff602ef7ce4d7e667b65f1af755d009fbd",
+      "sourceMatches": true
+    },
+    {
+      "path": "tools/windows/RackClick.Https.ps1",
+      "sha256": "25dad1d3a26a6c3ccd8041f3e4979b8e1967998be18d478879d86b0a325f4b20",
+      "sourceMatches": true
+    },
+    {
+      "path": "tools/windows/RackClick.Instance.ps1",
+      "sha256": "d8ca1d6e525c3050ccdfc2adb4d548f168968962895e5e9d47ec70e192b022dc",
+      "sourceMatches": true
+    },
+    {
+      "path": "tools/windows/RackClick.LaunchControl.ps1",
+      "sha256": "a05aaa54b8875ff9bc800a0f293c81bdfba142980bda886c4f863a14aff1401f",
+      "sourceMatches": true
+    },
+    {
+      "path": "tools/windows/RackClick.OfflineBundle.ps1",
+      "sha256": "ce0791eef9310d277b9b8461320780c901f361513f784c5918efb0f94620b989",
+      "sourceMatches": true
+    },
+    {
+      "path": "tools/windows/RackClick.Process.Gate.ps1",
+      "sha256": "379744f4f57cace9b214debb226f91e3e937ec65837e304e611dacb5a8ea148c",
+      "sourceMatches": true
+    },
+    {
+      "path": "tools/windows/RackClick.Process.ps1",
+      "sha256": "969dec2b2ccf43484078c9329d2705347a1759016d5350cbde35f239f3064060",
+      "sourceMatches": true
+    },
+    {
+      "path": "tools/windows/RackClick.SqlSecrets.ps1",
+      "sha256": "d30ed7b3af901b054746376b74ff978c18eefa9bc361eecd5161f4b05750562d",
+      "sourceMatches": true
+    },
+    {
+      "path": "tools/windows/RackClick.Stage.ps1",
+      "sha256": "9d7f2b5fdb9744d68518bf973da09c5c77f2bfdab5d24b7ef796c13298a71891",
+      "sourceMatches": true
+    },
+    {
+      "path": "tools/windows/Restore-RackClickPrivateDeployment.ps1",
+      "sha256": "2e73498cf7d88b47a8a95a1c10270f8a9f34e528bbd294c62d8fa94f0c570a59",
+      "sourceMatches": true
+    },
+    {
+      "path": "tools/windows/Stage-ServerDistribution.ps1",
+      "sha256": "869254bc4eccb9dd2e0f15f3af96c636950b4b0b0c92be2b9e6d0a1ae587d35e",
+      "sourceMatches": true
+    },
+    {
+      "path": "tools/windows/Start-RackClickLabInstance.ps1",
+      "sha256": "1bbfa443871e1a35fcd341fcdab2fe68087960b3c8689bf9aeef31c78b6c2fe1",
+      "sourceMatches": true
+    },
+    {
+      "path": "tools/windows/Stop-RackClickLabInstance.ps1",
+      "sha256": "7d068b00e8829a9a95c30baa55300462b848b56ed22804bd792948aed87cf1f4",
+      "sourceMatches": true
+    },
+    {
+      "path": "tools/windows/Test-RackClickOfflineBundle.ps1",
+      "sha256": "919cfa611647edf72eb6a4f2a1c3e9c081e4775352f4a36afdf788cd78e880fe",
+      "sourceMatches": true
+    },
+    {
+      "path": "tools/windows/Test-RackClickPrivateDeployment.ps1",
+      "sha256": "f72f845ecc16b2c7b04030fdce3a03802a239fa796fbf40c4fbcea276cf20b6b",
+      "sourceMatches": true
+    },
+    {
+      "path": "tools/windows/Test-RuntimePrerequisites.ps1",
+      "sha256": "1254d0147fcbb3bcc0e5515cb1e87b9bc7404ed558c325af08abd6a9b2c4b399",
+      "sourceMatches": true
+    },
+    {
+      "path": "tools/windows/Test-ServerDistribution.ps1",
+      "sha256": "88ff37a72a9ca7943d0fa0e4675e5156b187c8d66b528a264845b3a5a04c1e17",
+      "sourceMatches": true
+    },
+    {
+      "path": "tools/windows/Test-StagedDistribution.ps1",
+      "sha256": "e1c53bc27eead873b17d4123ac6c5864a84dc172219f0955a5385c5e67574a35",
+      "sourceMatches": true
+    }
+  ],
+  "applicationManifestSha256": "3ef5e4e923395fe0533bd0e40430ed78516984e453fdd3905e829988ad4b2e37",
+  "candidateDescriptorSha256": "994c68dcc1c870e05893b3e5d9d19e8f7275657c9800e360750d6c2a52853d18",
+  "frontendSha256": "f46d3b692a6c04a73753425ae29bf809090456992792bc39a2f0478d9181dff7",
+  "serverSha256": "768df75ea0db5afa349d4d8a4191856cd83b29a19b35ab4d1541b3b5f3f177bf",
+  "applicationServerFilesUnchanged58": true,
+  "frontendChangedSince20": [
+    "app.js"
+  ],
+  "frontendMatchesF11Final18": true,
+  "preservedCandidate20Archives": [
+    {
+      "path": ".local/admin-data-package20/build01/RackClick-Bundle-48-20.zip",
+      "bytes": 120035617,
+      "sha256": "c69a82210a4f221058c088d01e5b70a13c4ec1855386692c44774cc6ee28efea"
+    },
+    {
+      "path": ".local/admin-data-package20/build01/RackClick-Payload-20.zip",
+      "bytes": 120237171,
+      "sha256": "df4cef5142a3eb7eac302bd3a4d058bfc2092bb258b4332280a2301253bb669a"
+    },
+    {
+      "path": ".local/admin-data-package20/build01/RackClick-Servidor-20.zip",
+      "bytes": 120265531,
+      "sha256": "532e966250a0a54e07aac8f3b2812813c7782c9e5872d6f0630b7eae66f53043"
+    },
+    {
+      "path": ".local/admin-data-package20/build01/RackClick-Core20.zip",
+      "bytes": 9630869,
+      "sha256": "b514876ed664a6a3ae7b733993e2522a70dc752651865cb7564c0a04cc5f1577"
+    },
+    {
+      "path": ".local/admin-data-package20/build01/RackClick-Windows-Online-20.zip",
+      "bytes": 11555659,
+      "sha256": "2644dc115ed03086a5a1d60b5e6418989350ebaf08942e8c07d81a5bdda813fb"
+    }
+  ],
+  "rootHistoricalData20CompositionPreserved": true,
+  "qaCatalogAndGuideUnchanged": true,
+  "vmAccessed": false,
+  "postgresStarted": false,
+  "applicationStarted": false,
+  "installedOrPublished": false
+}

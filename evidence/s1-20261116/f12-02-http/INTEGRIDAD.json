@@ -1,0 +1,538 @@
+{
+  "checkpoint": "F-12.02",
+  "newSources": [
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/MfaHttpMatrixFixture.cs",
+      "sha256": "044054e8188f71e870fb1d679ca21267052d80223109812958c001ab344d124e",
+      "bytes": 12703
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/MfaHttpMatrixTests.cs",
+      "sha256": "7e92ce37f79dc6b71f54299d0dbd4022c23cf811e18897a39e224e64385e95a4",
+      "bytes": 13536
+    }
+  ],
+  "existingSourceTreesUnchanged": {
+    "worktree": {
+      "files": 646,
+      "manifestSha256": "b5309784557fece8d007be59bd5dddbc4282396110f818fbbc1b1cdbca261418"
+    },
+    "root": {
+      "files": 634,
+      "manifestSha256": "44a135fe76cf4a077c184598883ec6214b2985b96e9736d44a993168d6450057"
+    }
+  },
+  "sealedEvidenceUnchanged": [
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/antes-correccion/EJECUCIONES.json",
+      "sha256": "2231ebbe0dfc6794394e9ec3f62572ac72dc7376e4ed04deb70db273e06b6c75"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/antes-correccion/INTEGRIDAD.json",
+      "sha256": "16e00e7b7439cf88fec89d0849757f39eadb1d9aa0a9379c8253b229490ca2ee"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/antes-correccion/REPRODUCIR.json",
+      "sha256": "5fa9f0718683186aee9774dec98238de81d6a75603516e38c1c1c40e166e2c36"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/antes-correccion/REUTILIZACION.json",
+      "sha256": "aef8ff3b88feb7c9b671e4764969f03386445c8395f97d4f97aeed096ae21e48"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/CAMBIOS.diff",
+      "sha256": "967838aae5e2c68b5dd16b8be604ffbf2f92edfbf24c49d2e38fb9df893155a2"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/EJECUCIONES.json",
+      "sha256": "c5821a45016deaf039daf6d6562fba3b1b1a831ac0ccd58a6ddae7b61cc9ab11"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/FRONTEND.json",
+      "sha256": "4d91275e5f8ec8fb4be24bbf5dc533e026da7b5cbf5bc81516b2df50b978fbcb"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/INTEGRIDAD.json",
+      "sha256": "43638f1e0e5938f7244c5faf048267874971e72655570877f1f8f103ad72872f"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/MATRIZ-CIERRE.md",
+      "sha256": "6ec922ceef60dcd823139e28aef81db246cb99f80b101657bbcec78bdddb737c"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/REPRODUCIR.json",
+      "sha256": "f59072a2deb126ff29f78ea946cc61304d473b4f46107a43e3b3feb8936dbda0"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/RESULTADOS.md",
+      "sha256": "0372d29d7d57392e7589304fc17c8f43f671d92fdcbb7c05996485ee8227b6fb"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/REUTILIZACION.json",
+      "sha256": "9f6ee45428af3e67b81a3ea38e44ab8cd579a6bc5fa125c71700010655d31df6"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/review/COMPROBACIONES.json",
+      "sha256": "c14c247f78e44ca6bf42c1f48cba8b13cc913cafe28f9e96f1f5b989ffccc144"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/review/DICTAMEN.md",
+      "sha256": "3ee61b9233c11530f612fabb1d5fc1430d2855dbd2ef882b4adde0dca2ca2633"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/review/operation-dialog-green.log",
+      "sha256": "26ab38d161cc49c991fa446995df7ed8cf31b76d9d7ab7b9267f59e4850739d0"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/review/operation-dialog-probe.mjs",
+      "sha256": "a1cd07069bf393e1e30520c0e9585e585468e9d65c766c43ac6d81c48f698ebf"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/review/operation-dialog-red.log",
+      "sha256": "8658796d7f03272ecb715eb5d5c0ebd8a37b7695269273754bd4cea57a28c48c"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/review/SHA256SUMS",
+      "sha256": "6261964a57c674d0c78d560463ca6fbdfa285bdffb0a1ab2593d432004dd9b1b"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/review/SONDAS-PROPIAS.json",
+      "sha256": "3061cb4599c84192c2b6c3d44b593119ab6471f68f75e0361426bb2f4173a07d"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/review/verify_closure.py",
+      "sha256": "2fde102b0cc8a8ebf061d09c3364aa7838d9817ecf6c1f435180f83a63d8a8b9"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/ROJO-VERDE.json",
+      "sha256": "0d31cbcfcc4bfee08710566326a2bed5915d5fc0f215711aecd2b8b5af5885ba"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/SINCRONIZACION-RAIZ.json",
+      "sha256": "586b5b58af379c415d95d072247ee809b7fd84e976c018a445a012a4b4140af7"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/VERIFICACION-CIERRE.json",
+      "sha256": "a33705f66ba968ae5421537cd7aeffbda3ed9795917d66d60cee7c20e90e0014"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-01-candidata/CAMBIOS.diff",
+      "sha256": "364ff11480e58af68add7a5eeb34fb7a71d01ad90cd7068b4c7c58b6f27ece6c"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-01-candidata/CONJUNTO.json",
+      "sha256": "994c68dcc1c870e05893b3e5d9d19e8f7275657c9800e360750d6c2a52853d18"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-01-candidata/DELTA-RAIZ.diff",
+      "sha256": "1f5033113657841e854f6b72a93920d72e32d01e2ec5aaa3d588266a6d100eeb"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-01-candidata/EJECUCIONES.json",
+      "sha256": "9e173b3609744024f52dc61ff81c3336a3b9ab58450dbfae7d5b19818bd6ebbe"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-01-candidata/INTEGRIDAD.json",
+      "sha256": "279b1b9f926efe287f94aeba58a418ae9b98b142b76ade8af47f8919d60fdc63"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-01-candidata/LABORATORIO.json",
+      "sha256": "446ca9488a87ba9075c2880638adc823afc99b9e63ab5cecdf0eaf43f1c98145"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-01-candidata/PROVEEDORES.json",
+      "sha256": "50707dda2f087029750cea01e3badd21fc11873dfc7c00661131ff721c5ecfe4"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-01-candidata/REPRODUCIR.md",
+      "sha256": "210b67aa7cdd486f84a488780f4dceec11b2299428410275f485a8b2242a4c48"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-01-candidata/RESULTADOS.md",
+      "sha256": "3200407d8e6842af59cae0d57b39a52237faf9cde6918d1f01be976c02cc04a5"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-01-candidata/REUTILIZACION.json",
+      "sha256": "2287bc5a4c3238697fab351164c8ecbb47ef41b1395c85ee97bc4fb475e45051"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-01-candidata/review/APPLICATION.json",
+      "sha256": "604cb6eb9fff99d8ca31ed2cc10b3e8f3a926cc55ac1af722bbdde42552811d3"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-01-candidata/review/DICTAMEN.md",
+      "sha256": "4b46bc86ab9d8722095db42a511433d77f652070eaf77a703dd002f1ca207765"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-01-candidata/review/INVENTARIO.json",
+      "sha256": "f174f315dea695aef95edcc25dcddcd72d54f15ccb8a0892cb8b6c8439ae3487"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-01-candidata/review/METADATOS.json",
+      "sha256": "9e667f49566eb7173414767743d97b1f405a9069c52dc111c658f6aadae06450"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-01-candidata/review/REVISION.json",
+      "sha256": "67384c6bf30f84012840f01f7bad94bc656b4cd9a7cacea3bb478a78f6db0ba1"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-01-candidata/review/SHA256SUMS.txt",
+      "sha256": "3d4adc0054b59c55138314efea3692c676a5a9d5b022a80f3d1e2b75ee61f2fb"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-01-candidata/review/STAGING.json",
+      "sha256": "3a91eeda3dcff8549d965db2d1d885a94b7e8d9c7cddfac1026245f764045bc4"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-01-candidata/SINCRONIZACION-RAIZ.json",
+      "sha256": "f75bd6f89554ce55974acd558c50661e3c4ed1e97ee3fe973fa86e868e0141ed"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-01-candidata/VERIFICACION-CIERRE.json",
+      "sha256": "0a77ca880a884bff5f0a22bc49cf62a99e93fff6d4169f72c239dd2be3262511"
+    }
+  ],
+  "originalQualityFilesUnchanged": [
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/bin/Release/net10.0/BouncyCastle.Cryptography.dll",
+      "sha256": "ef92fc661e8d7ba8ec4d39a7cdfcdba41f14cb327f0d24fe79d0b5bb428899b5",
+      "bytes": 5155728
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/bin/Release/net10.0/Docker.DotNet.dll",
+      "sha256": "00a8a4af181137cccd815f9c06cc4b4ddd6d8fb8a367b0630a2e51307f2f7c1e",
+      "bytes": 3528192
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/bin/Release/net10.0/Docker.DotNet.Handler.Abstractions.dll",
+      "sha256": "020151a5729f4c05fd0ddce04e11d7d05f5a0317d00742dc112b99c43ba714c9",
+      "bytes": 24576
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/bin/Release/net10.0/Docker.DotNet.LegacyHttp.dll",
+      "sha256": "b2dcade7fd991c63e8628222170bfd0d8f6ca7479d25f687ea55a283ad24021f",
+      "bytes": 20480
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/bin/Release/net10.0/Docker.DotNet.NativeHttp.dll",
+      "sha256": "419cb6b91178711705fca2b0adbcbaa0460cc129647eb941b13421de08f0e8ad",
+      "bytes": 23040
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/bin/Release/net10.0/Docker.DotNet.NPipe.dll",
+      "sha256": "dd366e86f1ad474e390e98b01b4a93582fc2bec30191bd9098fc8b346d213cae",
+      "bytes": 26112
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/bin/Release/net10.0/Docker.DotNet.Unix.dll",
+      "sha256": "dc24e10dc567492da12c48a45b6963cacefdc245a3c7c74dc0c5e4897ff197f6",
+      "bytes": 24064
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/bin/Release/net10.0/Docker.DotNet.X509.dll",
+      "sha256": "17f423bae61e2b7677b608e83673e9140e69ab6b503d96be73e4b9c5666b1fa8",
+      "bytes": 20992
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/bin/Release/net10.0/ICSharpCode.SharpZipLib.dll",
+      "sha256": "32ea2d0ce3512e74f1c7ad82591fe67e6b8939d76a8a4ff9c93ead030131e71c",
+      "bytes": 258048
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/bin/Release/net10.0/Microsoft.ApplicationInsights.dll",
+      "sha256": "bf9a4b88c7f94267e1cc7ed0700c575d3eb3266ff25bcb76e4f40f1b0fba022d",
+      "bytes": 386080
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/bin/Release/net10.0/Microsoft.AspNetCore.Mvc.Testing.dll",
+      "sha256": "9e8cc27baafd18671cdffa1d0ffe874def94de82f2631a342e2440ad98a408d1",
+      "bytes": 66856
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/bin/Release/net10.0/Microsoft.AspNetCore.TestHost.dll",
+      "sha256": "113be52714aeda2e2179ea82935b68e27bc8cc9561a481a697bf6a2ba79964b7",
+      "bytes": 84264
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/bin/Release/net10.0/Microsoft.Bcl.AsyncInterfaces.dll",
+      "sha256": "5705d245072d3eb78400547b32147dbb6e2c8b02ba8bda76729798f5efdeaecb",
+      "bytes": 16000
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/bin/Release/net10.0/Microsoft.Extensions.DependencyModel.dll",
+      "sha256": "afa9a88cc25e3e2a9b8394c6930adf2a7ed229d20f91f0d03b98164b02bd16de",
+      "bytes": 84816
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/bin/Release/net10.0/Microsoft.Net.Http.Client.dll",
+      "sha256": "65743129c2b8a72e8b3841e3813f5b3d129034585a04ca6fd955c043290859e3",
+      "bytes": 55296
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/bin/Release/net10.0/Microsoft.Testing.Extensions.MSBuild.dll",
+      "sha256": "f6ef5ef03b5c22f7900fb67fe741847e75cf3ce26f652106a27d8cfcc834bb7f",
+      "bytes": 60448
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/bin/Release/net10.0/Microsoft.Testing.Extensions.Telemetry.dll",
+      "sha256": "548751ae749bca1e823f1bc3698ac751a0dc0ca47c396a9d32b432bd828848df",
+      "bytes": 44576
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/bin/Release/net10.0/Microsoft.Testing.Extensions.TrxReport.Abstractions.dll",
+      "sha256": "acae6c525ead26f77ceab1b1d640fe7e8c07fec2acdfc78bf753b220a49ef3e6",
+      "bytes": 32800
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/bin/Release/net10.0/Microsoft.Testing.Platform.dll",
+      "sha256": "519744d3b6321320e366495fbed0d8c37f9b0e11207667eb89eb5c0c425a7462",
+      "bytes": 1153568
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/bin/Release/net10.0/Microsoft.TestPlatform.CommunicationUtilities.dll",
+      "sha256": "2eba928c1770209f1fd9f515603a0b4ffbfcadf816681ab36d02b9b36417ab33",
+      "bytes": 138272
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/bin/Release/net10.0/Microsoft.TestPlatform.CoreUtilities.dll",
+      "sha256": "7837f9df4b11a9844143fc9419e5752bdd50305436adcbf84f82b8a52d5909d7",
+      "bytes": 99360
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/bin/Release/net10.0/Microsoft.TestPlatform.CrossPlatEngine.dll",
+      "sha256": "2f3b463a227b8f30171f8720164b3c0b90451248e0b2f3e8c3da82c23a3fdfcd",
+      "bytes": 318496
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/bin/Release/net10.0/Microsoft.TestPlatform.PlatformAbstractions.dll",
+      "sha256": "668c7f0df2c30feac9cea9dce808ccabb72ff575c1e820404124212b4eae1773",
+      "bytes": 51784
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/bin/Release/net10.0/Microsoft.TestPlatform.Utilities.dll",
+      "sha256": "886ef3ab15251e57ca9c124e41de3c43ba0520a036b876bb709ed325438501fe",
+      "bytes": 69192
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/bin/Release/net10.0/Microsoft.VisualStudio.CodeCoverage.Shim.dll",
+      "sha256": "e590f0095b103c635c7fd45ad5ff537dd221b0bc2db214717940f59faf4767f0",
+      "bytes": 17440
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/bin/Release/net10.0/Microsoft.VisualStudio.TestPlatform.Common.dll",
+      "sha256": "96d7b2a7e3f79133e17196fdad189486b59852379385198b5cd857e9947164fb",
+      "bytes": 248904
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/bin/Release/net10.0/Microsoft.VisualStudio.TestPlatform.ObjectModel.dll",
+      "sha256": "f6d6bc01a85fd68a0599533fcc0de7357922051bad90012b8ad15de31a4ef5e9",
+      "bytes": 335392
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/bin/Release/net10.0/Newtonsoft.Json.dll",
+      "sha256": "22c649f75fce5be7c7ccda8880473b634ef69ecf33f5d1ab8ad892caf47d5a07",
+      "bytes": 712464
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/bin/Release/net10.0/Npgsql.dll",
+      "sha256": "e2bcafe1660fe4543fe9dfcabed972ec8d32259e5ea8009462ce1de23c7034c2",
+      "bytes": 1478656
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/bin/Release/net10.0/Otp.NET.dll",
+      "sha256": "5c211b2d746267e7830445d2243e7a71c29fd47f9eb3591cf53a5ecb63aa3745",
+      "bytes": 17920
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/bin/Release/net10.0/RackClick.Domain.deps.json",
+      "sha256": "308dbd41a16d85f477f785a67fcf3a0fe626612920bcec4918a9677aa906c8c9",
+      "bytes": 442
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/bin/Release/net10.0/RackClick.Domain.dll",
+      "sha256": "5764510aa31d69f8f82846565b8cd535332df7004f61cb2970aa5929f01e3826",
+      "bytes": 30720
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/bin/Release/net10.0/RackClick.Domain.pdb",
+      "sha256": "4faf1622a168cec16e588bbcf575dd488ac7f185f438411b8bf087ed712bfa35",
+      "bytes": 15740
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/bin/Release/net10.0/RackClick.Quality.Tests.deps.json",
+      "sha256": "2c3bd385f48ebcfb967e6cff7294456cfa6d370768ad49aaab2627dd8a89c55a",
+      "bytes": 161821
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/bin/Release/net10.0/RackClick.Quality.Tests.dll",
+      "sha256": "7744039925458b2dd10ea8442d43e387c8f9fa4e0e12e6bd6a49754c1f2673a8",
+      "bytes": 1874432
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/bin/Release/net10.0/RackClick.Quality.Tests.pdb",
+      "sha256": "4e4d5040b0b1b28a23691140ae1236d77dcb445f66f3efa32208ca68b9431bfc",
+      "bytes": 310540
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/bin/Release/net10.0/RackClick.Quality.Tests.runtimeconfig.json",
+      "sha256": "9989aeb90eb7848fe07380e268f78d7cfdca761b6e8798431e87bceba4afc73c",
+      "bytes": 506
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/bin/Release/net10.0/RackClick.Server.deps.json",
+      "sha256": "95d3d9381f80ee24140c82d932d77b3b7de37d88bd9536505b492a625a1721ac",
+      "bytes": 1878
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/bin/Release/net10.0/RackClick.Server.dll",
+      "sha256": "768df75ea0db5afa349d4d8a4191856cd83b29a19b35ab4d1541b3b5f3f177bf",
+      "bytes": 15573504
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/bin/Release/net10.0/RackClick.Server.pdb",
+      "sha256": "8ad07b80419e6aaf7385d8b3b183ac2a50ba242905a868ef75cfe4f521dc5f52",
+      "bytes": 402972
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/bin/Release/net10.0/RackClick.Server.runtimeconfig.json",
+      "sha256": "41442586a8262bc96a1c80f82f4d9384c03bfd465d221cbf01fb3563170f9e65",
+      "bytes": 491
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/bin/Release/net10.0/Renci.SshNet.dll",
+      "sha256": "1eea433e249e328d60512b72a134961074e059c22cfdf5427d03a893ca46ff1e",
+      "bytes": 544256
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/bin/Release/net10.0/Testcontainers.dll",
+      "sha256": "794d76faa2e8f4a636f905ae7066091f3fcd9dba6c0ca0a3905a6524687039d7",
+      "bytes": 500224
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/bin/Release/net10.0/Testcontainers.PostgreSql.dll",
+      "sha256": "fe0e30046dafd97b923785aa50420b96dbd357a06e9cbc3a495de68dcdee9457",
+      "bytes": 28160
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/bin/Release/net10.0/testhost.dll",
+      "sha256": "f9f95f20f7a99215b50cfd511085b31549b26f87afaeb02c0a3c21f6875817e8",
+      "bytes": 49696
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/bin/Release/net10.0/xunit.abstractions.dll",
+      "sha256": "3166dc70323fb30ccf1cedb0fe86f2ad122c46d254542342d90386efc4c9285c",
+      "bytes": 21928
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/bin/Release/net10.0/xunit.runner.visualstudio.testadapter.dll",
+      "sha256": "384aba4bad96399a7fd2205a5a3517b643a16f4d7e843bd0b92e1e42f81fce2a",
+      "bytes": 1253376
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/bin/Release/net10.0/xunit.v3.assert.dll",
+      "sha256": "483aec8a5b7faea0a92d0ae4f11a3479045f8f5e3f551dfc4dac6bedeaafa9ce",
+      "bytes": 214792
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/bin/Release/net10.0/xunit.v3.common.dll",
+      "sha256": "e4175bc165d01b9828acdc996776370adf4f8d0a5865e75ec9ded17fb70258a9",
+      "bytes": 191752
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/bin/Release/net10.0/xunit.v3.core.dll",
+      "sha256": "b3641e9e80cd8175e2d9995d6fa9750b8fb31740c87ba121e56cfe515f7f06cc",
+      "bytes": 498440
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/bin/Release/net10.0/xunit.v3.mtp-v1.dll",
+      "sha256": "69903f4e48e5794350154d97bc911909974469780cd1931e23da3af419a1f2e7",
+      "bytes": 123144
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/bin/Release/net10.0/xunit.v3.runner.common.dll",
+      "sha256": "8d9b157ebd8d9240d292ed922f5f26ba4011de5fd07812ceaac7baccfc5e6bc4",
+      "bytes": 978696
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/bin/Release/net10.0/xunit.v3.runner.inproc.console.dll",
+      "sha256": "360ef1613c7d4148a715b8495d9f7ad95e4126f75ed86dda6cf81139c28b1431",
+      "bytes": 75528
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/bin/Release/net10.0/xunit.v3.runner.utility.netcore.dll",
+      "sha256": "abce062185b0d72b665aae07d76c681aff1cd794525a34cfa1b3b0137af76aff",
+      "bytes": 174856
+    }
+  ],
+  "applicationManifestSha256": "3ef5e4e923395fe0533bd0e40430ed78516984e453fdd3905e829988ad4b2e37",
+  "candidateDescriptorSha256": "994c68dcc1c870e05893b3e5d9d19e8f7275657c9800e360750d6c2a52853d18",
+  "candidateSumsSha256": "67c435dda14db753e2b4670c30b10ac8b76d279ba2d5a5af4d3942d31edca228",
+  "candidateFilesUnchanged": 2021,
+  "sharedApplicationAssemblies": [
+    {
+      "file": "RackClick.Server.dll",
+      "sha256": "768df75ea0db5afa349d4d8a4191856cd83b29a19b35ab4d1541b3b5f3f177bf"
+    },
+    {
+      "file": "RackClick.Domain.dll",
+      "sha256": "5764510aa31d69f8f82846565b8cd535332df7004f61cb2970aa5929f01e3826"
+    },
+    {
+      "file": "Npgsql.dll",
+      "sha256": "e2bcafe1660fe4543fe9dfcabed972ec8d32259e5ea8009462ce1de23c7034c2"
+    },
+    {
+      "file": "Otp.NET.dll",
+      "sha256": "5c211b2d746267e7830445d2243e7a71c29fd47f9eb3591cf53a5ecb63aa3745"
+    }
+  ],
+  "sqlFiles": 48,
+  "sqlIdentical": true,
+  "newQualitySha256": "a5458f81e343c90efa5c47276d291974b5b1a6d536dc41a681a864af121872fc",
+  "originalQualitySha256": "7744039925458b2dd10ea8442d43e387c8f9fa4e0e12e6bd6a49754c1f2673a8",
+  "preservedCandidate20Archives": [
+    {
+      "path": ".local/admin-data-package20/build01/RackClick-Bundle-48-20.zip",
+      "bytes": 120035617,
+      "sha256": "c69a82210a4f221058c088d01e5b70a13c4ec1855386692c44774cc6ee28efea"
+    },
+    {
+      "path": ".local/admin-data-package20/build01/RackClick-Payload-20.zip",
+      "bytes": 120237171,
+      "sha256": "df4cef5142a3eb7eac302bd3a4d058bfc2092bb258b4332280a2301253bb669a"
+    },
+    {
+      "path": ".local/admin-data-package20/build01/RackClick-Servidor-20.zip",
+      "bytes": 120265531,
+      "sha256": "532e966250a0a54e07aac8f3b2812813c7782c9e5872d6f0630b7eae66f53043"
+    },
+    {
+      "path": ".local/admin-data-package20/build01/RackClick-Core20.zip",
+      "bytes": 9630869,
+      "sha256": "b514876ed664a6a3ae7b733993e2522a70dc752651865cb7564c0a04cc5f1577"
+    },
+    {
+      "path": ".local/admin-data-package20/build01/RackClick-Windows-Online-20.zip",
+      "bytes": 11555659,
+      "sha256": "2644dc115ed03086a5a1d60b5e6418989350ebaf08942e8c07d81a5bdda813fb"
+    }
+  ],
+  "privateHelpers": [
+    {
+      "file": "prepare.py",
+      "sha256": "7e9dd7630a373ec529e73e2ef9b4d459aedda282600815c74fe492e47fd76228"
+    },
+    {
+      "file": "build_quality.py",
+      "sha256": "684b6824d50da0a310f401779e21a0cade7b4c36fb591a85e4b9866f818637d7"
+    },
+    {
+      "file": "run_pg.py",
+      "sha256": "48d19eceb14b6dd5955e987cdb5702d03482531ecba3f90f9761b9c8c882e6ca"
+    }
+  ],
+  "vmAccessed": false,
+  "productionSourceChanged": false,
+  "productionCompiled": false,
+  "newInstaller": false
+}

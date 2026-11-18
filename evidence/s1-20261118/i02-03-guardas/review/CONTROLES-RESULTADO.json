@@ -1,0 +1,102 @@
+{
+  "kind": "Independent static/documentary controls, not product tests",
+  "checks": [
+    {
+      "id": "C1-pins",
+      "status": "PASS",
+      "kind": "static_documentary",
+      "detail": {
+        "scopeFiles": 10,
+        "sourceFiles": 22,
+        "allPinsMatch": true
+      }
+    },
+    {
+      "id": "C2-exhaustiveness",
+      "status": "PASS",
+      "kind": "static_documentary",
+      "detail": {
+        "dispatchCommands": 33,
+        "catalogCommands": 33,
+        "matrixCommands": 33,
+        "variants": 8,
+        "effectProfiles": 12,
+        "commonGuards": 12,
+        "missing": []
+      }
+    },
+    {
+      "id": "C3-effects-capabilities",
+      "status": "PASS",
+      "kind": "static_documentary",
+      "detail": {
+        "allCommandEffectsIndependentlyClassified": true,
+        "profilesByCount": {
+          "entityCreate": 11,
+          "entityDelete": 6,
+          "entityUpdate": 6,
+          "linkCreate": 2,
+          "linkDelete": 1,
+          "linkReconnect": 1,
+          "linkUpdate": 1,
+          "groups": 1,
+          "deviceMove": 1,
+          "deviceOrder": 1,
+          "causalControl": 1,
+          "ports": 1
+        },
+        "permissionsByResolvedEffect": true,
+        "typedTableNamesExist": true,
+        "redoNotDispatched": true
+      }
+    },
+    {
+      "id": "C4-current-source",
+      "status": "PASS",
+      "kind": "static_documentary",
+      "detail": {
+        "existingPath": "request/customer/session; no house SHARE",
+        "proposedHouseShareNew": true,
+        "v01FullPortRow": true,
+        "v03v04FullCapturedAfter": true,
+        "v04AbsenceGlobalInTypedTables": true,
+        "v04ReservedStillRejected": true,
+        "historical20Api54NodeReadOnlyNotRerun": true,
+        "correctedMetadataBeforeEffectAuthorizationReplayBeforeEvidence": true
+      }
+    },
+    {
+      "id": "C5-transport-storage",
+      "status": "PASS",
+      "kind": "static_documentary",
+      "detail": {
+        "ownCompactUtf8Bytes": {
+          "retained3072WorstEscapedText": 162150,
+          "replace3072WorstEscapedText": 160805,
+          "ack9216": 359589
+        },
+        "groupLimit": 262144,
+        "ackLimit": 524288,
+        "partMax": 65536,
+        "actualHttpOrStreamingExecuted": false,
+        "currentBodyLimitStill16384": true
+      }
+    },
+    {
+      "id": "C6-scope-credit",
+      "status": "PASS",
+      "kind": "static_documentary",
+      "detail": {
+        "onlyProtocolReviewed": true,
+        "all20ScenariosPendingRuntime": true,
+        "ledgerAtReviewStillPending03to06": true,
+        "allSixMilestonesUnchanged": true,
+        "conditionalCreditAfterAcceptedReview": "953/28 + 5/12 = 1447/42",
+        "noGlobalProductPercentClaim": true
+      }
+    }
+  ],
+  "passed": 6,
+  "failed": 0,
+  "productTestsExecuted": 0
+}

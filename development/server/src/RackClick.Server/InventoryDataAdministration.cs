@@ -173,7 +173,11 @@ public sealed partial class InventoryStore
                 ("operation",operation),("house",actor.HouseId),("actor",actor.Id),("request",requestId),("action","inventory.data."+action),("metadata",metadata));
             await Exec(db,tx,"INSERT INTO operation(systemhaus_id,actor_id,request_id,request_hash,result_json) VALUES(@house,@actor,@request,@hash,CAST(@result AS jsonb))",ct,
                 ("house",actor.HouseId),("actor",actor.Id),("request",requestId),("hash",digest),("result",JsonSerializer.Serialize(result,Json)));
-            await DataAuthority(db,tx,actor,action,ct);await tx.CommitAsync(ct);return result;
+            if(action=="backup")
+            {await DataAuthority(db,tx,actor,action,ct);await tx.CommitAsync(ct);}
+            else
+                await ConsentIssuer.CommitRestoreAsync(token=>DataAuthority(db,tx,actor,action,token),token=>tx.CommitAsync(token),ct);
+            return result;
         }
         catch(PostgresException error) when(error.SqlState is "23503" or "23505" or "23514" or "22001" or "22003" or "22007" or "22P02")
         { throw new DomainError(409,"inventory_data_conflict"); }

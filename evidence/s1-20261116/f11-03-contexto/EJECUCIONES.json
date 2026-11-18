@@ -1,0 +1,208 @@
+{
+  "node": {
+    "mode": "node",
+    "exitCode": 0,
+    "serverSha256": "768df75ea0db5afa349d4d8a4191856cd83b29a19b35ab4d1541b3b5f3f177bf",
+    "testsSha256": "0172d4bca94402ffd58d610d386000eadd52ac30fbca39f0f2f9284a2d80910e",
+    "vmAccessed": false,
+    "files": 98,
+    "countLines": [
+      "ℹ tests 1364",
+      "ℹ pass 1364",
+      "ℹ fail 0",
+      "ℹ skipped 0"
+    ]
+  },
+  "build": {
+    "mode": "build",
+    "exitCode": 0,
+    "serverSha256": "768df75ea0db5afa349d4d8a4191856cd83b29a19b35ab4d1541b3b5f3f177bf",
+    "testsSha256": "0172d4bca94402ffd58d610d386000eadd52ac30fbca39f0f2f9284a2d80910e",
+    "vmAccessed": false,
+    "binlogs": [
+      {
+        "name": "build-20261116-093642--35964--Etpc49.binlog",
+        "sha256": "371e09bc79be1c0adac4a0375b48b86ec8f4eb0722c7222f637e0f66e02fa21b"
+      }
+    ],
+    "tail": [
+      "",
+      "Der Buildvorgang wurde erfolgreich ausgeführt.",
+      "    0 Warnung(en)",
+      "    0 Fehler",
+      "",
+      "BinaryLogger hat folgendes geschrieben: C:\\RackClick_SVR\\.local\\f1103-20261116\\build-c83d1cc4580b434682d818500235aa24\\build-20261116-093642--35964--Etpc49.binlog",
+      "",
+      "Verstrichene Zeit 00:00:10.64"
+    ]
+  },
+  "browser": {
+    "mode": "browser-regression",
+    "exitCode": 0,
+    "serverSha256": "768df75ea0db5afa349d4d8a4191856cd83b29a19b35ab4d1541b3b5f3f177bf",
+    "testsSha256": "0172d4bca94402ffd58d610d386000eadd52ac30fbca39f0f2f9284a2d80910e",
+    "vmAccessed": false,
+    "counts": {
+      "total": "3",
+      "executed": "3",
+      "passed": "3",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": [
+      {
+        "name": "RackClick.Quality.Tests.MfaBrowserGuiTests.BrowserReauthenticatesOriginalUserThroughMfaBeforeResumingOperations",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaBrowserGuiTests.BrowserEnrollsThenRequiresSecondFactorOnTheNextLogin",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaBrowserGuiTests.BrowserRecoversOriginalIntentAcrossReloadAndIndependentSessions",
+        "outcome": "Passed"
+      }
+    ],
+    "inputsMeasuredBefore": true,
+    "inputManifestSha256": "c0123cc8e7f91dcf30acb911ec4f39443b88a76b1c4049dd3b26f94bbcddf604",
+    "postgresql": "17.11",
+    "newIsolatedPg": true,
+    "ownClusterStopped": true,
+    "provider": "synthetic DI",
+    "transport": "Kestrel loopback HTTP; not Windows service/DPAPI/TLS"
+  },
+  "browserChecks": [
+    {
+      "file": "browser-auth-recovery-context-result.json",
+      "checks": 5
+    },
+    {
+      "file": "browser-mfa-reauthentication-result.json",
+      "checks": 3
+    },
+    {
+      "file": "browser-mfa-result.json",
+      "checks": 6
+    }
+  ],
+  "trxSha256": "13eb8e1e1cd96e6abdf51a62af4835db458144a05ba813717a93b36f5cc7128b",
+  "inputsBeforeExecution": [
+    {
+      "path": ".local\\f1103-20261116\\run.py",
+      "sha256": "7921dcb86921e74af11bac9598d2f8ac7e0c6c534a5e9b1e1690b9226ff53321"
+    },
+    {
+      "path": "development\\server\\src\\RackClick.Server\\bin\\Release\\net10.0\\RackClick.Server.dll",
+      "sha256": "768df75ea0db5afa349d4d8a4191856cd83b29a19b35ab4d1541b3b5f3f177bf"
+    },
+    {
+      "path": "development\\server\\tests\\RackClick.Quality.Tests\\bin\\Release\\net10.0\\RackClick.Quality.Tests.dll",
+      "sha256": "0172d4bca94402ffd58d610d386000eadd52ac30fbca39f0f2f9284a2d80910e"
+    },
+    {
+      "path": "development\\frontend\\tests\\browser-auth-recovery-context.mjs",
+      "sha256": "41c7d21bd576612bcd34994c1393022d5d9daaa1d25b9233e612f23175963ca1"
+    },
+    {
+      "path": "development\\frontend\\tests\\browser-mfa-reauthentication.mjs",
+      "sha256": "677c0f436efbf3e17301cec0cc43c45c4623c16c93a0df2712baca8ec80f44cc"
+    },
+    {
+      "path": "development\\frontend\\tests\\browser-mfa-login.mjs",
+      "sha256": "02699bd3ddf5821b873f5fbb14107c91573d1a6aa49d8371bb99f0f657e6c59d"
+    },
+    {
+      "path": "development\\server\\tests\\RackClick.Quality.Tests\\MfaBrowserGuiTests.cs",
+      "sha256": "b95e440309e0ab10ba02c908f04b186bbf10391e9bf11ff401b5320a8f7847ee"
+    },
+    {
+      "path": "development\\frontend\\src\\AdminUsers.jsx",
+      "sha256": "bb5eda04dd8d9d8086cb6d6f9b120f7da2a52e85bf530740db84425f3040ee95"
+    },
+    {
+      "path": ".local\\f1103-20261116\\frontend-corrected-02\\app.css",
+      "sha256": "259db36410d51571cc567331bad6852dbbe67871ab64273a992b8affc06c14f7"
+    },
+    {
+      "path": ".local\\f1103-20261116\\frontend-corrected-02\\app.js",
+      "sha256": "071daedebccbde39f93a65756819a894e6e4ceeeccab1e6acc391d3b512e58b7"
+    },
+    {
+      "path": ".local\\f1103-20261116\\frontend-corrected-02\\assets\\fonts\\ibm-plex-mono-latin-400-normal.woff2",
+      "sha256": "08949f728dc52d528e69b1667d15c89a5686a4ee9a296ff90983985f99c380f7"
+    },
+    {
+      "path": ".local\\f1103-20261116\\frontend-corrected-02\\assets\\fonts\\ibm-plex-mono-latin-ext-400-normal.woff2",
+      "sha256": "6bc0f226a5b7884a8170e3f62c63d7675609d4631bdc5931b5cdab81821f00eb"
+    },
+    {
+      "path": ".local\\f1103-20261116\\frontend-corrected-02\\assets\\fonts\\ibm-plex-sans-latin-400-normal.woff2",
+      "sha256": "3b646991d30055a93a4ecc499713d4347953a74a947ecab435ab72070cbdab0e"
+    },
+    {
+      "path": ".local\\f1103-20261116\\frontend-corrected-02\\assets\\fonts\\ibm-plex-sans-latin-600-normal.woff2",
+      "sha256": "8960851d691c054ed38e259bdcf1a6190d157b4203ed5bb32c632a863fb8ec2f"
+    },
+    {
+      "path": ".local\\f1103-20261116\\frontend-corrected-02\\assets\\fonts\\ibm-plex-sans-latin-ext-400-normal.woff2",
+      "sha256": "c93d2a12aaa280f68b9ab7b726ff8dfedda67c99ef9abed047c1847a1cc6d583"
+    },
+    {
+      "path": ".local\\f1103-20261116\\frontend-corrected-02\\assets\\fonts\\ibm-plex-sans-latin-ext-600-normal.woff2",
+      "sha256": "b25dfd4f979e442ae1e25cd0894463434cf01ba21ac1a35d39f4a82bd4cc060e"
+    },
+    {
+      "path": ".local\\f1103-20261116\\frontend-corrected-02\\assets\\fonts\\space-grotesk-latin-600-normal.woff2",
+      "sha256": "685bbbf69fa616df1ef81847c85fc76be097ddfb3468ff2257be54511ab3130f"
+    },
+    {
+      "path": ".local\\f1103-20261116\\frontend-corrected-02\\assets\\fonts\\space-grotesk-latin-ext-600-normal.woff2",
+      "sha256": "0bdc872e2806e0eb2ecca08221ea0b49d36efd9b9239a5744b81afbc0376e9cf"
+    },
+    {
+      "path": ".local\\f1103-20261116\\frontend-corrected-02\\index.html",
+      "sha256": "1184e66ae3ae3c780b3eb43a6b5839d010511317cb8337292c2fa8aa4e2988e6"
+    },
+    {
+      "path": ".local\\f1103-20261116\\frontend-corrected-02\\licenses\\ibm-plex-mono-LICENSE.txt",
+      "sha256": "23b0a9d0c6d3f140a0b77e483c5cfa6bba574325ef5cb189ed9f2fec4884533f"
+    },
+    {
+      "path": ".local\\f1103-20261116\\frontend-corrected-02\\licenses\\ibm-plex-sans-LICENSE.txt",
+      "sha256": "d0283623ef57e722fd0eb688a8041589670c608ab780cd3612d06ba6f153d3fd"
+    },
+    {
+      "path": ".local\\f1103-20261116\\frontend-corrected-02\\licenses\\react-dom-LICENSE.txt",
+      "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85"
+    },
+    {
+      "path": ".local\\f1103-20261116\\frontend-corrected-02\\licenses\\react-LICENSE.txt",
+      "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85"
+    },
+    {
+      "path": ".local\\f1103-20261116\\frontend-corrected-02\\licenses\\space-grotesk-LICENSE.txt",
+      "sha256": "18a4de52385f6b988782639d5d0cc1326e5a8c2de9a7f01d7b20d9aedcc60943"
+    },
+    {
+      "path": ".local\\f1103-20261116\\frontend-corrected-02\\vendor\\react-dom.production.min.js",
+      "sha256": "21758ed084cd0e37e735722ee4f3957ea960628a29dfa6c3ce1a1d47a2d6e4f7"
+    },
+    {
+      "path": ".local\\f1103-20261116\\frontend-corrected-02\\vendor\\react.production.min.js",
+      "sha256": "4b4969fa4ef3594324da2c6d78ce8766fbbc2fd121fff395aedf997db0a99a06"
+    }
+  ],
+  "nodeLogSha256": "d53726e39c5e3eb97ae6105efc467c4d409148e196f4f604df9c4cda6cd8b1b8",
+  "vmAccessed": false
+}

@@ -1,0 +1,98 @@
+{
+  "scope": "Independent inventory/provenance only; versions not installed or launched",
+  "passed": 16,
+  "failed": 0,
+  "hashes": {
+    "CANDIDATE.json": "994c68dcc1c870e05893b3e5d9d19e8f7275657c9800e360750d6c2a52853d18",
+    "SHA256SUMS.txt": "67c435dda14db753e2b4670c30b10ac8b76d279ba2d5a5af4d3942d31edca228",
+    "application/manifest.json": "3ef5e4e923395fe0533bd0e40430ed78516984e453fdd3905e829988ad4b2e37",
+    "application/server/RackClick.Server.dll": "768df75ea0db5afa349d4d8a4191856cd83b29a19b35ab4d1541b3b5f3f177bf",
+    "application/frontend/app.js": "f46d3b692a6c04a73753425ae29bf809090456992792bc39a2f0478d9181dff7",
+    "laboratory/PROVIDER-CONTRACT.json": "50707dda2f087029750cea01e3badd21fc11873dfc7c00661131ff721c5ecfe4"
+  },
+  "results": [
+    {
+      "name": "tree_no_reparse_or_case_collision",
+      "passed": true,
+      "unsafe": []
+    },
+    {
+      "name": "all_2021_payload_entries_exact",
+      "passed": true,
+      "payloadCount": 2021,
+      "totalFiles": 2023,
+      "groups": {
+        "README.txt": 1,
+        "application": 79,
+        "contracts": 5,
+        "dependencies": 1907,
+        "laboratory": 1,
+        "licenses": 2,
+        "operators": 26
+      }
+    },
+    {
+      "name": "all_2022_external_sums_exact",
+      "passed": true
+    },
+    {
+      "name": "old_bundle20_external_pin",
+      "passed": true,
+      "sha256": "c69a82210a4f221058c088d01e5b70a13c4ec1855386692c44774cc6ee28efea",
+      "sameReadLockedHandle": true
+    },
+    {
+      "name": "1909_dependencies_notices_exact_from20",
+      "passed": true,
+      "count": 1909,
+      "wrong": [],
+      "sameReadLockedHandle": true
+    },
+    {
+      "name": "26_operators_match_current_closed_set",
+      "passed": true
+    },
+    {
+      "name": "five_contracts_match_current_sources",
+      "passed": true
+    },
+    {
+      "name": "provider_contract_pinned_by_descriptor",
+      "passed": true
+    },
+    {
+      "name": "all_five_provider_sources_match_contract",
+      "passed": true
+    },
+    {
+      "name": "quality_lab_assembly_matches_external_reference",
+      "passed": true
+    },
+    {
+      "name": "synthetic_host_separated_and_no_crt",
+      "passed": true
+    },
+    {
+      "name": "selected_notices_and_pinned_licenses_present",
+      "passed": true,
+      "noticeFiles": 14,
+      "redistributionRightsAssessed": false
+    },
+    {
+      "name": "nuget_versions_match_frozen_descriptor",
+      "passed": true
+    },
+    {
+      "name": "external_assembly_descriptor_sums_and_zip_pins",
+      "passed": true
+    },
+    {
+      "name": "all2023_zip_members_exact_and_safe",
+      "passed": true
+    },
+    {
+      "name": "zip_frozen_metadata_exact",
+      "passed": true
+    }
+  ]
+}

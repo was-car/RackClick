@@ -1,0 +1,31 @@
+--- ServerApp.jsx before42
++++ ServerApp.jsx corrected42v2
+@@ -19,7 +19,7 @@
+  const dialog = useRef(null);
+  const [dialogLang, setDialogLang] = useState(lang);
+  useEffect(() => { dialog.current?.showModal(); }, []);
+- return <dialog ref={dialog} lang={dialogLang} className="ir-dialog rc-mfa-dialog" aria-labelledby={'rc-mfa-title-' + pending.challenge.generation} onCancel={event => event.preventDefault()}><div className="rc-settings"><Language lang={dialogLang} onLanguage={setDialogLang}/></div><MfaChallengeForm api={api} challenge={pending.challenge} lang={dialogLang} onComplete={onComplete} onCancel={onCancel}/></dialog>;
++ return <dialog ref={dialog} lang={dialogLang} className="ir-dialog rc-mfa-dialog" aria-labelledby={'rc-mfa-title-' + pending.challenge.generation} onCancel={event => event.preventDefault()} onClose={() => onCancel(pending)}><div className="rc-settings"><Language lang={dialogLang} onLanguage={setDialogLang}/></div><MfaChallengeForm api={api} challenge={pending.challenge} lang={dialogLang} onComplete={onComplete} onCancel={() => onCancel(pending)}/></dialog>;
+ }
+ function Language({ lang, onLanguage, disabled }) {
+  return <select aria-label={words[lang].language} disabled={disabled} value={lang} onChange={e => onLanguage(e.target.value)}><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option></select>;
+@@ -57,7 +57,7 @@
+  const context=draft.actorId+':'+draft.kind+':'+(draft.id||''),scopeRef=useRef({context,live:false});
+  if(scopeRef.current.context!==context)scopeRef.current={context,live:false};
+  const scope=scopeRef.current,sameScope=()=>scopeRef.current===scope&&scope.live,inContext=()=>sameScope()&&api.actorId===draft.actorId;
+- useEffect(() => { scope.live=true;setBusy(false);setError(null);setOperation(draft.operation||null);setUnconfirmed(!!draft.operation);setConflict(false);setReauthPassword('');dialog.current.showModal(); input.current.focus(); return () => { scope.live=false;dialog.current?.close(); }; }, [scope]);
++ useEffect(() => { scope.live=true;const element=dialog.current,opener=globalThis.document?.activeElement;setBusy(false);setError(null);setOperation(draft.operation||null);setUnconfirmed(!!draft.operation);setConflict(false);setReauthPassword('');element.showModal(); input.current.focus(); return () => { scope.live=false;element.close();if(opener?.isConnected)opener.focus(); }; }, [scope]);
+  useEffect(() => { const protect = e => { e.preventDefault(); e.returnValue = ''; }; window.addEventListener('beforeunload', protect); return () => window.removeEventListener('beforeunload', protect); }, []);
+  async function submit(event) {
+   event.preventDefault(); if (!sameScope() || busy || conflict) return;
+@@ -123,8 +123,9 @@
+   if (!pending || pending !== mfaPending) return;
+   mfaPendingRef.current = null; setMfaPending(null); pending.resolve(identity);
+  }
+- function cancelMfa() {
++ function cancelMfa(expected = mfaPendingRef.current) {
+   const pending = mfaPendingRef.current;
++  if (!pending || pending !== expected) return;
+   mfaPendingRef.current = null; setMfaPending(null); api.cancelAuthentication();
+   pending?.reject(new ApiError(401, 'mfa_cancelled')); forget(); setError(null);
+  }

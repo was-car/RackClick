@@ -23,13 +23,21 @@ export class RackClickApi {
   fetcher: typeof fetch;
   constructor(fetcher: typeof fetch = fetch) { this.fetcher = fetcher; }
   async request(path: string, init: RequestInit = {}) {
+    const generation = this.authenticationGeneration, actorId = this.actorId, csrf = this.csrf;
+    const uncertainWrite = !!init.method && init.method !== 'GET';
+    const requireContext = () => {
+      if (generation !== this.authenticationGeneration || actorId !== this.actorId || csrf !== this.csrf)
+        throw new ApiError(409, path === '/me' || path.startsWith('/auth/') ? 'authentication_changed' : 'actor_changed', uncertainWrite);
+    };
     let response: Response;
     try { response = await this.fetcher.call(globalThis, '/api/v1' + path, { ...init, credentials: 'same-origin', cache: 'no-store', redirect: 'error' }); }
-    catch { throw new ApiError(0, 'network_unconfirmed', !!init.method && init.method !== 'GET'); }
+    catch { requireContext(); throw new ApiError(0, 'network_unconfirmed', uncertainWrite); }
+    requireContext();
     if (response.status === 204) return { data: null, etag: null, status: response.status };
     let data: any;
     try { data = await response.json(); }
-    catch { throw new ApiError(response.status, 'response_invalid', response.ok || response.status >= 500); }
+    catch { requireContext(); throw new ApiError(response.status, 'response_invalid', response.ok || response.status >= 500); }
+    requireContext();
     if (!response.ok) throw new ApiError(response.status, typeof data?.error === 'string' ? data.error : 'request_failed', response.status >= 500);
     return { data, etag: response.headers.get('ETag'), status: response.status };
   }
@@ -42,7 +50,11 @@ export class RackClickApi {
     if (generation !== this.authenticationGeneration) throw new ApiError(409, 'authentication_changed');
   }
   private validateSession(data: any): Session {
-    if (!data?.user?.id || typeof data.csrf !== 'string' || !data.csrf || !Array.isArray(data.permissions?.systemhausCapabilities) || !Array.isArray(data.permissions?.customers)) throw new ApiError(200, 'response_invalid');
+    const text = (value: unknown): value is string => typeof value === 'string' && value.length > 0;
+    const capabilities = (value: unknown): value is string[] => Array.isArray(value) && value.every(item => typeof item === 'string');
+    if (!text(data?.user?.id) || !text(data.user.houseId) || !text(data.user.userName) || !text(data.csrf)
+      || !capabilities(data.permissions?.systemhausCapabilities) || !Array.isArray(data.permissions?.customers)
+      || !data.permissions.customers.every((customer: any) => text(customer?.customerId) && capabilities(customer.capabilities))) throw new ApiError(200, 'response_invalid');
     return data;
   }
   private async completeAuthentication(csrf: unknown, generation: number): Promise<Session> {
@@ -52,6 +64,8 @@ export class RackClickApi {
     const { data } = await this.request('/me');
     this.requireGeneration(generation);
     const session = this.validateSession(data);
+    // Bind /me to the session just issued, rather than a cookie replaced by another tab.
+    if (session.csrf !== csrf) throw new ApiError(200, 'response_invalid');
     this.challenge = null; this.authenticationPending = false; this.enrollmentStarted = false;
     this.csrf = session.csrf; this.actorId = session.user.id;
     return session;
@@ -132,7 +146,13 @@ export class RackClickApi {
     this.actorId = identity.user.id;
     return identity;
   }
-  async logout() { await this.request('/auth/logout', { method: 'POST', headers: { 'X-RackClick-CSRF': this.csrf } }); this.cancelAuthentication(); }
+  async logout() {
+    const generation = this.authenticationGeneration, actorId = this.actorId, csrf = this.csrf;
+    await this.request('/auth/logout', { method: 'POST', headers: { 'X-RackClick-CSRF': this.csrf } });
+    this.requireGeneration(generation);
+    if (actorId !== this.actorId || csrf !== this.csrf) throw new ApiError(409, 'authentication_changed', true);
+    this.cancelAuthentication();
+  }
   async house(): Promise<Resource> {
     const { data, etag } = await this.request('/systemhaus');
     if (!resource(data) || etag !== '"' + data.revision + '"') throw new ApiError(200, 'response_invalid');

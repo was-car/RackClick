@@ -1,0 +1,233 @@
+{
+  "scope": "Independent reviewer application probes, no build/install/DB/service/VM",
+  "passed": 16,
+  "failed": 0,
+  "results": [
+    {
+      "name": "manifest_external_pin",
+      "passed": true,
+      "actual": "3ef5e4e923395fe0533bd0e40430ed78516984e453fdd3905e829988ad4b2e37"
+    },
+    {
+      "name": "closed_profile_identity_and_lists",
+      "passed": true
+    },
+    {
+      "name": "unregistered_profile_path_rejected",
+      "passed": true,
+      "code": "profile_path_unexpected"
+    },
+    {
+      "name": "application_79_reproduced_byte_exact",
+      "passed": true,
+      "count": 79,
+      "manifestSha256": "3ef5e4e923395fe0533bd0e40430ed78516984e453fdd3905e829988ad4b2e37"
+    },
+    {
+      "name": "candidate_accepted",
+      "passed": true,
+      "exitCode": 0,
+      "expectedCode": "artifacts_verified",
+      "report": {
+        "schemaVersion": 1,
+        "valid": true,
+        "exitCode": 0,
+        "code": "artifacts_verified",
+        "manifestSha256": "3ef5e4e923395fe0533bd0e40430ed78516984e453fdd3905e829988ad4b2e37",
+        "verifiedFiles": 76,
+        "serverFiles": 58,
+        "frontendFiles": 18,
+        "scope": "Artifact integrity only; not installation, authenticity or application acceptance",
+        "schema": 48
+      },
+      "stderr": ""
+    },
+    {
+      "name": "historical20_accepted",
+      "passed": true,
+      "exitCode": 0,
+      "expectedCode": "artifacts_verified",
+      "report": {
+        "schemaVersion": 1,
+        "valid": true,
+        "exitCode": 0,
+        "code": "artifacts_verified",
+        "manifestSha256": "f7b971f31dd5f424dbce35c9c18a4c6c75c8968f31d10c5df8bbfe215e5b8a53",
+        "verifiedFiles": 76,
+        "serverFiles": 58,
+        "frontendFiles": 18,
+        "scope": "Artifact integrity only; not installation, authenticity or application acceptance",
+        "schema": 48
+      },
+      "stderr": ""
+    },
+    {
+      "name": "external_wrong_pin_rejected",
+      "passed": true,
+      "exitCode": 2,
+      "expectedCode": "manifest_untrusted",
+      "report": {
+        "schemaVersion": 1,
+        "valid": false,
+        "exitCode": 2,
+        "code": "manifest_untrusted",
+        "manifestSha256": "",
+        "verifiedFiles": 0,
+        "serverFiles": 0,
+        "frontendFiles": 0,
+        "scope": "Artifact integrity only; not installation, authenticity or application acceptance"
+      },
+      "stderr": ""
+    },
+    {
+      "name": "changed_manifest_cannot_self_authorize",
+      "passed": true,
+      "exitCode": 2,
+      "expectedCode": "manifest_distribution_unsupported",
+      "report": {
+        "schemaVersion": 1,
+        "valid": false,
+        "exitCode": 2,
+        "code": "manifest_distribution_unsupported",
+        "manifestSha256": "eebbe0e006afbcb04279238cb4981a7ab8054a566c75d125113466104932e26e",
+        "verifiedFiles": 0,
+        "serverFiles": 0,
+        "frontendFiles": 0,
+        "scope": "Artifact integrity only; not installation, authenticity or application acceptance"
+      },
+      "stderr": ""
+    },
+    {
+      "name": "crossed_profile_cannot_self_authorize",
+      "passed": true,
+      "exitCode": 2,
+      "expectedCode": "manifest_distribution_unsupported",
+      "report": {
+        "schemaVersion": 1,
+        "valid": false,
+        "exitCode": 2,
+        "code": "manifest_distribution_unsupported",
+        "manifestSha256": "7b2862775af451227e854466f69183556ef7095c8c652439c74e7e5c6257297c",
+        "verifiedFiles": 0,
+        "serverFiles": 0,
+        "frontendFiles": 0,
+        "scope": "Artifact integrity only; not installation, authenticity or application acceptance"
+      },
+      "stderr": ""
+    },
+    {
+      "name": "sql48_missing_rejected",
+      "passed": true,
+      "exitCode": 1,
+      "expectedCode": "distribution_files_missing",
+      "report": {
+        "schemaVersion": 1,
+        "valid": false,
+        "exitCode": 1,
+        "code": "distribution_files_missing",
+        "manifestSha256": "3ef5e4e923395fe0533bd0e40430ed78516984e453fdd3905e829988ad4b2e37",
+        "verifiedFiles": 0,
+        "serverFiles": 0,
+        "frontendFiles": 0,
+        "scope": "Artifact integrity only; not installation, authenticity or application acceptance"
+      },
+      "stderr": ""
+    },
+    {
+      "name": "changed_server_rejected",
+      "passed": true,
+      "exitCode": 1,
+      "expectedCode": "artifact_hash_mismatch",
+      "report": {
+        "schemaVersion": 1,
+        "valid": false,
+        "exitCode": 1,
+        "code": "artifact_hash_mismatch",
+        "manifestSha256": "3ef5e4e923395fe0533bd0e40430ed78516984e453fdd3905e829988ad4b2e37",
+        "verifiedFiles": 5,
+        "serverFiles": 0,
+        "frontendFiles": 0,
+        "scope": "Artifact integrity only; not installation, authenticity or application acceptance"
+      },
+      "stderr": ""
+    },
+    {
+      "name": "changed_frontend_rejected",
+      "passed": true,
+      "exitCode": 1,
+      "expectedCode": "artifact_hash_mismatch",
+      "report": {
+        "schemaVersion": 1,
+        "valid": false,
+        "exitCode": 1,
+        "code": "artifact_hash_mismatch",
+        "manifestSha256": "3ef5e4e923395fe0533bd0e40430ed78516984e453fdd3905e829988ad4b2e37",
+        "verifiedFiles": 59,
+        "serverFiles": 0,
+        "frontendFiles": 0,
+        "scope": "Artifact integrity only; not installation, authenticity or application acceptance"
+      },
+      "stderr": ""
+    },
+    {
+      "name": "extra_apphost_rejected",
+      "passed": true,
+      "exitCode": 1,
+      "expectedCode": "distribution_files_extra",
+      "report": {
+        "schemaVersion": 1,
+        "valid": false,
+        "exitCode": 1,
+        "code": "distribution_files_extra",
+        "manifestSha256": "3ef5e4e923395fe0533bd0e40430ed78516984e453fdd3905e829988ad4b2e37",
+        "verifiedFiles": 0,
+        "serverFiles": 0,
+        "frontendFiles": 0,
+        "scope": "Artifact integrity only; not installation, authenticity or application acceptance"
+      },
+      "stderr": ""
+    },
+    {
+      "name": "testhost_in_product_rejected",
+      "passed": true,
+      "exitCode": 1,
+      "expectedCode": "distribution_files_extra",
+      "report": {
+        "schemaVersion": 1,
+        "valid": false,
+        "exitCode": 1,
+        "code": "distribution_files_extra",
+        "manifestSha256": "3ef5e4e923395fe0533bd0e40430ed78516984e453fdd3905e829988ad4b2e37",
+        "verifiedFiles": 0,
+        "serverFiles": 0,
+        "frontendFiles": 0,
+        "scope": "Artifact integrity only; not installation, authenticity or application acceptance"
+      },
+      "stderr": ""
+    },
+    {
+      "name": "private_junction_creation",
+      "passed": true,
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "name": "reparse_child_rejected",
+      "passed": true,
+      "exitCode": 2,
+      "expectedCode": "reparse_path_rejected",
+      "report": {
+        "schemaVersion": 1,
+        "valid": false,
+        "exitCode": 2,
+        "code": "reparse_path_rejected",
+        "manifestSha256": "3ef5e4e923395fe0533bd0e40430ed78516984e453fdd3905e829988ad4b2e37",
+        "verifiedFiles": 0,
+        "serverFiles": 0,
+        "frontendFiles": 0,
+        "scope": "Artifact integrity only; not installation, authenticity or application acceptance"
+      },
+      "stderr": ""
+    }
+  ]
+}

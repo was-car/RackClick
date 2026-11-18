@@ -1,0 +1,304 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-17",
+  "checkpoint": "I-01.05",
+  "numberedStep": 49,
+  "criterion": "Congelar candidata coordinada con MFA/instalación y probar API+GUI sobre sus bytes; revisión distinta.",
+  "criterionMet": true,
+  "decision": "favorable dentro del alcance técnico literal de49",
+  "independentReviewer": true,
+  "productImplementedByReviewer": false,
+  "productModifiedByReviewer": false,
+  "ledgerModified": false,
+  "creditCalculated": false,
+  "globalProductPercentage": null,
+  "pins": {
+    "candidatePayloads": 2021,
+    "applicationFilesCompared": 79,
+    "operatorSourcesCompared": 26,
+    "sourceFilesCompared": 28,
+    "historicalReferencesCompared": 9,
+    "serverSha256": "768df75ea0db5afa349d4d8a4191856cd83b29a19b35ab4d1541b3b5f3f177bf",
+    "frontendSha256": "f46d3b692a6c04a73753425ae29bf809090456992792bc39a2f0478d9181dff7",
+    "applicationManifestSha256": "3ef5e4e923395fe0533bd0e40430ed78516984e453fdd3905e829988ad4b2e37",
+    "applicationSchemaPinned": 48
+  },
+  "ownTests": {
+    "schemaVersion": 1,
+    "reviewedAt": "2026-11-17",
+    "testsRun": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "test": "__main__.IndependentGroupReview.test_independent_growth_read_edit_no_delete",
+        "status": "passed",
+        "elapsedSeconds": 10.219
+      },
+      {
+        "test": "__main__.IndependentGroupReview.test_independent_reduction_read_edit_no_delete",
+        "status": "passed",
+        "elapsedSeconds": 11.422
+      }
+    ],
+    "checks": [
+      {
+        "case": "growth",
+        "capabilities": [
+          "inventory.edit",
+          "inventory.read"
+        ],
+        "applicationDeleteCapabilityGranted": false,
+        "revokedEditStatus": 403,
+        "revokedEditPreservesRowsRevisionAuditAndOperation": true,
+        "restoredNineTablesExactly": true,
+        "restoredDeviceRowsExactly": true,
+        "replayExact": true,
+        "serverProcessRestartPersistence": true,
+        "inventoryBaselineSha256": "bf66f979ef87d4da7f90bc1efa3b4e6f85fb0394f19d7b4d7c75bbda8af8e38c",
+        "tableRowCounts": {
+          "inventory_site": 1,
+          "inventory_building": 1,
+          "inventory_room": 1,
+          "inventory_rack": 1,
+          "inventory_device": 2,
+          "inventory_port_group": 2,
+          "inventory_port": 6,
+          "inventory_connection": 1,
+          "inventory_connection_endpoint": 2
+        },
+        "runtimeNonSuperuserAndNonOwner": true,
+        "schemaMigrationCount": 48,
+        "schemaMigrationMax": 48
+      },
+      {
+        "case": "reduction",
+        "capabilities": [
+          "inventory.edit",
+          "inventory.read"
+        ],
+        "applicationDeleteCapabilityGranted": false,
+        "revokedEditStatus": 403,
+        "revokedEditPreservesRowsRevisionAuditAndOperation": true,
+        "restoredNineTablesExactly": true,
+        "restoredDeviceRowsExactly": true,
+        "replayExact": true,
+        "serverProcessRestartPersistence": true,
+        "inventoryBaselineSha256": "cc997672ebb36c821152432d03a9f26b19512b95e9af4ec699f0992d1dc7603e",
+        "tableRowCounts": {
+          "inventory_site": 1,
+          "inventory_building": 1,
+          "inventory_room": 1,
+          "inventory_rack": 1,
+          "inventory_device": 2,
+          "inventory_port_group": 3,
+          "inventory_port": 8,
+          "inventory_connection": 3,
+          "inventory_connection_endpoint": 6
+        },
+        "runtimeNonSuperuserAndNonOwner": true,
+        "schemaMigrationCount": 48,
+        "schemaMigrationMax": 48
+      }
+    ],
+    "pins": {
+      "candidatePayloads": 2021,
+      "applicationFilesCompared": 79,
+      "operatorSourcesCompared": 26,
+      "sourceFilesCompared": 28,
+      "historicalReferencesCompared": 9,
+      "serverSha256": "768df75ea0db5afa349d4d8a4191856cd83b29a19b35ab4d1541b3b5f3f177bf",
+      "frontendSha256": "f46d3b692a6c04a73753425ae29bf809090456992792bc39a2f0478d9181dff7",
+      "applicationManifestSha256": "3ef5e4e923395fe0533bd0e40430ed78516984e453fdd3905e829988ad4b2e37",
+      "applicationSchemaPinned": 48
+    },
+    "reviewedInputHashCount": 2174,
+    "reviewedInputsUnchanged": true,
+    "postgresql": "17.11",
+    "ownClusterStopped": true,
+    "ownAppProcessesStopped": true,
+    "transport": "Kestrel loopback HTTP Development",
+    "mfaProviderEnabled": false,
+    "buildPerformed": false,
+    "productModified": false,
+    "installationPerformed": false,
+    "nativeMfaOrTlsRerun": false,
+    "guiRerun": false,
+    "dAccessed": false,
+    "vmAccessed": false,
+    "elapsedSeconds": 32.562
+  },
+  "reportedExecutionsReviewed": {
+    "apiCases": 20,
+    "nodeCases": 54,
+    "edgeScenarios": 1,
+    "edgeBlocks": 4,
+    "edgeSeconds": 22.92,
+    "owner": "coordinador; anteriores a esta revisión",
+    "reviewerProductReruns": 2,
+    "apiGuiBytesMatchCandidate": true,
+    "publicPrivateCorrelation": true
+  },
+  "coordination": {
+    "frozenSelection": "F12-48-01",
+    "candidateFiles": 2023,
+    "payloadFiles": 2021,
+    "extraOrMissingFiles": 0,
+    "operatorsMatchCurrentSources": 26,
+    "applicationFilesExact": 79,
+    "sameApplicationMfaAndNative46": true,
+    "stageRuntime44Reused": true,
+    "originalEvidenceRetained": true,
+    "historicalReferencesHashChecked": 9,
+    "scope": "Selección y cadena operativa identificadas; no una nueva instalación ni aceptación."
+  },
+  "findings": [
+    {
+      "id": "R49-O1",
+      "severity": "media",
+      "blocking": false,
+      "kind": "observación operativa heredada46",
+      "description": "Conservados arnés exit1/hijo failed/flags globales de raíces false; raíz adicional no atribuida. No se consultó el estado actual de certificados."
+    },
+    {
+      "id": "R49-O2",
+      "severity": "informativa",
+      "blocking": false,
+      "kind": "límite de pruebas",
+      "description": "Grupos nuevos con proveedor MFA desactivado y HTTP Development; MFA/TLS/SCM46 reutilizados por identidad, no ejecutados de nuevo."
+    },
+    {
+      "id": "R49-O3",
+      "severity": "informativa",
+      "blocking": false,
+      "kind": "trazabilidad47",
+      "description": "Escáner47 conserva297 coincidencias clasificadas; no scanner0 ni nuevo escaneo."
+    }
+  ],
+  "productBlockingFindings": [],
+  "notExecuted": [
+    "Edge propio",
+    "Node propio",
+    "MFA/TLS nuevo",
+    "build",
+    "instalaciónNew/Restore",
+    "servicio/SCM",
+    "reinicioWindows",
+    "backup/restore",
+    "D/VM",
+    "scanner47"
+  ],
+  "limits": [
+    "Dos casos propios y revisión focal, no auditoría universal.",
+    "Runtime del helper genérico; no se repiten las denegacionesSQL del generador productivo47.",
+    "644/656 fuentes y122 evidencias son el contraste declarado por el coordinador; revisión propia2174entradas incluye28fuentes y9referencias.",
+    "No disponibilidadQA, resultados personales, adopción o cierreI-01.06/.07."
+  ],
+  "reviewedInputHashCount": 2174,
+  "finalInputsUnchanged": true,
+  "ownArtifacts": [
+    {
+      "path": "review_controls.py",
+      "sha256": "e10093db1fdeacb4055a95defac1d3dd68532f47ada5998258256615a441eae6"
+    },
+    {
+      "path": "RESULTADO-PROPIO.json",
+      "sha256": "e86d7296e85da06b4ceb9c78e95cbf113590a80342783c92be65027bda50987f"
+    },
+    {
+      "path": "execution.private.log",
+      "sha256": "93e7afe0d72adeb83a9508e34aed92eb34b62a5eb02479e4471e625accc196c9"
+    },
+    {
+      "path": "provenance_checks.py",
+      "sha256": "cfeb91bb4d1b371f14ffff3df2cd2a12d2ba3aeda5828819c0bc7a2469499ce2"
+    },
+    {
+      "path": "PROVENIENCIA.json",
+      "sha256": "8383a6fbf63e8a4ebfab6a3b896691a4a2d4cecb5942b3ee63e4f9ab80f80304"
+    },
+    {
+      "path": "before-hashes.private.json",
+      "sha256": "045595beed44203229422d88ba4d8f6dfd0c93911a4cce40c27c3631b44b06ca"
+    }
+  ],
+  "evidenceRecords": [
+    {
+      "path": "evidence/s1-20261117/i01-05-candidata/API-RESULTADO.json",
+      "sha256": "e0cd0e805c94333f6b4f22b22f867495896cc017f9fe86ad6a86b93a88dd974b"
+    },
+    {
+      "path": "evidence/s1-20261117/i01-05-candidata/CANDIDATA.json",
+      "sha256": "9c346f48668d559de0d4ff732edf340794ec04ba72bb57749a541b1cb5e47e51"
+    },
+    {
+      "path": "evidence/s1-20261117/i01-05-candidata/COORDINACION.json",
+      "sha256": "a328f1bc73c85db4776b1f85b1f3183b290e45e1acab99d7011afae0a2fd22ee"
+    },
+    {
+      "path": "evidence/s1-20261117/i01-05-candidata/FUENTES.json",
+      "sha256": "7bfb351df34a09099cab3560b1567c3f0dfa3927c88d21020c8c741ccaf4718d"
+    },
+    {
+      "path": "evidence/s1-20261117/i01-05-candidata/GUI-RESULTADO.json",
+      "sha256": "ad9d1a06a8ec9c35e0f0a7b602a9b28a5110adf8f6066148b46f7215dc57048a"
+    },
+    {
+      "path": "evidence/s1-20261117/i01-05-candidata/INTEGRIDAD.json",
+      "sha256": "4010cf454511c785afbcd55ada4ee24aac756bf9837ea9dbc475739763c706cb"
+    },
+    {
+      "path": "evidence/s1-20261117/i01-05-candidata/INVESTIGACION.md",
+      "sha256": "bd7c4da2c244e4c18d80ec757a82966c1f90172687bc5018ecd0b34cf1052459"
+    },
+    {
+      "path": "evidence/s1-20261117/i01-05-candidata/MATRIZ.md",
+      "sha256": "7277550067c4b4d6709574e646eeb3694f7a7a0e62ec81165eb01e95dd240cb5"
+    },
+    {
+      "path": "evidence/s1-20261117/i01-05-candidata/NODE-RESULTADO.json",
+      "sha256": "2b64103a2ff6bbdcb70bb53a04545a961b07dce5f51cf9cda422e708ddbe8c22"
+    },
+    {
+      "path": "evidence/s1-20261117/i01-05-candidata/RESULTADOS.md",
+      "sha256": "8b29eecdd85670edb4ec01ee425a19abbe9deff6ddbb27f54b0ca9ebe0f3090b"
+    }
+  ],
+  "provenance": {
+    "schemaVersion": 1,
+    "candidateActualFiles": 2023,
+    "candidateExpectedFiles": 2023,
+    "candidateExtraOrMissingFiles": 0,
+    "candidateSumsMatchFrozenRecord": true,
+    "reportedRunsChecked": [
+      {
+        "mode": "api",
+        "publicRecordMatchesPrivateExecution": true,
+        "ownProductRerun": false
+      },
+      {
+        "mode": "gui",
+        "publicRecordMatchesPrivateExecution": true,
+        "ownProductRerun": false
+      },
+      {
+        "mode": "node",
+        "publicRecordMatchesPrivateExecution": true,
+        "ownProductRerun": false
+      }
+    ],
+    "privateEvidenceHashes": {
+      "api-raw-log": "b5d97924489f33455761f300115b693257f7cbdb7a5d9afd353fdf69a8da5b99",
+      "api-sanitized": "18683361ff1ef39dc143196b2af92dc47a2fb3cf406568e76d476b9646260d05",
+      "gui-result": "9fe54a4de2d99d93342fad03e0f04cc932453ad1994e9585e15b359eec06ed5c",
+      "gui-browser": "ee01c8f4a51327ce451fa08d3ec6e683fb276348da330b44647978f78f1e8ce9",
+      "gui-raw-log": "ee01c8f4a51327ce451fa08d3ec6e683fb276348da330b44647978f78f1e8ce9",
+      "gui-sanitized": "ad9d1a06a8ec9c35e0f0a7b602a9b28a5110adf8f6066148b46f7215dc57048a",
+      "node-raw-log": "d0d4e47066d623e988c3159dd097f4e815c8163d9e04e5b8f4e7760d53b3aad4",
+      "node-sanitized": "2b64103a2ff6bbdcb70bb53a04545a961b07dce5f51cf9cda422e708ddbe8c22"
+    },
+    "note": "Read-only correlation of existing executions; these are not independent reruns."
+  },
+  "dictamenSha256": "d04c4fdbd9d590812790205e759f472211f71cd6a9ad4f857566e0853445fba7"
+}

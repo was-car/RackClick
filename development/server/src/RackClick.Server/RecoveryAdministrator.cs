@@ -131,6 +131,11 @@ public static class RecoveryAdministrator
             if (version != RequiredSchemaVersion) throw new DomainError(409, "recovery_schema_required");
         }
         await SchemaMigrations.Apply(db, tx, ct);
+        // Schema49 restores preserve immutable capture xids/origins and all
+        // historical consent/use rows. Validate with owner authority before the
+        // first recovery mutation; never regenerate evidence or renew its TTL.
+        if (RequiredSchemaVersion >= 49)
+            await CompensationSchemaAdministration.ValidateRestoreAsync(db, tx, ct);
 
         Guid houseId;
         long beforeRevision;

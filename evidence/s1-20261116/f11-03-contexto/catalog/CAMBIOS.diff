@@ -1,0 +1,304 @@
+diff --git a/development/frontend/src/InventoryCatalogFavorites.jsx b/development/frontend/src/InventoryCatalogFavorites.jsx
+index 302954b..6769fe3 100644
+--- a/development/frontend/src/InventoryCatalogFavorites.jsx
++++ b/development/frontend/src/InventoryCatalogFavorites.jsx
+@@ -8,8 +8,8 @@ import {IRIcon} from '../generated/rc9.jsx';
+ const {useEffect,useState,useRef}=React;
+ export function useCatalogFavorites({api,actorId,customerId,userName,lang}){
+  const [data,setData]=useState(null),[pending,setPending]=useState(null),[ready,setReady]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(null),[notice,setNotice]=useState('');
+- const context=actorId+':'+customerId,scope=useRef({context,generation:0}),mounted=useRef(false),inFlight=useRef(null);
+- if(scope.current.context!==context)scope.current={context,generation:scope.current.generation+1};
++ const context=actorId+':'+customerId,scope=useRef({api,context,generation:0}),mounted=useRef(false),inFlight=useRef(null);
++ if(scope.current.api!==api||scope.current.context!==context)scope.current={api,context,generation:scope.current.generation+1};
+  const generation=scope.current.generation;
+  const sameScope=()=>mounted.current&&scope.current.context===context&&scope.current.generation===generation;
+  const current=()=>sameScope()&&api.actorId===actorId;
+@@ -19,17 +19,17 @@ export function useCatalogFavorites({api,actorId,customerId,userName,lang}){
+   return()=>{active=false;mounted.current=false;controller.abort()};
+  },[api,actorId,customerId]);
+  async function task(action,reauthenticate=false){if(inFlight.current||!sameScope()||(!reauthenticate&&api.actorId!==actorId))return;const job={context,generation};inFlight.current=job;setBusy(true);setError(null);setNotice('');try{await action()}catch(e){if(sameScope())setError(e)}finally{if(inFlight.current===job){inFlight.current=null;if(sameScope())setBusy(false)}}}
+- async function finish(d,committed){
++ async function finish(d,committed){if(!current())return;
+   if(current())setNotice(committed?'saved':'cancelled');
+   // The receipt is authoritative for the request; only a fresh GET supplies the complete set.
+   try{await read()}catch{throw new ApiError(0,'favorites_refresh_failed')}
+-  await favoriteJournal('remove',actorId,d);if(current())setPending(null);
++  if(!current())return;await favoriteJournal('remove',actorId,d);if(current())setPending(null);
+  }
+  async function toggle(presetKey){await task(async()=>{
+   if(!ready||pending||!data||data.ownerId!==actorId||data.customerId!==customerId)throw new ApiError(409,'favorites_not_ready');
+-  const d=prepareFavorite(actorId,data,presetKey,!data.presetKeys.includes(presetKey));await favoriteJournal('write',actorId,d);if(current())setPending(d);
++  const d=prepareFavorite(actorId,data,presetKey,!data.presetKeys.includes(presetKey));await favoriteJournal('write',actorId,d);if(!current())return;if(current())setPending(d);
+   try{await setCatalogFavorite(api,customerId,d)}catch(e){
+-   if(e.status===412&&!e.uncertain){await favoriteJournal('remove',actorId,d);if(current())setPending(null);await read();if(current())setNotice('conflict');return}throw e;
++   if(current()&&e.status===412&&!e.uncertain){await favoriteJournal('remove',actorId,d);if(current())setPending(null);await read();if(current())setNotice('conflict');return}throw e;
+   }
+   await finish(d,true);
+  })}
+@@ -40,7 +40,7 @@ export function useCatalogFavorites({api,actorId,customerId,userName,lang}){
+   if(result.state==='notRecorded'){if(current())setNotice('notRecorded');return}
+   await finish(d,result.state==='committed');
+  })}
+- async function authenticate(password){await task(async()=>{const identity=await api.login(userName,password);if(identity.user.id!==actorId){try{await api.logout()}catch{}api.csrf='';api.actorId='';throw new ApiError(409,'actor_changed')}if(current()){setError(null);const d=await favoriteJournal('read',actorId);setPending(d);await read();if(current())setReady(true)}},true)}
++ async function authenticate(password){await task(async()=>{const identity=await api.login(userName,password);if(!sameScope())return;if(identity.user.id!==actorId){const logoutActor=api.actorId,logoutCsrf=api.csrf;try{await api.logout()}catch{}if(!sameScope()||!(api.actorId===logoutActor&&api.csrf===logoutCsrf||!api.actorId&&!api.csrf))return;api.csrf='';api.actorId='';throw new ApiError(409,'actor_changed')}if(current()){setError(null);const d=await favoriteJournal('read',actorId);if(!current())return;setPending(d);await read();if(current())setReady(true)}},true)}
+  return {data:api.actorId===actorId&&data?.ownerId===actorId&&data.customerId===customerId?data:null,pending,ready:ready&&api.actorId===actorId,busy,error,notice,toggle,recover,authenticate,reload:()=>task(async()=>{const d=await favoriteJournal('read',actorId);if(current())setPending(d);await read();if(current())setReady(true)}),lang};
+ }
+ export function InventoryCatalogFavorites({state,selected,onlyFavorites,onOnlyFavorites,disabled,lang}){
+diff --git a/development/frontend/src/InventoryPrivateTemplateEditor.jsx b/development/frontend/src/InventoryPrivateTemplateEditor.jsx
+index 28080d1..894c222 100644
+--- a/development/frontend/src/InventoryPrivateTemplateEditor.jsx
++++ b/development/frontend/src/InventoryPrivateTemplateEditor.jsx
+@@ -13,8 +13,8 @@ import {PT} from '../generated/rc9.jsx';
+ const {useState,useRef,useEffect}=React;
+ export function useConfigurationRequests({api,actorId,customerId,userName,onPendingChange,onSaved}){
+  const [pending,setPending]=useState(null),[ready,setReady]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(null),[notice,setNotice]=useState(''),[data,setData]=useState(null),[memory,setMemory]=useState(null);
+- const context=actorId+':'+customerId,scope=useRef({context,generation:0}),mounted=useRef(false),job=useRef(null),memoryRef=useRef(null);
+- if(scope.current.context!==context)scope.current={context,generation:scope.current.generation+1};const generation=scope.current.generation;
++ const context=actorId+':'+customerId,scope=useRef({api,context,generation:0}),mounted=useRef(false),job=useRef(null),memoryRef=useRef(null);
++ if(scope.current.api!==api||scope.current.context!==context)scope.current={api,context,generation:scope.current.generation+1};const generation=scope.current.generation;
+  const same=()=>mounted.current&&scope.current.context===context&&scope.current.generation===generation,current=()=>same()&&api.actorId===actorId;
+  function keep(value){setPending(value);onPendingChange?.(value)}
+  async function read(signal){const value=await readPrivateTemplates(api,customerId,actorId,signal);if(current())setData(value);return value}
+@@ -23,7 +23,7 @@ export function useConfigurationRequests({api,actorId,customerId,userName,onPend
+  async function finish(d,committed,signal){if(!current())return;if(current())setNotice(committed?'saved':'cancelled');try{await read(signal);await onSaved?.()}catch{throw new ApiError(0,'templates_refresh_failed')}if(!current())return;await configurationJournal('remove',actorId,d);if(current()){keep(null);memoryRef.current=null;setMemory(null)}}
+  async function save(name,definition){return task(async signal=>{if(!ready||pending||!data)throw new ApiError(409,'templates_not_ready');const m=await prepareConfiguration(actorId,data,name,definition);if(!current()||signal.aborted)throw new ApiError(409,'actor_changed');await configurationJournal('write',actorId,m.draft);if(!current()||signal.aborted)return;memoryRef.current=m;setMemory(m);keep(m.draft);await createConfiguration(api,m,signal);await finish(m.draft,true,signal);return true})}
+  async function recover(action){return task(async signal=>{const d=pending;if(!d||d.customerId!==customerId)return;if(action==='retry'){const m=memoryRef.current;if(!m||m.draft.requestId!==d.requestId)throw new ApiError(409,'configuration_body_unavailable');await createConfiguration(api,m,signal);await finish(d,true,signal);return}const result=action==='cancel'?await cancelConfiguration(api,d,signal):await configurationStatus(api,d,signal);if(result.state==='notRecorded'){if(current())setNotice('notRecorded');return}await finish(d,result.state==='committed',signal)})}
+- async function authenticate(password){return task(async signal=>{const value=await api.login(userName,password);if(value.user.id!==actorId){try{await api.logout()}catch{}api.csrf='';api.actorId='';throw new ApiError(409,'actor_changed')}if(!same()||signal.aborted)return;const p=await configurationJournal('read',actorId);if(current()){keep(p);await read(signal);if(current())setReady(true)}},true)}
++ async function authenticate(password){return task(async signal=>{const value=await api.login(userName,password);if(!same()||signal.aborted)return;if(value.user.id!==actorId){const logoutActor=api.actorId,logoutCsrf=api.csrf;try{await api.logout()}catch{}if(!same()||signal.aborted||!(api.actorId===logoutActor&&api.csrf===logoutCsrf||!api.actorId&&!api.csrf))return;api.csrf='';api.actorId='';throw new ApiError(409,'actor_changed')}if(!same()||signal.aborted)return;const p=await configurationJournal('read',actorId);if(current()){keep(p);await read(signal);if(current())setReady(true)}},true)}
+  return {pending,ready:ready&&api.actorId===actorId,busy,error,notice,data:current()?data:null,memory:memory?.draft.requestId===pending?.requestId?memory:null,save,recover,authenticate,reload:()=>task(async signal=>{const p=await configurationJournal('read',actorId);if(current())keep(p);await read(signal);if(current())setReady(true)})};
+ }
+ export function ConfigurationRecovery({state,customerId,lang}){const t=configurationWords[lang],p=privateTemplateWords[lang],w=inventoryWords[lang],[password,setPassword]=useState('');const own=state.pending?.customerId===customerId;return <><p data-template-config-revision>{p.scope}: {state.data?.revision??'—'}</p>{state.error&&<p role="alert" data-template-config-error className="rc-error">{state.error.code==='templates_refresh_failed'?t.refreshFailed:state.error.status===412?t.conflict:inventoryError(state.error,w)}</p>}{state.notice&&<p role="status" data-template-config-notice={state.notice}>{t[state.notice]}</p>}{state.pending&&<section className="ir-warning" data-template-config-pending><p>{own?t.pending:t.otherCustomer}</p><p>{state.pending.name} · {state.pending.customerId} · {state.pending.requestId}</p>{own&&<><p>{state.memory?t.memory:t.noBody}</p><button type="button" data-template-config-query disabled={state.busy} onClick={()=>state.recover('query')}>{p.query}</button><button type="button" data-template-config-retry disabled={state.busy||!state.memory} title={state.memory?'':t.retryUnavailable} onClick={()=>state.recover('retry')}>{p.retry}</button><button type="button" data-template-config-cancel disabled={state.busy} onClick={()=>{if(window.confirm(p.cancelConfirm))state.recover('cancel')}}>{p.cancel}</button></>}</section>}{(state.error?.status===401||state.error?.code==='actor_changed')&&<label>{p.password}<input type="password" data-template-config-password autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)}/><button type="button" data-template-config-signin disabled={state.busy||!password} onClick={()=>{const secret=password;setPassword('');state.authenticate(secret)}}>{p.signIn}</button></label>}</>}
+diff --git a/development/frontend/src/InventoryPrivateTemplates.jsx b/development/frontend/src/InventoryPrivateTemplates.jsx
+index 9ae4f4d..1010f64 100644
+--- a/development/frontend/src/InventoryPrivateTemplates.jsx
++++ b/development/frontend/src/InventoryPrivateTemplates.jsx
+@@ -10,16 +10,16 @@ import {PT,irPortFace} from '../generated/rc9.jsx';
+ const {useState,useEffect,useRef}=React;
+ export function usePrivateTemplates({api,actorId,customerId,userName}){
+  const [data,setData]=useState(null),[pending,setPending]=useState(null),[ready,setReady]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(null),[notice,setNotice]=useState('');
+- const context=actorId+':'+customerId,scope=useRef({context,generation:0}),mounted=useRef(false),inFlight=useRef(null);
+- if(scope.current.context!==context)scope.current={context,generation:scope.current.generation+1};const generation=scope.current.generation;
++ const context=actorId+':'+customerId,scope=useRef({api,context,generation:0}),mounted=useRef(false),inFlight=useRef(null);
++ if(scope.current.api!==api||scope.current.context!==context)scope.current={api,context,generation:scope.current.generation+1};const generation=scope.current.generation;
+  const sameScope=()=>mounted.current&&scope.current.context===context&&scope.current.generation===generation,current=()=>sameScope()&&api.actorId===actorId;
+  async function read(){const value=await readPrivateTemplates(api,customerId,actorId);if(current())setData(value);return value}
+  useEffect(()=>{mounted.current=true;inFlight.current=null;setData(null);setPending(null);setReady(false);setBusy(false);setError(null);setNotice('');let active=true;const c=new AbortController();(async()=>{try{const d=await privateTemplateJournal('read',actorId),value=await readPrivateTemplates(api,customerId,actorId,c.signal);if(active&&current()){setPending(d);setData(value);setReady(true)}}catch(e){if(active&&sameScope())setError(e)}})();return()=>{active=false;mounted.current=false;c.abort()}},[api,actorId,customerId]);
+  async function task(action,reauth=false){if(inFlight.current||!sameScope()||(!reauth&&api.actorId!==actorId))return;const job={context,generation};inFlight.current=job;setBusy(true);setError(null);setNotice('');try{return await action()}catch(e){if(sameScope())setError(e)}finally{if(inFlight.current===job){inFlight.current=null;if(sameScope())setBusy(false)}}}
+- async function finish(d,committed){if(current())setNotice(committed?'saved':'cancelled');try{await read()}catch{throw new ApiError(0,'templates_refresh_failed')}await privateTemplateJournal('remove',actorId,d);if(current())setPending(null)}
+- async function mutate(body){return task(async()=>{if(!ready||pending||!data)throw new ApiError(409,'templates_not_ready');const d=preparePrivateTemplate(actorId,data,body);await privateTemplateJournal('write',actorId,d);if(current())setPending(d);try{await mutatePrivateTemplate(api,d)}catch(e){if(e.status===412&&!e.uncertain){await privateTemplateJournal('remove',actorId,d);if(current())setPending(null);if(e.code!=='source_revision_conflict')await read();if(current())setNotice('conflict')}throw e}await finish(d,true);return true})}
++ async function finish(d,committed){if(!current())return;if(current())setNotice(committed?'saved':'cancelled');try{await read()}catch{throw new ApiError(0,'templates_refresh_failed')}if(!current())return;await privateTemplateJournal('remove',actorId,d);if(current())setPending(null)}
++ async function mutate(body){return task(async()=>{if(!ready||pending||!data)throw new ApiError(409,'templates_not_ready');const d=preparePrivateTemplate(actorId,data,body);await privateTemplateJournal('write',actorId,d);if(!current())return;if(current())setPending(d);try{await mutatePrivateTemplate(api,d)}catch(e){if(current()&&e.status===412&&!e.uncertain){await privateTemplateJournal('remove',actorId,d);if(current())setPending(null);if(e.code!=='source_revision_conflict')await read();if(current())setNotice('conflict')}throw e}await finish(d,true);return true})}
+  async function recover(action){return task(async()=>{if(!pending)return;const d=pending;if(action==='retry'){await mutatePrivateTemplate(api,d);await finish(d,true);return}const value=action==='cancel'?await cancelPrivateTemplate(api,d):await privateTemplateStatus(api,d);if(value.state==='notRecorded'){if(current())setNotice('notRecorded');return}await finish(d,value.state==='committed')})}
+- async function authenticate(password){return task(async()=>{const value=await api.login(userName,password);if(value.user.id!==actorId){try{await api.logout()}catch{}api.csrf='';api.actorId='';throw new ApiError(409,'actor_changed')}if(current()){const d=await privateTemplateJournal('read',actorId);setPending(d);await read();if(current())setReady(true)}},true)}
++ async function authenticate(password){return task(async()=>{const value=await api.login(userName,password);if(!sameScope())return;if(value.user.id!==actorId){const logoutActor=api.actorId,logoutCsrf=api.csrf;try{await api.logout()}catch{}if(!sameScope()||!(api.actorId===logoutActor&&api.csrf===logoutCsrf||!api.actorId&&!api.csrf))return;api.csrf='';api.actorId='';throw new ApiError(409,'actor_changed')}if(current()){const d=await privateTemplateJournal('read',actorId);if(!current())return;setPending(d);await read();if(current())setReady(true)}},true)}
+  return{data:api.actorId===actorId&&data?.ownerId===actorId&&data.customerId===customerId?data:null,pending,ready:ready&&api.actorId===actorId,busy,error,notice,mutate,recover,authenticate,reload:()=>task(async()=>{const d=await privateTemplateJournal('read',actorId);if(current())setPending(d);await read();if(current())setReady(true)})};
+ }
+ export function PrivateTemplatePreview({definition,lang}){
+diff --git a/development/frontend/src/InventorySharedTemplates.jsx b/development/frontend/src/InventorySharedTemplates.jsx
+index 1053d75..2977237 100644
+--- a/development/frontend/src/InventorySharedTemplates.jsx
++++ b/development/frontend/src/InventorySharedTemplates.jsx
+@@ -9,8 +9,8 @@ import {inventoryError} from './OperationDialog.jsx';
+ const {useState,useEffect,useRef}=React;
+ export function useSharedTemplates({api,actorId,customerId,userName,onPendingChange}){
+  const [data,setData]=useState(null),[pending,setPending]=useState(null),[ready,setReady]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(null),[notice,setNotice]=useState('');
+- const context=actorId+':'+customerId,scope=useRef({context,generation:0}),mounted=useRef(false),inFlight=useRef(null);
+- if(scope.current.context!==context)scope.current={context,generation:scope.current.generation+1};const generation=scope.current.generation;
++ const context=actorId+':'+customerId,scope=useRef({api,context,generation:0}),mounted=useRef(false),inFlight=useRef(null);
++ if(scope.current.api!==api||scope.current.context!==context)scope.current={api,context,generation:scope.current.generation+1};const generation=scope.current.generation;
+  const sameScope=()=>mounted.current&&scope.current.context===context&&scope.current.generation===generation,current=()=>sameScope()&&api.actorId===actorId;
+  async function read(){const value=await readSharedTemplates(api,customerId,actorId);if(current())setData(value);return value}
+  useEffect(()=>{mounted.current=true;inFlight.current=null;setData(null);setPending(null);setReady(false);setBusy(false);setError(null);setNotice('');let active=true;const c=new AbortController();(async()=>{try{const d=await sharedTemplateJournal('read',actorId),value=await readSharedTemplates(api,customerId,actorId,c.signal);if(active&&current()){setPending(d);onPendingChange?.(d);setData(value);setReady(true)}}catch(e){if(active&&sameScope())setError(e)}})();return()=>{active=false;mounted.current=false;c.abort()}},[api,actorId,customerId]);
+@@ -18,7 +18,7 @@ export function useSharedTemplates({api,actorId,customerId,userName,onPendingCha
+  async function finish(d,committed){if(!current())return;if(current())setNotice(committed?'saved':'cancelled');try{await read()}catch{throw new ApiError(0,'templates_refresh_failed')}if(!current())return;await sharedTemplateJournal('remove',actorId,d);if(current()){setPending(null);onPendingChange?.(null)}}
+  async function mutate(body){return task(async()=>{if(!ready||pending||!data)throw new ApiError(409,'templates_not_ready');const d=prepareSharedTemplate(actorId,data,body);await sharedTemplateJournal('write',actorId,d);if(!current())return;if(current()){setPending(d);onPendingChange?.(d)}try{await mutateSharedTemplate(api,d)}catch(e){if(current()&&e.status===412&&!e.uncertain){await sharedTemplateJournal('remove',actorId,d);if(current()){setPending(null);onPendingChange?.(null)};if(e.code!=='source_revision_conflict')await read();if(current())setNotice('conflict')}throw e}await finish(d,true);return true})}
+  async function recover(action){return task(async()=>{if(!pending)return;const d=pending;if(action==='retry'){await mutateSharedTemplate(api,d);await finish(d,true);return}const value=action==='cancel'?await cancelSharedTemplate(api,d):await sharedTemplateStatus(api,d);if(value.state==='notRecorded'){if(current())setNotice('notRecorded');return}await finish(d,value.state==='committed')})}
+- async function authenticate(password){return task(async()=>{const value=await api.login(userName,password);if(value.user.id!==actorId){try{await api.logout()}catch{}api.csrf='';api.actorId='';throw new ApiError(409,'actor_changed')}if(current()){const d=await sharedTemplateJournal('read',actorId);setPending(d);await read();if(current())setReady(true)}},true)}
++ async function authenticate(password){return task(async()=>{const value=await api.login(userName,password);if(!sameScope())return;if(value.user.id!==actorId){const logoutActor=api.actorId,logoutCsrf=api.csrf;try{await api.logout()}catch{}if(!sameScope()||!(api.actorId===logoutActor&&api.csrf===logoutCsrf||!api.actorId&&!api.csrf))return;api.csrf='';api.actorId='';throw new ApiError(409,'actor_changed')}if(current()){const d=await sharedTemplateJournal('read',actorId);if(!current())return;setPending(d);await read();if(current())setReady(true)}},true)}
+  return{data:api.actorId===actorId&&data?.customerId===customerId?data:null,pending,ready:ready&&api.actorId===actorId,busy,error,notice,mutate,recover,authenticate,reload:()=>task(async()=>{const d=await sharedTemplateJournal('read',actorId);if(current()){setPending(d);onPendingChange?.(d)}await read();if(current())setReady(true)})};
+ }
+ export function InventorySharedTemplates({api,session,project,lang,onClose,onCreate,onPendingChange}){
+diff --git a/development/frontend/tests/private-template-rename.test.mjs b/development/frontend/tests/private-template-rename.test.mjs
+index 443d940..6f1a27f 100644
+--- a/development/frontend/tests/private-template-rename.test.mjs
++++ b/development/frontend/tests/private-template-rename.test.mjs
+@@ -38,6 +38,6 @@ test('rename hook never commits an A→B→A stale response or unlocks the curre
+  const a={actorId:actor},props={api:a,actorId:actor,customerId:customer,userName:'synthetic'},render=p=>{cursor=0;const result=hook(p);while(effects.length)effects.shift()();return result},flush=async()=>{for(let i=0;i<12;i++)await Promise.resolve()};
+  render(props);await flush();reads[0].resolve(list());await flush();const old=render(props).mutate(body('Old intention'));await flush();assert.equal(mutations.length,1);
+  render({...props,customerId:other});await flush();reads[1].resolve({...list(9),customerId:other});await flush();render(props);await flush();reads[2].resolve(list(10));await flush();const current=render(props).mutate(body('Current intention'));await flush();assert.equal(mutations.length,2);assert.equal(render(props).busy,true);
+- mutations[0].resolve(receipt(mutations[0].d));await flush();reads[3].resolve(list(8));await old;await flush();assert.equal(render(props).data.revision,10);assert.equal(render(props).busy,true);assert.equal(JSON.parse(render(props).pending.body).name,'Current intention');
+- mutations[1].resolve(receipt(mutations[1].d));await flush();reads[4].resolve(list(11));await current;await flush();assert.equal(render(props).busy,false);assert.equal(render(props).data.revision,11);assert.equal(render(props).pending,null);assert.equal(writes.length,2);
++ mutations[0].resolve(receipt(mutations[0].d));await old;await flush();assert.equal(reads.length,3);assert.equal(render(props).data.revision,10);assert.equal(render(props).busy,true);assert.equal(JSON.parse(render(props).pending.body).name,'Current intention');
++ mutations[1].resolve(receipt(mutations[1].d));await flush();reads[3].resolve(list(11));await current;await flush();assert.equal(render(props).busy,false);assert.equal(render(props).data.revision,11);assert.equal(render(props).pending,null);assert.equal(writes.length,2);
+ });
+--- /dev/null
++++ b/development/frontend/tests/catalog-journal-lifecycle.test.mjs
+@@ -0,0 +1,168 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {readFile} from 'node:fs/promises';
++import {RackClickApi,ApiError} from '../src/api.ts';
++import {rc9CatalogVersion as catalogVersion,rc9CatalogSha256 as catalogSha256} from '../src/inventory-catalog.ts';
++import {readCatalogFavorites,prepareFavorite,setCatalogFavorite,catalogFavoriteStatus,cancelCatalogFavorite} from '../src/catalog-favorites.ts';
++import {readPrivateTemplates,preparePrivateTemplate,mutatePrivateTemplate,privateTemplateStatus,cancelPrivateTemplate} from '../src/private-templates.ts';
++import {readSharedTemplates,prepareSharedTemplate,mutateSharedTemplate,sharedTemplateStatus,cancelSharedTemplate} from '../src/shared-templates.ts';
++import {prepareConfiguration,createConfiguration,configurationStatus,cancelConfiguration} from '../src/private-template-configurations.ts';
++
++// Actual hook source and adapters execute. React slots/effect cleanup, the durable
++// journal boundary and login completion are controlled seams, as in the existing
++// catalog tests. This does not mount React, exercise IndexedDB, or run MFA/HTTP.
++// Removing a post-await scope guard must permit a stale POST, session cleanup,
++// setter or callback and fail these behavioral assertions.
++const id=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');
++const actor=id(1),customer=id(2),otherCustomer=id(3),otherActor=id(4);
++const definition={kind:'rackEquipment',sizeU:1,poeBudget:null,icon:'▦',color:'#123456',visualFamily:'panel',portGroups:[]};
++const deferred=()=>{let resolve;const promise=new Promise(r=>{resolve=r});return {promise,resolve}};
++const flush=async()=>{for(let i=0;i<24;i++)await Promise.resolve()};
++async function until(predicate){const deadline=Date.now()+3000;while(!predicate()&&Date.now()<deadline)await new Promise(resolve=>setTimeout(resolve,1));assert.ok(predicate(),'Expected controlled async boundary was not reached')}
++const families=[
++ {name:'favorites',file:'InventoryCatalogFavorites.jsx',hook:'useCatalogFavorites',end:'InventoryCatalogFavorites',journal:'favoriteJournal',
++  list:c=>({kind:'catalogFavorites',customerId:c,ownerId:actor,revision:7,catalogVersion,catalogSha256,presetKeys:[]}),etag:'favorites',start:s=>s.toggle('pdu')},
++ {name:'private',file:'InventoryPrivateTemplates.jsx',hook:'usePrivateTemplates',end:'PrivateTemplatePreview',journal:'privateTemplateJournal',
++  list:c=>({kind:'privateTemplates',customerId:c,ownerId:actor,revision:7,templates:[]}),etag:'templates',start:s=>s.mutate({type:'capture',deviceId:id(5),name:'Original Ω',sourceRevision:11})},
++ {name:'shared',file:'InventorySharedTemplates.jsx',hook:'useSharedTemplates',end:'InventorySharedTemplates',journal:'sharedTemplateJournal',
++  list:c=>({kind:'sharedTemplates',customerId:c,revision:7,templates:[]}),etag:'shared-templates',start:s=>s.mutate({type:'publish',privateTemplateId:id(5),name:'Original Ω',definitionVersion:1,definitionSha256:'a'.repeat(64)})},
++ {name:'configuration',file:'InventoryPrivateTemplateEditor.jsx',hook:'useConfigurationRequests',end:'ConfigurationRecovery',journal:'configurationJournal',
++  list:c=>({kind:'privateTemplates',customerId:c,ownerId:actor,revision:7,templates:[]}),etag:'templates',start:s=>s.save('Original Ω',definition)},
++];
++
++async function harness(family){
++ const source=await readFile(new URL('../src/'+family.file,import.meta.url),'utf8');
++ const body=source.slice(source.indexOf('export function '+family.hook+'('),source.indexOf('\nexport function '+family.end+'(')).replace('export function','function');
++ const slots=[],effects=[],stateWrites=[],notifications=[],saved=[],requests=[],journalCalls=[],records=new Map();
++ const write=deferred(),login=deferred();let cursor=0,readGate=null,blockRead=false,postGate=null,logoutGate=null,nextGetGate=null;
++ const useState=initial=>{const i=cursor++;if(!(i in slots))slots[i]=initial;return[slots[i],v=>{stateWrites.push(i);slots[i]=typeof v==='function'?v(slots[i]):v}]};
++ const useRef=initial=>{const i=cursor++;return slots[i]??=({current:initial})};
++ const useEffect=(callback,deps)=>{const i=cursor++,old=slots[i];if(!old||deps.some((v,j)=>v!==old.deps[j]))effects.push(()=>{old?.cleanup?.();slots[i]={deps,cleanup:callback()}})};
++ const journal=async(action,owner,draft)=>{
++  journalCalls.push({action,owner,draft});
++  if(action==='read'){if(blockRead){blockRead=false;readGate=deferred();return readGate.promise}return records.get(owner)??null}
++  if(action==='write'){await write.promise;assert.equal(records.has(owner),false);records.set(owner,structuredClone(draft));return}
++  assert.equal(action,'remove');assert.deepEqual(records.get(owner),draft);records.delete(owner);
++ };
++ function makeApi(){const api=Object.assign(new RackClickApi(async(path,init)=>{
++  requests.push({path,method:init.method??'GET',body:init.body,headers:init.headers});
++  if(init.method==='POST'){if(postGate)return postGate.promise;throw new Error('controlled response loss')}
++  if(nextGetGate){const gate=nextGetGate;nextGetGate=null;return gate.promise}
++  const context=path.match(/\/customers\/([^/]+)\//)?.[1];assert.ok(context,'Expected a catalog route');
++  return new Response(JSON.stringify(family.list(context)),{headers:{'Content-Type':'application/json',ETag:'"'+family.etag+'-7"'}});
++ }),{actorId:actor,csrf:'synthetic-current'});
++  api.login=()=>login.promise;api.logout=async()=>{requests.push({path:'/auth/logout',method:'POST'});if(logoutGate)await logoutGate.promise};return api;
++ }
++ const api=makeApi();
++ const env={useState,useRef,useEffect,ApiError,readCatalogFavorites,prepareFavorite,setCatalogFavorite,catalogFavoriteStatus,cancelCatalogFavorite,
++  readPrivateTemplates,preparePrivateTemplate,mutatePrivateTemplate,privateTemplateStatus,cancelPrivateTemplate,
++  readSharedTemplates,prepareSharedTemplate,mutateSharedTemplate,sharedTemplateStatus,cancelSharedTemplate,
++  prepareConfiguration,createConfiguration,configurationStatus,cancelConfiguration,[family.journal]:journal};
++ const hook=new Function(...Object.keys(env),body+';return '+family.hook)(...Object.values(env));
++ const initial={api,actorId:actor,customerId:customer,userName:'Synthetic',onPendingChange:d=>notifications.push(d),onSaved:()=>saved.push(true)};
++ let props=initial;
++ function render(next=props){props=next;cursor=0;const result=hook(props);while(effects.length)effects.shift()();return result}
++ function unmount(){for(const slot of slots)slot?.cleanup?.()}
++ render();await flush();assert.equal(render().ready,true);
++ return {api,initial,render,unmount,makeApi,write,login,records,journalCalls,requests,stateWrites,notifications,saved,
++  deferRead(){blockRead=true},get readGate(){return readGate},deferPost(){return postGate=deferred()},deferLogout(){return logoutGate=deferred()},deferGet(){return nextGetGate=deferred()}};
++}
++
++async function leave(h,mode){
++ if(mode==='unmount')h.unmount();
++ else if(mode==='api')h.render({...h.initial,api:h.makeApi()});
++ else {h.render({...h.initial,customerId:otherCustomer});await flush();if(mode==='A-B-A')h.render(h.initial)}
++ await flush();
++}
++const observable=h=>({requests:h.requests.length,writes:h.stateWrites.length,notifications:h.notifications.length,saved:h.saved.length});
++function committed(family,d){
++ const value=family.name==='favorites'?{kind:'catalogFavorites',ownerId:actor,revision:8,requestId:d.requestId,operationId:id(8),result:{presetKey:d.presetKey,favorite:d.favorite,changed:true,catalogVersion:d.catalogVersion,catalogSha256:d.catalogSha256}}:
++  {kind:family.name==='shared'?'sharedTemplates':'privateTemplates',customerId:customer,[family.name==='shared'?'actorId':'ownerId']:actor,revision:8,requestId:d.requestId,operationId:id(8),result:{type:family.name==='configuration'?'create':JSON.parse(d.body).type,templateId:id(6),name:'Original Ω',active:true,changed:true,definitionVersion:1,definitionSha256:'b'.repeat(64)}};
++ if(family.name==='shared')value.result.definitionSha256='a'.repeat(64);
++ return new Response(JSON.stringify(value),{headers:{'Content-Type':'application/json',ETag:'"'+family.etag+'-8"'}});
++}
++
++for(const family of families){
++ for(const mode of ['unmount','customer','A-B-A','api'])test(`${family.name}: durable write delayed past ${mode} preserves original and never sends`,async()=>{
++  const h=await harness(family),work=family.start(h.render());
++  await until(()=>h.journalCalls.some(x=>x.action==='write'));
++  const original=structuredClone(h.journalCalls.find(x=>x.action==='write').draft);
++  assert.equal(h.requests.some(x=>x.method==='POST'),false);
++  await leave(h,mode);const before=observable(h);
++  h.write.resolve();await work;await flush();
++  assert.equal(h.requests.some(x=>x.method==='POST'),false,'Stale view must not POST after journal durability');
++  assert.deepEqual(h.records.get(actor),original,'Durable intent retains exact original request/body/revision');
++  assert.equal(h.journalCalls.some(x=>x.action==='remove'),false);
++  assert.deepEqual(observable(h),before,'Old completion must not set state, refresh or notify another view');
++  if(mode==='A-B-A'){await h.render().reload();await flush();assert.deepEqual(h.render().pending,original);assert.equal(h.requests.some(x=>x.method==='POST'),false)}
++  h.unmount();
++ });
++
++ test(`${family.name}: live delayed write sends exact original once and preserves uncertain intent`,async()=>{
++  const h=await harness(family),work=family.start(h.render());await until(()=>h.journalCalls.some(x=>x.action==='write'));
++  const original=structuredClone(h.journalCalls.find(x=>x.action==='write').draft);h.write.resolve();await work;await flush();
++  const posts=h.requests.filter(x=>x.method==='POST');assert.equal(posts.length,1);assert.equal(posts[0].headers['Idempotency-Key'],original.requestId);
++  assert.equal(posts[0].headers['If-Match'],'"'+family.etag+'-7"');
++  if(family.name==='favorites')assert.deepEqual(JSON.parse(posts[0].body),{presetKey:'pdu',favorite:true,catalogVersion,catalogSha256});
++  else if(family.name==='configuration'){assert.deepEqual(JSON.parse(posts[0].body),{type:'create',name:'Original Ω',definitionVersion:1,definition});assert.equal('body' in original,false);assert.equal(JSON.stringify(original).includes('portGroups'),false)}
++  else assert.equal(posts[0].body,original.body);
++  assert.deepEqual(h.records.get(actor),original);assert.deepEqual(h.render().pending,original);assert.equal(h.render().error.uncertain,true);h.unmount();
++ });
++
++ for(const mode of ['unmount','customer','A-B-A','api'])test(`${family.name}: committed response delayed past ${mode} retains intent for explicit reconciliation`,async()=>{
++  const h=await harness(family),post=h.deferPost(),work=family.start(h.render());await until(()=>h.journalCalls.some(x=>x.action==='write'));h.write.resolve();
++  await until(()=>h.requests.some(x=>x.method==='POST'));const original=structuredClone(h.records.get(actor));await leave(h,mode);const before=observable(h);
++  post.resolve(committed(family,original));await work;await flush();assert.deepEqual(h.records.get(actor),original,'Stale completion must preserve original durable intent');
++  assert.deepEqual(observable(h),before,'Stale receipt must not refresh, set state or notify another view');h.unmount();
++ });
++
++ test(`${family.name}: live committed receipt refreshes and clears only its original intent`,async()=>{
++  const h=await harness(family),post=h.deferPost(),work=family.start(h.render());await until(()=>h.journalCalls.some(x=>x.action==='write'));h.write.resolve();
++  await until(()=>h.requests.some(x=>x.method==='POST'));const original=structuredClone(h.records.get(actor));post.resolve(committed(family,original));await work;await flush();
++  assert.equal(h.render().error,null);assert.equal(h.render().notice,'saved');assert.equal(h.render().pending,null);assert.equal(h.records.has(actor),false);
++  assert.deepEqual(h.journalCalls.find(x=>x.action==='remove').draft,original);h.unmount();
++ });
++
++ if(family.name!=='configuration')for(const mode of ['unmount','customer','A-B-A','api'])test(`${family.name}: conflict delayed past ${mode} preserves intent without stale cleanup`,async()=>{
++  const h=await harness(family),post=h.deferPost(),work=family.start(h.render());await until(()=>h.journalCalls.some(x=>x.action==='write'));h.write.resolve();
++  await until(()=>h.requests.some(x=>x.method==='POST'));const original=structuredClone(h.records.get(actor));await leave(h,mode);const before=observable(h);
++  post.resolve(new Response(JSON.stringify({error:'revision_conflict'}),{status:412,headers:{'Content-Type':'application/json'}}));await work;await flush();
++  assert.deepEqual(h.records.get(actor),original,'Another view must reconcile the original conflict explicitly');assert.deepEqual(observable(h),before);h.unmount();
++ });
++
++ for(const mode of ['unmount','customer','A-B-A','api'])test(`${family.name}: receipt refresh delayed past ${mode} cannot call onSaved or remove original`,async()=>{
++  const h=await harness(family),post=h.deferPost(),work=family.start(h.render());await until(()=>h.journalCalls.some(x=>x.action==='write'));h.write.resolve();
++  await until(()=>h.requests.some(x=>x.method==='POST'));const original=structuredClone(h.records.get(actor)),get=h.deferGet(),beforeGet=h.requests.length;
++  post.resolve(committed(family,original));await until(()=>h.requests.length>beforeGet);await leave(h,mode);const before=observable(h);
++  get.resolve(new Response(JSON.stringify(family.list(customer)),{headers:{'Content-Type':'application/json',ETag:'"'+family.etag+'-7"'}}));await work;await flush();
++  assert.deepEqual(h.records.get(actor),original);assert.deepEqual(observable(h),before,'Stale refresh must not call parent onSaved');h.unmount();
++ });
++
++ for(const mode of ['unmount','customer','A-B-A','api'])test(`${family.name}: late foreign login after ${mode} cannot log out or clear the completed session`,async()=>{
++  const h=await harness(family),work=h.render().authenticate('ephemeral-only');await flush();await leave(h,mode);
++  h.api.actorId=otherActor;h.api.csrf='synthetic-new-session';const before=observable(h);
++  h.login.resolve({user:{id:otherActor,houseId:id(9),userName:'Other synthetic'},csrf:h.api.csrf,permissions:{systemhausCapabilities:[],customers:[]}});
++  await work;await flush();
++  assert.equal(h.requests.some(x=>x.path==='/auth/logout'),false,'Stale callback must not log out another identity');
++  assert.equal(h.api.actorId,otherActor);assert.equal(h.api.csrf,'synthetic-new-session');assert.deepEqual(observable(h),before);h.unmount();
++ });
++
++ for(const mode of ['unmount','customer','A-B-A','api','session','session-same-actor'])test(`${family.name}: logout awaited past ${mode} cannot clear a newer session`,async()=>{
++  const h=await harness(family),logout=h.deferLogout(),work=h.render().authenticate('ephemeral-only');h.api.actorId=otherActor;
++  h.login.resolve({user:{id:otherActor,houseId:id(9),userName:'Other synthetic'},csrf:'synthetic-foreign',permissions:{systemhausCapabilities:[],customers:[]}});
++  await until(()=>h.requests.some(x=>x.path==='/auth/logout'));const sameView=mode.startsWith('session');if(!sameView)await leave(h,mode);const nextActor=mode==='session-same-actor'?otherActor:id(10);h.api.actorId=nextActor;h.api.csrf='synthetic-after-logout';const before=observable(h);
++  logout.resolve();await work;await flush();assert.equal(h.api.actorId,nextActor);assert.equal(h.api.csrf,'synthetic-after-logout');
++  if(sameView){const after=observable(h);assert.deepEqual({...after,writes:before.writes},before);assert.equal(h.render().error,null);assert.equal(h.render().busy,false)} // Own task may unlock its unchanged view, but cannot report actor_changed or clean the newer session.
++  else assert.deepEqual(observable(h),before);h.unmount();
++ });
++
++ for(const mode of ['unmount','customer','A-B-A','api'])test(`${family.name}: reauthentication journal read delayed past ${mode} cannot update or refresh another view`,async()=>{
++  const h=await harness(family);h.deferRead();const work=h.render().authenticate('ephemeral-only');
++  h.login.resolve({user:{id:actor,houseId:id(9),userName:'Synthetic'},csrf:h.api.csrf,permissions:{systemhausCapabilities:[],customers:[]}});
++  await until(()=>!!h.readGate);await leave(h,mode);const before=observable(h);
++  // A complete compact request with the actual production builder; no blueprint journal.
++  const aggregate=family.list(customer);const draft=family.name==='favorites'?prepareFavorite(actor,aggregate,'pdu',true):family.name==='shared'?prepareSharedTemplate(actor,aggregate,{type:'deactivate',templateId:id(5)}):family.name==='private'?preparePrivateTemplate(actor,aggregate,{type:'deactivate',templateId:id(5)}):(await prepareConfiguration(actor,aggregate,'Original Ω',definition)).draft;
++  h.readGate.resolve(draft);await work;await flush();
++  assert.deepEqual(observable(h),before,'A stale journal read must not call setters, refresh or callbacks');h.unmount();
++ });
++}

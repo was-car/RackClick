@@ -70,8 +70,8 @@ test('effective permissions use capabilities and exact customer ID', () => {
  const session = { permissions: { systemhausCapabilities: ['systemhaus.read'], customers: [{ customerId: 'allowed', capabilities: ['inventory.read', 'customer.manage'] }] } };
  assert.equal(allows(session, 'systemhaus.read'), true); assert.equal(allows(session, 'systemhaus.manage'), false); assert.equal(allows(session, 'customer.manage', 'allowed'), true); assert.equal(allows(session, 'customer.manage', 'foreign'), false); assert.equal(allows(null, 'customer.manage', 'allowed'), false);
 });
-test('canonical login/logout route and session CSRF refresh', async () => {
- const calls = []; const api = new RackClickApi(async (url, init) => { calls.push({ url, init }); if (url.endsWith('/auth/login')) return response({ csrf: 'first' }); if (url.endsWith('/me')) return response({ user: { id: 'u' }, csrf: 'fresh', permissions: { systemhausCapabilities: [], customers: [] } }); return new Response(null, { status: 204 }); });
+test('canonical login/logout routes use the confirmed session CSRF', async () => {
+ const calls = []; const api = new RackClickApi(async (url, init) => { calls.push({ url, init }); if (url.endsWith('/auth/login')) return response({ csrf: 'fresh' }); if (url.endsWith('/me')) return response({ user: { id: 'u', houseId: 'h', userName: 'ÜSER' }, csrf: 'fresh', permissions: { systemhausCapabilities: [], customers: [] } }); return new Response(null, { status: 204 }); });
  await api.login('ÜSER', 'synthetic-password'); await api.logout();
  assert.deepEqual(calls.map(c => c.url), ['/api/v1/auth/login', '/api/v1/me', '/api/v1/auth/logout']); assert.equal(calls[2].init.headers['X-RackClick-CSRF'], 'fresh'); assert.equal(api.csrf, '');
 });

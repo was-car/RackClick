@@ -1,0 +1,28 @@
+{
+  "scope": "Actual completeMfa/cancelMfa/forget callbacks and extracted native onClose closure; React/ref/setter seams. No browser, database, build or suite.",
+  "sourceSha256": "580a8a60b69ab69817329ac5fa1f3bd69079a63e9e95afe3860e61e69a75e55f",
+  "label": "before42",
+  "checks": [
+    {
+      "name": "native close cancels the current challenge and clears the actual waiting view",
+      "result": "FAIL",
+      "diagnostic": "MfaDialog native close must be wired"
+    },
+    {
+      "name": "actual completion followed by late close preserves the newly adopted session",
+      "result": "FAIL",
+      "diagnostic": "Expected values to be strictly equal:\n+ actual - expected\n\n+ null\n- {\n-   user: {\n-     id: 'review-new-actor'\n-   }\n- }\n"
+    },
+    {
+      "name": "old native close cannot affect a different object with the same generation",
+      "result": "FAIL",
+      "diagnostic": "MfaDialog native close must be wired"
+    },
+    {
+      "name": "explicit cancel followed by duplicate native close has no second side effect",
+      "result": "FAIL",
+      "diagnostic": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  [\n    'setMfaPending',\n    'api.cancel',\n    'api.cancel',\n    'setAuthClosing',\n...\n    'setError',\n+   'setMfaPending',\n+   'api.cancel',\n+   'api.cancel',\n+   'setAuthClosing',\n+   'setLoading',\n+   'setPaletteOpen',\n+   'setAdminPage',\n+   'setSession',\n+   'setHouse',\n+   'setCustomers',\n+   'setActiveId',\n+   'setDraft',\n+   'setFoundationPending',\n+   'setJournalReady',\n+   'setError'\n  ]\n"
+    }
+  ],
+  "result": "FAIL"
+}

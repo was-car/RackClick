@@ -1,0 +1,1590 @@
+{
+  "date": "2026-11-18",
+  "scope": "Independent grouped classification of the sanitized historical receipt, against HEAD structures/catalog and eight critical noncatalog lines; no candidate values copied.",
+  "baseCommit": "25c6226e0c82696e496e483e506035cd7cade4fa",
+  "rawFindingCount": 2459,
+  "rawRule": "generic-api-key",
+  "rawScanIsZero": false,
+  "rawHints": {
+    "indeterminate": 2426,
+    "synthetic_fixture_path_context": 5,
+    "hex64_file_integrity_metadata": 28
+  },
+  "classifications": {
+    "catalog_model_or_group_identifiers_json": 2422,
+    "hardware_model_selection_branch": 1,
+    "catalog_model_test_fixtures": 4,
+    "file_integrity_pins": 28,
+    "descriptive_prose": 3,
+    "inline_hardware_catalog_definition": 1
+  },
+  "classifiedCount": 2459,
+  "unclassifiedCount": 0,
+  "confirmedCredentials": 0,
+  "catalog": {
+    "profileRevisions": 884,
+    "uniqueProfileKeys": 883,
+    "groupKeys": 199
+  },
+  "jsonFindingsByFamilyAndField": {
+    "generated_hardware_profiles": {
+      "key": 141,
+      "groupKey": 2
+    },
+    "hardware_definitions_and_manifests": {
+      "key": 419,
+      "groupKey": 2
+    },
+    "inventory_coverage": {
+      "profileKey": 262
+    },
+    "inventory_export": {
+      "hardwareProfileKey": 262,
+      "hardwareGroupKey": 12
+    },
+    "inventory_plan": {
+      "profileKey": 524
+    },
+    "inventory_replay": {
+      "hardwareGroupKey": 12,
+      "hardwareProfileKey": 262,
+      "profileKey": 262
+    },
+    "model_coverage": {
+      "key": 226,
+      "profileKey": 36
+    }
+  },
+  "inventoryStructureChecks": {
+    "exports_inventory_tables_only": 86,
+    "plans_security_false_catalog_linked": 2,
+    "replays_only_allowed_inventory_commands_security_false": 2
+  },
+  "pinChecks": {
+    "total": 28,
+    "recomputedMatches": 28
+  },
+  "workingFilesComparedToHead": {
+    "totalRead": 188,
+    "matchingBytes": 188,
+    "HEADBlobFallbacks": []
+  },
+  "limitations": [
+    "The sanitized receipt has no commit identifier or candidate value for each finding; this is grouped semantic classification against HEAD, not an independent re-scan of every historical revision.",
+    "No scanner configuration, history, product, original evidence, credentials.local, remote repository or Git index was changed.",
+    "A historical descriptor about lab secrets is not treated as a disclosed credential; no credential values are present in these outputs."
+  ],
+  "groups": [
+    {
+      "path": "DEMO-50-CLIENTES-01/c01.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 3,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "63b7cd7d1d96895d05a647e024d8f9da3db8082b29da11718d5e4a2ef6cc3975"
+    },
+    {
+      "path": "DEMO-50-CLIENTES-01/c02.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 2,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "10bbed2a1440baf906f803061ed6841cd5462c23b860171b3188ecc92197ba8d"
+    },
+    {
+      "path": "DEMO-50-CLIENTES-01/c03.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 1,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "6fafcf1d5a388b8230143230e0859a776741b056af971f08757003d790d3e932"
+    },
+    {
+      "path": "DEMO-50-CLIENTES-01/c04.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 1,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "fed657a5d0345f41b2e23e29f0d4c8ae89fe14b14b77326f1703e23a1a018bcb"
+    },
+    {
+      "path": "DEMO-50-CLIENTES-01/c05.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 1,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "7f718fbf6d0587a011b7b63a706958015959684bc7a8e3f218095d6b200fcae8"
+    },
+    {
+      "path": "DEMO-50-CLIENTES-01/c06.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 2,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "4daffd8118d32432dd48f94deb682f40e5a1bff314c90cc1496a6193ab96a72b"
+    },
+    {
+      "path": "DEMO-50-CLIENTES-01/c07.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 2,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "3b8869a174d2a90ef90a771579229a4f3a9665e4a0cb2911f2504a4c62396451"
+    },
+    {
+      "path": "DEMO-50-CLIENTES-01/c08.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 3,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "0507dc8613584b5e47745c9fe5f2b2b36794b1d4f983376b51cfeb9721c2e03c"
+    },
+    {
+      "path": "DEMO-50-CLIENTES-01/c09.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 1,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "5b7e6d0a21d9dbab6427e60a813aa5cbf559650a13ba0b65fd793b3a7259951f"
+    },
+    {
+      "path": "DEMO-50-CLIENTES-01/c10.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 1,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "fdf4a088359f6d8fa35b9efe831936815c94808fc7d334943f2d9048c99ef694"
+    },
+    {
+      "path": "DEMO-50-CLIENTES-01/c11.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 2,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "d457b25fc38b89498ca4fcfdc0231c65da7a93ce298b6ee229d28db9a3160c55"
+    },
+    {
+      "path": "DEMO-50-CLIENTES-01/c12.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 4,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "28f6c76cdcb5406ee32c00e9f0f9e52577d896f8de58c7efb34acdf2b6fee63f"
+    },
+    {
+      "path": "DEMO-50-CLIENTES-01/c13.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 3,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "0f63843cc38b07dc590fbd84fc008339977cbc35225b99175c1fec11fcbade4e"
+    },
+    {
+      "path": "DEMO-50-CLIENTES-01/c14.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 4,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "fe3d701baae7fbe9ed3bcb9167f1e977ce7cb637fabbd50d378b3b57d00febe1"
+    },
+    {
+      "path": "DEMO-50-CLIENTES-01/c15.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 3,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "90939e8cc81c64b1f74914fde627e909dd22df340c636a6bc2475af059d56a26"
+    },
+    {
+      "path": "DEMO-50-CLIENTES-01/c16.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 4,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "ac68621ac6ea0e8514879ca36f08b3cd1110261b099c3d06c3c8b8778db691ca"
+    },
+    {
+      "path": "DEMO-50-CLIENTES-01/c17.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 5,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "033ce52a78a0fec98b95667db4d43a0f4fd011f33c1d789a4073fd050f232558"
+    },
+    {
+      "path": "DEMO-50-CLIENTES-01/c18.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 3,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "eef62105248fdbd34c86760fad46e851c082441aca0a450a238fc62e5d139c7d"
+    },
+    {
+      "path": "DEMO-50-CLIENTES-01/c19.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 2,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "50d1a11cd355826f890a88c5a5497497c643b2341f55c87952e32119ea8fe1c6"
+    },
+    {
+      "path": "DEMO-50-CLIENTES-01/c20.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 3,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "dc31dd6d73edb23cd171af167840d101d9808234f079458308cdd574e849e1ec"
+    },
+    {
+      "path": "DEMO-50-CLIENTES-01/c21.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 4,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "e7cfac598a1a36f0c0e719e56ae075cc6ce0a688512b192d999299449d04da9e"
+    },
+    {
+      "path": "DEMO-50-CLIENTES-01/c22.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 3,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "663033d67f2b570b4f3c5d7d81392744a01bbeaa3525005d4eb9ff9c4570e3d6"
+    },
+    {
+      "path": "DEMO-50-CLIENTES-01/c23.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 4,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "a6b00e42fd23d4f5760e65a9b777d1e08e0821c6a9dfb2863e84de06d9a42df4"
+    },
+    {
+      "path": "DEMO-50-CLIENTES-01/c24.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 2,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "f2e133a6ecea2614399b386e3fbcf683fd2fc81d1d9e47d8c0e0dc8ac07f34b7"
+    },
+    {
+      "path": "DEMO-50-CLIENTES-01/c25.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 4,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "ac04a0d9bcf9a4d03bb334e0dc5838aac3a3af5400e20fdac29a21bb8757329f"
+    },
+    {
+      "path": "DEMO-50-CLIENTES-01/c26.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 2,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "8364ad51f07724491534069eb4a31f5295d9fa6341a9f7f8e4321f29a6f2c13f"
+    },
+    {
+      "path": "DEMO-50-CLIENTES-01/c27.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 4,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "b63c5c268fa604baec117b38bf2bfdaa8e01c9acac6ee0ad3553717883c79407"
+    },
+    {
+      "path": "DEMO-50-CLIENTES-01/c28.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 4,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "f35fa8676042b869c576d9c5ecc97b1e5abb16052d28ec1c5fc68b3ead206892"
+    },
+    {
+      "path": "DEMO-50-CLIENTES-01/c30.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 1,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "43791217557beb25b1785ca522aaaf9585861894d882a94d901cf6353745c6d5"
+    },
+    {
+      "path": "DEMO-50-CLIENTES-01/c31.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 3,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "f95edea5ba0f365003ce432aa15fa7546d4e7c57ac37925cb684069cbf42efa2"
+    },
+    {
+      "path": "DEMO-50-CLIENTES-01/c32.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 3,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "761540998ce59361be9cd01b860ac12945fddcdab329a85b6095814ccdb7a546"
+    },
+    {
+      "path": "DEMO-50-CLIENTES-01/c33.inventory.json",
+      "field": "hardwareGroupKey",
+      "findings": 6,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "db709b24aa9e1be357ca4c178a2dcc048f89d4ff2a0a16a7a58bca337dceaa4a"
+    },
+    {
+      "path": "DEMO-50-CLIENTES-01/c33.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 1,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "db709b24aa9e1be357ca4c178a2dcc048f89d4ff2a0a16a7a58bca337dceaa4a"
+    },
+    {
+      "path": "DEMO-50-CLIENTES-01/c34.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 3,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "3f2da4106530d860d68f868efd783c05770267771530c70e7561fb900541c848"
+    },
+    {
+      "path": "DEMO-50-CLIENTES-01/c41.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 4,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "4ea877da6dfb52341159022ea6207807518890ceecc6011830a4a00c7131c1da"
+    },
+    {
+      "path": "DEMO-50-CLIENTES-01/c42.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 4,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "1ab4e6278f8f22e61c85dd09a6a2bfdef8df08b683479ad85396f40346949a8c"
+    },
+    {
+      "path": "DEMO-50-CLIENTES-01/c43.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 4,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "44cff63db4611c1c254f2aa175146887b5d80c7a3b326c528f43db97c04bd2fd"
+    },
+    {
+      "path": "DEMO-50-CLIENTES-01/c44.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 5,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "4ce9cac16227b507599020c87b64b919add2fddfb685dd5c73f9fb9f08c981f9"
+    },
+    {
+      "path": "DEMO-50-CLIENTES-01/c45.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 4,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "c9b14447f632404646b90963bf1898af9f4d84fe3355fb12a20285f45f778973"
+    },
+    {
+      "path": "DEMO-50-CLIENTES-01/c46.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 6,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "7dfaf3026844e4ed448008c98974d837ab43cdad6541bc9aa7820bde2f6b4b22"
+    },
+    {
+      "path": "DEMO-50-CLIENTES-01/c47.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 5,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "e290a5c7da2a8bf37eade954b755c2e8e575f4964e80baf54d10e8d525a5cb7f"
+    },
+    {
+      "path": "DEMO-50-CLIENTES-01/c48.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 3,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "48a9bfa48b08913916c859707448a27d903f1c371c276bc3e629f29f96eba3ca"
+    },
+    {
+      "path": "DEMO-50-CLIENTES-01/c49.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 3,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "4f21fcb26b1c16f791a9d94e3dc51c4146fb19fdb9ff833ce09344796f08abfe"
+    },
+    {
+      "path": "DEMO-50-CLIENTES-01/c50.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 5,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "53a81223fb655ec34331f2e8ceba5c7a34d1b3ed58464fb3b5f6aa52fb8adab9"
+    },
+    {
+      "path": "DEMO-50-CLIENTES-01/coverage-matrix.json",
+      "field": "profileKey",
+      "findings": 131,
+      "semanticClass": "inventory_coverage",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "05c8592d98b9d15210df6f266ec335cfaf81c135cbe582d2e9c3dd9b87518858"
+    },
+    {
+      "path": "DEMO-50-CLIENTES-01/plan.json",
+      "field": "profileKey",
+      "findings": 262,
+      "semanticClass": "inventory_plan",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "68a5822beeba686e15c979ce8c4cea2e9387c3df51f03f15bbc7072a28a2af66"
+    },
+    {
+      "path": "development/examples/demo50-replay43.json",
+      "field": "hardwareGroupKey",
+      "findings": 6,
+      "semanticClass": "inventory_replay",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "a3b44a37d8ca81f2f13d515d26905a520af8f09ffb2cfe498f97d06367bf423a"
+    },
+    {
+      "path": "development/examples/demo50-replay43.json",
+      "field": "hardwareProfileKey",
+      "findings": 131,
+      "semanticClass": "inventory_replay",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "a3b44a37d8ca81f2f13d515d26905a520af8f09ffb2cfe498f97d06367bf423a"
+    },
+    {
+      "path": "development/examples/demo50-replay43.json",
+      "field": "profileKey",
+      "findings": 131,
+      "semanticClass": "inventory_replay",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "a3b44a37d8ca81f2f13d515d26905a520af8f09ffb2cfe498f97d06367bf423a"
+    },
+    {
+      "path": "development/examples/demo50-trilingual03/CARGAR-50-CLIENTES/demo50-replay.json",
+      "field": "hardwareGroupKey",
+      "findings": 6,
+      "semanticClass": "inventory_replay",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "44f7fca5dd78b10de1a5efbb51f34cff488974ed264bfcf9ea72059b1194216d"
+    },
+    {
+      "path": "development/examples/demo50-trilingual03/CARGAR-50-CLIENTES/demo50-replay.json",
+      "field": "hardwareProfileKey",
+      "findings": 131,
+      "semanticClass": "inventory_replay",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "44f7fca5dd78b10de1a5efbb51f34cff488974ed264bfcf9ea72059b1194216d"
+    },
+    {
+      "path": "development/examples/demo50-trilingual03/CARGAR-50-CLIENTES/demo50-replay.json",
+      "field": "profileKey",
+      "findings": 131,
+      "semanticClass": "inventory_replay",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "44f7fca5dd78b10de1a5efbb51f34cff488974ed264bfcf9ea72059b1194216d"
+    },
+    {
+      "path": "development/examples/demo50-trilingual03/DATOS-DEMO50/c01.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 3,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "63b7cd7d1d96895d05a647e024d8f9da3db8082b29da11718d5e4a2ef6cc3975"
+    },
+    {
+      "path": "development/examples/demo50-trilingual03/DATOS-DEMO50/c02.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 2,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "10bbed2a1440baf906f803061ed6841cd5462c23b860171b3188ecc92197ba8d"
+    },
+    {
+      "path": "development/examples/demo50-trilingual03/DATOS-DEMO50/c03.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 1,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "6fafcf1d5a388b8230143230e0859a776741b056af971f08757003d790d3e932"
+    },
+    {
+      "path": "development/examples/demo50-trilingual03/DATOS-DEMO50/c04.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 1,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "fed657a5d0345f41b2e23e29f0d4c8ae89fe14b14b77326f1703e23a1a018bcb"
+    },
+    {
+      "path": "development/examples/demo50-trilingual03/DATOS-DEMO50/c05.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 1,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "7f718fbf6d0587a011b7b63a706958015959684bc7a8e3f218095d6b200fcae8"
+    },
+    {
+      "path": "development/examples/demo50-trilingual03/DATOS-DEMO50/c06.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 2,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "4daffd8118d32432dd48f94deb682f40e5a1bff314c90cc1496a6193ab96a72b"
+    },
+    {
+      "path": "development/examples/demo50-trilingual03/DATOS-DEMO50/c07.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 2,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "3b8869a174d2a90ef90a771579229a4f3a9665e4a0cb2911f2504a4c62396451"
+    },
+    {
+      "path": "development/examples/demo50-trilingual03/DATOS-DEMO50/c08.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 3,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "0507dc8613584b5e47745c9fe5f2b2b36794b1d4f983376b51cfeb9721c2e03c"
+    },
+    {
+      "path": "development/examples/demo50-trilingual03/DATOS-DEMO50/c09.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 1,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "5b7e6d0a21d9dbab6427e60a813aa5cbf559650a13ba0b65fd793b3a7259951f"
+    },
+    {
+      "path": "development/examples/demo50-trilingual03/DATOS-DEMO50/c10.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 1,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "fdf4a088359f6d8fa35b9efe831936815c94808fc7d334943f2d9048c99ef694"
+    },
+    {
+      "path": "development/examples/demo50-trilingual03/DATOS-DEMO50/c11.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 2,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "d457b25fc38b89498ca4fcfdc0231c65da7a93ce298b6ee229d28db9a3160c55"
+    },
+    {
+      "path": "development/examples/demo50-trilingual03/DATOS-DEMO50/c12.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 4,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "28f6c76cdcb5406ee32c00e9f0f9e52577d896f8de58c7efb34acdf2b6fee63f"
+    },
+    {
+      "path": "development/examples/demo50-trilingual03/DATOS-DEMO50/c13.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 3,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "0f63843cc38b07dc590fbd84fc008339977cbc35225b99175c1fec11fcbade4e"
+    },
+    {
+      "path": "development/examples/demo50-trilingual03/DATOS-DEMO50/c14.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 4,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "fe3d701baae7fbe9ed3bcb9167f1e977ce7cb637fabbd50d378b3b57d00febe1"
+    },
+    {
+      "path": "development/examples/demo50-trilingual03/DATOS-DEMO50/c15.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 3,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "90939e8cc81c64b1f74914fde627e909dd22df340c636a6bc2475af059d56a26"
+    },
+    {
+      "path": "development/examples/demo50-trilingual03/DATOS-DEMO50/c16.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 4,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "ac68621ac6ea0e8514879ca36f08b3cd1110261b099c3d06c3c8b8778db691ca"
+    },
+    {
+      "path": "development/examples/demo50-trilingual03/DATOS-DEMO50/c17.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 5,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "033ce52a78a0fec98b95667db4d43a0f4fd011f33c1d789a4073fd050f232558"
+    },
+    {
+      "path": "development/examples/demo50-trilingual03/DATOS-DEMO50/c18.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 3,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "eef62105248fdbd34c86760fad46e851c082441aca0a450a238fc62e5d139c7d"
+    },
+    {
+      "path": "development/examples/demo50-trilingual03/DATOS-DEMO50/c19.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 2,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "50d1a11cd355826f890a88c5a5497497c643b2341f55c87952e32119ea8fe1c6"
+    },
+    {
+      "path": "development/examples/demo50-trilingual03/DATOS-DEMO50/c20.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 3,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "dc31dd6d73edb23cd171af167840d101d9808234f079458308cdd574e849e1ec"
+    },
+    {
+      "path": "development/examples/demo50-trilingual03/DATOS-DEMO50/c21.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 4,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "e7cfac598a1a36f0c0e719e56ae075cc6ce0a688512b192d999299449d04da9e"
+    },
+    {
+      "path": "development/examples/demo50-trilingual03/DATOS-DEMO50/c22.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 3,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "663033d67f2b570b4f3c5d7d81392744a01bbeaa3525005d4eb9ff9c4570e3d6"
+    },
+    {
+      "path": "development/examples/demo50-trilingual03/DATOS-DEMO50/c23.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 4,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "a6b00e42fd23d4f5760e65a9b777d1e08e0821c6a9dfb2863e84de06d9a42df4"
+    },
+    {
+      "path": "development/examples/demo50-trilingual03/DATOS-DEMO50/c24.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 2,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "f2e133a6ecea2614399b386e3fbcf683fd2fc81d1d9e47d8c0e0dc8ac07f34b7"
+    },
+    {
+      "path": "development/examples/demo50-trilingual03/DATOS-DEMO50/c25.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 4,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "ac04a0d9bcf9a4d03bb334e0dc5838aac3a3af5400e20fdac29a21bb8757329f"
+    },
+    {
+      "path": "development/examples/demo50-trilingual03/DATOS-DEMO50/c26.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 2,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "8364ad51f07724491534069eb4a31f5295d9fa6341a9f7f8e4321f29a6f2c13f"
+    },
+    {
+      "path": "development/examples/demo50-trilingual03/DATOS-DEMO50/c27.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 4,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "b63c5c268fa604baec117b38bf2bfdaa8e01c9acac6ee0ad3553717883c79407"
+    },
+    {
+      "path": "development/examples/demo50-trilingual03/DATOS-DEMO50/c28.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 4,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "f35fa8676042b869c576d9c5ecc97b1e5abb16052d28ec1c5fc68b3ead206892"
+    },
+    {
+      "path": "development/examples/demo50-trilingual03/DATOS-DEMO50/c30.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 1,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "43791217557beb25b1785ca522aaaf9585861894d882a94d901cf6353745c6d5"
+    },
+    {
+      "path": "development/examples/demo50-trilingual03/DATOS-DEMO50/c31.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 3,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "f95edea5ba0f365003ce432aa15fa7546d4e7c57ac37925cb684069cbf42efa2"
+    },
+    {
+      "path": "development/examples/demo50-trilingual03/DATOS-DEMO50/c32.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 3,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "761540998ce59361be9cd01b860ac12945fddcdab329a85b6095814ccdb7a546"
+    },
+    {
+      "path": "development/examples/demo50-trilingual03/DATOS-DEMO50/c33.inventory.json",
+      "field": "hardwareGroupKey",
+      "findings": 6,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "db709b24aa9e1be357ca4c178a2dcc048f89d4ff2a0a16a7a58bca337dceaa4a"
+    },
+    {
+      "path": "development/examples/demo50-trilingual03/DATOS-DEMO50/c33.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 1,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "db709b24aa9e1be357ca4c178a2dcc048f89d4ff2a0a16a7a58bca337dceaa4a"
+    },
+    {
+      "path": "development/examples/demo50-trilingual03/DATOS-DEMO50/c34.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 3,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "3f2da4106530d860d68f868efd783c05770267771530c70e7561fb900541c848"
+    },
+    {
+      "path": "development/examples/demo50-trilingual03/DATOS-DEMO50/c41.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 4,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "4ea877da6dfb52341159022ea6207807518890ceecc6011830a4a00c7131c1da"
+    },
+    {
+      "path": "development/examples/demo50-trilingual03/DATOS-DEMO50/c42.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 4,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "1ab4e6278f8f22e61c85dd09a6a2bfdef8df08b683479ad85396f40346949a8c"
+    },
+    {
+      "path": "development/examples/demo50-trilingual03/DATOS-DEMO50/c43.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 4,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "44cff63db4611c1c254f2aa175146887b5d80c7a3b326c528f43db97c04bd2fd"
+    },
+    {
+      "path": "development/examples/demo50-trilingual03/DATOS-DEMO50/c44.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 5,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "4ce9cac16227b507599020c87b64b919add2fddfb685dd5c73f9fb9f08c981f9"
+    },
+    {
+      "path": "development/examples/demo50-trilingual03/DATOS-DEMO50/c45.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 4,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "c9b14447f632404646b90963bf1898af9f4d84fe3355fb12a20285f45f778973"
+    },
+    {
+      "path": "development/examples/demo50-trilingual03/DATOS-DEMO50/c46.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 6,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "7dfaf3026844e4ed448008c98974d837ab43cdad6541bc9aa7820bde2f6b4b22"
+    },
+    {
+      "path": "development/examples/demo50-trilingual03/DATOS-DEMO50/c47.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 5,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "e290a5c7da2a8bf37eade954b755c2e8e575f4964e80baf54d10e8d525a5cb7f"
+    },
+    {
+      "path": "development/examples/demo50-trilingual03/DATOS-DEMO50/c48.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 3,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "48a9bfa48b08913916c859707448a27d903f1c371c276bc3e629f29f96eba3ca"
+    },
+    {
+      "path": "development/examples/demo50-trilingual03/DATOS-DEMO50/c49.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 3,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "4f21fcb26b1c16f791a9d94e3dc51c4146fb19fdb9ff833ce09344796f08abfe"
+    },
+    {
+      "path": "development/examples/demo50-trilingual03/DATOS-DEMO50/c50.inventory.json",
+      "field": "hardwareProfileKey",
+      "findings": 5,
+      "semanticClass": "inventory_export",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "53a81223fb655ec34331f2e8ceba5c7a34d1b3ed58464fb3b5f6aa52fb8adab9"
+    },
+    {
+      "path": "development/examples/demo50-trilingual03/DATOS-DEMO50/coverage-matrix.json",
+      "field": "profileKey",
+      "findings": 131,
+      "semanticClass": "inventory_coverage",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "05c8592d98b9d15210df6f266ec335cfaf81c135cbe582d2e9c3dd9b87518858"
+    },
+    {
+      "path": "development/examples/demo50-trilingual03/DATOS-DEMO50/plan.json",
+      "field": "profileKey",
+      "findings": 262,
+      "semanticClass": "inventory_plan",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "eff206e042effb816bbe05be227966026c69d559e3aa30629a13e9af877b070c"
+    },
+    {
+      "path": "development/frontend/src/hardware-batch100.generated.json",
+      "field": "key",
+      "findings": 22,
+      "semanticClass": "generated_hardware_profiles",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "bcb0075f51c5867e6ce1b3c65032954b8141acdc27188f066a8640ad379c3d2e"
+    },
+    {
+      "path": "development/frontend/src/hardware-batch100b.generated.json",
+      "field": "key",
+      "findings": 38,
+      "semanticClass": "generated_hardware_profiles",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "e208015deae7934573acd17a073373eda2f6a99f5ae651cb48b90462e986cf02"
+    },
+    {
+      "path": "development/frontend/src/hardware-batch100c.generated.json",
+      "field": "key",
+      "findings": 32,
+      "semanticClass": "generated_hardware_profiles",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "6255db5b8e6b771ddd1fd06e5e2d22ad96532da9cc4de273963472f8204b0fec"
+    },
+    {
+      "path": "development/frontend/src/hardware-batch50.generated.json",
+      "field": "key",
+      "findings": 21,
+      "semanticClass": "generated_hardware_profiles",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "77adbb26f5ba09fc6d91813ac387f2ad49b1ce7ba65d609a0190f6eeee02c305"
+    },
+    {
+      "path": "development/frontend/src/hardware-batch50b.generated.json",
+      "field": "key",
+      "findings": 17,
+      "semanticClass": "generated_hardware_profiles",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "bf36286f3e37ebc543f96fd01482b02cd59130bc5a60e992a8e6245c8ee39517"
+    },
+    {
+      "path": "development/frontend/src/hardware-diskstation.generated.json",
+      "field": "key",
+      "findings": 1,
+      "semanticClass": "generated_hardware_profiles",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "bf8260838f852540189bfe0a8653614d91a039c7ee78ffd2a7f784ba47c229d7"
+    },
+    {
+      "path": "development/frontend/src/hardware-german-cpe.generated.json",
+      "field": "key",
+      "findings": 6,
+      "semanticClass": "generated_hardware_profiles",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "68c20d92e0b8588219ec65dfdba44c4abf6d27e6afea55cce88b3542f61fe9bb"
+    },
+    {
+      "path": "development/frontend/src/hardware-german-repeaters.generated.json",
+      "field": "key",
+      "findings": 2,
+      "semanticClass": "generated_hardware_profiles",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "6eb2ef2b4945276a10a023a05f33b2aaa1d1d18ecdfdd5cff39867f6dc6cd86d"
+    },
+    {
+      "path": "development/frontend/src/hardware-selected506i.generated.json",
+      "field": "groupKey",
+      "findings": 2,
+      "semanticClass": "generated_hardware_profiles",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "6a7801f7f479f9e48c507581e14b8a8e47325f6e1a9f98a6708ebdfbcc21afa9"
+    },
+    {
+      "path": "development/frontend/src/hardware-selected506i.generated.json",
+      "field": "key",
+      "findings": 2,
+      "semanticClass": "generated_hardware_profiles",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "6a7801f7f479f9e48c507581e14b8a8e47325f6e1a9f98a6708ebdfbcc21afa9"
+    },
+    {
+      "path": "development/frontend/src/hardware-shells.ts",
+      "line": 7,
+      "field": "hardwareProfileKey",
+      "count": 1,
+      "classification": "hardware_model_selection_branch"
+    },
+    {
+      "path": "development/frontend/tests/hardware-diskstation.test.mjs",
+      "line": 7,
+      "field": "key",
+      "count": 1,
+      "classification": "catalog_model_test_fixture"
+    },
+    {
+      "path": "development/frontend/tests/hardware-german-cpe.test.mjs",
+      "line": 35,
+      "field": "p.key",
+      "count": 1,
+      "classification": "catalog_model_test_fixture"
+    },
+    {
+      "path": "development/hardware/batch100/network.json",
+      "field": "key",
+      "findings": 7,
+      "semanticClass": "hardware_definitions_and_manifests",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "6c8a22979f2c54b2f68c68fcb59860acb62007a87b423f8cc76dcacfd019a232"
+    },
+    {
+      "path": "development/hardware/batch100/security.json",
+      "field": "key",
+      "findings": 15,
+      "semanticClass": "hardware_definitions_and_manifests",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "e06204c052536e35ef32ef534dd863975a7928c7b70ca5b0e8a5d46034fe491f"
+    },
+    {
+      "path": "development/hardware/batch100b/nas.json",
+      "field": "key",
+      "findings": 21,
+      "semanticClass": "hardware_definitions_and_manifests",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "32e1f08b131b52141b68085edb90730e2642dd95304c2c0bfffc79e020563d08"
+    },
+    {
+      "path": "development/hardware/batch100b/network.json",
+      "field": "key",
+      "findings": 15,
+      "semanticClass": "hardware_definitions_and_manifests",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "01d3ed1327d150a4527f8a4a9397598bd09aa309658e4461da750a1a406e0ebf"
+    },
+    {
+      "path": "development/hardware/batch100b/security.json",
+      "field": "key",
+      "findings": 2,
+      "semanticClass": "hardware_definitions_and_manifests",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "a03510ca564dea390adc5ce0b03827c8b715a74ad2db50bda97328beb1df2c7d"
+    },
+    {
+      "path": "development/hardware/batch100c/nas.json",
+      "field": "key",
+      "findings": 13,
+      "semanticClass": "hardware_definitions_and_manifests",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "dc8015b658b3443361a5667cc80abd97b7e8b86d8583aba3faf591749fb7cadf"
+    },
+    {
+      "path": "development/hardware/batch100c/network.json",
+      "field": "key",
+      "findings": 11,
+      "semanticClass": "hardware_definitions_and_manifests",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "c9946b48a3f5217ba4e5ea6642ab6352dc54bae0ead8c18d8dbd7f1d16df461a"
+    },
+    {
+      "path": "development/hardware/batch100c/security.json",
+      "field": "key",
+      "findings": 8,
+      "semanticClass": "hardware_definitions_and_manifests",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "bc4948bef0c6fc0b6ba51a099c207962e808f02d5085a445273d9358a4a6609a"
+    },
+    {
+      "path": "development/hardware/batch50/network.json",
+      "field": "key",
+      "findings": 5,
+      "semanticClass": "hardware_definitions_and_manifests",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "dd07f0c30d57bdb07fa40139623a60ba44e9ce32fc03740186a004068119bfc0"
+    },
+    {
+      "path": "development/hardware/batch50/qnap.json",
+      "field": "key",
+      "findings": 3,
+      "semanticClass": "hardware_definitions_and_manifests",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "6fbdc49dbdee25e760f91624dceac5f62fa44cff50d71dafc78e282534636378"
+    },
+    {
+      "path": "development/hardware/batch50/synology.json",
+      "field": "key",
+      "findings": 13,
+      "semanticClass": "hardware_definitions_and_manifests",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "94fecd54e027f99a8827f2f26d2a0bb98a416f8555b6ce49bb026c5fa54de010"
+    },
+    {
+      "path": "development/hardware/batch50b/network.json",
+      "field": "key",
+      "findings": 1,
+      "semanticClass": "hardware_definitions_and_manifests",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "7825e0c4594782bd27d3edcfdb3ccd647312967391db390770ddee422c69d62e"
+    },
+    {
+      "path": "development/hardware/batch50b/qnap.json",
+      "field": "key",
+      "findings": 4,
+      "semanticClass": "hardware_definitions_and_manifests",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "6222e030ef8482afcf11547bce8329bf7efab58202c1782de1b9ec91df7bf1c7"
+    },
+    {
+      "path": "development/hardware/batch50b/synology.json",
+      "field": "key",
+      "findings": 12,
+      "semanticClass": "hardware_definitions_and_manifests",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "4a2af32e452cfc121e2368e2f1319d803638d84928b8744f93d7a3d6dffe80eb"
+    },
+    {
+      "path": "development/hardware/catalog-batch100.manifest.json",
+      "field": "key",
+      "findings": 22,
+      "semanticClass": "hardware_definitions_and_manifests",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "138b38f0264bf03ad560bc5eecbeef807af1c7acc12d5af3cd25bf201838d415"
+    },
+    {
+      "path": "development/hardware/catalog-batch100b.manifest.json",
+      "field": "key",
+      "findings": 38,
+      "semanticClass": "hardware_definitions_and_manifests",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "0d19a832df2b9a95c921aec1672409480b96fb73ffe7c9c487021feda99d1470"
+    },
+    {
+      "path": "development/hardware/catalog-batch100c.manifest.json",
+      "field": "key",
+      "findings": 32,
+      "semanticClass": "hardware_definitions_and_manifests",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "4b36850ed4f5189e6aa31a9934096af6b08d9bcc94d9442af4e97664094f2380"
+    },
+    {
+      "path": "development/hardware/catalog-batch50.manifest.json",
+      "field": "key",
+      "findings": 21,
+      "semanticClass": "hardware_definitions_and_manifests",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "3ec77909be83485b82f5f64522cb9e7486c710be0ad0c2effe6dc2fa38723569"
+    },
+    {
+      "path": "development/hardware/catalog-batch50b.manifest.json",
+      "field": "key",
+      "findings": 17,
+      "semanticClass": "hardware_definitions_and_manifests",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "3ea3824ccf894e7171325c6905bf3e8c4b64179dd8677befe4bcaed7fcd7ccbc"
+    },
+    {
+      "path": "development/hardware/catalog-diskstation-v1.json",
+      "field": "key",
+      "findings": 1,
+      "semanticClass": "hardware_definitions_and_manifests",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "4f00127eb3a882ef5a3e7388c59b18b57ff7dcfe8d03026758c00172e201dc09"
+    },
+    {
+      "path": "development/hardware/catalog-diskstation.manifest.json",
+      "field": "key",
+      "findings": 1,
+      "semanticClass": "hardware_definitions_and_manifests",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "01924af88733672bb2a64c71157c39d180924d16c68f3a4d1a15ef49b9b9b1be"
+    },
+    {
+      "path": "development/hardware/catalog-german-cpe.manifest.json",
+      "field": "key",
+      "findings": 6,
+      "semanticClass": "hardware_definitions_and_manifests",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "50cfd57b483d5d3155c2a2a39eb9a3af15d44f2807608043e497e8fcf0752d11"
+    },
+    {
+      "path": "development/hardware/catalog-german-repeaters.manifest.json",
+      "field": "key",
+      "findings": 2,
+      "semanticClass": "hardware_definitions_and_manifests",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "6349a1370f4ffc6b1ed2ada66816c2a67aa1ad7c4ffad2bf3ec064d599b2dd56"
+    },
+    {
+      "path": "development/hardware/catalog-schema22.lock.json",
+      "field": "key",
+      "findings": 1,
+      "semanticClass": "hardware_definitions_and_manifests",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "e18b5fb57e1a682991532e316aea0fe5305f25795fe127273ea9ec6c077098bc"
+    },
+    {
+      "path": "development/hardware/catalog-schema24.lock.json",
+      "field": "key",
+      "findings": 21,
+      "semanticClass": "hardware_definitions_and_manifests",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "ae5ed8239ed2376c2b6f3d62fdca89ad8d27ef47ff87c62e40c9abce60b5363d"
+    },
+    {
+      "path": "development/hardware/catalog-schema25.lock.json",
+      "field": "key",
+      "findings": 17,
+      "semanticClass": "hardware_definitions_and_manifests",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "00c9508e74d996578ef5e08e779c280c2a6c4b54c96435d4c84fbf23c2c625cb"
+    },
+    {
+      "path": "development/hardware/catalog-schema26.lock.json",
+      "field": "key",
+      "findings": 22,
+      "semanticClass": "hardware_definitions_and_manifests",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "d920a62bf97bb7def720bafa5143ff4fe021c959c2d8898ed42e4ce5a95c70c1"
+    },
+    {
+      "path": "development/hardware/catalog-schema27.lock.json",
+      "field": "key",
+      "findings": 38,
+      "semanticClass": "hardware_definitions_and_manifests",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "bdb7709c97b2a420bc4e82b9b7af963c77d912d7ef7753e71a5ade3cc2194d40"
+    },
+    {
+      "path": "development/hardware/catalog-schema28.lock.json",
+      "field": "key",
+      "findings": 32,
+      "semanticClass": "hardware_definitions_and_manifests",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "31bcae0ceeb3a29070fd42e7827a38b72ee63cf0583119ebcc026f4a9f54925c"
+    },
+    {
+      "path": "development/hardware/catalog-schema30.lock.json",
+      "line": 7,
+      "field": "access.json",
+      "count": 1,
+      "classification": "file_integrity_pin",
+      "target": "development/hardware/selected506b/access.json",
+      "recomputedMatches": true
+    },
+    {
+      "path": "development/hardware/catalog-schema31.lock.json",
+      "line": 40,
+      "field": "access.json",
+      "count": 1,
+      "classification": "file_integrity_pin",
+      "target": "development/hardware/selected506b/access.json",
+      "recomputedMatches": true
+    },
+    {
+      "path": "development/hardware/catalog-schema32.lock.json",
+      "line": 48,
+      "field": "access.json",
+      "count": 1,
+      "classification": "file_integrity_pin",
+      "target": "development/hardware/selected506b/access.json",
+      "recomputedMatches": true
+    },
+    {
+      "path": "development/hardware/catalog-schema33.lock.json",
+      "line": 48,
+      "field": "access.json",
+      "count": 1,
+      "classification": "file_integrity_pin",
+      "target": "development/hardware/selected506b/access.json",
+      "recomputedMatches": true
+    },
+    {
+      "path": "development/hardware/catalog-schema34.lock.json",
+      "line": 48,
+      "field": "access.json",
+      "count": 1,
+      "classification": "file_integrity_pin",
+      "target": "development/hardware/selected506b/access.json",
+      "recomputedMatches": true
+    },
+    {
+      "path": "development/hardware/catalog-schema35.lock.json",
+      "line": 48,
+      "field": "access.json",
+      "count": 1,
+      "classification": "file_integrity_pin",
+      "target": "development/hardware/selected506b/access.json",
+      "recomputedMatches": true
+    },
+    {
+      "path": "development/hardware/catalog-schema37.lock.json",
+      "line": 49,
+      "field": "access.json",
+      "count": 1,
+      "classification": "file_integrity_pin",
+      "target": "development/hardware/selected506b/access.json",
+      "recomputedMatches": true
+    },
+    {
+      "path": "development/hardware/catalog-schema38.lock.json",
+      "line": 49,
+      "field": "access.json",
+      "count": 1,
+      "classification": "file_integrity_pin",
+      "target": "development/hardware/selected506b/access.json",
+      "recomputedMatches": true
+    },
+    {
+      "path": "development/hardware/catalog-schema39.lock.json",
+      "line": 7,
+      "field": "access-points.json",
+      "count": 1,
+      "classification": "file_integrity_pin",
+      "target": "development/hardware/selected506j/access-points.json",
+      "recomputedMatches": true
+    },
+    {
+      "path": "development/hardware/catalog-schema39.lock.json",
+      "line": 50,
+      "field": "access.json",
+      "count": 1,
+      "classification": "file_integrity_pin",
+      "target": "development/hardware/selected506b/access.json",
+      "recomputedMatches": true
+    },
+    {
+      "path": "development/hardware/catalog-schema41.lock.json",
+      "line": 71,
+      "field": "access-points.json",
+      "count": 1,
+      "classification": "file_integrity_pin",
+      "target": "development/hardware/selected506j/access-points.json",
+      "recomputedMatches": true
+    },
+    {
+      "path": "development/hardware/catalog-schema41.lock.json",
+      "line": 55,
+      "field": "access.json",
+      "count": 1,
+      "classification": "file_integrity_pin",
+      "target": "development/hardware/selected506b/access.json",
+      "recomputedMatches": true
+    },
+    {
+      "path": "development/hardware/catalog-schema43.lock.json",
+      "line": 49,
+      "field": "access-points.json",
+      "count": 1,
+      "classification": "file_integrity_pin",
+      "target": "development/hardware/selected506j/access-points.json",
+      "recomputedMatches": true
+    },
+    {
+      "path": "development/hardware/catalog-schema43.lock.json",
+      "line": 33,
+      "field": "access.json",
+      "count": 1,
+      "classification": "file_integrity_pin",
+      "target": "development/hardware/selected506b/access.json",
+      "recomputedMatches": true
+    },
+    {
+      "path": "development/hardware/catalog-schema44.lock.json",
+      "field": "key",
+      "findings": 6,
+      "semanticClass": "hardware_definitions_and_manifests",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "e46ccd87f84f0c62ffdffcb8bd7819a4f7e543155a0064d5c6278340bb92502c"
+    },
+    {
+      "path": "development/hardware/catalog-schema45.lock.json",
+      "field": "key",
+      "findings": 2,
+      "semanticClass": "hardware_definitions_and_manifests",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "001910359d94f4d7079746c1b0d2e0a7e850c1e33d7cec6384547a350d0b004e"
+    },
+    {
+      "path": "development/hardware/catalog-selected506b.manifest.json",
+      "line": 8,
+      "field": "access.json",
+      "count": 1,
+      "classification": "file_integrity_pin",
+      "target": "development/hardware/selected506b/access.json",
+      "recomputedMatches": true
+    },
+    {
+      "path": "development/hardware/catalog-selected506c.manifest.json",
+      "line": 41,
+      "field": "access.json",
+      "count": 1,
+      "classification": "file_integrity_pin",
+      "target": "development/hardware/selected506b/access.json",
+      "recomputedMatches": true
+    },
+    {
+      "path": "development/hardware/catalog-selected506d.manifest.json",
+      "line": 47,
+      "field": "access.json",
+      "count": 1,
+      "classification": "file_integrity_pin",
+      "target": "development/hardware/selected506b/access.json",
+      "recomputedMatches": true
+    },
+    {
+      "path": "development/hardware/catalog-selected506e.manifest.json",
+      "line": 47,
+      "field": "access.json",
+      "count": 1,
+      "classification": "file_integrity_pin",
+      "target": "development/hardware/selected506b/access.json",
+      "recomputedMatches": true
+    },
+    {
+      "path": "development/hardware/catalog-selected506f.manifest.json",
+      "line": 47,
+      "field": "access.json",
+      "count": 1,
+      "classification": "file_integrity_pin",
+      "target": "development/hardware/selected506b/access.json",
+      "recomputedMatches": true
+    },
+    {
+      "path": "development/hardware/catalog-selected506g.manifest.json",
+      "line": 47,
+      "field": "access.json",
+      "count": 1,
+      "classification": "file_integrity_pin",
+      "target": "development/hardware/selected506b/access.json",
+      "recomputedMatches": true
+    },
+    {
+      "path": "development/hardware/catalog-selected506h.manifest.json",
+      "line": 48,
+      "field": "access.json",
+      "count": 1,
+      "classification": "file_integrity_pin",
+      "target": "development/hardware/selected506b/access.json",
+      "recomputedMatches": true
+    },
+    {
+      "path": "development/hardware/catalog-selected506i.manifest.json",
+      "line": 48,
+      "field": "access.json",
+      "count": 1,
+      "classification": "file_integrity_pin",
+      "target": "development/hardware/selected506b/access.json",
+      "recomputedMatches": true
+    },
+    {
+      "path": "development/hardware/catalog-selected506j.manifest.json",
+      "line": 8,
+      "field": "access-points.json",
+      "count": 1,
+      "classification": "file_integrity_pin",
+      "target": "development/hardware/selected506j/access-points.json",
+      "recomputedMatches": true
+    },
+    {
+      "path": "development/hardware/catalog-selected506j.manifest.json",
+      "line": 49,
+      "field": "access.json",
+      "count": 1,
+      "classification": "file_integrity_pin",
+      "target": "development/hardware/selected506b/access.json",
+      "recomputedMatches": true
+    },
+    {
+      "path": "development/hardware/catalog-selected506k.manifest.json",
+      "line": 70,
+      "field": "access-points.json",
+      "count": 1,
+      "classification": "file_integrity_pin",
+      "target": "development/hardware/selected506j/access-points.json",
+      "recomputedMatches": true
+    },
+    {
+      "path": "development/hardware/catalog-selected506k.manifest.json",
+      "line": 54,
+      "field": "access.json",
+      "count": 1,
+      "classification": "file_integrity_pin",
+      "target": "development/hardware/selected506b/access.json",
+      "recomputedMatches": true
+    },
+    {
+      "path": "development/hardware/catalog-selected506l.manifest.json",
+      "line": 50,
+      "field": "access-points.json",
+      "count": 1,
+      "classification": "file_integrity_pin",
+      "target": "development/hardware/selected506j/access-points.json",
+      "recomputedMatches": true
+    },
+    {
+      "path": "development/hardware/catalog-selected506l.manifest.json",
+      "line": 34,
+      "field": "access.json",
+      "count": 1,
+      "classification": "file_integrity_pin",
+      "target": "development/hardware/selected506b/access.json",
+      "recomputedMatches": true
+    },
+    {
+      "path": "development/hardware/german-cpe/draytek.json",
+      "field": "key",
+      "findings": 3,
+      "semanticClass": "hardware_definitions_and_manifests",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "0aa0875d12f62258f768fb394d91797bcf4e1e9571cea43d2ae12911c9895a4d"
+    },
+    {
+      "path": "development/hardware/german-cpe/fritz.json",
+      "field": "key",
+      "findings": 3,
+      "semanticClass": "hardware_definitions_and_manifests",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "c5b1b7f77ab97df2914f7e4af1e2ffe8b0b9f4eb9267196f771bcf97c5dda5a0"
+    },
+    {
+      "path": "development/hardware/german-repeaters/fritz.json",
+      "field": "key",
+      "findings": 2,
+      "semanticClass": "hardware_definitions_and_manifests",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "967995f5323166ee471c7bc548a3b69280619ac454f3f1ffede7dab841bd154e"
+    },
+    {
+      "path": "development/hardware/selected506i/enterprise.json",
+      "field": "groupKey",
+      "findings": 2,
+      "semanticClass": "hardware_definitions_and_manifests",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "14c2b9822a996fdf5b80b114e61f326220194b12a50fa47957ebb40843cbe014"
+    },
+    {
+      "path": "development/hardware/selected506i/enterprise.json",
+      "field": "key",
+      "findings": 2,
+      "semanticClass": "hardware_definitions_and_manifests",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "14c2b9822a996fdf5b80b114e61f326220194b12a50fa47957ebb40843cbe014"
+    },
+    {
+      "path": "development/hardware/selection462/coverage-baseline.json",
+      "field": "key",
+      "findings": 113,
+      "semanticClass": "model_coverage",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "881d9399e27971e150a7242025b4cdb93ac586306edc2cb74b3d112538325214"
+    },
+    {
+      "path": "development/hardware/selection462/coverage-baseline.json",
+      "field": "profileKey",
+      "findings": 18,
+      "semanticClass": "model_coverage",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "881d9399e27971e150a7242025b4cdb93ac586306edc2cb74b3d112538325214"
+    },
+    {
+      "path": "development/server/tests/test_hardware_diskstation22.py",
+      "line": 8,
+      "field": "KEY",
+      "count": 1,
+      "classification": "catalog_model_test_fixture"
+    },
+    {
+      "path": "development/server/tests/test_hardware_qnap23.py",
+      "line": 24,
+      "field": "profileKey",
+      "count": 1,
+      "classification": "catalog_model_test_fixture"
+    },
+    {
+      "path": "docs/COBERTURA-MODELOS-ELEGIDOS.json",
+      "field": "key",
+      "findings": 113,
+      "semanticClass": "model_coverage",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "a7859f447bb9c4bed3bf229687dc89e2ab63b86470f23afc2e4dfe5e5940885a"
+    },
+    {
+      "path": "docs/COBERTURA-MODELOS-ELEGIDOS.json",
+      "field": "profileKey",
+      "findings": 18,
+      "semanticClass": "model_coverage",
+      "allNontrivialValuesRecognizedInCatalog": true,
+      "sha256": "a7859f447bb9c4bed3bf229687dc89e2ab63b86470f23afc2e4dfe5e5940885a"
+    },
+    {
+      "path": "evidence/s1-20261017/tres-tandas-53/CIERRE.md",
+      "line": 8,
+      "field": "[none]",
+      "count": 1,
+      "classification": "descriptive_prose_not_credential",
+      "reason": "Texto de cierre sobre laboratorios y secretos nuevos; no asigna ni muestra su valor."
+    },
+    {
+      "path": "evidence/s1-20261111/f07-05-enrolamiento/review/DICTAMEN.md",
+      "line": 30,
+      "field": "real",
+      "count": 1,
+      "classification": "descriptive_prose_not_credential",
+      "reason": "DescripciÃ³n de material/identificadores de versiÃ³n y factor cifrado; sin material secreto."
+    },
+    {
+      "path": "tools/build_hardware_catalog22.py",
+      "line": 24,
+      "field": "key",
+      "count": 1,
+      "classification": "inline_hardware_catalog_definition"
+    },
+    {
+      "path": "tools/tests/close_integration772.py",
+      "line": 52,
+      "field": "[none]",
+      "count": 1,
+      "classification": "descriptive_prose_not_credential",
+      "reason": "Texto de cierre sobre laboratorios y secretos nuevos; no asigna ni muestra su valor."
+    }
+  ],
+  "gaps": [],
+  "sanitizedReceiptSha256": "e4ff4ee2df995a37ab7af8447e59feee3762f1bda8cd25138f8718ea5c8f8984",
+  "scannerExecutionAttribution": {
+    "executedBy": "coordinator",
+    "commitsReportedByCoordinator": 8,
+    "scannerRerunByReviewer": false
+  },
+  "domainScopeCount": 2451,
+  "otherCriticalLinesCount": 8
+}

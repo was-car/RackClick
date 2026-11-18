@@ -1,0 +1,99 @@
+{
+  "scope": "F11.03 catalog; coordinator review pending",
+  "runtime": "Node v24.21.0 Windows PowerShell",
+  "final": {
+    "files": 7,
+    "tests": 214,
+    "pass": 214,
+    "fail": 0,
+    "skipped": 0,
+    "newHookCases": 124,
+    "priorCases": 90
+  },
+  "files": [
+    {
+      "path": "development/frontend/src/InventoryCatalogFavorites.jsx",
+      "sha256": "c9471b371355d7b15d72632b8b2b62f2b4c12751347e106301ff2075d15360c7",
+      "bytes": 7186,
+      "beforeSha256": "75ce4f437f1cb920c64fb417474423115840c8a2f7ee60215a3b4553a1357e46",
+      "beforeSource": "coordinator-private-snapshot"
+    },
+    {
+      "path": "development/frontend/src/InventoryPrivateTemplates.jsx",
+      "sha256": "74733cb051322b227d5614dab403451f305d30cce112bfde93c52403dd5318b5",
+      "bytes": 15574,
+      "beforeSha256": "5a8c50ae0993a9700223313755ebb08f52fd4e07c1da09b06eaf151f7ae05f40",
+      "beforeSource": "coordinator-private-snapshot"
+    },
+    {
+      "path": "development/frontend/src/InventorySharedTemplates.jsx",
+      "sha256": "b75fbefc093cf7ba7e24c55865bed5ee10e61eed2f52858eac25403eba68d6c6",
+      "bytes": 13071,
+      "beforeSha256": "901e779740b4f8361c2309dfb3a78332036e5565023ae0012ace93204ea575d1",
+      "beforeSource": "coordinator-private-snapshot"
+    },
+    {
+      "path": "development/frontend/src/InventoryPrivateTemplateEditor.jsx",
+      "sha256": "2e5446c534000776af48ad2e9b90ba265c51f2bf86c6e8dc8e171b070af3abde",
+      "bytes": 16805,
+      "beforeSha256": "3411848bf5597349c15b8fb6c1cc576c73a69255e7438a5c42536ede7338b53b",
+      "beforeSource": "coordinator-private-snapshot"
+    },
+    {
+      "path": "development/frontend/tests/private-template-rename.test.mjs",
+      "sha256": "a6a7208eac0c75cd5cee630b663b9164f163aad4ff80cbfc8e2ead1eaf37b3a8",
+      "bytes": 7158,
+      "beforeSha256": "f46888040cc05a771b8560545c3be3582f1d112aa913fbe51c757ce8874905b1",
+      "beforeSource": "HEAD"
+    },
+    {
+      "path": "development/frontend/tests/catalog-journal-lifecycle.test.mjs",
+      "sha256": "76eb9160e974e267d3a99e91ba26b5e1847a39e88f446cbad81a956f6f393c68",
+      "bytes": 16886,
+      "beforeSha256": null,
+      "beforeSource": "new-file"
+    }
+  ],
+  "privateLogs": [
+    {
+      "path": ".local/f1103-catalog/red.log",
+      "sha256": "1ea21d32ce5b4e56bee79939b4305655d75ee551e8d534fb9c0243b0fca307a4"
+    },
+    {
+      "path": ".local/f1103-catalog/red-expanded.log",
+      "sha256": "b2618f9d85c21e61f4389b0567884be6256cfa09a45cb4af04ef2068c9261e09"
+    },
+    {
+      "path": ".local/f1103-catalog/red-final.log",
+      "sha256": "9ef8e5bf3e49a8ed57dc76084c499ad882a73a27171f61a4500f71b6922b8c71"
+    },
+    {
+      "path": ".local/f1103-catalog/conflict-red.log",
+      "sha256": "75cd4d2e88d00259df394338e257545a0c081d085b55bc621ab14e7171c7a00a"
+    },
+    {
+      "path": ".local/f1103-catalog/additional-red.log",
+      "sha256": "47caefffa782903d72be6c7ab9ed310ff487abd8b5bbd75bcbd4cedf4f728860"
+    },
+    {
+      "path": ".local/f1103-catalog/conflict-session-red.log",
+      "sha256": "a3b4ead86cd8e56c7996082fa2cad2d613aa6427f8f6e0c3ea7130d218478650"
+    },
+    {
+      "path": ".local/f1103-catalog/regression.log",
+      "sha256": "13f3cfb66d96b7e58595d939a0e880414c1b76ba42eb4f7f63f24836f3f4c725"
+    },
+    {
+      "path": ".local/f1103-catalog/regression-final.log",
+      "sha256": "cc3a40ab677c1074640872cd893576623015da20224f20422e8fdcfc179dc4ba"
+    }
+  ],
+  "diffSha256": "a47aa47538b79b3bf10af0694f875ee1bec6f37bed41120377422a30ddc7d16c",
+  "limits": [
+    "React/journal/login controlled seams",
+    "no browser or real IndexedDB",
+    "no PostgreSQL/build/installation",
+    "no complete suite",
+    "hashes measured at close"
+  ]
+}

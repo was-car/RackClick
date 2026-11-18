@@ -1,0 +1,866 @@
+{
+  "date": "2026-11-16",
+  "sources": [
+    {
+      "path": "development/frontend/src/ServerApp.jsx",
+      "sha256": "05a1ff7bea7e054badb70abac8464bfe3c2f21feaebe729a1dbd95cbc3befacb"
+    },
+    {
+      "path": "development/frontend/tests/browser-authentication-locales.mjs",
+      "sha256": "1cb05b82283353216ef5cb71deb4ad956d04543e07a195e626c5f569d4131d55"
+    },
+    {
+      "path": "development/frontend/tests/authentication-locale-contract.test.mjs",
+      "sha256": "e706c3baa5a9082c96b8e0ee5fd7be2ccaf64b80ef639d8e62a4f372086fa91f"
+    },
+    {
+      "path": "development/frontend/tests/authentication-native-close.test.mjs",
+      "sha256": "2472a8994cbae64a289ad17d6a47efe2da4536f451957c883191f4160cbf5b84"
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/MfaBrowserGuiTests.cs",
+      "sha256": "bda641e775eb1a8d40a022d521211b3f75809b73b9966881ba316f1d4e26ad57"
+    },
+    {
+      "path": "tools/tests/test_f1104_qa_contract.py",
+      "sha256": "7c33bb3cad2309711a431ae82b4be39e4a81f214cab795d27ec8f6eafb30b70b"
+    },
+    {
+      "path": "development/frontend/src/api.ts",
+      "sha256": "4947de39548464463f79782e6923ac5ec7bd1f56d116c19b53f67a2df7c35126"
+    },
+    {
+      "path": "development/frontend/src/admin-users.ts",
+      "sha256": "12fd1479ee456270710db4cebf50928457af8d5794ef78721a758571cc5cad63"
+    },
+    {
+      "path": "development/frontend/src/inventory-api.ts",
+      "sha256": "00ec2143c48361259f6452a6a0618663e1c4c4a3e783740016bfd8989189bf3c"
+    },
+    {
+      "path": "development/frontend/src/AdminUsers.jsx",
+      "sha256": "bb5eda04dd8d9d8086cb6d6f9b120f7da2a52e85bf530740db84425f3040ee95"
+    },
+    {
+      "path": "development/frontend/src/AdminUserPassword.jsx",
+      "sha256": "f747cf4f06bbdff8f81c9d323544b267912444e7ed286323a639a9877854e085"
+    },
+    {
+      "path": "development/frontend/src/AdminUserState.jsx",
+      "sha256": "aa4ee39fd25e00b39d1c5624dc349eaeed11dd50c74f5fc9b48e8c1abc233571"
+    },
+    {
+      "path": "development/frontend/src/AdminUserSessions.jsx",
+      "sha256": "2317ea41952c0e467fe00fdf7a04dfe7dcae107596c0e241eadb90a0bcb25544"
+    },
+    {
+      "path": "development/frontend/src/InventoryCatalogFavorites.jsx",
+      "sha256": "c9471b371355d7b15d72632b8b2b62f2b4c12751347e106301ff2075d15360c7"
+    },
+    {
+      "path": "development/frontend/src/InventoryPrivateTemplates.jsx",
+      "sha256": "74733cb051322b227d5614dab403451f305d30cce112bfde93c52403dd5318b5"
+    },
+    {
+      "path": "development/frontend/src/InventorySharedTemplates.jsx",
+      "sha256": "b75fbefc093cf7ba7e24c55865bed5ee10e61eed2f52858eac25403eba68d6c6"
+    },
+    {
+      "path": "development/frontend/src/InventoryPrivateTemplateEditor.jsx",
+      "sha256": "2e5446c534000776af48ad2e9b90ba265c51f2bf86c6e8dc8e171b070af3abde"
+    },
+    {
+      "path": "development/frontend/tests/authentication-request-scope.test.mjs",
+      "sha256": "28c8a06481237d4834214005a564715dff83815843928a991aedde5db68bba9e"
+    },
+    {
+      "path": "development/frontend/tests/foundation-auth-scope.test.mjs",
+      "sha256": "62353b0f2a082eb21060f26606d64e4f18da3eaf29234642e1921348626271c6"
+    },
+    {
+      "path": "development/frontend/tests/admin-actor-lifecycle.test.mjs",
+      "sha256": "a8689ccd8cd242d380e6de84b9748eb3532ad9b03023223ba58062378e91810b"
+    },
+    {
+      "path": "development/frontend/tests/catalog-journal-lifecycle.test.mjs",
+      "sha256": "76eb9160e974e267d3a99e91ba26b5e1847a39e88f446cbad81a956f6f393c68"
+    },
+    {
+      "path": "development/frontend/tests/browser-auth-recovery-context.mjs",
+      "sha256": "41c7d21bd576612bcd34994c1393022d5d9daaa1d25b9233e612f23175963ca1"
+    },
+    {
+      "path": "development/frontend/tests/reauthentication-families.test.mjs",
+      "sha256": "4e993ed8dc1f2d2cc9b89feef68cc197778d8565b50cd1d696ee12a96d0b00a1"
+    },
+    {
+      "path": "development/frontend/tests/private-template-rename.test.mjs",
+      "sha256": "a6a7208eac0c75cd5cee630b663b9164f163aad4ff80cbfc8e2ead1eaf37b3a8"
+    },
+    {
+      "path": "development/frontend/src/AdminAudit.jsx",
+      "sha256": "9659b487da3c812e72acc4ea1867cc93729241afb40bfba7ccf27f67f3b24dce"
+    },
+    {
+      "path": "development/frontend/src/AdminAuditContext.jsx",
+      "sha256": "d3e7def71567e6c6ecf8f72c80ee50c68d0b1ec8d55cfdac083cf3f6932c47b6"
+    },
+    {
+      "path": "development/frontend/src/AdminCustomerGroupMembers.jsx",
+      "sha256": "886694e442413214a710b996cb4fab97e7fa92db2761314c4e828f559141ede8"
+    },
+    {
+      "path": "development/frontend/src/AdminEffectivePermissions.jsx",
+      "sha256": "8eebae68b6c8d510fb0508ff353b7a95a09a67e67e3b3f7cd046d0db10af83de"
+    },
+    {
+      "path": "development/frontend/src/AdminGrants.jsx",
+      "sha256": "92fddead51dc3819d5dbc0fdf8dee3194e86e3ebe48095f430a7f01f6c6cd9ce"
+    },
+    {
+      "path": "development/frontend/src/AdminGroupCreation.jsx",
+      "sha256": "046c5583f2e99a3284c427d445f86a982a5feb58b020fe4c4589107764542286"
+    },
+    {
+      "path": "development/frontend/src/AdminGroupMembers.jsx",
+      "sha256": "325e237f93d5feffdf4c233cf1daa60d4a982de9aa078d1a19d74b93275426e1"
+    },
+    {
+      "path": "development/frontend/src/AdminGroupReceipt.jsx",
+      "sha256": "11d7627c036179021bacdbca511f50d87cd288e7956d7c422b8f47b5abb85b56"
+    },
+    {
+      "path": "development/frontend/src/AdminGroupRelations.jsx",
+      "sha256": "c31b05eca5b789710701cb972fd9320b8dbec6f4ca9960aa138287a389fe6563"
+    },
+    {
+      "path": "development/frontend/src/AdminGroups.jsx",
+      "sha256": "fce61b1c8e35261610ec67d5743ff3ff65f2ad3992694784cbd6cb49aa703cb2"
+    },
+    {
+      "path": "development/frontend/src/AdminInventoryData.jsx",
+      "sha256": "52a7dd73f07adf8a30e2b7108189aa8ddbecad97a04c4f048cb76088ae5fa31b"
+    },
+    {
+      "path": "development/frontend/src/AdminSectionNavigation.jsx",
+      "sha256": "6ff60c1ce46ada19b53bea69ae63550d52186a87ed4318bb5115de07d6a018f2"
+    },
+    {
+      "path": "development/frontend/src/AdminUserOnboarding.jsx",
+      "sha256": "e74ef3712dd1e8113ad438a69b6510778f6e4dcf4392a233499484dcb30923fd"
+    },
+    {
+      "path": "development/frontend/src/Aruba1930Face.jsx",
+      "sha256": "6fc5f256d01426786f8978b71b07ba54ac8641d99b3b63d2efb569c2a7b7d0df"
+    },
+    {
+      "path": "development/frontend/src/BatchHardwareFace.jsx",
+      "sha256": "9568f1eda319edee45cb8b98b9672a5f79ae02908efb8b1b61520a6103f8bc6e"
+    },
+    {
+      "path": "development/frontend/src/ClientChangeNotice.jsx",
+      "sha256": "c2d316b401a7e06fd7acedbd3d58b47e626a5f892797a75aacec28d6f0a65bd0"
+    },
+    {
+      "path": "development/frontend/src/ConnectionBatchFields.jsx",
+      "sha256": "166f01150c1a053b32b094a0dafb9d2100b2e4edf1218ab6b23ce42ed691e29b"
+    },
+    {
+      "path": "development/frontend/src/DiskStation423Face.jsx",
+      "sha256": "751d1f67c6be9277d9c9f2be92577131bc57a0e1d009d36ca8e7735f63a2a09e"
+    },
+    {
+      "path": "development/frontend/src/ExtendedConnectorShape.jsx",
+      "sha256": "b1549b87a989984b9970e78cd38dae66c0aa18038e8229fb1c85e3b602761944"
+    },
+    {
+      "path": "development/frontend/src/FamilyConnectorShape.jsx",
+      "sha256": "6dc65a79f22480de795bb6f91015d546ab902d2656366642a0a473278e3a24ac"
+    },
+    {
+      "path": "development/frontend/src/FortiGate60FFace.jsx",
+      "sha256": "16482a8201d600c006fc5d2d43450521115e05902070656b6c459ee3b44acc50"
+    },
+    {
+      "path": "development/frontend/src/HardwareCreationFields.jsx",
+      "sha256": "e2aa529aed8cd8b7f7e8fc6b2ffe2f35a2056a8bb9075f9a95e58fe1a7a5fbf7"
+    },
+    {
+      "path": "development/frontend/src/HardwareFaceCaption.jsx",
+      "sha256": "7d234c1ffc6fabdeb2c0fd84d393258d69c6d062c79d36278aec03cc24766814"
+    },
+    {
+      "path": "development/frontend/src/HardwareProfilePicker.jsx",
+      "sha256": "cb59baffe3cb516c3324298601ee6a51efca4e70e6b22c5c33bb02e10953606b"
+    },
+    {
+      "path": "development/frontend/src/HardwareRoomFace.jsx",
+      "sha256": "f3dbfc717634e101ebbf9ac234af35832eb59b28f424caa62eb8120d2e484512"
+    },
+    {
+      "path": "development/frontend/src/HardwareShellFace.jsx",
+      "sha256": "c15cc526d647c4360f33dd46dccd9c3688e989a7bc8f0e7ec607ece4bcefdb46"
+    },
+    {
+      "path": "development/frontend/src/InventoryCatalogBrowser.jsx",
+      "sha256": "e2efa2bbe1a63ad2034e2e345e736c50a1ffee145a6bfd50111677adc1d6c69e"
+    },
+    {
+      "path": "development/frontend/src/InventoryCatalogDialog.jsx",
+      "sha256": "811cdbd32414084b94579a6e25756608c4a220c47cd9bb4a0a72d7eabed6dc2b"
+    },
+    {
+      "path": "development/frontend/src/InventoryCatalogFields.jsx",
+      "sha256": "bc7fbb304113655ef6303ebe1f4dfe7ce15e59b9412a8be86fc474f586b6ccab"
+    },
+    {
+      "path": "development/frontend/src/InventoryGroupCompensationScope.jsx",
+      "sha256": "9d0e5d3618de39ed73e9ad3dcc482762128f8ff6911370cfa6f274a9b2644dfd"
+    },
+    {
+      "path": "development/frontend/src/InventoryJsonExport.jsx",
+      "sha256": "8b56e0839eb1c26783e648794d9251fdd241a983a94d1b408f1d37ecd21e67d2"
+    },
+    {
+      "path": "development/frontend/src/InventoryPanel.jsx",
+      "sha256": "9c0caa168ab1c1afa8c19892732183bf1e6da15921e92becff95383e8bddf9dd"
+    },
+    {
+      "path": "development/frontend/src/InventoryPrintExport.jsx",
+      "sha256": "4ef2bc0c0a980feb300d1da8958c58fc047c908ba6a9859f0aacf508e3c2677a"
+    },
+    {
+      "path": "development/frontend/src/InventoryPrivateTemplateFields.jsx",
+      "sha256": "5f0ad9c00c2cbd288df690dec2d194ea7f9e20becf7eef9bcda419f92560e868"
+    },
+    {
+      "path": "development/frontend/src/InventoryRackSvgExport.jsx",
+      "sha256": "81eb6c9e3d83b8ae0697c11b113fd2e96f9cddcff08c5c52209dedcac91feb51"
+    },
+    {
+      "path": "development/frontend/src/InventoryRc9ExcelExport.jsx",
+      "sha256": "e89b691047e176055ea5c2a6a3dc719f386f86ba37472b8fa6227a843d2b62ab"
+    },
+    {
+      "path": "development/frontend/src/InventoryReadViews.jsx",
+      "sha256": "9e5722e26de94ca63ba25cddcba7093a7e6cf1835df3b148d0b1f1e7421ea124"
+    },
+    {
+      "path": "development/frontend/src/InventoryReportExport.jsx",
+      "sha256": "d4bb23afc5af82a86f1d513056a65cf418a8e3e183b6e604ee379d382dd73ea3"
+    },
+    {
+      "path": "development/frontend/src/InventorySpreadsheetExport.jsx",
+      "sha256": "fab231d588e4696fb29de4dfa618ff7b47131bed66d31c56c9417496ff525ebf"
+    },
+    {
+      "path": "development/frontend/src/MfaAccountPanel.jsx",
+      "sha256": "223da2b675e7e4ae69d055fae5248c6ec27a3537bd583882a1d034dac1491189"
+    },
+    {
+      "path": "development/frontend/src/MfaChallengeForm.jsx",
+      "sha256": "f88c8cb32a0c9f585bf88cae7f44c3be8091da86bb4f72ebf31c46b97a2c2f92"
+    },
+    {
+      "path": "development/frontend/src/MfaRecoveryCodesPanel.jsx",
+      "sha256": "7aad718ba0397b35fe0b36196262366e2315aaf166ceae7ce3b2d5c2ee710da8"
+    },
+    {
+      "path": "development/frontend/src/MountedPhysicalRack.jsx",
+      "sha256": "3916cd3cdf7c98c33c506d269897e4c0a8dc4aed16fc0ec49c1df4c54069ada6"
+    },
+    {
+      "path": "development/frontend/src/OperationDialog.jsx",
+      "sha256": "63488612bf8911492a7a5ec53c0a88f064cc80cd1615961f8e89c19e89661b24"
+    },
+    {
+      "path": "development/frontend/src/OpticalConnectorShape.jsx",
+      "sha256": "0b772ae4835591c3faf7a33ce2399ba8b6f1e3fd8858b615017d372e8d487fe2"
+    },
+    {
+      "path": "development/frontend/src/PoeBudgetSummary.jsx",
+      "sha256": "a78b93082666ca533d517c6ee9778c8c9250eab501f1b6b88b61156b393fdc47"
+    },
+    {
+      "path": "development/frontend/src/QnapTS464Face.jsx",
+      "sha256": "bb577836f07ef43455f42f84a09f8725b669feffc9f0fc18c0e5843a6e97dc9b"
+    },
+    {
+      "path": "development/frontend/src/RackContainerAppearance.jsx",
+      "sha256": "9de205d68b908370a6531fcfc74a141ec0be3c361f4925d7697d780cf7ff77cd"
+    },
+    {
+      "path": "development/frontend/src/RecordedEntityDetails.jsx",
+      "sha256": "7c2debafe3dc2f053f1709bcf8409808524afdead37d25940595b7109638dd28"
+    },
+    {
+      "path": "development/frontend/src/ReportTechnicalDetails.jsx",
+      "sha256": "a389df76fde33b0d638db26751ba45d1e6e958fa3954c317012b5f0d5cbaa865"
+    },
+    {
+      "path": "development/frontend/src/SynologyRS1221Face.jsx",
+      "sha256": "08ea2585d88a4afb8ba7d839714f9eff792c33e75ef363f2c8b4a51ae973191c"
+    },
+    {
+      "path": "development/frontend/src/UserCategoryColors.jsx",
+      "sha256": "29bd658a259bad93dc3fc4f5c8ef1c60036c0786b2b2351b54f9ac69880ed52b"
+    },
+    {
+      "path": "development/frontend/src/UserPortColors.jsx",
+      "sha256": "a32e9f7c70ae62890a315d13be6ca6643707d5ccb3588e6c5ee0861eb7e4a48a"
+    },
+    {
+      "path": "development/frontend/src/UserPreferences.jsx",
+      "sha256": "039b9c518f90eb674feb57b914ef3a985b271da8a49fa7b3f198768f1933b8c4"
+    }
+  ],
+  "sourceInvarianceSinceStart": {
+    "root": 664,
+    "worktree": 678
+  },
+  "sealedEvidenceFiles": 97,
+  "sealedEvidence": [
+    {
+      "path": "evidence/s1-20261116/f11-01-coordinador/CAMBIOS.diff",
+      "sha256": "5833756279e666f7917b08f18c391e706b932a8fb549ba2f73e6a7b62629bd1f"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-01-coordinador/EJECUCIONES.json",
+      "sha256": "3418d7dc0adb6eb0f70e98ce37607404c7fe8429068a4785e54e76cf42c40f42"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-01-coordinador/FRONTEND-LABORATORIO.json",
+      "sha256": "776f8512dce0e3776f1dd2f2f24aa445178ec338aa10d3a65e93f35a018749c7"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-01-coordinador/INTEGRIDAD.json",
+      "sha256": "a356cdeee584b173cdb631748299ba64e007b385acb6a6de0e5a5f01e73f103c"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-01-coordinador/NAVEGADOR-LOGIN.json",
+      "sha256": "6e53f72b9813587768a0a570d6e8fa12fc77b36ea245a49a0a80c2cc85872733"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-01-coordinador/NAVEGADOR-RECUPERACION.json",
+      "sha256": "b928a06f84e7b64add624dedf14a7616c64b89bf63ed56af2b5a6d05424531f3"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-01-coordinador/REPRODUCIR.md",
+      "sha256": "1d801bd67fefbab633d6918f50d3ad5d92b5242d207b365f602690ceb5019d27"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-01-coordinador/RESULTADOS.md",
+      "sha256": "61e7806423efac5a968ec5601e7659af2858255b83a862709a7275ee3610b8d6"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-01-coordinador/review/DICTAMEN.md",
+      "sha256": "1938bbec5d8d1b9d943fc375720184e67e21181e56bfe7aa50d6fe816bd4c47d"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-01-coordinador/review/RESULTADOS-INDEPENDIENTES.json",
+      "sha256": "309dc031fb923e5b188d0f3529ba8c921c113704ff6e326d11f91bc144fa77d7"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-01-coordinador/ROJO-VERDE.txt",
+      "sha256": "bc83876c220ff168a39443569e505205b95f440dc2d7602028c2e1ef953c48df"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-01-coordinador/VERIFICACION-CIERRE.json",
+      "sha256": "d1a66e0658497430ca833c221ba92e7fe5c726d35d11a32c8f922428c1e5735c"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-02-reauth/BROWSER-CORRECTED.json",
+      "sha256": "a1d490ec8d02e381cc56028c204e9031ed4462fb2152645a1b7bab98b17bec94"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-02-reauth/BROWSER-REFERENCE.json",
+      "sha256": "cbe81ebaca8331ce4637d3b2628039bd1ec54a5ffd1937ddca6bf2801f053fcc"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-02-reauth/CAMBIOS.diff",
+      "sha256": "00c7c24a19d0455915c0050d8c80c1e687d7f11b3f49f9f7a4dc623b52dbab61"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-02-reauth/DELTA-RAIZ.diff",
+      "sha256": "b1d3b363d01873d1ce60463cbccaa334e4431dd2ca3acbcd5271c4bf8e026a6a"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-02-reauth/EJECUCIONES.json",
+      "sha256": "2302027582d0019c01dc2835ae043e163266f9917c6141aebfe674eb33750913"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-02-reauth/FRONTEND-LABORATORIO.json",
+      "sha256": "cbddaee08565d3398795a0a846ef6de30a0524593e31bf917947d80653904b7e"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-02-reauth/INTEGRIDAD.json",
+      "sha256": "023a04b07cece757dc5ff39101b78e14eccd95d5f30016312755bd477bdb3fb5"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-02-reauth/INTENTOS-NAVEGADOR.json",
+      "sha256": "fc70aeb0f2585ca72249eff760c667e4f59288a7b751ce5dfc1de1f9ad930849"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-02-reauth/MATRIZ-FAMILIAS.md",
+      "sha256": "e638d37f43fddd85a4c0877351740b27a2fa5e960e30d2fe2815502cb11f2f98"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-02-reauth/NAVEGADOR-REAUTH.json",
+      "sha256": "59957cb81cdba80164b43b8b74dd21d59a72e1609cbf96d2fcd8871809b1c773"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-02-reauth/NAVEGADOR-REGRESION-LOGIN.json",
+      "sha256": "439246db7d64b53678e5a2018fd5b4c2fbaa4e8d4b245418fec9829cb97f5ec4"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-02-reauth/RESULTADOS.md",
+      "sha256": "28a9c980184d42be847754ee47c148ff8e12d930e8a11705daf260283aba2888"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-02-reauth/review/ADENDA-RAIZ.md",
+      "sha256": "a54366142620860f280449d30a1cb47c9b165b82feb38a31a20fdd234a8f44bf"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-02-reauth/review/DICTAMEN.md",
+      "sha256": "8221268a401f6fc2a4be5a5fdda538498da2aa1439e8b60696c4d627bba5d395"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-02-reauth/review/RESULTADOS-INDEPENDIENTES.json",
+      "sha256": "6a77507e7621f5db47e259ed0f15945d1cd074c9177150002f6feb9ccac48958"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-02-reauth/ROJO-VERDE.json",
+      "sha256": "48fb659c5923950b6a78f153f6a0260bb729e3e38369ee240920404d266df3bd"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-02-reauth/SINCRONIZACION-RAIZ.json",
+      "sha256": "d783065d7a71439b10e45002e4c9e01233685efc5d078a9f7748b199e31bc087"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-02-reauth/VERIFICACION-CIERRE.json",
+      "sha256": "597cb977429d3edec8de38b14d1c266d05e2ac9577fede4b8bdbc9be0db99606"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-03-contexto/admin/CAMBIOS.diff",
+      "sha256": "34fb5828c6f7db5ba7f4051d65eac0ce9b1594b9eec2e3bd470972f896a59b0c"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-03-contexto/admin/HASHES.json",
+      "sha256": "a023118c97a6f59cb4e947ca7027eef120eef186e2c9c71027976e1c5ce2c5e1"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-03-contexto/admin/RESULTADO.md",
+      "sha256": "7e91581993ffc7c10e5e786e977c1768386b0c6dae003d7d79cd60c82b154e5c"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-03-contexto/browser-auth-recovery-context-result.json",
+      "sha256": "3d9a9031828aa9c9a049adc25df5c658f8ee0cdbf6ecb1b7512d153c7293fa5a"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-03-contexto/browser-mfa-reauthentication-result.json",
+      "sha256": "eb8fd85082595b46af2dea99ba4d2992f991b18fb52b732c4489f7a1ef612432"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-03-contexto/browser-mfa-result.json",
+      "sha256": "74f4342199fd413181d2f15ecfa86d35da551c19fbee882568e3ef874ece8b6d"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-03-contexto/CAMBIOS.diff",
+      "sha256": "38a9d7c71e91c78996048d1a61aaa83f50547c5bf392fab4d6bc478770f7f1d1"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-03-contexto/catalog/CAMBIOS.diff",
+      "sha256": "a47aa47538b79b3bf10af0694f875ee1bec6f37bed41120377422a30ddc7d16c"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-03-contexto/catalog/HASHES.json",
+      "sha256": "68e24bf48475bff4a051db8a7abc9d95c74f6833496d0bec8f8bb8453792518f"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-03-contexto/catalog/RESULTADOS.md",
+      "sha256": "ad4e53acfa752d0b541df8f02d23e27d874c28b3aced5e68efa92dedca9b9cac"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-03-contexto/EJECUCIONES.json",
+      "sha256": "3d78b2f9fdd514b85af345667b0b00bba0e5927964bf911bdfdf8d9b5b4f4972"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-03-contexto/FRONTEND-LABORATORIO.json",
+      "sha256": "aad5c3976cf5f4f6a43db9c707892202783875e2849b276b248f0a287d0172bd"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-03-contexto/INTEGRIDAD.json",
+      "sha256": "1b48b57335c760b6c70a679de00790c061c1918c4c8602a6f9c8e8ae4dc6b6dc"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-03-contexto/INTENTOS-NAVEGADOR.json",
+      "sha256": "6c3a5a304cf125f20a1d6b83727e9684fe1faabfee3a2b0dbc4465e107f71124"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-03-contexto/MATRIZ-REUTILIZACION.md",
+      "sha256": "11d72e887117a9fbb8490edb918c7b8b67e37f13c2e3475a8f4fcb0e937ff1d8"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-03-contexto/RESULTADOS.md",
+      "sha256": "b9082f564e6c16a88a34fd0ff25bdc554f7513b45b780e5e4809f0dc207a9079"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-03-contexto/review/ADENDA-RAIZ.md",
+      "sha256": "4c04dfd8c179a8d8b426b90255cd498b343f42806c053f01505a9f7d2b74c7f8"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-03-contexto/review/DICTAMEN.md",
+      "sha256": "744d0d3fa2351c0e3e8817766f330e6d483af26565a7fa821fb40854b0d6b523"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-03-contexto/review/RESULTADOS-INDEPENDIENTES.json",
+      "sha256": "a189ade6a74b98c3f6aca7db2624f71eadc8b63d89ae01c023982cb56c13c6dc"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-03-contexto/ROJO-VERDE-COORDINADOR.json",
+      "sha256": "de0ea15b9089a3d3fcc2623eb042f62a8bb98727f2edac2b54b1b0f70054fe4c"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-03-contexto/SINCRONIZACION-RAIZ.json",
+      "sha256": "26b948ceceaed330de075bd0b9aa428b111f51ec75d8b22442b7837590f891bc"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-03-contexto/VERIFICACION-CIERRE.json",
+      "sha256": "2c43c8c6845132bc7a35a2bac46a893358b260a35feb4b18fde00c8fc7ab0d0b"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/CAMBIOS.diff",
+      "sha256": "8e32e27f3367f007c65153789ce77aea9b41d9ae7b1b1e979180975c2bd8859b"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/capturas/admin-reauth-de-390.png",
+      "sha256": "4ce65bf09617909920b04600c83cc242656e173d11c0858990e733c14447f390"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/capturas/enroll-de-320.png",
+      "sha256": "d90187058af7bdf0a69bf6b57fa8a5e3e4ba726a8a026a5509318ee68fc05c11"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/capturas/enroll-de.png",
+      "sha256": "025cab27c2e031401b2b65ac0393aee6fc711a4f552d5681ed5c758041cd4e3a"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/capturas/enroll-en.png",
+      "sha256": "a8029b5d10b33371cdf8d926e4df3f8b6a183b8d6b0d9c46d34a1d479a2261fc"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/capturas/enroll-es.png",
+      "sha256": "df8524c7362b24b2482b5897d935c6104295245c70b5933630cfd3bf79b5ac38"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/capturas/login-de.png",
+      "sha256": "dfeb87c744f5578985834c3f181b06fcc2393bf895387eff3dcf7f2ad8b1782e"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/capturas/login-en.png",
+      "sha256": "37190c3a5c2ee89dd1fd87cb24160a8a75fb5c76a89770914640990718634540"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/capturas/login-es.png",
+      "sha256": "6a4708c2bf46da60ce7aff3f38f4e7b8a2907c733f54e9d155c3164c7c7708e2"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/capturas/verify-de.png",
+      "sha256": "d67690ddb85de694ecc641a4243ecbc175f025c187b04a80603720b58b846c52"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/capturas/verify-en.png",
+      "sha256": "3ec9ba5ab2482f6ae55c1118adc89dada7e3bd9fe5c3d2c70bddc2fde2950b56"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/capturas/verify-es.png",
+      "sha256": "5c96bea2048a2b886a7bacc2df9acca9ec2cc6add185c1f433c747836df82dab"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/CAPTURAS.json",
+      "sha256": "0b69a9879bed019eb4f78b43f5fb9fc8e838914ca590394dfb451b410d97d8b1"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/CATALOGO-QA-DELTA.json",
+      "sha256": "f8f49e559feeb0192846a0f5288263343339ab4e4ea0d3cee0f11af131bb8c01"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/DELTA-RAIZ.diff",
+      "sha256": "7a9228aae6008965ef5f6004c397128efc5cb7c44284a288e9558372873737c7"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/EJECUCIONES.json",
+      "sha256": "835df06adaea4e3c7d87146079937fd1fe5d61d0c2c2302ab9e71f6fb8dea912"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/FRONTEND.json",
+      "sha256": "2779ba6cdb3e9446c24ffcd080dfdedfa11c70f5cb3e74bd93ec2b78f3a32183"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/INTEGRIDAD.json",
+      "sha256": "abda3b8abfad7d55296f41247a0043a4a1b93bdb649fd6cc1a0aa5da9a1177b2"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/INTENTOS.json",
+      "sha256": "e61954b7473002e3b3d32027525bc108a4ac572ba59395859160634deb7a5230"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/INVESTIGACION.json",
+      "sha256": "7d2589b554abb8ffff8bd2eb31f97387c6ab515641ab395ccc04c394eb3283f6"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/native-dialog-escape-canary.json",
+      "sha256": "20d5ab9439fb77c6d64ed31b69aa1eeded0c9e7ec6be8ee8d2fc0c6fd6de8d62"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/native-dialog-focus-canary.json",
+      "sha256": "47cab9f42e20249f6e05b712a4470774e49e8323fa13c2f818df9281c6bbb180"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/NAVEGADOR.json",
+      "sha256": "03b66fd329a4b398c1ce71634f5b1d2d43fba40e48a64eab7c32900e21bff553"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/RESULTADOS.md",
+      "sha256": "f1295221d864689233bf2ac28a135bbd22c8f105b1cb30c3e818c888677a6a81"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/review/ADENDA-RAIZ.md",
+      "sha256": "0d1802e811fdddca83d5729e0f407a2bc652e39e47b61c9ea1c89cc936b8cb7f"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/review/ARCHIVOS-Y-SIMBOLOS.md",
+      "sha256": "f884fd3a69053824c6b6964696cf90324d8cff3b4da1a56170cfa75f04033232"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/review/DICTAMEN.md",
+      "sha256": "a2c714150d95dca2304b52cd57b520caf83d8b7b35edc38f6edc24f96a220f58"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/review/INVARIANCE-PROBE.JSON",
+      "sha256": "060a726e8d1ab4e386b162d58fc58d919c02a16589694fcf9ebbf8526f23dfc9"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/review/LOCALE-PROBE.JSON",
+      "sha256": "a3fca6c0733c5df474bfb873840544f435e433c897a677a00007dd660a42d68e"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/review/NAME-FOCUS-BEFORE42.JSON",
+      "sha256": "41f25912c3ea9bc10ff7d607b99e072664dc86737740efd2041383f95332e8ae"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/review/NAME-FOCUS-CORRECTED42V2.JSON",
+      "sha256": "3cf909a80bbd87f4c49f101534e9f5e5bbd28856a98a9e0424ebaf4d6b2bafa9"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/review/NAME-FOCUS-ROOT42.JSON",
+      "sha256": "c18254d0f60cb85ac7487d8cd8e821357d17ce6e3c29e8dd802560c32fcaa4d5"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/review/NATIVE-CLOSE-BEFORE42.JSON",
+      "sha256": "9710d8b9356888e5f98bd138126c66904b32e5ffc38639ffb7f98f6ddc6190aa"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/review/NATIVE-CLOSE-CORRECTED42.JSON",
+      "sha256": "4648ed810095c5b6a67a43b608f3a889c173bd0ec6ee37bde045c8b6a50e40ab"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/review/NATIVE-CLOSE-CORRECTED42V2.JSON",
+      "sha256": "9fa0a2ae8b87d61683520014ce7f3bd69211392cbc5ae57e5c35ab95a7a867e6"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/review/NATIVE-CLOSE-ROOT42.JSON",
+      "sha256": "75acd5a4ac28aaf1c6a7c001337dd7392923a8a992a57f0949be809501b17672"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/review/PRODUCTO-REVISADO.diff",
+      "sha256": "a12260227a0dbcda86791b377e184bd62f795c6be9a5d841754e4521fbbb050d"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/review/ROOT-DELTA-CHECK.json",
+      "sha256": "3b4528d4d663bf11b096cf73cbee3b12ffc3d2e5926c583c086d5d25f0609fa5"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/review/SHA256SUMS-REVIEW.txt",
+      "sha256": "1949db5be7b9945328289acd3b6ee6effe0c5c6e7f083eaefc398d0bb158014f"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/review/SONDAS-PROPIAS.json",
+      "sha256": "a302ce2f68cba57916d199a2218f2b6d555ccf5b847ef2ee38929a091f6b3cd5"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/review/SOURCE-PROBE.JSON",
+      "sha256": "dc322d37c43f4adf439b333b1c0b0612352cd91ee111fb20b4c897cb952d66ce"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/review/VERIFICACION-FINAL.json",
+      "sha256": "9cbea0da22acf315f33654a03c897ec822bf76bda520ddd6844bc5a0e70ff6fa"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/ROJO-VERDE.json",
+      "sha256": "899b1560b79d85aac0b10c681a16b4e14d22b78bb3f9d95fcc26770fcfc48e12"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/SINCRONIZACION-RAIZ.json",
+      "sha256": "4a847d50f3402b34fb5dbd87bbb82d65b433448de39474102fbfdb89f609423f"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/VERIFICACION-CIERRE.json",
+      "sha256": "30ef608b422f8e825c7f77729beb0cbc198dde7f9a699f92b25b59f9baae20ab"
+    }
+  ],
+  "priorReviews": [
+    {
+      "path": "evidence/s1-20261116/f11-01-coordinador/review/DICTAMEN.md",
+      "sha256": "1938bbec5d8d1b9d943fc375720184e67e21181e56bfe7aa50d6fe816bd4c47d"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-02-reauth/review/ADENDA-RAIZ.md",
+      "sha256": "a54366142620860f280449d30a1cb47c9b165b82feb38a31a20fdd234a8f44bf"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-02-reauth/review/DICTAMEN.md",
+      "sha256": "8221268a401f6fc2a4be5a5fdda538498da2aa1439e8b60696c4d627bba5d395"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-03-contexto/review/ADENDA-RAIZ.md",
+      "sha256": "4c04dfd8c179a8d8b426b90255cd498b343f42806c053f01505a9f7d2b74c7f8"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-03-contexto/review/DICTAMEN.md",
+      "sha256": "744d0d3fa2351c0e3e8817766f330e6d483af26565a7fa821fb40854b0d6b523"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/review/ADENDA-RAIZ.md",
+      "sha256": "0d1802e811fdddca83d5729e0f407a2bc652e39e47b61c9ea1c89cc936b8cb7f"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-04-visual/review/DICTAMEN.md",
+      "sha256": "a2c714150d95dca2304b52cd57b520caf83d8b7b35edc38f6edc24f96a220f58"
+    }
+  ],
+  "frontendFiles": [
+    {
+      "path": "app.css",
+      "sha256": "259db36410d51571cc567331bad6852dbbe67871ab64273a992b8affc06c14f7"
+    },
+    {
+      "path": "app.js",
+      "sha256": "953a0e4280341c8c1f3076f28d9f47b4ea4ca4accc2ac628b1dd3eeb5ce1ba19"
+    },
+    {
+      "path": "assets/fonts/ibm-plex-mono-latin-400-normal.woff2",
+      "sha256": "08949f728dc52d528e69b1667d15c89a5686a4ee9a296ff90983985f99c380f7"
+    },
+    {
+      "path": "assets/fonts/ibm-plex-mono-latin-ext-400-normal.woff2",
+      "sha256": "6bc0f226a5b7884a8170e3f62c63d7675609d4631bdc5931b5cdab81821f00eb"
+    },
+    {
+      "path": "assets/fonts/ibm-plex-sans-latin-400-normal.woff2",
+      "sha256": "3b646991d30055a93a4ecc499713d4347953a74a947ecab435ab72070cbdab0e"
+    },
+    {
+      "path": "assets/fonts/ibm-plex-sans-latin-600-normal.woff2",
+      "sha256": "8960851d691c054ed38e259bdcf1a6190d157b4203ed5bb32c632a863fb8ec2f"
+    },
+    {
+      "path": "assets/fonts/ibm-plex-sans-latin-ext-400-normal.woff2",
+      "sha256": "c93d2a12aaa280f68b9ab7b726ff8dfedda67c99ef9abed047c1847a1cc6d583"
+    },
+    {
+      "path": "assets/fonts/ibm-plex-sans-latin-ext-600-normal.woff2",
+      "sha256": "b25dfd4f979e442ae1e25cd0894463434cf01ba21ac1a35d39f4a82bd4cc060e"
+    },
+    {
+      "path": "assets/fonts/space-grotesk-latin-600-normal.woff2",
+      "sha256": "685bbbf69fa616df1ef81847c85fc76be097ddfb3468ff2257be54511ab3130f"
+    },
+    {
+      "path": "assets/fonts/space-grotesk-latin-ext-600-normal.woff2",
+      "sha256": "0bdc872e2806e0eb2ecca08221ea0b49d36efd9b9239a5744b81afbc0376e9cf"
+    },
+    {
+      "path": "index.html",
+      "sha256": "1184e66ae3ae3c780b3eb43a6b5839d010511317cb8337292c2fa8aa4e2988e6"
+    },
+    {
+      "path": "licenses/ibm-plex-mono-LICENSE.txt",
+      "sha256": "23b0a9d0c6d3f140a0b77e483c5cfa6bba574325ef5cb189ed9f2fec4884533f"
+    },
+    {
+      "path": "licenses/ibm-plex-sans-LICENSE.txt",
+      "sha256": "d0283623ef57e722fd0eb688a8041589670c608ab780cd3612d06ba6f153d3fd"
+    },
+    {
+      "path": "licenses/react-dom-LICENSE.txt",
+      "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85"
+    },
+    {
+      "path": "licenses/react-LICENSE.txt",
+      "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85"
+    },
+    {
+      "path": "licenses/space-grotesk-LICENSE.txt",
+      "sha256": "18a4de52385f6b988782639d5d0cc1326e5a8c2de9a7f01d7b20d9aedcc60943"
+    },
+    {
+      "path": "vendor/react-dom.production.min.js",
+      "sha256": "21758ed084cd0e37e735722ee4f3957ea960628a29dfa6c3ce1a1d47a2d6e4f7"
+    },
+    {
+      "path": "vendor/react.production.min.js",
+      "sha256": "4b4969fa4ef3594324da2c6d78ce8766fbbc2fd121fff395aedf997db0a99a06"
+    }
+  ],
+  "frontendSha256": "953a0e4280341c8c1f3076f28d9f47b4ea4ca4accc2ac628b1dd3eeb5ce1ba19",
+  "serverSha256": "768df75ea0db5afa349d4d8a4191856cd83b29a19b35ab4d1541b3b5f3f177bf",
+  "testsSha256": "7744039925458b2dd10ea8442d43e387c8f9fa4e0e12e6bd6a49754c1f2673a8",
+  "preservedCandidate20Archives": [
+    {
+      "path": ".local/admin-data-package20/build01/RackClick-Bundle-48-20.zip",
+      "bytes": 120035617,
+      "sha256": "c69a82210a4f221058c088d01e5b70a13c4ec1855386692c44774cc6ee28efea"
+    },
+    {
+      "path": ".local/admin-data-package20/build01/RackClick-Payload-20.zip",
+      "bytes": 120237171,
+      "sha256": "df4cef5142a3eb7eac302bd3a4d058bfc2092bb258b4332280a2301253bb669a"
+    },
+    {
+      "path": ".local/admin-data-package20/build01/RackClick-Servidor-20.zip",
+      "bytes": 120265531,
+      "sha256": "532e966250a0a54e07aac8f3b2812813c7782c9e5872d6f0630b7eae66f53043"
+    },
+    {
+      "path": ".local/admin-data-package20/build01/RackClick-Core20.zip",
+      "bytes": 9630869,
+      "sha256": "b514876ed664a6a3ae7b733993e2522a70dc752651865cb7564c0a04cc5f1577"
+    },
+    {
+      "path": ".local/admin-data-package20/build01/RackClick-Windows-Online-20.zip",
+      "bytes": 11555659,
+      "sha256": "2644dc115ed03086a5a1d60b5e6418989350ebaf08942e8c07d81a5bdda813fb"
+    }
+  ],
+  "oldCandidateFrontend": [
+    {
+      "archive": ".local/admin-data-package20/build01/RackClick-Bundle-48-20.zip",
+      "member": "application/frontend/app.js",
+      "sha256": "03537b7f59e0d71ef83f45401a95377578f716ce26030ab9ff6086570c017ef4",
+      "equalsFinalFrontend": false
+    },
+    {
+      "archive": ".local/admin-data-package20/build01/RackClick-Core20.zip",
+      "member": "application/frontend/app.js",
+      "sha256": "03537b7f59e0d71ef83f45401a95377578f716ce26030ab9ff6086570c017ef4",
+      "equalsFinalFrontend": false
+    }
+  ],
+  "qaCatalogAndGuideUnchanged": true,
+  "productChanged": false,
+  "buildExecuted": false,
+  "packageBuiltOrInstalled": false,
+  "vmAccessed": false,
+  "installedAcceptance": false
+}

@@ -1,0 +1,61 @@
+{
+  "checkpoint": "I-02.05",
+  "step": 56,
+  "status": "in_progress",
+  "creditAdded": 0,
+  "checkpointComplete": false,
+  "dependency": "I-02.04 full implementation remains incomplete",
+  "newExecuted": {
+    "componentPg": 4,
+    "legacyHttp": 20,
+    "browserScenario": 1,
+    "browserBlocks": 4,
+    "omitted": 0
+  },
+  "coverage": [
+    {
+      "requirement": "cambios ajenos y UUID de inventario reutilizados",
+      "level": "legacy HTTP v1 only",
+      "status": "partial",
+      "remaining": "All new inverse families and Redo require I02.04"
+    },
+    {
+      "requirement": "evidencia corrupta",
+      "level": "legacy HTTP v1 newly rerun; component55 evidence reused",
+      "status": "partial",
+      "remaining": "Semantic v2 rows and whole root not implemented"
+    },
+    {
+      "requirement": "concurrencia",
+      "level": "4 new component cases plus legacy HTTP",
+      "status": "partial",
+      "remaining": "Full command/consent/causal lock protocol"
+    },
+    {
+      "requirement": "replay y rollback",
+      "level": "legacy HTTP/GUI plus new outer rollback component case",
+      "status": "partial",
+      "remaining": "Full authorized v2/Redo and consent replay"
+    },
+    {
+      "requirement": "GUI y manual",
+      "level": "Existing v1 GUI rerun and availability-aware supplement",
+      "status": "partial",
+      "remaining": "GUI v2/Redo EN-DE-ES, QA cases when actually available"
+    },
+    {
+      "requirement": "revisión distinta",
+      "level": "bounded batch review",
+      "status": "batch_reviewed_checkpoint_still_pending",
+      "remaining": "Complete checkpoint needs full future integration review"
+    }
+  ],
+  "notProven": [
+    "All33commands/8variants",
+    "Inventory semantic v2 evidence",
+    "Consent protocol",
+    "Any new inverse or Redo GUI",
+    "Native installer or VM persistence",
+    "Whole checkpoint completion"
+  ]
+}

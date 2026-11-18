@@ -1,0 +1,1237 @@
+--- before/development/frontend/src/api.ts
++++ after/development/frontend/src/api.ts
+@@ -23,13 +23,21 @@
+   fetcher: typeof fetch;
+   constructor(fetcher: typeof fetch = fetch) { this.fetcher = fetcher; }
+   async request(path: string, init: RequestInit = {}) {
++    const generation = this.authenticationGeneration, actorId = this.actorId, csrf = this.csrf;
++    const uncertainWrite = !!init.method && init.method !== 'GET';
++    const requireContext = () => {
++      if (generation !== this.authenticationGeneration || actorId !== this.actorId || csrf !== this.csrf)
++        throw new ApiError(409, path === '/me' || path.startsWith('/auth/') ? 'authentication_changed' : 'actor_changed', uncertainWrite);
++    };
+     let response: Response;
+     try { response = await this.fetcher.call(globalThis, '/api/v1' + path, { ...init, credentials: 'same-origin', cache: 'no-store', redirect: 'error' }); }
+-    catch { throw new ApiError(0, 'network_unconfirmed', !!init.method && init.method !== 'GET'); }
++    catch { requireContext(); throw new ApiError(0, 'network_unconfirmed', uncertainWrite); }
++    requireContext();
+     if (response.status === 204) return { data: null, etag: null, status: response.status };
+     let data: any;
+     try { data = await response.json(); }
+-    catch { throw new ApiError(response.status, 'response_invalid', response.ok || response.status >= 500); }
++    catch { requireContext(); throw new ApiError(response.status, 'response_invalid', response.ok || response.status >= 500); }
++    requireContext();
+     if (!response.ok) throw new ApiError(response.status, typeof data?.error === 'string' ? data.error : 'request_failed', response.status >= 500);
+     return { data, etag: response.headers.get('ETag'), status: response.status };
+   }
+@@ -138,7 +146,13 @@
+     this.actorId = identity.user.id;
+     return identity;
+   }
+-  async logout() { await this.request('/auth/logout', { method: 'POST', headers: { 'X-RackClick-CSRF': this.csrf } }); this.cancelAuthentication(); }
++  async logout() {
++    const generation = this.authenticationGeneration, actorId = this.actorId, csrf = this.csrf;
++    await this.request('/auth/logout', { method: 'POST', headers: { 'X-RackClick-CSRF': this.csrf } });
++    this.requireGeneration(generation);
++    if (actorId !== this.actorId || csrf !== this.csrf) throw new ApiError(409, 'authentication_changed', true);
++    this.cancelAuthentication();
++  }
+   async house(): Promise<Resource> {
+     const { data, etag } = await this.request('/systemhaus');
+     if (!resource(data) || etag !== '"' + data.revision + '"') throw new ApiError(200, 'response_invalid');
+--- before/development/frontend/src/admin-users.ts
++++ after/development/frontend/src/admin-users.ts
+@@ -39,6 +39,7 @@
+ export async function userStatus(api: RackClickApi, draft: UserDraft) {
+  if (api.actorId !== draft.actorId) throw new ApiError(409, 'actor_changed');
+  const { data } = await api.request('/admin/users/operations/' + draft.requestId);
++ if (api.actorId !== draft.actorId) throw new ApiError(409, 'actor_changed');
+  return userOutcome(data, draft);
+ }
+ function userOutcome(data: any, draft: UserDraft) {
+--- before/development/frontend/src/inventory-api.ts
++++ after/development/frontend/src/inventory-api.ts
+@@ -52,7 +52,12 @@
+  const authority=(uncertain=false)=>{if(signal?.aborted||!api.actorId||api.actorId!==operation.actorId)throw new ApiError(409,'actor_changed',uncertain)};
+  authority();
+  if(!compensationUuid(operation.customerId)||!compensationUuid(operation.requestId))throw new ApiError(422,'request_invalid');
+- const {data}=await api.request('/customers/'+encodeURIComponent(operation.customerId)+'/operations/'+encodeURIComponent(operation.requestId),{method:'GET',signal});
++ const {data}=await api.request('/customers/'+encodeURIComponent(operation.customerId)+'/operations/'+encodeURIComponent(operation.requestId),{method:'GET',signal}).catch(error=>{
++  // This lookup reconciles an already uncertain write. A stale authentication
++  // response cannot turn its original intention into a confirmed rejection.
++  if(error.code==='actor_changed')throw new ApiError(409,'actor_changed',true);
++  throw error;
++ });
+  authority(true);
+  const keys=data&&typeof data==='object'?Object.keys(data).sort().join():'';
+  const expectedKeys=data?.state==='cancelled'?'customerId,operation,operationId,requestId,revision,state':'customerId,operation,requestId,revision,state';
+--- before/development/frontend/src/AdminUsers.jsx
++++ after/development/frontend/src/AdminUsers.jsx
+@@ -80,7 +80,7 @@
+   try {
+    const identity=await api.login(session.user.userName,secret);
+    if(scopeRef.current!==scope||!scope.live)return;
+-   if(identity.user.id!==actor){try{await api.logout()}catch{}api.csrf='';api.actorId='';throw {status:409,code:'actor_changed'}}
++   if(identity.user.id!==actor){const rejectedActor=api.actorId,rejectedCsrf=api.csrf;try{await api.logout()}catch{}if(scopeRef.current!==scope||!scope.live||((api.actorId||api.csrf)&&(api.actorId!==rejectedActor||api.csrf!==rejectedCsrf)))return;api.csrf='';api.actorId='';throw {status:409,code:'actor_changed'}}
+    if(!current())return;
+    const restored=await userJournal('read',actor);
+    if(!current())return;
+@@ -94,5 +94,5 @@
+  const authenticationForm=expired&&<form className="rc-form" data-admin-users-login onSubmit={reauthenticate}><p>{loginWords.identity}: {session.user.userName}</p><label>{loginWords.password}<input name="adminUsersLoginPassword" type="password" autoComplete="current-password" value={reauthPassword} onChange={e=>setReauthPassword(e.target.value)} disabled={busy}/></label><button type="submit" disabled={busy||!reauthPassword}>{loginWords.signIn}</button></form>;
+  const onboardingReceipt=visibleUserCreationReceipt(receipt,{actor,apiActor:api.actorId,current:current(),authorized}),onboardingBlocked=onboardingReceipt?continuationBlock():null;
+  const message=error&&(error.status===403?w.denied:(error.status===401||error.code==='actor_changed')?w.expired:error.status===412?w.conflict:error.code==='draft_storage_unavailable'?(onboardingReceipt?onboardingWords[lang].pending:w.storage):w[error.code]||w.error);
+- return <main className="ir-clients-home rc-admin-users"><header><h1>{w.title}</h1><button onClick={onHome}>{w.home}</button></header><p>{w.scope}</p>{authenticationForm}<div className="rc-admin-layout"><AdminSectionNavigation lang={lang} current={navigation?.id} onNavigate={navigate} showInventoryData={canManageInventoryData}/><div className="rc-admin-panels">{canManageInventoryData&&<AdminInventoryData api={api} session={session} lang={lang} blocked={busy||!!pending||selectionBlocked} onBlockedChange={inventoryDataBlock} onInventoryChanged={onInventoryChanged}/>}<fieldset disabled={canManageInventoryData&&dataBlocked} style={{border:0,margin:0,padding:0,minWidth:0}} data-admin-account-controls><section id="rc-admin-user-selection" className="rc-group-creation" data-admin-user-selection><h2>{sw.title}</h2><p>{sw.help}</p><div className="rc-form"><label>{sw.title}<select name="adminSelectedUser" value={selectedUserId} disabled={!snapshot||!listCurrent()||busy||!!pending||selectionBlocked} onChange={e=>chooseUser(e.target.value)}><option value="">{sw.choose}</option>{snapshot?.users.map(u=><option key={u.id} value={u.id}>{u.userName} · {u.active?w.active:w.inactive} · {u.id.slice(0,8)}</option>)}{selectedUserId&&!snapshot?.users.some(u=>u.id===selectedUserId)&&<option value={selectedUserId}>{sw.missing} · {selectedUserId}</option>}</select></label></div>{selectedUserId&&snapshot?.users.filter(u=>u.id===selectedUserId).map(u=><article className="rc-detail" data-selected-user-summary={u.id} key={u.id}><h3>{u.userName}</h3><p>{u.active?w.active:w.inactive} · {u.id}</p><button type="button" data-selected-user-memberships onClick={()=>navigate('user-memberships')}>{nw.userMembers}</button></article>)}{selectionBlocked&&<p role="status" data-admin-selection-locked>{sw.locked}</p>}</section><button onClick={refresh} disabled={busy}>{w.refresh}</button>{snapshot&&<p role="status">{pending&&status!=='unknown'?w.pending:w[status]}</p>}{message&&<div role="alert" className="rc-error">{message}</div>}<AdminUserOnboarding receipt={onboardingReceipt} actor={actor} lang={lang} blocked={onboardingBlocked} onContinue={continueOnboarding}/>{pending&&<div className="ir-warning"><p>{w.pending}</p><button onClick={check} disabled={busy}>{w.check}</button><p>{w.cancelHelp}</p><button data-cancel-user onClick={cancel} disabled={busy}>{w.cancel}</button></div>}<section id="rc-admin-account-create" className="rc-client-section rc-admin-section" tabIndex={-1} aria-label={nw.create}><h2>{nw.create}</h2><form className="rc-form" onSubmit={save}><label>{w.username}<input name="newUsername" required value={username} disabled={busy||!!pending} onChange={e=>newIntent(setUsername,e.target.value)}/></label><label>{w.password}<input name="newPassword" type="password" autoComplete="new-password" required minLength={16} maxLength={1024} value={password} disabled={busy} onChange={e=>newIntent(setPassword,e.target.value)}/></label><button type="submit" disabled={busy||!ready||!snapshot||(!pending&&!listCurrent())}>{pending?w.retry:w.save}</button></form></section><section id="rc-admin-user-state" className="rc-admin-section" tabIndex={-1} aria-label={nw.state}><AdminUserState selectedUserId={selectedUserId} onSelectionGuard={registerSelectionGuard} api={api} actor={actor} userName={session.user.userName} lang={lang} onChanged={load}/></section><section id="rc-admin-user-mfa" className="rc-admin-section" tabIndex={-1} aria-label={mfaAccountWords[lang].adminTitle}><MfaAccountPanel api={api} session={session} targetUserId={selectedUserId} lang={lang} onChanged={load} onReauthenticate={onReauthenticate} onSelectionGuard={registerSelectionGuard}/></section><section id="rc-admin-user-password" className="rc-admin-section" tabIndex={-1} aria-label={nw.password}><AdminUserPassword selectedUserId={selectedUserId} onSelectionGuard={registerSelectionGuard} api={api} actor={actor} userName={session.user.userName} lang={lang} onChanged={load}/></section><section id="rc-admin-user-sessions" className="rc-admin-section" tabIndex={-1} aria-label={nw.sessions}><AdminUserSessions selectedUserId={selectedUserId} onSelectionGuard={registerSelectionGuard} api={api} actor={actor} userName={session.user.userName} lang={lang} onChanged={load}/></section><section id="rc-admin-effective-permissions" className="rc-admin-section" tabIndex={-1} aria-label={nw.effective}><AdminEffectivePermissions selectedUserId={selectedUserId} onSelectionGuard={registerSelectionGuard} key={actor} api={api} actor={actor} lang={lang}/></section><section id="rc-admin-account-list" className="rc-admin-section" tabIndex={-1} aria-label={nw.accounts}><h2>{nw.accounts}</h2><div className="ir-client-cards">{snapshot?.users.map(u=><article className="ir-client-card" key={u.id} data-user-id={u.id}><h2>{u.userName}</h2><span>{u.active?w.active:w.inactive}</span></article>)}</div></section><button data-admin-groups aria-expanded={groupsOpen} aria-controls="rc-admin-groups-content" onClick={toggleGroups}>{groupWords[lang].title}</button><div id="rc-admin-groups-content" hidden={!groupsOpen}>{groupsMounted&&<AdminGroups selectedUserId={selectedUserId} onSelectionGuard={registerSelectionGuard} api={api} actor={actor} lang={lang}/>}</div></fieldset></div></div></main>;
++ return <main className="ir-clients-home rc-admin-users"><header><h1>{w.title}</h1><button onClick={onHome}>{w.home}</button></header><p>{w.scope}</p>{authenticationForm}<div className="rc-admin-layout"><AdminSectionNavigation lang={lang} current={navigation?.id} onNavigate={navigate} showInventoryData={canManageInventoryData}/><div className="rc-admin-panels">{canManageInventoryData&&<AdminInventoryData api={api} session={session} lang={lang} blocked={busy||!!pending||selectionBlocked} onBlockedChange={inventoryDataBlock} onInventoryChanged={onInventoryChanged}/>}<fieldset disabled={canManageInventoryData&&dataBlocked} style={{border:0,margin:0,padding:0,minWidth:0}} data-admin-account-controls><section id="rc-admin-user-selection" className="rc-group-creation" data-admin-user-selection><h2>{sw.title}</h2><p>{sw.help}</p><div className="rc-form"><label>{sw.title}<select name="adminSelectedUser" value={selectedUserId} disabled={!snapshot||!listCurrent()||busy||!!pending||selectionBlocked} onChange={e=>chooseUser(e.target.value)}><option value="">{sw.choose}</option>{snapshot?.users.map(u=><option key={u.id} value={u.id}>{u.userName} · {u.active?w.active:w.inactive} · {u.id.slice(0,8)}</option>)}{selectedUserId&&!snapshot?.users.some(u=>u.id===selectedUserId)&&<option value={selectedUserId}>{sw.missing} · {selectedUserId}</option>}</select></label></div>{selectedUserId&&snapshot?.users.filter(u=>u.id===selectedUserId).map(u=><article className="rc-detail" data-selected-user-summary={u.id} key={u.id}><h3>{u.userName}</h3><p>{u.active?w.active:w.inactive} · {u.id}</p><button type="button" data-selected-user-memberships onClick={()=>navigate('user-memberships')}>{nw.userMembers}</button></article>)}{selectionBlocked&&<p role="status" data-admin-selection-locked>{sw.locked}</p>}</section><button onClick={refresh} disabled={busy}>{w.refresh}</button>{snapshot&&<p role="status">{pending&&status!=='unknown'?w.pending:w[status]}</p>}{message&&<div role="alert" className="rc-error">{message}</div>}<AdminUserOnboarding receipt={onboardingReceipt} actor={actor} lang={lang} blocked={onboardingBlocked} onContinue={continueOnboarding}/>{pending&&<div className="ir-warning"><p>{w.pending}</p><button onClick={check} disabled={busy}>{w.check}</button><p>{w.cancelHelp}</p><button data-cancel-user onClick={cancel} disabled={busy}>{w.cancel}</button></div>}<section id="rc-admin-account-create" className="rc-client-section rc-admin-section" tabIndex={-1} aria-label={nw.create}><h2>{nw.create}</h2><form className="rc-form" onSubmit={save}><label>{w.username}<input name="newUsername" required value={username} disabled={!ready||busy||!!pending} onChange={e=>newIntent(setUsername,e.target.value)}/></label><label>{w.password}<input name="newPassword" type="password" autoComplete="new-password" required minLength={16} maxLength={1024} value={password} disabled={!ready||busy} onChange={e=>newIntent(setPassword,e.target.value)}/></label><button type="submit" disabled={busy||!ready||!snapshot||(!pending&&!listCurrent())}>{pending?w.retry:w.save}</button></form></section><section id="rc-admin-user-state" className="rc-admin-section" tabIndex={-1} aria-label={nw.state}><AdminUserState selectedUserId={selectedUserId} onSelectionGuard={registerSelectionGuard} api={api} actor={actor} userName={session.user.userName} lang={lang} onChanged={load}/></section><section id="rc-admin-user-mfa" className="rc-admin-section" tabIndex={-1} aria-label={mfaAccountWords[lang].adminTitle}><MfaAccountPanel api={api} session={session} targetUserId={selectedUserId} lang={lang} onChanged={load} onReauthenticate={onReauthenticate} onSelectionGuard={registerSelectionGuard}/></section><section id="rc-admin-user-password" className="rc-admin-section" tabIndex={-1} aria-label={nw.password}><AdminUserPassword selectedUserId={selectedUserId} onSelectionGuard={registerSelectionGuard} api={api} actor={actor} userName={session.user.userName} lang={lang} onChanged={load}/></section><section id="rc-admin-user-sessions" className="rc-admin-section" tabIndex={-1} aria-label={nw.sessions}><AdminUserSessions selectedUserId={selectedUserId} onSelectionGuard={registerSelectionGuard} api={api} actor={actor} userName={session.user.userName} lang={lang} onChanged={load}/></section><section id="rc-admin-effective-permissions" className="rc-admin-section" tabIndex={-1} aria-label={nw.effective}><AdminEffectivePermissions selectedUserId={selectedUserId} onSelectionGuard={registerSelectionGuard} key={actor} api={api} actor={actor} lang={lang}/></section><section id="rc-admin-account-list" className="rc-admin-section" tabIndex={-1} aria-label={nw.accounts}><h2>{nw.accounts}</h2><div className="ir-client-cards">{snapshot?.users.map(u=><article className="ir-client-card" key={u.id} data-user-id={u.id}><h2>{u.userName}</h2><span>{u.active?w.active:w.inactive}</span></article>)}</div></section><button data-admin-groups aria-expanded={groupsOpen} aria-controls="rc-admin-groups-content" onClick={toggleGroups}>{groupWords[lang].title}</button><div id="rc-admin-groups-content" hidden={!groupsOpen}>{groupsMounted&&<AdminGroups selectedUserId={selectedUserId} onSelectionGuard={registerSelectionGuard} api={api} actor={actor} lang={lang}/>}</div></fieldset></div></div></main>;
+ }
+--- before/development/frontend/src/ServerApp.jsx
++++ after/development/frontend/src/ServerApp.jsx
+@@ -54,34 +54,41 @@
+ function NameDialog({ draft, setDraft, onClose, onCommitted, reload, lang, onPendingChange }) {
+  const w = words[lang], iw = inventoryWords[lang], [busy, setBusy] = useState(false), [error, setError] = useState(null), [operation, setOperation] = useState(draft.operation || null), [conflict, setConflict] = useState(false), [unconfirmed, setUnconfirmed] = useState(!!draft.operation), [reauthPassword, setReauthPassword] = useState('');
+  const dialog = useRef(null), input = useRef(null);
+- useEffect(() => { dialog.current.showModal(); input.current.focus(); return () => { dialog.current?.close(); }; }, []);
++ const context=draft.actorId+':'+draft.kind+':'+(draft.id||''),scopeRef=useRef({context,live:false});
++ if(scopeRef.current.context!==context)scopeRef.current={context,live:false};
++ const scope=scopeRef.current,sameScope=()=>scopeRef.current===scope&&scope.live,inContext=()=>sameScope()&&api.actorId===draft.actorId;
++ useEffect(() => { scope.live=true;setBusy(false);setError(null);setOperation(draft.operation||null);setUnconfirmed(!!draft.operation);setConflict(false);setReauthPassword('');dialog.current.showModal(); input.current.focus(); return () => { scope.live=false;dialog.current?.close(); }; }, [scope]);
+  useEffect(() => { const protect = e => { e.preventDefault(); e.returnValue = ''; }; window.addEventListener('beforeunload', protect); return () => window.removeEventListener('beforeunload', protect); }, []);
+  async function submit(event) {
+-  event.preventDefault(); if (busy || conflict) return;
++  event.preventDefault(); if (!sameScope() || busy || conflict) return;
+   if ((error?.status === 401 || error?.code === 'actor_changed') && reauthPassword) { await reauthenticate(); return; }
++  if(!inContext()){setError(new ApiError(409,'actor_changed'));return;}
+   setBusy(true); setError(null);
+   const current = operation || api.prepare(draft.kind, draft.name, draft.revision, draft.id, draft.actorId);
+   let confirmed = false;
+   try {
+-   if (!operation) { await pendingJournal.put(pendingRecord(current, draft.kind, draft.name)); setOperation(current); await onPendingChange(); }
+-   const result = await api.execute(current); confirmed = true;
++   if (!operation) { await pendingJournal.put(pendingRecord(current, draft.kind, draft.name));if(!inContext())return;setOperation(current);await onPendingChange();if(!inContext())return; }
++   const result = await api.execute(current);if(!inContext())return;confirmed = true;
+    try { await pendingJournal.remove(current.requestId, current.actorId); } catch {}
+-   await onPendingChange(); onCommitted(result, draft.kind);
++   if(!inContext())return;await onPendingChange();if(!inContext())return;onCommitted(result, draft.kind);
+   }
+-  catch (e) { if (confirmed) { onClose(); return; } setError(e); const pending = mutationRemainsUnconfirmed(unconfirmed, e); setUnconfirmed(pending); if (!pending) { try { await pendingJournal.remove(current.requestId, current.actorId); } catch {} setOperation(null); await onPendingChange(); } if (e.status === 412 && !pending) setConflict(true); }
+-  finally { setBusy(false); }
++  catch (e) { if(!inContext())return;if (confirmed) { onClose(); return; } setError(e); const pending = mutationRemainsUnconfirmed(unconfirmed, e); setUnconfirmed(pending); if (!pending) { try { await pendingJournal.remove(current.requestId, current.actorId); } catch {}if(!inContext())return;setOperation(null);await onPendingChange();if(!inContext())return; } if (e.status === 412 && !pending) setConflict(true); }
++  finally { if(sameScope())setBusy(false); }
+  }
+  async function reauthenticate() {
++  if(!sameScope()||busy)return;
+   setBusy(true);
+-  try { const identity = await api.login(draft.userName, reauthPassword); setReauthPassword(''); if (identity.user.id !== draft.actorId) { try { await api.logout(); } catch {} finally { api.csrf = ''; api.actorId = ''; } throw { status: 409, code: 'actor_changed' }; } setError(null); }
+-  catch (e) { setError(e.status === 401 ? { ...e, code: 'credentials_invalid' } : e); }
+-  finally { setBusy(false); }
++  const secret=reauthPassword;setReauthPassword('');
++  try { const identity = await api.login(draft.userName, secret);if(!sameScope())return;if (identity.user.id !== draft.actorId) { const rejectedActor=api.actorId,rejectedCsrf=api.csrf;try { await api.logout(); } catch {}if(!sameScope()||((api.actorId||api.csrf)&&(api.actorId!==rejectedActor||api.csrf!==rejectedCsrf)))return;api.csrf = ''; api.actorId = '';throw { status: 409, code: 'actor_changed' }; }if(inContext())setError(null); }
++  catch (e) { if(sameScope())setError(e.status === 401 ? { ...e, code: 'credentials_invalid' } : e); }
++  finally { if(sameScope())setBusy(false); }
+  }
+  async function rebase() {
++  if(!inContext()||busy)return;
+   setBusy(true);
+-  try { const snapshot = await reload(); const value = draft.kind === 'customer' ? snapshot.customers.find(c => c.id === draft.id) : snapshot.house; if (!value) throw { status: 403 }; setDraft({ ...draft, revision: value.revision, currentName: draft.kind === 'create' ? '' : value.name }); setConflict(false); setError(null); setOperation(null); }
+-  catch (e) { setError(e); }
+-  finally { setBusy(false); }
++  try { const snapshot = await reload();if(!inContext())return;const value = draft.kind === 'customer' ? snapshot.customers.find(c => c.id === draft.id) : snapshot.house; if (!value) throw { status: 403 }; setDraft({ ...draft, revision: value.revision, currentName: draft.kind === 'create' ? '' : value.name }); setConflict(false); setError(null); setOperation(null); }
++  catch (e) { if(inContext())setError(e); }
++  finally { if(sameScope())setBusy(false); }
+  }
+  const locked = busy || !!operation;
+  return <dialog ref={dialog} className="ir-dialog" aria-labelledby="name-title" onCancel={e => { e.preventDefault(); if (!busy) onClose(); }}><form className="rc-form" onSubmit={submit}><div className="rc-dialog-title"><h2 id="name-title">{draft.kind === 'house' ? w.house : draft.kind === 'create' ? w.create : w.rename}</h2></div>{draft.currentName && <p>{w.current}: {draft.currentName}</p>}<label>{w.name}<input ref={input} name="name" required autoComplete="off" value={draft.name} disabled={locked} onChange={e => { setDraft({ ...draft, name: e.target.value }); setError(null); }}/></label><small className="rc-muted">{operation ? iw.pendingHelp : w.draft}</small>{error && <div role="alert" className="rc-error">{errorText(error, w)}</div>}{unconfirmed && !error?.uncertain && <p>{w.offline}</p>}{(error?.status === 401 || error?.code === 'actor_changed') && <div className="rc-form"><p>{w.identity}: {draft.userName}</p><label>{w.password}<input type="password" autoComplete="current-password" value={reauthPassword} onChange={e => setReauthPassword(e.target.value)}/></label><button type="button" onClick={reauthenticate} disabled={busy || !reauthPassword}>{w.signIn}</button></div>}<footer>{conflict && <button type="button" onClick={rebase} disabled={busy}>{w.reload}</button>}<button type="button" onClick={onClose} disabled={busy}>{operation ? iw.close : w.cancel}</button><button type="submit" disabled={busy || conflict || !draft.name.trim()}>{busy ? w.saving : operation ? w.retry : w.save}</button></footer></form></dialog>;
+@@ -121,30 +128,32 @@
+   mfaPendingRef.current = null; setMfaPending(null); api.cancelAuthentication();
+   pending?.reject(new ApiError(401, 'mfa_cancelled')); forget(); setError(null);
+  }
+- function forget() { setPaletteOpen(false); setAdminPage(null); authEpoch.current++; setSession(null); setHouse(null); setCustomers([]); setActiveId(null); setDraft(null); setFoundationPending([]); setJournalReady(false); api.csrf = ''; api.actorId = ''; }
++ function forget() { api.cancelAuthentication();setAuthClosing(false);setLoading(false);setPaletteOpen(false); setAdminPage(null); authEpoch.current++; setSession(null); setHouse(null); setCustomers([]); setActiveId(null); setDraft(null); setFoundationPending([]); setJournalReady(false); }
++ function acceptIdentity(identity,expectedActor) { if(expectedActor&&identity.user.id!==expectedActor){const error=new ApiError(409,'actor_changed');forget();setError(error);throw error;} }
+  async function refreshJournal(actorId = session?.user.id) {
+   const epoch = authEpoch.current;
+-  try { const items = await pendingJournal.list(actorId); if (epoch === authEpoch.current) { setFoundationPending(items.filter(item => !item.customerId)); setJournalReady(true); } }
+-  catch (e) { if (epoch === authEpoch.current) { setJournalReady(false); setError(e); } }
++   try { const items = await pendingJournal.list(actorId); if (epoch === authEpoch.current && api.actorId===actorId) { setFoundationPending(items.filter(item => !item.customerId)); setJournalReady(true); } }
++   catch (e) { if (epoch === authEpoch.current && api.actorId===actorId) { setJournalReady(false); setError(e); } }
+  }
+  async function reload() {
+-  const epoch = authEpoch.current;
++   const epoch = authEpoch.current,expectedActor=session?.user.id;
+   const identity = await api.me();
++   if(epoch!==authEpoch.current)throw new ApiError(409,'authentication_changed');acceptIdentity(identity,expectedActor);
+   const [nextHouse, nextCustomers] = await Promise.all([allows(identity, 'systemhaus.read') ? api.house() : Promise.resolve(null), api.customers()]);
+   if (epoch === authEpoch.current) { setSession(identity); setHouse(nextHouse); setCustomers(nextCustomers); setActiveId(id => nextCustomers.some(c => c.id === id) ? id : null); await refreshJournal(identity.user.id); }
+   return { house: nextHouse, customers: nextCustomers };
+  }
+- async function refresh() { setLoading(true); setError(null); try { await reload(); setStatus('loaded'); } catch (e) { setError(e); if (e.status === 401) forget(); } finally { setLoading(false); } }
++ async function refresh() { const epoch=authEpoch.current;setLoading(true); setError(null); try { await reload();if(epoch===authEpoch.current)setStatus('loaded'); } catch (e) { if(epoch===authEpoch.current){setError(e); if (e.status === 401) forget();} } finally { if(epoch===authEpoch.current)setLoading(false); } }
+  useEffect(() => { refresh(); }, []);
+  async function login(e) {
+-  e.preventDefault(); setLoading(true); setError(null);
++   e.preventDefault();const epoch=++authEpoch.current;setLoading(true); setError(null);
+   const enteredPassword = password; setPassword('');
+-  try { await api.login(username, enteredPassword); await reload(); setStatus('loaded'); }
+-  catch (e) { if (e.code !== 'mfa_cancelled' && e.code !== 'authentication_changed') setError(e.status === 401 ? { ...e, code: 'credentials_invalid' } : e); }
+-  finally { setLoading(false); }
++   try { await api.login(username, enteredPassword);if(epoch!==authEpoch.current)return;await reload();if(epoch===authEpoch.current)setStatus('loaded'); }
++   catch (e) { if (epoch===authEpoch.current && e.code !== 'mfa_cancelled' && e.code !== 'authentication_changed') setError(e.status === 401 ? { ...e, code: 'credentials_invalid' } : e); }
++   finally { if(epoch===authEpoch.current)setLoading(false); }
+  }
+  function reauthenticateMfa() { const name=session?.user.userName||''; api.cancelAuthentication(); forget(); setUsername(name); setPassword(''); setError(null); setLoading(false); }
+- async function logout() { authEpoch.current++; setAuthClosing(true); setLoading(true); setError(null); try { await api.logout(); forget(); } catch (e) { if (e.status === 401) forget(); else setError(e); } finally { setAuthClosing(false); setLoading(false); } }
++ async function logout() { const epoch=++authEpoch.current;setAuthClosing(true); setLoading(true); setError(null); try { await api.logout();if(epoch===authEpoch.current)forget(); } catch (e) { if(epoch===authEpoch.current){if (e.status === 401) forget(); else setError(e);} } finally { if(epoch===authEpoch.current){setAuthClosing(false);setLoading(false);} } }
+  const inventoryDataEpoch = authEpoch.current;
+  async function inventoryChanged(result) {
+   const expectedActor = session?.user.id;
+@@ -166,7 +175,7 @@
+   setDraft(null); setStatus('saved'); setError(null);
+   // Refresh effective permissions after creation; a later read failure cannot erase the confirmed result.
+   const epoch = authEpoch.current;
+-  api.me().then(identity => { if (epoch === authEpoch.current) setSession(identity); }).catch(e => { if (epoch !== authEpoch.current) return; if (e.status === 401) forget(); else setError(e); });
++   const expectedActor=session?.user.id;api.me().then(identity => { if (epoch === authEpoch.current){acceptIdentity(identity,expectedActor);setSession(identity);} }).catch(e => { if (epoch !== authEpoch.current) return; if (e.status === 401) forget(); else setError(e); });
+  }
+  const actor = { actorId: session?.user.id, userName: session?.user.userName };
+  const openHouse = () => setDraft({ ...actor, kind: 'house', name: house.name, currentName: house.name, revision: house.revision });
+--- before/development/frontend/src/AdminUserPassword.jsx
++++ after/development/frontend/src/AdminUserPassword.jsx
+@@ -9,24 +9,28 @@
+ };
+ export function AdminUserPassword({api,actor,userName,lang,onChanged,selectedUserId,onSelectionGuard}) {
+  const w=passwordWords[lang], [data,setData]=useState(null),[pending,setPending]=useState(null),[ready,setReady]=useState(false),[busy,setBusy]=useState(false),[userId,setUserId]=useState(''),[ack,setAck]=useState(false),[error,setError]=useState(null),[status,setStatus]=useState(null),[password,setPassword]=useState(''),[newPassword,setNewPassword]=useState('');
+- const locked=useRef(false),live=useRef(false);
++ const scopeRef=useRef({actor,api,live:false,locked:{current:false}});
++ if(scopeRef.current.actor!==actor||scopeRef.current.api!==api)scopeRef.current={actor,api,live:false,locked:{current:false}};
++ const scope=scopeRef.current,locked=scope.locked;
++ const sameScope=()=>scopeRef.current===scope&&scope.live,current=()=>sameScope()&&api.actorId===actor;
++ React.useLayoutEffect(()=>{setData(null);setPending(null);setReady(false);setBusy(false);setUserId('');setAck(false);setError(null);setStatus(null);setPassword('');setNewPassword('')},[actor,api]);
+  useAdminSelectionGuard('password',onSelectionGuard,busy||!ready||!data||!!pending||!!newPassword||!!password||ack,locked);
+  React.useLayoutEffect(()=>{if(selectedUserId===undefined||pending||busy||newPassword||password||ack||userId===selectedUserId)return;setUserId(selectedUserId);setAck(false);setError(null);setStatus(null)},[selectedUserId,pending,busy,newPassword,password,ack,userId]);
+- async function load(){const d=await readUsers(api);if(live.current)setData(d)}
+- useEffect(()=>{live.current=true;setReady(false);passwordJournal('read',actor).then(p=>{if(live.current){setPending(p);setPassword('');setNewPassword('');setReady(true)}return load()}).catch(e=>{if(live.current)setError(e)});return()=>{live.current=false}},[actor]);
++ async function load(){if(!current())return;const d=await readUsers(api);if(current())setData(d)}
++ useEffect(()=>{scope.live=true;setReady(false);passwordJournal('read',actor).then(p=>{if(!current())return;setPending(p);setPassword('');setNewPassword('');setReady(true);return load()}).catch(e=>{if(current())setError(e)});return()=>{scope.live=false}},[actor,api]);
+  useEffect(()=>{if(!pending)return;const warn=e=>{e.preventDefault();e.returnValue=''};window.addEventListener('beforeunload',warn);return()=>window.removeEventListener('beforeunload',warn)},[pending]);
+  const own=(pending||{userId}).userId===actor;
+- async function confirmed(result,current){await passwordJournal('remove',actor,current);if(!live.current)return;setPending(null);setAck(false);setStatus(result.state==='cancelled'?'cancelled':'saved');await load();await onChanged()}
++ async function confirmed(result,draft){if(!current())return;await passwordJournal('remove',actor,draft);if(!current())return;setPending(null);setAck(false);setStatus(result.state==='cancelled'?'cancelled':'saved');await load();if(current())await onChanged()}
+  async function run(action){
+-  if(locked.current||!ready||(!pending&&(!data?.users.some(u=>u.id===userId)||action!=='save'))||(action==='save'&&own&&!ack))return;
++  if(!current()||locked.current||!ready||(!pending&&(!data?.users.some(u=>u.id===userId)||action!=='save'))||(action==='save'&&own&&!ack))return;
+   if(action==='save'&&(newPassword.length<16||newPassword.length>1024)){setError({code:'password_length'});return;}
+   const secret=newPassword;setNewPassword('');
+   locked.current=true;setBusy(true);setError(null);setStatus(null);
+-  const current=pending||{actorId:actor,requestId:crypto.randomUUID(),userId,revision:data.revision};
+-  try{if(action==='save'){await passwordJournal('write',actor,current);if(live.current)setPending(current);await confirmed(await resetUserPassword(api,current,secret),current)}else{const result=action==='check'?await passwordStatus(api,current):await cancelPassword(api,current);if(result)await confirmed(result,current);else if(live.current)setStatus('unknown')}}catch(e){if(live.current){setError(e);if(e.code==='draft_storage_unavailable')setReady(false)}}finally{locked.current=false;if(live.current)setBusy(false)}
++  const draft=pending||{actorId:actor,requestId:crypto.randomUUID(),userId,revision:data.revision};
++  try{if(action==='save'){await passwordJournal('write',actor,draft);if(!current())return;setPending(draft);await confirmed(await resetUserPassword(api,draft,secret),draft)}else{const result=action==='check'?await passwordStatus(api,draft):await cancelPassword(api,draft);if(!current())return;if(result)await confirmed(result,draft);else setStatus('unknown')}}catch(e){if(current()){setError(e);if(e.code==='draft_storage_unavailable')setReady(false)}}finally{if(sameScope()){locked.current=false;setBusy(false)}}
+  }
+- async function refresh(){if(locked.current)return;locked.current=true;setBusy(true);setError(null);try{await load()}catch(e){setError(e)}finally{locked.current=false;setBusy(false)}}
+- async function login(e){e.preventDefault();if(locked.current||!password)return;locked.current=true;setBusy(true);setError(null);try{const secret=password;setPassword('');setNewPassword('');const identity=await api.login(userName,secret);if(identity.user.id!==actor){try{await api.logout()}finally{api.actorId='';api.csrf=''}throw {code:'actor_changed'}}await load()}catch(e){setError(e)}finally{locked.current=false;setBusy(false)}}
++ async function refresh(){if(!current()||locked.current)return;locked.current=true;setBusy(true);setError(null);try{await load()}catch(e){if(current())setError(e)}finally{if(sameScope()){locked.current=false;setBusy(false)}}}
++ async function login(e){e.preventDefault();if(!sameScope()||locked.current||!password)return;locked.current=true;setBusy(true);setError(null);try{const secret=password;setPassword('');setNewPassword('');const identity=await api.login(userName,secret);if(!sameScope())return;if(identity.user.id!==actor){const rejectedActor=api.actorId,rejectedCsrf=api.csrf;try{await api.logout()}finally{if(sameScope()&&api.actorId===rejectedActor&&api.csrf===rejectedCsrf){api.actorId='';api.csrf=''}}throw {code:'actor_changed'}}if(current())await load()}catch(e){if(sameScope())setError(e)}finally{if(sameScope()){locked.current=false;setBusy(false)}}}
+  const expired=error?.status===401||error?.code==='actor_changed',message=error&&(expired?w.expired:error.status===403?w.denied:(error.status===412||error.status===409)?w.conflict:error.code==='password_length'?w.password_length:error.code==='draft_storage_unavailable'?w.storage:w.error),disabled=busy||!!pending||!ready;
+  return <section className="rc-admin-password rc-group-creation"><h3>{w.title}</h3><p>{w.help}</p><AdminSelectionTarget lang={lang} id={pending?.userId||userId} users={data?.users}/><button data-refresh-password onClick={refresh} disabled={busy}>{w.refresh}</button>{status&&<p role="status" data-password-result>{w[status]}</p>}{message&&<p role="alert" className="rc-error">{message}</p>}
+  {pending&&<div className="ir-warning" data-pending-password><p>{w.pending}</p><p>{data?.users.find(u=>u.id===pending.userId)?.userName||pending.userId} · {pending.userId}</p><button data-check-password onClick={()=>run('check')} disabled={busy||!ready}>{w.check}</button><p>{w.cancelHelp}</p><button data-cancel-password onClick={()=>run('cancel')} disabled={busy||!ready}>{w.cancel}</button></div>}
+--- before/development/frontend/src/AdminUserState.jsx
++++ after/development/frontend/src/AdminUserState.jsx
+@@ -9,23 +9,27 @@
+ };
+ export function AdminUserState({api,actor,userName,lang,onChanged,selectedUserId,onSelectionGuard}) {
+  const w=stateWords[lang], [data,setData]=useState(null),[pending,setPending]=useState(null),[ready,setReady]=useState(false),[busy,setBusy]=useState(false),[userId,setUserId]=useState(''),[active,setActive]=useState(false),[ack,setAck]=useState(false),[error,setError]=useState(null),[status,setStatus]=useState(null),[password,setPassword]=useState('');
+- const locked=useRef(false),live=useRef(false);
++ const scopeRef=useRef({actor,api,live:false,locked:{current:false}});
++ if(scopeRef.current.actor!==actor||scopeRef.current.api!==api)scopeRef.current={actor,api,live:false,locked:{current:false}};
++ const scope=scopeRef.current,locked=scope.locked;
++ const sameScope=()=>scopeRef.current===scope&&scope.live,current=()=>sameScope()&&api.actorId===actor;
+  const [stateDirty,setStateDirty]=useState(false);
++ React.useLayoutEffect(()=>{setData(null);setPending(null);setReady(false);setBusy(false);setUserId('');setActive(false);setStateDirty(false);setAck(false);setError(null);setStatus(null);setPassword('')},[actor,api]);
+  useAdminSelectionGuard('state',onSelectionGuard,busy||!ready||!data||!!pending||stateDirty||!!password||ack,locked);
+  React.useLayoutEffect(()=>{if(selectedUserId===undefined||pending||busy||stateDirty||password||ack)return;if(userId!==selectedUserId){setUserId(selectedUserId);setError(null);setStatus(null)}setActive(data?.users.find(u=>u.id===selectedUserId)?.active??false)},[selectedUserId,pending,busy,stateDirty,password,ack,data,userId]);
+- async function load(){const d=await readUsers(api);if(live.current)setData(d)}
+- useEffect(()=>{live.current=true;setReady(false);stateJournal('read',actor).then(p=>{if(live.current){setPending(p);setReady(true)}return load()}).catch(e=>{if(live.current)setError(e)});return()=>{live.current=false}},[actor]);
++ async function load(){if(!current())return;const d=await readUsers(api);if(current())setData(d)}
++ useEffect(()=>{scope.live=true;setReady(false);stateJournal('read',actor).then(p=>{if(!current())return;setPending(p);setReady(true);return load()}).catch(e=>{if(current())setError(e)});return()=>{scope.live=false}},[actor,api]);
+  useEffect(()=>{if(!pending)return;const warn=e=>{e.preventDefault();e.returnValue=''};window.addEventListener('beforeunload',warn);return()=>window.removeEventListener('beforeunload',warn)},[pending]);
+  const own=(pending||{userId,active}).userId===actor && !(pending||{active}).active;
+- async function confirmed(result,current){await stateJournal('remove',actor,current);if(!live.current)return;setPending(null);setStateDirty(false);setAck(false);setStatus(result.state==='cancelled'?'cancelled':'saved');await load();await onChanged()}
++ async function confirmed(result,draft){if(!current())return;await stateJournal('remove',actor,draft);if(!current())return;setPending(null);setStateDirty(false);setAck(false);setStatus(result.state==='cancelled'?'cancelled':'saved');await load();if(current())await onChanged()}
+  async function run(action){
+-  if(locked.current||!ready||(!pending&&(!data?.users.some(u=>u.id===userId)||action!=='save'))||(action==='save'&&own&&!ack))return;
++  if(!current()||locked.current||!ready||(!pending&&(!data?.users.some(u=>u.id===userId)||action!=='save'))||(action==='save'&&own&&!ack))return;
+   locked.current=true;setBusy(true);setError(null);setStatus(null);
+-  const current=pending||{actorId:actor,requestId:crypto.randomUUID(),userId,active,revision:data.revision};
+-  try{if(action==='save'){await stateJournal('write',actor,current);if(live.current)setPending(current);await confirmed(await setUserState(api,current),current)}else{const result=action==='check'?await stateStatus(api,current):await cancelState(api,current);if(result)await confirmed(result,current);else if(live.current)setStatus('unknown')}}catch(e){if(live.current){setError(e);if(e.code==='draft_storage_unavailable')setReady(false)}}finally{locked.current=false;if(live.current)setBusy(false)}
++  const draft=pending||{actorId:actor,requestId:crypto.randomUUID(),userId,active,revision:data.revision};
++  try{if(action==='save'){await stateJournal('write',actor,draft);if(!current())return;setPending(draft);await confirmed(await setUserState(api,draft),draft)}else{const result=action==='check'?await stateStatus(api,draft):await cancelState(api,draft);if(!current())return;if(result)await confirmed(result,draft);else setStatus('unknown')}}catch(e){if(current()){setError(e);if(e.code==='draft_storage_unavailable')setReady(false)}}finally{if(sameScope()){locked.current=false;setBusy(false)}}
+  }
+- async function refresh(){if(locked.current)return;locked.current=true;setBusy(true);setError(null);try{await load()}catch(e){setError(e)}finally{locked.current=false;setBusy(false)}}
+- async function login(e){e.preventDefault();if(locked.current||!password)return;locked.current=true;setBusy(true);setError(null);try{const identity=await api.login(userName,password);setPassword('');if(identity.user.id!==actor){try{await api.logout()}finally{api.actorId='';api.csrf=''}throw {code:'actor_changed'}}await load()}catch(e){setError(e)}finally{locked.current=false;setBusy(false)}}
++ async function refresh(){if(!current()||locked.current)return;locked.current=true;setBusy(true);setError(null);try{await load()}catch(e){if(current())setError(e)}finally{if(sameScope()){locked.current=false;setBusy(false)}}}
++ async function login(e){e.preventDefault();if(!sameScope()||locked.current||!password)return;locked.current=true;setBusy(true);setError(null);try{const secret=password;setPassword('');const identity=await api.login(userName,secret);if(!sameScope())return;if(identity.user.id!==actor){const rejectedActor=api.actorId,rejectedCsrf=api.csrf;try{await api.logout()}finally{if(sameScope()&&api.actorId===rejectedActor&&api.csrf===rejectedCsrf){api.actorId='';api.csrf=''}}throw {code:'actor_changed'}}if(current())await load()}catch(e){if(sameScope())setError(e)}finally{if(sameScope()){locked.current=false;setBusy(false)}}}
+  const expired=error?.status===401||error?.code==='actor_changed',message=error&&(expired?w.expired:error.status===403?w.denied:error.status===412?w.conflict:error.code==='last_admin_required'?w.lastAdmin:error.code==='draft_storage_unavailable'?w.storage:w.error),disabled=busy||!!pending||!ready;
+  return <section className="rc-admin-state rc-group-creation"><h3>{w.title}</h3><p>{w.help}</p><AdminSelectionTarget lang={lang} id={pending?.userId||userId} users={data?.users}/><button data-refresh-state onClick={refresh} disabled={busy}>{w.refresh}</button>{status&&<p role="status" data-state-result>{w[status]}</p>}{message&&<p role="alert" className="rc-error">{message}</p>}
+  {pending&&<div className="ir-warning" data-pending-state><p>{w.pending}</p><p>{data?.users.find(u=>u.id===pending.userId)?.userName||pending.userId} · {pending.userId} · {pending.active?w.activate:w.deactivate}</p><button data-check-state onClick={()=>run('check')} disabled={busy||!ready}>{w.check}</button><p>{w.cancelHelp}</p><button data-cancel-state onClick={()=>run('cancel')} disabled={busy||!ready}>{w.cancel}</button></div>}
+--- before/development/frontend/src/AdminUserSessions.jsx
++++ after/development/frontend/src/AdminUserSessions.jsx
+@@ -9,28 +9,32 @@
+ };
+ export function AdminUserSessions({api,actor,userName,lang,onChanged,selectedUserId,onSelectionGuard}) {
+  const w=sessionWords[lang], [data,setData]=useState(null),[pending,setPending]=useState(null),[ready,setReady]=useState(false),[busy,setBusy]=useState(false),[userId,setUserId]=useState(''),[ack,setAck]=useState(false),[error,setError]=useState(null),[status,setStatus]=useState(null),[password,setPassword]=useState(''),[sessions,setSessions]=useState(null),[sessionId,setSessionId]=useState('');
+- const locked=useRef(false),live=useRef(false);
++ const scopeRef=useRef({actor,api,live:false,locked:{current:false}});
++ if(scopeRef.current.actor!==actor||scopeRef.current.api!==api)scopeRef.current={actor,api,live:false,locked:{current:false}};
++ const scope=scopeRef.current,locked=scope.locked;
++ const sameScope=()=>scopeRef.current===scope&&scope.live,current=()=>sameScope()&&api.actorId===actor;
++ React.useLayoutEffect(()=>{setData(null);setPending(null);setReady(false);setBusy(false);setUserId('');setAck(false);setError(null);setStatus(null);setPassword('');setSessions(null);setSessionId('')},[actor,api]);
+  useAdminSelectionGuard('sessions',onSelectionGuard,busy||!ready||!data||!!pending||!!password||!!sessionId||ack,locked);
+  React.useLayoutEffect(()=>{if(selectedUserId===undefined||pending||busy||password||sessionId||ack||userId===selectedUserId)return;setUserId(selectedUserId);setSessions(null);setSessionId('');setAck(false);setError(null);setStatus(null)},[selectedUserId,pending,busy,password,sessionId,ack,userId]);
+- async function load(){const d=await readUsers(api);if(live.current)setData(d)}
+- useEffect(()=>{live.current=true;setReady(false);sessionJournal('read',actor).then(p=>{if(live.current){setPending(p);setPassword('');setSessions(null);setSessionId('');setReady(true)}return load()}).catch(e=>{if(live.current)setError(e)});return()=>{live.current=false}},[actor]);
++ async function load(){if(!current())return;const d=await readUsers(api);if(current())setData(d)}
++ useEffect(()=>{scope.live=true;setReady(false);sessionJournal('read',actor).then(p=>{if(!current())return;setPending(p);setPassword('');setSessions(null);setSessionId('');setReady(true);return load()}).catch(e=>{if(current())setError(e)});return()=>{scope.live=false}},[actor,api]);
+  useEffect(()=>{if(!pending)return;const warn=e=>{e.preventDefault();e.returnValue=''};window.addEventListener('beforeunload',warn);return()=>window.removeEventListener('beforeunload',warn)},[pending]);
+  const own=(pending||{userId}).userId===actor;
+- async function confirmed(result,current){await sessionJournal('remove',actor,current);if(!live.current)return;setPending(null);setAck(false);setStatus(result.state==='cancelled'?'cancelled':result.resource.wasCurrent?'savedOwn':'saved');setSessions(null);setSessionId('');await load();await onChanged()}
++ async function confirmed(result,draft){if(!current())return;await sessionJournal('remove',actor,draft);if(!current())return;setPending(null);setAck(false);setStatus(result.state==='cancelled'?'cancelled':result.resource.wasCurrent?'savedOwn':'saved');setSessions(null);setSessionId('');await load();if(current())await onChanged()}
+  async function run(action){
+-  if(locked.current||!ready||(!pending&&(!sessions?.sessions.some(s=>s.id===sessionId)||action!=='save'))||(action==='save'&&own&&!ack))return;
++  if(!current()||locked.current||!ready||(!pending&&(!sessions?.sessions.some(s=>s.id===sessionId)||action!=='save'))||(action==='save'&&own&&!ack))return;
+    locked.current=true;setBusy(true);setError(null);setStatus(null);
+-  const current=pending||{actorId:actor,requestId:crypto.randomUUID(),userId,sessionId,revision:sessions.revision};
+-  try{if(action==='save'){await sessionJournal('write',actor,current);if(live.current)setPending(current);await confirmed(await revokeUserSession(api,current),current)}else{const result=action==='check'?await sessionStatus(api,current):await cancelSession(api,current);if(result)await confirmed(result,current);else if(live.current)setStatus('unknown')}}catch(e){if(live.current){setError(e);if(e.code==='draft_storage_unavailable')setReady(false)}}finally{locked.current=false;if(live.current)setBusy(false)}
++  const draft=pending||{actorId:actor,requestId:crypto.randomUUID(),userId,sessionId,revision:sessions.revision};
++  try{if(action==='save'){await sessionJournal('write',actor,draft);if(!current())return;setPending(draft);await confirmed(await revokeUserSession(api,draft),draft)}else{const result=action==='check'?await sessionStatus(api,draft):await cancelSession(api,draft);if(!current())return;if(result)await confirmed(result,draft);else setStatus('unknown')}}catch(e){if(current()){setError(e);if(e.code==='draft_storage_unavailable')setReady(false)}}finally{if(sameScope()){locked.current=false;setBusy(false)}}
+  }
+- async function refresh(){if(locked.current)return;locked.current=true;setBusy(true);setError(null);try{setSessions(null);setSessionId('');await load()}catch(e){setError(e)}finally{locked.current=false;setBusy(false)}}
+- async function login(e){e.preventDefault();if(locked.current||!password)return;locked.current=true;setBusy(true);setError(null);try{const secret=password;setPassword('');setSessions(null);setSessionId('');const identity=await api.login(userName,secret);if(identity.user.id!==actor){try{await api.logout()}finally{api.actorId='';api.csrf=''}throw {code:'actor_changed'}}await load()}catch(e){setError(e)}finally{locked.current=false;setBusy(false)}}
++ async function refresh(){if(!current()||locked.current)return;locked.current=true;setBusy(true);setError(null);try{setSessions(null);setSessionId('');await load()}catch(e){if(current())setError(e)}finally{if(sameScope()){locked.current=false;setBusy(false)}}}
++ async function login(e){e.preventDefault();if(!sameScope()||locked.current||!password)return;locked.current=true;setBusy(true);setError(null);try{const secret=password;setPassword('');setSessions(null);setSessionId('');const identity=await api.login(userName,secret);if(!sameScope())return;if(identity.user.id!==actor){const rejectedActor=api.actorId,rejectedCsrf=api.csrf;try{await api.logout()}finally{if(sameScope()&&api.actorId===rejectedActor&&api.csrf===rejectedCsrf){api.actorId='';api.csrf=''}}throw {code:'actor_changed'}}if(current())await load()}catch(e){if(sameScope())setError(e)}finally{if(sameScope()){locked.current=false;setBusy(false)}}}
+  const expired=error?.status===401||error?.code==='actor_changed',message=error&&(expired?w.expired:error.status===403?w.denied:(error.status===412||error.status===409)?w.conflict:error.code==='draft_storage_unavailable'?w.storage:w.error),disabled=busy||!!pending||!ready;
+  return <section className="rc-admin-sessions rc-group-creation"><h3>{w.title}</h3><p>{w.help}</p><AdminSelectionTarget lang={lang} id={pending?.userId||userId} users={data?.users}/><button data-refresh-sessions onClick={refresh} disabled={busy}>{w.refresh}</button>{status&&<p role="status" data-sessions-result>{w[status]}</p>}{message&&<p role="alert" className="rc-error">{message}</p>}
+  {pending&&<div className="ir-warning" data-pending-sessions><p>{w.pending}</p><p>{data?.users.find(u=>u.id===pending.userId)?.userName||pending.userId} · {pending.userId} · {pending.sessionId}</p><button data-check-sessions onClick={()=>run('check')} disabled={busy||!ready}>{w.check}</button><p>{w.cancelHelp}</p><button data-cancel-sessions onClick={()=>run('cancel')} disabled={busy||!ready}>{w.cancel}</button></div>}
+  {own&&<div className="ir-warning" data-own-sessions-warning><p>{w.self}</p><label><input type="checkbox" name="sessionSelfConfirm" checked={ack} onChange={e=>setAck(e.target.checked)} disabled={busy}/>{w.confirm}</label></div>}
+  {expired&&<form className="rc-form" data-sessions-login onSubmit={login}><p>{w.user}: {userName}</p><label>{w.loginPassword}<input name="sessionLoginPassword" type="password" autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} disabled={busy}/></label><button type="submit" disabled={busy||!password}>{w.login}</button></form>}
+- <form className="rc-form" data-session-select onSubmit={async e=>{e.preventDefault();if(locked.current||pending||!userId)return;locked.current=true;setBusy(true);setError(null);setStatus(null);setSessions(null);setSessionId('');try{const next=await readUserSessions(api,userId);if(live.current)setSessions(next)}catch(e){if(live.current)setError(e)}finally{locked.current=false;if(live.current)setBusy(false)}}}><label>{w.user}<select name="sessionUser" value={pending?.userId||userId} disabled={selectedUserId!==undefined||disabled||!data} onChange={e=>{setUserId(e.target.value);setSessions(null);setSessionId('');setAck(false)}}><option value="">{w.choose}</option>{data?.users.map(u=><option key={u.id} value={u.id}>{u.userName} · {u.active?w.active:w.inactive} · {u.id.slice(0,8)}</option>)}</select></label><button data-query-sessions type="submit" disabled={disabled||!userId}>{w.query}</button></form>
++ <form className="rc-form" data-session-select onSubmit={async e=>{e.preventDefault();if(!current()||locked.current||pending||!userId)return;locked.current=true;setBusy(true);setError(null);setStatus(null);setSessions(null);setSessionId('');try{const next=await readUserSessions(api,userId);if(current())setSessions(next)}catch(e){if(current())setError(e)}finally{if(sameScope()){locked.current=false;setBusy(false)}}}}><label>{w.user}<select name="sessionUser" value={pending?.userId||userId} disabled={selectedUserId!==undefined||disabled||!data} onChange={e=>{setUserId(e.target.value);setSessions(null);setSessionId('');setAck(false)}}><option value="">{w.choose}</option>{data?.users.map(u=><option key={u.id} value={u.id}>{u.userName} · {u.active?w.active:w.inactive} · {u.id.slice(0,8)}</option>)}</select></label><button data-query-sessions type="submit" disabled={disabled||!userId}>{w.query}</button></form>
+  {sessions&&<><p>{sessions.user.userName} · {sessions.sessions.length} · {w.snapshot}</p><label>{w.session}<select name="selectedSession" value={sessionId} disabled={disabled} onChange={e=>{setSessionId(e.target.value);setAck(false)}}><option value="">{w.choose}</option>{sessions.sessions.map(s=><option key={s.id} value={s.id}>{s.id} · {w.expires} {s.expiresAt} {s.current?' · '+w.current:''}</option>)}</select></label></>}
+  <button data-revoke-session onClick={()=>run('save')} disabled={busy||!ready||(!pending&&!sessions?.sessions.some(s=>s.id===sessionId))||(own&&!ack)}>{pending?w.retry:w.save}</button></section>;
+ }
+--- before/development/frontend/src/InventoryCatalogFavorites.jsx
++++ after/development/frontend/src/InventoryCatalogFavorites.jsx
+@@ -8,8 +8,8 @@
+ const {useEffect,useState,useRef}=React;
+ export function useCatalogFavorites({api,actorId,customerId,userName,lang}){
+  const [data,setData]=useState(null),[pending,setPending]=useState(null),[ready,setReady]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(null),[notice,setNotice]=useState('');
+- const context=actorId+':'+customerId,scope=useRef({context,generation:0}),mounted=useRef(false),inFlight=useRef(null);
+- if(scope.current.context!==context)scope.current={context,generation:scope.current.generation+1};
++ const context=actorId+':'+customerId,scope=useRef({api,context,generation:0}),mounted=useRef(false),inFlight=useRef(null);
++ if(scope.current.api!==api||scope.current.context!==context)scope.current={api,context,generation:scope.current.generation+1};
+  const generation=scope.current.generation;
+  const sameScope=()=>mounted.current&&scope.current.context===context&&scope.current.generation===generation;
+  const current=()=>sameScope()&&api.actorId===actorId;
+@@ -19,17 +19,17 @@
+   return()=>{active=false;mounted.current=false;controller.abort()};
+  },[api,actorId,customerId]);
+  async function task(action,reauthenticate=false){if(inFlight.current||!sameScope()||(!reauthenticate&&api.actorId!==actorId))return;const job={context,generation};inFlight.current=job;setBusy(true);setError(null);setNotice('');try{await action()}catch(e){if(sameScope())setError(e)}finally{if(inFlight.current===job){inFlight.current=null;if(sameScope())setBusy(false)}}}
+- async function finish(d,committed){
++ async function finish(d,committed){if(!current())return;
+   if(current())setNotice(committed?'saved':'cancelled');
+   // The receipt is authoritative for the request; only a fresh GET supplies the complete set.
+   try{await read()}catch{throw new ApiError(0,'favorites_refresh_failed')}
+-  await favoriteJournal('remove',actorId,d);if(current())setPending(null);
++  if(!current())return;await favoriteJournal('remove',actorId,d);if(current())setPending(null);
+  }
+  async function toggle(presetKey){await task(async()=>{
+   if(!ready||pending||!data||data.ownerId!==actorId||data.customerId!==customerId)throw new ApiError(409,'favorites_not_ready');
+-  const d=prepareFavorite(actorId,data,presetKey,!data.presetKeys.includes(presetKey));await favoriteJournal('write',actorId,d);if(current())setPending(d);
++  const d=prepareFavorite(actorId,data,presetKey,!data.presetKeys.includes(presetKey));await favoriteJournal('write',actorId,d);if(!current())return;if(current())setPending(d);
+   try{await setCatalogFavorite(api,customerId,d)}catch(e){
+-   if(e.status===412&&!e.uncertain){await favoriteJournal('remove',actorId,d);if(current())setPending(null);await read();if(current())setNotice('conflict');return}throw e;
++   if(current()&&e.status===412&&!e.uncertain){await favoriteJournal('remove',actorId,d);if(current())setPending(null);await read();if(current())setNotice('conflict');return}throw e;
+   }
+   await finish(d,true);
+  })}
+@@ -40,7 +40,7 @@
+   if(result.state==='notRecorded'){if(current())setNotice('notRecorded');return}
+   await finish(d,result.state==='committed');
+  })}
+- async function authenticate(password){await task(async()=>{const identity=await api.login(userName,password);if(identity.user.id!==actorId){try{await api.logout()}catch{}api.csrf='';api.actorId='';throw new ApiError(409,'actor_changed')}if(current()){setError(null);const d=await favoriteJournal('read',actorId);setPending(d);await read();if(current())setReady(true)}},true)}
++ async function authenticate(password){await task(async()=>{const identity=await api.login(userName,password);if(!sameScope())return;if(identity.user.id!==actorId){const logoutActor=api.actorId,logoutCsrf=api.csrf;try{await api.logout()}catch{}if(!sameScope()||!(api.actorId===logoutActor&&api.csrf===logoutCsrf||!api.actorId&&!api.csrf))return;api.csrf='';api.actorId='';throw new ApiError(409,'actor_changed')}if(current()){setError(null);const d=await favoriteJournal('read',actorId);if(!current())return;setPending(d);await read();if(current())setReady(true)}},true)}
+  return {data:api.actorId===actorId&&data?.ownerId===actorId&&data.customerId===customerId?data:null,pending,ready:ready&&api.actorId===actorId,busy,error,notice,toggle,recover,authenticate,reload:()=>task(async()=>{const d=await favoriteJournal('read',actorId);if(current())setPending(d);await read();if(current())setReady(true)}),lang};
+ }
+ export function InventoryCatalogFavorites({state,selected,onlyFavorites,onOnlyFavorites,disabled,lang}){
+--- before/development/frontend/src/InventoryPrivateTemplates.jsx
++++ after/development/frontend/src/InventoryPrivateTemplates.jsx
+@@ -10,16 +10,16 @@
+ const {useState,useEffect,useRef}=React;
+ export function usePrivateTemplates({api,actorId,customerId,userName}){
+  const [data,setData]=useState(null),[pending,setPending]=useState(null),[ready,setReady]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(null),[notice,setNotice]=useState('');
+- const context=actorId+':'+customerId,scope=useRef({context,generation:0}),mounted=useRef(false),inFlight=useRef(null);
+- if(scope.current.context!==context)scope.current={context,generation:scope.current.generation+1};const generation=scope.current.generation;
++ const context=actorId+':'+customerId,scope=useRef({api,context,generation:0}),mounted=useRef(false),inFlight=useRef(null);
++ if(scope.current.api!==api||scope.current.context!==context)scope.current={api,context,generation:scope.current.generation+1};const generation=scope.current.generation;
+  const sameScope=()=>mounted.current&&scope.current.context===context&&scope.current.generation===generation,current=()=>sameScope()&&api.actorId===actorId;
+  async function read(){const value=await readPrivateTemplates(api,customerId,actorId);if(current())setData(value);return value}
+  useEffect(()=>{mounted.current=true;inFlight.current=null;setData(null);setPending(null);setReady(false);setBusy(false);setError(null);setNotice('');let active=true;const c=new AbortController();(async()=>{try{const d=await privateTemplateJournal('read',actorId),value=await readPrivateTemplates(api,customerId,actorId,c.signal);if(active&&current()){setPending(d);setData(value);setReady(true)}}catch(e){if(active&&sameScope())setError(e)}})();return()=>{active=false;mounted.current=false;c.abort()}},[api,actorId,customerId]);
+  async function task(action,reauth=false){if(inFlight.current||!sameScope()||(!reauth&&api.actorId!==actorId))return;const job={context,generation};inFlight.current=job;setBusy(true);setError(null);setNotice('');try{return await action()}catch(e){if(sameScope())setError(e)}finally{if(inFlight.current===job){inFlight.current=null;if(sameScope())setBusy(false)}}}
+- async function finish(d,committed){if(current())setNotice(committed?'saved':'cancelled');try{await read()}catch{throw new ApiError(0,'templates_refresh_failed')}await privateTemplateJournal('remove',actorId,d);if(current())setPending(null)}
+- async function mutate(body){return task(async()=>{if(!ready||pending||!data)throw new ApiError(409,'templates_not_ready');const d=preparePrivateTemplate(actorId,data,body);await privateTemplateJournal('write',actorId,d);if(current())setPending(d);try{await mutatePrivateTemplate(api,d)}catch(e){if(e.status===412&&!e.uncertain){await privateTemplateJournal('remove',actorId,d);if(current())setPending(null);if(e.code!=='source_revision_conflict')await read();if(current())setNotice('conflict')}throw e}await finish(d,true);return true})}
++ async function finish(d,committed){if(!current())return;if(current())setNotice(committed?'saved':'cancelled');try{await read()}catch{throw new ApiError(0,'templates_refresh_failed')}if(!current())return;await privateTemplateJournal('remove',actorId,d);if(current())setPending(null)}
++ async function mutate(body){return task(async()=>{if(!ready||pending||!data)throw new ApiError(409,'templates_not_ready');const d=preparePrivateTemplate(actorId,data,body);await privateTemplateJournal('write',actorId,d);if(!current())return;if(current())setPending(d);try{await mutatePrivateTemplate(api,d)}catch(e){if(current()&&e.status===412&&!e.uncertain){await privateTemplateJournal('remove',actorId,d);if(current())setPending(null);if(e.code!=='source_revision_conflict')await read();if(current())setNotice('conflict')}throw e}await finish(d,true);return true})}
+  async function recover(action){return task(async()=>{if(!pending)return;const d=pending;if(action==='retry'){await mutatePrivateTemplate(api,d);await finish(d,true);return}const value=action==='cancel'?await cancelPrivateTemplate(api,d):await privateTemplateStatus(api,d);if(value.state==='notRecorded'){if(current())setNotice('notRecorded');return}await finish(d,value.state==='committed')})}
+- async function authenticate(password){return task(async()=>{const value=await api.login(userName,password);if(value.user.id!==actorId){try{await api.logout()}catch{}api.csrf='';api.actorId='';throw new ApiError(409,'actor_changed')}if(current()){const d=await privateTemplateJournal('read',actorId);setPending(d);await read();if(current())setReady(true)}},true)}
++ async function authenticate(password){return task(async()=>{const value=await api.login(userName,password);if(!sameScope())return;if(value.user.id!==actorId){const logoutActor=api.actorId,logoutCsrf=api.csrf;try{await api.logout()}catch{}if(!sameScope()||!(api.actorId===logoutActor&&api.csrf===logoutCsrf||!api.actorId&&!api.csrf))return;api.csrf='';api.actorId='';throw new ApiError(409,'actor_changed')}if(current()){const d=await privateTemplateJournal('read',actorId);if(!current())return;setPending(d);await read();if(current())setReady(true)}},true)}
+  return{data:api.actorId===actorId&&data?.ownerId===actorId&&data.customerId===customerId?data:null,pending,ready:ready&&api.actorId===actorId,busy,error,notice,mutate,recover,authenticate,reload:()=>task(async()=>{const d=await privateTemplateJournal('read',actorId);if(current())setPending(d);await read();if(current())setReady(true)})};
+ }
+ export function PrivateTemplatePreview({definition,lang}){
+--- before/development/frontend/src/InventorySharedTemplates.jsx
++++ after/development/frontend/src/InventorySharedTemplates.jsx
+@@ -9,8 +9,8 @@
+ const {useState,useEffect,useRef}=React;
+ export function useSharedTemplates({api,actorId,customerId,userName,onPendingChange}){
+  const [data,setData]=useState(null),[pending,setPending]=useState(null),[ready,setReady]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(null),[notice,setNotice]=useState('');
+- const context=actorId+':'+customerId,scope=useRef({context,generation:0}),mounted=useRef(false),inFlight=useRef(null);
+- if(scope.current.context!==context)scope.current={context,generation:scope.current.generation+1};const generation=scope.current.generation;
++ const context=actorId+':'+customerId,scope=useRef({api,context,generation:0}),mounted=useRef(false),inFlight=useRef(null);
++ if(scope.current.api!==api||scope.current.context!==context)scope.current={api,context,generation:scope.current.generation+1};const generation=scope.current.generation;
+  const sameScope=()=>mounted.current&&scope.current.context===context&&scope.current.generation===generation,current=()=>sameScope()&&api.actorId===actorId;
+  async function read(){const value=await readSharedTemplates(api,customerId,actorId);if(current())setData(value);return value}
+  useEffect(()=>{mounted.current=true;inFlight.current=null;setData(null);setPending(null);setReady(false);setBusy(false);setError(null);setNotice('');let active=true;const c=new AbortController();(async()=>{try{const d=await sharedTemplateJournal('read',actorId),value=await readSharedTemplates(api,customerId,actorId,c.signal);if(active&&current()){setPending(d);onPendingChange?.(d);setData(value);setReady(true)}}catch(e){if(active&&sameScope())setError(e)}})();return()=>{active=false;mounted.current=false;c.abort()}},[api,actorId,customerId]);
+@@ -18,7 +18,7 @@
+  async function finish(d,committed){if(!current())return;if(current())setNotice(committed?'saved':'cancelled');try{await read()}catch{throw new ApiError(0,'templates_refresh_failed')}if(!current())return;await sharedTemplateJournal('remove',actorId,d);if(current()){setPending(null);onPendingChange?.(null)}}
+  async function mutate(body){return task(async()=>{if(!ready||pending||!data)throw new ApiError(409,'templates_not_ready');const d=prepareSharedTemplate(actorId,data,body);await sharedTemplateJournal('write',actorId,d);if(!current())return;if(current()){setPending(d);onPendingChange?.(d)}try{await mutateSharedTemplate(api,d)}catch(e){if(current()&&e.status===412&&!e.uncertain){await sharedTemplateJournal('remove',actorId,d);if(current()){setPending(null);onPendingChange?.(null)};if(e.code!=='source_revision_conflict')await read();if(current())setNotice('conflict')}throw e}await finish(d,true);return true})}
+  async function recover(action){return task(async()=>{if(!pending)return;const d=pending;if(action==='retry'){await mutateSharedTemplate(api,d);await finish(d,true);return}const value=action==='cancel'?await cancelSharedTemplate(api,d):await sharedTemplateStatus(api,d);if(value.state==='notRecorded'){if(current())setNotice('notRecorded');return}await finish(d,value.state==='committed')})}
+- async function authenticate(password){return task(async()=>{const value=await api.login(userName,password);if(value.user.id!==actorId){try{await api.logout()}catch{}api.csrf='';api.actorId='';throw new ApiError(409,'actor_changed')}if(current()){const d=await sharedTemplateJournal('read',actorId);setPending(d);await read();if(current())setReady(true)}},true)}
++ async function authenticate(password){return task(async()=>{const value=await api.login(userName,password);if(!sameScope())return;if(value.user.id!==actorId){const logoutActor=api.actorId,logoutCsrf=api.csrf;try{await api.logout()}catch{}if(!sameScope()||!(api.actorId===logoutActor&&api.csrf===logoutCsrf||!api.actorId&&!api.csrf))return;api.csrf='';api.actorId='';throw new ApiError(409,'actor_changed')}if(current()){const d=await sharedTemplateJournal('read',actorId);if(!current())return;setPending(d);await read();if(current())setReady(true)}},true)}
+  return{data:api.actorId===actorId&&data?.customerId===customerId?data:null,pending,ready:ready&&api.actorId===actorId,busy,error,notice,mutate,recover,authenticate,reload:()=>task(async()=>{const d=await sharedTemplateJournal('read',actorId);if(current()){setPending(d);onPendingChange?.(d)}await read();if(current())setReady(true)})};
+ }
+ export function InventorySharedTemplates({api,session,project,lang,onClose,onCreate,onPendingChange}){
+--- before/development/frontend/src/InventoryPrivateTemplateEditor.jsx
++++ after/development/frontend/src/InventoryPrivateTemplateEditor.jsx
+@@ -13,8 +13,8 @@
+ const {useState,useRef,useEffect}=React;
+ export function useConfigurationRequests({api,actorId,customerId,userName,onPendingChange,onSaved}){
+  const [pending,setPending]=useState(null),[ready,setReady]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(null),[notice,setNotice]=useState(''),[data,setData]=useState(null),[memory,setMemory]=useState(null);
+- const context=actorId+':'+customerId,scope=useRef({context,generation:0}),mounted=useRef(false),job=useRef(null),memoryRef=useRef(null);
+- if(scope.current.context!==context)scope.current={context,generation:scope.current.generation+1};const generation=scope.current.generation;
++ const context=actorId+':'+customerId,scope=useRef({api,context,generation:0}),mounted=useRef(false),job=useRef(null),memoryRef=useRef(null);
++ if(scope.current.api!==api||scope.current.context!==context)scope.current={api,context,generation:scope.current.generation+1};const generation=scope.current.generation;
+  const same=()=>mounted.current&&scope.current.context===context&&scope.current.generation===generation,current=()=>same()&&api.actorId===actorId;
+  function keep(value){setPending(value);onPendingChange?.(value)}
+  async function read(signal){const value=await readPrivateTemplates(api,customerId,actorId,signal);if(current())setData(value);return value}
+@@ -23,7 +23,7 @@
+  async function finish(d,committed,signal){if(!current())return;if(current())setNotice(committed?'saved':'cancelled');try{await read(signal);await onSaved?.()}catch{throw new ApiError(0,'templates_refresh_failed')}if(!current())return;await configurationJournal('remove',actorId,d);if(current()){keep(null);memoryRef.current=null;setMemory(null)}}
+  async function save(name,definition){return task(async signal=>{if(!ready||pending||!data)throw new ApiError(409,'templates_not_ready');const m=await prepareConfiguration(actorId,data,name,definition);if(!current()||signal.aborted)throw new ApiError(409,'actor_changed');await configurationJournal('write',actorId,m.draft);if(!current()||signal.aborted)return;memoryRef.current=m;setMemory(m);keep(m.draft);await createConfiguration(api,m,signal);await finish(m.draft,true,signal);return true})}
+  async function recover(action){return task(async signal=>{const d=pending;if(!d||d.customerId!==customerId)return;if(action==='retry'){const m=memoryRef.current;if(!m||m.draft.requestId!==d.requestId)throw new ApiError(409,'configuration_body_unavailable');await createConfiguration(api,m,signal);await finish(d,true,signal);return}const result=action==='cancel'?await cancelConfiguration(api,d,signal):await configurationStatus(api,d,signal);if(result.state==='notRecorded'){if(current())setNotice('notRecorded');return}await finish(d,result.state==='committed',signal)})}
+- async function authenticate(password){return task(async signal=>{const value=await api.login(userName,password);if(value.user.id!==actorId){try{await api.logout()}catch{}api.csrf='';api.actorId='';throw new ApiError(409,'actor_changed')}if(!same()||signal.aborted)return;const p=await configurationJournal('read',actorId);if(current()){keep(p);await read(signal);if(current())setReady(true)}},true)}
++ async function authenticate(password){return task(async signal=>{const value=await api.login(userName,password);if(!same()||signal.aborted)return;if(value.user.id!==actorId){const logoutActor=api.actorId,logoutCsrf=api.csrf;try{await api.logout()}catch{}if(!same()||signal.aborted||!(api.actorId===logoutActor&&api.csrf===logoutCsrf||!api.actorId&&!api.csrf))return;api.csrf='';api.actorId='';throw new ApiError(409,'actor_changed')}if(!same()||signal.aborted)return;const p=await configurationJournal('read',actorId);if(current()){keep(p);await read(signal);if(current())setReady(true)}},true)}
+  return {pending,ready:ready&&api.actorId===actorId,busy,error,notice,data:current()?data:null,memory:memory?.draft.requestId===pending?.requestId?memory:null,save,recover,authenticate,reload:()=>task(async signal=>{const p=await configurationJournal('read',actorId);if(current())keep(p);await read(signal);if(current())setReady(true)})};
+ }
+ export function ConfigurationRecovery({state,customerId,lang}){const t=configurationWords[lang],p=privateTemplateWords[lang],w=inventoryWords[lang],[password,setPassword]=useState('');const own=state.pending?.customerId===customerId;return <><p data-template-config-revision>{p.scope}: {state.data?.revision??'—'}</p>{state.error&&<p role="alert" data-template-config-error className="rc-error">{state.error.code==='templates_refresh_failed'?t.refreshFailed:state.error.status===412?t.conflict:inventoryError(state.error,w)}</p>}{state.notice&&<p role="status" data-template-config-notice={state.notice}>{t[state.notice]}</p>}{state.pending&&<section className="ir-warning" data-template-config-pending><p>{own?t.pending:t.otherCustomer}</p><p>{state.pending.name} · {state.pending.customerId} · {state.pending.requestId}</p>{own&&<><p>{state.memory?t.memory:t.noBody}</p><button type="button" data-template-config-query disabled={state.busy} onClick={()=>state.recover('query')}>{p.query}</button><button type="button" data-template-config-retry disabled={state.busy||!state.memory} title={state.memory?'':t.retryUnavailable} onClick={()=>state.recover('retry')}>{p.retry}</button><button type="button" data-template-config-cancel disabled={state.busy} onClick={()=>{if(window.confirm(p.cancelConfirm))state.recover('cancel')}}>{p.cancel}</button></>}</section>}{(state.error?.status===401||state.error?.code==='actor_changed')&&<label>{p.password}<input type="password" data-template-config-password autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)}/><button type="button" data-template-config-signin disabled={state.busy||!password} onClick={()=>{const secret=password;setPassword('');state.authenticate(secret)}}>{p.signIn}</button></label>}</>}
+--- before/development/frontend/tests/authentication-request-scope.test.mjs
++++ after/development/frontend/tests/authentication-request-scope.test.mjs
+@@ -0,0 +1,102 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { RackClickApi } from '../src/api.ts';
++import { userStatus } from '../src/admin-users.ts';
++const deferred = () => { let resolve, reject; const promise = new Promise((a, b) => { resolve = a; reject = b; }); return { promise, resolve, reject }; };
++const reply = (value, status = 200) => new Response(status === 204 ? null : JSON.stringify(value), { status, headers: { 'Content-Type': 'application/json' } });
++const identity = id => ({ user: { id, houseId: 'house', userName: id }, csrf: 'new-csrf', permissions: { systemhausCapabilities: [], customers: [] } });
++async function newerLogin(api, actor) { await api.login(actor, 'not-a-secret'); }
++function harness() {
++ const network = deferred(), body = deferred(), calls = [];
++ const api = new RackClickApi(async (path, init) => {
++  calls.push({ path, method: init.method });
++  if (path.endsWith('/auth/login')) return reply({ csrf: 'new-csrf' });
++  if (path.endsWith('/me')) return reply(identity('next'));
++  return network.promise;
++ });
++ api.actorId = 'previous'; api.csrf = 'old-csrf';
++ return { api, network, body, calls };
++}
++const expectedScope = (error, write = false, code = 'actor_changed') => error.code === code && error.status === 409 && error.uncertain === write;
++
++for(const action of ['read','write','logout']) test(`same actor renewed by me: old ${action} cannot continue under its replacement cookie`,async()=>{
++ const gate=deferred(),api=new RackClickApi(async path=>path.endsWith('/me')?reply(identity('owner')):gate.promise);
++ api.actorId='owner';api.csrf='previous-cookie';
++ const pending=action==='logout'?api.logout():api.request('/customers',action==='write'?{method:'POST'}:{});
++ const rejected=assert.rejects(pending,error=>error.code===(action==='logout'?'authentication_changed':'actor_changed')&&(action!=='write'||error.uncertain));
++ await api.me();gate.resolve(reply(action==='logout'?null:{old:true},action==='logout'?204:200));await rejected;
++ assert.equal(api.actorId,'owner');assert.equal(api.csrf,'new-csrf');
++});
++test('an unchanged me session does not cancel a normal pending read',async()=>{
++ const gate=deferred(),api=new RackClickApi(async path=>path.endsWith('/me')?reply(identity('owner')):gate.promise);
++ api.actorId='owner';api.csrf='new-csrf';const pending=api.request('/customers');await api.me();gate.resolve(reply([]));
++ assert.deepEqual((await pending).data,[]);
++});
++
++for (const method of ['GET', 'POST']) for (const status of [200, 401, 204]) test(`${method}/${status}: late transport cannot return data or an old authorization error after a newer login`, async () => {
++ const h = harness(), pending = h.api.request('/admin/users', method === 'GET' ? {} : { method, body: '{}' });
++ const rejected = assert.rejects(pending, error => expectedScope(error, method === 'POST'));
++ await newerLogin(h.api, 'next');
++ h.network.resolve(reply(status === 401 ? { error: 'session_invalid' } : { old: true }, status));
++ await rejected;assert.equal(h.api.actorId, 'next');assert.equal(h.api.csrf, 'new-csrf');
++ assert.equal(h.calls.filter(c => c.path === '/api/v1/admin/users').length, 1);
++});
++
++for (const failure of ['network', 'json']) for (const method of ['GET', 'POST']) test(`${method}: stale ${failure} failure is scoped and never causes an automatic retry`, async () => {
++ const h = harness(), pending = h.api.request('/customers', method === 'GET' ? {} : { method });
++ const rejected = assert.rejects(pending, error => expectedScope(error, method === 'POST'));
++ if (failure === 'json') { h.network.resolve({ ok: true, status: 200, json: () => h.body.promise, headers: new Headers() }); await new Promise(r => setTimeout(r, 0)); }
++ await newerLogin(h.api, 'next');
++ if (failure === 'network') h.network.reject(Error('synthetic lost response'));else h.body.reject(Error('synthetic invalid JSON'));
++ await rejected;assert.equal(h.api.actorId, 'next');assert.equal(h.calls.filter(c => c.path === '/api/v1/customers').length, 1);
++});
++
++test('authentication change while successful JSON is being decoded cannot publish the old DTO', async () => {
++ const h = harness(), pending = h.api.request('/customers');
++ const rejected = assert.rejects(pending, error => expectedScope(error));
++ h.network.resolve({ ok: true, status: 200, json: () => h.body.promise, headers: new Headers() });await new Promise(r => setTimeout(r, 0));
++ await newerLogin(h.api, 'next');h.body.resolve([{ id: 'old-customer' }]);await rejected;
++});
++
++test('public API actor replacement is also checked without relying only on generation', async () => {
++ const h = harness(), rejected = assert.rejects(h.api.request('/customers'), error => expectedScope(error));
++ h.api.actorId = 'next';h.network.resolve(reply([]));await rejected;
++});
++
++test('A to logout to A is a different authentication even when actor IDs coincide', async () => {
++ const h = harness(), rejected = assert.rejects(h.api.request('/customers', { method: 'POST' }), error => expectedScope(error, true));
++ h.api.cancelAuthentication();h.api.actorId = 'previous';h.api.csrf = 'fresh-A';h.network.resolve(reply({ committed: true }));await rejected;
++ assert.equal(h.api.actorId, 'previous');assert.equal(h.api.csrf, 'fresh-A');
++});
++
++test('authentication endpoints keep authentication_changed for a cancelled challenge', async () => {
++ const h = harness(), rejected = assert.rejects(h.api.request('/auth/mfa/verify', { method: 'POST' }), error => expectedScope(error, true, 'authentication_changed'));
++ h.api.cancelAuthentication();h.network.resolve(reply({ csrf: 'obsolete' }));await rejected;
++});
++
++test('me keeps authentication_changed for a stale restoration response', async () => {
++ const gate = deferred(), api = new RackClickApi(() => gate.promise);
++ const rejected = assert.rejects(api.me(), error => expectedScope(error, false, 'authentication_changed'));
++ api.cancelAuthentication();gate.resolve(reply(identity('previous')));await rejected;assert.equal(api.actorId, '');
++});
++
++test('normal session and existing mutation identity remain unchanged across an ordinary response', async () => {
++ const calls = [], api = new RackClickApi(async (path, init) => { calls.push({ path, init });return reply({ accepted: true }); });
++ api.actorId = 'owner';api.csrf = 'csrf';const operation = api.prepare('house', 'Unsent draft', 3);
++ const copy = structuredClone(operation);assert.deepEqual(await api.sendMutation(operation), { accepted: true });assert.deepEqual(operation, copy);
++ assert.equal(calls[0].init.headers['Idempotency-Key'], operation.requestId);assert.equal(calls[0].init.headers['X-RackClick-Actor'], 'owner');
++});
++
++test('logout cannot cancel a replacement authentication after its transport has completed', async () => {
++ const api = new RackClickApi();api.actorId = 'previous';api.csrf = 'old';
++ api.request = async () => { api.cancelAuthentication();api.actorId = 'next';api.csrf = 'new';return { data: null, status: 204 }; };
++ await assert.rejects(api.logout(), error => error.code === 'authentication_changed');
++ assert.equal(api.actorId, 'next');assert.equal(api.csrf, 'new');
++});
++
++for (const state of ['notRecorded', 'cancelled', 'committed']) test(`userStatus ${state}: a custom transport still cannot deliver an original result after actor replacement`, async () => {
++ const gate = deferred(), actor = '11000000-0000-4000-8000-000000000001', requestId = '11000000-0000-4000-8000-000000000002';
++ const api = { actorId: actor, request: () => gate.promise }, draft = { actorId: actor, requestId, username: 'Synthetic', revision: 2 };
++ const rejected = assert.rejects(userStatus(api, draft), error => error.code === 'actor_changed');api.actorId = 'other';
++ gate.resolve({ data: { state, requestId, operation: state === 'committed' ? { resource: { id: actor, userName: 'Synthetic', active: true }, requestId, systemhausRevision: 3 } : null } });await rejected;
++});
+--- before/development/frontend/tests/foundation-auth-scope.test.mjs
++++ after/development/frontend/tests/foundation-auth-scope.test.mjs
+@@ -0,0 +1,86 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { readFile } from 'node:fs/promises';
++import { RackClickApi, ApiError, mutationRemainsUnconfirmed } from '../src/api.ts';
++import { pendingRecord } from '../src/pending-journal.ts';
++import { words } from '../src/words.ts';
++import { inventoryWords } from '../src/inventory-words.ts';
++const source = await readFile(new URL('../src/ServerApp.jsx', import.meta.url), 'utf8');
++const id = n => '41000000-0000-4000-8000-' + String(n).padStart(12, '0');
++const pause = () => { let resolve, entered; const wait = new Promise(r => { resolve = r; }), started = new Promise(r => { entered = r; });return { started, release: resolve, async block() { entered();await wait; } }; };
++const tick = () => new Promise(r => setTimeout(r, 0));
++
++async function dialogHarness(options = {}) {
++ const start = source.indexOf('function NameDialog('), end = source.indexOf('\n const locked =', start);
++ assert.ok(start >= 0 && end > start);
++ const body = source.slice(start, end) + '\n return {submit,reauthenticate,rebase,operation,unconfirmed};}\nreturn NameDialog;';
++ const slots = [], effects = [], events = [], records = new Map();let cursor = 0;
++ const api = Object.assign(new RackClickApi(), { actorId: id(1), csrf: 'synthetic' });
++ const originalPrepare = api.prepare.bind(api);api.prepare = (...args) => originalPrepare(...args);
++ api.execute = async operation => { events.push('send');await options.execute?.();return { requestId: operation.requestId, resource: { id: id(4), name: 'Committed', revision: 1 }, systemhausRevision: 2 }; };
++ api.login = async () => { await options.login?.();api.actorId = options.loginActor || id(1);api.csrf = 'renewed';return { user: { id: api.actorId }, csrf: api.csrf }; };
++ api.logout = async () => { events.push('logout');await options.logout?.();api.actorId = '';api.csrf = ''; };
++ let props = { draft: { actorId: id(1), userName: 'Synthetic', kind: 'create', name: 'Unsent', revision: 1 }, lang: 'en', setDraft: value => { events.push('draft');props.draft = value; }, onClose: () => events.push('close'), onCommitted: () => events.push('commit'), onPendingChange: async () => { events.push('pending');await options.pending?.(); }, reload: async () => { events.push('reload');await options.reload?.();return { house: { revision: 2, name: 'House' }, customers: [] }; } };
++ const useState = initial => { const n = cursor++;if (!(n in slots)) slots[n] = typeof initial === 'function' ? initial() : initial;return [slots[n], v => { slots[n] = typeof v === 'function' ? v(slots[n]) : v; }]; };
++ const useRef = initial => { const n = cursor++;return slots[n] ??= { current: initial === null ? { showModal() {}, close() {}, focus() {} } : initial }; };
++ const useEffect = (fn, deps) => { const n = cursor++, old = slots[n];if (!old || deps.some((v, i) => v !== old.deps[i])) effects.push(() => { old?.cleanup?.();slots[n] = { deps, cleanup: fn() }; }); };
++ const env = { api, words, inventoryWords, ApiError, useState, useRef, useEffect, mutationRemainsUnconfirmed, pendingRecord, window: { addEventListener() {}, removeEventListener() {} }, pendingJournal: { async put(record) { records.set(record.requestId, structuredClone(record));await options.put?.(); }, async remove(requestId) { await options.remove?.();events.push('remove');records.delete(requestId); } } };
++ const component = new Function('env', 'const {' + Object.keys(env).join(',') + '}=env;\n' + body)(env);
++ let value;const render = patch => { props = { ...props, ...patch };cursor = 0;value = component(props);while (effects.length) effects.shift()();return value; };
++ render();
++ function change(kind) {
++  if (kind === 'unmount') { for (const slot of slots) slot?.cleanup?.();return; }
++  if (kind === 'resource') render({ draft: { ...props.draft, kind: 'customer', id: id(99), name: 'Other' } });
++  else if (kind === 'actor') { api.actorId = id(99);render({ draft: { ...props.draft, actorId: id(99), userName: 'Other' } }); }
++  else { change('actor');api.actorId = id(1);render({ draft: { ...props.draft, actorId: id(1), userName: 'Synthetic' } }); }
++ }
++ return { api, render, change, events, records, submit: () => value.submit({ preventDefault() {} }), get value() { return value; } };
++}
++for (const boundary of ['put', 'pending']) for (const context of ['unmount', 'actor', 'resource', 'aba']) test(`name draft: ${boundary} finishing after ${context} cannot dispatch or discard the original`, async () => {
++ const gate = pause(), h = await dialogHarness({ [boundary]: () => gate.block() }), work = h.submit();await gate.started;
++ const original = structuredClone([...h.records.values()]);h.change(context);gate.release();await work;
++ assert.equal(h.events.includes('send'), false);assert.deepEqual([...h.records.values()], original);
++ assert.equal(h.events.includes('commit'), false);assert.equal(h.events.includes('close'), false);
++});
++for (const boundary of ['execute', 'remove']) for (const context of ['unmount', 'actor', 'resource', 'aba']) test(`name draft: ${boundary} finishing after ${context} cannot apply a commit to the new view`, async () => {
++ const gate = pause(), h = await dialogHarness({ [boundary]: () => gate.block() }), work = h.submit();await gate.started;
++ h.change(context);gate.release();await work;
++ assert.equal(h.events.includes('commit'), false);assert.equal(h.events.includes('close'), false);
++ if (boundary === 'execute') assert.equal(h.records.size, 1, 'Undelivered result keeps the original intention.');
++});
++test('name draft: a normal commit keeps one immutable request and clears only its confirmed journal entry', async () => {
++ const h = await dialogHarness();await h.submit();assert.equal(h.events.filter(e => e === 'send').length, 1);assert.equal(h.records.size, 0);assert.equal(h.events.filter(e => e === 'commit').length, 1);
++});
++
++function extract(name) {
++ const marker = source.includes('async function ' + name + '(') ? 'async function ' + name + '(' : 'function ' + name + '(';
++ const start = source.indexOf(marker), open = source.indexOf('{', start);assert.ok(start >= 0);
++ let depth = 0, quote = '', comment = false;
++ for (let i = open; i < source.length; i++) { const c = source[i];if (comment) { if (c === '\n') comment = false;continue; }if (quote) { if (c === '\\') i++;else if (c === quote) quote = '';continue; }if (c === '/' && source[i + 1] === '/') { comment = true;i++;continue; }if ('\'"`'.includes(c)) { quote = c;continue; }if (c === '{') depth++;if (c === '}' && --depth === 0) return source.slice(start, i + 1); }
++ assert.fail('Unclosed function');
++}
++function parentHarness(options = {}) {
++ const events = [], authEpoch = { current: 0 }, session = { user: { id: id(1) } }, gate = pause();
++ const api = { actorId: id(1), csrf: 'old', async me() { await options.me?.();const userId = options.meActor || id(1);api.actorId = userId;return { user: { id: userId } }; }, async house() { events.push('house');return { id: id(3) }; }, async customers() { events.push('customers');return []; }, cancelAuthentication() { api.actorId = '';api.csrf = ''; } };
++ const env = { api, session, authEpoch, ApiError, allows: () => true, pendingJournal: { async list() { await gate.block();return [{ actorId: id(1) }]; } }, setFoundationPending: () => events.push('journal'), setJournalReady: () => events.push('ready'), setError: () => events.push('error'), setLoading: () => events.push('loading'), setStatus: () => events.push('status'), setSession: identity => events.push('session:' + identity.user.id), setHouse() {}, setCustomers() {}, setActiveId() {}, setDraft() {}, forget() { events.push('forget');authEpoch.current++;api.cancelAuthentication(); } };
++ const helpers = ['refreshJournal', 'reload', 'refresh', 'committed'];
++ // A future shared identity guard remains production code, not a test rewrite.
++ if (source.includes('function acceptIdentity(')) helpers.unshift('acceptIdentity');
++ const code = helpers.map(extract).join('\n');
++ const methods = new Function('env', 'const {' + Object.keys(env).join(',') + '}=env;\n' + code + '\nreturn {refreshJournal,reload,refresh,committed};')(env);
++ return { events, api, gate, authEpoch, methods };
++}
++test('foundation journal: an old owner read cannot appear under a replacement actor', async () => {
++ const h = parentHarness(), work = h.methods.refreshJournal();await h.gate.started;h.api.actorId = id(99);h.gate.release();await work;assert.deepEqual(h.events, []);
++});
++test('foundation reload: another cookie identity clears the old view instead of installing it with old drafts', async () => {
++ const h = parentHarness({ meActor: id(99) });
++ const work = h.methods.reload();const rejected = assert.rejects(work, error => error.code === 'actor_changed');
++ // The old implementation reaches this journal; release to allow its wrongful success to be observed.
++ h.gate.release();await rejected;
++ assert.equal(h.events.includes('forget'), true);assert.equal(h.events.some(e => e.startsWith('session:')), false);assert.equal(h.events.includes('customers'), false);
++});
++test('foundation committed refresh cannot switch to another actor while retaining the previous draft context', async () => {
++ const h = parentHarness({ meActor: id(99) });h.methods.committed({ resource: { id: id(4), name: 'Saved', revision: 1 }, systemhausRevision: 2 }, 'create');await tick();
++ assert.equal(h.events.some(e => e.startsWith('session:')), false);assert.equal(h.events.includes('forget'), true);
++});
+--- before/development/frontend/tests/admin-actor-lifecycle.test.mjs
++++ after/development/frontend/tests/admin-actor-lifecycle.test.mjs
+@@ -0,0 +1,187 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { readFile } from 'node:fs/promises';
++
++// Actual component prefixes, effects and handlers run against controlled hook,
++// journal and adapter seams. This is not React/DOM, IndexedDB or network evidence.
++const families = [
++ { name: 'password', component: 'AdminUserPassword', journal: 'passwordJournal', mutate: 'resetUserPassword', check: 'passwordStatus', cancel: 'cancelPassword', words: 'passwordWords' },
++ { name: 'state', component: 'AdminUserState', journal: 'stateJournal', mutate: 'setUserState', check: 'stateStatus', cancel: 'cancelState', words: 'stateWords' },
++ { name: 'sessions', component: 'AdminUserSessions', journal: 'sessionJournal', mutate: 'revokeUserSession', check: 'sessionStatus', cancel: 'cancelSession', words: 'sessionWords' },
++];
++const actor = '10000000-0000-4000-8000-000000000001', other = '10000000-0000-4000-8000-000000000002';
++const target = '10000000-0000-4000-8000-000000000003', sessionId = '10000000-0000-4000-8000-000000000004';
++const snapshot = { revision: 7, users: [{ id: target, userName: 'Synthetic target', active: true }] };
++const sessions = { revision: 7, user: snapshot.users[0], sessions: [{ id: sessionId, expiresAt: '2026-12-01T00:00:00Z', current: false }] };
++const deferred = () => { let resolve, reject; const promise = new Promise((a, b) => { resolve = a; reject = b; }); return { promise, resolve, reject }; };
++const flush = async () => { for (let n = 0; n < 12; n++) await Promise.resolve(); };
++const event = { preventDefault() {} };
++
++function braceEnd(source, open) {
++ let depth = 0, quote = '';
++ for (let i = open; i < source.length; i++) {
++  const c = source[i];
++  if (quote) { if (c === '\\') i++; else if (c === quote) quote = ''; continue; }
++  if (c === '"' || c === "'" || c === '`') { quote = c; continue; }
++  if (c === '{') depth++;
++  if (c === '}' && --depth === 0) return i;
++ }
++ assert.fail('Unclosed component handler');
++}
++
++async function harness(family, options = {}) {
++ const source = await readFile(new URL('../src/' + family.component + '.jsx', import.meta.url), 'utf8');
++ const start = source.indexOf('export function ' + family.component + '('), end = source.indexOf(' return <section', start);
++ assert.ok(start >= 0 && end > start, 'Missing component prefix');
++ const prefix = source.slice(start, end).replace('export function', 'function');
++ const stateNames = [...prefix.matchAll(/\[(\w+),\s*set\w+\]\s*=\s*useState/g)].map(match => match[1]);
++ let query = '';
++ if (family.name === 'sessions') {
++  const marker = 'data-session-select onSubmit={async e=>', begin = source.indexOf(marker);
++  assert.ok(begin >= 0, 'Missing session query handler');
++  const open = source.indexOf('{', begin + marker.length);
++  query = ',query:async e=>' + source.slice(open, braceEnd(source, open) + 1);
++ }
++ const states = new Map(), refs = [], effects = [], applications = [], calls = [], journals = new Map();
++ let stateCursor, refCursor, effectCursor, queued, props, panel, mounted = true;
++ const api = { actorId: actor, csrf: 'synthetic-session',
++  async login() { calls.push('login'); return options.login ? options.login() : { user: { id: actor } }; },
++  async logout() { calls.push('logout'); return options.logout?.(); },
++ };
++ const React = {
++  useState(initial) { const key = stateNames[stateCursor++]; assert.ok(key, 'Unnamed state seam'); if (!states.has(key)) states.set(key, initial); return [states.get(key), value => { const next = typeof value === 'function' ? value(states.get(key)) : value; states.set(key, next); applications.push({ key, value: next }); }]; },
++  useRef(initial) { const slot = refCursor++; return refs[slot] ||= { current: initial }; },
++  useEffect: (setup, deps) => queueEffect('passive', setup, deps),
++  useLayoutEffect: (setup, deps) => queueEffect('layout', setup, deps),
++ };
++ function queueEffect(kind, setup, deps) { const slot = effectCursor++, old = effects[slot]; if (!old || !deps || deps.some((value, i) => value !== old.deps?.[i])) queued.push({ slot, kind, setup, deps }); }
++ const journal = async (action, owner, draft) => {
++  calls.push('journal-' + action);
++  if (action === 'write') { journals.set(owner, draft); await options.write?.(draft); return draft; }
++  if (action === 'remove') { await options.remove?.(draft); if (journals.get(owner)?.requestId === draft.requestId) journals.delete(owner); return null; }
++  return options.read ? options.read(owner) : journals.get(owner) || null;
++ };
++ const env = {
++  React, useState: React.useState, useRef: React.useRef, useEffect: React.useEffect,
++  [family.words]: { en: {} }, useAdminSelectionGuard() {},
++  [family.journal]: journal,
++  [family.mutate]: async (...args) => { calls.push('mutate'); return options.mutate ? options.mutate(...args) : { resource: { wasCurrent: false } }; },
++  [family.check]: async (...args) => { calls.push('check'); return options.check ? options.check(...args) : null; },
++  [family.cancel]: async (...args) => { calls.push('cancel'); return options.cancel ? options.cancel(...args) : { state: 'cancelled' }; },
++  readUsers: async passedApi => { calls.push('read-users'); return options.load ? options.load(passedApi) : snapshot; },
++  readUserSessions: async (...args) => { calls.push('read-sessions'); return options.query ? options.query(...args) : sessions; },
++  window: { addEventListener() {}, removeEventListener() {} },
++ };
++ const make = new Function(...Object.keys(env), prefix + '\nreturn {run,load,refresh,login,confirmed,locked' + query + '};\n}\nreturn ' + family.component + ';')(...Object.values(env));
++ function render(next = {}) {
++  assert.ok(mounted); props = { api, actor, userName: 'Synthetic actor', lang: 'en', onChanged: async () => { calls.push('changed'); }, ...props, ...next };
++  stateCursor = refCursor = effectCursor = 0; queued = []; panel = make(props);
++  for (const kind of ['layout', 'passive']) for (const item of queued.filter(item => item.kind === kind)) { effects[item.slot]?.cleanup?.(); effects[item.slot] = { deps: item.deps, cleanup: item.setup() }; }
++  return panel;
++ }
++ async function seed(values = {}) { Object.entries({ data: snapshot, ready: true, userId: target, sessions, sessionId, newPassword: 'Synthetic-only-password', password: 'Synthetic-login-password', ...values }).forEach(([key, value]) => states.set(key, value)); return render(); }
++ async function leave(mode) {
++  if (mode === 'unmount') { effects.forEach(effect => effect.cleanup?.()); mounted = false; }
++  else if (mode === 'api') { render({ api: { ...api, actorId: actor, csrf: 'replacement-session' } }); }
++  else { api.actorId = other; render({ actor: other }); api.actorId = actor; render({ actor }); }
++  await flush(); applications.length = calls.length = 0;
++ }
++ render(); await flush();
++ return { api, journals, states, applications, calls, render, seed, leave, get panel() { return panel; } };
++}
++
++// Removing a scope check after the first journal await would dispatch stale intent.
++for (const family of families) for (const mode of ['aba', 'api', 'unmount']) test(family.name + ': durable journal completion cannot send after ' + mode, async () => {
++ const gate = deferred(), h = await harness(family, { write: () => gate.promise }); await h.seed({ password: '' });
++ const running = h.panel.run('save'); await flush();
++ const original = h.journals.get(actor); assert.ok(original); assert.equal('password' in original, false); assert.equal('newPassword' in original, false);
++ await h.leave(mode); gate.resolve(); await running;
++ assert.deepEqual(h.calls, [], 'Stale callback must not dispatch or remove the journal'); assert.deepEqual(h.applications, []); assert.equal(h.journals.get(actor), original);
++});
++
++// A shared live ref can revive the first actor's delayed journal read on A→B→A.
++for (const family of families) test(family.name + ': journal read from an earlier actor scope cannot apply or load', async () => {
++ const gate = deferred(); let first = true;
++ const h = await harness(family, { read: () => { if (first) { first = false; return gate.promise; } return null; } });
++ await h.leave('aba'); gate.resolve({ actorId: actor, userId: target, requestId: target, revision: 7 }); await flush();
++ assert.deepEqual(h.applications, []); assert.deepEqual(h.calls, []);
++});
++
++for (const family of families) for (const mode of ['aba', 'unmount']) for (const result of ['same', 'wrong', 'error']) test(family.name + ': late login ' + result + ' is inert after ' + mode, async () => {
++ const gate = deferred(), h = await harness(family, { login: () => gate.promise }); await h.seed();
++ const running = h.panel.login(event); await flush(); await h.leave(mode);
++ if (result === 'error') gate.reject({ status: 401, code: 'session_expired' }); else gate.resolve({ user: { id: result === 'same' ? actor : other } });
++ await running; assert.deepEqual(h.calls, [], 'No late read/logout'); assert.deepEqual(h.applications, []); assert.equal(h.api.actorId, actor);
++});
++
++for (const family of families) test(family.name + ': stale operation response preserves the journal and replacement lock', async () => {
++ const gate = deferred(); let first = true;
++ const h = await harness(family, { mutate: () => { if (first) { first = false; return gate.promise; } return new Promise(() => {}); } }); await h.seed({ password: '' });
++ const running = h.panel.run('save'); await flush(); const original = h.journals.get(actor);
++ await h.leave('aba'); await h.seed({ pending: original, password: '' }); h.panel.run('save'); await flush(); const replacement = h.panel;
++ h.calls.length = h.applications.length = 0; gate.resolve({ resource: { wasCurrent: false } }); await running;
++ assert.deepEqual(h.calls, []); assert.deepEqual(h.applications, []); assert.equal(h.journals.get(actor), original); assert.equal(replacement.locked.current, true);
++});
++
++for (const family of families) for (const action of ['check', 'cancel']) test(family.name + ': a late ' + action + ' outcome cannot report success or unknown in another scope', async () => {
++ const gate = deferred(), h = await harness(family, { check: () => gate.promise, cancel: () => gate.promise });
++ const draft = { actorId: actor, userId: target, requestId: target, revision: 7 };
++ h.journals.set(actor, draft); await h.seed({ pending: draft, password: '' });
++ const running = h.panel.run(action); await flush(); await h.leave('aba'); gate.resolve(action === 'check' ? null : { state: 'cancelled' }); await running;
++ assert.deepEqual(h.calls, []); assert.deepEqual(h.applications, []); assert.equal(h.journals.get(actor), draft);
++});
++
++for (const family of families) test(family.name + ': a late journal storage failure cannot disable another scope', async () => {
++ const gate = deferred(), h = await harness(family, { write: () => gate.promise }); await h.seed({ password: '' });
++ const running = h.panel.run('save'); await flush(); await h.leave('aba'); gate.reject({ code: 'draft_storage_unavailable' }); await running;
++ assert.deepEqual(h.calls, []); assert.deepEqual(h.applications, []);
++});
++
++for (const family of families) test(family.name + ': logout already requested for a wrong identity cannot erase a replacement session', async () => {
++ const gate = deferred(), h = await harness(family, { login: () => ({ user: { id: other } }), logout: () => gate.promise }); await h.seed();
++ const running = h.panel.login(event); await flush(); assert.ok(h.calls.includes('logout'));
++ await h.leave('aba'); h.api.csrf = 'replacement-session'; gate.resolve(); await running;
++ assert.equal(h.api.actorId, actor); assert.equal(h.api.csrf, 'replacement-session'); assert.deepEqual(h.calls, []); assert.deepEqual(h.applications, []);
++});
++
++for (const family of families) test(family.name + ': failed old logout cannot clear newer credentials on the same API and actor scope', async () => {
++ const gate = deferred(), h = await harness(family, { login: () => ({ user: { id: other } }), logout: () => gate.promise }); await h.seed();
++ const running = h.panel.login(event); await flush(); assert.ok(h.calls.includes('logout'));
++ h.api.actorId = actor; h.api.csrf = 'new-authentication-same-scope'; gate.reject({ code: 'authentication_changed' }); await running;
++ assert.equal(h.api.actorId, actor); assert.equal(h.api.csrf, 'new-authentication-same-scope');
++});
++
++for (const family of families) test(family.name + ': journal removal completion cannot clear the next scope', async () => {
++ const gate = deferred(), h = await harness(family, { remove: () => gate.promise }); await h.seed({ password: '' });
++ const running = h.panel.run('save'); await flush(); await h.leave('aba'); gate.resolve(); await running;
++ assert.deepEqual(h.applications, []); assert.deepEqual(h.calls, []);
++});
++
++for (const family of families) for (const outcome of ['resolve', 'reject']) test(family.name + ': stale refresh ' + outcome + ' cannot apply or clear busy state', async () => {
++ const gate = deferred(); let loading = false;
++ const h = await harness(family, { load: () => loading ? gate.promise : snapshot }); await h.seed({ password: '' }); loading = true;
++ const running = h.panel.refresh(); await flush(); loading = false; await h.leave('aba');
++ if (outcome === 'resolve') gate.resolve({ ...snapshot, revision: 99 }); else gate.reject({ status: 403 });
++ await running; assert.deepEqual(h.applications, []);
++});
++
++for (const family of families) test(family.name + ': a delayed reload cannot notify another actor scope', async () => {
++ const gate = deferred(); let loading = false;
++ const h = await harness(family, { load: () => loading ? gate.promise : snapshot }); await h.seed({ password: '' }); loading = true;
++ const running = h.panel.run('save'); await flush(); loading = false; await h.leave('aba'); gate.resolve(snapshot); await running;
++ assert.deepEqual(h.calls, []); assert.deepEqual(h.applications, []);
++});
++
++for (const outcome of ['resolve', 'reject']) test('sessions: selected-user query ' + outcome + ' cannot apply to a replacement actor scope', async () => {
++ const gate = deferred(), h = await harness(families[2], { query: () => gate.promise }); await h.seed({ pending: null, password: '' });
++ const running = h.panel.query(event); await flush(); await h.leave('aba');
++ if (outcome === 'resolve') gate.resolve(sessions); else gate.reject({ status: 403 });
++ await running; assert.deepEqual(h.applications, []);
++});
++
++for (const family of families) test(family.name + ': live scope still confirms original metadata and notifies once', async () => {
++ const h = await harness(family); await h.seed({ password: '' }); h.calls.length = 0;
++ await h.panel.run('save');
++ assert.deepEqual(h.calls, ['journal-write', 'mutate', 'journal-remove', 'read-users', 'changed']);
++ assert.equal(h.journals.has(actor), false); assert.equal(h.states.get('pending'), null); assert.equal(h.states.get('busy'), false); assert.equal(h.panel.locked.current, false);
++});
+--- before/development/frontend/tests/catalog-journal-lifecycle.test.mjs
++++ after/development/frontend/tests/catalog-journal-lifecycle.test.mjs
+@@ -0,0 +1,168 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {readFile} from 'node:fs/promises';
++import {RackClickApi,ApiError} from '../src/api.ts';
++import {rc9CatalogVersion as catalogVersion,rc9CatalogSha256 as catalogSha256} from '../src/inventory-catalog.ts';
++import {readCatalogFavorites,prepareFavorite,setCatalogFavorite,catalogFavoriteStatus,cancelCatalogFavorite} from '../src/catalog-favorites.ts';
++import {readPrivateTemplates,preparePrivateTemplate,mutatePrivateTemplate,privateTemplateStatus,cancelPrivateTemplate} from '../src/private-templates.ts';
++import {readSharedTemplates,prepareSharedTemplate,mutateSharedTemplate,sharedTemplateStatus,cancelSharedTemplate} from '../src/shared-templates.ts';
++import {prepareConfiguration,createConfiguration,configurationStatus,cancelConfiguration} from '../src/private-template-configurations.ts';
++
++// Actual hook source and adapters execute. React slots/effect cleanup, the durable
++// journal boundary and login completion are controlled seams, as in the existing
++// catalog tests. This does not mount React, exercise IndexedDB, or run MFA/HTTP.
++// Removing a post-await scope guard must permit a stale POST, session cleanup,
++// setter or callback and fail these behavioral assertions.
++const id=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');
++const actor=id(1),customer=id(2),otherCustomer=id(3),otherActor=id(4);
++const definition={kind:'rackEquipment',sizeU:1,poeBudget:null,icon:'▦',color:'#123456',visualFamily:'panel',portGroups:[]};
++const deferred=()=>{let resolve;const promise=new Promise(r=>{resolve=r});return {promise,resolve}};
++const flush=async()=>{for(let i=0;i<24;i++)await Promise.resolve()};
++async function until(predicate){const deadline=Date.now()+3000;while(!predicate()&&Date.now()<deadline)await new Promise(resolve=>setTimeout(resolve,1));assert.ok(predicate(),'Expected controlled async boundary was not reached')}
++const families=[
++ {name:'favorites',file:'InventoryCatalogFavorites.jsx',hook:'useCatalogFavorites',end:'InventoryCatalogFavorites',journal:'favoriteJournal',
++  list:c=>({kind:'catalogFavorites',customerId:c,ownerId:actor,revision:7,catalogVersion,catalogSha256,presetKeys:[]}),etag:'favorites',start:s=>s.toggle('pdu')},
++ {name:'private',file:'InventoryPrivateTemplates.jsx',hook:'usePrivateTemplates',end:'PrivateTemplatePreview',journal:'privateTemplateJournal',
++  list:c=>({kind:'privateTemplates',customerId:c,ownerId:actor,revision:7,templates:[]}),etag:'templates',start:s=>s.mutate({type:'capture',deviceId:id(5),name:'Original Ω',sourceRevision:11})},
++ {name:'shared',file:'InventorySharedTemplates.jsx',hook:'useSharedTemplates',end:'InventorySharedTemplates',journal:'sharedTemplateJournal',
++  list:c=>({kind:'sharedTemplates',customerId:c,revision:7,templates:[]}),etag:'shared-templates',start:s=>s.mutate({type:'publish',privateTemplateId:id(5),name:'Original Ω',definitionVersion:1,definitionSha256:'a'.repeat(64)})},
++ {name:'configuration',file:'InventoryPrivateTemplateEditor.jsx',hook:'useConfigurationRequests',end:'ConfigurationRecovery',journal:'configurationJournal',
++  list:c=>({kind:'privateTemplates',customerId:c,ownerId:actor,revision:7,templates:[]}),etag:'templates',start:s=>s.save('Original Ω',definition)},
++];
++
++async function harness(family){
++ const source=await readFile(new URL('../src/'+family.file,import.meta.url),'utf8');
++ const body=source.slice(source.indexOf('export function '+family.hook+'('),source.indexOf('\nexport function '+family.end+'(')).replace('export function','function');
++ const slots=[],effects=[],stateWrites=[],notifications=[],saved=[],requests=[],journalCalls=[],records=new Map();
++ const write=deferred(),login=deferred();let cursor=0,readGate=null,blockRead=false,postGate=null,logoutGate=null,nextGetGate=null;
++ const useState=initial=>{const i=cursor++;if(!(i in slots))slots[i]=initial;return[slots[i],v=>{stateWrites.push(i);slots[i]=typeof v==='function'?v(slots[i]):v}]};
++ const useRef=initial=>{const i=cursor++;return slots[i]??=({current:initial})};
++ const useEffect=(callback,deps)=>{const i=cursor++,old=slots[i];if(!old||deps.some((v,j)=>v!==old.deps[j]))effects.push(()=>{old?.cleanup?.();slots[i]={deps,cleanup:callback()}})};
++ const journal=async(action,owner,draft)=>{
++  journalCalls.push({action,owner,draft});
++  if(action==='read'){if(blockRead){blockRead=false;readGate=deferred();return readGate.promise}return records.get(owner)??null}
++  if(action==='write'){await write.promise;assert.equal(records.has(owner),false);records.set(owner,structuredClone(draft));return}
++  assert.equal(action,'remove');assert.deepEqual(records.get(owner),draft);records.delete(owner);
++ };
++ function makeApi(){const api=Object.assign(new RackClickApi(async(path,init)=>{
++  requests.push({path,method:init.method??'GET',body:init.body,headers:init.headers});
++  if(init.method==='POST'){if(postGate)return postGate.promise;throw new Error('controlled response loss')}
++  if(nextGetGate){const gate=nextGetGate;nextGetGate=null;return gate.promise}
++  const context=path.match(/\/customers\/([^/]+)\//)?.[1];assert.ok(context,'Expected a catalog route');
++  return new Response(JSON.stringify(family.list(context)),{headers:{'Content-Type':'application/json',ETag:'"'+family.etag+'-7"'}});
++ }),{actorId:actor,csrf:'synthetic-current'});
++  api.login=()=>login.promise;api.logout=async()=>{requests.push({path:'/auth/logout',method:'POST'});if(logoutGate)await logoutGate.promise};return api;
++ }
++ const api=makeApi();
++ const env={useState,useRef,useEffect,ApiError,readCatalogFavorites,prepareFavorite,setCatalogFavorite,catalogFavoriteStatus,cancelCatalogFavorite,
++  readPrivateTemplates,preparePrivateTemplate,mutatePrivateTemplate,privateTemplateStatus,cancelPrivateTemplate,
++  readSharedTemplates,prepareSharedTemplate,mutateSharedTemplate,sharedTemplateStatus,cancelSharedTemplate,
++  prepareConfiguration,createConfiguration,configurationStatus,cancelConfiguration,[family.journal]:journal};
++ const hook=new Function(...Object.keys(env),body+';return '+family.hook)(...Object.values(env));
++ const initial={api,actorId:actor,customerId:customer,userName:'Synthetic',onPendingChange:d=>notifications.push(d),onSaved:()=>saved.push(true)};
++ let props=initial;
++ function render(next=props){props=next;cursor=0;const result=hook(props);while(effects.length)effects.shift()();return result}
++ function unmount(){for(const slot of slots)slot?.cleanup?.()}
++ render();await flush();assert.equal(render().ready,true);
++ return {api,initial,render,unmount,makeApi,write,login,records,journalCalls,requests,stateWrites,notifications,saved,
++  deferRead(){blockRead=true},get readGate(){return readGate},deferPost(){return postGate=deferred()},deferLogout(){return logoutGate=deferred()},deferGet(){return nextGetGate=deferred()}};
++}
++
++async function leave(h,mode){
++ if(mode==='unmount')h.unmount();
++ else if(mode==='api')h.render({...h.initial,api:h.makeApi()});
++ else {h.render({...h.initial,customerId:otherCustomer});await flush();if(mode==='A-B-A')h.render(h.initial)}
++ await flush();
++}
++const observable=h=>({requests:h.requests.length,writes:h.stateWrites.length,notifications:h.notifications.length,saved:h.saved.length});
++function committed(family,d){
++ const value=family.name==='favorites'?{kind:'catalogFavorites',ownerId:actor,revision:8,requestId:d.requestId,operationId:id(8),result:{presetKey:d.presetKey,favorite:d.favorite,changed:true,catalogVersion:d.catalogVersion,catalogSha256:d.catalogSha256}}:
++  {kind:family.name==='shared'?'sharedTemplates':'privateTemplates',customerId:customer,[family.name==='shared'?'actorId':'ownerId']:actor,revision:8,requestId:d.requestId,operationId:id(8),result:{type:family.name==='configuration'?'create':JSON.parse(d.body).type,templateId:id(6),name:'Original Ω',active:true,changed:true,definitionVersion:1,definitionSha256:'b'.repeat(64)}};
++ if(family.name==='shared')value.result.definitionSha256='a'.repeat(64);
++ return new Response(JSON.stringify(value),{headers:{'Content-Type':'application/json',ETag:'"'+family.etag+'-8"'}});
++}
++
++for(const family of families){
++ for(const mode of ['unmount','customer','A-B-A','api'])test(`${family.name}: durable write delayed past ${mode} preserves original and never sends`,async()=>{
++  const h=await harness(family),work=family.start(h.render());
++  await until(()=>h.journalCalls.some(x=>x.action==='write'));
++  const original=structuredClone(h.journalCalls.find(x=>x.action==='write').draft);
++  assert.equal(h.requests.some(x=>x.method==='POST'),false);
++  await leave(h,mode);const before=observable(h);
++  h.write.resolve();await work;await flush();
++  assert.equal(h.requests.some(x=>x.method==='POST'),false,'Stale view must not POST after journal durability');
++  assert.deepEqual(h.records.get(actor),original,'Durable intent retains exact original request/body/revision');
++  assert.equal(h.journalCalls.some(x=>x.action==='remove'),false);
++  assert.deepEqual(observable(h),before,'Old completion must not set state, refresh or notify another view');
++  if(mode==='A-B-A'){await h.render().reload();await flush();assert.deepEqual(h.render().pending,original);assert.equal(h.requests.some(x=>x.method==='POST'),false)}
++  h.unmount();
++ });
++
++ test(`${family.name}: live delayed write sends exact original once and preserves uncertain intent`,async()=>{
++  const h=await harness(family),work=family.start(h.render());await until(()=>h.journalCalls.some(x=>x.action==='write'));
++  const original=structuredClone(h.journalCalls.find(x=>x.action==='write').draft);h.write.resolve();await work;await flush();
++  const posts=h.requests.filter(x=>x.method==='POST');assert.equal(posts.length,1);assert.equal(posts[0].headers['Idempotency-Key'],original.requestId);
++  assert.equal(posts[0].headers['If-Match'],'"'+family.etag+'-7"');
++  if(family.name==='favorites')assert.deepEqual(JSON.parse(posts[0].body),{presetKey:'pdu',favorite:true,catalogVersion,catalogSha256});
++  else if(family.name==='configuration'){assert.deepEqual(JSON.parse(posts[0].body),{type:'create',name:'Original Ω',definitionVersion:1,definition});assert.equal('body' in original,false);assert.equal(JSON.stringify(original).includes('portGroups'),false)}
++  else assert.equal(posts[0].body,original.body);
++  assert.deepEqual(h.records.get(actor),original);assert.deepEqual(h.render().pending,original);assert.equal(h.render().error.uncertain,true);h.unmount();
++ });
++
++ for(const mode of ['unmount','customer','A-B-A','api'])test(`${family.name}: committed response delayed past ${mode} retains intent for explicit reconciliation`,async()=>{
++  const h=await harness(family),post=h.deferPost(),work=family.start(h.render());await until(()=>h.journalCalls.some(x=>x.action==='write'));h.write.resolve();
++  await until(()=>h.requests.some(x=>x.method==='POST'));const original=structuredClone(h.records.get(actor));await leave(h,mode);const before=observable(h);
++  post.resolve(committed(family,original));await work;await flush();assert.deepEqual(h.records.get(actor),original,'Stale completion must preserve original durable intent');
++  assert.deepEqual(observable(h),before,'Stale receipt must not refresh, set state or notify another view');h.unmount();
++ });
++
++ test(`${family.name}: live committed receipt refreshes and clears only its original intent`,async()=>{
++  const h=await harness(family),post=h.deferPost(),work=family.start(h.render());await until(()=>h.journalCalls.some(x=>x.action==='write'));h.write.resolve();
++  await until(()=>h.requests.some(x=>x.method==='POST'));const original=structuredClone(h.records.get(actor));post.resolve(committed(family,original));await work;await flush();
++  assert.equal(h.render().error,null);assert.equal(h.render().notice,'saved');assert.equal(h.render().pending,null);assert.equal(h.records.has(actor),false);
++  assert.deepEqual(h.journalCalls.find(x=>x.action==='remove').draft,original);h.unmount();
++ });
++
++ if(family.name!=='configuration')for(const mode of ['unmount','customer','A-B-A','api'])test(`${family.name}: conflict delayed past ${mode} preserves intent without stale cleanup`,async()=>{
++  const h=await harness(family),post=h.deferPost(),work=family.start(h.render());await until(()=>h.journalCalls.some(x=>x.action==='write'));h.write.resolve();
++  await until(()=>h.requests.some(x=>x.method==='POST'));const original=structuredClone(h.records.get(actor));await leave(h,mode);const before=observable(h);
++  post.resolve(new Response(JSON.stringify({error:'revision_conflict'}),{status:412,headers:{'Content-Type':'application/json'}}));await work;await flush();
++  assert.deepEqual(h.records.get(actor),original,'Another view must reconcile the original conflict explicitly');assert.deepEqual(observable(h),before);h.unmount();
++ });
++
++ for(const mode of ['unmount','customer','A-B-A','api'])test(`${family.name}: receipt refresh delayed past ${mode} cannot call onSaved or remove original`,async()=>{
++  const h=await harness(family),post=h.deferPost(),work=family.start(h.render());await until(()=>h.journalCalls.some(x=>x.action==='write'));h.write.resolve();
++  await until(()=>h.requests.some(x=>x.method==='POST'));const original=structuredClone(h.records.get(actor)),get=h.deferGet(),beforeGet=h.requests.length;
++  post.resolve(committed(family,original));await until(()=>h.requests.length>beforeGet);await leave(h,mode);const before=observable(h);
++  get.resolve(new Response(JSON.stringify(family.list(customer)),{headers:{'Content-Type':'application/json',ETag:'"'+family.etag+'-7"'}}));await work;await flush();
++  assert.deepEqual(h.records.get(actor),original);assert.deepEqual(observable(h),before,'Stale refresh must not call parent onSaved');h.unmount();
++ });
++
++ for(const mode of ['unmount','customer','A-B-A','api'])test(`${family.name}: late foreign login after ${mode} cannot log out or clear the completed session`,async()=>{
++  const h=await harness(family),work=h.render().authenticate('ephemeral-only');await flush();await leave(h,mode);
++  h.api.actorId=otherActor;h.api.csrf='synthetic-new-session';const before=observable(h);
++  h.login.resolve({user:{id:otherActor,houseId:id(9),userName:'Other synthetic'},csrf:h.api.csrf,permissions:{systemhausCapabilities:[],customers:[]}});
++  await work;await flush();
++  assert.equal(h.requests.some(x=>x.path==='/auth/logout'),false,'Stale callback must not log out another identity');
++  assert.equal(h.api.actorId,otherActor);assert.equal(h.api.csrf,'synthetic-new-session');assert.deepEqual(observable(h),before);h.unmount();
++ });
++
++ for(const mode of ['unmount','customer','A-B-A','api','session','session-same-actor'])test(`${family.name}: logout awaited past ${mode} cannot clear a newer session`,async()=>{
++  const h=await harness(family),logout=h.deferLogout(),work=h.render().authenticate('ephemeral-only');h.api.actorId=otherActor;
++  h.login.resolve({user:{id:otherActor,houseId:id(9),userName:'Other synthetic'},csrf:'synthetic-foreign',permissions:{systemhausCapabilities:[],customers:[]}});
++  await until(()=>h.requests.some(x=>x.path==='/auth/logout'));const sameView=mode.startsWith('session');if(!sameView)await leave(h,mode);const nextActor=mode==='session-same-actor'?otherActor:id(10);h.api.actorId=nextActor;h.api.csrf='synthetic-after-logout';const before=observable(h);
++  logout.resolve();await work;await flush();assert.equal(h.api.actorId,nextActor);assert.equal(h.api.csrf,'synthetic-after-logout');
++  if(sameView){const after=observable(h);assert.deepEqual({...after,writes:before.writes},before);assert.equal(h.render().error,null);assert.equal(h.render().busy,false)} // Own task may unlock its unchanged view, but cannot report actor_changed or clean the newer session.
++  else assert.deepEqual(observable(h),before);h.unmount();
++ });
++
++ for(const mode of ['unmount','customer','A-B-A','api'])test(`${family.name}: reauthentication journal read delayed past ${mode} cannot update or refresh another view`,async()=>{
++  const h=await harness(family);h.deferRead();const work=h.render().authenticate('ephemeral-only');
++  h.login.resolve({user:{id:actor,houseId:id(9),userName:'Synthetic'},csrf:h.api.csrf,permissions:{systemhausCapabilities:[],customers:[]}});
++  await until(()=>!!h.readGate);await leave(h,mode);const before=observable(h);
++  // A complete compact request with the actual production builder; no blueprint journal.
++  const aggregate=family.list(customer);const draft=family.name==='favorites'?prepareFavorite(actor,aggregate,'pdu',true):family.name==='shared'?prepareSharedTemplate(actor,aggregate,{type:'deactivate',templateId:id(5)}):family.name==='private'?preparePrivateTemplate(actor,aggregate,{type:'deactivate',templateId:id(5)}):(await prepareConfiguration(actor,aggregate,'Original Ω',definition)).draft;
++  h.readGate.resolve(draft);await work;await flush();
++  assert.deepEqual(observable(h),before,'A stale journal read must not call setters, refresh or callbacks');h.unmount();
++ });
++}
+--- before/development/frontend/tests/browser-auth-recovery-context.mjs
++++ after/development/frontend/tests/browser-auth-recovery-context.mjs
+@@ -0,0 +1,154 @@
++// Real Edge/CDP against a Kestrel + PostgreSQL laboratory. No new npm dependency.
++// Deliberately does not capture screenshots, body text, requests, cookies, QR or secret values in its artifacts.
++import assert from 'node:assert/strict';
++import {spawn} from 'node:child_process';
++import {createServer} from 'node:net';
++import {once} from 'node:events';
++import {mkdir,writeFile} from 'node:fs/promises';
++import path from 'node:path';
++import {createHmac,randomUUID} from 'node:crypto';
++
++const origin=process.env.RACKCLICK_TEST_ORIGIN,username=process.env.RACKCLICK_TEST_USERNAME,password=process.env.RACKCLICK_TEST_PASSWORD;
++const out=process.env.RACKCLICK_TEST_OUTPUT;
++if(!origin||!username||!password||!out||new URL(origin).hostname!=='127.0.0.1')throw Error('Explicit isolated loopback laboratory required.');
++await mkdir(out,{recursive:true});
++const root=path.resolve('../..'),profile=path.join(root,'.local','browser-auth-recovery-context',randomUUID());
++await mkdir(profile,{recursive:true});
++const probe=createServer();probe.listen(0,'127.0.0.1');await once(probe,'listening');const port=probe.address().port;await new Promise(r=>probe.close(r));
++const edge=spawn(process.env.RACKCLICK_EDGE_PATH||'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',[
++ '--headless=new','--disable-gpu','--no-first-run','--no-default-browser-check','--remote-debugging-address=127.0.0.1',
++ '--remote-debugging-port='+port,'--user-data-dir='+profile,'about:blank'
++],{windowsHide:true,stdio:'ignore'});
++const sockets=[],checks=[],responses=[],exceptions=[],requests=[],paused=[];
++let expectedConfirmation=false,expectedReload=false,confirmations=0;
++const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
++async function poll(fn,label,ms=20000){const end=Date.now()+ms;while(Date.now()<end){try{const v=await fn();if(v)return v;}catch{}await delay(80);}throw Error('Timeout at '+label);}
++class CDP {
++ constructor(ws){this.ws=ws;this.id=0;this.pending=new Map();ws.addEventListener('message',event=>{
++  const m=JSON.parse(event.data);if(m.id){const p=this.pending.get(m.id);if(!p)return;this.pending.delete(m.id);clearTimeout(p.timer);m.error?p.reject(Error('CDP command failed')):p.resolve(m.result);}
++  else if(m.method==='Runtime.exceptionThrown')exceptions.push('runtime_exception');
++  else if(m.method==='Page.javascriptDialogOpening'){
++   const accept=expectedConfirmation&&m.params.type==='confirm'||expectedReload&&m.params.type==='beforeunload';expectedConfirmation=false;expectedReload=false;
++   if(accept)confirmations++;else exceptions.push('unexpected_dialog');
++   this.send('Page.handleJavaScriptDialog',{accept}).catch(()=>exceptions.push('dialog_handling_failed'));
++  }
++  else if(m.method==='Fetch.requestPaused')paused.push(m.params);
++  else if(m.method==='Network.requestWillBeSent'){const u=new URL(m.params.request.url);if(u.origin===origin)requests.push({label:this.label,path:u.pathname,method:m.params.request.method,...(u.pathname==='/api/v1/me/preferences'&&m.params.request.method==='POST'?{body:m.params.request.postData,actor:m.params.request.headers['X-RackClick-Actor'],requestId:m.params.request.headers['Idempotency-Key'],revision:m.params.request.headers['If-Match']}:{} )});}
++  else if(m.method==='Network.responseReceived'){const u=new URL(m.params.response.url);if(u.origin===origin)responses.push({path:u.pathname,status:m.params.response.status});}
++ });}
++ static async connect(url){const ws=new WebSocket(url);await new Promise((resolve,reject)=>{ws.addEventListener('open',resolve,{once:true});ws.addEventListener('error',()=>reject(Error('CDP connection failed')),{once:true});});sockets.push(ws);return new CDP(ws);}
++ send(method,params={}){const id=++this.id;return new Promise((resolve,reject)=>{const timer=setTimeout(()=>{this.pending.delete(id);reject(Error('CDP timeout at '+method));},15000);this.pending.set(id,{resolve,reject,timer});this.ws.send(JSON.stringify({id,method,params}));});}
++ async evaluate(expression){const result=await this.send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(result.exceptionDetails)throw Error('Browser evaluation failed');return result.result.value;}
++ wait(expression,label){return poll(()=>this.evaluate(expression),label);}
++ async field(selector,value){return this.evaluate(`(()=>{const el=document.querySelector(${JSON.stringify(selector)});if(!el)throw Error('field');const p=el.tagName==='SELECT'?HTMLSelectElement.prototype:HTMLInputElement.prototype;Object.getOwnPropertyDescriptor(p,'value').set.call(el,${JSON.stringify(value)});el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));return true})()`);}
++ async click(selector){await this.evaluate(`document.querySelector(${JSON.stringify(selector)}).click()`);}
++}
++
++function decodeBase32(secret){const chars='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';let bits=0,value=0;const bytes=[];for(const c of secret.replace(/=+$/,'')){const n=chars.indexOf(c.toUpperCase());if(n<0)throw Error('Unexpected Base32 fixture encoding');value=(value<<5)|n;bits+=5;if(bits>=8){bytes.push((value>>>(bits-8))&255);bits-=8;}}return Buffer.from(bytes);}
++function totp(secret,step=Math.floor(Date.now()/30000)){const key=decodeBase32(secret),counter=Buffer.alloc(8);counter.writeBigUInt64BE(BigInt(step));const mac=createHmac('sha1',key).update(counter).digest();key.fill(0);const offset=mac[19]&15;return String((mac.readUInt32BE(offset)&0x7fffffff)%1e6).padStart(6,'0');}
++function invalidCode(secret){const step=Math.floor(Date.now()/30000),valid=new Set([-1,0,1].map(offset=>totp(secret,step+offset)));for(let n=0;n<10;n++){const code=String(n).padStart(6,'0');if(!valid.has(code))return code;}throw Error('No invalid code candidate');}
++function privateStorageCheck(tab,secret){return tab.evaluate(`(()=>{const forbidden=${JSON.stringify(secret)};return [localStorage,sessionStorage].every(s=>Object.values(s).every(v=>!v.includes(forbidden)&&!v.includes('otpauth://')))})()`);}
++
++let browser,tab,secret='',stage='startup',lastStep=-1;
++try {
++ const info=await poll(async()=>{const r=await fetch(`http://127.0.0.1:${port}/json/version`);return r.ok?r.json():null;},'Edge startup');
++ browser=await CDP.connect(info.webSocketDebuggerUrl);
++ async function page(context,label){
++  const target=await browser.send('Target.createTarget',{url:origin,browserContextId:context});
++  const entry=await poll(async()=>(await(await fetch(`http://127.0.0.1:${port}/json/list`)).json()).find(t=>t.id===target.targetId),'page target');
++  const p=await CDP.connect(entry.webSocketDebuggerUrl);p.label=label;
++  for(const domain of ['Runtime','Network','Page'])await p.send(domain+'.enable');return p;
++ }
++ const c1=(await browser.send('Target.createBrowserContext')).browserContextId;
++ tab=await page(c1,'A1');
++ const prefsRoute='/api/v1/me/preferences';
++ const posts=label=>requests.filter(r=>r.label===label&&r.path===prefsRoute&&r.method==='POST');
++ const setting='.ir-clients-home .rc-settings button[aria-label]';
++ async function home(p,pendingAllowed=false){await p.wait(`!!document.querySelector(${JSON.stringify(setting)})&&${pendingAllowed?"document.querySelector('[data-preferences-status]')?.dataset.preferencesStatus!=='loading'":'!document.querySelector('+JSON.stringify(setting)+').disabled'}`,'preferences ready');}
++ async function identity(p){return p.evaluate(`fetch('/api/v1/me').then(async r=>r.ok?(await r.json()).user.id:null)`);}
++ async function logoutCookie(p){assert.equal(await p.evaluate(`(async()=>{const s=await(await fetch('/api/v1/me')).json();return(await fetch('/api/v1/auth/logout',{method:'POST',headers:{'X-RackClick-CSRF':s.csrf}})).status})()`),204);}
++ async function factor(p){
++  await poll(()=>Math.floor(Date.now()/30000)+1>lastStep,'unused TOTP step',35000);
++  lastStep=Math.max(Math.floor(Date.now()/30000),lastStep+1);
++  await p.field('[data-mfa-code]',totp(secret,lastStep));await p.click('[data-mfa-submit]');
++  await p.wait(`!document.querySelector('[data-mfa-challenge]')`,'MFA completed');
++ }
++ async function login(p,user,initial=false){
++  await p.wait(`!!document.querySelector('[name=password]')&&!document.querySelector('[name=password]').form.querySelector('button[type=submit]').disabled`,'login form');
++  await p.field('select','en');await p.field('[name=username]',user);await p.field('[name=password]',password);
++  await p.evaluate(`document.querySelector('[name=password]').form.requestSubmit()`);
++  if(initial){await p.wait(`!!document.querySelector('[data-mfa-start]')`,'enrollment start');await p.click('[data-mfa-start]');await p.wait(`!!document.querySelector('[data-mfa-secret]')`,'enrollment material');secret=await p.evaluate(`document.querySelector('[data-mfa-secret]').textContent.trim()`);await factor(p);}
++  else if(user===username){await p.wait(`!!document.querySelector('[data-mfa-purpose="verify"]')`,'verification');await factor(p);}
++  await home(p,true);
++ }
++ async function journal(p,actor){return p.evaluate(`(async()=>{const db=await new Promise((r,j)=>{const q=indexedDB.open('RackClick.UserPreferences.v1',1);q.onsuccess=()=>r(q.result);q.onerror=()=>j(Error('journal open'));});try{return await new Promise((r,j)=>{const tx=db.transaction('pending','readonly');let value;tx.objectStore('pending').get(${JSON.stringify(actor)}).onsuccess=e=>value=e.target.result;tx.oncomplete=()=>r(value??null);tx.onerror=()=>j(Error('journal read'));});}finally{db.close();}})()`);}
++ async function lose(p,at,action){
++  paused.length=0;await p.send('Fetch.enable',{patterns:[{urlPattern:origin+prefsRoute,requestStage:at}]});await action();
++  const stopped=await poll(()=>paused.find(x=>x.request.method==='POST'),'original POST intercepted');
++  if(at==='Response')assert.equal(stopped.responseStatusCode,200,'Commit response reached the network boundary before deliberate loss.');
++  await p.send('Fetch.failRequest',{requestId:stopped.requestId,errorReason:'Aborted'});await p.send('Fetch.disable');
++  await p.wait(`!!document.querySelector('[data-preferences-pending]')&&!document.querySelector('[data-preferences-query]').disabled`,'durable pending intention');
++ }
++ async function reload(p){expectedReload=true;await p.send('Page.reload',{ignoreCache:true});await home(p,true);expectedReload=false;}
++ await login(tab,username,true);const actor=await identity(tab);assert.ok(actor);
++ stage='initial_user_draft';
++ // Hold every users GET, while allowing the independent data-panel status to settle.
++ // This avoids treating an inherited disabled fieldset as proof of input readiness.
++ paused.length=0;await tab.send('Fetch.enable',{patterns:[{urlPattern:origin+'/api/v1/admin/users',requestStage:'Response'}]});
++ await tab.click('[data-admin-users]');await poll(()=>paused.some(x=>x.request.method==='GET'),'initial users read held');
++ await tab.wait(`!!document.querySelector('[name=newUsername]')&&!document.querySelector('[data-admin-account-controls]').disabled`,'account fieldset ready independently');
++ const blocked=await tab.evaluate(`['newUsername','newPassword'].map(name=>document.querySelector('[name='+name+']').matches(':disabled'))`);
++ assert.deepEqual(blocked,[true,true],'Initial list/journal restoration must finish before accepting a new draft.');
++ for(const x of [...paused])await tab.send('Fetch.continueRequest',{requestId:x.requestId});await tab.send('Fetch.disable');
++ await tab.wait(`!document.querySelector('[name=newUsername]').matches(':disabled')&&!document.querySelector('[name=newUsername]').form.querySelector('[type=submit]').matches(':disabled')`,'initial user list restored');
++ await tab.field('[name=newUsername]','Unsent synthetic draft');await tab.field('[name=newPassword]',password);
++ assert.equal(await tab.evaluate(`document.querySelector('[name=newUsername]').value`),'Unsent synthetic draft');
++ assert.equal(requests.some(r=>r.path==='/api/v1/admin/users'&&r.method==='POST'),false);
++ checks.push('Initial user inputs stay disabled until real read/journal restoration; a new in-view draft is then retained without sending.');
++ // Create an independent synthetic actor with no group/client grants through the real API.
++ const otherName='context.synthetic.other';
++ assert.equal(await tab.evaluate(`(async()=>{const me=await(await fetch('/api/v1/me')).json(),s=await(await fetch('/api/v1/admin/users')).json();return(await fetch('/api/v1/admin/users',{method:'POST',headers:{'Content-Type':'application/json','X-RackClick-CSRF':me.csrf,'X-RackClick-Actor':me.user.id,'If-Match':'"'+s.revision+'"','Idempotency-Key':crypto.randomUUID()},body:JSON.stringify({username:${JSON.stringify(otherName)},password:${JSON.stringify(password)}})})).status;})()`),201);
++ await tab.click('.rc-admin-users header button');await home(tab);
++ stage='postcommit_loss_reload';
++ await lose(tab,'Response',()=>tab.click(setting));assert.equal(posts('A1').length,1);
++ const committedIntent=await journal(tab,actor);assert.ok(committedIntent);assert.equal(committedIntent.requestId,posts('A1')[0].requestId);
++ await reload(tab);assert.deepEqual(await journal(tab,actor),committedIntent);assert.equal(posts('A1').length,1);
++ await tab.wait(`!!document.querySelector('[data-preferences-pending]')`,'pending after reload');
++ checks.push('A committed preference with a deliberately lost response survives actual page reload in IndexedDB; no automatic POST.');
++ stage='second_session';
++ const c2=(await browser.send('Target.createBrowserContext')).browserContextId,p2=await page(c2,'A2');await login(p2,username);
++ const seen=await p2.evaluate(`fetch('/api/v1/me/preferences').then(r=>r.json())`);
++ assert.equal(seen.revision,1);assert.equal(seen[committedIntent.key],committedIntent.value);assert.equal(await journal(p2,actor),null,'Independent browser storage has no A1 journal.');
++ await p2.click(setting);await p2.wait(`document.querySelector('[data-preferences-revision]').textContent==='2'&&!document.querySelector('[data-preferences-pending]')`,'second session commits next revision');
++ await tab.click('[data-preferences-query]');await tab.wait(`!document.querySelector('[data-preferences-pending]')&&document.querySelector('[data-preferences-revision]').textContent==='2'`,'original historical commit reconciled against current revision');
++ assert.equal(await journal(tab,actor),null);assert.equal(posts('A1').length,1);assert.equal(posts('A2').length,1);
++ checks.push('Independent MFA session observes the committed value and advances revision; explicit original lookup reconciles the historical receipt without re-sending.');
++ stage='other_identity';
++ await lose(tab,'Request',()=>tab.field('.ir-clients-home .rc-settings select','es'));
++ const pending=await journal(tab,actor),originalRequest=posts('A1')[1];assert.ok(pending);assert.equal(pending.revision,2);assert.equal(posts('A1').length,2);
++ await logoutCookie(tab);const pb=await page(c1,'B');await login(pb,otherName);const other=await identity(pb);assert.notEqual(other,actor);
++ await reload(tab);assert.equal(await identity(tab),other);assert.equal(await tab.evaluate(`!!document.querySelector('[data-preferences-pending]')`),false);
++ assert.deepEqual(await journal(tab,actor),pending);assert.equal(posts('A1').length,2);
++ // Deliberate, separately classified server negative: B cannot submit A's header.
++ assert.equal(await pb.evaluate(`(async()=>{const me=await(await fetch('/api/v1/me')).json();return(await fetch('/api/v1/me/preferences',{method:'POST',headers:{'Content-Type':'application/json','X-RackClick-CSRF':me.csrf,'X-RackClick-Actor':${JSON.stringify(actor)},'If-Match':'"preferences-2"','Idempotency-Key':${JSON.stringify(pending.requestId)}},body:JSON.stringify({key:'language',value:'es'})})).status;})()`),409);
++ assert.equal((await pb.evaluate(`fetch('/api/v1/me/preferences').then(r=>r.json())`)).revision,0);
++ checks.push('Another identity in the same browser storage cannot see, send or remove A’s pending intention; a deliberate forged-actor API call is rejected.');
++ stage='return_original_identity';
++ await logoutCookie(pb);expectedReload=true;await tab.send('Page.reload',{ignoreCache:true});expectedReload=false;await login(tab,username);
++ await tab.wait(`!!document.querySelector('[data-preferences-pending]')&&!document.querySelector('[data-preferences-query]').disabled`,'original actor restores its pending journal');
++ assert.deepEqual(await journal(tab,actor),pending);assert.equal(posts('A1').length,2);
++ await tab.click('[data-preferences-query]');await tab.wait(`document.querySelector('[data-preferences-status]').dataset.preferencesStatus==='notRecorded'`,'notRecorded preserves uncertainty');
++ assert.deepEqual(await journal(tab,actor),pending);assert.equal(posts('A1').length,2);
++ await tab.click('[data-preferences-retry]');await tab.wait(`!document.querySelector('[data-preferences-pending]')&&document.querySelector('[data-preferences-revision]').textContent==='3'`,'one explicit retry commits');
++ assert.equal(posts('A1').length,3);assert.deepEqual(posts('A1')[2],originalRequest,'Explicit retry keeps actor, requestId, body and revision byte for byte.');
++ assert.equal(await journal(tab,actor),null);await reload(p2);
++ const persisted=await p2.evaluate(`fetch('/api/v1/me/preferences').then(r=>r.json())`);assert.equal(persisted.language,'es');assert.equal(persisted.revision,3);
++ assert.ok(await privateStorageCheck(tab,secret));assert.equal(exceptions.length,0);
++ checks.push('Returning original actor completes MFA, restores original intent, keeps notRecorded pending and explicitly retries exact immutable request once; second session sees persistence.');
++ await writeFile(path.join(out,'browser-auth-recovery-context-result.json'),JSON.stringify({result:'PASS',checks,requests,responses,provider:'synthetic-test-DI',transport:'real-Kestrel-loopback-HTTP',serviceTokenTested:false,vmAccessed:false},null,2)+'\n');
++ console.log(JSON.stringify({result:'PASS',checks:checks.length}));
++}catch(error){
++ await writeFile(path.join(out,'browser-auth-recovery-context-result.json'),JSON.stringify({result:'FAIL',stage,checks,requests,responses,diagnostic:String(error?.message||'fixture_failure').replaceAll(password,'[redacted]').replaceAll(secret||'__none__','[redacted]'),runtimeExceptions:exceptions.length},null,2)+'\n');
++ console.error('Authentication recovery browser scenario failed; sanitized stage retained.');process.exitCode=1;
++}finally{for(const ws of sockets)try{ws.close()}catch{}try{edge.kill()}catch{}secret='';}
++
+--- before/development/frontend/tests/reauthentication-families.test.mjs
++++ after/development/frontend/tests/reauthentication-families.test.mjs
+@@ -62,7 +62,8 @@
+  const journal = async action => { assert.equal(action, 'read', 'Reauthentication must not mutate the journal or operation'); effects.push('journal-read'); return intention; };
+  const env = {
+   api, actor, actorId: actor, userName: 'Synthetic', password: 'ephemeral-only', reauthPassword: 'ephemeral-only', session: { user: { id: actor, userName: 'Synthetic' } }, draft: { actorId: actor, userName: 'Synthetic' },
+-  scope, scopeRef, requestLock, locked: { current: false }, ApiError,
++  scope, scopeRef, requestLock, locked: { current: false }, ApiError, busy: false,
++  inContext: () => scope.live && api.actorId === actor,
+   current: () => scope.live && api.actorId === actor, same: () => scope.live, sameScope: () => scope.live,
+   ensure: () => { if (!scope.live || api.actorId !== actor) throw new ApiError(409, 'actor_changed'); },
+   load: read, read, favoriteJournal: journal, privateTemplateJournal: journal, sharedTemplateJournal: journal, configurationJournal: journal, userJournal: journal,
+@@ -120,3 +121,13 @@
+  new Function('env', 'const {' + Object.keys(env).join(',') + '}=env;\n' + body)(env);
+  assert.equal(operatorPassword, '');assert.equal(newUserPassword, '');
+ });
++
++for (const [label,file,name] of [families[0],families[2]]) test(`${label}: an old failed logout cannot clear a replacement login on the same API`, async()=>{
++ const h=await harness(file,name,'other'), logout=deferred(), entered=deferred();
++ h.api.logout=async()=>{entered.resolve();await logout.promise;};
++ const work=h.invoke(),challenge=await h.challenged.promise;
++ h.gate.resolve(h.api.verifyMfa(challenge,'012345'));await entered.promise;
++ h.api.actorId=actor;h.api.csrf='replacement-session';logout.reject(new ApiError(0,'network_unconfirmed',true));await work;
++ assert.equal(h.api.actorId,actor);assert.equal(h.api.csrf,'replacement-session');
++ assert.equal(h.effects.length,0,'The original reauthentication cannot continue as the replacement session.');
++});
+--- before/development/frontend/tests/private-template-rename.test.mjs
++++ after/development/frontend/tests/private-template-rename.test.mjs
+@@ -0,0 +1,43 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {readFile} from 'node:fs/promises';
++import {RackClickApi,ApiError} from '../src/api.ts';
++import {validPrivateTemplateName,preparePrivateTemplate,validPrivateDraft,confirmedPrivateTemplate,mutatePrivateTemplate,privateTemplateStatus,cancelPrivateTemplate} from '../src/private-templates.ts';
++import {privateTemplateWords} from '../src/private-template-words.ts';
++const id=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0'),actor=id(1),customer=id(2),template=id(3),other=id(4),hash='a'.repeat(64);
++const list=(revision=7)=>({kind:'privateTemplates',customerId:customer,ownerId:actor,revision,templates:[{id:template,name:'Original Ω',active:true,definitionVersion:1,definitionSha256:hash,kind:'rackEquipment',sizeU:1,groupCount:0,portCount:0}]});
++const body=(name='  Nuevo 東京 e\u0301  ')=>({type:'rename',templateId:template,name});
++const draft=(name)=>preparePrivateTemplate(actor,list(),body(name));
++const receipt=(d,changed=true)=>({kind:'privateTemplates',customerId:customer,ownerId:actor,revision:d.revision+(changed?1:0),requestId:d.requestId,operationId:id(5),result:{type:'rename',templateId:template,name:JSON.parse(d.body).name.trim(),active:true,changed,definitionVersion:1,definitionSha256:hash}});
++const response=(value,revision=value.revision)=>new Response(JSON.stringify(value),{headers:{'Content-Type':'application/json',ETag:'"templates-'+revision+'"'}});
++test('rename intention accepts Names Unicode/trim boundaries without NFC and remains a closed public intention',()=>{
++ for(const name of ['東京 e\u0301','𐀀'.repeat(100),' \t'+ '𐀀'.repeat(100)+'\u0085','\u0085Ω\u3000','\ufeffΩ\ufeff'])assert.equal(validPrivateTemplateName(name),true,name);
++ for(const name of ['', ' \u0085\u3000','𐀀'.repeat(101),'x\u0000','x\ny','x\ud800'])assert.equal(validPrivateTemplateName(name),false,name);
++ const d=draft();assert.equal(Object.isFrozen(d),true);assert.deepEqual(JSON.parse(d.body),body());assert.equal(validPrivateDraft(d),true);
++ for(const extra of [{ownerId:actor},{definition:{}},{definitionSha256:hash},{active:true}])assert.throws(()=>preparePrivateTemplate(actor,list(),{...body(),...extra}));
++ assert.equal(validPrivateDraft({...d,body:JSON.stringify({type:'rename',templateId:template})}),false);
++ assert.equal(validPrivateDraft({...d,body:JSON.stringify({...body(),templateId:other,name:'bad\u0001'})}),false);
++});
++test('rename confirms exact active template/name and changed versus no-op revisions; malformed success retains uncertainty',()=>{
++ const d=draft();assert.equal(confirmedPrivateTemplate(receipt(d),d).result.name,'Nuevo 東京 e\u0301');assert.equal(confirmedPrivateTemplate(receipt(d,false),d).revision,7);
++ for(const mutate of [x=>x.result.name='Nuevo 東京 é',x=>x.result.templateId=other,x=>x.result.active=false,x=>x.result.type='deactivate',x=>x.revision=9,x=>x.result.definitionVersion=2,x=>x.result.definitionSha256='bad',x=>x.ownerId=other,x=>x.result.extra=true]){const x=receipt(d);mutate(x);assert.throws(()=>confirmedPrivateTemplate(x,d),e=>e.uncertain===true)}
++ const x=receipt(d);x.result.changed=false;assert.throws(()=>confirmedPrivateTemplate(x,d),e=>e.uncertain);
++});
++test('lost rename preserves original key/body/revision for replay/status/cancel and rejects actor switches after await',async()=>{
++ const d=draft(),calls=[],a=Object.assign(new RackClickApi(async(url,init)=>{calls.push({url,body:init.body,headers:init.headers});if(calls.length===1)throw Error('lost');if(url.includes('/operations/'))return response({state:'committed',customerId:customer,ownerId:actor,revision:12,requestId:d.requestId,operation:receipt(d)});return response(receipt(d))}),{actorId:actor,csrf:'synthetic'});
++ await assert.rejects(mutatePrivateTemplate(a,d),e=>e.uncertain);await mutatePrivateTemplate(a,d);assert.deepEqual(calls[0],calls[1]);await privateTemplateStatus(a,d);await cancelPrivateTemplate(a,d);assert.deepEqual(calls[3].headers,calls[1].headers);assert.equal(calls[3].body,d.body);assert.equal(calls[1].headers['If-Match'],'"templates-7"');
++ const b=Object.assign(new RackClickApi(async()=>{b.actorId=other;return response(receipt(d))}),{actorId:actor,csrf:'synthetic'});await assert.rejects(mutatePrivateTemplate(b,d),e=>e.code==='actor_changed'&&e.uncertain);
++});
++test('rename hook never commits an A→B→A stale response or unlocks the current task; labels exist in three languages',async()=>{
++ for(const lang of ['en','de','es']){assert.ok(privateTemplateWords[lang].renameName);assert.ok(privateTemplateWords[lang].rename)}
++ const source=await readFile(new URL('../src/InventoryPrivateTemplates.jsx',import.meta.url),'utf8'),hookSource=source.slice(source.indexOf('export function usePrivateTemplates('),source.indexOf('\nexport function PrivateTemplatePreview(')).replace('export function','function');
++ const slots=[],effects=[],reads=[],writes=[],mutations=[];let cursor=0;
++ const useState=initial=>{const i=cursor++;if(!(i in slots))slots[i]=initial;return[slots[i],value=>{slots[i]=typeof value==='function'?value(slots[i]):value}]},useRef=initial=>{const i=cursor++;return slots[i]??=({current:initial})},useEffect=(callback,deps)=>{const i=cursor++,old=slots[i];if(!old||deps.some((v,j)=>v!==old.deps[j]))effects.push(()=>{old?.cleanup?.();slots[i]={deps,cleanup:callback()}})};
++ const read=(_api,context)=>new Promise(resolve=>reads.push({context,resolve})),journal=async(action,_actor,d)=>{if(action==='write')writes.push(d);return null},mutate=(_api,d)=>new Promise(resolve=>mutations.push({d,resolve}));
++ const hook=new Function('useState','useEffect','useRef','readPrivateTemplates','privateTemplateJournal','preparePrivateTemplate','mutatePrivateTemplate','ApiError',hookSource+';return usePrivateTemplates')(useState,useEffect,useRef,read,journal,preparePrivateTemplate,mutate,ApiError);
++ const a={actorId:actor},props={api:a,actorId:actor,customerId:customer,userName:'synthetic'},render=p=>{cursor=0;const result=hook(p);while(effects.length)effects.shift()();return result},flush=async()=>{for(let i=0;i<12;i++)await Promise.resolve()};
++ render(props);await flush();reads[0].resolve(list());await flush();const old=render(props).mutate(body('Old intention'));await flush();assert.equal(mutations.length,1);
++ render({...props,customerId:other});await flush();reads[1].resolve({...list(9),customerId:other});await flush();render(props);await flush();reads[2].resolve(list(10));await flush();const current=render(props).mutate(body('Current intention'));await flush();assert.equal(mutations.length,2);assert.equal(render(props).busy,true);
++ mutations[0].resolve(receipt(mutations[0].d));await old;await flush();assert.equal(reads.length,3);assert.equal(render(props).data.revision,10);assert.equal(render(props).busy,true);assert.equal(JSON.parse(render(props).pending.body).name,'Current intention');
++ mutations[1].resolve(receipt(mutations[1].d));await flush();reads[3].resolve(list(11));await current;await flush();assert.equal(render(props).busy,false);assert.equal(render(props).data.revision,11);assert.equal(render(props).pending,null);assert.equal(writes.length,2);
++});
+--- before/development/server/tests/RackClick.Quality.Tests/MfaBrowserGuiTests.cs
++++ after/development/server/tests/RackClick.Quality.Tests/MfaBrowserGuiTests.cs
+@@ -25,6 +25,10 @@
+     [Fact]
+     public async Task BrowserReauthenticatesOriginalUserThroughMfaBeforeResumingOperations()
+         => await RunScenario("browser-mfa-reauthentication.mjs");
++
++    [Fact]
++    public async Task BrowserRecoversOriginalIntentAcrossReloadAndIndependentSessions()
++        => await RunScenario("browser-auth-recovery-context.mjs");
+ 
+     private async Task RunScenario(string scriptName)
+     {
+@@ -77,7 +81,8 @@
+             TestContext.Current.CancellationToken);
+         Assert.True(process.ExitCode == 0, "Browser MFA scenario failed; inspect its sanitized laboratory result.");
+         Assert.Equal(1, await laboratory.Count("SELECT count(*) FROM app_mfa_factor WHERE state='active'"));
+-        Assert.Equal(1, await laboratory.Count("SELECT count(*) FROM app_session WHERE mfa_verified_at IS NOT NULL"));
++        Assert.Equal(scriptName == "browser-auth-recovery-context.mjs" ? 2 : 1,
++            await laboratory.Count("SELECT count(*) FROM app_session WHERE mfa_verified_at IS NOT NULL"));
+         Assert.True(await laboratory.Count("SELECT count(*) FROM app_mfa_challenge WHERE consumed_at IS NOT NULL") >= 2,
+             "Successful enrollment and verification must both consume their challenges.");
+     }

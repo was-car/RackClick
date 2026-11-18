@@ -1,0 +1,171 @@
+{
+  "kind": "Fresh reviewer-only grouped controls, not inverse/application acceptance tests",
+  "runs": [
+    {
+      "mode": "build",
+      "serverDllSha256": "346867a0b14e3aec243b3a788e13181e733beba9ebad918a281a9a2799de47f2",
+      "exitCode": 0,
+      "binlogs": [
+        {
+          "name": "build-20261118-074507--15204--1f4rTo.binlog",
+          "sha256": "f8c02d254f9e9f72ef7f6a08e8ecae7438d8d632dd09d00ed30a18663fe8ebcf"
+        }
+      ],
+      "vmAccessed": false,
+      "dAccessed": false,
+      "installed": false,
+      "logSha256": "4566960624f56da1bdbcedc83aa413b85c72bb6ecd6bf7fca27ae32f9fdbc33a",
+      "privateLogRetained": true,
+      "commandWrapper": "C:/Python312/python.exe -B C:/RackClick_SVR/.local/i0204-20261118/review-private/run_review.py build",
+      "buildErrors": 0,
+      "buildWarnings": 0,
+      "onlyReviewerProbeBuilt": true
+    },
+    {
+      "mode": "unit",
+      "serverDllSha256": "346867a0b14e3aec243b3a788e13181e733beba9ebad918a281a9a2799de47f2",
+      "independentRootPin": "c3d1370133fb4797c2a9c66a1a7476333f30f636115df29f90dc8536fcb003c4",
+      "exitCode": 0,
+      "result": {
+        "mode": "unit",
+        "checks": [
+          {
+            "name": "U01_utf8_scalar_split_boundary_and_short_reads",
+            "passed": true
+          },
+          {
+            "name": "U02_strict_utf8_negative_corpus",
+            "passed": true
+          },
+          {
+            "name": "U03_each_context_field_is_root_bound",
+            "passed": true
+          },
+          {
+            "name": "U04_rehashed_altered_payload_does_not_match_original_root",
+            "passed": true
+          },
+          {
+            "name": "U05_missing_duplicate_reordered_parts_rejected",
+            "passed": true
+          },
+          {
+            "name": "U06_persist_failure_stops_source_and_returns_no_manifest",
+            "passed": true
+          },
+          {
+            "name": "U07_real_cancellation_from_last_callback_returns_no_manifest",
+            "passed": true
+          },
+          {
+            "name": "U08_mutating_callback_requires_store_reread_validation",
+            "passed": true
+          },
+          {
+            "name": "U09_constructed_metadata_is_not_authority",
+            "passed": true
+          },
+          {
+            "name": "U10_transport_accepts_utf8_without_json_or_declared_row_semantics",
+            "passed": true
+          },
+          {
+            "name": "U11_canonical_root_independent_pin",
+            "passed": true
+          },
+          {
+            "name": "U12_async_persist_is_awaited_before_next_read",
+            "passed": true
+          }
+        ],
+        "total": 12,
+        "failed": 0
+      },
+      "vmAccessed": false,
+      "dAccessed": false,
+      "installed": false,
+      "logSha256": "aedfeb0b7875f4de5e9d69830fd306b42df7f689bba48641c6b49246a1c0ec83",
+      "privateLogRetained": true,
+      "commandWrapper": "C:/Python312/python.exe -B C:/RackClick_SVR/.local/i0204-20261118/review-private/run_review.py unit"
+    },
+    {
+      "mode": "pg",
+      "serverDllSha256": "346867a0b14e3aec243b3a788e13181e733beba9ebad918a281a9a2799de47f2",
+      "postgresql": "17.11",
+      "ownNewCluster": true,
+      "runtimeRestricted": true,
+      "componentSqlSha256": "96ddf78da52e9ad23cacc69f93952ba8580834cd4a5947611211d927dc9f2793",
+      "fixtureFaultSqlSha256": "1af696664e50786405ddf7c65d662aa837e6c02d13f11d5e913a2f02715b602e",
+      "bootstrapCandidateServerSha256": "768df75ea0db5afa349d4d8a4191856cd83b29a19b35ab4d1541b3b5f3f177bf",
+      "exitCode": 0,
+      "result": {
+        "mode": "pg",
+        "checks": [
+          {
+            "name": "P01_more_than_8MiB_generated_stream_commit_visibility_and_reread",
+            "passed": true
+          },
+          {
+            "name": "P02_invalid_utf8_after_two_persisted_parts_rolls_back_savepoint",
+            "passed": true
+          },
+          {
+            "name": "P03_real_token_cancel_after_two_parts_rolls_back_savepoint",
+            "passed": true
+          },
+          {
+            "name": "P04_cross_context_lookup_returns_404_for_each_trusted_context_field",
+            "passed": true
+          },
+          {
+            "name": "P05_global_duplicate_key_never_adopts_or_overwrites_other_context",
+            "passed": true
+          },
+          {
+            "name": "P06_runtime_is_not_owner_or_superuser_and_cannot_mutate_or_ddl",
+            "passed": true
+          },
+          {
+            "name": "P07_publish_sql_failure_rolls_back_all_parts_but_not_outer_work",
+            "passed": true
+          },
+          {
+            "name": "P08_valid_part_hash_with_trigger_mutation_fails_root_reread_and_rolls_back",
+            "passed": true
+          },
+          {
+            "name": "P09_source_fk_is_deferred_until_caller_commit_not_a_saved_confirmation",
+            "passed": true
+          },
+          {
+            "name": "P10_immediate_constraints_fail_safely_without_partial_parts",
+            "passed": true
+          },
+          {
+            "name": "P11_appending_extra_part_after_valid_section_cannot_commit",
+            "passed": true
+          },
+          {
+            "name": "P12_context_does_not_authorize_or_validate_customer_or_row_semantics",
+            "passed": true
+          }
+        ],
+        "total": 12,
+        "failed": 0
+      },
+      "ownClusterStopped": true,
+      "vmAccessed": false,
+      "dAccessed": false,
+      "installed": false,
+      "logSha256": "fb1cdc804d1a1d924b56b820f62654e4ade1b1bd437b9ee50e6f4766be06b228",
+      "privateLogRetained": true,
+      "commandWrapper": "C:/Python312/python.exe -B C:/RackClick_SVR/.local/i0204-20261118/review-private/run_review.py pg"
+    }
+  ],
+  "unitControls": 12,
+  "postgresqlControls": 12,
+  "failed": 0,
+  "authorRunsCreditedToReviewer": 0,
+  "productBuildsByReviewer": 0,
+  "privateProbeBuilds": 1
+}

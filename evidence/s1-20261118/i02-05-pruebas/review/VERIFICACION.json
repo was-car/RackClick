@@ -1,0 +1,786 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-18",
+  "reviewer": "Agente QA independiente del implementador, encargo acotado I-02.05/tanda1",
+  "verdict": "favorable_solo_tanda1",
+  "batchAccepted": true,
+  "checkpointComplete": false,
+  "dependency55Complete": false,
+  "targetStates": {
+    "I-02.04": "in_progress",
+    "I-02.05": "in_progress"
+  },
+  "creditAdded": 0,
+  "metric": {
+    "kind": "remaining_work_closure_not_global_product_percentage",
+    "closedPointsExact": "1447/42",
+    "closedPointsApprox": 34.45,
+    "globalProductPercentage": null
+  },
+  "reviewedAtUtc": "2026-11-18T08:50:18.035029+00:00",
+  "execution": {
+    "method": "Independent repetition of the four author tests using an independently created cluster; no new tests designed",
+    "independentCluster": true,
+    "newReviewerDesignedTests": 0,
+    "authorTestsRepeated": 4,
+    "startedUtc": "2026-11-18T08:46:47.421486+00:00",
+    "finishedUtc": "2026-11-18T08:47:02.827338+00:00",
+    "testExitCode": 0,
+    "counters": {
+      "total": 4,
+      "executed": 4,
+      "passed": 4,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "cases": [
+      {
+        "name": "RackClick.Quality.Tests.CompensationEvidenceConcurrencyTests.SameEvidenceKeyWaitsForRealLockThenPreservesCommitOrAllowsAbortedKey(firstCommits: False)",
+        "outcome": "Passed",
+        "duration": "00:00:00.1309069"
+      },
+      {
+        "name": "RackClick.Quality.Tests.CompensationEvidenceConcurrencyTests.SameEvidenceKeyWaitsForRealLockThenPreservesCommitOrAllowsAbortedKey(firstCommits: True)",
+        "outcome": "Passed",
+        "duration": "00:00:00.0190496"
+      },
+      {
+        "name": "RackClick.Quality.Tests.CompensationEvidenceConcurrencyTests.IndependentEvidenceKeysCanCommitWhileAnotherSectionIsStillProducing",
+        "outcome": "Passed",
+        "duration": "00:00:00.0137184"
+      },
+      {
+        "name": "RackClick.Quality.Tests.CompensationEvidenceConcurrencyTests.OuterAuditFailureRollsBackSuccessfulSectionAndCallerEditWithoutChangingPriorEvidence",
+        "outcome": "Passed",
+        "duration": "00:00:00.2686111"
+      }
+    ],
+    "sdkVersion": "10.0.401",
+    "postgresqlVersion": "17.11",
+    "migrationVersion": "48",
+    "componentSqlAppliedExplicitly": true,
+    "runtimeQualification": {
+      "superuser": false,
+      "createDb": false,
+      "createRole": false,
+      "replication": false,
+      "bypassRls": false,
+      "databaseOwner": false,
+      "schemaCreate": false,
+      "defaultIsolation": "read committed",
+      "componentTables": [
+        {
+          "table": "inventory_compensation_evidence_part",
+          "owner": false,
+          "select": true,
+          "insert": true,
+          "update": false,
+          "delete": false,
+          "truncate": false,
+          "references": false,
+          "trigger": false
+        },
+        {
+          "table": "inventory_compensation_evidence_manifest",
+          "owner": false,
+          "select": true,
+          "insert": true,
+          "update": false,
+          "delete": false,
+          "truncate": false,
+          "references": false,
+          "trigger": false
+        }
+      ]
+    },
+    "command": "dotnet test development/server/tests/RackClick.Quality.Tests/RackClick.Quality.Tests.csproj -c Release --no-build --no-restore --filter FullyQualifiedName~CompensationEvidenceConcurrencyTests --logger trx;LogFileName=review-tests.trx --results-directory <privado> -bl:<privado>/review-test-{}.binlog",
+    "connection": "Sólo RACKCLICK_TEST_COMPENSATION_PG del proceso hijo; omitida por privacidad",
+    "parentEnvironmentModified": false,
+    "ownClusterStopped": true,
+    "ownClusterStatusExitCode": 3,
+    "ownPostmasterPidAbsent": true,
+    "sourceAndBinaryInputsUnchanged": true,
+    "binlogCount": 1
+  },
+  "bootstrap": {
+    "descriptorPath": "C:\\RackClick_SVR\\.local\\f1201-20261116\\candidate\\CANDIDATE.json",
+    "descriptorSha256": "994c68dcc1c870e05893b3e5d9d19e8f7275657c9800e360750d6c2a52853d18",
+    "dllPath": "C:\\RackClick_SVR\\.local\\f1201-20261116\\candidate\\application\\server\\RackClick.Server.dll",
+    "dllSha256": "768df75ea0db5afa349d4d8a4191856cd83b29a19b35ab4d1541b3b5f3f177bf"
+  },
+  "binaryPins": {
+    "testDllSha256": "ac3a0ea3fcbfd71f3ff276fad94ff5861d104e8973780b61d0290d6628bbab8a",
+    "testedServerDllSha256": "346867a0b14e3aec243b3a788e13181e733beba9ebad918a281a9a2799de47f2"
+  },
+  "findings": [
+    {
+      "id": "I0205-R01",
+      "severity": "informativo",
+      "blocking": false,
+      "title": "Identidad de evidencia y alcance de concurrencia",
+      "detail": "Las dos ramas fuerzan un Lock del PID de la segunda conexión y comprueban commit/abort y aislamiento de contexto. La identidad repetida es evidenceId/section, no UUID de inventario. El404 observado entre transacciones READ COMMITTED no distingue el orden interno partes/manifiesto; RESULTADOS.md ya lo precisa."
+    },
+    {
+      "id": "I0205-R02",
+      "severity": "informativo",
+      "blocking": false,
+      "title": "Rollback externo explícito",
+      "detail": "La colisión23505 de auditoría aborta la transacción y el llamador ejecuta RollbackAsync. Se comparan la fila customer completa, ausencia de partes/manifiesto nuevos y verificación de la evidencia de control. No se ensaya un handler v2 ni rollback de un journal creado por ese handler."
+    },
+    {
+      "id": "I0205-R03",
+      "severity": "informativo",
+      "blocking": false,
+      "title": "Dependencia55 y límites de repetición",
+      "detail": "El migrador sigue en48 y no incorpora el SQL de components. Las referencias src de las clases sólo se encuentran entre esos componentes. Se mantienen pendientes semántica/raíz12secciones/autoridad/consentimiento/inversas33/8/Redo/GUI completa;55 y56 no se cierran. La reproducción usa los cuatro tests del autor y no incluye mutaciones de sensibilidad ni pruebas nuevas diseñadas por el revisor."
+    }
+  ],
+  "blockingFindings": 0,
+  "reviewedAuthorEvidence": {
+    "note": "Lectura/contraste de logs, TRX y JSON del autor; no son ejecuciones propias del revisor",
+    "sourceManifestChecks": [
+      {
+        "path": "development/server/tests/RackClick.Quality.Tests/CompensationEvidenceConcurrencyTests.cs",
+        "sha256": "b7b1fbae4ce177635ea7060438f2dacedea4c9078209d3c7d6b2e8c77a546202",
+        "matches": true
+      },
+      {
+        "path": "docs/PLAN-I0205-PRUEBAS.md",
+        "sha256": "c2123c487afdb8824b91a13415638e03a07b81f2c31051663b42980af5a0d2b2",
+        "matches": true
+      },
+      {
+        "path": "docs/I02-05-MANUAL-Y-COBERTURA.md",
+        "sha256": "6ecc09b613cc036d8ead640e433e0b5d208a0b06f0f21b0978f9c56d566445ef",
+        "matches": true
+      },
+      {
+        "path": "development/server/tests/test_group_edit_evidence.py",
+        "sha256": "657d49d0abdc6cb1fd00400cabe8da91d1e9a4fdfc47581318f7651957b4edf3",
+        "matches": true
+      },
+      {
+        "path": "development/server/tests/test_group_growth_compensation.py",
+        "sha256": "31c624d39f885a6b5fdb10b69f2e23ffc9c93e914de35c82929c28fa70dc7535",
+        "matches": true
+      },
+      {
+        "path": "development/server/tests/test_group_reduction_compensation.py",
+        "sha256": "c9bd3525393a33c8b8779687e6151395fe7b6dd591d212f5eef015c5289886d3",
+        "matches": true
+      },
+      {
+        "path": "development/server/tests/test_group_compensation_gui.py",
+        "sha256": "9ff0376a86f99629bae072ef7cfb027e01c4403e0f4b2a2850b329165fe75caf",
+        "matches": true
+      },
+      {
+        "path": "development/frontend/tests/browser-group-compensation.mjs",
+        "sha256": "671a05ee67d11d2b6fb4948b8ca491d5ac15240659e40f444156c2edb7659436",
+        "matches": true
+      },
+      {
+        "path": "development/server/tests/pg_support.py",
+        "sha256": "fa5da11b657660f5335b6b5aef17387f8d0ceca5a1b0b095d2b4a09c8cdb1de5",
+        "matches": true
+      }
+    ],
+    "prior55SourceChecks": [
+      {
+        "path": "development/server/src/RackClick.Server/InventoryCompensationEffects.cs",
+        "sha256": "e6e9e8d527529046d4fd28ca4803250a5e949a92bc5609f6ed94f948c17a8401",
+        "matches": true
+      },
+      {
+        "path": "development/server/src/RackClick.Server/CompensationEvidenceTransport.cs",
+        "sha256": "d336e63bba83302fbfea16a112514570cd10ec32fddcf8a9a801a6a7f35325d1",
+        "matches": true
+      },
+      {
+        "path": "development/server/src/RackClick.Server/CompensationEvidenceStore.cs",
+        "sha256": "0fa595aa5a999dfd040a5276cd712fcd729762473467a23778cc94e74d6d9275",
+        "matches": true
+      },
+      {
+        "path": "development/server/tests/RackClick.Quality.Tests/InventoryCompensationEffectsTests.cs",
+        "sha256": "27796c6a36cd5ce37977e7140d16abf6d9fa0cc6a6a81758401de3247dfa34bd",
+        "matches": true
+      },
+      {
+        "path": "development/server/tests/RackClick.Quality.Tests/CompensationEvidenceTransportTests.cs",
+        "sha256": "a087e5f92674383a551c9820fa42dda2c6d2bc14ce2311467d2f1c7f398fb3f4",
+        "matches": true
+      },
+      {
+        "path": "development/server/tests/RackClick.Quality.Tests/CompensationEvidenceStoreTests.cs",
+        "sha256": "e68084b04f53b9aa5b8e65c65b5977a23d7a9407420c3bf21657629e3932a3cd",
+        "matches": true
+      },
+      {
+        "path": "development/server/database/components/compensation-evidence-v2.sql",
+        "sha256": "96ddf78da52e9ad23cacc69f93952ba8580834cd4a5947611211d927dc9f2793",
+        "matches": true
+      }
+    ],
+    "authorRuns": [
+      {
+        "mode": "snapshot",
+        "exitCode": 0,
+        "privateLogChecks": [],
+        "privateBinlogsMatch": true
+      },
+      {
+        "mode": "build",
+        "exitCode": 0,
+        "privateLogChecks": [
+          {
+            "name": "execution.private.log",
+            "sha256": "097a58c4b8deaeca1f0135875385fd971abc526ee9096b611370f7dce8058d7d",
+            "matches": true
+          }
+        ],
+        "privateBinlogsMatch": true,
+        "zeroWarningsErrorsInRawLog": true
+      },
+      {
+        "mode": "pg",
+        "exitCode": 0,
+        "privateLogChecks": [
+          {
+            "name": "bootstrap.private.log",
+            "sha256": "fedb737a89c4c393d103083bc7dc5e18e69f382c9f0afccee29e831a49ba9fc5",
+            "matches": true
+          },
+          {
+            "name": "execution.private.log",
+            "sha256": "893daf4dd30777ea01a14cb8690bd6a352e90882ee3b7f962ccd50dde4d44976",
+            "matches": true
+          }
+        ],
+        "privateBinlogsMatch": true,
+        "rawTrxCounters": {
+          "total": 4,
+          "executed": 4,
+          "passed": 4,
+          "failed": 0,
+          "error": 0,
+          "timeout": 0,
+          "aborted": 0,
+          "inconclusive": 0,
+          "passedButRunAborted": 0,
+          "notRunnable": 0,
+          "notExecuted": 0,
+          "disconnected": 0,
+          "warning": 0,
+          "completed": 0,
+          "inProgress": 0,
+          "pending": 0
+        },
+        "rawTrxMatchesPublic": true,
+        "rawTrxSha256": "3ef4807218661db5b89feefea0ea3ce65a62e6128fe68cc08aa4374d24dd620f"
+      },
+      {
+        "mode": "api",
+        "exitCode": 0,
+        "privateLogChecks": [
+          {
+            "name": "execution.private.log",
+            "sha256": "1ccc3aa681001a16d04417776378acc873c14dcd9bb6c02dd7a7e296747ae51f",
+            "matches": true
+          }
+        ],
+        "privateBinlogsMatch": true,
+        "selectionCount": 20,
+        "rawLogReports20Tests": true,
+        "rawLogEndsOk": true,
+        "allCasesPassed": true
+      },
+      {
+        "mode": "gui",
+        "exitCode": 0,
+        "privateLogChecks": [
+          {
+            "name": "execution.private.log",
+            "sha256": "8d69fcd7272c9c23fa63595588a0bd64a2892ac02e9361a8804aed296d153aa5",
+            "matches": true
+          }
+        ],
+        "privateBinlogsMatch": true,
+        "rawGuiResultSha256": "c6c9b5071f0491f048c70c4cda667ec048bb02b1accefa7195bf17c5037864f2",
+        "rawBrowserResultSha256": "3939df42eaa4dbfdecf4ea81bd5071ca1d62414fff84267bbdd0f741a6ee6721",
+        "rawGuiPass": true,
+        "rawGuiNineTables": true,
+        "rawGuiServerRestart": true,
+        "rawGuiInputsUnchanged": true,
+        "rawGuiReportsStopped": true,
+        "rawBrowserPass": true,
+        "rawBrowserBlocks": 4,
+        "rawBrowserExceptions": 0,
+        "browserVersion": "Edg/157.0.4341.60"
+      }
+    ],
+    "evidenceHashesAtReview": [
+      {
+        "path": "evidence/s1-20261118/i02-05-pruebas/COBERTURA.json",
+        "sha256": "fe022edf88432b8247711e88c05ba87fe6a60c7cc93fff09b76b79e40646b84b"
+      },
+      {
+        "path": "evidence/s1-20261118/i02-05-pruebas/EJECUCIONES.json",
+        "sha256": "36cd884dc6b90673181661aeac9d53b2353b8acfcab254fcb7969c7f47a79505"
+      },
+      {
+        "path": "evidence/s1-20261118/i02-05-pruebas/FUENTES.json",
+        "sha256": "500042bd4991340817809396a3b4297c33ac0589ddc4769eb329459500618030"
+      },
+      {
+        "path": "evidence/s1-20261118/i02-05-pruebas/INVESTIGACION.md",
+        "sha256": "78dadb662f10eab0e60c1d8ee76455d8c73edb7b38a44f30925f89c91d14f343"
+      },
+      {
+        "path": "evidence/s1-20261118/i02-05-pruebas/RESULTADOS.md",
+        "sha256": "c53463f88119e6a1ab1a7cd612010c7faa2689a0ecb6b347a768bb439152b449"
+      }
+    ]
+  },
+  "notExecutedByReviewer": [
+    "Build/restore/publish de producto o tests",
+    "20 HTTP v1 y escenario GUI de cuatro bloques: sólo revisión de evidencia del autor",
+    "163 unitarios/9PG/24controles previos de55",
+    "Mutaciones de sensibilidad",
+    "Integración v2/Redo/consentimiento/inversas33/8 y GUI EN/DE",
+    "Instalación, servicios existentes, VM/D/QA, reinicio Windows, aceptación de Wascar"
+  ],
+  "sourceFilesAndSymbolsConsulted": [
+    {
+      "base": "ROOT",
+      "path": "AGENTS.md",
+      "sha256": "08b3ada678e9809152f41ba2264ee501f991cb8540ae67f6873c616c9c46cceb",
+      "symbols": [
+        "reglas de evidencia, revisión, permisos y continuidad"
+      ],
+      "reading": "complete"
+    },
+    {
+      "base": "ROOT",
+      "path": "docs/BRIEFING-MAESTRO.md",
+      "sha256": "e2c334e76dd6b0e2dee0485b2c1e8910977730c14d542e68540f6ec1aa87fd3f",
+      "symbols": [
+        "autoridad documental y límites de evidencia"
+      ],
+      "reading": "complete"
+    },
+    {
+      "base": "ROOT",
+      "path": "docs/EQUIPO-Y-SKILLS.md",
+      "sha256": "203088695e08c9530e19a08b719ae8732ddd2c96f968b6fca2397f980afe1647",
+      "symbols": [
+        "separación de implementador y revisor"
+      ],
+      "reading": "complete"
+    },
+    {
+      "base": "ROOT",
+      "path": ".codex/agents/qa.toml",
+      "sha256": "60fdfdb3e6dc9e61e9f8ef4f1a3f28e1aaea798a0987fe60ab961f304368fcdf",
+      "symbols": [
+        "perfil rackclick_qa"
+      ],
+      "reading": "complete"
+    },
+    {
+      "base": "R",
+      "path": "AGENTS.md",
+      "sha256": "08b3ada678e9809152f41ba2264ee501f991cb8540ae67f6873c616c9c46cceb",
+      "symbols": [
+        "identidad SHA256 con ROOT/AGENTS.md"
+      ],
+      "reading": "hash_and_tail"
+    },
+    {
+      "base": "R",
+      "path": "docs/PLAN-I0205-PRUEBAS.md",
+      "sha256": "c2123c487afdb8824b91a13415638e03a07b81f2c31051663b42980af5a0d2b2",
+      "symbols": [
+        "Tanda1 y pendientes56"
+      ],
+      "reading": "complete"
+    },
+    {
+      "base": "R",
+      "path": "docs/I02-05-MANUAL-Y-COBERTURA.md",
+      "sha256": "6ecc09b613cc036d8ead640e433e0b5d208a0b06f0f21b0978f9c56d566445ef",
+      "symbols": [
+        "recorrido v1, cobertura por nivel, pendientes55/56"
+      ],
+      "reading": "complete"
+    },
+    {
+      "base": "R",
+      "path": "docs/PLAN-I0204-IMPLEMENTACION.md",
+      "sha256": "43f986e2d3085db8c388f1ee577f80651b4efc423f291750262cdfa545e66e0a",
+      "symbols": [
+        "bases y continuación obligatoria55"
+      ],
+      "reading": "complete"
+    },
+    {
+      "base": "R",
+      "path": "docs/CONTINUIDAD-CODEX.md",
+      "sha256": "0ff4268db82bc6d98f669c71484902f3a4c80080b5cff943c056fce6b339f5bb",
+      "symbols": [
+        "registro55/54/53"
+      ],
+      "reading": "selected_sections"
+    },
+    {
+      "base": "R",
+      "path": "docs/PROGRESO-GLOBAL.md",
+      "sha256": "18353704f97f6d97745e1ea4e276b989119f9defc87cc422bb70cfb86ef22aa7",
+      "symbols": [
+        "métrica vigente, sin porcentaje global nuevo"
+      ],
+      "reading": "selected_sections"
+    },
+    {
+      "base": "R",
+      "path": "development/server/README.md",
+      "sha256": "ac56df9c84c52239dcd28fe961b7ec1941fccfea6ba5ddbfb84093f46be80687",
+      "symbols": [
+        "estado y límites de desarrollo"
+      ],
+      "reading": "selected_sections"
+    },
+    {
+      "base": "R",
+      "path": "development/toolchain.lock.json",
+      "sha256": "8c4942bd9078c59692915481774955ff033ab9497f03238e5fa3ce7dc7340865",
+      "symbols": [
+        "dotnet10.0.401, PostgreSQL17.11"
+      ],
+      "reading": "complete"
+    },
+    {
+      "base": "R",
+      "path": "global.json",
+      "sha256": "6984258edab749de8d6427643583c743e63af54026a7f5601f1cfc34d319a4a9",
+      "symbols": [
+        "sdk.version, rollForward y paths"
+      ],
+      "reading": "complete"
+    },
+    {
+      "base": "R",
+      "path": "development/server/tests/RackClick.Quality.Tests/CompensationEvidenceConcurrencyTests.cs",
+      "sha256": "b7b1fbae4ce177635ea7060438f2dacedea4c9078209d3c7d6b2e8c77a546202",
+      "symbols": [
+        "Open",
+        "Seed",
+        "ObserveLock",
+        "Settle",
+        "SameEvidenceKeyWaitsForRealLockThenPreservesCommitOrAllowsAbortedKey",
+        "IndependentEvidenceKeysCanCommitWhileAnotherSectionIsStillProducing",
+        "OuterAuditFailureRollsBackSuccessfulSectionAndCallerEditWithoutChangingPriorEvidence",
+        "GatedStream.ReadAsync"
+      ],
+      "reading": "complete"
+    },
+    {
+      "base": "R",
+      "path": "development/server/tests/RackClick.Quality.Tests/RackClick.Quality.Tests.csproj",
+      "sha256": "006a56f424e616e69ee139b83b0e20ca9f854c17c28bc5accdaff5b92a2b052e",
+      "symbols": [
+        "ProjectReference, PackageReference y SQL glob"
+      ],
+      "reading": "complete"
+    },
+    {
+      "base": "R",
+      "path": "development/server/src/RackClick.Server/CompensationEvidenceStore.cs",
+      "sha256": "0fa595aa5a999dfd040a5276cd712fcd729762473467a23778cc94e74d6d9275",
+      "symbols": [
+        "WriteAsync",
+        "VerifyAsync",
+        "ReadParts",
+        "Key",
+        "Scope",
+        "RequireTransaction"
+      ],
+      "reading": "complete"
+    },
+    {
+      "base": "R",
+      "path": "development/server/src/RackClick.Server/CompensationEvidenceTransport.cs",
+      "sha256": "d336e63bba83302fbfea16a112514570cd10ec32fddcf8a9a801a6a7f35325d1",
+      "symbols": [
+        "ValidateContext",
+        "WriteAsync",
+        "VerifyAsync",
+        "Decode",
+        "BeginRoot",
+        "AppendPart",
+        "EndRoot",
+        "AddBytes",
+        "AddPart"
+      ],
+      "reading": "complete"
+    },
+    {
+      "base": "R",
+      "path": "development/server/database/components/compensation-evidence-v2.sql",
+      "sha256": "96ddf78da52e9ad23cacc69f93952ba8580834cd4a5947611211d927dc9f2793",
+      "symbols": [
+        "inventory_compensation_evidence_manifest",
+        "inventory_compensation_evidence_part",
+        "inventory_compensation_evidence_check_complete",
+        "PK/FK/CHECK y triggers diferidos"
+      ],
+      "reading": "complete"
+    },
+    {
+      "base": "R",
+      "path": "development/server/src/RackClick.Server/SchemaMigrations.cs",
+      "sha256": "0edfc6137243d4983cae6ace490700537d3d49d7caaed1ebfef9520752b4b634",
+      "symbols": [
+        "LatestVersion",
+        "Files",
+        "Apply"
+      ],
+      "reading": "complete"
+    },
+    {
+      "base": "R",
+      "path": "development/server/src/RackClick.Server/RackClick.Server.csproj",
+      "sha256": "1b0a9d412c9da4a166183820f735aa3695d1022ea6f1132673a44bfd141b735d",
+      "symbols": [
+        "SQL glob de primer nivel"
+      ],
+      "reading": "complete"
+    },
+    {
+      "base": "R",
+      "path": "development/server/tests/pg_support.py",
+      "sha256": "fa5da11b657660f5335b6b5aef17387f8d0ceca5a1b0b095d2b4a09c8cdb1de5",
+      "symbols": [
+        "Lab.start",
+        "create_database",
+        "bootstrap",
+        "grant_runtime",
+        "sql",
+        "close",
+        "toolchain",
+        "environment",
+        "protect_directory"
+      ],
+      "reading": "complete"
+    },
+    {
+      "base": "R",
+      "path": "development/server/tests/test_group_compensation_gui.py",
+      "sha256": "9ff0376a86f99629bae072ef7cfb027e01c4403e0f4b2a2850b329165fe75caf",
+      "symbols": [
+        "main: durable antes/después, reinicio propio y cierre"
+      ],
+      "reading": "complete"
+    },
+    {
+      "base": "R",
+      "path": "development/frontend/tests/browser-group-compensation.mjs",
+      "sha256": "671a05ee67d11d2b6fb4948b8ca491d5ac15240659e40f444156c2edb7659436",
+      "symbols": [
+        "scope y cuatro bloques de runScenario"
+      ],
+      "reading": "complete"
+    },
+    {
+      "base": "R",
+      "path": "development/frontend/tests/browser-quince-support.mjs",
+      "sha256": "24d230a582c896a75938f038b2c4438235d3bd252963724bbf8a566b8f40c6c4",
+      "symbols": [
+        "CDP",
+        "session",
+        "runScenario",
+        "Runtime.exceptionThrown",
+        "finally"
+      ],
+      "reading": "complete"
+    },
+    {
+      "base": "R",
+      "path": "development/server/tests/test_inventory_movement_gui.py",
+      "sha256": "1387fc84769a57addca0bad7da9aa974b659e84cbfc7f9a066386006ddfdae7e",
+      "symbols": [
+        "TABLES",
+        "durable",
+        "project_by_id",
+        "fixture: lectores y segunda sesión"
+      ],
+      "reading": "selected_sections"
+    },
+    {
+      "base": "R",
+      "path": "development/server/tests/test_group_edit_evidence.py",
+      "sha256": "657d49d0abdc6cb1fd00400cabe8da91d1e9a4fdfc47581318f7651957b4edf3",
+      "symbols": [
+        "métodos de selección HTTP registrados"
+      ],
+      "reading": "selected_sections"
+    },
+    {
+      "base": "R",
+      "path": "development/server/tests/test_group_growth_compensation.py",
+      "sha256": "31c624d39f885a6b5fdb10b69f2e23ffc9c93e914de35c82929c28fa70dc7535",
+      "symbols": [
+        "métodos de selección HTTP registrados"
+      ],
+      "reading": "selected_sections"
+    },
+    {
+      "base": "R",
+      "path": "development/server/tests/test_group_reduction_compensation.py",
+      "sha256": "c9bd3525393a33c8b8779687e6151395fe7b6dd591d212f5eef015c5289886d3",
+      "symbols": [
+        "métodos de selección HTTP registrados"
+      ],
+      "reading": "selected_sections"
+    },
+    {
+      "base": "R",
+      "path": "evidence/s1-20261118/i02-04-implementacion/FUENTES-BASES-01.json",
+      "sha256": "056514388000b3a6adb133d2ffa7903094faecbc79c80f4cda80feb01c58f318",
+      "symbols": [
+        "7 hashes de base55 y DLL"
+      ],
+      "reading": "complete"
+    },
+    {
+      "base": "R",
+      "path": "evidence/s1-20261118/i02-04-implementacion/review/DICTAMEN.md",
+      "sha256": "57aabcd33861cc1b450ff5fc82a6b46b439d5bbf462444e370327216526dc8c3",
+      "symbols": [
+        "alcance de revisión55; no nueva ejecución"
+      ],
+      "reading": "selected_sections"
+    },
+    {
+      "base": "R",
+      "path": "evidence/s1-20261117/i01-05-candidata/CANDIDATA.json",
+      "sha256": "9c346f48668d559de0d4ff732edf340794ec04ba72bb57749a541b1cb5e47e51",
+      "symbols": [
+        "descriptor y bootstrap congelados"
+      ],
+      "reading": "selected_fields"
+    },
+    {
+      "base": "ROOT",
+      "path": ".local/i0205-20261118/run.py",
+      "sha256": "e9b23d44eea2db5c35c529c5f614b4ef684d6e0e2cc8f83a0a869b37b9e4ab81",
+      "symbols": [
+        "modos build/pg/api/gui, selección, cierre y sanitización"
+      ],
+      "reading": "complete"
+    },
+    {
+      "base": "R",
+      "path": "evidence/s1-20261118/i02-05-pruebas/COBERTURA.json",
+      "sha256": "fe022edf88432b8247711e88c05ba87fe6a60c7cc93fff09b76b79e40646b84b",
+      "symbols": [
+        "evidencia de tanda1"
+      ],
+      "reading": "complete"
+    },
+    {
+      "base": "R",
+      "path": "evidence/s1-20261118/i02-05-pruebas/EJECUCIONES.json",
+      "sha256": "36cd884dc6b90673181661aeac9d53b2353b8acfcab254fcb7969c7f47a79505",
+      "symbols": [
+        "evidencia de tanda1"
+      ],
+      "reading": "complete"
+    },
+    {
+      "base": "R",
+      "path": "evidence/s1-20261118/i02-05-pruebas/FUENTES.json",
+      "sha256": "500042bd4991340817809396a3b4297c33ac0589ddc4769eb329459500618030",
+      "symbols": [
+        "evidencia de tanda1"
+      ],
+      "reading": "complete"
+    },
+    {
+      "base": "R",
+      "path": "evidence/s1-20261118/i02-05-pruebas/INVESTIGACION.md",
+      "sha256": "78dadb662f10eab0e60c1d8ee76455d8c73edb7b38a44f30925f89c91d14f343",
+      "symbols": [
+        "evidencia de tanda1"
+      ],
+      "reading": "complete"
+    },
+    {
+      "base": "R",
+      "path": "evidence/s1-20261118/i02-05-pruebas/RESULTADOS.md",
+      "sha256": "c53463f88119e6a1ab1a7cd612010c7faa2689a0ecb6b347a768bb439152b449",
+      "symbols": [
+        "evidencia de tanda1"
+      ],
+      "reading": "complete"
+    }
+  ],
+  "privateEvidence": [
+    {
+      "name": "reproduce.py",
+      "sha256": "41fd7e717fafebb1c9248cb93aaefe6a3fe84b0f40fb137a4f98a231693fb6ca"
+    },
+    {
+      "name": "audit_evidence.py",
+      "sha256": "4a3100e5ae9af7a5e338e520d38724a43a0519301906e03c3e76bfafdd60c678"
+    },
+    {
+      "name": "execution-record.private.json",
+      "sha256": "b7b8ea8bc0f0007e05e0f328bfa127e70ff1a55f2f3eae35d2a64bdde4d453dc"
+    },
+    {
+      "name": "integrity.private.json",
+      "sha256": "6f0038fdee70d4fc9aa2196e0ad8b30a02b13f61e0055186d6bbd0c0946a4dda"
+    },
+    {
+      "name": "review-tests.trx",
+      "sha256": "5ba36163d769abc84b711a75f6eabc2e371d094f62b030512dd802a6220a63cc"
+    },
+    {
+      "name": "execution.private.log",
+      "sha256": "0b247f76080fbe48113c5fae945902f4c8ba312ea239e9d2ca05c681d373750a"
+    },
+    {
+      "name": "pg-status.private.log",
+      "sha256": "564f807c14112b9d37737ca46925f0d45831012c59a9cc7752ea405411029f02"
+    },
+    {
+      "name": "review-test-20261118-084658--31628--A_ajq6.binlog",
+      "sha256": "1d108034ccbec9defc5a82e230da2c8deaf7f252fc3cda6340cb096f7a31926a"
+    }
+  ],
+  "writes": {
+    "public": [
+      "evidence/s1-20261118/i02-05-pruebas/review/DICTAMEN.md",
+      "evidence/s1-20261118/i02-05-pruebas/review/VERIFICACION.json"
+    ],
+    "private": "ROOT/.local/i0205-20261118/review-private/",
+    "productModified": false,
+    "metadataModified": false,
+    "commits": false,
+    "push": false
+  },
+  "closingDeltaRule": "Los hashes fijan la documentación efectivamente revisada. Cualquier posterior cambio de estado/enlace del coordinador debe conservar hash revisado/final como delta de cierre; este dictamen no acredita cambios funcionales posteriores.",
+  "dictamenSha256": "f7bc2842e2cfc18e56429b9338c85ed02845fac2a60c14fb623e56e5af5a0299"
+}

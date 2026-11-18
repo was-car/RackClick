@@ -1,0 +1,133 @@
+{
+  "checkpoint": "I-01.05",
+  "step": 49,
+  "status": "done",
+  "creditAdded": "5/14",
+  "closureBefore": "2699/84",
+  "closurePoints": "2729/84",
+  "roundedClosure": 32.49,
+  "globalProductPercentage": null,
+  "done": 72,
+  "pending": 208,
+  "inProgress": 0,
+  "completedWeightedResults": 11,
+  "baseline": "RC-CIERRE-20261112-v4",
+  "frozenStructureSha256": "e7a85f3f5f95421bed4b4aecd190a2190910634be52f2208d3d8f59b101ae9ee",
+  "otherCheckpointsAndMilestonesUnchanged": true,
+  "reviewSha256": "d04c4fdbd9d590812790205e759f472211f71cd6a9ad4f857566e0853445fba7",
+  "newTests": {
+    "apiPassed": 20,
+    "apiFailed": 0,
+    "apiSkipped": 0,
+    "nodePassed": 54,
+    "nodeFailed": 0,
+    "nodeSkipped": 0,
+    "edgeScenarios": 1,
+    "edgeAssertionBlocks": 4,
+    "jsExceptions": 0
+  },
+  "nineInventoryTablesExactlyRestored": true,
+  "persistenceAfterProcessRestart": true,
+  "applicationManifestSha256": "3ef5e4e923395fe0533bd0e40430ed78516984e453fdd3905e829988ad4b2e37",
+  "serverSha256": "768df75ea0db5afa349d4d8a4191856cd83b29a19b35ab4d1541b3b5f3f177bf",
+  "frontendSha256": "f46d3b692a6c04a73753425ae29bf809090456992792bc39a2f0478d9181dff7",
+  "sqlFiles": 48,
+  "frozenCandidatePayloads": 2021,
+  "operatorsExact": 26,
+  "mfaAndInstallationCoordination": "Same exact frozen application/dependencies/operators plus priorStage/runtime/nativeSCM/provider/TLS receipts; not a new installer/New/Restore acceptance",
+  "groupRunsMfaProviderEnabled": false,
+  "groupRunsTls": false,
+  "priorHarness46ExitCode": 1,
+  "priorWholeRootRestoration": false,
+  "priorScanner47RawFindings": 297,
+  "qaEnabled": false,
+  "qaCatalogAndGuideUnchanged": true,
+  "wascarAcceptance": "pending",
+  "newWindowsInstallation": false,
+  "vmAccessed": false,
+  "dAccessed": false,
+  "productSourceChanged": false,
+  "productBuilt": false,
+  "installedOrPublished": false,
+  "commitsOrPush": false,
+  "ownClustersAndServersStopped": true,
+  "priorEvidenceFilesPreserved": 122,
+  "rootSourceFilesPreserved": 644,
+  "worktreeSourceFilesPreserved": 656,
+  "preservedCandidate20Archives": 5,
+  "selectedDeliveryFilesScanned": 20,
+  "deliveryRawScannerFindings": 2,
+  "deliveryUnreviewedFindings": 0,
+  "deliveryScannerPreparationNote": "First pass lacked reviewer-referenced private API log/sanitized hashes in the known-pin map; the two public SHA256 values were remeasured from those exact files, not suppressed by a rule change.",
+  "closingDocumentStatusOnlyDeltas": [
+    {
+      "path": "docs/PLAN-I0105-CANDIDATA-DESHACER-GRUPOS.md",
+      "reviewedSha256": "8b196ff89fecf3bdcc0d6929b32104d27d6a1e8a7bb5e2a40e17840862421e5a",
+      "finalSha256": "4ae0809e66c43b34150f20b89b4178c4ad34b6692cd07f4814e9e7eeb82402d0",
+      "scope": "estado/checklist/referencia de dictamen y crédito confirmado, sin cambiar resultados/alcance"
+    },
+    {
+      "path": "docs/PASO-049-CANDIDATA-DESHACER-GRUPOS.md",
+      "reviewedSha256": "1d9adb50023336c4e80985e3c1a8177fe86cca7284e61cf365b4eff7760f9c94",
+      "finalSha256": "8f2dfb88315c603ad0f5d4815070d2ac90a5910ed74164190e0a29c2ea36a148",
+      "scope": "estado/checklist/referencia de dictamen y crédito confirmado, sin cambiar resultados/alcance"
+    },
+    {
+      "path": "evidence/s1-20261117/i01-05-candidata/RESULTADOS.md",
+      "reviewedSha256": "8b29eecdd85670edb4ec01ee425a19abbe9deff6ddbb27f54b0ca9ebe0f3090b",
+      "finalSha256": "685c8e00f2e2acc24f1db03998a7ed1e73ed5a2c42f39fa4915784835dc5f708",
+      "scope": "estado/checklist/referencia de dictamen y crédito confirmado, sin cambiar resultados/alcance"
+    },
+    {
+      "path": "evidence/s1-20261117/i01-05-candidata/MATRIZ.md",
+      "reviewedSha256": "7277550067c4b4d6709574e646eeb3694f7a7a0e62ec81165eb01e95dd240cb5",
+      "finalSha256": "377140bf6f96fb89e13b2c1521d798d828a47a62e0412c3b88953874bf624948",
+      "scope": "estado/checklist/referencia de dictamen y crédito confirmado, sin cambiar resultados/alcance"
+    }
+  ],
+  "generatorChecks": [
+    {
+      "tree": "worktree",
+      "script": "tools/progress_report.py",
+      "exitCode": 0
+    },
+    {
+      "tree": "worktree",
+      "script": "tools/build_master_roadmap.py",
+      "exitCode": 0
+    },
+    {
+      "tree": "worktree",
+      "script": "tools/build_remaining_work_plan.py",
+      "exitCode": 0
+    },
+    {
+      "tree": "worktree",
+      "script": "tools/windows/qa_guide.py",
+      "exitCode": 0
+    },
+    {
+      "tree": "root",
+      "script": "tools/progress_report.py",
+      "exitCode": 0
+    },
+    {
+      "tree": "root",
+      "script": "tools/build_master_roadmap.py",
+      "exitCode": 0
+    },
+    {
+      "tree": "root",
+      "script": "tools/build_remaining_work_plan.py",
+      "exitCode": 0
+    },
+    {
+      "tree": "root",
+      "script": "tools/windows/qa_guide.py",
+      "exitCode": 0
+    }
+  ],
+  "numberingCorrection": "49/I-01.05 confirmed in numbered plan; prior49/A-01.01 was a coordinator reference error, not a plan renumbering",
+  "nextStep": 50,
+  "nextCheckpoint": "I-01.06"
+}

@@ -24,19 +24,25 @@ La edición20 incorpora el panel nuevo; el ensayo nativo de su instalación desd
 
 ## Probar las fuentes
 
+> Las fuentes actuales de main usan esquema 49. La guía anterior de demo documenta el recorrido revisado48; su lanzador todavía no admite49. Para una instalación lista para probar usa Online20. Las comprobaciones de desarrollo49 están en el [guion de verificación](docs/I02-04-VERIFICACION-REPRODUCIBLE.md).
+
 Sigue la **[guía de demostración desde fuentes para Windows](docs/INSTALACION-DESDE-GITHUB.md)**: requisitos, descarga, herramientas oficiales fijadas, compilación, comprobación, acceso y parada.
 
 El ejemplo contiene **10 clientes sintéticos, 68 racks, 311 equipos, 5408 puertos y 623 conexiones**. Es sólo inventario, sin cuentas, sesiones ni factores MFA. Cada arranque crea otro laboratorio PostgreSQL local con credenciales aleatorias. La demo usa HTTP en loopback y desactiva explícitamente MFA; no es el instalador del servicio Windows ni un despliegue de red.
 
 La **[Demo50 trilingüe opcional](docs/DEMO50.es.md)** contiene **17 nombres de empresa ficticios en inglés, 17 en alemán y 16 en español**, con 180 racks, 1.563 equipos, 20.665 puertos y 2.207 conexiones. Abre su [visor HTML](development/examples/demo50-trilingual03/DATOS-DEMO50/VER-50-CLIENTES.html) desde el clon descargado. El inventario de origen sigue en esquema43 y cubre 868 parejas perfil/revisión históricas; el catálogo actual tiene 884 revisiones. El cargador revisado requiere un servidor48 vacío y no importa autenticación. La demo de diez clientes desde fuentes sigue siendo independiente.
 
-## Estado de desarrollo · 12 de noviembre de 2026
+## Estado de desarrollo · 18 de noviembre de 2026
 
-El esquema actual de las fuentes es **48**. La instalación Windows de pruebas A contiene los **50 clientes sintéticos**, comprobados tras reiniciar Windows con arranque automático del servicio, validación HTTPS normal y backup contrastado. A se instaló con edición17 y una finalización acotada revisada de tareas/recibos faltantes. La edición18 corrige aquel fallo del instalador; su instalación completa desde cero todavía no se ha ejecutado. El primer chequeo automático de HTTPS tras arrancar falló; el comprobador oficial manual posterior pasó. **Restore48 sigue deshabilitado** y la aceptación productiva final está pendiente.
+Las fuentes de desarrollo usan ahora **esquema 49**. El **instalador Windows Online20 descargable sigue en esquema 48**. Esta actualización de fuentes no reemplaza sus archivos ni actualiza un servidor instalado.
 
-Los códigos de recuperación MFA, emergencia/pérdida local, rotación, catálogo de backups y retención de versiones ya tienen componentes internos implementados, revisados por otra persona y ensayos de laboratorio acotados. Sus límites individuales permanecen en el plan numerado; esto no acredita todos los escenarios de recuperación o mantenimiento en producción.
+El paso 55 implementa el backend de Deshacer/Rehacer del contrato completo de **33 comandos y8 variantes**: evidencia del servidor, permisos actuales, preview/ACK/consentimiento, aplicación transaccional, replay, cancelación y elegibilidad tras recargar. Regresión PostgreSQL17.11:966/966; contraste de integración de otro árbol:155/155; fronteras de grupos grandes:7/7. Las suites se solapan. La copia/restauración real y la revisión independiente constan en el [cierre 55](docs/PASO-055-IMPLEMENTACION-REHACER.md).
 
-Paridad offline, recuperación, rendimiento y QA final continúan según la [hoja de ruta maestra](docs/HOJA-DE-RUTA-MAESTRA.md). Descubrimiento SNMP/LLDP y federación real de identidades son alcance posterior. Es una selección privada de fuentes en desarrollo, no una versión final adoptada para producción.
+**La integración GUI/manual del paso 56 sigue pendiente.** Esquema49 no está promovido a un nuevo instalador Windows ni adoptado para producción. Se conservan las instalaciones actuales y los ejemplos de50 clientes sintéticos. Rige el [plan numerado](docs/PLAN-PENDIENTES-NUMERADO.md):34,87/100 del cierre del trabajo pendiente, no porcentaje global del producto.
+
+Los lanzadores anteriores de demo desde fuentes y el cargador independiente Demo50 siguen fijados a sus esquemas revisados, incluido48, y rechazan49. No eludas esa comprobación. Para probar el inventario usa Online20; para un laboratorio de desarrollo separado sigue la [verificación de esquema 49](docs/I02-04-VERIFICACION-REPRODUCIBLE.md).
+
+Paridad offline, recuperación, rendimiento y QA final continúan según la [hoja de ruta maestra](docs/HOJA-DE-RUTA-MAESTRA.md). Descubrimiento SNMP/LLDP y federación real de identidades son alcance posterior. Es una selección de fuentes en desarrollo, no una versión final adoptada para producción.
 
 ## Tecnologías y carpetas
 

@@ -1,0 +1,182 @@
+{
+  "reviewer": "rackclick_ux independent of implementation",
+  "date": "2026-11-16",
+  "status": "favorable independent technical review F-11.04; final Edge receipts and two images inspected; ledger not edited by reviewer",
+  "executedByReviewer": [
+    {
+      "probe": "locale-probe.json",
+      "privateReceiptSha256": "a3fca6c0733c5df474bfb873840544f435e433c897a677a00007dd660a42d68e",
+      "result": "PASS"
+    },
+    {
+      "probe": "invariance-probe.json",
+      "privateReceiptSha256": "060a726e8d1ab4e386b162d58fc58d919c02a16589694fcf9ebbf8526f23dfc9",
+      "result": "PASS"
+    },
+    {
+      "probe": "source-probe.json",
+      "privateReceiptSha256": "dc322d37c43f4adf439b333b1c0b0612352cd91ee111fb20b4c897cb952d66ce",
+      "result": "PASS"
+    },
+    {
+      "probe": "native-close-before42.json",
+      "result": "FAIL expected",
+      "checks": 4,
+      "passed": 0,
+      "note": "Two missing-wiring assertions, two actual cancellation side-effect failures. Not four product defects."
+    },
+    {
+      "probe": "native-close-corrected42.json",
+      "result": "PASS",
+      "checks": 4,
+      "passed": 4
+    },
+    {
+      "probe": "native-close-corrected42v2.json",
+      "result": "PASS",
+      "checks": 4,
+      "passed": 4,
+      "note": "Final combined source05a1ff7b; supersedes prior correction-only source03cc5136."
+    },
+    {
+      "probe": "name-focus-before42.json",
+      "result": "FAIL expected",
+      "checks": 3,
+      "passed": 0
+    },
+    {
+      "probe": "name-focus-corrected42v2.json",
+      "result": "PASS",
+      "checks": 3,
+      "passed": 3
+    }
+  ],
+  "notExecutedByReviewer": [
+    "React mount",
+    "Edge/browser",
+    "PostgreSQL",
+    "builds/suites",
+    "VM/SCM/D",
+    "installer/packages",
+    "commits/push"
+  ],
+  "findings": [
+    {
+      "id": "F1104-01",
+      "severity": "medium",
+      "scope": "QA catalogue precision",
+      "status": "corrected by coordinator; verified literal QA181–183 source labels and direct Users route",
+      "file": "docs/QA-CASOS-WASCAR.json",
+      "cases": [
+        "QA-181",
+        "QA-182",
+        "QA-183"
+      ],
+      "details": "MFA button names, direct Users navigation, preference original-query and sign-in button labels differ from actual source."
+    },
+    {
+      "id": "F1104-02",
+      "severity": "low",
+      "scope": "pre-existing outside F11 delta",
+      "status": "recorded only",
+      "file": "development/frontend/src/InventoryPanel.jsx",
+      "line": 226,
+      "details": "aria-label Search is English in EN/DE/ES; identical in HEAD and current source."
+    },
+    {
+      "id": "F1104-03",
+      "severity": "medium",
+      "scope": "new operator guide precision",
+      "status": "corrected by coordinator; verified source and revised text",
+      "file": "docs/QA-F11-REAUTENTICACION-EN-DE-ES.md",
+      "details": "After reload without blueprint in memory, private configuration retry is disabled. Original must be queried or cancelled; recovery form is above the editor in My private templates."
+    },
+    {
+      "id": "F1104-04",
+      "severity": "medium",
+      "scope": "new operator catalogue precision",
+      "status": "corrected by coordinator; current 186 label comparisons PASS; original mismatch recorded by read, no automated red captured before concurrent correction",
+      "file": "docs/QA-F11-REAUTENTICACION-EN-DE-ES.json",
+      "details": "Users operator password must use authenticationWords/words, not the new-account password length label from adminWords."
+    },
+    {
+      "id": "F1104-05",
+      "severity": "medium",
+      "scope": "product defect reproduced by coordinator, independently checked callback correction",
+      "status": "corrected by coordinator; seven final callback/effect probes PASS and final Edge receipt verified",
+      "file": "development/frontend/src/ServerApp.jsx",
+      "lines": [
+        22,
+        126,
+        128
+      ],
+      "details": "Repeated Escape can deliver a non-cancelable native close. Previously invisible MFA left login waiting; late or duplicate cancel callbacks could clear a later session. Native close now cancels only its captured current pending object; null/stale callbacks are no-ops."
+    },
+    {
+      "id": "F1104-06",
+      "severity": "medium",
+      "scope": "NameDialog keyboard/focus defect reproduced by coordinator; callback correction independently checked",
+      "status": "corrected by coordinator; seven final callback/effect probes PASS and final Edge receipt verified",
+      "file": "development/frontend/src/ServerApp.jsx",
+      "line": 61,
+      "details": "Cleanup through a detached/reused ref did not reliably close the original element or restore the connected opener. Effect now captures its own element and opener at opening; cleanup closes only that element and focuses only a connected opener."
+    }
+  ],
+  "privateHarnessIssues": [
+    {
+      "receipt": "locale-probe-first-harness-symbol-error.json",
+      "issue": "Reviewer used operationQueryWords instead of exported operationStatusWords; corrected harness, not product."
+    },
+    {
+      "receipt": "locale-probe-consumer-alias-scope-error.json",
+      "issue": "Port aliases p.key/p.localId were mistaken for dictionary access; scope limited to ConfigurationRecovery."
+    },
+    {
+      "receipt": "locale-probe-catalog-null-key-harness-error.json",
+      "issue": "Initial catalogue probe treated null signInKey as an ordinary key. Explicit source mapping for AdminUsers operator uses words; no automated red claimed for the later corrected password label."
+    }
+  ],
+  "reviewerInspectedImages": [
+    "capturas/enroll-de-320.png",
+    "capturas/admin-reauth-de-390.png"
+  ],
+  "coordinatorExecutionsReadNotRerun": {
+    "node": {
+      "files": 100,
+      "passed": 1389,
+      "failed": 0,
+      "skipped": 0
+    },
+    "pythonQa": {
+      "passed": 6
+    },
+    "edge": {
+      "facts": 1,
+      "passed": 1,
+      "blocks": 6,
+      "geometrySamples": 37,
+      "provider": "synthetic DI",
+      "transport": "Kestrel loopback HTTP",
+      "ownClusterStopped": true
+    }
+  },
+  "finalChecks": "VERIFICACION-FINAL.json",
+  "privateProbeScripts": [
+    {
+      "name": "locale-probe.mjs",
+      "sha256": "01650b8a392eab2145c3b659d145a52fc7abab0b73267aff11a672f37e93d0f7"
+    },
+    {
+      "name": "native-close-probe.mjs",
+      "sha256": "180f775eac48ae006e95f7356755785676e278e2cf83c112dea3930029e01e36"
+    },
+    {
+      "name": "name-focus-probe.mjs",
+      "sha256": "b5a07dcf884658e15328cb26b7647f31199c2525aab0c420957f27bcbb5383b6"
+    },
+    {
+      "name": "final-check.py",
+      "sha256": "5fccd2ee1f6ee3a4025f5f5b781c6f81e374bbbfec99895f9671f396cdf47fe3"
+    }
+  ]
+}

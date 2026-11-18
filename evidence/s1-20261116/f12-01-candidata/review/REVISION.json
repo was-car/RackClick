@@ -1,0 +1,413 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-16T12:54:59.443547+00:00",
+  "reviewer": "/root/f1201_review",
+  "independentFromImplementer": true,
+  "authoritativeRoot": "C:\\RackClick_SVR\\.local\\github-installable-20261112\\worktree",
+  "head": "25c6226e0c82696e496e483e506035cd7cade4fa",
+  "scope": "F-12.01 / paso44 only: frozen application, SQL, frontend, dependencies, operators and separated controlled laboratory provider",
+  "verdict": "favorable_with_nonblocking_low_metadata_observation",
+  "recommendation": "Only checkpoint F-12.01 may be reconciled to done. This is not F12 final closure or installation acceptance.",
+  "findings": [
+    {
+      "id": "F1201-REVIEW-M01",
+      "severity": "low",
+      "category": "metadata",
+      "path": "candidate/README.txt",
+      "observed": "Seven CRCRLF sequences due to Windows newline translation.",
+      "effect": "Cosmetic extra carriage returns; no hash/inventory/provider failure.",
+      "blocking": false,
+      "changeRequiredForF1201": false
+    }
+  ],
+  "executed": [
+    {
+      "command": "C:/Python312/python.exe -B C:\\RackClick_SVR\\.local\\f1201-20261116\\review-private\\probe_application.py",
+      "report": "APPLICATION.json",
+      "passed": 16,
+      "failed": 0
+    },
+    {
+      "command": "C:/Python312/python.exe -B C:\\RackClick_SVR\\.local\\f1201-20261116\\review-private\\probe_inventory.py",
+      "report": "INVENTARIO.json",
+      "passed": 16,
+      "failed": 0
+    },
+    {
+      "command": "C:/Python312/python.exe -B C:\\RackClick_SVR\\.local\\f1201-20261116\\review-private\\probe_staged.py",
+      "report": "STAGING.json",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "command": "C:/Python312/python.exe -B C:\\RackClick_SVR\\.local\\f1201-20261116\\review-private\\probe_metadata.py",
+      "report": "METADATOS.json",
+      "passed": 4,
+      "failed": 0
+    }
+  ],
+  "notExecuted": [
+    "No build, restore, install, full suites, HTTP/HTTPS/browser MFA flows, PostgreSQL startup, account/database/service changes, VM or D access, SCM/DPAPI/TLS/service-token checks, installed rollback, commit/push/publication.",
+    "Coordinator 20 packaging tests and runtime version probes were read as attributed evidence, not counted as reviewer execution.",
+    "F11 five Facts/24 blocks/1395 Node are reused historical execution, not new F12 HTTP/HTTPS passes."
+  ],
+  "hashes": {
+    "CANDIDATE.json": "994c68dcc1c870e05893b3e5d9d19e8f7275657c9800e360750d6c2a52853d18",
+    "SHA256SUMS.txt": "67c435dda14db753e2b4670c30b10ac8b76d279ba2d5a5af4d3942d31edca228",
+    "application/manifest.json": "3ef5e4e923395fe0533bd0e40430ed78516984e453fdd3905e829988ad4b2e37",
+    "application/server/RackClick.Server.dll": "768df75ea0db5afa349d4d8a4191856cd83b29a19b35ab4d1541b3b5f3f177bf",
+    "application/frontend/app.js": "f46d3b692a6c04a73753425ae29bf809090456992792bc39a2f0478d9181dff7",
+    "laboratory/PROVIDER-CONTRACT.json": "50707dda2f087029750cea01e3badd21fc11873dfc7c00661131ff721c5ecfe4",
+    "zipSha256": "db77c564477b6ea70a5fdc4bac29836d93a4a8088af25a2cc17475749ffdd789",
+    "historical20Bundle": "c69a82210a4f221058c088d01e5b70a13c4ec1855386692c44774cc6ee28efea",
+    "historical20Application": "f7b971f31dd5f424dbce35c9c18a4c6c75c8968f31d10c5df8bbfe215e5b8a53"
+  },
+  "counts": {
+    "applicationFiles": 79,
+    "applicationPayloadFiles": 76,
+    "payloadFiles": 2021,
+    "archiveEntries": 2023,
+    "dependencyFiles": 1907,
+    "additionalLicenseFiles": 2,
+    "operators": 26,
+    "contracts": 5,
+    "laboratoryHostReferencedFiles": 54
+  },
+  "provider": {
+    "synthetic": "WebApplicationFactory ConfigureTestServices; source and Quality assembly pinned separately",
+    "production": "Unchanged MfaWindowsHostComposition / WindowsMfaKeyProvider, explicit configuration, D2 retained",
+    "testHostInApplication": false
+  },
+  "rollback": {
+    "historical20AcceptedIndependently": true,
+    "source20ReadLocked": true,
+    "previousArtifactPreserved": true,
+    "installedRollbackExecuted": false,
+    "reason": "No installed target changed; preserving previous bytes does not prove installed rollback."
+  },
+  "metric": {
+    "checkpointWeight": 0,
+    "remainingIndex": "2699/84 = 32.13/100",
+    "changed": false,
+    "newGlobalPercentage": false
+  },
+  "effects": {
+    "productEditedByReviewer": false,
+    "ownedOutputPaths": [
+      "C:\\RackClick_SVR\\.local\\github-installable-20261112\\worktree\\evidence\\s1-20261116\\f12-01-candidata\\review",
+      "C:\\RackClick_SVR\\.local\\f1201-20261116\\review-private"
+    ],
+    "privateMutations": "Isolated copies, altered probe files, reproduction and one junction to candidate read-only source",
+    "installedStateChanged": false
+  },
+  "limits": [
+    "Content identity and selected notice presence were verified. Redistribution obligations, legal clearance, package authenticity and Windows target compatibility are not declared closed.",
+    "The internal ZIP is not RackClickOfflineBundle or an installer. Existing installer/profile guards remain intentional.",
+    "F12.02 remains in_progress; F12.03/.04/.05 and installed acceptance retain their own pending work."
+  ],
+  "consulted": [
+    {
+      "path": "tools/build_server_distribution.py",
+      "sha256": "f3b50141102881a5804412054019adffa2969ed80ed1e7e6c33bc81a521e2558",
+      "symbols": [
+        "PROFILE_SCHEMAS",
+        "PROFILE48_AUTHENTICATION_PATH",
+        "load_profile",
+        "build",
+        "inventory",
+        "reject_chain"
+      ],
+      "method": "targeted source inspection"
+    },
+    {
+      "path": "tools/windows/Test-ServerDistribution.ps1",
+      "sha256": "88ff37a72a9ca7943d0fa0e4675e5156b187c8d66b528a264845b3a5a04c1e17",
+      "symbols": [
+        "profiles48",
+        "Get-DeclaredDistribution",
+        "Get-DistributionFileInventory",
+        "Assert-NoDistributionReparse"
+      ],
+      "method": "targeted source inspection"
+    },
+    {
+      "path": "tools/tests/test_distribution48_authentication.py",
+      "sha256": "755a13bee6db99792064fdb8ff3df05a703e3c66c672d024c2ff714e2ea3fe87",
+      "symbols": [
+        "AuthenticationProfileTests",
+        "NativeAuthenticationDistributionTests"
+      ],
+      "method": "targeted source inspection"
+    },
+    {
+      "path": "tools/package_offline_bundle.py",
+      "sha256": "67926672f47f0278ca17f62fe1281cf2af32542effaaa5c04c938452ca381499",
+      "symbols": [
+        "SQL_OPERATORS",
+        "PG_NOTICES",
+        "archive_inventory",
+        "locked_archive_read"
+      ],
+      "method": "targeted source inspection"
+    },
+    {
+      "path": "tools/windows/Stage-ServerDistribution.ps1",
+      "sha256": "869254bc4eccb9dd2e0f15f3af96c636950b4b0b0c92be2b9e6d0a1ae587d35e",
+      "symbols": [
+        "Invoke-StageIntegrity",
+        "Invoke-StageRuntime"
+      ],
+      "method": "targeted source inspection"
+    },
+    {
+      "path": "tools/windows/Test-StagedDistribution.ps1",
+      "sha256": "e1c53bc27eead873b17d4123ac6c5864a84dc172219f0955a5385c5e67574a35",
+      "symbols": [
+        "expected receipt/manifest validation"
+      ],
+      "method": "targeted source inspection"
+    },
+    {
+      "path": "tools/windows/Test-RuntimePrerequisites.ps1",
+      "sha256": "1254d0147fcbb3bcc0e5515cb1e87b9bc7404ed558c325af08abd6a9b2c4b399",
+      "symbols": [
+        "Get-RackClickRuntimeReadiness",
+        "Get-RuntimeConfigDigest"
+      ],
+      "method": "targeted source inspection"
+    },
+    {
+      "path": "development/server/src/RackClick.Server/Program.cs",
+      "sha256": "4942bf5457ceedefff82b25adceb2bdf628a6f0bbb4d2cd637724a4273c35aeb",
+      "symbols": [
+        "MfaWindowsHostComposition registration",
+        "IMfaKeyProvider resolution"
+      ],
+      "method": "targeted source inspection"
+    },
+    {
+      "path": "development/server/src/RackClick.Server/MfaWindowsHostComposition.cs",
+      "sha256": "48d6066eecfff80849c6012ea8d70af84cd463b155783abddbaa61d746e79f41",
+      "symbols": [
+        "ModeOf",
+        "Compose",
+        "ProcessMfaHostIdentity"
+      ],
+      "method": "targeted source inspection"
+    },
+    {
+      "path": "development/server/src/RackClick.Server/WindowsMfaKeyProvider.cs",
+      "sha256": "c634dd5e8e0272e8abe68842a60ae723bc87c532538fae9a775a10df7a83b3c9",
+      "symbols": [
+        "WindowsMfaKeyProvider",
+        "GetKey",
+        "GetActiveKey"
+      ],
+      "method": "targeted source inspection"
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/MfaBrowserGuiTests.cs",
+      "sha256": "bda641e775eb1a8d40a022d521211b3f75809b73b9966881ba316f1d4e26ad57",
+      "symbols": [
+        "ConfigureTestServices",
+        "SyntheticKeys"
+      ],
+      "method": "targeted source inspection"
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/MfaRecoveryHttpTests.cs",
+      "sha256": "5b25ae8413f85e9548b7e7713a6b480934ba0dd6b38fec0480362ad46c74fdfa",
+      "symbols": [
+        "Host",
+        "Keys",
+        "ConfigureTestServices"
+      ],
+      "method": "targeted source inspection"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "08b3ada678e9809152f41ba2264ee501f991cb8540ae67f6873c616c9c46cceb",
+      "method": "targeted excerpts, metadata or parsed content"
+    },
+    {
+      "path": "docs/PLAN-F1201-CANDIDATA-COMPLETA.md",
+      "sha256": "f7d7434f2abb60a21ece451e1ea577386b60cade94b8c417f04722a980d5f218",
+      "method": "targeted excerpts, metadata or parsed content"
+    },
+    {
+      "path": "docs/EQUIPO-Y-SKILLS.md",
+      "sha256": "203088695e08c9530e19a08b719ae8732ddd2c96f968b6fca2397f980afe1647",
+      "method": "targeted excerpts, metadata or parsed content"
+    },
+    {
+      "path": "docs/CONTINUIDAD-CODEX.md",
+      "sha256": "4542210c82b78eec7b2cf7fe6f943413e651b1e6445839e3e5243097f8c9eda5",
+      "method": "targeted excerpts, metadata or parsed content"
+    },
+    {
+      "path": "docs/INICIO-IMPLEMENTACION-S1.md",
+      "sha256": "b75ee25fb28d3f2ea48ec22db633a7840cb8828cb3348e1606e1f895892018ac",
+      "method": "targeted excerpts, metadata or parsed content"
+    },
+    {
+      "path": "docs/CONTRATO-SERVIDOR-v0.1.md",
+      "sha256": "e8d649c1c3269c222a35f9880d040b3cc02a9fb319b90d777ac53b841ebd9c8d",
+      "method": "targeted excerpts, metadata or parsed content"
+    },
+    {
+      "path": "docs/MAPA-RC9-R3.md",
+      "sha256": "05b40517db07657d7d1a4018cb08474c55fb5167fe96fb9ee1681069f8dfc134",
+      "method": "targeted excerpts, metadata or parsed content"
+    },
+    {
+      "path": "docs/ACEPTACION.md",
+      "sha256": "ea964e7fbc8a185c8f9b1bec7549ea026bc1f94636217314cf9b161eec6cab8b",
+      "method": "targeted excerpts, metadata or parsed content"
+    },
+    {
+      "path": "development/server/README.md",
+      "sha256": "ac56df9c84c52239dcd28fe961b7ec1941fccfea6ba5ddbfb84093f46be80687",
+      "method": "targeted excerpts, metadata or parsed content"
+    },
+    {
+      "path": "docs/PROGRESO-GLOBAL.md",
+      "sha256": "d4fc34d3d4c4cad4665637e2eb6ebeb88d445e188e4228818af40a1c0fd87fbe",
+      "method": "targeted excerpts, metadata or parsed content"
+    },
+    {
+      "path": "docs/PLAN-CIERRE-RACKCLICK.json",
+      "sha256": "d105d116f2108b2e77d8eccbe12e9b4698d7a99f7b8d05a130eef9af269b23aa",
+      "method": "targeted excerpts, metadata or parsed content"
+    },
+    {
+      "path": "docs/PLAN-PENDIENTES-NUMERADO.json",
+      "sha256": "4f522756a5a4513a7060f99a81f8a0f1a4b50737f7dbebe60ab24e1bcf3a1169",
+      "method": "targeted excerpts, metadata or parsed content"
+    },
+    {
+      "path": "docs/DISTRIBUCION48-AUTHENTICATION-PERFIL.json",
+      "sha256": "aeba73fe81b49ea8b11b95adad6086a3c28c31ec22fda65e57ef874ab462b3d7",
+      "method": "targeted excerpts, metadata or parsed content"
+    },
+    {
+      "path": "docs/DISTRIBUCION48-ADMIN-DATA-PERFIL.json",
+      "sha256": "9bdca1ac85baef6758bc15043ca581587130b713722a004fb4d831d7c0ae1db7",
+      "method": "targeted excerpts, metadata or parsed content"
+    },
+    {
+      "path": "docs/F12-CANDIDATA-48-01.json",
+      "sha256": "18d2c79d4a5c6095ccdd000f29ab10d5876c237582d7eea8c407581886fa7343",
+      "method": "targeted excerpts, metadata or parsed content"
+    },
+    {
+      "path": "development/toolchain.lock.json",
+      "sha256": "8c4942bd9078c59692915481774955ff033ab9497f03238e5fa3ce7dc7340865",
+      "method": "targeted excerpts, metadata or parsed content"
+    },
+    {
+      "path": "development/offline-bundle14.sources.json",
+      "sha256": "96c0aebf3679156b66819a8bbfd5d125ffccd88a6e087929b4c1505d84f9e0d2",
+      "method": "targeted excerpts, metadata or parsed content"
+    },
+    {
+      "path": "development/server/global.json",
+      "sha256": "4aac93707b8c388e75e091fbc60da769735b508884e77fc405fff8f1c43b9a26",
+      "method": "targeted excerpts, metadata or parsed content"
+    },
+    {
+      "path": "development/server/src/RackClick.Server/packages.lock.json",
+      "sha256": "2bc8d93cf1533039db76046cb0d31be4c1c59a26542c2313d33354758fe0a0cc",
+      "method": "targeted excerpts, metadata or parsed content"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/RESULTADOS.md",
+      "sha256": "0372d29d7d57392e7589304fc17c8f43f671d92fdcbb7c05996485ee8227b6fb",
+      "method": "targeted excerpts, metadata or parsed content"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-01-candidata/EJECUCIONES.json",
+      "sha256": "9e173b3609744024f52dc61ff81c3336a3b9ab58450dbfae7d5b19818bd6ebbe",
+      "method": "targeted excerpts, metadata or parsed content"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-01-candidata/INTEGRIDAD.json",
+      "sha256": "279b1b9f926efe287f94aeba58a418ae9b98b142b76ade8af47f8919d60fdc63",
+      "method": "targeted excerpts, metadata or parsed content"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-01-candidata/REUTILIZACION.json",
+      "sha256": "2287bc5a4c3238697fab351164c8ecbb47ef41b1395c85ee97bc4fb475e45051",
+      "method": "targeted excerpts, metadata or parsed content"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-01-candidata/LABORATORIO.json",
+      "sha256": "446ca9488a87ba9075c2880638adc823afc99b9e63ab5cecdf0eaf43f1c98145",
+      "method": "targeted excerpts, metadata or parsed content"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-01-candidata/CONJUNTO.json",
+      "sha256": "994c68dcc1c870e05893b3e5d9d19e8f7275657c9800e360750d6c2a52853d18",
+      "method": "targeted excerpts, metadata or parsed content"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-01-candidata/PROVEEDORES.json",
+      "sha256": "50707dda2f087029750cea01e3badd21fc11873dfc7c00661131ff721c5ecfe4",
+      "method": "targeted excerpts, metadata or parsed content"
+    },
+    {
+      "path": "C:\\RackClick_SVR\\AGENTS.md",
+      "sha256": "08b3ada678e9809152f41ba2264ee501f991cb8540ae67f6873c616c9c46cceb",
+      "method": "read"
+    },
+    {
+      "path": "C:\\RackClick_SVR\\docs\\BRIEFING-MAESTRO.md",
+      "sha256": "e2c334e76dd6b0e2dee0485b2c1e8910977730c14d542e68540f6ec1aa87fd3f",
+      "method": "read"
+    },
+    {
+      "path": "C:\\RackClick_SVR\\.local\\f1201-20261116\\assemble.py",
+      "sha256": "fa0f81485bb3f83458ac8a70e3fa7f8de0b2ad12cf9f503a783e9e8d7b5b9825",
+      "method": "read"
+    },
+    {
+      "path": "C:\\RackClick_SVR\\.local\\f1201-20261116\\assembly-result.json",
+      "sha256": "c6979d39b3658398d30fe3029492dd2ab19faddf1076883b3f24dfac8091ccbe",
+      "method": "read"
+    },
+    {
+      "path": "C:\\RackClick_SVR\\.local\\f1201-20261116\\native-latest.json",
+      "sha256": "9516b47b5a6d162000aaa4120603e5297bbf308d7cd658ac717be06d8a27f1c9",
+      "method": "read"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-01-candidata/RESULTADOS.md",
+      "sha256": "62147a1d8f09ad955e3ddc3e4127cb1d270e68a2e6c22fa02c6f3fc29f7449d9",
+      "method": "final scope and attribution narrative read"
+    },
+    {
+      "path": "evidence/s1-20261116/f12-01-candidata/REPRODUCIR.md",
+      "sha256": "210b67aa7cdd486f84a488780f4dceec11b2299428410275f485a8b2242a4c48",
+      "method": "final scope and attribution narrative read"
+    },
+    {
+      "path": "docs/CANDIDATA-MFA-F12-48-01.md",
+      "sha256": "a5d0da2797bb68fe7fba25d3326ce3b2d2847210984bed434901f05c38a64d8d",
+      "method": "final scope and attribution narrative read"
+    },
+    {
+      "path": "docs/PASO-044-CANDIDATA-COMPLETA-MFA.md",
+      "sha256": "44794bf0bbe554de0b87fc4349ac7bf0d34073d47d145ce900aa5a6451fd2ef3",
+      "method": "final scope and attribution narrative read"
+    }
+  ],
+  "finalNarrativeReviewed": {
+    "paths": [
+      "evidence/s1-20261116/f12-01-candidata/RESULTADOS.md",
+      "evidence/s1-20261116/f12-01-candidata/REPRODUCIR.md",
+      "docs/CANDIDATA-MFA-F12-48-01.md",
+      "docs/PASO-044-CANDIDATA-COMPLETA-MFA.md"
+    ],
+    "consistentWithFrozenBytesAndLimitedCheckpoint": true
+  },
+  "counting": "34 independent application/inventory/readonly-staging controls plus 4 metadata/documentary checks. These are not 38 MFA tests; the earlier 13 payload-only checks are superseded, not added."
+}

@@ -1,0 +1,150 @@
+{
+  "kind": "Documentary review scenarios; not executed product tests",
+  "count": 24,
+  "scenarios": [
+    {
+      "id": "S01",
+      "case": "Mixto: añadir, retirar y cambiar metadatos",
+      "requiredDecision": "Derivar conjuntos UUID separados y restaurar filas literales como una sola transacción; nunca volver a crear desde plantilla.",
+      "productExecution": "pending_I-02.05"
+    },
+    {
+      "id": "S02",
+      "case": "Orden y gn duplicado",
+      "requiredDecision": "Restaurar sort_order por UUID de grupo/puerto, conservar gn y etiquetas; gn no identifica el objeto.",
+      "productExecution": "pending_I-02.05"
+    },
+    {
+      "id": "S03",
+      "case": "Más de 256 puertos reordenados",
+      "requiredDecision": "Cubrir hasta 3072 por estado; el límite del puro v1 no reduce este alcance.",
+      "productExecution": "pending_I-02.05"
+    },
+    {
+      "id": "S04",
+      "case": "Reemplazo máximo local",
+      "requiredDecision": "Unión before/after hasta 64 grupos y 6144 puertos, con cables incidentes hasta 3072 y 6144 endpoints.",
+      "productExecution": "pending_I-02.05"
+    },
+    {
+      "id": "S05",
+      "case": "Parte ausente, extra, duplicada o hash distinto",
+      "requiredDecision": "Evidencia incompleta no utilizable; ningún resultado parcial ni downgrade a v1.",
+      "productExecution": "pending_I-02.05"
+    },
+    {
+      "id": "S06",
+      "case": "Carácter UTF8 o registro dividido entre partes",
+      "requiredDecision": "Recomponer con decoder incremental; 65536 bytes es cota de parte, no techo funcional total.",
+      "productExecution": "pending_I-02.05"
+    },
+    {
+      "id": "S07",
+      "case": "Puerto remoto existente y reservado sin cambios",
+      "requiredDecision": "Mostrar UUID/estado exactos; confirmar sin liberar reserva y revalidar ausencia de otra conexión.",
+      "productExecution": "pending_I-02.05"
+    },
+    {
+      "id": "S08",
+      "case": "Puerto local ausente a restaurar como reservado",
+      "requiredDecision": "Exigir ausencia actual y UUID no reutilizado; estado reservado demostrado por fila original, sin exigir que exista antes de restaurar.",
+      "productExecution": "pending_I-02.05"
+    },
+    {
+      "id": "S09",
+      "case": "Reserva cambiada después del preview",
+      "requiredDecision": "Conflicto de revisión/estado; el consentimiento no salta el fence ni cancela la reserva.",
+      "productExecution": "pending_I-02.05"
+    },
+    {
+      "id": "S10",
+      "case": "Ocupado, defectuoso, deshabilitado o incompatible",
+      "requiredDecision": "Rechazo íntegro aunque haya reconocimiento de reserva; no desplazar cable de tercero.",
+      "productExecution": "pending_I-02.05"
+    },
+    {
+      "id": "S11",
+      "case": "Conjunto de reservados incompleto, extra o duplicado",
+      "requiredDecision": "Rechazar; exige conjunto exacto derivado y acknowledgedReserved true si no vacío, vacío/false en caso contrario.",
+      "productExecution": "pending_I-02.05"
+    },
+    {
+      "id": "S12",
+      "case": "ACK antes del preview o datos del navegador",
+      "requiredDecision": "Sólo servidor emite preview/registro y valida ambos reconocimientos; no aceptar snapshots o un booleano como autoridad.",
+      "productExecution": "pending_I-02.05"
+    },
+    {
+      "id": "S13",
+      "case": "Cambiar actor, sesión, ámbito, dirección o evidencia",
+      "requiredDecision": "Rechazar sin efectos; UUID de consentimiento es referencia pública, no credencial bearer.",
+      "productExecution": "pending_I-02.05"
+    },
+    {
+      "id": "S14",
+      "case": "Desafío de consentimiento caduca mientras espera locks",
+      "requiredDecision": "clock_timestamp tras esperas y antes de commit; ACK no extiende expiración original.",
+      "productExecution": "pending_I-02.05"
+    },
+    {
+      "id": "S15",
+      "case": "Mismo consentimiento, dos claves distintas en paralelo",
+      "requiredDecision": "Como máximo una mutación confirma, ligada a requestId/digest; consumo/auditoría/efectos juntos.",
+      "productExecution": "pending_I-02.05"
+    },
+    {
+      "id": "S16",
+      "case": "Replay del commit después de caducidad o reinicio",
+      "requiredDecision": "Con autorización vigente devolver el recibo guardado antes de exigir consentimiento no consumido; no repetir efectos.",
+      "productExecution": "pending_I-02.05"
+    },
+    {
+      "id": "S17",
+      "case": "Fallo de auditoría o consumo antes de commit",
+      "requiredDecision": "Rollback completo; ni efecto parcial ni consumo confirmado sin mutación.",
+      "productExecution": "pending_I-02.05"
+    },
+    {
+      "id": "S18",
+      "case": "Permiso de escritura revocado y lectura conservada",
+      "requiredDecision": "Consulta autorizada de resultado no concede replay con escritura ni nuevos permisos.",
+      "productExecution": "pending_I-02.05"
+    },
+    {
+      "id": "S19",
+      "case": "V1 completa con reserva",
+      "requiredDecision": "Suplemento append-only de elegibilidad actual enlaza digest v1; no inventa historia de puertos remotos ni reescribe original.",
+      "productExecution": "pending_I-02.05"
+    },
+    {
+      "id": "S20",
+      "case": "V1 incompleta o v2 sin consentimiento",
+      "requiredDecision": "Rechazar sin reconstruir desde navegador; v2 y referencia inválida no caen silenciosamente a puro v1.",
+      "productExecution": "pending_I-02.05"
+    },
+    {
+      "id": "S21",
+      "case": "Payload, cabecera, digest y journal",
+      "requiredDecision": "Cuerpo sólo operationId; referencia pública en cabecera propuesta y digest v2, sin sesión/CSRF/credenciales en journal.",
+      "productExecution": "pending_I-02.05"
+    },
+    {
+      "id": "S22",
+      "case": "Reinicio o Restore con consentimiento issued",
+      "requiredDecision": "Nuevo issuerEpoch invalida emitidos sin consumir, incluso Restore que conserva PID; commit anterior sigue consultable/repetible bajo sus reglas.",
+      "productExecution": "pending_I-02.05"
+    },
+    {
+      "id": "S23",
+      "case": "Retype permitido y hardware fijo",
+      "requiredDecision": "Revalidar conectores/energía/roles sin desconexión automática; no hacer editable un perfil fijo.",
+      "productExecution": "pending_I-02.05"
+    },
+    {
+      "id": "S24",
+      "case": "Puras v1 existentes y cambio A→B→A",
+      "requiredDecision": "No romper v1 ni atribuir callback viejo a nueva vista; intención incierta conserva actor/origen, no se reformula en secreto.",
+      "productExecution": "pending_I-02.05"
+    }
+  ]
+}

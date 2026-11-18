@@ -1,0 +1,369 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "i0107_closure_review",
+  "date": "2026-11-17T12:31:39.121542+00:00",
+  "head": "25c6226e0c82696e496e483e506035cd7cade4fa",
+  "checkpoint": "I-01.07",
+  "numberedStep": 51,
+  "criterion": "Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.",
+  "taskClosure": "Ambas inversas puras funcionan en GUI con UUID/atributos/fechas/extremos exactos; conflictos/revocación/replay/rollback sin pérdida ni éxito falso; build/hash, prueba, revisión distinta y QA registrados.",
+  "criterionMet": true,
+  "taskTechnicalClosureMet": true,
+  "manualAcceptance": "pending",
+  "independentFromAuthor": true,
+  "productImplementedByReviewer": false,
+  "productChangedByReviewer": false,
+  "ledgerWritten": false,
+  "currentQaChanged": false,
+  "proposedMilestones": {
+    "definicion": "done",
+    "implementacion_completa": "done",
+    "pruebas_mismo_alcance": "done",
+    "revision_distinta": "done",
+    "integracion_candidata_actual": "done",
+    "aceptacion_objetivo": "pending"
+  },
+  "milestoneScope": "Literal I01: inverse of pure group growth/reduction in frozen candidate; no Redo or arbitrary inverse credited",
+  "controls": [
+    {
+      "id": "R51-C1-literal-contract",
+      "status": "PASS",
+      "detail": {
+        "literalCriterionAndClosureEqualLedger": true,
+        "priorSixDone": true,
+        "cp07AtReview": "pending",
+        "baseline": "RC-CIERRE-20261112-v4",
+        "frozenStructureSha256": "e7a85f3f5f95421bed4b4aecd190a2190910634be52f2208d3d8f59b101ae9ee",
+        "dependencies": [
+          "Candidata14/MFA estable coordinada"
+        ],
+        "manualAcceptance": "pending",
+        "ledgerWritten": false
+      },
+      "elapsedSeconds": 0.004025
+    },
+    {
+      "id": "R51-C2-input-integrity",
+      "status": "PASS",
+      "detail": {
+        "scopeFiles": 8,
+        "priorEvidenceFilesPerTree": 162,
+        "bothTreesMatch": true,
+        "sourceSnapshotCounts": {
+          "root": 644,
+          "worktree": 656
+        },
+        "source49WorktreeMatched": 28,
+        "rootVsWorktreeKnownCompositionDifferences": [
+          {
+            "path": "development/server/src/RackClick.Server/Program.cs",
+            "worktreeSha256": "4942bf5457ceedefff82b25adceb2bdf628a6f0bbb4d2cd637724a4273c35aeb",
+            "rootSha256": "c5386ca7d6729227f5792254b2a139232ff7e49f1eaaf4377a121187214de6b8"
+          }
+        ],
+        "authorCollectorSha256": "bbcdc5cbe919c69d148b703338dd7b4ddefb19505c583d3ed9527041a56bbb9b",
+        "authorCollectorExecutedByReviewer": false,
+        "sourceComparison": "SHA256 only; not a line-by-line audit of every source"
+      },
+      "elapsedSeconds": 0.294865
+    },
+    {
+      "id": "R51-C3-frozen-candidate",
+      "status": "PASS",
+      "detail": {
+        "payloadFiles": 2021,
+        "applicationFiles": 79,
+        "operatorsMatchedToWorktree": 26,
+        "sqlFiles": 48,
+        "rootVsWorktreeKnownOperatorDifferences": [
+          {
+            "path": "tools/windows/RackClick.OfflineBundle.ps1",
+            "candidateAndWorktreeSha256": "ce0791eef9310d277b9b8461320780c901f361513f784c5918efb0f94620b989",
+            "rootSha256": "73d100b446911caeadad88f27c8221e898981400564d8486565dca501b39c7a2"
+          },
+          {
+            "path": "tools/windows/Test-ServerDistribution.ps1",
+            "candidateAndWorktreeSha256": "88ff37a72a9ca7943d0fa0e4675e5156b187c8d66b528a264845b3a5a04c1e17",
+            "rootSha256": "af58468a7b92c6d590a0da2542deaba30de34794cc20ec06bea93f30045de4a5"
+          }
+        ],
+        "application": {
+          "frontendFiles": 18,
+          "frontendSha256": "f46d3b692a6c04a73753425ae29bf809090456992792bc39a2f0478d9181dff7",
+          "manifestSha256": "3ef5e4e923395fe0533bd0e40430ed78516984e453fdd3905e829988ad4b2e37",
+          "profileId": "schema48-authentication-01",
+          "schema": 48,
+          "serverFiles": 58,
+          "serverSha256": "768df75ea0db5afa349d4d8a4191856cd83b29a19b35ab4d1541b3b5f3f177bf"
+        },
+        "candidateDescriptorSha256": "994c68dcc1c870e05893b3e5d9d19e8f7275657c9800e360750d6c2a52853d18",
+        "archiveSha256": "db77c564477b6ea70a5fdc4bac29836d93a4a8088af25a2cc17475749ffdd789",
+        "coordinationReferencesPinned": 9,
+        "newBuildOrInstallation": false,
+        "currentHostHealthMeasured": false
+      },
+      "elapsedSeconds": 0.7323
+    },
+    {
+      "id": "R51-C4-functional-trace",
+      "status": "PASS",
+      "detail": {
+        "reusedApiCases": 20,
+        "reusedNodeCases": 54,
+        "reusedEdgeScenarios": 1,
+        "reusedEdgeBlocks": 4,
+        "previousReviewerPgCases": 2,
+        "exactNineTablesBothInverses": true,
+        "testsResolvedToExistingPythonDefinitions": true,
+        "currentAuthorizationBeforeReplayAndBeforeCommit": true,
+        "ownProductExecutions": 0,
+        "method": "Receipt, hash, test-definition and selected source inspection; no runtime rerun"
+      },
+      "elapsedSeconds": 0.01696
+    },
+    {
+      "id": "R51-C5-honest-reuse",
+      "status": "PASS",
+      "detail": {
+        "prior46HarnessExit": 1,
+        "prior46Child": "failed",
+        "prior46RootFlags": [
+          false,
+          false
+        ],
+        "prior46ExtraRoot": 1,
+        "prior46RootCause": "not_measured",
+        "currentCertificateStateRead": false,
+        "prior47ScannerExit": 10,
+        "prior47RawMatches": 297,
+        "prior47ClassifiedCounts": {
+          "asignacion_dinamica_csrf": 10,
+          "identificador_catalogo": 286,
+          "comparacion_perfil_catalogo": 1
+        },
+        "prior50ManifestFinding": "resolved_verified_single_buffer",
+        "historicalC2Artifact": "Retains previous artifact; not a current-DLL runtime rerun",
+        "newProductExecutions": 0
+      },
+      "elapsedSeconds": 0.00199
+    },
+    {
+      "id": "R51-C6-qa-preservation",
+      "status": "PASS",
+      "detail": {
+        "catalogCases": 186,
+        "remainingCasesUnchangedReceipt": 180,
+        "guides": [
+          {
+            "path": "GUIA-QA-WASCAR.html",
+            "sha256": "212cc8d65ebbed255e2cbe159e209ce2a4c21c7b40e9da838c8fec00c206bd04",
+            "profile": "manual",
+            "newCasesAvailable": false
+          },
+          {
+            "path": "GUIA-QA-RESTAURADO.html",
+            "sha256": "cdbeb293f039af2dbd4f678d72dbf29c44eadac3f77494071e779eecbb0aac1a",
+            "profile": "rc9",
+            "newCasesAvailable": false
+          }
+        ],
+        "specificGuard": "configured+roles+measured manifest/schema/76payloads and exact pair",
+        "storageScriptUnchangedReceipt": true,
+        "personalResultsRead": false,
+        "qaPointersRead": false,
+        "selectionChanged": false,
+        "manualAcceptance": "pending",
+        "guideSnapshotIsNotLiveHealthAttestation": true
+      },
+      "elapsedSeconds": 0.013106
+    }
+  ],
+  "ownControlGroups": 6,
+  "ownProductTests": 0,
+  "finalInputsUnchanged": true,
+  "inputHashesManifest": {
+    "path": "HASHES-CONSULTADOS.json",
+    "sha256": "0b41797398ba3bc2319aaee3f40ff74bcc61902e5b98953884a0c5ab0aee27b3",
+    "entries": 3707
+  },
+  "privateReviewScript": {
+    "path": ".local/i0107-20261117/review-private/review_controls.py",
+    "sha256": "db872ff9707aecfcf776aa34030761fadd2e93f12b82d198525522e5a26e8fce"
+  },
+  "symbolsConsulted": [
+    {
+      "path": "development/server/src/RackClick.Server/InventoryGroupGrowthCompensation.cs",
+      "symbol": "InventoryStore.CompensateGroupGrowth",
+      "line": 11,
+      "sha256": "e59e2315ca09a7cc5498e073157b45a2a873ca1bf15729ad30636876e14c770c"
+    },
+    {
+      "path": "development/server/src/RackClick.Server/InventoryGroupReductionCompensation.cs",
+      "symbol": "InventoryStore.CompensateGroupReduction",
+      "line": 12,
+      "sha256": "c2ec88f5f0b55a77e05f613b3735a61726ec52921e350722d10d35ba79fe6cec"
+    },
+    {
+      "path": "development/server/src/RackClick.Server/InventoryCompensation.cs",
+      "symbol": "InventoryStore.CompensatePorts",
+      "line": 19,
+      "sha256": "4f8ad51b31e9bc6ac104b3866576df4fe9e9ba5862f09598af3d0b84059335ed"
+    },
+    {
+      "path": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "symbol": "InventoryStore.Execute",
+      "line": 92,
+      "sha256": "302f407acc7857dd97abb7ad7ea15272d88296ba50bee7c6b5fad67502c80d87"
+    },
+    {
+      "path": "development/frontend/src/inventory-compensation.ts",
+      "symbol": "compensationCandidate/groupCandidate",
+      "line": 16,
+      "sha256": "6778e215c3a14fd07cf31b69bbd0067f6e48beb7b4fb75d45e611793cd49f54a"
+    },
+    {
+      "path": "development/frontend/src/InventoryPanel.jsx",
+      "symbol": "undoPorts",
+      "line": 92,
+      "sha256": "9c0caa168ab1c1afa8c19892732183bf1e6da15921e92becff95383e8bddf9dd"
+    },
+    {
+      "path": "development/frontend/src/InventoryGroupCompensationScope.jsx",
+      "symbol": "InventoryGroupCompensationScope",
+      "line": 4,
+      "sha256": "9d0e5d3618de39ed73e9ad3dcc482762128f8ff6911370cfa6f274a9b2644dfd"
+    },
+    {
+      "path": "development/frontend/src/OperationDialog.jsx",
+      "symbol": "queryPending/requireWrite/submit/cancelPending",
+      "line": 47,
+      "sha256": "da47cf13c2c18494ebd9d087fe730ddd06f5944866e93069f9475e7dd69f42af"
+    },
+    {
+      "path": "tools/windows/qa_guide.py",
+      "symbol": "selected_candidate",
+      "line": 14,
+      "sha256": "19a6e0ad7f913a01bf7e78920d0631bd14d0313f1c3f9fe392716d187977a512"
+    }
+  ],
+  "referenceReading": [
+    {
+      "tree": "root",
+      "path": "AGENTS.md",
+      "scope": "full instructions"
+    },
+    {
+      "tree": "root",
+      "path": "docs/BRIEFING-MAESTRO.md",
+      "scope": "focal reading; authority, RC9 parity, commit honesty and adoption"
+    },
+    {
+      "tree": "worktree",
+      "path": "AGENTS.md",
+      "scope": "full instructions"
+    },
+    {
+      "tree": "worktree",
+      "path": "docs/CONTINUIDAD-CODEX.md",
+      "scope": "first 75 lines/focal excerpt; prior evidence remains attributed"
+    },
+    {
+      "tree": "worktree",
+      "path": "docs/INICIO-IMPLEMENTACION-S1.md",
+      "scope": "first 75 lines/focal excerpt; prior evidence remains attributed"
+    },
+    {
+      "tree": "worktree",
+      "path": "docs/S1-FUNDAMENTO.md",
+      "scope": "first 75 lines/focal excerpt; prior evidence remains attributed"
+    },
+    {
+      "tree": "worktree",
+      "path": "docs/CONTRATO-SERVIDOR-v0.1.md",
+      "scope": "first 75 lines/focal excerpt; prior evidence remains attributed"
+    },
+    {
+      "tree": "worktree",
+      "path": "docs/MAPA-RC9-R3.md",
+      "scope": "first 75 lines/focal excerpt; prior evidence remains attributed"
+    },
+    {
+      "tree": "worktree",
+      "path": "docs/ACEPTACION.md",
+      "scope": "first 75 lines/focal excerpt; prior evidence remains attributed"
+    },
+    {
+      "tree": "worktree",
+      "path": "docs/EQUIPO-Y-SKILLS.md",
+      "scope": "first 75 lines/focal excerpt; prior evidence remains attributed"
+    },
+    {
+      "tree": "worktree",
+      "path": "development/server/README.md",
+      "scope": "first 75 lines/focal excerpt; prior evidence remains attributed"
+    }
+  ],
+  "graphIndexCoverage": {
+    "project": "rackclick-desarrollo",
+    "paths": 6,
+    "hasMore": false,
+    "signal": "best_effort metadata_match; separate indexed copy, not authority for worktree bytes",
+    "sourceAuthority": "Direct worktree reads and SHA256 in this review"
+  },
+  "ownCheckerInitialRun": {
+    "artifact": "VERIFICACION-INICIAL.json",
+    "sha256": "2737815daf5a6615afdf7f9c69e3c104c31635e59262e47ab5c307e02bbe483f",
+    "passed": 3,
+    "failed": 3,
+    "causes": [
+      "C1 expected ASCII aceptacion_objetivo in prose; plan actually preserves accented aceptación_objetivo. Ledger literal is unchanged.",
+      "C2 incorrectly applied FUENTES49 worktree pins to root, despite distinct per-tree source snapshots.",
+      "C3 incorrectly required root operator sources to equal candidate/worktree sources. Root is separately snapshot-pinned."
+    ],
+    "correction": "Checker scope corrected; no product, evidence input or criteria changed.",
+    "initialPrivateScriptSha256": "988110e759a998ae89f0c7e75174412050de8012281804bdc880d05986bd5258"
+  },
+  "notExecuted": [
+    "PostgreSQL/API",
+    "Node",
+    "Edge/browser",
+    "MFA",
+    "TLS/SCM/certificate-store access",
+    "VM/D",
+    "build",
+    "installation/New/Restore",
+    "live account or permission check",
+    "manual QA/acceptance",
+    "commits/push"
+  ],
+  "limitations": [
+    "Documentary review plus own SHA256/definition/source controls; previous runtime results remain attributed.",
+    "No universal RC9 parity or security audit; no current installed-availability or host-health assertion.",
+    "Historical C2 recovery/context runs retain their earlier artifact and are not rebranded current-DLL tests.",
+    "QA availability measured at guide generation is a snapshot; no continuous or whole-tree atomic guarantee.",
+    "E05 manual QA, installation/distribution, final acceptance/adoption retain their own closure requirements."
+  ],
+  "findings": [
+    {
+      "id": "R51-O1",
+      "severity": "media",
+      "blockingForI01TechnicalClosure": false,
+      "description": "46 retains harness exit1/child failed and both root-restored flags false; one additional root has unmeasured cause. Current certificate state not read."
+    },
+    {
+      "id": "R51-O2",
+      "severity": "baja",
+      "blockingForI01TechnicalClosure": false,
+      "description": "47 retains scanner exit10 and 297 classified matches (286 catalog IDs, 1 comparison, 10 dynamic CSRF), not scanner0."
+    },
+    {
+      "id": "R51-L1",
+      "severity": "informativa",
+      "blockingForI01TechnicalClosure": false,
+      "description": "Manual acceptance remains pending. Technical checkpoint/result counts do not count Wascar adoptions."
+    }
+  ],
+  "newBlockingFindings": [],
+  "creditChangedByReviewer": false,
+  "globalProductPercentage": null
+}

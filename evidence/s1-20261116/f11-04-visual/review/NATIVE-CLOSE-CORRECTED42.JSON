@@ -1,0 +1,24 @@
+{
+  "scope": "Actual completeMfa/cancelMfa/forget callbacks and extracted native onClose closure; React/ref/setter seams. No browser, database, build or suite.",
+  "sourceSha256": "03cc5136f3a47a81c3683135ef6881ff065b911db0869e29a77cdee3e70892f7",
+  "label": "corrected42",
+  "checks": [
+    {
+      "name": "native close cancels the current challenge and clears the actual waiting view",
+      "result": "PASS"
+    },
+    {
+      "name": "actual completion followed by late close preserves the newly adopted session",
+      "result": "PASS"
+    },
+    {
+      "name": "old native close cannot affect a different object with the same generation",
+      "result": "PASS"
+    },
+    {
+      "name": "explicit cancel followed by duplicate native close has no second side effect",
+      "result": "PASS"
+    }
+  ],
+  "result": "PASS"
+}

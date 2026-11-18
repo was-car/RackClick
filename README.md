@@ -24,19 +24,25 @@ Edition20 adds the new administration panel; its clean native installation trial
 
 ## Try the sources
 
+> Current main sources are schema 49. The older source-demo guide below describes the reviewed48 workflow; its launcher does not yet accept49. For a ready-to-try installation use Online20 above. Developer checks for49 are in the [verification guide](docs/I02-04-VERIFICACION-REPRODUCIBLE.md).
+
 Follow the **[Windows source-demo guide](docs/GETTING-STARTED.en.md)**. It covers prerequisites, cloning, official pinned tools, building, checking, login and stopping the demo.
 
 The example contains **10 synthetic customers, 68 racks, 311 devices, 5,408 ports and 623 connections**. It contains inventory only, without accounts, sessions or MFA factors. Each start creates a separate local PostgreSQL lab and random credentials. The demo uses HTTP on loopback and explicitly disables MFA; it is not the Windows service installer or a network deployment.
 
 The optional **[trilingual Demo50](docs/DEMO50.en.md)** contains **17 English, 17 German and 16 Spanish fictitious company names**, with 180 racks, 1,563 devices, 20,665 ports and 2,207 connections. [Browse its HTML viewer](development/examples/demo50-trilingual03/DATOS-DEMO50/VER-50-CLIENTES.html) from your downloaded clone. Its source inventory remains schema43 and covers 868 historical profile/revision pairs; the current catalogue contains 884 revisions. The reviewed loader targets an empty schema48 server and does not import authentication data. The ten-customer source demo remains separate.
 
-## Development status · 12 November 2026
+## Development status · 18 November 2026
 
-The current source schema is **48**. The Windows test installation in A contains all **50 synthetic customers**, verified after a real reboot with automatic service startup, normal HTTPS validation and a checked backup. A was installed with edition17 followed by a reviewed, bounded completion of missing tasks/receipts. Edition18 fixes that installer issue; a complete cold New18 run remains unexecuted. The first automatic postboot HTTPS check failed; the later official manual verifier passed. **Restore48 remains disabled** and final production acceptance is pending.
+Development sources now use **schema 49**. The downloadable **Windows Online20 installer remains schema 48**; this source update does not replace its assets or update an installed server.
 
-MFA recovery codes, local emergency/loss recovery, rotation, backup cataloguing and version retention now have implemented, independently reviewed internal components and bounded laboratory tests. Their individual limits remain in the numbered plan; this does not certify every recovery or maintenance scenario for production.
+Step 55 implements the backend for Undo/Redo across the complete **33-command / 8-variant** contract: server-owned evidence, current permissions, preview/acknowledgement/consent, transactional application, replay, cancellation and reload eligibility. PostgreSQL17.11 regression:966/966; a separate source-tree integration check:155/155; large group boundaries:7/7. These suites overlap. Real database backup/restore and independent review are recorded in the [step 55 report](docs/PASO-055-IMPLEMENTACION-REHACER.md).
 
-Offline parity, recovery, performance and final QA continue under the [master roadmap](docs/HOJA-DE-RUTA-MAESTRA.md). SNMP/LLDP discovery and real identity federation remain future scope. This is a private development source snapshot, not an accepted production release.
+**GUI/manual integration is step 56 and remains unfinished.** Schema 49 has not been promoted to a new Windows installer or accepted for production. Existing installations and the50-customer inventory examples are preserved. The [numbered plan](docs/PLAN-PENDIENTES-NUMERADO.md) remains authoritative; its remaining-work closure index is34.87/100, not a global product percentage.
+
+The legacy source-demo launchers and standalone Demo50 loader remain pinned to their reviewed schemas, including48. They reject49; do not bypass those guards. Use Online20 for the ready-to-try inventory demo, or follow the [schema 49 verification guide](docs/I02-04-VERIFICACION-REPRODUCIBLE.md) for an isolated developer laboratory.
+
+Offline parity, recovery, performance and final QA continue under the [master roadmap](docs/HOJA-DE-RUTA-MAESTRA.md). SNMP/LLDP discovery and real identity federation remain future scope. This is a development source snapshot, not an accepted production release.
 
 ## Technology and repository
 

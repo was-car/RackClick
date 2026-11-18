@@ -8,8 +8,8 @@ import {IRIcon} from '../generated/rc9.jsx';
 const {useEffect,useState,useRef}=React;
 export function useCatalogFavorites({api,actorId,customerId,userName,lang}){
  const [data,setData]=useState(null),[pending,setPending]=useState(null),[ready,setReady]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(null),[notice,setNotice]=useState('');
- const context=actorId+':'+customerId,scope=useRef({context,generation:0}),mounted=useRef(false),inFlight=useRef(null);
- if(scope.current.context!==context)scope.current={context,generation:scope.current.generation+1};
+ const context=actorId+':'+customerId,scope=useRef({api,context,generation:0}),mounted=useRef(false),inFlight=useRef(null);
+ if(scope.current.api!==api||scope.current.context!==context)scope.current={api,context,generation:scope.current.generation+1};
  const generation=scope.current.generation;
  const sameScope=()=>mounted.current&&scope.current.context===context&&scope.current.generation===generation;
  const current=()=>sameScope()&&api.actorId===actorId;
@@ -19,17 +19,17 @@ export function useCatalogFavorites({api,actorId,customerId,userName,lang}){
   return()=>{active=false;mounted.current=false;controller.abort()};
  },[api,actorId,customerId]);
  async function task(action,reauthenticate=false){if(inFlight.current||!sameScope()||(!reauthenticate&&api.actorId!==actorId))return;const job={context,generation};inFlight.current=job;setBusy(true);setError(null);setNotice('');try{await action()}catch(e){if(sameScope())setError(e)}finally{if(inFlight.current===job){inFlight.current=null;if(sameScope())setBusy(false)}}}
- async function finish(d,committed){
+ async function finish(d,committed){if(!current())return;
   if(current())setNotice(committed?'saved':'cancelled');
   // The receipt is authoritative for the request; only a fresh GET supplies the complete set.
   try{await read()}catch{throw new ApiError(0,'favorites_refresh_failed')}
-  await favoriteJournal('remove',actorId,d);if(current())setPending(null);
+  if(!current())return;await favoriteJournal('remove',actorId,d);if(current())setPending(null);
  }
  async function toggle(presetKey){await task(async()=>{
   if(!ready||pending||!data||data.ownerId!==actorId||data.customerId!==customerId)throw new ApiError(409,'favorites_not_ready');
-  const d=prepareFavorite(actorId,data,presetKey,!data.presetKeys.includes(presetKey));await favoriteJournal('write',actorId,d);if(current())setPending(d);
+  const d=prepareFavorite(actorId,data,presetKey,!data.presetKeys.includes(presetKey));await favoriteJournal('write',actorId,d);if(!current())return;if(current())setPending(d);
   try{await setCatalogFavorite(api,customerId,d)}catch(e){
-   if(e.status===412&&!e.uncertain){await favoriteJournal('remove',actorId,d);if(current())setPending(null);await read();if(current())setNotice('conflict');return}throw e;
+   if(current()&&e.status===412&&!e.uncertain){await favoriteJournal('remove',actorId,d);if(current())setPending(null);await read();if(current())setNotice('conflict');return}throw e;
   }
   await finish(d,true);
  })}
@@ -40,7 +40,7 @@ export function useCatalogFavorites({api,actorId,customerId,userName,lang}){
   if(result.state==='notRecorded'){if(current())setNotice('notRecorded');return}
   await finish(d,result.state==='committed');
  })}
- async function authenticate(password){await task(async()=>{const identity=await api.login(userName,password);if(identity.user.id!==actorId){try{await api.logout()}catch{}api.csrf='';api.actorId='';throw new ApiError(409,'actor_changed')}if(current()){setError(null);const d=await favoriteJournal('read',actorId);setPending(d);await read();if(current())setReady(true)}},true)}
+ async function authenticate(password){await task(async()=>{const identity=await api.login(userName,password);if(!sameScope())return;if(identity.user.id!==actorId){const logoutActor=api.actorId,logoutCsrf=api.csrf;try{await api.logout()}catch{}if(!sameScope()||!(api.actorId===logoutActor&&api.csrf===logoutCsrf||!api.actorId&&!api.csrf))return;api.csrf='';api.actorId='';throw new ApiError(409,'actor_changed')}if(current()){setError(null);const d=await favoriteJournal('read',actorId);if(!current())return;setPending(d);await read();if(current())setReady(true)}},true)}
  return {data:api.actorId===actorId&&data?.ownerId===actorId&&data.customerId===customerId?data:null,pending,ready:ready&&api.actorId===actorId,busy,error,notice,toggle,recover,authenticate,reload:()=>task(async()=>{const d=await favoriteJournal('read',actorId);if(current())setPending(d);await read();if(current())setReady(true)}),lang};
 }
 export function InventoryCatalogFavorites({state,selected,onlyFavorites,onOnlyFavorites,disabled,lang}){

@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "utc": "2026-11-17T11:14:17.494072+00:00",
+  "reviewer": "i0106_qa_review",
+  "independentFromImplementer": true,
+  "criterionId": "I-01.06",
+  "criterion": "Añadir guiones por botón/campo, habilitados sólo en candidata seleccionada real; conservar resultados.",
+  "criterionMet": true,
+  "disposition": "favorable_after_author_correction",
+  "sourceSha256": "19a6e0ad7f913a01bf7e78920d0631bd14d0313f1c3f9fe392716d187977a512",
+  "head": "25c6226e0c82696e496e483e506035cd7cade4fa",
+  "environment": {
+    "os": "Windows",
+    "release": "11",
+    "python": "3.12.3",
+    "executable": "C:\\Python312\\python.exe"
+  },
+  "sourceHashes": {
+    "tools/windows/qa_guide.py": "19a6e0ad7f913a01bf7e78920d0631bd14d0313f1c3f9fe392716d187977a512",
+    "tools/tests/test_qa_group_guide.py": "c1d64403183aa548c14cc801438fde0f6cedc5b08ecfa3165a082c22e4bdf7e9",
+    "tools/tests/test_qa_guide.py": "b005f32de8417e54b24dd4883e0b0f9766fe7f736bde4624bd44671261f73c26",
+    "docs/QA-CASOS-WASCAR.json": "419ac64f3c3e3ee2a7b49c65e8b46ccdfe491c5932e84fb04e7f5d291add52f7",
+    "docs/GUION-QA-I01-GRUPOS-CANDIDATA.md": "76d0148fe64b6f555bee10bc9448efa181130c73fc829961c9974909b85fa6ad"
+  },
+  "findings": [
+    {
+      "id": "R-01",
+      "severity": "medium",
+      "status": "resolved_verified",
+      "initialSourceSha256": "e066e4ad99cf47506e25f4eafbe1310552b99238018dcecb52a448eb71cf52aa",
+      "finalSourceSha256": "19a6e0ad7f913a01bf7e78920d0631bd14d0313f1c3f9fe392716d187977a512",
+      "reproduction": "CONTROLES-ANTES.json",
+      "verification": "CONTROLES-FINAL.json",
+      "cause": "Manifest content parsed from one read and hash computed from a later read",
+      "authorFix": "Parse and SHA256 use the same manifest_bytes buffer"
+    }
+  ],
+  "testsExecuted": [
+    {
+      "name": "Initial existing/new suite",
+      "tests": 52,
+      "passed": 52,
+      "failed": 0,
+      "skipped": 0,
+      "log": "private/python-suite.log"
+    },
+    {
+      "name": "Independent controls before fix",
+      "tests": 4,
+      "passed": 3,
+      "failed": 1,
+      "skipped": 0,
+      "reproductions": 2,
+      "log": "CONTROLES-ANTES.log"
+    },
+    {
+      "name": "Final existing/new suite",
+      "tests": 53,
+      "passed": 53,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "command": "C:/Python312/python.exe -X utf8 -B -m unittest tools.tests.test_qa_group_guide tools.tests.test_qa_guide -v",
+      "log": "PYTHON-SUITE-FINAL.log"
+    },
+    {
+      "name": "Final independent controls",
+      "tests": 4,
+      "passed": 4,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "command": "C:/Python312/python.exe -X utf8 -B evidence/s1-20261117/i01-06-guiones/review/test_independent_i0106.py FINAL",
+      "log": "CONTROLES-FINAL.log"
+    }
+  ],
+  "ownFixture": {
+    "actualApplicationCopied": true,
+    "manifestSha256": "3ef5e4e923395fe0533bd0e40430ed78516984e453fdd3905e829988ad4b2e37",
+    "payloadsIndependentlyHashed": 76,
+    "serverFiles": 58,
+    "frontendFiles": 18,
+    "syntheticRolesAndSelection": true,
+    "serverStarted": false,
+    "databaseStarted": false,
+    "liveAccountsProvisioned": false
+  },
+  "preservation": {
+    "caseIdsUnchanged": true,
+    "otherCases": 180,
+    "otherMetadataUnchanged": true,
+    "storageScriptByteIdentical": true,
+    "oldTestSuiteByteIdentical": true,
+    "personalResultsRead": false
+  },
+  "historicalEvidenceReadOnly": [
+    "Author Edge8 checks",
+    "Step49 API20/Node54/Edge1 scenario4 checks",
+    "Author mutations"
+  ],
+  "notExecuted": [
+    "Edge/browser",
+    "PostgreSQL/API",
+    "Node/product tests",
+    "MFA/TLS/SCM",
+    "New/Restore/install",
+    "VM/D",
+    "live QA account/host/permissions checks"
+  ],
+  "limitations": [
+    "Documentary snapshot at generation time; no whole-tree atomic lock or continuous validation",
+    "No proof of live server/database/accounts/permissions or installed candidate",
+    "Browser note preservation dynamically exercised only by the author; reviewer verifies unchanged storage script and metadata",
+    "Real QA selections/notes were not read or changed by this reviewer"
+  ],
+  "ledgerChanged": false,
+  "productChangedByReviewer": false,
+  "commitsOrPush": false,
+  "reviewEvidenceHashes": {
+    "CONSULTADOS.json": "b92cc252f0968340bb25063dd3eadb99b43b10330917b379d8124ea99f610eda",
+    "CONTROLES-ANTES.json": "5399adfa11db656a8fe609091c219e26cf010184b1d4714b19d4d799e69d8379",
+    "CONTROLES-ANTES.log": "730e418094be3def891cb5bfe975d8f936a574e0cd85faaa3d1266c0f3cfaf9f",
+    "CONTROLES-FINAL.json": "e9b5c3a24730fdba345d5ccbcc7b11bab35f035ec16bda415999618e1b1a116b",
+    "CONTROLES-FINAL.log": "ce6b65ccd167102f965a33c30455b7fcff0d41ab321bc26026ee841ece8d378d",
+    "DICTAMEN.md": "3781b3a608174e6760eaa63840488ba4044df712ec0426352fec12ba90296d39",
+    "GENERADOS.json": "3bc07541332b7c34fb7e305f211709c9d97f31a7dd576339fb3ac5b94b276056",
+    "PYTHON-SUITE-FINAL.log": "1a94bbe292b3641bb60868e113f78f67903745734aa8deabe772a8031d2eed17",
+    "test_independent_i0106.py": "1f23775b78e28c150c73c5f9e34673e5c61591d157071baf4799bb118f767263"
+  }
+}

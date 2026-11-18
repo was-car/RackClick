@@ -1,0 +1,198 @@
+{
+  "root": "C:\\RackClick_SVR\\.local\\github-installable-20261112\\worktree",
+  "files": [
+    {
+      "path": "development/server/src/RackClick.Server/InventoryCompensationEffects.cs",
+      "sha256": "e6e9e8d527529046d4fd28ca4803250a5e949a92bc5609f6ed94f948c17a8401",
+      "symbols": [
+        "CompensationEffectKind",
+        "CompensationEffectProfile.RequiredCapability",
+        "InventoryCompensationEffects.Get"
+      ]
+    },
+    {
+      "path": "development/server/src/RackClick.Server/CompensationEvidenceTransport.cs",
+      "sha256": "d336e63bba83302fbfea16a112514570cd10ec32fddcf8a9a801a6a7f35325d1",
+      "symbols": [
+        "CompensationEvidenceContext",
+        "CompensationEvidencePart",
+        "CompensationEvidenceManifest",
+        "CompensationEvidenceTransport.ValidateContext",
+        "WriteAsync",
+        "VerifyAsync",
+        "Decode",
+        "BeginRoot",
+        "AppendPart",
+        "EndRoot"
+      ]
+    },
+    {
+      "path": "development/server/src/RackClick.Server/CompensationEvidenceStore.cs",
+      "sha256": "0fa595aa5a999dfd040a5276cd712fcd729762473467a23778cc94e74d6d9275",
+      "symbols": [
+        "CompensationEvidenceStore.WriteAsync",
+        "VerifyAsync",
+        "ReadParts",
+        "RequireTransaction"
+      ]
+    },
+    {
+      "path": "development/server/database/components/compensation-evidence-v2.sql",
+      "sha256": "96ddf78da52e9ad23cacc69f93952ba8580834cd4a5947611211d927dc9f2793",
+      "symbols": [
+        "inventory_compensation_evidence_manifest",
+        "inventory_compensation_evidence_part",
+        "inventory_compensation_evidence_check_complete",
+        "deferred FK/CHECK/constraint triggers"
+      ]
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/InventoryCompensationEffectsTests.cs",
+      "sha256": "27796c6a36cd5ce37977e7140d16abf6d9fa0cc6a6a81758401de3247dfa34bd",
+      "symbols": [
+        "ExpectedProfiles",
+        "ContractCommandsRequireExactNameAndBothEffectCapabilities",
+        "UnknownEffectKindDoesNotDefaultToAnEditCapability",
+        "ChangingARecordCopyCannotReplaceTheCatalogEffectOrItsCapabilities"
+      ]
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/CompensationEvidenceTransportTests.cs",
+      "sha256": "a087e5f92674383a551c9820fa42dda2c6d2bc14ce2311467d2f1c7f398fb3f4",
+      "symbols": [
+        "all tests read as source; no author run credited to reviewer"
+      ]
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/CompensationEvidenceStoreTests.cs",
+      "sha256": "e68084b04f53b9aa5b8e65c65b5977a23d7a9407420c3bf21657629e3932a3cd",
+      "symbols": [
+        "all tests read as source; no author run credited to reviewer"
+      ]
+    },
+    {
+      "path": "development/server/tests/pg_support.py",
+      "sha256": "fa5da11b657660f5335b6b5aef17387f8d0ceca5a1b0b095d2b4a09c8cdb1de5",
+      "symbols": [
+        "Lab",
+        "Database",
+        "protect_directory",
+        "toolchain"
+      ]
+    },
+    {
+      "path": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "sha256": "302f407acc7857dd97abb7ad7ea15272d88296ba50bee7c6b5fad67502c80d87",
+      "symbols": [
+        "Execute",
+        "Apply",
+        "Operation",
+        "RequireRead",
+        "Revision"
+      ]
+    },
+    {
+      "path": "development/server/src/RackClick.Server/PostgresStore.cs",
+      "sha256": "238d09e683f3aec99213a3cd4639a48b84f05513670f651d07a7c3abac970d7a",
+      "symbols": [
+        "Can",
+        "RequireCurrentSession",
+        "Session",
+        "Login",
+        "Logout"
+      ]
+    },
+    {
+      "path": "development/server/src/RackClick.Server/Program.cs",
+      "sha256": "4942bf5457ceedefff82b25adceb2bdf628a6f0bbb4d2cd637724a4273c35aeb",
+      "symbols": [
+        "inventory route registration",
+        "auth route registration"
+      ]
+    },
+    {
+      "path": "development/server/src/RackClick.Server/SchemaMigrations.cs",
+      "sha256": "0edfc6137243d4983cae6ace490700537d3d49d7caaed1ebfef9520752b4b634",
+      "symbols": [
+        "Files",
+        "LatestVersion",
+        "Apply"
+      ]
+    },
+    {
+      "path": "development/server/src/RackClick.Server/RackClick.Server.csproj",
+      "sha256": "1b0a9d412c9da4a166183820f735aa3695d1022ea6f1132673a44bfd141b735d",
+      "symbols": [
+        "Npgsql10.0.3",
+        "Content database/*.sql"
+      ]
+    },
+    {
+      "path": "docs/CONTRATO-REHACER-COLABORATIVO-I02.md",
+      "sha256": "0af834469688fdf2b61ad42c25468efc9b7e4ba5cd2cc21b7803b59c8016795b",
+      "symbols": [
+        "catalog33",
+        "effect capabilities",
+        "causal Redo",
+        "commit"
+      ]
+    },
+    {
+      "path": "docs/CONTRATO-EVIDENCIA-Y-CONSENTIMIENTO-GRUPOS-I02.md",
+      "sha256": "b8efd17cbe02d2f055afc8ced91459de867a3a6168be092336b29b66b8d3f0ce",
+      "symbols": [
+        "section format and bounds",
+        "context",
+        "reserved consent",
+        "transaction"
+      ]
+    },
+    {
+      "path": "docs/CONTRATO-GUARDAS-INVERSAS-I02.md",
+      "sha256": "23b99c138e5c4bb39704d30295dbe4e383978214c8e21968db3b9dfa40595205",
+      "symbols": [
+        "G01..G12",
+        "effect capability",
+        "lock order",
+        "section transport/component design"
+      ]
+    },
+    {
+      "path": "docs/PLAN-I0204-IMPLEMENTACION.md",
+      "sha256": "7cb090be6be772b1b9531a1478af4799b80fc8a49974c60d5b6bf12e3aeecb09",
+      "symbols": [
+        "first batch scope",
+        "mandatory continuation",
+        "no partial credit"
+      ]
+    },
+    {
+      "path": "docs/CATALOGO-COMPENSACIONES-I02.json",
+      "sha256": "f7fc6e68f401aaa04cf13a6fad7558274050b56990001e6ed68c1b213daaf793",
+      "symbols": [
+        "33command catalogue"
+      ]
+    },
+    {
+      "path": "docs/MATRIZ-GUARDAS-INVERSAS-I02.json",
+      "sha256": "552397a4f7c1e27dcff66741f2d1630d68ed316fbf7b228f66785d08cdc407ea",
+      "symbols": [
+        "33commands/8variants",
+        "effect profiles"
+      ]
+    },
+    {
+      "path": "docs/PERFIL-EVIDENCIA-GRUPOS-V2-I02.json",
+      "sha256": "e88674535a72e5305757e2eecc3c78657c1841f11910f2afeaa94365975436f8",
+      "symbols": [
+        "section/row/schema design"
+      ]
+    }
+  ],
+  "additionalInstructions": [
+    "C:\\RackClick_SVR\\AGENTS.md",
+    "C:\\RackClick_SVR\\docs\\BRIEFING-MAESTRO.md",
+    "C:\\RackClick_SVR\\.codex\\agents\\security.toml"
+  ],
+  "productFilesEditedByReviewer": []
+}

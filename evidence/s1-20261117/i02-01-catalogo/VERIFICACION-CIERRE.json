@@ -1,0 +1,156 @@
+{
+  "step": 52,
+  "checkpoint": "I-02.01",
+  "status": "done",
+  "definitionOnly": true,
+  "implementationClaimed": false,
+  "newRedoAvailable": false,
+  "scopeReductionApproved": false,
+  "creditAdded": "5/12",
+  "closureBefore": "2789/84",
+  "closureAfter": "706/21",
+  "unsimplifiedClosureAfter": "2824/84",
+  "roundedClosure": 33.62,
+  "globalProductPercentage": null,
+  "done": 75,
+  "pending": 205,
+  "inProgress": 0,
+  "weightedTasksTechnicallyComplete": 12,
+  "milestones": {
+    "definicion": "done",
+    "implementacion_completa": "pending",
+    "pruebas_mismo_alcance": "pending",
+    "revision_distinta": "pending",
+    "integracion_candidata_actual": "pending",
+    "aceptacion_objetivo": "pending"
+  },
+  "baseline": "RC-CIERRE-20261112-v4",
+  "frozenStructureSha256": "e7a85f3f5f95421bed4b4aecd190a2190910634be52f2208d3d8f59b101ae9ee",
+  "otherTasksAndCheckpointsUnchanged": true,
+  "reviewSha256": "49b4de0510e74eecbf96b6e79a76b626abdbc23fc729bf52bb4a6f89900d2d7f",
+  "observedCommandCount": 33,
+  "typedVariantCount": 8,
+  "missingCommands": [],
+  "extraCommands": [],
+  "boundedVariantsPreserved": [
+    "V01",
+    "V03",
+    "V04"
+  ],
+  "compensateReceiptInverseSupported": false,
+  "plannedRedoNotDispatched": true,
+  "newProductExecutions": 0,
+  "priorEvidencePreserved": 176,
+  "sourceFilesPreserved": {
+    "root": 644,
+    "worktree": 656
+  },
+  "candidatePayloads": 2021,
+  "operators": 26,
+  "sqlFiles": 48,
+  "preservedCandidate20Archives": 5,
+  "qaCatalogAndBothGuidesAndToolUnchanged": true,
+  "userNotesRead": false,
+  "selectionChanged": false,
+  "productChanged": false,
+  "productBuilt": false,
+  "postgresqlRun": false,
+  "edgeOrNodeRun": false,
+  "vmAccessed": false,
+  "dAccessed": false,
+  "installed": false,
+  "commitsOrPush": false,
+  "published": false,
+  "prior46HarnessExitCode": 1,
+  "priorWholeRootRestoration": false,
+  "prior47ScannerRawFindings": 297,
+  "deliveryFilesScanned": 34,
+  "scannerRawFindings": 0,
+  "scannerUnreviewed": 0,
+  "closingDocumentDeltas": [
+    {
+      "path": "docs/PLAN-I0201-CATALOGO-REHACER.md",
+      "reviewedSha256": "e23728e4504d753fa8b9c07489cd27052687e63138c8f7eefc312aeabdf6e915",
+      "finalSha256": "5ee474154e4e377aa0d9ff8b60962630c79c0ab32c01f9500303a2985e5c4fac",
+      "scope": "Sólo estado/checklist/crédito y enlace a dictamen; semántica/alcance intactos"
+    },
+    {
+      "path": "docs/CONTRATO-REHACER-COLABORATIVO-I02.md",
+      "reviewedSha256": "4ac8020856cd950a82870d4c03403c39e44d5f93406834c7dedf0766438ab9d7",
+      "finalSha256": "0af834469688fdf2b61ad42c25468efc9b7e4ba5cd2cc21b7803b59c8016795b",
+      "scope": "Sólo estado/checklist/crédito y enlace a dictamen; semántica/alcance intactos"
+    },
+    {
+      "path": "docs/PASO-052-CATALOGO-Y-SEMANTICA-REHACER.md",
+      "reviewedSha256": "a50eb6b0b8da7f765db7b166ddaef334223b92163fba336338843e0b20ddcdfa",
+      "finalSha256": "dcf43ea2def9cb937757d907778887087e292741e8229f3205b234171d50157e",
+      "scope": "Sólo estado/checklist/crédito y enlace a dictamen; semántica/alcance intactos"
+    },
+    {
+      "path": "evidence/s1-20261117/i02-01-catalogo/RESULTADOS.md",
+      "reviewedSha256": "5e1364698f95424924a3c0af43563eaea7b80b02ae006ea1a1e587436524e93f",
+      "finalSha256": "938a91b4e2f1b91d778b886e09a8d70348cd0d865a634d4a83d80b939c99d091",
+      "scope": "Sólo estado/checklist/crédito y enlace a dictamen; semántica/alcance intactos"
+    },
+    {
+      "path": "docs/CATALOGO-COMPENSACIONES-I02.json",
+      "reviewedSha256": "4498ab9a34548df284a30f2618d2539ae9f706a04b5480fb958b151fd63dfa10",
+      "finalSha256": "f7fc6e68f401aaa04cf13a6fad7558274050b56990001e6ed68c1b213daaf793",
+      "scope": "Únicamente status de revisión de definición; product flags false y catálogo intactos"
+    }
+  ],
+  "generatorChecks": [
+    {
+      "tree": "worktree",
+      "command": "tools/progress_report.py --check",
+      "exitCode": 0
+    },
+    {
+      "tree": "worktree",
+      "command": "tools/build_master_roadmap.py --check",
+      "exitCode": 0
+    },
+    {
+      "tree": "worktree",
+      "command": "tools/build_remaining_work_plan.py --check",
+      "exitCode": 0
+    },
+    {
+      "tree": "worktree",
+      "command": "tools/windows/qa_guide.py --check",
+      "exitCode": 0
+    },
+    {
+      "tree": "worktree",
+      "command": "tools/windows/qa_guide.py --profile rc9 --check",
+      "exitCode": 0
+    },
+    {
+      "tree": "root",
+      "command": "tools/progress_report.py --check",
+      "exitCode": 0
+    },
+    {
+      "tree": "root",
+      "command": "tools/build_master_roadmap.py --check",
+      "exitCode": 0
+    },
+    {
+      "tree": "root",
+      "command": "tools/build_remaining_work_plan.py --check",
+      "exitCode": 0
+    },
+    {
+      "tree": "root",
+      "command": "tools/windows/qa_guide.py --check",
+      "exitCode": 0
+    },
+    {
+      "tree": "root",
+      "command": "tools/windows/qa_guide.py --profile rc9 --check",
+      "exitCode": 0
+    }
+  ],
+  "nextStep": 53,
+  "nextCheckpoint": "I-02.02"
+}

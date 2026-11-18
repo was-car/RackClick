@@ -1,0 +1,45 @@
+{
+  "kind": "LaboratoryProviderContract",
+  "production": {
+    "composition": "MfaWindowsHostComposition",
+    "enabled": "Explicit MfaKeyStore:Enabled; no setting or installation modified here",
+    "keyCustody": "Confirmed D2; external mfa-keys, DPAPI under approved trust/service access; no keys included",
+    "sameBinaryDifferentConfiguration": true
+  },
+  "requiredFutureChecks": [
+    "F12.02 full HTTP security matrix",
+    "F12.03 real provider HTTPS/Secure/browser",
+    "F12.04 hostile data/authz/runtime review",
+    "F12.05 final independent review and QA disposition"
+  ],
+  "synthetic": {
+    "previousTests": "Five Facts/24 blocks and1395Node of F11.05 are reused by exact application hashes; no HTTP/HTTPS F12 security closure inferred.",
+    "productionArtifactContainsTestHost": false,
+    "qualityRelativeReference": "development/server/tests/RackClick.Quality.Tests/bin/Release/net10.0/RackClick.Quality.Tests.dll",
+    "qualitySha256": "7744039925458b2dd10ea8442d43e387c8f9fa4e0e12e6bd6a49754c1f2673a8",
+    "registration": "IMfaKeyProvider via test DI",
+    "scope": "WebApplicationFactory ConfigureTestServices only; MfaKeyStore__Enabled=false in that laboratory host",
+    "sources": [
+      {
+        "path": "development/server/src/RackClick.Server/Program.cs",
+        "sha256": "4942bf5457ceedefff82b25adceb2bdf628a6f0bbb4d2cd637724a4273c35aeb"
+      },
+      {
+        "path": "development/server/src/RackClick.Server/MfaWindowsHostComposition.cs",
+        "sha256": "48d6066eecfff80849c6012ea8d70af84cd463b155783abddbaa61d746e79f41"
+      },
+      {
+        "path": "development/server/src/RackClick.Server/WindowsMfaKeyProvider.cs",
+        "sha256": "c634dd5e8e0272e8abe68842a60ae723bc87c532538fae9a775a10df7a83b3c9"
+      },
+      {
+        "path": "development/server/tests/RackClick.Quality.Tests/MfaBrowserGuiTests.cs",
+        "sha256": "bda641e775eb1a8d40a022d521211b3f75809b73b9966881ba316f1d4e26ad57"
+      },
+      {
+        "path": "development/server/tests/RackClick.Quality.Tests/MfaRecoveryHttpTests.cs",
+        "sha256": "5b25ae8413f85e9548b7e7713a6b480934ba0dd6b38fec0480362ad46c74fdfa"
+      }
+    ]
+  }
+}

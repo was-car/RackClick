@@ -1,0 +1,105 @@
+{
+  "date": "2026-11-16",
+  "productEditedByReviewer": false,
+  "fullSuiteBuildBrowserDbExecutedByReviewer": false,
+  "readerPreparationIncidents": [
+    "Initial archive reader used root instead of worktree for the preserved ZIP paths; corrected reader only.",
+    "Initial browser-manifest reader resolved repository GUIA-QA under root instead of worktree; corrected reader only."
+  ],
+  "sourceTrees": {
+    "worktree": {
+      "beforeFiles": 678,
+      "changed": [
+        "development/frontend/src/OperationDialog.jsx"
+      ],
+      "operationSha256": "da47cf13c2c18494ebd9d087fe730ddd06f5944866e93069f9475e7dd69f42af",
+      "newRaceTestSha256": "25b4f69cc80e681896847c93d5e1ced23530d2aa3fad74681692df7bfe4f705c"
+    },
+    "root": {
+      "beforeFiles": 664,
+      "changed": [
+        "development/frontend/src/OperationDialog.jsx"
+      ],
+      "operationSha256": "da47cf13c2c18494ebd9d087fe730ddd06f5944866e93069f9475e7dd69f42af",
+      "newRaceTestSha256": "25b4f69cc80e681896847c93d5e1ced23530d2aa3fad74681692df7bfe4f705c"
+    }
+  },
+  "sealedEvidenceFilesUnchanged": 97,
+  "currentSourcesMatchedIntegrity": 79,
+  "candidate20ArchivesUnchanged": 5,
+  "candidate20Frontend": [
+    {
+      "archive": ".local/admin-data-package20/build01/RackClick-Bundle-48-20.zip",
+      "member": "application/frontend/app.js",
+      "sha256": "03537b7f59e0d71ef83f45401a95377578f716ce26030ab9ff6086570c017ef4"
+    },
+    {
+      "archive": ".local/admin-data-package20/build01/RackClick-Core20.zip",
+      "member": "application/frontend/app.js",
+      "sha256": "03537b7f59e0d71ef83f45401a95377578f716ce26030ab9ff6086570c017ef4"
+    }
+  ],
+  "qa181to186Planned": true,
+  "thirteenLocaleEntriesPlanned": true,
+  "rootAndWorktreeQaCatalogAndGuideMatchOwnBefore": true,
+  "finalBrowserManifestSha256": "628a0d39387eed389ae873e7d6e8789f36e833f30016431cacef195cd35a3320",
+  "finalBrowserInputFilesMatched": 331,
+  "finalBrowserFrontendSha256": "f46d3b692a6c04a73753425ae29bf809090456992792bc39a2f0478d9181dff7",
+  "trx": {
+    "login": {
+      "case": "RackClick.Quality.Tests.MfaBrowserGuiTests.BrowserEnrollsThenRequiresSecondFactorOnTheNextLogin",
+      "sha256": "fe036b2a1d195b4d7aa6d2c7667793bf57c67930f4078bd788e120ca5c85acea",
+      "passed": 1
+    },
+    "reauth": {
+      "case": "RackClick.Quality.Tests.MfaBrowserGuiTests.BrowserReauthenticatesOriginalUserThroughMfaBeforeResumingOperations",
+      "sha256": "b1ec84aadcb641516c460025e3f651e26b5be8eaa47f15bb1700b4e7ed18e7b0",
+      "passed": 1
+    },
+    "context": {
+      "case": "RackClick.Quality.Tests.MfaBrowserGuiTests.BrowserRecoversOriginalIntentAcrossReloadAndIndependentSessions",
+      "sha256": "1d52d6d447fd5d87cfede13125de33181b166a24d8ee563e1d0de51a322fbdbc",
+      "passed": 1
+    },
+    "locales": {
+      "case": "RackClick.Quality.Tests.MfaBrowserGuiTests.BrowserPreservesRc9AuthenticationAppearanceAndThreeLanguages",
+      "sha256": "a5ab595728da466cb1c006d4b863ddbae4b7660e36cab2357cdca277e2cc0054",
+      "passed": 1
+    },
+    "recovery": {
+      "case": "RackClick.Quality.Tests.MfaRecoveryHttpTests.BrowserCanGenerateCodesAndRecoverOnlyThroughNewAuthenticatorEnrollment",
+      "sha256": "772e21e899a793e01e5c7761d9d5d12cfe97342c6c6cb8f6f75d6dd14bb7b03b",
+      "passed": 1
+    }
+  },
+  "browserReports": [
+    {
+      "file": "context/browser/browser-auth-recovery-context-result.json",
+      "checks": 5
+    },
+    {
+      "file": "locales/browser/browser-authentication-locales-result.json",
+      "checks": 6
+    },
+    {
+      "file": "login/browser/browser-mfa-result.json",
+      "checks": 6
+    },
+    {
+      "file": "reauth/browser/browser-mfa-reauthentication-result.json",
+      "checks": 3
+    },
+    {
+      "file": "recovery/browser/browser-mfa-recovery-result.json",
+      "checks": 4
+    }
+  ],
+  "browserFactsPassed": 5,
+  "browserChecks": 24,
+  "provider": "synthetic DI",
+  "transport": "Kestrel loopback HTTP",
+  "ownClusterStopped": true,
+  "rootWholeGuiTested": false,
+  "integratedCurrentCandidate": "pending",
+  "targetAcceptance": "pending"
+}

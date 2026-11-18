@@ -1,0 +1,112 @@
+{
+  "checkpoint": "F-11.05",
+  "technicalClosure": true,
+  "reviewSha256": "3ee61b9233c11530f612fabb1d5fc1430d2855dbd2ef882b4adde0dca2ca2633",
+  "closurePoints": "2699/84",
+  "roundedClosure": 32.13,
+  "globalProductPercentage": null,
+  "baseline": "RC-CIERRE-20261112-v4",
+  "frozenStructureSha256": "e7a85f3f5f95421bed4b4aecd190a2190910634be52f2208d3d8f59b101ae9ee",
+  "otherTasksUnchanged": true,
+  "done": 66,
+  "pending": 212,
+  "inProgress": 2,
+  "completedTechnicalResults": 11,
+  "firstBrowserPassPreCorrectionPreserved": true,
+  "finalNode": {
+    "passed": 1395,
+    "failed": 0,
+    "skipped": 0,
+    "files": 101
+  },
+  "finalBrowser": {
+    "facts": 5,
+    "blocks": 24,
+    "skipped": 0,
+    "newIsolatedPg": "17.11",
+    "ownClusterStopped": true,
+    "frontendSha256": "f46d3b692a6c04a73753425ae29bf809090456992792bc39a2f0478d9181dff7",
+    "provider": "synthetic DI",
+    "transport": "Kestrel loopback HTTP"
+  },
+  "rootFocalPassed": 47,
+  "productChanged": [
+    "development/frontend/src/OperationDialog.jsx"
+  ],
+  "serverOrSqlOrDependenciesChanged": false,
+  "qaCatalogAndGuideUnchanged": true,
+  "wascarObservationsAccessed": false,
+  "vmAccessed": false,
+  "commitsOrPush": false,
+  "packageBuiltOrInstalled": false,
+  "preservedCandidate20Archives": 5,
+  "fullCandidateIntegration": "pending",
+  "targetAcceptance": "pending",
+  "selectedFilesScanned": 31,
+  "rawScannerFindings": 2,
+  "reviewedNonSecretFindings": 2,
+  "unreviewedSecretFindings": 0,
+  "generatorChecks": [
+    {
+      "tree": "worktree",
+      "script": "tools/progress_report.py",
+      "exitCode": 0
+    },
+    {
+      "tree": "worktree",
+      "script": "tools/build_master_roadmap.py",
+      "exitCode": 0
+    },
+    {
+      "tree": "worktree",
+      "script": "tools/build_remaining_work_plan.py",
+      "exitCode": 0
+    },
+    {
+      "tree": "worktree",
+      "script": "tools/windows/qa_guide.py",
+      "exitCode": 0
+    },
+    {
+      "tree": "root",
+      "script": "tools/progress_report.py",
+      "exitCode": 0
+    },
+    {
+      "tree": "root",
+      "script": "tools/build_master_roadmap.py",
+      "exitCode": 0
+    },
+    {
+      "tree": "root",
+      "script": "tools/build_remaining_work_plan.py",
+      "exitCode": 0
+    },
+    {
+      "tree": "root",
+      "script": "tools/windows/qa_guide.py",
+      "exitCode": 0
+    }
+  ],
+  "closingDocumentStatusOnlyDeltas": [
+    {
+      "path": "docs/PLAN-F1105-CIERRE-REAUTENTICACION.md",
+      "reviewedSha256": "02f453ebfaaea02763643dd5c6450f3243ebce24891fcbfd82d8c23111f36c79",
+      "finalSha256": "0ad33fc311fe3444019cb6095b3b92fe19c4b09a2d3792b1a433fee2e3e08b81",
+      "change": "status/checklist/credit only; no source, test or criterion changes"
+    },
+    {
+      "path": "docs/PASO-043-CIERRE-REAUTENTICACION.md",
+      "reviewedSha256": "08afc3cb5da4d5bbc31ed379e98db0c787e3dcee88ee733d62965d67db589714",
+      "finalSha256": "716c787e2b167a8f9dec0ca3e0a138973e31baa647c625aa51aac9f387fb45d2",
+      "change": "status/checklist/credit only; no source, test or criterion changes"
+    },
+    {
+      "path": "evidence/s1-20261116/f11-05-cierre/RESULTADOS.md",
+      "reviewedSha256": "b86c2102c13350410adbd1c8da98d84fa7b2d77874c39bd93e3c5b58658ca1d4",
+      "finalSha256": "0372d29d7d57392e7589304fc17c8f43f671d92fdcbb7c05996485ee8227b6fb",
+      "change": "status/checklist/credit only; no source, test or criterion changes"
+    }
+  ],
+  "nextCheckpoint": "F-12.01"
+}

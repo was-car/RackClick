@@ -1,0 +1,2410 @@
+{
+  "schemaVersion": 1,
+  "tool": "gitleaks8.30.1 dir --redact (config incorporada)",
+  "files": 323,
+  "exitCode": 10,
+  "findings": [
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/InventoryCatalogFavorites.jsx",
+      "line": 43,
+      "category": "asignacion_dinamica_csrf",
+      "disposition": "false_positive_reviewed",
+      "reason": "Variable de control/logout que lee api.csrf de sesión en ejecución; no valor fijo ni credencial incrustada."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/AdminUserSessions.jsx",
+      "line": 31,
+      "category": "asignacion_dinamica_csrf",
+      "disposition": "false_positive_reviewed",
+      "reason": "Variable de control/logout que lee api.csrf de sesión en ejecución; no valor fijo ni credencial incrustada."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-diskstation.generated.json",
+      "line": 7,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/InventorySharedTemplates.jsx",
+      "line": 21,
+      "category": "asignacion_dinamica_csrf",
+      "disposition": "false_positive_reviewed",
+      "reason": "Variable de control/logout que lee api.csrf de sesión en ejecución; no valor fijo ni credencial incrustada."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/InventoryPrivateTemplateEditor.jsx",
+      "line": 26,
+      "category": "asignacion_dinamica_csrf",
+      "disposition": "false_positive_reviewed",
+      "reason": "Variable de control/logout que lee api.csrf de sesión en ejecución; no valor fijo ni credencial incrustada."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/ServerApp.jsx",
+      "line": 82,
+      "category": "asignacion_dinamica_csrf",
+      "disposition": "false_positive_reviewed",
+      "reason": "Variable de control/logout que lee api.csrf de sesión en ejecución; no valor fijo ni credencial incrustada."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-german-cpe.generated.json",
+      "line": 7,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-german-cpe.generated.json",
+      "line": 242,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-german-cpe.generated.json",
+      "line": 508,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-german-cpe.generated.json",
+      "line": 792,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-german-cpe.generated.json",
+      "line": 1126,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-german-cpe.generated.json",
+      "line": 1522,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-german-repeaters.generated.json",
+      "line": 496,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-german-repeaters.generated.json",
+      "line": 980,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100b.generated.json",
+      "line": 6058,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100b.generated.json",
+      "line": 6798,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/OperationDialog.jsx",
+      "line": 67,
+      "category": "asignacion_dinamica_csrf",
+      "disposition": "false_positive_reviewed",
+      "reason": "Variable de control/logout que lee api.csrf de sesión en ejecución; no valor fijo ni credencial incrustada."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100c.generated.json",
+      "line": 2587,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100c.generated.json",
+      "line": 2889,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100c.generated.json",
+      "line": 3273,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100c.generated.json",
+      "line": 3604,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100c.generated.json",
+      "line": 4023,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100c.generated.json",
+      "line": 4287,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100c.generated.json",
+      "line": 4488,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100c.generated.json",
+      "line": 4726,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100c.generated.json",
+      "line": 5090,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/InventoryPrivateTemplates.jsx",
+      "line": 22,
+      "category": "asignacion_dinamica_csrf",
+      "disposition": "false_positive_reviewed",
+      "reason": "Variable de control/logout que lee api.csrf de sesión en ejecución; no valor fijo ni credencial incrustada."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100c.generated.json",
+      "line": 5604,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100c.generated.json",
+      "line": 5824,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100c.generated.json",
+      "line": 5970,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100c.generated.json",
+      "line": 6105,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100b.generated.json",
+      "line": 8019,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100b.generated.json",
+      "line": 8267,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100b.generated.json",
+      "line": 8728,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100c.generated.json",
+      "line": 6244,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100c.generated.json",
+      "line": 6659,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100c.generated.json",
+      "line": 7400,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100c.generated.json",
+      "line": 7575,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100c.generated.json",
+      "line": 7780,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100c.generated.json",
+      "line": 7983,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100b.generated.json",
+      "line": 8987,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100b.generated.json",
+      "line": 9500,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100c.generated.json",
+      "line": 8447,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100b.generated.json",
+      "line": 9950,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100b.generated.json",
+      "line": 10428,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-selected506i.generated.json",
+      "line": 22,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-selected506i.generated.json",
+      "line": 29,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-selected506i.generated.json",
+      "line": 667,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-selected506i.generated.json",
+      "line": 688,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/AdminUserState.jsx",
+      "line": 32,
+      "category": "asignacion_dinamica_csrf",
+      "disposition": "false_positive_reviewed",
+      "reason": "Variable de control/logout que lee api.csrf de sesión en ejecución; no valor fijo ni credencial incrustada."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100b.generated.json",
+      "line": 10879,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100b.generated.json",
+      "line": 11330,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100c.generated.json",
+      "line": 9423,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/AdminUsers.jsx",
+      "line": 83,
+      "category": "asignacion_dinamica_csrf",
+      "disposition": "false_positive_reviewed",
+      "reason": "Variable de control/logout que lee api.csrf de sesión en ejecución; no valor fijo ni credencial incrustada."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/AdminUserPassword.jsx",
+      "line": 33,
+      "category": "asignacion_dinamica_csrf",
+      "disposition": "false_positive_reviewed",
+      "reason": "Variable de control/logout que lee api.csrf de sesión en ejecución; no valor fijo ni credencial incrustada."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100b.generated.json",
+      "line": 11774,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100b.generated.json",
+      "line": 12256,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100b.generated.json",
+      "line": 12652,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100c.generated.json",
+      "line": 10534,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100b.generated.json",
+      "line": 13055,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100b.generated.json",
+      "line": 13496,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100b.generated.json",
+      "line": 13893,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100b.generated.json",
+      "line": 14281,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100b.generated.json",
+      "line": 14707,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100c.generated.json",
+      "line": 11460,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100c.generated.json",
+      "line": 11775,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100b.generated.json",
+      "line": 15478,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch50b.generated.json",
+      "line": 1875,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch50.generated.json",
+      "line": 2921,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch50.generated.json",
+      "line": 3487,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch50.generated.json",
+      "line": 3839,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch50.generated.json",
+      "line": 4116,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100b.generated.json",
+      "line": 15904,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100b.generated.json",
+      "line": 16321,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100b.generated.json",
+      "line": 16767,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch50.generated.json",
+      "line": 4405,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100c.generated.json",
+      "line": 12036,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100c.generated.json",
+      "line": 12558,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100b.generated.json",
+      "line": 17186,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100b.generated.json",
+      "line": 17598,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100c.generated.json",
+      "line": 13145,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch50b.generated.json",
+      "line": 5583,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch50b.generated.json",
+      "line": 5930,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch50.generated.json",
+      "line": 6200,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100b.generated.json",
+      "line": 18048,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100b.generated.json",
+      "line": 18422,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch50.generated.json",
+      "line": 6504,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100c.generated.json",
+      "line": 13928,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100c.generated.json",
+      "line": 14773,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch50.generated.json",
+      "line": 8366,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100c.generated.json",
+      "line": 15370,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch50b.generated.json",
+      "line": 8759,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch50b.generated.json",
+      "line": 9144,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch50.generated.json",
+      "line": 9384,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100c.generated.json",
+      "line": 16945,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch50b.generated.json",
+      "line": 10111,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100c.generated.json",
+      "line": 18676,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch50.generated.json",
+      "line": 9676,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch50.generated.json",
+      "line": 9986,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch50.generated.json",
+      "line": 10300,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch50b.generated.json",
+      "line": 10486,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch50b.generated.json",
+      "line": 10895,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch50.generated.json",
+      "line": 10602,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch50.generated.json",
+      "line": 10942,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch50.generated.json",
+      "line": 11325,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100b.generated.json",
+      "line": 26043,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100b.generated.json",
+      "line": 26206,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100b.generated.json",
+      "line": 26372,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch50b.generated.json",
+      "line": 11322,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch50b.generated.json",
+      "line": 11731,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100.generated.json",
+      "line": 20511,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100.generated.json",
+      "line": 20856,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100b.generated.json",
+      "line": 26759,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100b.generated.json",
+      "line": 27176,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100.generated.json",
+      "line": 21145,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100b.generated.json",
+      "line": 27586,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100b.generated.json",
+      "line": 27882,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100b.generated.json",
+      "line": 28077,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch50b.generated.json",
+      "line": 12158,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch50b.generated.json",
+      "line": 12589,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch50b.generated.json",
+      "line": 13038,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch50b.generated.json",
+      "line": 13505,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch50b.generated.json",
+      "line": 13939,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100b.generated.json",
+      "line": 28555,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100b.generated.json",
+      "line": 29198,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100b.generated.json",
+      "line": 29453,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch50.generated.json",
+      "line": 12787,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch50.generated.json",
+      "line": 13050,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch50.generated.json",
+      "line": 13323,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100.generated.json",
+      "line": 24395,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100.generated.json",
+      "line": 24611,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch50b.generated.json",
+      "line": 14391,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch50.generated.json",
+      "line": 13583,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch50.generated.json",
+      "line": 13850,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch50.generated.json",
+      "line": 14135,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100.generated.json",
+      "line": 24839,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100.generated.json",
+      "line": 25081,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100.generated.json",
+      "line": 25315,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100.generated.json",
+      "line": 25562,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch50b.generated.json",
+      "line": 15370,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100.generated.json",
+      "line": 25817,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100.generated.json",
+      "line": 26079,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100.generated.json",
+      "line": 26237,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100.generated.json",
+      "line": 26444,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100.generated.json",
+      "line": 26610,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100.generated.json",
+      "line": 26770,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100.generated.json",
+      "line": 27121,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100.generated.json",
+      "line": 27302,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100.generated.json",
+      "line": 29983,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100.generated.json",
+      "line": 31365,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100.generated.json",
+      "line": 32391,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100.generated.json",
+      "line": 32747,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "development/frontend/src/hardware-batch100.generated.json",
+      "line": 33560,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 6375,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 9376,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 9942,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 10294,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 10571,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 10860,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 12655,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 12959,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 14821,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 15839,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 16131,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 16441,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 16755,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 17057,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 17397,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 17780,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 19242,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 19505,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 19778,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 20038,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 20305,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 20590,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 23232,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 26940,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 27287,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 30116,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 30501,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 31468,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 31843,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 32252,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 32679,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 33088,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 33515,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 33946,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 34395,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 34862,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 35296,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 35748,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 36727,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 60318,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 60663,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 60952,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 64202,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 64418,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 64646,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 64888,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 65122,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 65369,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 65624,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 65886,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 66044,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 66251,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 66417,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 66577,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 66928,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 67109,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 69790,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 71172,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 72198,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 72554,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 73367,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 84167,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 84907,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 86128,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 86376,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 86837,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 87096,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 87609,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 88059,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 88537,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 88988,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 89439,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 89883,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 90365,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 90761,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 91164,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 91605,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 92002,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 92390,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 92816,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 93587,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 94013,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 94430,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 94876,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 95295,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 95707,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 96157,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 96531,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 104152,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 104315,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 104481,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 104868,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 105285,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 105695,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 105991,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 106186,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 106664,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 107307,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 107562,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 110753,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 111055,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 111439,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 111770,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 112189,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 112453,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 112654,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 112892,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 113256,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 113770,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 113990,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 114136,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 114271,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 114410,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 114825,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 115566,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 115741,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 115946,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 116149,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 116613,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 117589,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 118700,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 119626,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 119941,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 120202,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 120724,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 121311,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 122094,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 122939,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 123536,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 125111,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 126842,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 373685,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 373692,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 374330,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 374351,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 500936,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 501171,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 501437,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 501721,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 502055,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 502451,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 503352,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 503836,
+      "category": "identificador_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Clave pública del perfil/grupo hardware, declarada como identificador del catálogo, sin uso de autenticación."
+    },
+    {
+      "rule": "generic-api-key",
+      "file": "candidate/frontend/app.js",
+      "line": 505597,
+      "category": "comparacion_perfil_catalogo",
+      "disposition": "false_positive_reviewed",
+      "reason": "Comparación contra perfil público del catálogo compilado; no secreto."
+    }
+  ],
+  "sourceTree": "worktree candidato; fuentes de producción y frontend congelado",
+  "excluded": [
+    ".local",
+    "credenciales",
+    "logs/binlogs",
+    "historial Git",
+    "VM",
+    "dumps",
+    "tests y fixtures"
+  ],
+  "sqlHeuristic": {
+    "matches": 53,
+    "files": 18,
+    "manuallyClassified": true
+  },
+  "limitation": "Búsqueda de patrones complementaria; cero coincidencias no demuestra ausencia universal de secretos ni sustituye contratos/pruebas negativas. No se reaudita el antecedente F01 archivado.",
+  "rawFindings": 297,
+  "confirmedSecrets": 0,
+  "unresolved": 0,
+  "classificationCounts": {
+    "asignacion_dinamica_csrf": 10,
+    "identificador_catalogo": 286,
+    "comparacion_perfil_catalogo": 1
+  },
+  "scannerReturnedFindings": true,
+  "review": "Se revisaron los contextos de todas las coincidencias. El retorno10 del escáner se conserva; no se informa cero coincidencias."
+}

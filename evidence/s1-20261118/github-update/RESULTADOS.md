@@ -1,0 +1,9 @@
+# Actualización de fuentes hasta55 · 18.11.2026
+
+Selección de fuente revisada, preparada en clon nuevo de main25c6226. Restore locked-mode y build .NET correctos;535/535 pruebas puras servidor y1371/1371 frontend (99archivos),0omitidas. Build frontend y sus controles de catálogo correctos. No se ejecutaron nuevas pruebas PostgreSQL, Windows o VM en este lote: se conservan y atribuyen las del paso55 por identidad de fuentes.
+
+Escaneo oficial del índice y del historial:31 y2459coincidencias brutas respectivamente, sin supresión de reglas. Revisión independiente: referencias de runtime/identificadores de catálogo, metadatos de integridad, fixtures y texto descriptivo;0credenciales confirmadas/0sin clasificar. Tres digests de evidencia histórica/privada no se recomputan. El recibo histórico no contiene commit/candidato por coincidencia: el contraste es semántico agrupado contra HEAD, no revisión exhaustiva de cada versión. No se afirma escaneo bruto cero ni que un detector pruebe ausencia universal de secretos.
+
+11capturas nuevas inspeccionadas, sinQR/secreto/código MFA.122archivos de ejemplos sintéticos y478entradas de manifiesto contrastados. Sin nuevos instaladores/binarios, bases, material MFA, claves privadas, binlogs, datos QA personales o despliegue. Se mantienen visibilidad y licencia actuales. La referencia offline ZIP ya publicada permanece.
+
+README EN/DE/ES diferencia desarrollo49 del instalador Windows Online20/48. GUI/manual56 y nueva entrega49 siguen pendientes. Índice de cierre restante34,87/100 invariable: publicar no acredita criterios. Los archivos de comprobación están en esta carpeta; la identidad del commit publicado se consulta en el historial GitHub y el recibo remoto queda privado fuera del repositorio para evitar una referencia circular al propio commit.

@@ -1,0 +1,20 @@
+# F-09.05 · matriz del criterio completo
+
+12.11.2026. Cierre técnico contrastado y revisión distinta favorable. No es una ejecución nativa nueva ni aceptación de Wascar.
+
+| Requisito congelado / condición | Evidencia reutilizada y contraste actual | Límite que se conserva |
+|---|---|---|
+| Sólo autoridad Windows local | F0901: token nativo, elevación y rechazo de suplantación. F0904: cinco CLI bajo SYSTEM, sin listener ni sesión. Entrada prehost idéntica en25c6226. | Cliente HTTP Administrador no acredita mantenimiento Administrador sin SYSTEM. Esa variante positiva sigue sin ensayo operativo. |
+| Pérdida total simulada de claves | E: única clavev1 retirada sin copia; anillo, catálogo y bindings fiables conservados; arranque cerrado explícito version_missing. Recibos originales de pérdida y fallo coinciden por SHA/contenido. | No desaparición de todos los metadatos, namespace nuevo, apagón o reboot. Ante máximo desconocido el código rechaza, no inventa otra versión. |
+| Material nuevo explícito | Prepare→Export→Apply→Publish→Complete, sobre autenticado, nueva versión2, SCM parado/vinculado y fence por identidad. Se cotejan cinco respuestas originales, todas sin sesión ni afirmación de servicio recuperado. | Sobre de ensayo en carpeta privada sintética; no se acredita custodia física fuera del servidor. No segunda pérdida ni retirada posterior sin nueva rotación. |
+| Conservación y revocación | F0902/03: archivo privado de factores y transacción única con pending, revocación de sesiones/desafíos/códigos y testigo sin secretos; rollback y no afectados. E: sentinel cliente/rack/equipo conservado; seguridad antigua rechazada. | Sentinel sintético de E, no los50clientes ni datos de D. El desafío antiguo se intentó con TOTP inválido; el código de recuperación antiguo sí era real. |
+| Administrador vuelve sólo con factor nuevo | E: servidor estándar/HTTPS/PG17/DPAPI, contraseña→desafío enroll sin API, confirmación TOTPv2→sesión/CSRF nuevos y sentinel legible. F0903: identidad/autoridad del último administrador conservadas. | La CLI no inicia sesión ni declara readiness; éste pertenece a la verificación HTTP/servicio posterior. No adopción instalada de20. |
+| Ninguna ruta remota elude MFA | F0901/03: negativos HTTP y aislamiento de la CLI; autenticación, enrolamiento y guardas actuales conservan bytes. Nuevas rutas inventory-data exigen sesión actual/capacidades y no son emergencia. | No se declara pentest universal de todos los endpoints ni otra prueba HTTP nueva en esta revisión. |
+| Base identificada | Copia sellada:514fuentes/577binarios exactos; DLLd9366d… histórica. Actual:97/98fuentes de protocolo/SQL/locks idénticas; sólo csproj añade recursos.20de21clases exactas; la otra sólo cambia contraseña constante de fixture por aleatoria. Program cambia después de la CLI por datos de inventario. | DLL768df… de20 distinta.378/378 y40/40 se reutilizan como históricas; no se presentan como ejecuciones sobre20. |
+| Independencia y entornos | Revisión de F0901–04 existente, nuevo dictamen conjunto requerido.16fases originales cotejadas con wrappers/stdout;14SYSTEM/2HTTPAdmin. Estado final histórico: propios detenidos, tareas/puertos0, dos servicios anteriores con PID conservados. | Ningún acceso actual a D/E ni comprobación de salud actual por estos metadatos. Los hashes no son firmas ni autentican al emisor. |
+
+## Conciliación propuesta de hitos
+
+Definición confirmada, implementación técnica, pruebas del mismo alcance y revisión distinta se acreditan técnicamente tras el dictamen conjunto favorable. Integración operativa en candidata y aceptación del objetivo mantienen `pending`: faltan operador/manual de entrega, recorrido instalado aceptado, custodia efectiva y los límites específicos anteriores. Estar el código en20 no convierte en ensayada su operación de emergencia.
+
+Sólo F-09.05 acredita su peso existente de1/2:2237/84→2279/84,26,63→27,13/100 del cierre restante. Sin nuevos puntos, denominador, decisión de custodia o porcentaje global del producto.

@@ -1,0 +1,26 @@
+{
+  "kind": "Canonical JSON wire-representation size calculations, not HTTP/product tests",
+  "jsonRepresentation": "Compact ASCII escaped JSON with canonical UUID D strings; arbitrary JSON whitespace/escape inflation is not promised",
+  "cases": [
+    {
+      "case": "32groups3072retained_100char_name_prefix_ascii_escaped",
+      "bytes": 162100,
+      "limit": 262144
+    },
+    {
+      "case": "32groups3072removedAndAdded_100char_name_prefix_ascii_escaped",
+      "bytes": 160755,
+      "limit": 262144
+    },
+    {
+      "case": "9216reserved_maxRevision_compact_uuid",
+      "bytes": 359589,
+      "limit": 524288
+    }
+  ],
+  "groupIdCount": 3072,
+  "reservedIdCount": 9216,
+  "actualKestrelAcceptanceTested": false,
+  "currentLimitsChanged": false,
+  "newDtoImplemented": false
+}

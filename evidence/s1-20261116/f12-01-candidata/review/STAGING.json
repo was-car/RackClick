@@ -1,0 +1,44 @@
+{
+  "scope": "Read-only staging checks; runtime version execution belongs to coordinator, not rerun here",
+  "passed": 2,
+  "failed": 0,
+  "receiptSha256": "31d7cfc7eb9cdaa702b9c4489e0bee884e642f2dcea835c1aa13a5a85234fcaf",
+  "results": [
+    {
+      "name": "staging_76_external_receipt",
+      "passed": true,
+      "expected": "staging_verified",
+      "exitCode": 0,
+      "report": {
+        "schemaVersion": 1,
+        "valid": true,
+        "exitCode": 0,
+        "code": "staging_verified",
+        "destinationPath": "C:\\RackClick_SVR\\.local\\f1201-20261116\\native-a943c32439014122b5e2d5a0ce8732a6\\staged",
+        "stageId": "2457007f-fdc4-44a6-b132-8321654a301d",
+        "receiptSha256": "31d7cfc7eb9cdaa702b9c4489e0bee884e642f2dcea835c1aa13a5a85234fcaf",
+        "verifiedFiles": 76,
+        "scope": "Read-only staging integrity; not current runtime or installation acceptance"
+      },
+      "stderr": ""
+    },
+    {
+      "name": "wrong_external_receipt_rejected",
+      "passed": true,
+      "expected": "receipt_untrusted",
+      "exitCode": 2,
+      "report": {
+        "schemaVersion": 1,
+        "valid": false,
+        "exitCode": 2,
+        "code": "receipt_untrusted",
+        "destinationPath": "C:\\RackClick_SVR\\.local\\f1201-20261116\\native-a943c32439014122b5e2d5a0ce8732a6\\staged",
+        "stageId": "",
+        "receiptSha256": "",
+        "verifiedFiles": 0,
+        "scope": "Read-only staging integrity; not current runtime or installation acceptance"
+      },
+      "stderr": ""
+    }
+  ]
+}

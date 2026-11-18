@@ -1,3 +1,5 @@
+> Source status 18 November 2026: main now uses schema 49. This historical source-demo launcher remains pinned to 48 and rejects49. Use the Windows Online20 download for the demo, or docs/I02-04-VERIFICACION-REPRODUCIBLE.md for schema 49 backend verification.
+
 # Build and try RackClick from GitHub
 
 **[English](GETTING-STARTED.en.md) · [Deutsch](GETTING-STARTED.de.md) · [Español](INSTALACION-DESDE-GITHUB.md)**

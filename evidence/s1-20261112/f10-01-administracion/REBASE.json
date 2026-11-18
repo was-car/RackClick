@@ -1,0 +1,44 @@
+{
+  "status": "applied_after_independent_review",
+  "previous": "RC-CIERRE-20261103-v3",
+  "proposed": "RC-CIERRE-20261112-v4",
+  "oldLedgerSha256": "81927b335719aa7d891b18cfb3c1c5c4a88210bc820a51e045a41e1122137162",
+  "oldFrozenStructureSha256": "9ef507b41abc2c8cab58e38bf345c4a4f30dd48a8a156b0d1d4ebd7ea45be974",
+  "proposedFrozenStructureSha256": "e7a85f3f5f95421bed4b4aecd190a2190910634be52f2208d3d8f59b101ae9ee",
+  "oldCredit": "2279/84",
+  "creditForRebase": 0,
+  "resultCount": 53,
+  "checkpointCount": 280,
+  "denominator": 100,
+  "weightsUnchanged": true,
+  "changedFrozenFields": [
+    {
+      "path": "F-10/title",
+      "before": "Completar panel/política MFA por usuario y obligatoriedad antes de producción",
+      "after": "Completar panel y política MFA con gracia45 y exención global"
+    },
+    {
+      "path": "F-10/closure",
+      "before": "Panel y servidor cumplen política por usuario con sesiones/revisión/último admin protegidos; transición de producción obliga factor a todos y sus negativos están revisados. No pedir otra decisión sobre la obligatoriedad ya confirmada.",
+      "after": "Panel y servidor aplican MFA por usuario conforme a45días: altas desde creación, existentes desde activación persistida; lector/técnico/administrador de cliente exigibles al vencer, administrador global exento por ambas capacidades con desactivación sólo propia. Sesiones, revisión, reautenticación, métodos ajenos y último administrador protegidos; negativos revisados. No pedir otra decisión sobre la política confirmada."
+    },
+    {
+      "path": "F-10.03/text",
+      "before": "Concretar transición de cuentas existentes y altas nuevas; registrar cómo se elimina excepción D7.",
+      "after": "Concretar y comprobar la transición de cuentas existentes desde activación persistida y altas nuevas desde creación; conservar la exención global confirmada y distinguirla de la antigua excepción temporal D7, sin reiniciar el plazo al desactivar."
+    },
+    {
+      "path": "F-10.04/text",
+      "before": "Antes de producción aplicar MFA a todos, incluidos lector/admin, revocar password-only y comprobar que no hay alternativa de login inseguro.",
+      "after": "Aplicar obligatoriedad al vencer45días a lectores, técnicos y administradores de cliente; revocar sesiones password-only cuando corresponda y comprobar que ninguna alternativa elude el factor exigible. Conservar la exención del administrador global por ambas capacidades y sólo para su propia desactivación."
+    }
+  ],
+  "authorization": "docs/DECISION-MFA-GRACIA-45-DIAS-29-10-2026.md",
+  "newLedgerSha256": "e58bdbee026c3a626aece20d569439a8a4f23cd7750232b0ca8167c5f27b60b6",
+  "newFrozenStructureSha256": "e7a85f3f5f95421bed4b4aecd190a2190910634be52f2208d3d8f59b101ae9ee",
+  "rebaseStatesUnchanged": true,
+  "rebaseCredit": 0,
+  "checkpointCreditAdded": "1/2",
+  "creditedCheckpoint": "F-10.01",
+  "onlyStatusChangeAfterRebase": "F-10.01 pending to done"
+}

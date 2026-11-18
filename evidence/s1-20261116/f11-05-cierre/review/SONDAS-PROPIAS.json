@@ -1,0 +1,48 @@
+{
+  "date": "2026-11-16",
+  "scope": "F-11.05 joint technical review",
+  "finding": {
+    "id": "F1105-R01",
+    "severity": "medium",
+    "status": "corrected by coordinator, verified independently",
+    "beforeSourceSha256": "63488612bf8911492a7a5ec53c0a88f064cc80cd1615961f8e89c19e89661b24",
+    "afterSourceSha256": "da47cf13c2c18494ebd9d087fe730ddd06f5944866e93069f9475e7dd69f42af"
+  },
+  "ownNodeRuns": [
+    {
+      "command": "node --test evidence/s1-20261116/f11-05-cierre/review/operation-dialog-probe.mjs",
+      "tests": 2,
+      "passed": 1,
+      "failed": 1,
+      "skipped": 0,
+      "exitCode": 1,
+      "expectedRed": true,
+      "log": "operation-dialog-red.log",
+      "logSha256": "8658796d7f03272ecb715eb5d5c0ebd8a37b7695269273754bd4cea57a28c48c"
+    },
+    {
+      "command": "node --test evidence/s1-20261116/f11-05-cierre/review/operation-dialog-probe.mjs development/frontend/tests/operation-reauthentication-race.test.mjs",
+      "tests": 8,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "log": "operation-dialog-green.log",
+      "logSha256": "26ab38d161cc49c991fa446995df7ed8cf31b76d9d7ab7b9267f59e4850739d0"
+    }
+  ],
+  "testSeams": "Actual callback and RackClickApi; simulated transport and setters; no mounted React, MFA/DB/browser in this probe.",
+  "productEditedByReviewer": false,
+  "globalSuiteExecutedByReviewer": false,
+  "buildExecutedByReviewer": false,
+  "browserExecutedByReviewer": false,
+  "dbExecutedByReviewer": false,
+  "recommendedMilestones": {
+    "implementation_complete": "done",
+    "technical_tests_same_scope": "done",
+    "independent_review_same_scope": "done",
+    "integrated_current_candidate": "pending",
+    "target_acceptance": "pending"
+  },
+  "ledgerEdited": false
+}

@@ -1,0 +1,586 @@
+{
+  "schemaVersion": 1,
+  "environment": "Windows Server 2025 laboratory E",
+  "runs": 3,
+  "assertionBlocks": 16,
+  "failedFunctionalRuns": 0,
+  "skipped": 0,
+  "cases": [
+    {
+      "case": "login",
+      "result": "PASS",
+      "checkCount": 7,
+      "checks": [
+        "Password login enters enrollment without session, API authority or automatic start.",
+        "Enrollment instructions are available in English, German and Spanish.",
+        "Invalid TOTP is rejected; enrollment remains restricted and retryable.",
+        "Valid code creates confirmed API session and removes enrollment material.",
+        "Next login requires verification; reload discards the transient challenge without granting access.",
+        "Fresh second-factor verification creates a session, with EN/DE/ES instructions and no persisted secrets.",
+        "Real browser TLS validated without certificate bypass; final session is Secure HttpOnly Strict."
+      ],
+      "responses": [
+        {
+          "path": "/",
+          "status": 200
+        },
+        {
+          "path": "/app.css",
+          "status": 200
+        },
+        {
+          "path": "/vendor/react.production.min.js",
+          "status": 200
+        },
+        {
+          "path": "/vendor/react-dom.production.min.js",
+          "status": 200
+        },
+        {
+          "path": "/app.js",
+          "status": 200
+        },
+        {
+          "path": "/assets/fonts/space-grotesk-latin-600-normal.woff2",
+          "status": 200
+        },
+        {
+          "path": "/assets/fonts/ibm-plex-mono-latin-400-normal.woff2",
+          "status": 200
+        },
+        {
+          "path": "/assets/fonts/ibm-plex-sans-latin-400-normal.woff2",
+          "status": 200
+        },
+        {
+          "path": "/assets/fonts/ibm-plex-sans-latin-600-normal.woff2",
+          "status": 200
+        },
+        {
+          "path": "/favicon.ico",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/me",
+          "status": 401
+        },
+        {
+          "path": "/api/v1/auth/login",
+          "status": 202
+        },
+        {
+          "path": "/api/v1/me",
+          "status": 401
+        },
+        {
+          "path": "/api/v1/auth/mfa/enroll/start",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/auth/mfa/enroll/confirm",
+          "status": 401
+        },
+        {
+          "path": "/api/v1/auth/mfa/enroll/confirm",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/me",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/me",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/systemhaus",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/customers",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/me/category-colors",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/me/mfa",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/me",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/auth/logout",
+          "status": 204
+        },
+        {
+          "path": "/api/v1/auth/login",
+          "status": 202
+        },
+        {
+          "path": "/",
+          "status": 200
+        },
+        {
+          "path": "/app.css",
+          "status": 200
+        },
+        {
+          "path": "/vendor/react.production.min.js",
+          "status": 200
+        },
+        {
+          "path": "/vendor/react-dom.production.min.js",
+          "status": 200
+        },
+        {
+          "path": "/app.js",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/me",
+          "status": 401
+        },
+        {
+          "path": "/assets/fonts/space-grotesk-latin-600-normal.woff2",
+          "status": 200
+        },
+        {
+          "path": "/assets/fonts/ibm-plex-sans-latin-400-normal.woff2",
+          "status": 200
+        },
+        {
+          "path": "/assets/fonts/ibm-plex-sans-latin-600-normal.woff2",
+          "status": 200
+        },
+        {
+          "path": "/assets/fonts/ibm-plex-mono-latin-400-normal.woff2",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/auth/login",
+          "status": 202
+        },
+        {
+          "path": "/api/v1/auth/mfa/verify",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/me",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/me",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/systemhaus",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/customers",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/me/preferences",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/me/port-colors",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/me/mfa",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/me/category-colors",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/me",
+          "status": 200
+        }
+      ],
+      "resultSha256": "dd9ffa33b76fe9568b8ad67ff3875563e9e4342dc53c2e1a23230dad4fcbfc55",
+      "browser": "Edg/143.0.3650.139",
+      "providerLabel": "windows-production-host",
+      "transport": "real-Kestrel-localhost-HTTPS"
+    },
+    {
+      "case": "reauthentication",
+      "result": "PASS",
+      "checkCount": 4,
+      "checks": [
+        "Synthetic actor completes initial enrollment before any operation.",
+        "Expired user creation reauth waits for MFA; same actor and original intention recovered, password cleared, no automatic creation, explicit query/cancel.",
+        "Expired preferences reauth waits for MFA, retains same actor and pending intention, performs no automatic setting write and allows explicit lookup/cancel.",
+        "Real browser TLS validated without certificate bypass; final session is Secure HttpOnly Strict."
+      ],
+      "responses": [
+        {
+          "path": "/",
+          "status": 200
+        },
+        {
+          "path": "/app.css",
+          "status": 200
+        },
+        {
+          "path": "/vendor/react.production.min.js",
+          "status": 200
+        },
+        {
+          "path": "/vendor/react-dom.production.min.js",
+          "status": 200
+        },
+        {
+          "path": "/app.js",
+          "status": 200
+        },
+        {
+          "path": "/assets/fonts/space-grotesk-latin-600-normal.woff2",
+          "status": 200
+        },
+        {
+          "path": "/assets/fonts/ibm-plex-mono-latin-400-normal.woff2",
+          "status": 200
+        },
+        {
+          "path": "/assets/fonts/ibm-plex-sans-latin-400-normal.woff2",
+          "status": 200
+        },
+        {
+          "path": "/assets/fonts/ibm-plex-sans-latin-600-normal.woff2",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/me",
+          "status": 401
+        },
+        {
+          "path": "/favicon.ico",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/auth/login",
+          "status": 202
+        },
+        {
+          "path": "/api/v1/auth/mfa/enroll/start",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/auth/mfa/enroll/confirm",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/me",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/me",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/customers",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/systemhaus",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/me/mfa",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/me/port-colors",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/me/category-colors",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/me/preferences",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/me",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/admin/users",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/admin/users",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/admin/users",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/admin/users",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/admin/users",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/admin/inventory-data",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/me",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/auth/logout",
+          "status": 204
+        },
+        {
+          "path": "/api/v1/admin/users/operations/{syntheticOperationId}",
+          "status": 401
+        },
+        {
+          "path": "/api/v1/auth/login",
+          "status": 202
+        },
+        {
+          "path": "/api/v1/me",
+          "status": 401
+        },
+        {
+          "path": "/api/v1/auth/mfa/verify",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/me",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/admin/users",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/admin/inventory-data",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/me",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/admin/users/operations/{syntheticOperationId}",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/admin/users/operations/{syntheticOperationId}/cancel",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/admin/users",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/me",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/systemhaus",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/customers",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/me",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/auth/logout",
+          "status": 204
+        },
+        {
+          "path": "/api/v1/me/preferences/operations/{syntheticOperationId}",
+          "status": 401
+        },
+        {
+          "path": "/api/v1/auth/login",
+          "status": 202
+        },
+        {
+          "path": "/api/v1/me",
+          "status": 401
+        },
+        {
+          "path": "/api/v1/auth/mfa/verify",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/me",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/me/preferences",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/me",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/me/preferences/operations/{syntheticOperationId}",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/me/mfa",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/me/preferences/operations/{syntheticOperationId}/cancel",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/me/preferences",
+          "status": 200
+        }
+      ],
+      "resultSha256": "50e4599dfad90b8d649fdecfaf3fd5fa02c20970dca5bbe2fa9d5579d313718b",
+      "browser": null,
+      "providerLabel": "windows-production-host",
+      "transport": "real-Kestrel-localhost-HTTPS"
+    },
+    {
+      "case": "recovery",
+      "result": "PASS",
+      "checkCount": 5,
+      "checks": [
+        "first_enrollment_required_before_session",
+        "ten_private_one_time_values_never_in_browser_storage",
+        "recovery_revokes_old_session_and_grants_no_api_authority",
+        "only_confirmed_new_authenticator_restores_full_access",
+        "Real browser TLS validated without certificate bypass; final session is Secure HttpOnly Strict."
+      ],
+      "responses": [
+        {
+          "route": "current_session",
+          "status": 401
+        },
+        {
+          "route": "password_login",
+          "status": 202
+        },
+        {
+          "route": "current_session",
+          "status": 401
+        },
+        {
+          "route": "mfa_authentication",
+          "status": 200
+        },
+        {
+          "route": "mfa_authentication",
+          "status": 200
+        },
+        {
+          "route": "current_session",
+          "status": 200
+        },
+        {
+          "route": "current_session",
+          "status": 200
+        },
+        {
+          "route": "self_status",
+          "status": 200
+        },
+        {
+          "route": "preferences",
+          "status": 200
+        },
+        {
+          "route": "current_session",
+          "status": 200
+        },
+        {
+          "route": "self_status",
+          "status": 200
+        },
+        {
+          "route": "current_session",
+          "status": 401
+        },
+        {
+          "route": "password_login",
+          "status": 202
+        },
+        {
+          "route": "mfa_authentication",
+          "status": 202
+        },
+        {
+          "route": "current_session",
+          "status": 401
+        },
+        {
+          "route": "current_session",
+          "status": 401
+        },
+        {
+          "route": "current_session",
+          "status": 401
+        },
+        {
+          "route": "mfa_authentication",
+          "status": 200
+        },
+        {
+          "route": "mfa_authentication",
+          "status": 200
+        },
+        {
+          "route": "current_session",
+          "status": 200
+        },
+        {
+          "route": "current_session",
+          "status": 200
+        },
+        {
+          "route": "self_status",
+          "status": 200
+        },
+        {
+          "route": "preferences",
+          "status": 200
+        },
+        {
+          "route": "current_session",
+          "status": 200
+        },
+        {
+          "route": "self_status",
+          "status": 200
+        },
+        {
+          "route": "current_session",
+          "status": 200
+        }
+      ],
+      "resultSha256": "7a54e5b1d17403f1aedae200916ca71522a2e3ebe570d3f6515894ddc4283e5c",
+      "browser": "Edg/143.0.3650.139",
+      "providerLabel": "windows-production-host",
+      "transport": "Kestrel-localhost-HTTPS"
+    }
+  ],
+  "noBodiesCookiesSecretsOrScreenshots": true
+}

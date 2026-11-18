@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "checkpoint": "I-02.02",
+  "criterion": "Definir evidencia/consentimiento nuevo para grupos mixtos/reordenados y extremos reservados hoy rechazados.",
+  "reviewDateUtc": "2026-11-17T13:50:50.363753+00:00",
+  "verdict": "favorable_definition_only",
+  "criterionMet": true,
+  "definitionOnly": true,
+  "implementationClaimed": false,
+  "scopeReductionApproved": false,
+  "milestonesUnchanged": true,
+  "proposedMilestones": {
+    "definicion": "done",
+    "implementacion_completa": "pending",
+    "pruebas_mismo_alcance": "pending",
+    "revision_distinta": "pending",
+    "integracion_candidata_actual": "pending",
+    "aceptacion_objetivo": "pending"
+  },
+  "independentReviewer": true,
+  "reviewerChangedDefinition": false,
+  "reviewerChangedProduct": false,
+  "reviewerChangedLedgerOrQa": false,
+  "reviewerWriteScope": "evidence/s1-20261117/i02-02-evidencia/review/ only",
+  "inputManifestSha256": "73581d87e7a5acd7b900d0a4e32a276be153334e6b19b41143140e9185353916",
+  "sourceManifestSha256": "d2cbebaa374e361fdb5b76c33091c2844cac60bde61dc5d45f790772232114ed",
+  "dictamenSha256": "bcdcb7e5dd29dd5eed1395588f28bbd8bb9812dbf6a6fdc73185a6c18638ec1d",
+  "controlsSha256": "6bc8c1e2dab88e4786ec2e22a37ccf1ce30d1b802415745a587361d1b7d123af",
+  "reviewedDocuments": [
+    {
+      "path": "docs/CONTRATO-EVIDENCIA-Y-CONSENTIMIENTO-GRUPOS-I02.md",
+      "sha256": "eaca13580f60123b93b6491cf499d4db3100709e0a9cbfa68c0f2e792f57f85b"
+    },
+    {
+      "path": "docs/PERFIL-EVIDENCIA-GRUPOS-V2-I02.json",
+      "sha256": "b36dbad319ddedd7a20c043fc4d9429fbc92806c2fbb287a454d73685d4a6abf"
+    },
+    {
+      "path": "docs/PLAN-I0202-EVIDENCIA-CONSENTIMIENTO.md",
+      "sha256": "b78788fa9bed03e0c467c9200a53434b7d840b7bf79dce680237b0e13adad4c1"
+    },
+    {
+      "path": "docs/PASO-053-EVIDENCIA-Y-CONSENTIMIENTO-GRUPOS.md",
+      "sha256": "759b78cd1085ad10bb6a358b3af95d0aecc40aef3d60e05aaa370644b9dbc70d"
+    }
+  ],
+  "pinnedInputEntriesVerified": 22,
+  "staticDocumentaryControlsExecuted": 6,
+  "staticDocumentaryControlsPassed": 6,
+  "designScenariosManuallyAssessed": 24,
+  "productTestsExecuted": 0,
+  "productFilesScannedForProposedTransportOrRedo": 324,
+  "openBlockingDefinitionFindings": 0,
+  "findings": [
+    {
+      "id": "H01",
+      "severity": "medium",
+      "state": "resolved_in_definition_before_verdict",
+      "finding": "Original revision wording was ambiguous for v1 eligibility supplement and later causal chains.",
+      "resolution": "Author clarified current=expected=after immediate eligible causal receipt, firstUndo after(O), redo after(U), later chain its admitted receipt; current observation only, no historical inference or automatic renewal."
+    },
+    {
+      "id": "H02",
+      "severity": "low",
+      "state": "definition_clarified_implementation_pending",
+      "finding": "Current ordinary HTTP16384 bytes and Ids256 cannot transport every newly defined ACK/reordering volume.",
+      "resolution": "Author explicitly requires dedicated DTO/readers/quotas and full-volume tests without global relaxation or scope truncation; product unchanged."
+    }
+  ],
+  "executedCommands": [
+    {
+      "command": "git status --short",
+      "purpose": "Observe concurrent R working tree without reverting or staging",
+      "exitCode": 0
+    },
+    {
+      "command": "C:/Python312/python.exe -B evidence/s1-20261117/i02-02-evidencia/review/controles_independientes.py",
+      "finalExitCode": 0,
+      "firstRunExitCode": 1,
+      "firstRunPassed": 5,
+      "firstRunCause": "Own R05 exact literal expected incluso si conserva PID; contract already said tambien si conserva PID. Matcher fixed only in review; first result retained.",
+      "firstRunArtifact": "PRIMER-PASE-CONTROLES.json"
+    },
+    {
+      "command": "C:/Python312/python.exe -B evidence/s1-20261117/i02-02-evidencia/review/sellar_revision.py",
+      "purpose": "Recheck pinned hashes, write this verification and review-only SHA256SUMS"
+    }
+  ],
+  "notExecuted": [
+    "New HTTP/session/CSRF/scope/revocation requests",
+    "PostgreSQL/DDL/privileges/migrations",
+    "Concurrency/locks/expiry-after-wait/audit rollback/consent consumption/replay product tests",
+    "Evidence-v2 streaming/UTF8/memory/time/volume/corruption product tests",
+    "Build/GUI/browser/VM/D/installations/services/network/commits/push"
+  ],
+  "externalResearchReused": true,
+  "externalPagesRefetchedByReviewer": false,
+  "indexCoverage": {
+    "project": "rackclick-desarrollo",
+    "paths": 9,
+    "morePages": false,
+    "signal": "best_effort_no_recorded_issue",
+    "doesNotProveREquality": true,
+    "verdictUsesDirectRReadsAndHashes": true
+  },
+  "credentialsRead": false,
+  "dAccessed": false,
+  "vmAccessed": false,
+  "historicProductTestResultsReexecuted": false,
+  "creditIfAccepted": {
+    "onlyCriterion": "I-02.02",
+    "criterionWeight": "5/12",
+    "closingIndexBefore": "706/21",
+    "closingIndexAfter": "953/28",
+    "closingIndexAfterDecimal": "34.04/100",
+    "criteriaDone": 76,
+    "criteriaPending": 204,
+    "technicalResultsComplete": 12,
+    "otherCriteriaOrWeightsChanged": false,
+    "globalDeliveryPercentageRecomputed": false
+  },
+  "followup": [
+    "I-02.03",
+    "I-02.04",
+    "I-02.05",
+    "I-02.06"
+  ],
+  "scopeLimit": "Accepts definition only, not implementation, product security validation, full I02, GUI/QA availability, integration or Wascar acceptance."
+}

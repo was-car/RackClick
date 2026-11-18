@@ -1,0 +1,80 @@
+{
+  "status": "PASS",
+  "realCandidate": {
+    "manifest": "3ef5e4e923395fe0533bd0e40430ed78516984e453fdd3905e829988ad4b2e37",
+    "server": "768df75ea0db5afa349d4d8a4191856cd83b29a19b35ab4d1541b3b5f3f177bf",
+    "frontend": "f46d3b692a6c04a73753425ae29bf809090456992792bc39a2f0478d9181dff7",
+    "schema": 48,
+    "payloadFiles": 76
+  },
+  "positiveSixCases": {
+    "QA-112": true,
+    "QA-113": true,
+    "QA-114": true,
+    "QA-115": true,
+    "QA-116": true,
+    "QA-117": true
+  },
+  "negativeChecks": [
+    {
+      "case": "missing_sql",
+      "status": "PASS"
+    },
+    {
+      "case": "altered_css_with_same_dll_and_appjs",
+      "status": "PASS"
+    },
+    {
+      "case": "extra_server_file",
+      "status": "PASS"
+    },
+    {
+      "case": "declared_pair_mismatch",
+      "status": "PASS"
+    }
+  ],
+  "currentContexts": [
+    {
+      "tree": "root",
+      "profile": "manual",
+      "configured": true,
+      "roles": true,
+      "sixCasesAvailable": false,
+      "selectionChanged": false
+    },
+    {
+      "tree": "root",
+      "profile": "rc9",
+      "configured": true,
+      "roles": true,
+      "sixCasesAvailable": false,
+      "selectionChanged": false
+    },
+    {
+      "tree": "worktree",
+      "profile": "manual",
+      "configured": false,
+      "roles": false,
+      "sixCasesAvailable": false,
+      "selectionChanged": false
+    },
+    {
+      "tree": "worktree",
+      "profile": "rc9",
+      "configured": false,
+      "roles": false,
+      "sixCasesAvailable": false,
+      "selectionChanged": false
+    }
+  ],
+  "other180CasesUnchanged": true,
+  "oldCaseHashesDifferForAllSix": true,
+  "fixture": "Actual artifact copies plus synthetic local pointer/roles marker; no running app or real role provisioning",
+  "databaseStarted": false,
+  "vmAccessed": false,
+  "userResultsRead": false,
+  "finalToolSha256": "19a6e0ad7f913a01bf7e78920d0631bd14d0313f1c3f9fe392716d187977a512",
+  "finalToolRealCandidateStillPasses": true,
+  "edgeFixtureHtmlByteIdenticalAfterFix": true,
+  "nativeNewlineComparison": "CRLF bytes produced by Windows Path.write_text; initial LF-only encoder comparison corrected"
+}

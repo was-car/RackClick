@@ -1,0 +1,17 @@
+{
+  "repository": "Fuente aislada Data20 con los deltas39–42; no usar raíz concurrente como sustituto equivalente.",
+  "runtime": "SDK fijado10.0.401/runtime10.0.12;PG17.11;Node24.21.0;EdgeCDP local existente",
+  "build": "No se ejecuta build43. Verificar servidor768df75e y Quality77440399 completos en EJECUCIONES antes de usar binarios conservados.",
+  "frontend": "18 archivos del FRONTEND.json de este paso43; appf46d3b69 completo en EJECUCIONES. Fuentes/frontend medidos antes y después.",
+  "facts": [
+    "RackClick.Quality.Tests.MfaBrowserGuiTests.BrowserEnrollsThenRequiresSecondFactorOnTheNextLogin",
+    "RackClick.Quality.Tests.MfaBrowserGuiTests.BrowserReauthenticatesOriginalUserThroughMfaBeforeResumingOperations",
+    "RackClick.Quality.Tests.MfaBrowserGuiTests.BrowserRecoversOriginalIntentAcrossReloadAndIndependentSessions",
+    "RackClick.Quality.Tests.MfaBrowserGuiTests.BrowserPreservesRc9AuthenticationAppearanceAndThreeLanguages",
+    "RackClick.Quality.Tests.MfaRecoveryHttpTests.BrowserCanGenerateCodesAndRecoverOnlyThroughNewAuthenticatorEnrollment"
+  ],
+  "command": "dotnet vstest <Quality-verificado.dll> /TestCaseFilter:FullyQualifiedName=<caso> /Logger:trx;LogFileName=result.trx /ResultsDirectory:<salida-privada-nueva>",
+  "environment": "PG_ADMIN y frontend/output explícitos en un laboratorio nuevo. RACKCLICK_MFA_GUI_FRONTEND/OUTPUT para cuatroFacts; RACKCLICK_P3_FRONTEND/REPOSITORY/MFA_OUTPUT para recuperación. No fijar secretos en un comando ni reutilizar conexión instalada.",
+  "isolation": "pg_support.Lab crea y arranca un clúster privado; losFacts crean/eliminan DB y roles propios. Invocaciones secuenciales con salida separada, laboratorio cerrado en finally. Proveedor sólo DI de pruebas, runtime sin DDL y HTTPloopback. No VM/SCM/TLS/DPAPI.",
+  "nodeReuse": "Reutilización inicial1389 del paso42; después de R01 usar regresión final43 de1395/1395. No sumar ejecuciones."
+}

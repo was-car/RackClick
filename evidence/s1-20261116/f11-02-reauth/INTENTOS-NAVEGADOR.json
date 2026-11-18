@@ -1,0 +1,285 @@
+[
+  {
+    "run": "browser-corrected-0511d7dbfe2c4b29b6250888e00e62fd",
+    "counts": {
+      "total": "2",
+      "executed": "2",
+      "passed": "1",
+      "failed": "1",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "exitCode": 1,
+    "stage": "preferences",
+    "diagnostic": "CDP timeout at Runtime.evaluate",
+    "checksCompleted": [
+      "Synthetic actor completes initial enrollment before any operation.",
+      "Expired user creation reauth waits for MFA; same actor and original intention recovered, password cleared, no automatic creation, explicit query/cancel."
+    ],
+    "inputManifestSha256": "64f85d629293fc22472c46f4d623d9a701926b3995d2aba4a4b821b42fca9000",
+    "newFactFinal": false,
+    "referenceAccepted": false,
+    "runtimeExceptions": 0,
+    "creationState": null
+  },
+  {
+    "run": "browser-corrected-8c070c50d21648a2b9502c8f8ddb6da3",
+    "counts": {
+      "total": "1",
+      "executed": "1",
+      "passed": "1",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "exitCode": 0,
+    "stage": null,
+    "diagnostic": null,
+    "checksCompleted": [
+      "Synthetic actor completes initial enrollment before any operation.",
+      "Expired user creation reauth waits for MFA; same actor and original intention recovered, password cleared, no automatic creation, explicit query/cancel.",
+      "Expired preferences reauth waits for MFA, retains same actor and pending intention, performs no automatic setting write and allows explicit lookup/cancel."
+    ],
+    "inputManifestSha256": "cdb3248f9a423e35ed7d8a86ba282acc63925cee6a9641481f9150ec9985efde",
+    "newFactFinal": true,
+    "referenceAccepted": false,
+    "runtimeExceptions": 0,
+    "creationState": null
+  },
+  {
+    "run": "browser-corrected-98a029dc65544b3596aaa37b47efeab8",
+    "counts": {
+      "total": "2",
+      "executed": "2",
+      "passed": "1",
+      "failed": "1",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "exitCode": 1,
+    "stage": "user_creation",
+    "diagnostic": "Timeout at paused original POST",
+    "checksCompleted": [
+      "Synthetic actor completes initial enrollment before any operation."
+    ],
+    "inputManifestSha256": "693d0437bae0e9fb29e6592a25b96f3966226f1761708faec356363fb82932bb",
+    "newFactFinal": false,
+    "referenceAccepted": false,
+    "runtimeExceptions": 0,
+    "creationState": null
+  },
+  {
+    "run": "browser-corrected-d9a4e2a606b34577aa2342a6ff4249a5",
+    "counts": {
+      "total": "1",
+      "executed": "1",
+      "passed": "0",
+      "failed": "1",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "exitCode": 1,
+    "stage": "user_creation",
+    "diagnostic": "Timeout at explicit cancellation of unsent creation",
+    "checksCompleted": [
+      "Synthetic actor completes initial enrollment before any operation."
+    ],
+    "inputManifestSha256": "856d0daf1ab1e54fbc519213c6a3e34b27f7cab010e121ac603a2516ad523c10",
+    "newFactFinal": false,
+    "referenceAccepted": false,
+    "runtimeExceptions": 0,
+    "creationState": {
+      "hasForm": true,
+      "usernameValid": true,
+      "passwordValid": false,
+      "submitDisabled": false,
+      "inputDisabled": false,
+      "fieldsetDisabled": false,
+      "formValid": false
+    }
+  },
+  {
+    "run": "browser-reference-3ffdf1d07e69437f87f49430227b18d6",
+    "counts": {
+      "total": "1",
+      "executed": "1",
+      "passed": "0",
+      "failed": "1",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "exitCode": 1,
+    "stage": "user_creation",
+    "diagnostic": "Timeout at creation form enabled and valid",
+    "checksCompleted": [
+      "Synthetic actor completes initial enrollment before any operation."
+    ],
+    "inputManifestSha256": "e44ba5d645ba7a3e79e58d0789748d70b8d376fd622d4432cfeb77964434d02f",
+    "newFactFinal": false,
+    "referenceAccepted": false,
+    "runtimeExceptions": 0,
+    "creationState": {
+      "hasForm": true,
+      "usernameValid": false,
+      "passwordValid": true,
+      "submitDisabled": false,
+      "inputDisabled": false,
+      "fieldsetDisabled": false,
+      "formValid": false
+    }
+  },
+  {
+    "run": "browser-reference-6b38a9c03f9645269ebc2e89d88faee4",
+    "counts": {
+      "total": "1",
+      "executed": "1",
+      "passed": "0",
+      "failed": "1",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "exitCode": 1,
+    "stage": "user_creation",
+    "diagnostic": "Timeout at local user creation reauth form",
+    "checksCompleted": [
+      "Synthetic actor completes initial enrollment before any operation."
+    ],
+    "inputManifestSha256": "bffe7943d1f1e8e2efb070d51f3d6fc2513a1ae5e25ffc45bea02ac4a819bd49",
+    "newFactFinal": false,
+    "referenceAccepted": true,
+    "runtimeExceptions": 0,
+    "creationState": {
+      "hasForm": true,
+      "usernameValid": true,
+      "passwordValid": true,
+      "submitDisabled": true,
+      "inputDisabled": false,
+      "fieldsetDisabled": false,
+      "formValid": true
+    }
+  },
+  {
+    "run": "browser-reference-bc9d92aa53014d649f7ba4fe1c716190",
+    "counts": {
+      "total": "1",
+      "executed": "1",
+      "passed": "0",
+      "failed": "1",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "exitCode": 1,
+    "stage": "user_creation",
+    "diagnostic": "Timeout at creation form enabled and valid",
+    "checksCompleted": [
+      "Synthetic actor completes initial enrollment before any operation."
+    ],
+    "inputManifestSha256": "d39b4e7c5f38cb3a2a06f36615a9769635cb0567cc02dc51ab2a99de5ae67ec0",
+    "newFactFinal": false,
+    "referenceAccepted": false,
+    "runtimeExceptions": 0,
+    "creationState": null
+  },
+  {
+    "run": "browser-reference-dc04d5f352794065b35a2b6d65139d6b",
+    "counts": {
+      "total": "1",
+      "executed": "1",
+      "passed": "0",
+      "failed": "1",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "exitCode": 1,
+    "stage": "user_creation",
+    "diagnostic": "Timeout at paused original POST",
+    "checksCompleted": [
+      "Synthetic actor completes initial enrollment before any operation."
+    ],
+    "inputManifestSha256": "6d8a1890c580676521be9a281a09aa25458cc579bf63290179e85877fbaa0f05",
+    "newFactFinal": false,
+    "referenceAccepted": false,
+    "runtimeExceptions": 0,
+    "creationState": null
+  }
+]

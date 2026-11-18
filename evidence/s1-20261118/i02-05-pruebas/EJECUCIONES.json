@@ -1,0 +1,298 @@
+{
+  "kind": "New executions this turn; legacy API/GUI are explicitly v1",
+  "runs": [
+    {
+      "serverSha256": "346867a0b14e3aec243b3a788e13181e733beba9ebad918a281a9a2799de47f2",
+      "frontendSha256": "f46d3b692a6c04a73753425ae29bf809090456992792bc39a2f0478d9181dff7",
+      "files": 76,
+      "mode": "snapshot",
+      "exitCode": 0,
+      "vmAccessed": false,
+      "dAccessed": false,
+      "installed": false,
+      "privateLogsSha256": [],
+      "privateBinlogsSha256": []
+    },
+    {
+      "binlogs": 1,
+      "mode": "build",
+      "exitCode": 0,
+      "vmAccessed": false,
+      "dAccessed": false,
+      "installed": false,
+      "privateLogsSha256": [
+        {
+          "name": "execution.private.log",
+          "sha256": "097a58c4b8deaeca1f0135875385fd971abc526ee9096b611370f7dce8058d7d"
+        }
+      ],
+      "privateBinlogsSha256": [
+        "a8d8e09f0fcb5f08c03216988190b83fcebd5c0d05a4ff916f826586f7cddd54"
+      ]
+    },
+    {
+      "tests": {
+        "total": 4,
+        "executed": 4,
+        "passed": 4,
+        "failed": 0,
+        "error": 0,
+        "timeout": 0,
+        "aborted": 0,
+        "inconclusive": 0,
+        "passedButRunAborted": 0,
+        "notRunnable": 0,
+        "notExecuted": 0,
+        "disconnected": 0,
+        "warning": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      },
+      "cases": [
+        {
+          "name": "RackClick.Quality.Tests.CompensationEvidenceConcurrencyTests.SameEvidenceKeyWaitsForRealLockThenPreservesCommitOrAllowsAbortedKey(firstCommits: True)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.CompensationEvidenceConcurrencyTests.IndependentEvidenceKeysCanCommitWhileAnotherSectionIsStillProducing",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.CompensationEvidenceConcurrencyTests.OuterAuditFailureRollsBackSuccessfulSectionAndCallerEditWithoutChangingPriorEvidence",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.CompensationEvidenceConcurrencyTests.SameEvidenceKeyWaitsForRealLockThenPreservesCommitOrAllowsAbortedKey(firstCommits: False)",
+          "outcome": "Passed"
+        }
+      ],
+      "postgresql": "17.11",
+      "runtimeRestricted": true,
+      "transport": "Direct component/Npgsql, not HTTP inverse tests",
+      "componentSqlSha256": "96ddf78da52e9ad23cacc69f93952ba8580834cd4a5947611211d927dc9f2793",
+      "binlogs": 1,
+      "ownClusterStopped": true,
+      "mode": "pg",
+      "exitCode": 0,
+      "vmAccessed": false,
+      "dAccessed": false,
+      "installed": false,
+      "privateLogsSha256": [
+        {
+          "name": "bootstrap.private.log",
+          "sha256": "fedb737a89c4c393d103083bc7dc5e18e69f382c9f0afccee29e831a49ba9fc5"
+        },
+        {
+          "name": "execution.private.log",
+          "sha256": "893daf4dd30777ea01a14cb8690bd6a352e90882ee3b7f962ccd50dde4d44976"
+        }
+      ],
+      "privateBinlogsSha256": [
+        "542736dfb357a28506634d9eb409a50b0e31e4b03473ee5932951090fb27b804"
+      ]
+    },
+    {
+      "testsRun": 20,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "test": "test_group_edit_evidence.GroupEditEvidence.test_growth_captures_full_persisted_rows_and_scope",
+          "status": "passed",
+          "elapsedSeconds": 5.328
+        },
+        {
+          "test": "test_group_edit_evidence.GroupEditEvidence.test_reduction_replay_restart_and_inverse_restores_evidence",
+          "status": "passed",
+          "elapsedSeconds": 6.609
+        },
+        {
+          "test": "test_group_edit_evidence.GroupEditEvidence.test_audit_failure_rolls_back_edit_and_evidence",
+          "status": "passed",
+          "elapsedSeconds": 5.36
+        },
+        {
+          "test": "test_group_edit_evidence.GroupEditEvidence.test_oversize_evidence_is_explicitly_unavailable_as_a_pair",
+          "status": "passed",
+          "elapsedSeconds": 5.656
+        },
+        {
+          "test": "test_group_growth_compensation.GroupGrowthCompensation.test_pure_growth_restores_exact_rows_and_feed_has_no_fake_port_updates",
+          "status": "passed",
+          "elapsedSeconds": 5.531
+        },
+        {
+          "test": "test_group_growth_compensation.GroupGrowthCompensation.test_replay_committed_cancel_restart_and_second_inverse",
+          "status": "passed",
+          "elapsedSeconds": 6.844
+        },
+        {
+          "test": "test_group_growth_compensation.GroupGrowthCompensation.test_mixed_edit_and_incomplete_or_corrupt_evidence_fail_closed",
+          "status": "passed",
+          "elapsedSeconds": 7.719
+        },
+        {
+          "test": "test_group_growth_compensation.GroupGrowthCompensation.test_current_state_and_later_revision_conflicts_preserve_rows",
+          "status": "passed",
+          "elapsedSeconds": 6.0
+        },
+        {
+          "test": "test_group_growth_compensation.GroupGrowthCompensation.test_actor_client_scope_permissions_and_csrf",
+          "status": "passed",
+          "elapsedSeconds": 7.734
+        },
+        {
+          "test": "test_group_growth_compensation.GroupGrowthCompensation.test_audit_failure_and_concurrent_attempts_are_atomic",
+          "status": "passed",
+          "elapsedSeconds": 5.5
+        },
+        {
+          "test": "test_group_growth_compensation.GroupGrowthCompensation.test_permission_revoked_while_waiting_on_device_lock",
+          "status": "passed",
+          "elapsedSeconds": 8.938
+        },
+        {
+          "test": "test_group_reduction_compensation.GroupReductionCompensation.test_restores_exact_ids_rows_cables_dates_and_unavailable_feed_context",
+          "status": "passed",
+          "elapsedSeconds": 5.875
+        },
+        {
+          "test": "test_group_reduction_compensation.GroupReductionCompensation.test_no_cables_replay_committed_cancel_restart_and_latest_fence",
+          "status": "passed",
+          "elapsedSeconds": 7.312
+        },
+        {
+          "test": "test_group_reduction_compensation.GroupReductionCompensation.test_missing_incomplete_corrupt_evidence_and_mixed_rename_fail_closed",
+          "status": "passed",
+          "elapsedSeconds": 9.36
+        },
+        {
+          "test": "test_group_reduction_compensation.GroupReductionCompensation.test_changed_rows_reused_ids_and_later_revision_conflict_without_overwrite",
+          "status": "passed",
+          "elapsedSeconds": 7.265
+        },
+        {
+          "test": "test_group_reduction_compensation.GroupReductionCompensation.test_remote_reserved_blocked_occupied_or_missing_is_not_displaced",
+          "status": "passed",
+          "elapsedSeconds": 8.016
+        },
+        {
+          "test": "test_group_reduction_compensation.GroupReductionCompensation.test_actor_customer_scope_csrf_and_revoked_permission",
+          "status": "passed",
+          "elapsedSeconds": 8.265
+        },
+        {
+          "test": "test_group_reduction_compensation.GroupReductionCompensation.test_audit_failure_rolls_back_restoration_and_concurrent_attempts_commit_once",
+          "status": "passed",
+          "elapsedSeconds": 6.438
+        },
+        {
+          "test": "test_group_reduction_compensation.GroupReductionCompensation.test_session_expiring_during_device_wait_blocks_restoration",
+          "status": "passed",
+          "elapsedSeconds": 9.531
+        },
+        {
+          "test": "test_group_reduction_compensation.GroupReductionCompensation.test_all_groups_removed_power_pair_revalidated_before_exact_restore",
+          "status": "passed",
+          "elapsedSeconds": 6.078
+        }
+      ],
+      "selection": {
+        "test_group_edit_evidence": [
+          "test_growth_captures_full_persisted_rows_and_scope",
+          "test_reduction_replay_restart_and_inverse_restores_evidence",
+          "test_audit_failure_rolls_back_edit_and_evidence",
+          "test_oversize_evidence_is_explicitly_unavailable_as_a_pair"
+        ],
+        "test_group_growth_compensation": [
+          "test_pure_growth_restores_exact_rows_and_feed_has_no_fake_port_updates",
+          "test_replay_committed_cancel_restart_and_second_inverse",
+          "test_mixed_edit_and_incomplete_or_corrupt_evidence_fail_closed",
+          "test_current_state_and_later_revision_conflicts_preserve_rows",
+          "test_actor_client_scope_permissions_and_csrf",
+          "test_audit_failure_and_concurrent_attempts_are_atomic",
+          "test_permission_revoked_while_waiting_on_device_lock"
+        ],
+        "test_group_reduction_compensation": [
+          "test_restores_exact_ids_rows_cables_dates_and_unavailable_feed_context",
+          "test_no_cables_replay_committed_cancel_restart_and_latest_fence",
+          "test_missing_incomplete_corrupt_evidence_and_mixed_rename_fail_closed",
+          "test_changed_rows_reused_ids_and_later_revision_conflict_without_overwrite",
+          "test_remote_reserved_blocked_occupied_or_missing_is_not_displaced",
+          "test_actor_customer_scope_csrf_and_revoked_permission",
+          "test_audit_failure_rolls_back_restoration_and_concurrent_attempts_commit_once",
+          "test_session_expiring_during_device_wait_blocks_restoration",
+          "test_all_groups_removed_power_pair_revalidated_before_exact_restore"
+        ]
+      },
+      "postgresql": "17.11",
+      "transport": "Real local HTTP Development; existing v1 group inverses only",
+      "serverSha256": "346867a0b14e3aec243b3a788e13181e733beba9ebad918a281a9a2799de47f2",
+      "frontendSha256": "f46d3b692a6c04a73753425ae29bf809090456992792bc39a2f0478d9181dff7",
+      "snapshotInputsUnchanged": true,
+      "ownClusterStopped": true,
+      "mode": "api",
+      "exitCode": 0,
+      "vmAccessed": false,
+      "dAccessed": false,
+      "installed": false,
+      "privateLogsSha256": [
+        {
+          "name": "execution.private.log",
+          "sha256": "1ccc3aa681001a16d04417776378acc873c14dcd9bb6c02dd7a7e296747ae51f"
+        }
+      ],
+      "privateBinlogsSha256": []
+    },
+    {
+      "result": "PASS",
+      "qaTouched": false,
+      "vmTouched": false,
+      "newCluster": true,
+      "fixture": "SQL synthetic; writes under test use GUI",
+      "dllSha256": "346867a0b14e3aec243b3a788e13181e733beba9ebad918a281a9a2799de47f2",
+      "browserScriptSha256": "671a05ee67d11d2b6fb4948b8ca491d5ac15240659e40f444156c2edb7659436",
+      "browserExitCode": 0,
+      "nineSqlTablesExactlyRestored": true,
+      "persistenceAfterServerRestart": true,
+      "postgresql": "17.11",
+      "labStopped": true,
+      "serversStopped": true,
+      "elapsedSeconds": 29.75,
+      "inputsUnchanged": true,
+      "browserResult": "PASS",
+      "browserChecks": [
+        "Growth: exact IDs, checkbox required, cancel/reopen, confirmed undo and all original rows preserved.",
+        "Reduction: removed group/port/cable UUIDs, server preview, lost committed response, reload and exact original replay; no duplicate commit.",
+        "Independent browser context reads the same restored data.",
+        "Reader has no undo candidate or editing privilege."
+      ],
+      "browserVersion": "Edg/157.0.4341.60",
+      "jsExceptionCount": 0,
+      "serverSha256": "346867a0b14e3aec243b3a788e13181e733beba9ebad918a281a9a2799de47f2",
+      "frontendSha256": "f46d3b692a6c04a73753425ae29bf809090456992792bc39a2f0478d9181dff7",
+      "snapshotInputsUnchanged": true,
+      "mode": "gui",
+      "exitCode": 0,
+      "vmAccessed": false,
+      "dAccessed": false,
+      "installed": false,
+      "privateLogsSha256": [
+        {
+          "name": "execution.private.log",
+          "sha256": "8d69fcd7272c9c23fa63595588a0bd64a2892ac02e9361a8804aed296d153aa5"
+        }
+      ],
+      "privateBinlogsSha256": []
+    }
+  ],
+  "notATddRed": "New coverage against existing code; no product defect observed or claimed",
+  "oldEvidenceReusedNotRerun": {
+    "authorUnit": 163,
+    "authorPg": 9,
+    "reviewerControls": 24
+  },
+  "dAccessed": false
+}

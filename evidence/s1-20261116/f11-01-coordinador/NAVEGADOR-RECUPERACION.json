@@ -1,0 +1,121 @@
+{
+  "result": "PASS",
+  "checks": [
+    "first_enrollment_required_before_session",
+    "ten_private_one_time_values_never_in_browser_storage",
+    "recovery_revokes_old_session_and_grants_no_api_authority",
+    "only_confirmed_new_authenticator_restores_full_access"
+  ],
+  "responses": [
+    {
+      "route": "current_session",
+      "status": 401
+    },
+    {
+      "route": "password_login",
+      "status": 202
+    },
+    {
+      "route": "current_session",
+      "status": 401
+    },
+    {
+      "route": "mfa_authentication",
+      "status": 200
+    },
+    {
+      "route": "mfa_authentication",
+      "status": 200
+    },
+    {
+      "route": "current_session",
+      "status": 200
+    },
+    {
+      "route": "current_session",
+      "status": 200
+    },
+    {
+      "route": "self_status",
+      "status": 200
+    },
+    {
+      "route": "current_session",
+      "status": 200
+    },
+    {
+      "route": "self_status",
+      "status": 200
+    },
+    {
+      "route": "preferences",
+      "status": 200
+    },
+    {
+      "route": "current_session",
+      "status": 401
+    },
+    {
+      "route": "password_login",
+      "status": 202
+    },
+    {
+      "route": "mfa_authentication",
+      "status": 202
+    },
+    {
+      "route": "current_session",
+      "status": 401
+    },
+    {
+      "route": "current_session",
+      "status": 401
+    },
+    {
+      "route": "current_session",
+      "status": 401
+    },
+    {
+      "route": "mfa_authentication",
+      "status": 200
+    },
+    {
+      "route": "mfa_authentication",
+      "status": 200
+    },
+    {
+      "route": "current_session",
+      "status": 200
+    },
+    {
+      "route": "current_session",
+      "status": 200
+    },
+    {
+      "route": "self_status",
+      "status": 200
+    },
+    {
+      "route": "preferences",
+      "status": 200
+    },
+    {
+      "route": "current_session",
+      "status": 200
+    },
+    {
+      "route": "self_status",
+      "status": 200
+    },
+    {
+      "route": "current_session",
+      "status": 200
+    }
+  ],
+  "browser": "Edg/157.0.4341.60",
+  "provider": "synthetic-test-DI",
+  "transport": "Kestrel-loopback-HTTP",
+  "serviceTokenTested": false,
+  "productionOrQaEnabled": false,
+  "runtimeExceptions": 0
+}

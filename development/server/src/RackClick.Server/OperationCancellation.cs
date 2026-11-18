@@ -35,7 +35,11 @@ public sealed class OperationCancellation(NpgsqlDataSource source)
         Actor actor, Guid requestId, string requestHash, CancellationToken ct)
     {
         if (await Find(db, tx, actor, requestId, ct) is { } canceled)
-            throw new DomainError(409, canceled.Hash == requestHash ? "operation_cancelled" : "request_id_reused");
+            // SHA hex representation only: schema003 stores uppercase, whereas
+            // the explicit new v2 request profile emits lowercase. This never
+            // case-folds a session identity, request body or caller credential.
+            throw new DomainError(409, string.Equals(canceled.Hash,requestHash,StringComparison.OrdinalIgnoreCase)
+                ? "operation_cancelled" : "request_id_reused");
     }
 
     // Caller holds LockOperation and has checked inventory.read for this customer.
@@ -56,21 +60,26 @@ public sealed class OperationCancellation(NpgsqlDataSource source)
         string requestHash = InventoryStore.RequestDigest(customer, original, expected);
         await using var db = await source.OpenConnectionAsync(ct);
         await using var tx = await db.BeginTransactionAsync(ct);
-        await PostgresStore.LockOperation(db, tx, actor, requestId, ct);
-        if (!await PostgresStore.Can(db, tx, actor, customer, Capabilities.InventoryRead, ct))
-            throw new DomainError(404, "not_found");
-
-        long revision;
-        await using (var command = Command(db, tx,
-            "SELECT revision FROM customer WHERE systemhaus_id=@house AND id=@customer FOR UPDATE",
-            ("house", actor.HouseId), ("customer", customer)))
-            revision = await command.ExecuteScalarAsync(ct) is long value ? value : throw new DomainError(404, "not_found");
-        await PostgresStore.RequireCurrentSession(db, tx, actor, ct);
-        if (!await PostgresStore.Can(db, tx, actor, customer, Capabilities.InventoryRead, ct))
-            throw new DomainError(404, "not_found");
+        long revision=await InventoryInverseAuthority.AcquireAsync(db,tx,actor,customer,requestId,ct);
+        var metadata=await InventoryStore.ForwardReplayMetadata(db,tx,actor,customer,requestId,ct);
         string capability = original.Type.EndsWith(".delete", StringComparison.Ordinal)
             ? Capabilities.InventoryDelete : Capabilities.InventoryEdit;
-        if (!await PostgresStore.Can(db, tx, actor, customer, capability, ct)) throw new DomainError(403, "forbidden");
+        async Task Authorize()
+        {
+            await PostgresStore.RequireCurrentSession(db,tx,actor,ct);
+            if(metadata is not null)
+            {
+                await InventoryInverseAuthority.RequireReplayAsync(db,tx,actor,customer,metadata,ct);
+                await CompensationOperationSources.AuthorizeAsync(db,tx,actor,customer,metadata,metadata.Mode=="redo",true,ct);
+            }
+            else
+            {
+                if(!await PostgresStore.Can(db,tx,actor,customer,Capabilities.InventoryRead,ct))throw new DomainError(404,"not_found");
+                if(!await PostgresStore.Can(db,tx,actor,customer,capability,ct))throw new DomainError(403,"forbidden");
+            }
+            await PostgresStore.RequireCurrentSession(db,tx,actor,ct);
+        }
+        await Authorize();
 
         string? committed = null;
         await using (var command = Command(db, tx, """
@@ -86,7 +95,7 @@ public sealed class OperationCancellation(NpgsqlDataSource source)
         if (committed is not null)
         {
             // Cancellation cannot undo an earlier commit. Return its original authoritative result.
-            await tx.CommitAsync(ct);
+            await Authorize();await tx.CommitAsync(ct);
             return new JsonObject { ["state"] = "committed", ["customerId"] = customer,
                 ["requestId"] = requestId, ["revision"] = revision,
                 ["operation"] = JsonNode.Parse(committed) }.ToJsonString();
@@ -95,10 +104,14 @@ public sealed class OperationCancellation(NpgsqlDataSource source)
         {
             if (canceled.Customer != customer || canceled.Hash != requestHash)
                 throw new DomainError(409, "request_id_reused");
-            await tx.CommitAsync(ct);
+            await Authorize();await tx.CommitAsync(ct);
             return canceled.Result;
         }
 
+        // Confirmed v1 receipts remain queryable after a later adaptation adds
+        // modern evidence to their source. Only a new cancellation intent must
+        // pass the no-consent legacy selector; never demote an existing v2 hash.
+        await InventoryStore.RequireLegacyControlSelection(db,tx,actor,customer,original.Type,InventoryJson.Object(original.Payload),ct);
         Guid operationId = Guid.NewGuid();
         string result = JsonSerializer.Serialize(new { state = "cancelled", customerId = customer,
             requestId, revision, operationId, operation = (object?)null }, Json);
@@ -117,7 +130,7 @@ public sealed class OperationCancellation(NpgsqlDataSource source)
             ("after", JsonSerializer.Serialize(new { state = "cancelled", customerId = customer, requestHash,
                 originalType = original.Type, revision }, Json))))
             await command.ExecuteNonQueryAsync(ct);
-        await tx.CommitAsync(ct);
+        await Authorize();await tx.CommitAsync(ct);
         return result;
     }
 }

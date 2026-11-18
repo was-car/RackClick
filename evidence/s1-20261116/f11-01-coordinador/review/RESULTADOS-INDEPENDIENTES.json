@@ -1,0 +1,87 @@
+{
+  "date": "2026-11-16",
+  "scope": "F-11.01 only",
+  "independentReviewer": true,
+  "productEdited": false,
+  "head": "25c6226e0c82696e496e483e506035cd7cade4fa",
+  "executable": "C:/RackClick_SVR/.local/node-v24.21.0-win-x64/node.exe",
+  "sourceHashes": [
+    {
+      "path": "development/frontend/src/api.ts",
+      "sha256": "e1e8f0a09a4cd928738dc87d2953ecf34e91c8c5bc2744b3089feb21c789deb2"
+    },
+    {
+      "path": "development/frontend/tests/api.test.mjs",
+      "sha256": "4e5d689837dc04695c6686c4e1821a1f866a7c2af7143763b755081f542dcf8c"
+    },
+    {
+      "path": "development/frontend/tests/authentication-coordinator.test.mjs",
+      "sha256": "65b5cfd93fb72b912c99eb779708816f0a15ff03c40f3b8f71fcb7a0091ca3e2"
+    },
+    {
+      "path": ".local/f1101-review-20261116/probes.test.mjs",
+      "sha256": "85bfe82bd686ef7d1e08f988c5ecb5e3a59719d5e993be90293380e80290d080"
+    }
+  ],
+  "ownRuns": [
+    {
+      "args": "--test development/frontend/tests/authentication-coordinator.test.mjs",
+      "tests": 17,
+      "passed": 17,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "exitCode": 0,
+      "privateLog": ".local/f1101-review-20261116/node-17.private.log"
+    },
+    {
+      "args": "--test .local/f1101-review-20261116/baseline-coordinator.test.mjs",
+      "baselineImportOnly": true,
+      "tests": 17,
+      "passed": 6,
+      "failed": 11,
+      "skipped": 0,
+      "cancelled": 0,
+      "exitCode": 1,
+      "expectedFailure": true,
+      "privateLog": ".local/f1101-review-20261116/baseline-node-17.private.log"
+    },
+    {
+      "args": "--test .local/f1101-review-20261116/probes.test.mjs",
+      "tests": 18,
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "exitCode": 0,
+      "privateLog": ".local/f1101-review-20261116/probes.private.log"
+    }
+  ],
+  "readOnlyOtherRuns": {
+    "node": {
+      "files": 91,
+      "passed": 1064,
+      "failed": 0,
+      "skipped": 0,
+      "executedByReviewer": false
+    },
+    "browser": {
+      "factsPassed": 2,
+      "factsFailed": 0,
+      "loginChecks": 6,
+      "recoveryChecks": 4,
+      "pgVersion": "17.11",
+      "executedByReviewer": false,
+      "frontendHashAtStartup": false,
+      "frontendHashObservedAfterRun": "cf25a02a8739707fafbdaddac570c722ba6e4fb34a40038204cccfa982736d29",
+      "runnerHashObservedAfterRun": "27db4edf14733402e254abd33db88c05e50580de73c3a2eede551a4c4dfbe759",
+      "transport": "Kestrel loopback HTTP",
+      "keyProvider": "synthetic DI",
+      "nativeTlsServiceDpapiTested": false
+    }
+  },
+  "result": "Favorable, limited to F-11.01",
+  "fullF11Accepted": false,
+  "native20Accepted": false,
+  "ledgerChanged": false
+}

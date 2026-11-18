@@ -1,3 +1,5 @@
+> Quellstand 18.11.2026: main verwendet jetzt Schema 49. Der bisherige Quelldemo-Starter bleibt auf 48 festgelegt und lehnt49 ab. Für die Demo Windows Online20 verwenden; Entwicklerprüfung49 siehe docs/I02-04-VERIFICACION-REPRODUCIBLE.md.
+
 # RackClick aus GitHub bauen und ausprobieren
 
 **[English](GETTING-STARTED.en.md) · [Deutsch](GETTING-STARTED.de.md) · [Español](INSTALACION-DESDE-GITHUB.md)**

@@ -1,0 +1,23 @@
+{
+  "scope": "Actual NameDialog effect with document/ref/input seams; no React mount, browser, build or suite.",
+  "label": "before42",
+  "sourceSha256": "580a8a60b69ab69817329ac5fa1f3bd69079a63e9e95afe3860e61e69a75e55f",
+  "checks": [
+    {
+      "name": "opening captures the original opener and cleanup restores it after ref detachment",
+      "result": "FAIL",
+      "diagnostic": "Expected values to be strictly equal:\n\n0 !== 1\n"
+    },
+    {
+      "name": "replacement dialog and disconnected opener are both left untouched",
+      "result": "FAIL",
+      "diagnostic": "replacement closed"
+    },
+    {
+      "name": "a missing opener still closes the captured original dialog after unmount",
+      "result": "FAIL",
+      "diagnostic": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    'show-original',\n    'focus-input',\n-   'close-original'\n  ]\n"
+    }
+  ],
+  "result": "FAIL"
+}

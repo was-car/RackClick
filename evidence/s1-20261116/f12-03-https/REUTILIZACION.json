@@ -1,0 +1,169 @@
+{
+  "nativeAdaptations": {
+    "ancestor": "F09.04 native48; sources preserved",
+    "files": [
+      {
+        "path": "Common48.ps1",
+        "source": "381db399aa5707214201288b9433563100bbf6d5d56b3786ff01893c2b35940f",
+        "adapted": "3940f526f7199eac0958c480c7d13d3343763ece39bf08377d9671f43119e2ca"
+      },
+      {
+        "path": "Initialize48.ps1",
+        "source": "2ddb45b22721b70838f6c4dd6b872d35e21391c350195ebeb6fe124be5786f16",
+        "adapted": "95beadd9777646bc24c0d4e09e9184a641a5db39575f8707ba5bab7af01d949c"
+      },
+      {
+        "path": "Operator48.ps1",
+        "source": "b7bb80d5388e20c8ec0b46f43ec9657dbb61805bb3394e2ea964732f7d65bbc7",
+        "adapted": "c80bc1b77e628ee0c2447e5fc673b071f20bde78c0dc9f6048f7d4225f8a9505"
+      },
+      {
+        "path": "Runtime48.ps1",
+        "source": "4313316d3373321fecf0e81a769ae83d1aceb9b42853aefe735aa65814485c77",
+        "adapted": "4b836c2ba6fd000b377c085ab2866723d7ff2308227d00958042e7deff91aaf0"
+      },
+      {
+        "path": "RunSystem48.ps1",
+        "source": "a4e2295def412f272b636288a40e70257aa432c35cd1c6e1971b1acbd56b8f39",
+        "adapted": "ae98935b97dd40854bc44fd1e826eff808d40121629a43ee2f60e6d89dce8d17"
+      },
+      {
+        "path": "SystemJob48.ps1",
+        "source": "b2067c6c2e06b5b961e9ffa4aacdfe924e13b6439716d9ce9478ffe4d639af43",
+        "adapted": "3b164476525c1c181270fedd89bac64ef198565c3fc2957750b27f47670e1169"
+      }
+    ],
+    "vmContacted": false,
+    "removesLossProtocol": true,
+    "removesCustodian": true,
+    "scmShimSourceMatchesCurrent": true,
+    "applicationSource": "candidate44 only; never F0904 server publish",
+    "browserTrustNotImported": true
+  },
+  "browserAdapters": {
+    "files": [
+      {
+        "path": "browser-mfa-login.mjs",
+        "existingSource": "development/frontend/tests/browser-mfa-login.mjs",
+        "sourceSha256": "02699bd3ddf5821b873f5fbb14107c91573d1a6aa49d8371bb99f0f657e6c59d",
+        "trialSha256": "847437a34420511640813c760d0f5e60e0673ff6d7c7cc0efea8fa713470a9e6",
+        "changes": "HTTPS/localhost-only guard, private browser profile, Secure cookie/TLS checks, honest provider scope; original UI flow preserved"
+      },
+      {
+        "path": "browser-mfa-reauthentication.mjs",
+        "existingSource": "development/frontend/tests/browser-mfa-reauthentication.mjs",
+        "sourceSha256": "677c0f436efbf3e17301cec0cc43c45c4623c16c93a0df2712baca8ec80f44cc",
+        "trialSha256": "86d2da0cf6811e3c0ca4ff8619632a4eeef08bf1e78659de9ac4b8a445248f98",
+        "changes": "HTTPS/localhost-only guard, private browser profile, Secure cookie/TLS checks, honest provider scope; original UI flow preserved"
+      },
+      {
+        "path": "browser-mfa-recovery.mjs",
+        "existingSource": "development/frontend/tests/browser-mfa-recovery.mjs",
+        "sourceSha256": "eb0be44b61e0c7144fe3c11167579c9c332435301a9a31422d24b7e002178702",
+        "trialSha256": "e46edc95a0e7f63283edb7e8e3350a8ca1b69e2425c880ec37915d216e677867",
+        "changes": "HTTPS/localhost-only guard, private browser profile, Secure cookie/TLS checks, honest provider scope; original UI flow preserved"
+      }
+    ],
+    "preparedOnly": true,
+    "browserStarted": false,
+    "vmAccessed": false
+  },
+  "applicationManifestSha256": "3ef5e4e923395fe0533bd0e40430ed78516984e453fdd3905e829988ad4b2e37",
+  "serverSha256": "768df75ea0db5afa349d4d8a4191856cd83b29a19b35ab4d1541b3b5f3f177bf",
+  "frontendMapping": [
+    {
+      "source": "application/frontend/app.css",
+      "target": "server/wwwroot/app.css",
+      "sha256": "259db36410d51571cc567331bad6852dbbe67871ab64273a992b8affc06c14f7"
+    },
+    {
+      "source": "application/frontend/app.js",
+      "target": "server/wwwroot/app.js",
+      "sha256": "f46d3b692a6c04a73753425ae29bf809090456992792bc39a2f0478d9181dff7"
+    },
+    {
+      "source": "application/frontend/assets/fonts/ibm-plex-mono-latin-400-normal.woff2",
+      "target": "server/wwwroot/assets/fonts/ibm-plex-mono-latin-400-normal.woff2",
+      "sha256": "08949f728dc52d528e69b1667d15c89a5686a4ee9a296ff90983985f99c380f7"
+    },
+    {
+      "source": "application/frontend/assets/fonts/ibm-plex-mono-latin-ext-400-normal.woff2",
+      "target": "server/wwwroot/assets/fonts/ibm-plex-mono-latin-ext-400-normal.woff2",
+      "sha256": "6bc0f226a5b7884a8170e3f62c63d7675609d4631bdc5931b5cdab81821f00eb"
+    },
+    {
+      "source": "application/frontend/assets/fonts/ibm-plex-sans-latin-400-normal.woff2",
+      "target": "server/wwwroot/assets/fonts/ibm-plex-sans-latin-400-normal.woff2",
+      "sha256": "3b646991d30055a93a4ecc499713d4347953a74a947ecab435ab72070cbdab0e"
+    },
+    {
+      "source": "application/frontend/assets/fonts/ibm-plex-sans-latin-600-normal.woff2",
+      "target": "server/wwwroot/assets/fonts/ibm-plex-sans-latin-600-normal.woff2",
+      "sha256": "8960851d691c054ed38e259bdcf1a6190d157b4203ed5bb32c632a863fb8ec2f"
+    },
+    {
+      "source": "application/frontend/assets/fonts/ibm-plex-sans-latin-ext-400-normal.woff2",
+      "target": "server/wwwroot/assets/fonts/ibm-plex-sans-latin-ext-400-normal.woff2",
+      "sha256": "c93d2a12aaa280f68b9ab7b726ff8dfedda67c99ef9abed047c1847a1cc6d583"
+    },
+    {
+      "source": "application/frontend/assets/fonts/ibm-plex-sans-latin-ext-600-normal.woff2",
+      "target": "server/wwwroot/assets/fonts/ibm-plex-sans-latin-ext-600-normal.woff2",
+      "sha256": "b25dfd4f979e442ae1e25cd0894463434cf01ba21ac1a35d39f4a82bd4cc060e"
+    },
+    {
+      "source": "application/frontend/assets/fonts/space-grotesk-latin-600-normal.woff2",
+      "target": "server/wwwroot/assets/fonts/space-grotesk-latin-600-normal.woff2",
+      "sha256": "685bbbf69fa616df1ef81847c85fc76be097ddfb3468ff2257be54511ab3130f"
+    },
+    {
+      "source": "application/frontend/assets/fonts/space-grotesk-latin-ext-600-normal.woff2",
+      "target": "server/wwwroot/assets/fonts/space-grotesk-latin-ext-600-normal.woff2",
+      "sha256": "0bdc872e2806e0eb2ecca08221ea0b49d36efd9b9239a5744b81afbc0376e9cf"
+    },
+    {
+      "source": "application/frontend/index.html",
+      "target": "server/wwwroot/index.html",
+      "sha256": "1184e66ae3ae3c780b3eb43a6b5839d010511317cb8337292c2fa8aa4e2988e6"
+    },
+    {
+      "source": "application/frontend/licenses/ibm-plex-mono-LICENSE.txt",
+      "target": "server/wwwroot/licenses/ibm-plex-mono-LICENSE.txt",
+      "sha256": "23b0a9d0c6d3f140a0b77e483c5cfa6bba574325ef5cb189ed9f2fec4884533f"
+    },
+    {
+      "source": "application/frontend/licenses/ibm-plex-sans-LICENSE.txt",
+      "target": "server/wwwroot/licenses/ibm-plex-sans-LICENSE.txt",
+      "sha256": "d0283623ef57e722fd0eb688a8041589670c608ab780cd3612d06ba6f153d3fd"
+    },
+    {
+      "source": "application/frontend/licenses/react-dom-LICENSE.txt",
+      "target": "server/wwwroot/licenses/react-dom-LICENSE.txt",
+      "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85"
+    },
+    {
+      "source": "application/frontend/licenses/react-LICENSE.txt",
+      "target": "server/wwwroot/licenses/react-LICENSE.txt",
+      "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85"
+    },
+    {
+      "source": "application/frontend/licenses/space-grotesk-LICENSE.txt",
+      "target": "server/wwwroot/licenses/space-grotesk-LICENSE.txt",
+      "sha256": "18a4de52385f6b988782639d5d0cc1326e5a8c2de9a7f01d7b20d9aedcc60943"
+    },
+    {
+      "source": "application/frontend/vendor/react-dom.production.min.js",
+      "target": "server/wwwroot/vendor/react-dom.production.min.js",
+      "sha256": "21758ed084cd0e37e735722ee4f3957ea960628a29dfa6c3ce1a1d47a2d6e4f7"
+    },
+    {
+      "source": "application/frontend/vendor/react.production.min.js",
+      "target": "server/wwwroot/vendor/react.production.min.js",
+      "sha256": "4b4969fa4ef3594324da2c6d78ce8766fbbc2fd121fff395aedf997db0a99a06"
+    }
+  ],
+  "oldNativeHttpsReceipts": "Historical F09.04 uses a different application DLL and permissive chain callback; NOT credited as F12.03",
+  "step45": "HTTP TestServer/synthetic provider55/55 and4independent; NOT credited as real HTTPS/Windows provider",
+  "originalF11Browser": "Five facts24blocks/1395Node reused only as unchanged frontend context, NOT new execution",
+  "scope": "New UUID/account/SCM services/ports/roots only; fixed E binding and D exclusion. No loss/rotation/custodian actions permitted."
+}

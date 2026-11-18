@@ -1,0 +1,519 @@
+{
+  "schemaVersion": 1,
+  "checkpoint": "F-11.04",
+  "availability": "planned",
+  "installedCandidate": null,
+  "entries": [
+    {
+      "id": "base",
+      "titleEs": "Systemhaus / cliente",
+      "source": "development/frontend/src/ServerApp.jsx",
+      "routeEs": "Clientes → Crear cliente; o botón lateral con el nombre de Systemhaus. Acceso local debajo del nombre dentro del diálogo.",
+      "messageCatalog": "words",
+      "authenticationMessageCatalog": "words",
+      "signInKey": "signIn",
+      "passwordKey": "password",
+      "availability": "planned",
+      "locales": {
+        "en": {
+          "password": "Password",
+          "signIn": "Sign in",
+          "actions": {
+            "retry": "Retry confirmation"
+          }
+        },
+        "de": {
+          "password": "Passwort",
+          "signIn": "Anmelden",
+          "actions": {
+            "retry": "Bestätigung erneut anfordern"
+          }
+        },
+        "es": {
+          "password": "Contraseña",
+          "signIn": "Iniciar sesión",
+          "actions": {
+            "retry": "Reintentar confirmación"
+          }
+        }
+      }
+    },
+    {
+      "id": "inventory",
+      "titleEs": "Operación de inventario",
+      "source": "development/frontend/src/OperationDialog.jsx",
+      "routeEs": "Clientes → tarjeta del cliente → rack/operación de edición; o aviso Recuperar operación pendiente. Acceso local dentro del diálogo de operación.",
+      "messageCatalog": "inventoryWords",
+      "authenticationMessageCatalog": "inventoryWords",
+      "signInKey": "signIn",
+      "passwordKey": "password",
+      "availability": "planned",
+      "locales": {
+        "en": {
+          "password": "Password",
+          "signIn": "Sign in again",
+          "actions": {
+            "retry": "Retry confirmation",
+            "cancelPending": "Cancel pending operation"
+          }
+        },
+        "de": {
+          "password": "Passwort",
+          "signIn": "Erneut anmelden",
+          "actions": {
+            "retry": "Bestätigung erneut anfordern",
+            "cancelPending": "Offenen Vorgang abbrechen"
+          }
+        },
+        "es": {
+          "password": "Contraseña",
+          "signIn": "Iniciar sesión de nuevo",
+          "actions": {
+            "retry": "Reintentar confirmación",
+            "cancelPending": "Cancelar operación pendiente"
+          }
+        }
+      }
+    },
+    {
+      "id": "users",
+      "titleEs": "Alta de cuenta",
+      "source": "development/frontend/src/AdminUsers.jsx",
+      "routeEs": "Botón lateral Usuarios → Secciones de administración → Crear cuenta. Formulario de acceso encima del panel de controles de cuenta.",
+      "messageCatalog": "adminWords",
+      "authenticationMessageCatalog": "words",
+      "signInKey": "signIn",
+      "passwordKey": "password",
+      "availability": "planned",
+      "locales": {
+        "en": {
+          "password": "Password",
+          "signIn": "Sign in",
+          "actions": {
+            "check": "Check original result",
+            "retry": "Retry original creation",
+            "cancel": "Cancel pending creation"
+          }
+        },
+        "de": {
+          "password": "Passwort",
+          "signIn": "Anmelden",
+          "actions": {
+            "check": "Ursprüngliches Ergebnis prüfen",
+            "retry": "Ursprüngliche Anlage wiederholen",
+            "cancel": "Ausstehende Anlage abbrechen"
+          }
+        },
+        "es": {
+          "password": "Contraseña",
+          "signIn": "Iniciar sesión",
+          "actions": {
+            "check": "Consultar resultado original",
+            "retry": "Reintentar alta original",
+            "cancel": "Cancelar alta pendiente"
+          }
+        }
+      }
+    },
+    {
+      "id": "password",
+      "titleEs": "Restablecer contraseña",
+      "source": "development/frontend/src/AdminUserPassword.jsx",
+      "routeEs": "Usuarios → Usuario seleccionado → Secciones de administración → Restablecer contraseña. Acceso local sobre la contraseña nueva.",
+      "messageCatalog": "passwordWords",
+      "authenticationMessageCatalog": "passwordWords",
+      "signInKey": "login",
+      "passwordKey": "loginPassword",
+      "availability": "planned",
+      "locales": {
+        "en": {
+          "password": "Password for a NEW login",
+          "signIn": "Sign in again as this user",
+          "actions": {
+            "check": "Check reset result",
+            "retry": "Retry original reset",
+            "cancel": "Cancel pending reset"
+          }
+        },
+        "de": {
+          "password": "Passwort für NEUE Anmeldung",
+          "signIn": "Als dieser Benutzer erneut anmelden",
+          "actions": {
+            "check": "Reset-Ergebnis prüfen",
+            "retry": "Ursprünglichen Reset wiederholen",
+            "cancel": "Ausstehenden Reset abbrechen"
+          }
+        },
+        "es": {
+          "password": "Contraseña para un login NUEVO",
+          "signIn": "Iniciar sesión de nuevo con este usuario",
+          "actions": {
+            "check": "Consultar resultado de restablecimiento",
+            "retry": "Reintentar restablecimiento original",
+            "cancel": "Cancelar restablecimiento pendiente"
+          }
+        }
+      }
+    },
+    {
+      "id": "state",
+      "titleEs": "Activación de cuentas",
+      "source": "development/frontend/src/AdminUserState.jsx",
+      "routeEs": "Usuarios → Usuario seleccionado → Secciones de administración → Activación de cuentas. Acceso local sobre Acción y su selector.",
+      "messageCatalog": "stateWords",
+      "authenticationMessageCatalog": "stateWords",
+      "signInKey": "login",
+      "passwordKey": "password",
+      "availability": "planned",
+      "locales": {
+        "en": {
+          "password": "Current password",
+          "signIn": "Sign in again as this user",
+          "actions": {
+            "check": "Check state request result",
+            "retry": "Retry original state request",
+            "cancel": "Cancel pending state request"
+          }
+        },
+        "de": {
+          "password": "Aktuelles Passwort",
+          "signIn": "Als dieser Benutzer erneut anmelden",
+          "actions": {
+            "check": "Statusauftrag prüfen",
+            "retry": "Ursprünglichen Statusauftrag wiederholen",
+            "cancel": "Ausstehenden Statusauftrag abbrechen"
+          }
+        },
+        "es": {
+          "password": "Contraseña actual",
+          "signIn": "Iniciar sesión de nuevo con este usuario",
+          "actions": {
+            "check": "Consultar resultado de solicitud de estado",
+            "retry": "Reintentar solicitud de estado original",
+            "cancel": "Cancelar solicitud de estado pendiente"
+          }
+        }
+      }
+    },
+    {
+      "id": "sessions",
+      "titleEs": "Sesiones de cuenta",
+      "source": "development/frontend/src/AdminUserSessions.jsx",
+      "routeEs": "Usuarios → Usuario seleccionado → Secciones de administración → Sesiones. Acceso local dentro de ese panel.",
+      "messageCatalog": "sessionWords",
+      "authenticationMessageCatalog": "sessionWords",
+      "signInKey": "login",
+      "passwordKey": "loginPassword",
+      "availability": "planned",
+      "locales": {
+        "en": {
+          "password": "Password for a NEW login",
+          "signIn": "Sign in again as this user",
+          "actions": {
+            "check": "Check original revocation result",
+            "retry": "Retry original revocation",
+            "cancel": "Cancel pending revocation"
+          }
+        },
+        "de": {
+          "password": "Passwort für NEUE Anmeldung",
+          "signIn": "Als dieser Benutzer erneut anmelden",
+          "actions": {
+            "check": "Ursprüngliches Ergebnis prüfen",
+            "retry": "Ursprünglichen Widerruf wiederholen",
+            "cancel": "Ausstehenden Widerruf abbrechen"
+          }
+        },
+        "es": {
+          "password": "Contraseña para un login NUEVO",
+          "signIn": "Iniciar sesión de nuevo con este usuario",
+          "actions": {
+            "check": "Consultar resultado original de revocación",
+            "retry": "Reintentar revocación original",
+            "cancel": "Cancelar revocación pendiente"
+          }
+        }
+      }
+    },
+    {
+      "id": "favorites",
+      "titleEs": "Favoritos RC9",
+      "source": "development/frontend/src/InventoryCatalogFavorites.jsx",
+      "routeEs": "Clientes → tarjeta del cliente → barra de herramientas Catálogo RC9 → Mis favoritos. Recuperación y acceso local en esa sección.",
+      "messageCatalog": "favoriteWords",
+      "authenticationMessageCatalog": "favoriteWords",
+      "signInKey": "signIn",
+      "passwordKey": "password",
+      "availability": "planned",
+      "locales": {
+        "en": {
+          "password": "Password",
+          "signIn": "Sign in as the original user",
+          "actions": {
+            "query": "Check favorite request",
+            "retry": "Retry favorite request",
+            "cancel": "Cancel favorite request"
+          }
+        },
+        "de": {
+          "password": "Passwort",
+          "signIn": "Als ursprünglicher Benutzer anmelden",
+          "actions": {
+            "query": "Favoritenanfrage prüfen",
+            "retry": "Favoritenanfrage wiederholen",
+            "cancel": "Favoritenanfrage abbrechen"
+          }
+        },
+        "es": {
+          "password": "Contraseña",
+          "signIn": "Entrar como el usuario original",
+          "actions": {
+            "query": "Consultar solicitud de favorito",
+            "retry": "Reintentar solicitud de favorito",
+            "cancel": "Cancelar solicitud de favorito"
+          }
+        }
+      }
+    },
+    {
+      "id": "private",
+      "titleEs": "Plantillas privadas",
+      "source": "development/frontend/src/InventoryPrivateTemplates.jsx",
+      "routeEs": "Clientes → tarjeta del cliente → barra de herramientas Mis plantillas privadas. Acceso local dentro del diálogo de plantillas privadas.",
+      "messageCatalog": "privateTemplateWords",
+      "authenticationMessageCatalog": "privateTemplateWords",
+      "signInKey": "signIn",
+      "passwordKey": "password",
+      "availability": "planned",
+      "locales": {
+        "en": {
+          "password": "Password",
+          "signIn": "Sign in as the original user",
+          "actions": {
+            "query": "Check request",
+            "retry": "Retry original request",
+            "cancel": "Cancel original request"
+          }
+        },
+        "de": {
+          "password": "Passwort",
+          "signIn": "Als ursprünglicher Benutzer anmelden",
+          "actions": {
+            "query": "Anfrage prüfen",
+            "retry": "Ursprüngliche Anfrage wiederholen",
+            "cancel": "Ursprüngliche Anfrage abbrechen"
+          }
+        },
+        "es": {
+          "password": "Contraseña",
+          "signIn": "Entrar como el usuario original",
+          "actions": {
+            "query": "Consultar solicitud",
+            "retry": "Reintentar solicitud original",
+            "cancel": "Cancelar solicitud original"
+          }
+        }
+      }
+    },
+    {
+      "id": "configuration",
+      "titleEs": "Configuración privada",
+      "source": "development/frontend/src/InventoryPrivateTemplateEditor.jsx",
+      "routeEs": "Clientes → tarjeta del cliente → Mis plantillas privadas → Crear configuración nueva. Recuperación y acceso local en el mismo diálogo Mis plantillas privadas, encima del editor.",
+      "messageCatalog": "privateTemplateWords",
+      "authenticationMessageCatalog": "privateTemplateWords",
+      "signInKey": "signIn",
+      "passwordKey": "password",
+      "availability": "planned",
+      "locales": {
+        "en": {
+          "password": "Password",
+          "signIn": "Sign in as the original user",
+          "actions": {
+            "query": "Check request",
+            "retry": "Retry original request",
+            "cancel": "Cancel original request"
+          }
+        },
+        "de": {
+          "password": "Passwort",
+          "signIn": "Als ursprünglicher Benutzer anmelden",
+          "actions": {
+            "query": "Anfrage prüfen",
+            "retry": "Ursprüngliche Anfrage wiederholen",
+            "cancel": "Ursprüngliche Anfrage abbrechen"
+          }
+        },
+        "es": {
+          "password": "Contraseña",
+          "signIn": "Entrar como el usuario original",
+          "actions": {
+            "query": "Consultar solicitud",
+            "retry": "Reintentar solicitud original",
+            "cancel": "Cancelar solicitud original"
+          }
+        }
+      }
+    },
+    {
+      "id": "shared",
+      "titleEs": "Plantillas compartidas",
+      "source": "development/frontend/src/InventorySharedTemplates.jsx",
+      "routeEs": "Clientes → tarjeta del cliente → barra de herramientas Plantillas compartidas. Acceso local dentro del diálogo compartido.",
+      "messageCatalog": "sharedTemplateWords",
+      "authenticationMessageCatalog": "sharedTemplateWords",
+      "signInKey": "signIn",
+      "passwordKey": "password",
+      "availability": "planned",
+      "locales": {
+        "en": {
+          "password": "Password",
+          "signIn": "Sign in as the original user",
+          "actions": {
+            "query": "Check request",
+            "retry": "Retry original request",
+            "cancel": "Cancel original request"
+          }
+        },
+        "de": {
+          "password": "Passwort",
+          "signIn": "Als ursprünglicher Benutzer anmelden",
+          "actions": {
+            "query": "Anfrage prüfen",
+            "retry": "Ursprüngliche Anfrage wiederholen",
+            "cancel": "Ursprüngliche Anfrage abbrechen"
+          }
+        },
+        "es": {
+          "password": "Contraseña",
+          "signIn": "Entrar como el usuario original",
+          "actions": {
+            "query": "Consultar solicitud",
+            "retry": "Reintentar solicitud original",
+            "cancel": "Cancelar solicitud original"
+          }
+        }
+      }
+    },
+    {
+      "id": "preferences",
+      "titleEs": "Preferencias personales",
+      "source": "development/frontend/src/UserPreferences.jsx",
+      "routeEs": "Clientes / Todos los clientes → cabecera: Idioma o Tema. Recuperación y acceso local debajo de la cabecera.",
+      "messageCatalog": "userPreferenceWords",
+      "authenticationMessageCatalog": "userPreferenceWords",
+      "signInKey": "signIn",
+      "passwordKey": "password",
+      "availability": "planned",
+      "locales": {
+        "en": {
+          "password": "Password",
+          "signIn": "Sign in again",
+          "actions": {
+            "query": "Consult original",
+            "retry": "Retry original",
+            "cancel": "Cancel original"
+          }
+        },
+        "de": {
+          "password": "Passwort",
+          "signIn": "Erneut anmelden",
+          "actions": {
+            "query": "Original abfragen",
+            "retry": "Original wiederholen",
+            "cancel": "Original abbrechen"
+          }
+        },
+        "es": {
+          "password": "Contraseña",
+          "signIn": "Iniciar sesión de nuevo",
+          "actions": {
+            "query": "Consultar original",
+            "retry": "Reintentar original",
+            "cancel": "Cancelar original"
+          }
+        }
+      }
+    },
+    {
+      "id": "port-colors",
+      "titleEs": "Paleta de puertos",
+      "source": "development/frontend/src/UserPortColors.jsx",
+      "routeEs": "Clientes / Todos los clientes → cabecera Paleta → Tipos de puerto. Acceso local dentro de la paleta.",
+      "messageCatalog": "userPortColorsWords",
+      "authenticationMessageCatalog": "userPortColorsWords",
+      "signInKey": "signIn",
+      "passwordKey": "password",
+      "availability": "planned",
+      "locales": {
+        "en": {
+          "password": "Password",
+          "signIn": "Sign in again",
+          "actions": {
+            "query": "Consult original",
+            "retry": "Retry original",
+            "cancel": "Cancel original"
+          }
+        },
+        "de": {
+          "password": "Passwort",
+          "signIn": "Erneut anmelden",
+          "actions": {
+            "query": "Original abfragen",
+            "retry": "Original wiederholen",
+            "cancel": "Original abbrechen"
+          }
+        },
+        "es": {
+          "password": "Contraseña",
+          "signIn": "Iniciar sesión de nuevo",
+          "actions": {
+            "query": "Consultar original",
+            "retry": "Reintentar original",
+            "cancel": "Cancelar original"
+          }
+        }
+      }
+    },
+    {
+      "id": "category-colors",
+      "titleEs": "Paleta de categorías",
+      "source": "development/frontend/src/UserCategoryColors.jsx",
+      "routeEs": "Clientes / Todos los clientes → cabecera Paleta → Parejas de categorías. Acceso local dentro de la paleta.",
+      "messageCatalog": "userCategoryColorsWords",
+      "authenticationMessageCatalog": "userCategoryColorsWords",
+      "signInKey": "signIn",
+      "passwordKey": "password",
+      "availability": "planned",
+      "locales": {
+        "en": {
+          "password": "Password",
+          "signIn": "Sign in again",
+          "actions": {
+            "query": "Consult original",
+            "retry": "Retry original",
+            "cancel": "Cancel original"
+          }
+        },
+        "de": {
+          "password": "Passwort",
+          "signIn": "Erneut anmelden",
+          "actions": {
+            "query": "Original abfragen",
+            "retry": "Original wiederholen",
+            "cancel": "Original abbrechen"
+          }
+        },
+        "es": {
+          "password": "Contraseña",
+          "signIn": "Iniciar sesión de nuevo",
+          "actions": {
+            "query": "Consultar original",
+            "retry": "Reintentar original",
+            "cancel": "Cancelar original"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "method": "Búsqueda heurística de interpolaciones con vocabulario SQL; inventario de sitios para revisión manual, no análisis completo de taint.",
+  "matches": 53,
+  "files": [
+    {
+      "path": "development/server/src/RackClick.Server/AdminAudit.cs",
+      "sha256": "515fa93d2b0711517cf893d907ea2202c6f7bdbeff8da9d362e99700e6ce0f05",
+      "lines": [
+        45,
+        54
+      ],
+      "disposition": "Filtros/seek literales; GUID/actor/límite parametrizados; RequireSecurity antes de resolver cursor."
+    },
+    {
+      "path": "development/server/src/RackClick.Server/AdminAuditAdministrativeDetail.cs",
+      "sha256": "b1d657407dcf6c7ea3542c33765734e408d4c8364c5e3065039aedfa532fa2ab",
+      "lines": [
+        185
+      ],
+      "disposition": "eligible es const action-list/shape; id/house parámetros; JSON privado proyectado y validado."
+    },
+    {
+      "path": "development/server/src/RackClick.Server/AdminAuditDetail.cs",
+      "sha256": "1874004073443e97823c89422eb40ec55a50654c67e53983825b108c0cab3af2",
+      "lines": [
+        72
+      ],
+      "disposition": "eligible const y proyección acotada; evento por id/house parámetros y RequireSecurity."
+    },
+    {
+      "path": "development/server/src/RackClick.Server/AdminGroupWrites.cs",
+      "sha256": "b273e1a9c8b6d5ddb0a0624f939e7f1b306a90e62debe5c0426f5581ee7c8429",
+      "lines": [
+        75
+      ],
+      "disposition": "table por bool interno customerGroup: customer_group/user_group; nombre/id/house parámetros."
+    },
+    {
+      "path": "development/server/src/RackClick.Server/InventoryChangeDetails.cs",
+      "sha256": "47481e367b163921b46d405561bb54651a8cc960e37212f4036d5f3f1ea9d614",
+      "lines": [
+        56,
+        57,
+        58,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115
+      ],
+      "disposition": "Entity y Shape reciben nombres literales; kind restringido a site/building/room/rack; valores de usuario nunca son expresiones SQL."
+    },
+    {
+      "path": "development/server/src/RackClick.Server/InventoryChanges.cs",
+      "sha256": "d1b92e928e440737d37b3373846144e6ac0ba8a3af15f189a28e567783cb37a3",
+      "lines": [
+        46,
+        47,
+        48,
+        49,
+        103
+      ],
+      "disposition": "ChangeText/ChangeData con wrapper y campos literales internos, límites constantes; revisión/cursor/tenant parámetros."
+    },
+    {
+      "path": "development/server/src/RackClick.Server/InventoryDataAdministration.cs",
+      "sha256": "b2f20dc879756a645bb26fd9cb24a44c637063a5f9819820cd2ffd94b238b192",
+      "lines": [
+        38,
+        213
+      ],
+      "disposition": "arrays tables y mapping(Collection,Table,Fields) literales; rows como parámetro jsonb; no SQL/identificador desde archivo."
+    },
+    {
+      "path": "development/server/src/RackClick.Server/InventoryImpact.cs",
+      "sha256": "e0f95b90e0251cf086016dd969ff38b37b8212d31a1b554a62b532d51d6fa82a",
+      "lines": [
+        128
+      ],
+      "disposition": "tuplas literales de cuatro tablas; GUID arrays y ámbito parámetros."
+    },
+    {
+      "path": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "sha256": "302f407acc7857dd97abb7ad7ea15272d88296ba50bee7c6b5fad67502c80d87",
+      "lines": [
+        31,
+        74,
+        207,
+        234,
+        237,
+        238
+      ],
+      "disposition": "Collection con tablas/columnas/order literales; Hierarchy sólo alcanzada por Apply switch cerrado; parentColumn por switch; nombres/properties/ids parámetros."
+    },
+    {
+      "path": "development/server/src/RackClick.Server/MfaGraceEnforcement.cs",
+      "sha256": "acac645d660f0c5c2e051fbc206b5a123f9d37dc0fe57a070ba4867ed66a852c",
+      "lines": [
+        40
+      ],
+      "disposition": "fragmentos const de política/sesión; usuario/house/caducidad parametrizados."
+    },
+    {
+      "path": "development/server/src/RackClick.Server/PostgresStore.cs",
+      "sha256": "238d09e683f3aec99213a3cd4639a48b84f05513670f651d07a7c3abac970d7a",
+      "lines": [
+        46,
+        62,
+        72,
+        84
+      ],
+      "disposition": "MfaSessionAllowedSql const; las interpolaciones de advisory lock son valores key parametrizados, no SQL."
+    },
+    {
+      "path": "development/server/src/RackClick.Server/PrivateDeviceTemplates.cs",
+      "sha256": "4b35c571ba1bdb58e20dc673b552cfed7a40143dfca117ee04d0d5bfed5a45ff",
+      "lines": [
+        111,
+        114,
+        300
+      ],
+      "disposition": "Row llamado con tablas literales; Capture cerrado; advisory keys parametrizados; dueño y cliente revalidados."
+    },
+    {
+      "path": "development/server/src/RackClick.Server/RecoveryAdministrator.cs",
+      "sha256": "c7a04ad41b35dac4af788986d081835db8d8660f53d812b117672728b51a3cf1",
+      "lines": [
+        97,
+        152
+      ],
+      "disposition": "CLI privilegiada fuera de HTTP; ParseDatabase rc_db_ +32hex validado; owner/UUID/marker ligados; interpolación de marker/owner no es SQL externo."
+    },
+    {
+      "path": "development/server/src/RackClick.Server/SharedDeviceTemplates.cs",
+      "sha256": "afb3bdd8fca4963f15a77349784a534008d77477ebdc7f09ea17a827628b8add",
+      "lines": [
+        94,
+        97
+      ],
+      "disposition": "coincidencias de advisory keys parametrizados, no identificadores SQL; ámbito/actor comprobados."
+    },
+    {
+      "path": "development/server/src/RackClick.Server/UserCatalogFavorites.cs",
+      "sha256": "3bcabeced65fb275b649123e783d707335b22cc9f6868832f1f5abb7120135ef",
+      "lines": [
+        85,
+        88
+      ],
+      "disposition": "advisory keys parametrizados; presetKeys DTO cerrado contra catálogo."
+    },
+    {
+      "path": "development/server/src/RackClick.Server/UserCategoryColors.cs",
+      "sha256": "34ad600d30b17cedb5d7ad0f4252f4f43fd1fa87c22160823cff2b3ef635fd23",
+      "lines": [
+        96,
+        99
+      ],
+      "disposition": "advisory keys parametrizados; valores pasan como parámetros."
+    },
+    {
+      "path": "development/server/src/RackClick.Server/UserPortColors.cs",
+      "sha256": "4fd76fa529493db8b9fde3c1600acb054f0a6747d082f165ca7b2a8a9a11237e",
+      "lines": [
+        91,
+        94
+      ],
+      "disposition": "advisory keys parametrizados; valores pasan como parámetros."
+    },
+    {
+      "path": "development/server/src/RackClick.Server/UserPreferences.cs",
+      "sha256": "3ce7de385d5983b1b415830aaadc5df74b86a5f3dc8406f5a2dd8ff215556c77",
+      "lines": [
+        83,
+        86,
+        219
+      ],
+      "disposition": "column sólo language/theme tras contrato cerrado; value/owner/house/revision parámetros; lockkeys no son SQL."
+    }
+  ],
+  "limitation": "No encuentra por sí solo todas las concatenaciones; revisión por ruta y contratos + negativos ejecutados complementan. No se afirma SAST exhaustivo."
+}

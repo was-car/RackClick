@@ -1,0 +1,653 @@
+{
+  "timestampUtc": "2026-11-17T12:51:57.704878+00:00",
+  "controls": [
+    {
+      "id": "C1",
+      "title": "Exact dispatcher, handlers and command capabilities",
+      "status": "PASS",
+      "kind": "independent_documentary_static_control_not_product_test",
+      "facts": {
+        "uniqueCommands": 33,
+        "handlerMatches": 33,
+        "capabilityMatches": 33,
+        "missing": [],
+        "extra": [],
+        "dispatcherSha256": "302f407acc7857dd97abb7ad7ea15272d88296ba50bee7c6b5fad67502c80d87",
+        "rows": [
+          {
+            "command": "building.create",
+            "handler": "Hierarchy",
+            "capability": "inventory.edit"
+          },
+          {
+            "command": "building.delete",
+            "handler": "Hierarchy",
+            "capability": "inventory.delete"
+          },
+          {
+            "command": "building.update",
+            "handler": "Hierarchy",
+            "capability": "inventory.edit"
+          },
+          {
+            "command": "connections.create",
+            "handler": "Connections",
+            "capability": "inventory.edit"
+          },
+          {
+            "command": "connections.createBatch",
+            "handler": "Connections",
+            "capability": "inventory.edit"
+          },
+          {
+            "command": "connections.disconnect",
+            "handler": "Connections",
+            "capability": "inventory.edit"
+          },
+          {
+            "command": "connections.reconnect",
+            "handler": "Connections",
+            "capability": "inventory.edit"
+          },
+          {
+            "command": "connections.update",
+            "handler": "Connections",
+            "capability": "inventory.edit"
+          },
+          {
+            "command": "device.create",
+            "handler": "Device",
+            "capability": "inventory.edit"
+          },
+          {
+            "command": "device.createFromCatalog",
+            "handler": "CreateFromCatalog",
+            "capability": "inventory.edit"
+          },
+          {
+            "command": "device.createFromPrivateTemplate",
+            "handler": "CreateFromPrivateTemplate",
+            "capability": "inventory.edit"
+          },
+          {
+            "command": "device.createFromSharedTemplate",
+            "handler": "CreateFromSharedTemplate",
+            "capability": "inventory.edit"
+          },
+          {
+            "command": "device.createHardware",
+            "handler": "CreateHardware",
+            "capability": "inventory.edit"
+          },
+          {
+            "command": "device.delete",
+            "handler": "DeleteInventory",
+            "capability": "inventory.delete"
+          },
+          {
+            "command": "device.editPortGroups",
+            "handler": "EditPortGroups",
+            "capability": "inventory.edit"
+          },
+          {
+            "command": "device.move",
+            "handler": "Device",
+            "capability": "inventory.edit"
+          },
+          {
+            "command": "device.reorder",
+            "handler": "Device",
+            "capability": "inventory.edit"
+          },
+          {
+            "command": "device.update",
+            "handler": "Device",
+            "capability": "inventory.edit"
+          },
+          {
+            "command": "devices.delete",
+            "handler": "DeleteInventory",
+            "capability": "inventory.delete"
+          },
+          {
+            "command": "operations.compensate",
+            "handler": "CompensatePorts",
+            "capability": "inventory.edit"
+          },
+          {
+            "command": "ports.update",
+            "handler": "UpdatePorts",
+            "capability": "inventory.edit"
+          },
+          {
+            "command": "rack.assignRoom",
+            "handler": "Hierarchy",
+            "capability": "inventory.edit"
+          },
+          {
+            "command": "rack.create",
+            "handler": "Hierarchy",
+            "capability": "inventory.edit"
+          },
+          {
+            "command": "rack.createHardware",
+            "handler": "CreateRackHardware",
+            "capability": "inventory.edit"
+          },
+          {
+            "command": "rack.delete",
+            "handler": "DeleteInventory",
+            "capability": "inventory.delete"
+          },
+          {
+            "command": "rack.duplicate",
+            "handler": "DuplicateRack",
+            "capability": "inventory.edit"
+          },
+          {
+            "command": "rack.update",
+            "handler": "Hierarchy",
+            "capability": "inventory.edit"
+          },
+          {
+            "command": "room.create",
+            "handler": "Hierarchy",
+            "capability": "inventory.edit"
+          },
+          {
+            "command": "room.delete",
+            "handler": "Hierarchy",
+            "capability": "inventory.delete"
+          },
+          {
+            "command": "room.update",
+            "handler": "Hierarchy",
+            "capability": "inventory.edit"
+          },
+          {
+            "command": "site.create",
+            "handler": "Hierarchy",
+            "capability": "inventory.edit"
+          },
+          {
+            "command": "site.delete",
+            "handler": "Hierarchy",
+            "capability": "inventory.delete"
+          },
+          {
+            "command": "site.update",
+            "handler": "Hierarchy",
+            "capability": "inventory.edit"
+          }
+        ],
+        "limitation": "Extractor bound to the inspected literal switch, not a general C# parser; no endpoint requests."
+      }
+    },
+    {
+      "id": "C2",
+      "title": "Bounded source support and pending boundaries",
+      "status": "PASS",
+      "kind": "independent_documentary_static_control_not_product_test",
+      "facts": {
+        "variants": 8,
+        "boundedUndoVariants": [
+          "V01",
+          "V03",
+          "V04"
+        ],
+        "changedColumns": [
+          "color",
+          "face",
+          "label",
+          "poe",
+          "status",
+          "type",
+          "watts"
+        ],
+        "guiFields": [
+          "color",
+          "face",
+          "label",
+          "poe",
+          "status",
+          "watts"
+        ],
+        "pendingVariants": [
+          "V02",
+          "V05",
+          "V06",
+          "V07",
+          "V08"
+        ],
+        "redoApplicationOccurrences": [],
+        "controlCommandInverse": "not_implemented",
+        "sourceRules": [
+          "growth_preserves_old_groups",
+          "growth_preserves_old_ports",
+          "reduction_preserves_next_groups",
+          "reduction_preserves_next_ports"
+        ],
+        "testDefinitionInspectedNotRun": "test_inventory_compensation.py:test_compensation_invalid_unsupported_foreign_and_noop explicitly rejects compensation of a compensation",
+        "limitation": "Static rules and existing test definitions, no fresh behavioral claim."
+      }
+    },
+    {
+      "id": "C3",
+      "title": "Author pins, references and historical/current attribution",
+      "status": "PASS",
+      "kind": "independent_documentary_static_control_not_product_test",
+      "facts": {
+        "catalogSha256": "4498ab9a34548df284a30f2618d2539ae9f706a04b5480fb958b151fd63dfa10",
+        "pinnedFilesChecked": 22,
+        "variantReferenceOccurrences": 12,
+        "references": [
+          {
+            "variant": "V01",
+            "path": "docs/API-COMPENSACION-POE-S1.md",
+            "sha256": "5b2c36fbd0a4f3b3367e05066c36e5d4f013b662b55dd7a22ec22da8d47c8ddf"
+          },
+          {
+            "variant": "V01",
+            "path": "development/server/src/RackClick.Server/InventoryCompensation.cs",
+            "sha256": "4f8ad51b31e9bc6ac104b3866576df4fe9e9ba5862f09598af3d0b84059335ed"
+          },
+          {
+            "variant": "V01",
+            "path": "development/server/tests/test_inventory_compensation.py",
+            "sha256": "eb23aad46a0ce62b0fa72b39911948a5806269c770112b165ed3555dc4d4743a"
+          },
+          {
+            "variant": "V02",
+            "path": "development/server/src/RackClick.Server/InventoryDevices.cs",
+            "sha256": "c1ffee953f32087ebbcb62e9851b2f9344cc0017de08093a62457413dfd4977c"
+          },
+          {
+            "variant": "V02",
+            "path": "development/server/src/RackClick.Server/InventoryCompensation.cs",
+            "sha256": "4f8ad51b31e9bc6ac104b3866576df4fe9e9ba5862f09598af3d0b84059335ed"
+          },
+          {
+            "variant": "V03",
+            "path": "evidence/s1-20261117/i01-05-candidata/RESULTADOS.md",
+            "sha256": "685c8e00f2e2acc24f1db03998a7ed1e73ed5a2c42f39fa4915784835dc5f708"
+          },
+          {
+            "variant": "V04",
+            "path": "evidence/s1-20261117/i01-05-candidata/RESULTADOS.md",
+            "sha256": "685c8e00f2e2acc24f1db03998a7ed1e73ed5a2c42f39fa4915784835dc5f708"
+          },
+          {
+            "variant": "V05",
+            "path": "development/server/src/RackClick.Server/InventoryGroupGrowthCompensation.cs",
+            "sha256": "e59e2315ca09a7cc5498e073157b45a2a873ca1bf15729ad30636876e14c770c"
+          },
+          {
+            "variant": "V05",
+            "path": "development/server/src/RackClick.Server/InventoryGroupReductionCompensation.cs",
+            "sha256": "c2ec88f5f0b55a77e05f613b3735a61726ec52921e350722d10d35ba79fe6cec"
+          },
+          {
+            "variant": "V06",
+            "path": "development/server/src/RackClick.Server/InventoryImpact.cs",
+            "sha256": "e0f95b90e0251cf086016dd969ff38b37b8212d31a1b554a62b532d51d6fa82a"
+          },
+          {
+            "variant": "V07",
+            "path": "development/server/src/RackClick.Server/InventoryImpact.cs",
+            "sha256": "e0f95b90e0251cf086016dd969ff38b37b8212d31a1b554a62b532d51d6fa82a"
+          },
+          {
+            "variant": "V08",
+            "path": "development/server/src/RackClick.Server/InventoryGroupReductionCompensation.cs",
+            "sha256": "c2ec88f5f0b55a77e05f613b3735a61726ec52921e350722d10d35ba79fe6cec"
+          }
+        ],
+        "attribution": {
+          "currentGroupEvidence": "I01.05 RESULTADOS 17.11.2026; reused, not rerun",
+          "attributeEvidence": "source + API contract + existing test definition; not a new PASS",
+          "historicalC2": "kept as historical, not current absence proof"
+        },
+        "sourceRoot": "R only; not equated with ROOT",
+        "limitation": "Reference existence and identity do not execute the referenced tests; candidate payloads not independently rerun or remeasured."
+      }
+    },
+    {
+      "id": "C4",
+      "title": "Causal/security decision table against contract",
+      "status": "PASS",
+      "kind": "independent_documentary_static_control_not_product_test",
+      "facts": {
+        "scenarios": [
+          {
+            "id": "S01",
+            "scenario": "O/U coherentes, propios y revisión cliente after(U) vigente",
+            "requiredDecision": "elegibilidad definida; efecto sólo tras implementación",
+            "contractLine": 42,
+            "anchor": "O y U existen, están confirmadas",
+            "reviewerAssessment": "consistent_as_definition",
+            "runtimeExecuted": false
+          },
+          {
+            "id": "S02",
+            "scenario": "U incierto",
+            "requiredDecision": "resolver U; no generar R",
+            "contractLine": 56,
+            "anchor": "No generar R hasta conocer su commit",
+            "reviewerAssessment": "consistent_as_definition",
+            "runtimeExecuted": false
+          },
+          {
+            "id": "S03",
+            "scenario": "R incierto",
+            "requiredDecision": "conservar intención y consultar/reintentar/cancelar",
+            "contractLine": 57,
+            "anchor": "Conservar cuerpo, actor, cliente, clave y ETag originales",
+            "reviewerAssessment": "consistent_as_definition",
+            "runtimeExecuted": false
+          },
+          {
+            "id": "S04",
+            "scenario": "R confirmado, respuesta perdida y revisión posterior",
+            "requiredDecision": "mismo recibo autorizado; sin efecto nuevo",
+            "contractLine": 58,
+            "anchor": "No repite efectos ni exige falsamente",
+            "reviewerAssessment": "consistent_as_definition",
+            "runtimeExecuted": false
+          },
+          {
+            "id": "S05",
+            "scenario": "misma clave, cuerpo o revisión diferente",
+            "requiredDecision": "conflicto",
+            "contractLine": 59,
+            "anchor": "Clave reutilizada con otro cuerpo/revisión",
+            "reviewerAssessment": "consistent_as_definition",
+            "runtimeExecuted": false
+          },
+          {
+            "id": "S06",
+            "scenario": "otro actor o cliente",
+            "requiredDecision": "sin elegibilidad; no operación ajena",
+            "contractLine": 42,
+            "anchor": "mismo actor/Systemhaus/cliente",
+            "reviewerAssessment": "consistent_as_definition",
+            "runtimeExecuted": false
+          },
+          {
+            "id": "S07",
+            "scenario": "otra escritura del mismo cliente, incluso otro rack",
+            "requiredDecision": "conflicto de primer R; no rebasing automático",
+            "contractLine": 43,
+            "anchor": "incluso si otra escritura afectó otro rack",
+            "reviewerAssessment": "consistent_as_definition",
+            "runtimeExecuted": false
+          },
+          {
+            "id": "S08",
+            "scenario": "UUID reutilizado, padre o hueco ocupado",
+            "requiredDecision": "conflicto; no otro ID o desplazamiento",
+            "contractLine": 38,
+            "anchor": "UUID ocupado/reutilizado",
+            "reviewerAssessment": "consistent_as_definition",
+            "runtimeExecuted": false
+          },
+          {
+            "id": "S09",
+            "scenario": "borrado de entidad frente a reducción de grupos",
+            "requiredDecision": "permiso del efecto real; grupos read+edit",
+            "contractLine": 45,
+            "anchor": "no** se le impone delete",
+            "reviewerAssessment": "consistent_as_definition",
+            "runtimeExecuted": false
+          },
+          {
+            "id": "S10",
+            "scenario": "edición revocada, lectura conservada",
+            "requiredDecision": "consultar permitido; replay/cancelar escritura denegados",
+            "contractLine": 60,
+            "anchor": "replay/cancelación con capacidad de escritura requerida se deniegan",
+            "reviewerAssessment": "consistent_as_definition",
+            "runtimeExecuted": false
+          },
+          {
+            "id": "S11",
+            "scenario": "reservas o efecto destructivo",
+            "requiredDecision": "consentimiento nuevo pendiente I02.02",
+            "contractLine": 47,
+            "anchor": "No reutilizar un token de preview/consentimiento de O o U",
+            "reviewerAssessment": "consistent_as_definition",
+            "runtimeExecuted": false
+          },
+          {
+            "id": "S12",
+            "scenario": "evidencia incompleta, corrupta o caducada",
+            "requiredDecision": "no aplicar; no reconstruir navegador",
+            "contractLine": 48,
+            "anchor": "no reconstruirlos desde el navegador",
+            "reviewerAssessment": "consistent_as_definition",
+            "runtimeExecuted": false
+          },
+          {
+            "id": "S13",
+            "scenario": "estado parece after(O), sin recibo R",
+            "requiredDecision": "no inventar éxito",
+            "contractLine": 63,
+            "anchor": "No inventar éxito/idempotencia por apariencia",
+            "reviewerAssessment": "consistent_as_definition",
+            "runtimeExecuted": false
+          },
+          {
+            "id": "S14",
+            "scenario": "cambio contexto A→B→A",
+            "requiredDecision": "invalidar candidato y callbacks; preservar actor de incierta",
+            "contractLine": 62,
+            "anchor": "Invalidar candidato/draft",
+            "reviewerAssessment": "consistent_as_definition",
+            "runtimeExecuted": false
+          },
+          {
+            "id": "S15",
+            "scenario": "recarga o nuevo login del mismo actor",
+            "requiredDecision": "elegibilidad futura desde U/evidencia servidor",
+            "contractLine": 65,
+            "anchor": "desde el último U propio confirmado",
+            "reviewerAssessment": "consistent_as_definition",
+            "runtimeExecuted": false
+          },
+          {
+            "id": "S16",
+            "scenario": "secuencia O→U→R→U2→R2",
+            "requiredDecision": "tipada, acíclica; sin recursión genérica",
+            "contractLine": 67,
+            "anchor": "La relación causal debe ser acíclica",
+            "reviewerAssessment": "consistent_as_definition",
+            "runtimeExecuted": false
+          },
+          {
+            "id": "S17",
+            "scenario": "HTTP200 mal formado",
+            "requiredDecision": "incierto; sin anuncio de guardado",
+            "contractLine": 65,
+            "anchor": "unHTTP200mal formado sigue siendo incierto",
+            "reviewerAssessment": "consistent_as_definition",
+            "runtimeExecuted": false
+          },
+          {
+            "id": "S18",
+            "scenario": "fallo de auditoría o validación",
+            "requiredDecision": "rollback total",
+            "contractLine": 49,
+            "anchor": "Un fallo de validación/auditoría deja cero cambios",
+            "reviewerAssessment": "consistent_as_definition",
+            "runtimeExecuted": false
+          },
+          {
+            "id": "S19",
+            "scenario": "NULL/0/decimal/alias histórico",
+            "requiredDecision": "conservar distinciones; validar reglas",
+            "contractLine": 46,
+            "anchor": "NULL,0 y decimal o aliasRJ45",
+            "reviewerAssessment": "consistent_as_definition",
+            "runtimeExecuted": false
+          },
+          {
+            "id": "S20",
+            "scenario": "inversa pendiente recibe422",
+            "requiredDecision": "sigue pendiente; rechazo no cumple inversa",
+            "contractLine": 28,
+            "anchor": "Un422seguro sólo prueba rechazo",
+            "reviewerAssessment": "consistent_as_definition",
+            "runtimeExecuted": false
+          }
+        ],
+        "manualReview": true,
+        "method": "Reviewer read contract sections and compared causal/security decisions to existing boundaries; anchors checked automatically. This is a documentary decision table, not a model or executable implementation test.",
+        "semanticContradictionsFound": 0,
+        "pendingImplementation": [
+          "typed receipts/schema and eligibility query",
+          "fresh consent I02.02",
+          "locks and effect authorization I02.03",
+          "handlers I02.04",
+          "behavior/GUI/manual/QA I02.05-.06"
+        ]
+      }
+    },
+    {
+      "id": "C5",
+      "title": "Literal criterion, full-result scope and milestone boundary",
+      "status": "PASS",
+      "kind": "independent_documentary_static_control_not_product_test",
+      "facts": {
+        "criterionLiteral": "Fijar catálogo finito y semántica de Rehacer; no copiar historial offline30niveles ni suponer cualquier inversa de cualquier comando.",
+        "fullResultClosure": "Tabla completa soportado/no soportado y motivo; toda inversa prometida tiene prueba de cambios ajenos y QA; un rechazo422 nunca se cuenta como undo cumplido.",
+        "dependencies": [
+          "I-01",
+          "Decisión expresa si se propone limitar Undo/Redo"
+        ],
+        "checkpointStatusesObserved": {
+          "I-02.01": "pending",
+          "I-02.02": "pending",
+          "I-02.03": "pending",
+          "I-02.04": "pending",
+          "I-02.05": "pending",
+          "I-02.06": "pending"
+        },
+        "proposedMilestones": {
+          "definicion": "done",
+          "implementacion_completa": "pending",
+          "pruebas_mismo_alcance": "pending",
+          "revision_distinta": "pending",
+          "integracion_candidata_actual": "pending",
+          "aceptacion_objetivo": "pending"
+        },
+        "scopeReductionApproved": false,
+        "noLedgerWritten": true,
+        "creditIfCoordinatorReconciles": {
+          "before": "2789/84",
+          "increment": "5/12",
+          "after": "2824/84",
+          "roundedBefore": 33.2,
+          "roundedAfter": 33.62,
+          "countsAfter": "75 done / 205 pending / 12 technically complete results; no increase to result count"
+        },
+        "limitation": "Proposal for I02.01 only; no credit for implementation, result-wide independent review, integration, QA or acceptance."
+      }
+    },
+    {
+      "id": "C6",
+      "title": "Separate source/evidence/QA preservation and reviewed inputs",
+      "status": "PASS",
+      "kind": "independent_documentary_static_control_not_product_test",
+      "facts": {
+        "sources": [
+          {
+            "tree": "root",
+            "sourceEntriesUnchanged": 644,
+            "sameCompositionAsOtherTreeClaimed": false
+          },
+          {
+            "tree": "worktree",
+            "sourceEntriesUnchanged": 656,
+            "sameCompositionAsOtherTreeClaimed": false
+          }
+        ],
+        "priorEvidencePerTree": 176,
+        "priorEvidenceHashComparisons": 352,
+        "protectedQA": [
+          {
+            "tree": "root",
+            "path": "GUIA-QA-RESTAURADO.html",
+            "sha256": "bf5d802cc34651cd17297731a637a4630a9dfe3ba765fa5e9421fb38ac92bb14"
+          },
+          {
+            "tree": "root",
+            "path": "GUIA-QA-WASCAR.html",
+            "sha256": "5f099909d2bbf11add9b26a26913316f733a5ccbc1787df6619bc4637350d6cf"
+          },
+          {
+            "tree": "root",
+            "path": "docs/QA-CASOS-WASCAR.json",
+            "sha256": "419ac64f3c3e3ee2a7b49c65e8b46ccdfe491c5932e84fb04e7f5d291add52f7"
+          },
+          {
+            "tree": "root",
+            "path": "tools/windows/qa_guide.py",
+            "sha256": "19a6e0ad7f913a01bf7e78920d0631bd14d0313f1c3f9fe392716d187977a512"
+          },
+          {
+            "tree": "root",
+            "path": "tools/tests/test_qa_group_guide.py",
+            "sha256": "c1d64403183aa548c14cc801438fde0f6cedc5b08ecfa3165a082c22e4bdf7e9"
+          },
+          {
+            "tree": "root",
+            "path": "tools/tests/test_qa_guide.py",
+            "sha256": "b005f32de8417e54b24dd4883e0b0f9766fe7f736bde4624bd44671261f73c26"
+          },
+          {
+            "tree": "worktree",
+            "path": "GUIA-QA-RESTAURADO.html",
+            "sha256": "cdbeb293f039af2dbd4f678d72dbf29c44eadac3f77494071e779eecbb0aac1a"
+          },
+          {
+            "tree": "worktree",
+            "path": "GUIA-QA-WASCAR.html",
+            "sha256": "212cc8d65ebbed255e2cbe159e209ce2a4c21c7b40e9da838c8fec00c206bd04"
+          },
+          {
+            "tree": "worktree",
+            "path": "docs/QA-CASOS-WASCAR.json",
+            "sha256": "419ac64f3c3e3ee2a7b49c65e8b46ccdfe491c5932e84fb04e7f5d291add52f7"
+          },
+          {
+            "tree": "worktree",
+            "path": "tools/windows/qa_guide.py",
+            "sha256": "19a6e0ad7f913a01bf7e78920d0631bd14d0313f1c3f9fe392716d187977a512"
+          },
+          {
+            "tree": "worktree",
+            "path": "tools/tests/test_qa_group_guide.py",
+            "sha256": "c1d64403183aa548c14cc801438fde0f6cedc5b08ecfa3165a082c22e4bdf7e9"
+          },
+          {
+            "tree": "worktree",
+            "path": "tools/tests/test_qa_guide.py",
+            "sha256": "b005f32de8417e54b24dd4883e0b0f9766fe7f736bde4624bd44671261f73c26"
+          }
+        ],
+        "reviewInputsUnchanged": 24,
+        "heads": {
+          "root": "7b4f3e8a9eb9b7278f0347b3cdd473348966e821",
+          "worktree": "25c6226e0c82696e496e483e506035cd7cade4fa"
+        },
+        "newProductTests": 0,
+        "applicationAndSQLWritten": false,
+        "postgresHttpNodeBrowserVmDAccountsServicesAccessed": false,
+        "note": "HTTP here means product/lab HTTP tests; two official documentation pages were read through web tool. Candidate 2021 payload claim was read from author evidence, not independently remeasured."
+      }
+    }
+  ],
+  "passed": 6,
+  "failed": 0,
+  "newProductTests": 0,
+  "scriptSha256": "5ef765fab1d49075cafc680dc8ce0780d95db07b37c09b9da662ad0c3ad3c35a"
+}

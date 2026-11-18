@@ -1,0 +1,200 @@
+{
+  "id": "C4",
+  "title": "Causal/security decision table against contract",
+  "status": "PASS",
+  "kind": "independent_documentary_static_control_not_product_test",
+  "facts": {
+    "scenarios": [
+      {
+        "id": "S01",
+        "scenario": "O/U coherentes, propios y revisión cliente after(U) vigente",
+        "requiredDecision": "elegibilidad definida; efecto sólo tras implementación",
+        "contractLine": 42,
+        "anchor": "O y U existen, están confirmadas",
+        "reviewerAssessment": "consistent_as_definition",
+        "runtimeExecuted": false
+      },
+      {
+        "id": "S02",
+        "scenario": "U incierto",
+        "requiredDecision": "resolver U; no generar R",
+        "contractLine": 56,
+        "anchor": "No generar R hasta conocer su commit",
+        "reviewerAssessment": "consistent_as_definition",
+        "runtimeExecuted": false
+      },
+      {
+        "id": "S03",
+        "scenario": "R incierto",
+        "requiredDecision": "conservar intención y consultar/reintentar/cancelar",
+        "contractLine": 57,
+        "anchor": "Conservar cuerpo, actor, cliente, clave y ETag originales",
+        "reviewerAssessment": "consistent_as_definition",
+        "runtimeExecuted": false
+      },
+      {
+        "id": "S04",
+        "scenario": "R confirmado, respuesta perdida y revisión posterior",
+        "requiredDecision": "mismo recibo autorizado; sin efecto nuevo",
+        "contractLine": 58,
+        "anchor": "No repite efectos ni exige falsamente",
+        "reviewerAssessment": "consistent_as_definition",
+        "runtimeExecuted": false
+      },
+      {
+        "id": "S05",
+        "scenario": "misma clave, cuerpo o revisión diferente",
+        "requiredDecision": "conflicto",
+        "contractLine": 59,
+        "anchor": "Clave reutilizada con otro cuerpo/revisión",
+        "reviewerAssessment": "consistent_as_definition",
+        "runtimeExecuted": false
+      },
+      {
+        "id": "S06",
+        "scenario": "otro actor o cliente",
+        "requiredDecision": "sin elegibilidad; no operación ajena",
+        "contractLine": 42,
+        "anchor": "mismo actor/Systemhaus/cliente",
+        "reviewerAssessment": "consistent_as_definition",
+        "runtimeExecuted": false
+      },
+      {
+        "id": "S07",
+        "scenario": "otra escritura del mismo cliente, incluso otro rack",
+        "requiredDecision": "conflicto de primer R; no rebasing automático",
+        "contractLine": 43,
+        "anchor": "incluso si otra escritura afectó otro rack",
+        "reviewerAssessment": "consistent_as_definition",
+        "runtimeExecuted": false
+      },
+      {
+        "id": "S08",
+        "scenario": "UUID reutilizado, padre o hueco ocupado",
+        "requiredDecision": "conflicto; no otro ID o desplazamiento",
+        "contractLine": 38,
+        "anchor": "UUID ocupado/reutilizado",
+        "reviewerAssessment": "consistent_as_definition",
+        "runtimeExecuted": false
+      },
+      {
+        "id": "S09",
+        "scenario": "borrado de entidad frente a reducción de grupos",
+        "requiredDecision": "permiso del efecto real; grupos read+edit",
+        "contractLine": 45,
+        "anchor": "no** se le impone delete",
+        "reviewerAssessment": "consistent_as_definition",
+        "runtimeExecuted": false
+      },
+      {
+        "id": "S10",
+        "scenario": "edición revocada, lectura conservada",
+        "requiredDecision": "consultar permitido; replay/cancelar escritura denegados",
+        "contractLine": 60,
+        "anchor": "replay/cancelación con capacidad de escritura requerida se deniegan",
+        "reviewerAssessment": "consistent_as_definition",
+        "runtimeExecuted": false
+      },
+      {
+        "id": "S11",
+        "scenario": "reservas o efecto destructivo",
+        "requiredDecision": "consentimiento nuevo pendiente I02.02",
+        "contractLine": 47,
+        "anchor": "No reutilizar un token de preview/consentimiento de O o U",
+        "reviewerAssessment": "consistent_as_definition",
+        "runtimeExecuted": false
+      },
+      {
+        "id": "S12",
+        "scenario": "evidencia incompleta, corrupta o caducada",
+        "requiredDecision": "no aplicar; no reconstruir navegador",
+        "contractLine": 48,
+        "anchor": "no reconstruirlos desde el navegador",
+        "reviewerAssessment": "consistent_as_definition",
+        "runtimeExecuted": false
+      },
+      {
+        "id": "S13",
+        "scenario": "estado parece after(O), sin recibo R",
+        "requiredDecision": "no inventar éxito",
+        "contractLine": 63,
+        "anchor": "No inventar éxito/idempotencia por apariencia",
+        "reviewerAssessment": "consistent_as_definition",
+        "runtimeExecuted": false
+      },
+      {
+        "id": "S14",
+        "scenario": "cambio contexto A→B→A",
+        "requiredDecision": "invalidar candidato y callbacks; preservar actor de incierta",
+        "contractLine": 62,
+        "anchor": "Invalidar candidato/draft",
+        "reviewerAssessment": "consistent_as_definition",
+        "runtimeExecuted": false
+      },
+      {
+        "id": "S15",
+        "scenario": "recarga o nuevo login del mismo actor",
+        "requiredDecision": "elegibilidad futura desde U/evidencia servidor",
+        "contractLine": 65,
+        "anchor": "desde el último U propio confirmado",
+        "reviewerAssessment": "consistent_as_definition",
+        "runtimeExecuted": false
+      },
+      {
+        "id": "S16",
+        "scenario": "secuencia O→U→R→U2→R2",
+        "requiredDecision": "tipada, acíclica; sin recursión genérica",
+        "contractLine": 67,
+        "anchor": "La relación causal debe ser acíclica",
+        "reviewerAssessment": "consistent_as_definition",
+        "runtimeExecuted": false
+      },
+      {
+        "id": "S17",
+        "scenario": "HTTP200 mal formado",
+        "requiredDecision": "incierto; sin anuncio de guardado",
+        "contractLine": 65,
+        "anchor": "unHTTP200mal formado sigue siendo incierto",
+        "reviewerAssessment": "consistent_as_definition",
+        "runtimeExecuted": false
+      },
+      {
+        "id": "S18",
+        "scenario": "fallo de auditoría o validación",
+        "requiredDecision": "rollback total",
+        "contractLine": 49,
+        "anchor": "Un fallo de validación/auditoría deja cero cambios",
+        "reviewerAssessment": "consistent_as_definition",
+        "runtimeExecuted": false
+      },
+      {
+        "id": "S19",
+        "scenario": "NULL/0/decimal/alias histórico",
+        "requiredDecision": "conservar distinciones; validar reglas",
+        "contractLine": 46,
+        "anchor": "NULL,0 y decimal o aliasRJ45",
+        "reviewerAssessment": "consistent_as_definition",
+        "runtimeExecuted": false
+      },
+      {
+        "id": "S20",
+        "scenario": "inversa pendiente recibe422",
+        "requiredDecision": "sigue pendiente; rechazo no cumple inversa",
+        "contractLine": 28,
+        "anchor": "Un422seguro sólo prueba rechazo",
+        "reviewerAssessment": "consistent_as_definition",
+        "runtimeExecuted": false
+      }
+    ],
+    "manualReview": true,
+    "method": "Reviewer read contract sections and compared causal/security decisions to existing boundaries; anchors checked automatically. This is a documentary decision table, not a model or executable implementation test.",
+    "semanticContradictionsFound": 0,
+    "pendingImplementation": [
+      "typed receipts/schema and eligibility query",
+      "fresh consent I02.02",
+      "locks and effect authorization I02.03",
+      "handlers I02.04",
+      "behavior/GUI/manual/QA I02.05-.06"
+    ]
+  }
+}

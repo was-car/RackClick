@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-16",
+  "decision": "Reuse RC9 classes, native dialog and existing translators/journals; no library/version or redesign. Handle native close through the captured challenge; close/focus captured own NameDialog element.",
+  "sources": [
+    "https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/main/command.md",
+    "https://developer.mozilla.org/en-US/docs/Web/API/HTMLDialogElement/cancel_event",
+    "https://developer.mozilla.org/en-US/docs/Web/API/CloseWatcher",
+    "https://html.spec.whatwg.org/multipage/interaction.html#close-watcher-infrastructure"
+  ],
+  "nativeMeasurement": "Minimal Edge dialog, no RackClick: BODY sentinel during Tab and second Escape cancelable=false/close. Do not infer background access from BODY alone.",
+  "externalCodeCopied": false,
+  "newDependencies": false
+}

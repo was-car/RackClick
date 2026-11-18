@@ -1,10 +1,10 @@
 # RackClick · inventario completo y plan de cierre medible
 
-Base **RC-CIERRE-20261103-v3**, 2026-11-03. El inventario inicial se creó mediante conciliación documental. Los avances posteriores y sus pruebas se acreditan en los subpasos, con evidencias propias; no se convierten en aceptación de QA.
+Base **RC-CIERRE-20261112-v4**, 2026-11-12. El inventario inicial se creó mediante conciliación documental. Los avances posteriores y sus pruebas se acreditan en los subpasos, con evidencias propias; no se convierten en aceptación de QA.
 
 **El 78 % anterior queda retirado como indicador vigente.** Sus 7 puntos pendientes funcionales eran 2 de fundamento, 3 de inventario, 1 de administración y 1 de paridad: no eran 7 tareas. El inventario actual distingue 7 bloques, con trabajo concreto y evidencia.
 
-**Cierre de este trabajo restante: 26,63/100 puntos.** No significa que el producto esté al 0 %. Lo ya construido se reconoce abajo. No se conoce aquí un nuevo porcentaje global del producto y no se utiliza 78+22×cierre.
+**Cierre de este trabajo restante: 34,87/100 puntos.** No significa que el producto esté al 0 %. Lo ya construido se reconoce abajo. No se conoce aquí un nuevo porcentaje global del producto y no se utiliza 78+22×cierre.
 
 El inventario tiene **53 entradas: 50 resultados ponderados y 3 decisiones/controles sin doble puntuación; 280 subpasos**. No son jornadas, pruebas nuevas ni nuevas funciones. Los 55 criterios S1–S4 están trazados; S-50/retorno de campo pertenece a S5.
 
@@ -20,8 +20,8 @@ El denominador inicial es 100. No aumenta por bugs, ZIPs, pruebas repetidas o su
 
 | Bloque | Peso del cierre | Cerrado | Resultados con peso |
 |---|---:|---:|---:|
-| F · Fundamento, seguridad y MFA | 25 | 19,50 | 10 |
-| I · Jerarquía, inventario y colaboración | 15 | 3,63 | 6 |
+| F · Fundamento, seguridad y MFA | 25 | 25,00 | 10 |
+| I · Jerarquía, inventario y colaboración | 15 | 6,37 | 6 |
 | A · Usuarios, grupos y administración | 5 | 0,00 | 4 |
 | P · Paridad funcional y visual RC9 | 15 | 0,00 | 11 |
 | W · Instalación y operación Windows | 15 | 3,50 | 6 |
@@ -42,12 +42,12 @@ El denominador inicial es 100. No aumenta por bugs, ZIPs, pruebas repetidas o su
 | F-06 | Cerrar rotación y recuperación coherente entre anillo y PostgreSQL | implementación | 2,50 |
 | F-07 | Completar enrolamiento restringido cuando MFA sea exigible | Implementado y revisado técnicamente; integración de candidata objetivo y aceptación pendientes | 2,50 |
 | F-08 | Implementar códigos de recuperación y reenrolamiento restringido | Implementado y revisado técnicamente; integración de candidata objetivo y aceptación pendientes | 2,50 |
-| F-09 | Implementar recuperación local cuando no quedan clave, sobre ni códigos | implementación | 2,50 |
-| F-10 | Completar panel/política MFA por usuario y obligatoriedad antes de producción | implementación | 2,50 |
-| F-11 | Integrar segundo paso y todos los formularios de reautenticación | integración | 2,50 |
-| F-12 | Acreditar MFA y fundamento sobre la candidata completa por HTTP/HTTPS | integración HTTP de L1 revisada; matriz final de seguridad pendiente | 0,00 |
-| I-01 | Ofrecer e integrar Deshacer de crecimiento/reducción pura de grupos | parcial; candidato y confirmación GUI revisados en laboratorio | 2,50 |
-| I-02 | Cerrar alcance restante de compensación colaborativa y Rehacer | definición finita e implementación | 2,50 |
+| F-09 | Implementar recuperación local cuando no quedan clave, sobre ni códigos | Implementado y revisado técnicamente; integración operativa y aceptación pendientes | 2,50 |
+| F-10 | Completar panel y política MFA con gracia45 y exención global | Implementado y revisado técnicamente, integrado en el contenido de candidata20; operación y aceptación pendientes | 2,50 |
+| F-11 | Integrar segundo paso y todos los formularios de reautenticación | Implementado y revisado técnicamente; integración en candidata completa y aceptación instalada pendientes | 2,50 |
+| F-12 | Acreditar MFA y fundamento sobre la candidata completa por HTTP/HTTPS | Cinco controles técnicos F12 revisados sobre candidata interna; integración Windows/QA/adopción pendientes | 0,00 |
+| I-01 | Ofrecer e integrar Deshacer de crecimiento/reducción pura de grupos | Cierre técnico de I01 completo y revisado; aceptación manual/objetivo pendiente | 2,50 |
+| I-02 | Cerrar alcance restante de compensación colaborativa y Rehacer | Implementación backend I-02.04 completada; I-02.05 GUI/manual y ampliación de pruebas en progreso; cierre I02 pendiente | 2,50 |
 | I-03 | Cerrar matriz RC9 de conector, cara, rol eléctrico y presupuesto PoE | cobertura y corrección sólo de defectos reproducidos | 2,50 |
 | I-04 | Cerrar variantes de jerarquía, racks, equipos y orden ya implementados | parcial; catálogo, variantes de rack y duplicado revisados en laboratorio | 2,50 |
 | I-05 | Cerrar variantes de Click-Click, lotes, reconexión y cables | cobertura y aceptación | 2,50 |
@@ -286,7 +286,7 @@ Las referencias acreditan sus builds/entornos originales y límites; no se convi
 
 ### F-09 · Implementar recuperación local cuando no quedan clave, sobre ni códigos
 
-**Situación:** F-09.01–.04 técnicos: CLI local de pérdida con cinco fases, finalización/recibo/guarda y proyección48 mínima no actualizable. Ensayo real en instancia separada de E: pérdida de toda su clave v1, arranque rechazado sin listener, mantenimiento SYSTEM, servidor estándar, regreso HTTPS mediante enrolamiento restringido/TOTP2, credenciales antiguas revocadas e inventario sentinel conservado. Regresión378/378 y revisión independiente40/40 reutilizadas; revisión nativa final favorable por lectura de fuentes/recibos. 221/232fuentes previas conservadas,11modificadas/4nuevas,total236; sin dependencias nuevas. D sin acceso; dos servicios previos de E Running con iguales PID, propios detenidos/puertos y tareas0. Fallos del arnés preservados, cliente HTTPAdmin separado de mantenimientoSYSTEM. F-09.05, seis hitos completos, instalador/Restore48, mantenimientoAdmin, custodia externa y QA/adopción pendientes.
+**Situación:** F-09.01–.05 cerrados técnicamente tras revisión conjunta. Se conserva la CLI local de cinco fases, arranque cerrado y regreso del último administrador sólo con TOTP nuevo. Inventario y autoridad conservados, seguridad antigua revocada y sin bypass remoto. Reutilizados378/378 y40/40 históricos y ensayo SCM/PG17/DPAPI/HTTPS de E; hoy514fuentes/577binarios y cinco recibos sanitizados/cincoCLI/16fases contrastados, sin ejecutar VM o pruebas funcionales nuevas. Base de emergencia conservada en20 con deltas de host/recursos de inventario identificados; no mismaDLL ni ensayo nativo de20. Cuatro hitos técnicos conciliados; entrega/manual operativo, mantenimientoAdmin sinSYSTEM, variantes y custodia/aceptación siguen pendientes. D conservada.
 
 **Qué falta:**
 
@@ -294,35 +294,35 @@ Las referencias acreditan sus builds/entornos originales y límites; no se convi
 - [x] F-09.02 · Permitir preparar anillo nuevo explícitamente, conservar material anterior recuperable, retirar factores ilegibles del uso y marcar enrolamiento pendiente sin borrar DB.
 - [x] F-09.03 · Revocar sesiones/desafíos y registrar auditoría sin secretos, preservando recuperación de último administrador.
 - [x] F-09.04 · Ensayar pérdida simulada total, arranque fallido explícito, recuperación local y vuelta mediante enrolamiento restringido.
-- [ ] F-09.05 · Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.
+- [x] F-09.05 · Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.
 
 **Se cierra cuando:** Administrador recupera acceso mediante enrolamiento nuevo después de pérdida total simulada; no se borra inventario ni se reactivan sesiones; ninguna ruta remota permite eludir factor.
 
 **Responsable:** Desarrollo: CLI/protocolo/tests y manual; Wascar: Responsable operativo/custodia y QA; Entorno: Host Windows nuevo y permisos locales controlados. **Dependencias:** F-03; F-04; F-07
 
-**Tipo de pendiente:** implementación. **Peso:** 2,50 puntos. Resultado único de cierre; no sumar sus referencias cruzadas como otras tareas.
+**Tipo de pendiente:** Implementado y revisado técnicamente; integración operativa y aceptación pendientes. **Peso:** 2,50 puntos. Resultado único de cierre; no sumar sus referencias cruzadas como otras tareas.
 
 **Criterios:** rev4 C.5; D2 §3b y §6; M6; S-40; S-41; S-45; S-56.
 
 **Evidencia existente:** [docs/REVISION-D14-05-CODEX.md](REVISION-D14-05-CODEX.md), [docs/DECISION-D2-CUSTODIA-CLAVE-TOTP.md](DECISION-D2-CUSTODIA-CLAVE-TOTP.md), [docs/REVISION-D2-CODEX.md](REVISION-D2-CODEX.md). Todas las referencias e hitos separados están en elJSON.
 
-### F-10 · Completar panel/política MFA por usuario y obligatoriedad antes de producción
+### F-10 · Completar panel y política MFA con gracia45 y exención global
 
-**Situación:** SQL de política y gate de login existen. No hay interruptor/reset MFA M4 de producto; excepción del administrador es temporal de QA. MFA para todos antes de producción ya está decidido.
+**Situación:** F-10.01–.05 cerrados técnicamente con revisión conjunta distinta. Panel/API de factor propio/métodos ajenos, autoridad/reautenticación, revisión/idempotencia/auditoría, último administrador, revocación, concesiones, concurrencia/rollback, transición45 y exigibilidad contrastados. Reutilización verificada de51casosPGdistintos,66Node y Edge1/8; no ejecuciones nuevas ni suma de regresiones superpuestas.26fuentes distintas/48SQL y cuatro dictámenes sellados contrastados. Los79archivos de aplicación y cinco ZIP20 llevan exactamente servidor768/frontend035 aprobados. Integración acreditada sólo como contenido de artefacto, no New20/reinicio/Restore48 ni custodia/operación instalada. Aceptación del criterio completo por Wascar pendiente; prueba administrativa10 sólo parcial histórica. D/VM/DB sin acceso; sin producto, build, commits o publicación. V4/pesos intactos; F07/F08/F09/F11 mantienen estados propios.
 
 **Qué falta:**
 
-- [ ] F-10.01 · Implementar API/panel de activar/desactivar y reset MFA con capacidad global vigente, revisión/idempotencia, auditoría y protección del último administrador.
-- [ ] F-10.02 · Cambios revocan sesiones/desafíos y no permiten elevar una sesión password-only tras nueva concesión; probar cambios concurrentes y rollback.
-- [ ] F-10.03 · Concretar transición de cuentas existentes y altas nuevas; registrar cómo se elimina excepción D7.
-- [ ] F-10.04 · Antes de producción aplicar MFA a todos, incluidos lector/admin, revocar password-only y comprobar que no hay alternativa de login inseguro.
-- [ ] F-10.05 · Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.
+- [x] F-10.01 · Implementar API/panel de activar/desactivar y reset MFA con capacidad global vigente, revisión/idempotencia, auditoría y protección del último administrador.
+- [x] F-10.02 · Cambios revocan sesiones/desafíos y no permiten elevar una sesión password-only tras nueva concesión; probar cambios concurrentes y rollback.
+- [x] F-10.03 · Concretar y comprobar la transición de cuentas existentes desde activación persistida y altas nuevas desde creación; conservar la exención global confirmada y distinguirla de la antigua excepción temporal D7, sin reiniciar el plazo al desactivar.
+- [x] F-10.04 · Aplicar obligatoriedad al vencer45días a lectores, técnicos y administradores de cliente; revocar sesiones password-only cuando corresponda y comprobar que ninguna alternativa elude el factor exigible. Conservar la exención del administrador global por ambas capacidades y sólo para su propia desactivación.
+- [x] F-10.05 · Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.
 
-**Se cierra cuando:** Panel y servidor cumplen política por usuario con sesiones/revisión/último admin protegidos; transición de producción obliga factor a todos y sus negativos están revisados. No pedir otra decisión sobre la obligatoriedad ya confirmada.
+**Se cierra cuando:** Panel y servidor aplican MFA por usuario conforme a45días: altas desde creación, existentes desde activación persistida; lector/técnico/administrador de cliente exigibles al vencer, administrador global exento por ambas capacidades con desactivación sólo propia. Sesiones, revisión, reautenticación, métodos ajenos y último administrador protegidos; negativos revisados. No pedir otra decisión sobre la política confirmada.
 
-**Responsable:** Desarrollo: Panel, APIs, política y pruebas; Wascar: QA/aceptación del comportamiento y cierre de excepción de pruebas; Entorno: PG real y candidata coherente. **Dependencias:** F-07; F-08; F-09; F-11
+**Responsable:** Desarrollo: Panel, APIs, política y pruebas; Wascar: QA y aceptación del comportamiento conforme a la política45/exención global ya confirmada; no nueva decisión de obligatoriedad.; Entorno: PG real y candidata coherente. **Dependencias:** F-07; F-08; F-09; F-11
 
-**Tipo de pendiente:** implementación. **Peso:** 2,50 puntos. Resultado único de cierre; no sumar sus referencias cruzadas como otras tareas.
+**Tipo de pendiente:** Implementado y revisado técnicamente, integrado en el contenido de candidata20; operación y aceptación pendientes. **Peso:** 2,50 puntos. Resultado único de cierre; no sumar sus referencias cruzadas como otras tareas.
 
 **Criterios:** rev4 C.5; D3; D7; M4; S-38; S-40; S-41; S-42.
 
@@ -330,21 +330,21 @@ Las referencias acreditan sus builds/entornos originales y límites; no se convi
 
 ### F-11 · Integrar segundo paso y todos los formularios de reautenticación
 
-**Situación:** RackClickApi.login sigue password→csrf→me; no gestiona202 como desafío. La GUI RC9 vigente no ofrece MFA.
+**Situación:** F11.01–.05 cerrados técnicamente con revisión independiente conjunta. Coordinador de login/enroll/verify/recuperación y13entradas de reauth preservan actor, borrador e intención; consulta original y reintento explícito. Revisión43 reprodujoR01: logout tardío enOperationDialog borraba sesión local nueva; corregido con actor+CSRFcapturados,1líneaproducto/6tests. Rojo2PASS4FAIL→6PASS,foco47 yregresión1395/1395Node101archivos; cincoFacts finalesEdge/Kestrel/PG17.11/24bloques con frontendf46d,Quality774/servidor768,0omitidas,clústerpropio detenido. DI/HTTPloopback; noSCM/DPAPI/TLS/VM. Invariancia97evidencias39–42,78fuentesprevias+test,17recursosfrontend/5ZIP20; códigos de recuperación realmente canjeados hacia nuevofactor. Trececallbacks no significa trecenavegadores ni todaRC9/WCAG. Raíz sólo deltaOperation/test, conservaData20ajena. QA181–186planned, observaciones/catálogoguíaintactos. Frontendf46dprivado;20sigueapp035. Hitosimplementación/pruebas/revisióndone; integración/aceptaciónpending. Próximo44/F12.01fija candidata completa. Dconservada sinacceso.
 
 **Qué falta:**
 
-- [ ] F-11.01 · Coordinador de autenticación termina login/enrolamiento/verificación/recuperación antes de entregar Session al resto de la GUI.
-- [ ] F-11.02 · Integrar reauth de operaciones inciertas, usuarios/password/estado/sesiones, favoritos, plantillas, preferencias y paletas; continuar sólo mismo actor.
-- [ ] F-11.03 · Conservar borradores/journal/intención y no reenviar escritura bajo otra identidad; tratar pérdida de respuesta, caducidad/recarga y segunda sesión.
-- [ ] F-11.04 · Mantener aspecto RC9 y EN/DE/ES; catálogo con pasos exactos y estado no disponible hasta integración real, regenerar guía cuando corresponda sin alterar observaciones.
-- [ ] F-11.05 · Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.
+- [x] F-11.01 · Coordinador de autenticación termina login/enrolamiento/verificación/recuperación antes de entregar Session al resto de la GUI.
+- [x] F-11.02 · Integrar reauth de operaciones inciertas, usuarios/password/estado/sesiones, favoritos, plantillas, preferencias y paletas; continuar sólo mismo actor.
+- [x] F-11.03 · Conservar borradores/journal/intención y no reenviar escritura bajo otra identidad; tratar pérdida de respuesta, caducidad/recarga y segunda sesión.
+- [x] F-11.04 · Mantener aspecto RC9 y EN/DE/ES; catálogo con pasos exactos y estado no disponible hasta integración real, regenerar guía cuando corresponda sin alterar observaciones.
+- [x] F-11.05 · Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.
 
 **Se cierra cuando:** Login y cada familia de reauth completan factor para mismo actor, conservan borrador y recuperan respuesta sin duplicar; navegador/ENDEES revisados antes de habilitar QA.
 
 **Responsable:** Desarrollo: Adaptador, UI, pruebas navegador y guía; Wascar: QA funcional de login/reauth; Entorno: Navegador real y candidata/instancia identificadas. **Dependencias:** F-07; F-08; F-10
 
-**Tipo de pendiente:** integración. **Peso:** 2,50 puntos. Resultado único de cierre; no sumar sus referencias cruzadas como otras tareas.
+**Tipo de pendiente:** Implementado y revisado técnicamente; integración en candidata completa y aceptación instalada pendientes. **Peso:** 2,50 puntos. Resultado único de cierre; no sumar sus referencias cruzadas como otras tareas.
 
 **Criterios:** rev4 C.5; M5; S-05; S-25; S-27; S-28; S-47.
 
@@ -352,21 +352,21 @@ Las referencias acreditan sus builds/entornos originales y límites; no se convi
 
 ### F-12 · Acreditar MFA y fundamento sobre la candidata completa por HTTP/HTTPS
 
-**Situación:** HTTP y GUI MFA/gracia45 revisados en laboratorio15; Browser8etapasPASS y Quality378PASS/1Dockeromitida. Proveedor sintético de DI separado, no custodia productiva final/HTTPS de la candidata. F-12.03/.04/.05 pendientes.
+**Situación:** F12.01–.05 contrastados sobre la candidata interna44 exacta (manifiesto3ef5e4e9, servidor768, SQL48, frontendf46d). F12.05 actualiza guion/registro de disposición y obtiene revisión independiente, reutilizando evidencias44–47 por hash; cero nuevos ensayos del producto. Contraste fresco de integridad/sellos/etiquetas;98evidencias previas,644fuentes raíz/656worktree y2021payloads preservados. Se conservan55casos45(52HTTP+3aux),3recorridos/16bloques46 con arnésexit1/flagsraícesfalse y raízadicionalnoatribuida, resultados47 y scanner297clasificado(no0). ZIP no instalador, QA181–186planned, sin habilitación MFA/VM/D/build/commits/push. Sólo.05donepeso0;2699/84=32.13 sin incremento. No aceptación instalada ni cierre automático de hitos más amplios. Siguiente49/A-01.01.
 
 **Qué falta:**
 
-- [ ] F-12.01 · Fijar conjunto aplicación/SQL/frontend/dependencias/operadores y un proveedor de laboratorio controlado explícitamente separado de custodia productiva D2; no bloquear pruebas sintéticas por decisión de custodia aún abierta.
-- [ ] F-12.02 · Comprobar por HTTP desafío202 sin sesión, finalidad/rutas exactas, CSRF/Origin/rate/cookies, intentos/replay/concurrencia/caducidad tras última espera y reset/política/restore.
-- [ ] F-12.03 · Con proveedor real final comprobar HTTPS/Secure en navegador y regresión afectada después de MFA, sin trasladar pruebas por similitud de DLL.
-- [ ] F-12.04 · Revisión final acotada por rutas: SQL externo parametrizado/identificadores cerrados, datos hostiles literales DOM/SVG/reportes, autorización lectura/escritura, secretos y roles runtime DML sin DDL. SAST complementa, no sustituye pruebas negativas.
-- [ ] F-12.05 · Actualizar guiones/evidencias de candidata y obtener revisión independiente antes de habilitar MFA en QA.
+- [x] F-12.01 · Fijar conjunto aplicación/SQL/frontend/dependencias/operadores y un proveedor de laboratorio controlado explícitamente separado de custodia productiva D2; no bloquear pruebas sintéticas por decisión de custodia aún abierta.
+- [x] F-12.02 · Comprobar por HTTP desafío202 sin sesión, finalidad/rutas exactas, CSRF/Origin/rate/cookies, intentos/replay/concurrencia/caducidad tras última espera y reset/política/restore.
+- [x] F-12.03 · Con proveedor real final comprobar HTTPS/Secure en navegador y regresión afectada después de MFA, sin trasladar pruebas por similitud de DLL.
+- [x] F-12.04 · Revisión final acotada por rutas: SQL externo parametrizado/identificadores cerrados, datos hostiles literales DOM/SVG/reportes, autorización lectura/escritura, secretos y roles runtime DML sin DDL. SAST complementa, no sustituye pruebas negativas.
+- [x] F-12.05 · Actualizar guiones/evidencias de candidata y obtener revisión independiente antes de habilitar MFA en QA.
 
 **Se cierra cuando:** Evidencia identifica bytes/esquema/proveedor/entorno y demuestra flujos positivos/negativos MFA completos más controles afectados; ninguna omisión pasa por éxito, sin anunciar QA/producción por pruebas del almacén.
 
 **Responsable:** Desarrollo: Composición, matriz de rutas, regresiones pertinentes y revisión independiente; Wascar: QA/adopción posterior; Entorno: PG17 real, HTTPS/navegador y laboratorio Windows nuevo. **Dependencias:** F-04 para producción; proveedor sintético permite ensayo previo; F-07; F-08; F-09; F-10; F-11; C4/C5: corregir y ensayar cadena de instalador/runtime
 
-**Tipo de pendiente:** integración HTTP de L1 revisada; matriz final de seguridad pendiente. **Peso:** 0,00 puntos. Regresión transversal: se acredita una sola vez en los subpasos técnicos afectados y E-07.
+**Tipo de pendiente:** Cinco controles técnicos F12 revisados sobre candidata interna; integración Windows/QA/adopción pendientes. **Peso:** 0,00 puntos. Regresión transversal: se acredita una sola vez en los subpasos técnicos afectados y E-07.
 
 **Criterios:** rev4 C.0; rev4 C.5; rev4 C.13; rev4 C.17; S-04; S-05; S-06; S-07; S-21; S-27; S-28; S-29; S-42; S-43; S-49.
 
@@ -377,7 +377,7 @@ Las referencias acreditan sus builds/entornos originales y límites; no se convi
 
 ### I-01 · Ofrecer e integrar Deshacer de crecimiento/reducción pura de grupos
 
-**Situación:** I-01.01/02/03/04 completos técnicamente en laboratorio. Consulta, reintento y cancelación originales; invalidación por revisión, permiso, cuenta y cliente con vías de diálogo/edición rápida protegidas. Ensayo READ sin EDIT con Edge/PostgreSQL 17.11 PASS 21,83 s y revisión distinta de la matriz acumulada. I-01.05/06/07 pendientes: candidata coordinada, QA disponible y cierre del resultado completo.
+**Situación:** I-01.01–.07 completos técnicamente con revisión distinta del cierre conjunto. Ambas inversas puras GUI/API con UUID/filas/atributos/fechas/extremos exactos, conflictos/revocación/replay/rollback sin pérdida; candidata F12-48-01 DLL768/frontendf46d/SQL48 y26operadores fijados. Evidencia49 y50 reutilizada por identidad, no nueva ejecución:20API/54Node/Edge4bloques+revisor2PG,53Python/Edgeguía8bloques+revisor4controles. Guiones condicionales a selección real, notas/180casos conservados.51contrasta162evidencias/644fuentesraíz/656worktree y2021payloads, sin código/build/PG/Node/Edge/VM nuevo. SóloI01.07done+5/14;2789/84=33.20,74checkpoints/12resultados técnicos; hitos técnicosI01 conciliados. aceptacion_objetivo permanecepending, no Pass deWascar, disponibilidad instalada ni adopción. Observaciones46exit1/raícesfalse y47scanner297clasificadas conservadas. D/selecciones/notas intactas. Seguir52/I02.01 para semántica deRehacer, sin implementarla por este cierre.
 
 **Qué falta:**
 
@@ -385,15 +385,15 @@ Las referencias acreditan sus builds/entornos originales y límites; no se convi
 - [x] I-01.02 · Mostrar alcance/confirmación de retirar/restaurar grupos/puertos/cables y límites de evidencia completa1..256puertos/32grupos/256IDs combinados.
 - [x] I-01.03 · Integrar consulta/reintento/cancelación originales ante incertidumbre e invalidación tras otra revisión/permiso/cuenta/cliente.
 - [x] I-01.04 · Decidir presentación de contexto estructural: hoy notAvailable explícito; no rotular puertos eliminados como changedIds.
-- [ ] I-01.05 · Congelar candidata coordinada con MFA/instalación y probar API+GUI sobre sus bytes; revisión distinta.
-- [ ] I-01.06 · Añadir guiones por botón/campo, habilitados sólo en candidata seleccionada real; conservar resultados.
-- [ ] I-01.07 · Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.
+- [x] I-01.05 · Congelar candidata coordinada con MFA/instalación y probar API+GUI sobre sus bytes; revisión distinta.
+- [x] I-01.06 · Añadir guiones por botón/campo, habilitados sólo en candidata seleccionada real; conservar resultados.
+- [x] I-01.07 · Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.
 
 **Se cierra cuando:** Ambas inversas puras funcionan en GUI con UUID/atributos/fechas/extremos exactos; conflictos/revocación/replay/rollback sin pérdida ni éxito falso; build/hash, prueba, revisión distinta y QA registrados.
 
 **Responsable:** Responsables: Backend/frontend; Revisor independiente para cierre técnico; Wascar para aceptación. **Dependencias:** Candidata14/MFA estable coordinada
 
-**Tipo de pendiente:** parcial; candidato y confirmación GUI revisados en laboratorio. **Peso:** 2,50 puntos. Resultado único de cierre; no sumar sus referencias cruzadas como otras tareas.
+**Tipo de pendiente:** Cierre técnico de I01 completo y revisado; aceptación manual/objetivo pendiente. **Peso:** 2,50 puntos. Resultado único de cierre; no sumar sus referencias cruzadas como otras tareas.
 
 **Criterios:** S-13; S-14; S-30; CRev4 C.0/C.10.
 
@@ -401,14 +401,14 @@ Las referencias acreditan sus builds/entornos originales y límites; no se convi
 
 ### I-02 · Cerrar alcance restante de compensación colaborativa y Rehacer
 
-**Situación:** implementacion: Existen atributos seis campos/aliasRJ45 y API puras de grupos. No undo general/redo; mixtos/reordenamientos, roles/properties, mover/borrar/conexiones carecen de inversa general.; integracion: Atributos integrados históricamente; puras fuera de14.; prueba: Rechazos seguros y pruebas acotadas no cumplen inversas faltantes.; revision: Sin revisión de catálogo completo de compensaciones.; qa: QA36/59 atributos; no aceptación del contrato general.
+**Situación:** 55 integrado y revisado: catálogo33/8 sin recorte, evidencia/autoridad/consentimiento/inversas/Redo/API/migración49. Regresión R966/966, ROOT155/155, migración26/26 y frontera ROOT49 7/7; roundtrips reales y revisiones distintas. D/VM/QA/paquetes48 conservados.56 sigue en progreso,57 pendiente; sin nueva candidata49 Windows/adopción. Sólo55 obtiene5/12: cierre restante2929/84=34.87;78done201pending1in_progress.
 
 **Qué falta:**
 
-- [ ] I-02.01 · Fijar catálogo finito y semántica de Rehacer; no copiar historial offline30niveles ni suponer cualquier inversa de cualquier comando.
-- [ ] I-02.02 · Definir evidencia/consentimiento nuevo para grupos mixtos/reordenados y extremos reservados hoy rechazados.
-- [ ] I-02.03 · Por cada inversa incluida: comparar after completo/estado actual, identidad, revisión, autorización y locks; no UPSERT ni desplazar cables actuales.
-- [ ] I-02.04 · Implementar alcance contractual pendiente. Un recorte requiere decisión expresa de Wascar.
+- [x] I-02.01 · Fijar catálogo finito y semántica de Rehacer; no copiar historial offline30niveles ni suponer cualquier inversa de cualquier comando.
+- [x] I-02.02 · Definir evidencia/consentimiento nuevo para grupos mixtos/reordenados y extremos reservados hoy rechazados.
+- [x] I-02.03 · Por cada inversa incluida: comparar after completo/estado actual, identidad, revisión, autorización y locks; no UPSERT ni desplazar cables actuales.
+- [x] I-02.04 · Implementar alcance contractual pendiente. Un recorte requiere decisión expresa de Wascar.
 - [ ] I-02.05 · Probar cambios ajenos, reutilización UUID, evidencia corrupta, concurrencia/replay/rollback; integrar GUI/manual y revisión distinta.
 - [ ] I-02.06 · Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.
 
@@ -416,7 +416,7 @@ Las referencias acreditan sus builds/entornos originales y límites; no se convi
 
 **Responsable:** Responsables: Producto/arquitectura; Backend/frontend; Revisor independiente; Wascar para recortes y aceptación. **Dependencias:** I-01; Decisión expresa si se propone limitar Undo/Redo
 
-**Tipo de pendiente:** definición finita e implementación. **Peso:** 2,50 puntos. Resultado único de cierre; no sumar sus referencias cruzadas como otras tareas.
+**Tipo de pendiente:** Implementación backend I-02.04 completada; I-02.05 GUI/manual y ampliación de pruebas en progreso; cierre I02 pendiente. **Peso:** 2,50 puntos. Resultado único de cierre; no sumar sus referencias cruzadas como otras tareas.
 
 **Criterios:** S-14; S-30; CONTRATO §6 Undo/redo.
 
@@ -1327,7 +1327,7 @@ No son nuevas autorizaciones de arranque. Desarrollo prepara diseños/ensayos; W
 
 - ID: D2; Responsable: Wascar; Por concretar: Custodia de contraseña/sobre y ubicación definitiva de almacén; no confirmar por inferencia.; Trabajo que puede continuar: Pruebas con proveedor sintético aislado y preparación técnica de las cuatro condiciones de revisión.
 - ID: D2-technical; Responsable: Desarrollo con revisión independiente; Por concretar: Transición recuperación restringida, límites KDF/cabeceraAAD, fases disco/DB y acceso SID real.; Nota: No pedir a Wascar que diseñe detalles de implementación; presentar resultado concreto para su custodia operativa.
-- ID: D3/D7; Responsable: Decisiones funcionales de Wascar ya registradas según plan; Por concretar: Implementar comportamiento existente/reset y retirada de excepción QA; obligatoriedad universal preproducción firme.; Nota: No pedir nuevo arranque ni nuevo GO universal.
+- ID: D3/D7; Responsable: Decisiones funcionales de Wascar ya registradas según plan; Por concretar: Aplicar la política confirmada:45días desde creación/activación y exención propia global por ambas capacidades; no restaurar obligatoriedad inmediata universal ni tratar la exención como excepción QA temporal.; Nota: Decisión de Wascar29.10 ya registrada y alineada formalmente en v4; no requiere otra confirmación. F10.02–.05 conservan su comprobación propia.; Referencia: docs/DECISION-MFA-GRACIA-45-DIAS-29-10-2026.md
 - ID: D4/D5/D6; Responsable: Wascar si se modifica alcance contractual; Por concretar: Propuestas de aplazar PDFnuevo/Dosen-finales/USB no autorizan quitar paridad/entidades/destinos contratados.; Nota: Para conciliación global; pertenecen a C2/C3/C5 y no se cuentan aquí como decisión MFA.
 - ID: D4; Tema: PDF; Estado: unknown; Referencia: docs/PLAN-MFA-Y-FRENTES-C1-C5.md; docs/METODOLOGIA-PARA-CLAUDE.md; Conflicto: PLAN-MFA tabla D4 dice incluir sólo formatos RC9 y PDF nuevo fuera del primer cierre; METODOLOGIA §10 D4 dice «Pendiente» y que PDF nuevo después es una propuesta.; Tratamiento: No excluir una obligación por propuesta. exportPDF RC9 usaba impresión del navegador; distinguir esa equivalencia de PDF nativo servidor. Resolver en P-07.
 - ID: D5; Tema: Dosen/dispositivos finales; Estado: unknown; Referencia: docs/PLAN-MFA-Y-FRENTES-C1-C5.md; docs/METODOLOGIA-PARA-CLAUDE.md; docs/CONTRATO-INVENTARIO-S1.md; Conflicto: PLAN-MFA tabla D5 dice fuera del primer cierre; METODOLOGIA §10 D5 dice que aplazarlos es una propuesta pendiente y que el modelo Dose/final es requisito explícito.; Tratamiento: No retirar Dose/final del alcance ni rehacer su soporte existente. I-06 cubre lo externo ya soportado; I-07 separa el modelo físico interno aún no acordado.

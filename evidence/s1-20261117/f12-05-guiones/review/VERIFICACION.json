@@ -1,0 +1,522 @@
+{
+  "schemaVersion": 1,
+  "checkpoint": "F-12.05",
+  "step": 48,
+  "date": "2026-11-17",
+  "criterion": "Actualizar guiones/evidencias de candidata y obtener revisión independiente antes de habilitar MFA en QA.",
+  "criterionMet": true,
+  "reviewer": "/root/f1205_release_review · perfil rackclick_release",
+  "independentFromImplementer": true,
+  "verdict": "favorable_acotado_documentos_y_evidencia",
+  "head": "25c6226e0c82696e496e483e506035cd7cade4fa",
+  "previouslyDirty": true,
+  "scope": "Revisión final independiente de semántica del guion, identidad y referencias de candidata, conservación, política y disposición previa a QA. No modifica producto ni reejecuta pruebas archivadas.",
+  "reviewedDispositionState": "guion_prepared_pending_independent_review",
+  "stateNote": "El estado pendiente de los documentos es el anterior a este dictamen. El coordinador concilia el cierre y sus sellos; este revisor no edita ledger ni documentos ajenos.",
+  "ownExecution": {
+    "command": "C:/Python312/python.exe -X utf8 -B - (Python por stdin, lectura de archivos y git rev-parse; sin iniciar producto)",
+    "python": "3.12.3",
+    "exitCode": 0,
+    "result": "PASS",
+    "readOnlyControlGroups": 15,
+    "failed": 0,
+    "checks": [
+      {
+        "id": "git_identity",
+        "passed": true,
+        "measured": {
+          "head": "25c6226e0c82696e496e483e506035cd7cade4fa",
+          "preexistingDirty": true
+        }
+      },
+      {
+        "id": "references_and_seals",
+        "passed": true,
+        "measured": {
+          "receipts": 4,
+          "referenceDigests": 12,
+          "sealedMembers": 50,
+          "scopes": [
+            {
+              "step": 44,
+              "members": 6,
+              "scope": "independent_review_folder"
+            },
+            {
+              "step": 45,
+              "members": 7,
+              "scope": "independent_review_folder"
+            },
+            {
+              "step": 46,
+              "members": 16,
+              "scope": "whole_evidence_folder"
+            },
+            {
+              "step": 47,
+              "members": 21,
+              "scope": "whole_evidence_folder"
+            }
+          ],
+          "bad": []
+        }
+      },
+      {
+        "id": "source_snapshot_root",
+        "passed": true,
+        "measured": {
+          "files": 644,
+          "changed": []
+        }
+      },
+      {
+        "id": "source_snapshot_worktree",
+        "passed": true,
+        "measured": {
+          "files": 656,
+          "changed": []
+        }
+      },
+      {
+        "id": "prior_evidence_snapshot",
+        "passed": true,
+        "measured": {
+          "files": 98,
+          "changed": []
+        }
+      },
+      {
+        "id": "qa_preservation",
+        "passed": true,
+        "measured": {
+          "files": [
+            {
+              "tree": "root",
+              "path": "docs/QA-CASOS-WASCAR.json",
+              "unchanged": true
+            },
+            {
+              "tree": "root",
+              "path": "GUIA-QA-WASCAR.html",
+              "unchanged": true
+            },
+            {
+              "tree": "worktree",
+              "path": "docs/QA-CASOS-WASCAR.json",
+              "unchanged": true
+            },
+            {
+              "tree": "worktree",
+              "path": "GUIA-QA-WASCAR.html",
+              "unchanged": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "candidate_pins",
+        "passed": true,
+        "measured": {
+          "application": {
+            "frontendFiles": 18,
+            "frontendSha256": "f46d3b692a6c04a73753425ae29bf809090456992792bc39a2f0478d9181dff7",
+            "manifestSha256": "3ef5e4e923395fe0533bd0e40430ed78516984e453fdd3905e829988ad4b2e37",
+            "profileId": "schema48-authentication-01",
+            "schema": 48,
+            "serverFiles": 58,
+            "serverSha256": "768df75ea0db5afa349d4d8a4191856cd83b29a19b35ab4d1541b3b5f3f177bf"
+          },
+          "zipSha256": "db77c564477b6ea70a5fdc4bac29836d93a4a8088af25a2cc17475749ffdd789",
+          "zipEntries": 2023,
+          "bad": []
+        }
+      },
+      {
+        "id": "candidate_payloads",
+        "passed": true,
+        "measured": {
+          "payloads": 2021,
+          "actualFiles": 2023,
+          "invalid": [],
+          "unexpected": [],
+          "missing": []
+        }
+      },
+      {
+        "id": "application_manifest_and_sql",
+        "passed": true,
+        "measured": {
+          "manifestMembers": 76,
+          "sqlFiles": 48,
+          "invalid": [],
+          "invalidSql": []
+        }
+      },
+      {
+        "id": "disposition_refs",
+        "passed": true,
+        "measured": {
+          "linkedHashes": 7
+        }
+      },
+      {
+        "id": "readiness_and_policy",
+        "passed": true,
+        "measured": {
+          "qaCases": [
+            {
+              "tree": "root",
+              "id": "QA-181",
+              "feature": "planned"
+            },
+            {
+              "tree": "root",
+              "id": "QA-182",
+              "feature": "planned"
+            },
+            {
+              "tree": "root",
+              "id": "QA-183",
+              "feature": "planned"
+            },
+            {
+              "tree": "root",
+              "id": "QA-184",
+              "feature": "planned"
+            },
+            {
+              "tree": "root",
+              "id": "QA-185",
+              "feature": "planned"
+            },
+            {
+              "tree": "root",
+              "id": "QA-186",
+              "feature": "planned"
+            },
+            {
+              "tree": "worktree",
+              "id": "QA-181",
+              "feature": "planned"
+            },
+            {
+              "tree": "worktree",
+              "id": "QA-182",
+              "feature": "planned"
+            },
+            {
+              "tree": "worktree",
+              "id": "QA-183",
+              "feature": "planned"
+            },
+            {
+              "tree": "worktree",
+              "id": "QA-184",
+              "feature": "planned"
+            },
+            {
+              "tree": "worktree",
+              "id": "QA-185",
+              "feature": "planned"
+            },
+            {
+              "tree": "worktree",
+              "id": "QA-186",
+              "feature": "planned"
+            }
+          ],
+          "policy": {
+            "graceDays": 45,
+            "newUsersFrom": "account_creation",
+            "existingUsersFrom": "persisted_policy_activation",
+            "exemptionGlobalCapabilities": [
+              "systemhaus.manage",
+              "security.manage"
+            ],
+            "deactivationRestartsGrace": false
+          },
+          "stateAtReview": "guion_prepared_pending_independent_review"
+        }
+      },
+      {
+        "id": "archived_results_and_caveats",
+        "passed": true,
+        "measured": {
+          "http45": {
+            "passed": 55,
+            "failed": 0,
+            "skipped": 0,
+            "new": 27,
+            "existing": 28,
+            "httpRequestCases": 52,
+            "fixtureCleanupCases": 1,
+            "storeCases": 2
+          },
+          "browser46": {
+            "runs": 3,
+            "blocks": 16,
+            "exitCode": 1,
+            "childStatus": "failed",
+            "bothRootFlags": false,
+            "additionalRootCause": "not_measured"
+          },
+          "scanner47": {
+            "sourceFiles": 323,
+            "rawFindings": 297,
+            "confirmedSecrets": 0,
+            "unresolved": 0,
+            "deliveryFiles": 27,
+            "deliveryRawFindings": 0,
+            "deliveryUnreviewed": 0
+          },
+          "productRunsByReviewer": 0
+        }
+      },
+      {
+        "id": "guide_labels",
+        "passed": true,
+        "measured": {
+          "labels": 27,
+          "mismatches": []
+        }
+      },
+      {
+        "id": "local_document_links",
+        "passed": true,
+        "measured": {
+          "links": 11,
+          "missing": []
+        }
+      },
+      {
+        "id": "selected_documents_secret_patterns",
+        "passed": true,
+        "measured": {
+          "files": 8,
+          "patterns": 4,
+          "matchingFiles": [],
+          "scope": "Targeted patterns only; not gitleaks/history/SAST"
+        }
+      }
+    ],
+    "newProductTestRuns": 0,
+    "collector3514ExecutedByReviewer": false,
+    "collector3514Meaning": "Controles documentales/de integridad del autor; no pruebas de producto y no sumables con estos controles."
+  },
+  "semanticInputs": [
+    {
+      "path": "docs/PLAN-F1205-GUIONES-Y-REVISION.md",
+      "sha256": "eb3fc0de5a16287307bf42d9fde390d8148130b585a689fe87c84d4c6e48a9dc"
+    },
+    {
+      "path": "docs/GUION-QA-MFA-F12-48-01.md",
+      "sha256": "0f2afc0a095938537bc43779ed7691c3f15d15edebe78b352c19f34e3d8484f4"
+    },
+    {
+      "path": "docs/F12-DISPOSICION-QA-48-01.json",
+      "sha256": "8ce73984ce6c022ba30e356b8b88eb9bdba6b7c26a3b0efb62745a6d6761db0d"
+    },
+    {
+      "path": "docs/PASO-048-GUIONES-Y-REVISION-MFA.md",
+      "sha256": "fbfc853f23c28632da71c59f8db7ede6a75dee977617a37d4811feb6c1f53bc8"
+    },
+    {
+      "path": "evidence/s1-20261117/f12-05-guiones/INVESTIGACION-Y-ALCANCE.md",
+      "sha256": "820c7bbd0238a2d9718e6979105b12dc1ec2558f4256241a11db0a081d186daf"
+    },
+    {
+      "path": "evidence/s1-20261117/f12-05-guiones/RESULTADOS.md",
+      "sha256": "a2f5fb764691cda7cc1e5eade00bb186311608d0b52f8a3f7455c5109a821b45"
+    },
+    {
+      "path": "evidence/s1-20261117/f12-05-guiones/REFERENCIAS.json",
+      "sha256": "adc8120a8ad31083ae8634227fc7e57ddbd3f5506e5730817413b7ec4634edfb"
+    },
+    {
+      "path": "evidence/s1-20261117/f12-05-guiones/CONTRASTE.json",
+      "sha256": "0a6d34107e5331ddc2ca112ff4f0b7ae29f0b17a5062632cad266c913d73eaee"
+    }
+  ],
+  "consultedFiles": [
+    {
+      "path": "development/frontend/src/mfa-words.ts",
+      "sha256": "d0ef59df1dde6b5ad9a41a3423b941f0380c2bad03b40939dacd810ae6dfad7c",
+      "depth": "lectura dirigida de etiquetas/render/rutas, no auditoria completa",
+      "symbols": [
+        "mfaWords"
+      ]
+    },
+    {
+      "path": "development/frontend/src/mfa-account-words.ts",
+      "sha256": "0134e64f0317a4a7e41bc595ba14f95ebebb38163ae6098eb7583fb6af5f315f",
+      "depth": "lectura dirigida de etiquetas/render/rutas, no auditoria completa",
+      "symbols": [
+        "mfaAccountWords",
+        "mfaAccountNotice"
+      ]
+    },
+    {
+      "path": "development/frontend/src/mfa-recovery-words.ts",
+      "sha256": "09c7bf5ceebd3070548166719250f4da7cbf17e07308a31af98c6a9539012525",
+      "depth": "lectura dirigida de etiquetas/render/rutas, no auditoria completa",
+      "symbols": [
+        "mfaRecoveryWords"
+      ]
+    },
+    {
+      "path": "development/frontend/src/MfaChallengeForm.jsx",
+      "sha256": "f88c8cb32a0c9f585bf88cae7f44c3be8091da86bb4f72ebf31c46b97a2c2f92",
+      "depth": "lectura dirigida de etiquetas/render/rutas, no auditoria completa",
+      "symbols": [
+        "MfaChallengeForm",
+        "beginEnrollment",
+        "submit",
+        "cancel",
+        "render de etiquetas"
+      ]
+    },
+    {
+      "path": "development/frontend/src/MfaAccountPanel.jsx",
+      "sha256": "223da2b675e7e4ae69d055fae5248c6ec27a3537bd583882a1d034dac1491189",
+      "depth": "lectura dirigida de etiquetas/render/rutas, no auditoria completa",
+      "symbols": [
+        "MfaAccountPanel",
+        "choose",
+        "formulario de confirmación y acciones"
+      ]
+    },
+    {
+      "path": "development/frontend/src/ServerApp.jsx",
+      "sha256": "05a1ff7bea7e054badb70abac8464bfe3c2f21feaebe729a1dbd95cbc3befacb",
+      "depth": "lectura dirigida de etiquetas/render/rutas, no auditoria completa",
+      "symbols": [
+        "IRClientNavigation",
+        "render de Mi seguridad y administración",
+        "logout"
+      ]
+    },
+    {
+      "path": "development/frontend/src/AdminUsers.jsx",
+      "sha256": "bb5eda04dd8d9d8086cb6d6f9b120f7da2a52e85bf530740db84425f3040ee95",
+      "depth": "lectura dirigida de etiquetas/render/rutas, no auditoria completa",
+      "symbols": [
+        "selector selectedUserId",
+        "render de MfaAccountPanel con targetUserId"
+      ]
+    },
+    {
+      "path": "docs/QA-F11-REAUTENTICACION-EN-DE-ES.md",
+      "sha256": "2d94232380002c32aa3c97436304b61dac2f3f1c11b0158f06483e5e8bcd747d",
+      "depth": "lectura dirigida de etiquetas/render/rutas, no auditoria completa",
+      "symbols": [
+        "documento de referencia"
+      ]
+    },
+    {
+      "path": "docs/DECISION-MFA-GRACIA-45-DIAS-29-10-2026.md",
+      "sha256": "639b4f61f14448a4c83c3dd40cf1f45a4fc38ca13bc0dc759851c6f3c92e3b76",
+      "depth": "lectura dirigida de etiquetas/render/rutas, no auditoria completa",
+      "symbols": [
+        "documento de referencia"
+      ]
+    },
+    {
+      "path": "tools/windows/qa_guide.py",
+      "sha256": "6202687cd85fe9ccaf9a7d0545957015098f98c69f0087699eb64e1b4a89809e",
+      "depth": "lectura dirigida de etiquetas/render/rutas, no auditoria completa",
+      "symbols": [
+        "botón export",
+        "persist (lectura del texto, sin ejecutar generador)"
+      ]
+    }
+  ],
+  "contextDocumentsConsulted": [
+    "AGENTS.md (raíz y worktree)",
+    "docs/BRIEFING-MAESTRO.md (raíz)",
+    "docs/EQUIPO-Y-SKILLS.md",
+    ".codex/agents/release.toml (raíz)",
+    "docs/CONTINUIDAD-CODEX.md (cabecera vigente)",
+    "docs/PROGRESO-GLOBAL.md (cabecera vigente)",
+    "docs/HOJA-DE-RUTA-MAESTRA.md (cabecera)",
+    "docs/INICIO-IMPLEMENTACION-S1.md (lectura inicial dirigida)",
+    "docs/S1-FUNDAMENTO.md (lectura inicial dirigida)",
+    "docs/CONTRATO-SERVIDOR-v0.1.md (lectura inicial dirigida)",
+    "docs/MAPA-RC9-R3.md (lectura inicial dirigida)",
+    "docs/ACEPTACION.md (lectura inicial dirigida)",
+    "development/server/README.md (cabecera)"
+  ],
+  "reusedEvidence": {
+    "steps": [
+      44,
+      45,
+      46,
+      47
+    ],
+    "read": "REFERENCIAS.json y los cuatro VERIFICACION-CIERRE.json/DICTAMEN.md/sellos; candidata original, descriptor, manifiesto y payloads; EJECUCION-NATIVA46; snapshots privados T. Lectura de CONJUNTO/INTEGRIDAD/REPRODUCIR44 y collect.py sin ejecutarlo.",
+    "newExecutionByReviewer": false,
+    "scope44and45": "Sellos sólo de sus carpetas review",
+    "scope46and47": "Sellos de carpeta de evidencia completa"
+  },
+  "findings": {
+    "newBlocking": 0,
+    "newHigh": 0,
+    "newMedium": 0,
+    "newLow": 0,
+    "inheritedObservations": [
+      {
+        "id": "F12.03_entorno",
+        "severity": "media",
+        "status": "conservada; no bloquea F12.05",
+        "detail": "Tres recorridos/16 bloques PASS, pero arnés exit1/hijo failed y ambos flags de restauración global de raíces false. CA propia retirada y 17 previas presentes según recibos históricos; raíz adicional no atribuida. No se mide estado actual ni restauración global."
+      },
+      {
+        "id": "REV-47-01",
+        "severity": "baja",
+        "status": "conservada; no bloquea F12.05",
+        "detail": "Los arneses archivados requieren su ubicación/toolchain privados originales; no son herramientas reproducibles directamente desde esa carpeta."
+      },
+      {
+        "id": "F1201-REVIEW-M01",
+        "severity": "baja",
+        "status": "cosmética heredada",
+        "detail": "README con secuencias CRCRLF según revisión44; no altera identidad o formato del conjunto fijado."
+      }
+    ]
+  },
+  "qa": {
+    "enabled": false,
+    "installedManualAvailable": false,
+    "cases181to186": "planned en ambos catálogos",
+    "personalObservationsAccessed": false,
+    "acceptance": "pendiente de Wascar",
+    "requires": "Cadena Windows integrada/ensayada con estos bytes, instalación identificada/HTTPS/custodia/cuentas/backups, conciliación de disponibilidad y autorización correspondiente."
+  },
+  "notExecuted": [
+    "Build/restore/test/pack/publish de aplicación o Quality",
+    "Pruebas MFA, HTTP/TCP/TLS, PostgreSQL, Node de producto o Edge",
+    "Instalación, actualización, rollback instalado, SCM/DPAPI, acceso a VM o D",
+    "Escáner Gitleaks, historial Git, SAST o auditoría universal de licencias/rutas/roles",
+    "Generación o modificación del catálogo/guía QA y resultados personales",
+    "Commit, push, publicación o adopción"
+  ],
+  "limits": [
+    "Las 15 agrupaciones son controles propios de evidencia; sus hashes/cuentas no son tests de producto.",
+    "La búsqueda propia de cuatro patrones sobre ocho documentos es acotada y no demuestra ausencia universal de secretos.",
+    "Dependencias/licencias/versiones se conservan por identidad del conjunto44; no se determina redistribución externa ni se introducen versiones.",
+    "La conservación de ZIP20/Quality y ensayos anteriores se reutiliza de44–47; no se acredita retorno de una instalación ni rollback global de certificados.",
+    "Se revisan rutas/etiquetas del frontend mediante lectura dirigida; no se reauditan todas las familias/endpoints ni se prueban accesibilidad o13 interfaces montadas.",
+    "Este dictamen sólo acredita revisión de F12.05; no acredita otros hitos, pesos, QA instalada o adopción."
+  ],
+  "changesByReviewer": [
+    "evidence/s1-20261117/f12-05-guiones/review/DICTAMEN.md",
+    "evidence/s1-20261117/f12-05-guiones/review/VERIFICACION.json",
+    "evidence/s1-20261117/f12-05-guiones/review/SHA256SUMS"
+  ],
+  "accounting": {
+    "weightAdded": 0,
+    "closureRemaining": "2699/84 = 32,13/100",
+    "newGlobalProductPercentage": null,
+    "note": "No cambia la métrica ni crea porcentaje global nuevo. Ledger y cierre documental pertenecen al coordinador."
+  }
+}
+

@@ -2,28 +2,28 @@
   "schemaVersion": 1,
   "date": "2026-11-11",
   "role": "Entrada única de planificación. El ledger conserva la contabilidad; las decisiones confirmadas más recientes rigen la ejecución.",
-  "sourceBaseline": "RC-CIERRE-20261103-v3",
-  "sourceFrozenFingerprint": "9ef507b41abc2c8cab58e38bf345c4a4f30dd48a8a156b0d1d4ebd7ea45be974",
+  "sourceBaseline": "RC-CIERRE-20261112-v4",
+  "sourceFrozenFingerprint": "e7a85f3f5f95421bed4b4aecd190a2190910634be52f2208d3d8f59b101ae9ee",
   "metric": {
     "kind": "remaining_work_closure_not_global_product_percentage",
-    "closedPointsExact": "2237/84",
-    "closedPoints": 26.63095238095238,
+    "closedPointsExact": "2929/84",
+    "closedPoints": 34.86904761904762,
     "totalPoints": 100,
     "globalProductPercentage": null,
     "sourceTasks": 53,
     "scoredSourceTasks": 50,
     "checkpoints": 280,
-    "doneCheckpoints": 55,
+    "doneCheckpoints": 78,
     "newWeightAllocated": 0
   },
   "inputs": [
     {
       "file": "docs/REGISTRO-MAESTRO-CONFIG.json",
-      "sha256": "2cae49b576fbbc94530244336e8fa4fef8aa8cfa3f4523372a0682055ef13146"
+      "sha256": "0ab20483284193f98bdd1e707e13f1eb36f5b3495ad980c504da106183fbfdc3"
     },
     {
       "file": "docs/PLAN-CIERRE-RACKCLICK.json",
-      "sha256": "59cafd8e03f8f4b05469b65cbf8bb37e930fddebb719fc67d43c9b0d4ed7e211"
+      "sha256": "43766f9845209ee2f586db30d7ce095ed3932bc7acd6c9fe758c29b731301e70"
     },
     {
       "file": "evidence/s1-20261029/comparacion-rc10-servidor/PLAN-ACCIONES.json",
@@ -67,7 +67,7 @@
     },
     {
       "file": "docs/INSTALACION-DESDE-GITHUB.md",
-      "sha256": "21132e1d726eef49d69fad65fbc5ebbda78ede44ee7db090ff26a7ce5befbb97"
+      "sha256": "a941606af7b81bf534a1a8869b0ec35413cc9a42cc29abe81d3fe6ae6ab2ed33"
     },
     {
       "file": "docs/TANDA-RACKS-PRIMERO-30-10-2026.md",
@@ -772,6 +772,1674 @@
     {
       "file": "evidence/s1-20261111/f09-03-revocacion-auditoria/review/DICTAMEN.md",
       "sha256": "ab94a089c3f605c97ae542f275df6ef2ed528bed795c13ad2240859cb6494fae"
+    },
+    {
+      "file": "docs/PLAN-F0905-CIERRE-EMERGENCIA.md",
+      "sha256": "4dd59119dcd7921eed963d0ccc65881ce39c609ae3e6877d87ff9a755d2a29c2"
+    },
+    {
+      "file": "docs/PASO-033-CIERRE-EMERGENCIA-MFA.md",
+      "sha256": "2d28bd4168e0b8543aed7eb4419a7be6441fea96017280ae8e1f9f11fd79e2ed"
+    },
+    {
+      "file": "evidence/s1-20261112/f09-05-cierre/RESULTADOS.md",
+      "sha256": "23595fc453840b1f02838786c8e118477a79a119715b1ead13f6f2ece49c1d28"
+    },
+    {
+      "file": "evidence/s1-20261112/f09-05-cierre/MATRIZ-CIERRE.md",
+      "sha256": "b23345be1638edca2369dac4b58a5dae36c376ee7d2c441e52a6b244b3a5c341"
+    },
+    {
+      "file": "evidence/s1-20261112/f09-05-cierre/REUTILIZACION.json",
+      "sha256": "7f82223b29ac9d93345a68068aacb0027c34d138b522509074a70a873bebb5fd"
+    },
+    {
+      "file": "evidence/s1-20261112/f09-05-cierre/EVIDENCIA-CONTRASTADA.json",
+      "sha256": "a05fa15f697a79894dd9867bdf0fb48bd873df0c98e609c5ca7cb4fb10ad53fe"
+    },
+    {
+      "file": "evidence/s1-20261112/f09-05-cierre/review/DICTAMEN.md",
+      "sha256": "6761b4c3a6b495415978d7d8c7e55c9ba810a86c17ed8013caba0fd453eea8b3"
+    },
+    {
+      "file": "docs/PLAN-F1001-ADMINISTRACION-MFA.md",
+      "sha256": "ba46d7691f240822cc93c68800235df1711e6a2272a73fd107155e20b4493ee3"
+    },
+    {
+      "file": "docs/CONCILIACION-F10-GRACIA45-V4.md",
+      "sha256": "0dd4d95d8bd79e00cd018472817b1a13b1a25adba1e8075d091cbcbae3555222"
+    },
+    {
+      "file": "docs/PASO-034-ADMINISTRACION-MFA.md",
+      "sha256": "d912c8c30aebf7e233e8be4b6ea794c1f096b7319ba4020564200c1953ebaac6"
+    },
+    {
+      "file": "evidence/s1-20261112/f10-01-administracion/RESULTADOS.md",
+      "sha256": "77001ea178a8193426e6843cd8bcc2a8cbd2a8e408ca4e4e78d8ff5dc294fe7c"
+    },
+    {
+      "file": "evidence/s1-20261112/f10-01-administracion/MATRIZ-CRITERIO.md",
+      "sha256": "de4c3aac54d2a15a399b805dccc9464af2ab9ed4717a370b88e5ecbec7dcb046"
+    },
+    {
+      "file": "evidence/s1-20261112/f10-01-administracion/REUTILIZACION.json",
+      "sha256": "dd3d08888ac9d117e2c583eaf5382a6c9cfb70f0ded89c2acff506436b333b52"
+    },
+    {
+      "file": "evidence/s1-20261112/f10-01-administracion/PRUEBAS.json",
+      "sha256": "40891a7eb46a2e20d9fc939a95c5961220723a20832a21f21f56d56f2d11e8c4"
+    },
+    {
+      "file": "evidence/s1-20261112/f10-01-administracion/FUENTES.json",
+      "sha256": "54dfb91f31afa11f8c04f862c46e8ecf3bf9034d6dadcfda116cc54754deb19a"
+    },
+    {
+      "file": "evidence/s1-20261112/f10-01-administracion/REBASE.json",
+      "sha256": "04c9d65117e681607b8e753f29f127936fa01e1d39fd48e647ebcaa71371a8bd"
+    },
+    {
+      "file": "evidence/s1-20261112/f10-01-administracion/baseline-v3/PLAN-CIERRE-RACKCLICK.json",
+      "sha256": "81927b335719aa7d891b18cfb3c1c5c4a88210bc820a51e045a41e1122137162"
+    },
+    {
+      "file": "evidence/s1-20261112/f10-01-administracion/review/DICTAMEN.md",
+      "sha256": "3dd01a58c3be13e54aa1c3e83026e2353315dcba17c05d7471e8c4a3bf43ad99"
+    },
+    {
+      "file": "docs/PLAN-F1002-REVOCACION-CONCURRENCIA.md",
+      "sha256": "ad11cb764caa16318d9add64426536d81ec54a540e1a518c4f82555bf88dd83c"
+    },
+    {
+      "file": "docs/PASO-035-REVOCACION-CONCURRENCIA-MFA.md",
+      "sha256": "65360e5000b39a71fc15b437a9ba65435c331449b7884a031dcbac4f3f63f46d"
+    },
+    {
+      "file": "evidence/s1-20261112/f10-02-revocacion/RESULTADOS.md",
+      "sha256": "6020aaab40a4f243783d12dedb5614a4176e38729a3cc0e1461c2a8d9ff369b4"
+    },
+    {
+      "file": "evidence/s1-20261112/f10-02-revocacion/MATRIZ-CRITERIO.md",
+      "sha256": "186c9c4f65765c6c84223fb5c26101ccf418a1f0808f90e9fd857bc57099c977"
+    },
+    {
+      "file": "evidence/s1-20261112/f10-02-revocacion/PRUEBAS.json",
+      "sha256": "17b87fec5e238de05461122fa44766d1daafdc2f5bb345639da49b745b95c5a7"
+    },
+    {
+      "file": "evidence/s1-20261112/f10-02-revocacion/FUENTES.json",
+      "sha256": "6a7dbfd25f88ae6cf51622ed5e9779864a867669a62fde774cff0872529c866d"
+    },
+    {
+      "file": "evidence/s1-20261112/f10-02-revocacion/REUTILIZACION.json",
+      "sha256": "d8e25e507688388de8e6d0235c0f308165237bef9fe2998c9b773cfbd32a046e"
+    },
+    {
+      "file": "evidence/s1-20261112/f10-02-revocacion/review/DICTAMEN.md",
+      "sha256": "feb3769342e73cf0e75f64d652ec0b06262ff67e40df78159952e681c78da9ea"
+    },
+    {
+      "file": "docs/PLAN-F1003-TRANSICION-GRACIA.md",
+      "sha256": "9acf4109bb4a63bd8f2b8e594e4ec1ef998734ff63f852575c24a8889b95bad8"
+    },
+    {
+      "file": "docs/PASO-036-TRANSICION-GRACIA-MFA.md",
+      "sha256": "3ad59f15148c3efad1b99db1242e776249ae6951ccef6f53d03349374bda41b4"
+    },
+    {
+      "file": "evidence/s1-20261112/f10-03-transicion/RESULTADOS.md",
+      "sha256": "98b36da7fbf05e2ca5d3c355157598b9c94ac724a259f15eb5bbfd598f6a1021"
+    },
+    {
+      "file": "evidence/s1-20261112/f10-03-transicion/MATRIZ-CRITERIO.md",
+      "sha256": "9bf92febcd32cefecad9c67555152ebead331ed2868b7b65b6897e32f73582ff"
+    },
+    {
+      "file": "evidence/s1-20261112/f10-03-transicion/PRUEBAS.json",
+      "sha256": "9c4870aeeaf35d1cd8637b4193dac200517619a8d536424608b19cfb51719605"
+    },
+    {
+      "file": "evidence/s1-20261112/f10-03-transicion/FUENTES.json",
+      "sha256": "1de79a6055e7260d0ab155fedbd4ac607ac20f55144b2375fbceefd188ae1bb6"
+    },
+    {
+      "file": "evidence/s1-20261112/f10-03-transicion/REUTILIZACION.json",
+      "sha256": "a5fe3912f5f2f2dd16386b146ad59d9fa79bf30f3cd38d369f231262aea277a4"
+    },
+    {
+      "file": "evidence/s1-20261112/f10-03-transicion/review/DICTAMEN.md",
+      "sha256": "921ecb9d1eb309012c1e18762bef48fe863b9e5b79ab52135cf21c39707d17d1"
+    },
+    {
+      "file": "docs/PLAN-F1004-EXIGIBILIDAD-MFA.md",
+      "sha256": "74d5c1abc3fb1f8d8a670a57c959641aba4a642ca5e3390e4527971931de801e"
+    },
+    {
+      "file": "docs/PASO-037-EXIGIBILIDAD-MFA.md",
+      "sha256": "a7dce0dbcdc673ce13887cf329c3fbd6c38a5ad63159865e57511ca36f815c11"
+    },
+    {
+      "file": "evidence/s1-20261112/f10-04-exigibilidad/RESULTADOS.md",
+      "sha256": "0cf570970baaf75bfbd1cfba727c2d30dc5f58e593a32e5f83276f01105fbc32"
+    },
+    {
+      "file": "evidence/s1-20261112/f10-04-exigibilidad/MATRIZ-CRITERIO.md",
+      "sha256": "2d761f643bed1099d7b923d10a50f44cf086a11d461e7e83eb436b4c3de0a105"
+    },
+    {
+      "file": "evidence/s1-20261112/f10-04-exigibilidad/PRUEBAS.json",
+      "sha256": "71d21ad456349756527833018810ab4e2185fcf1d9a66b39054169854290a06d"
+    },
+    {
+      "file": "evidence/s1-20261112/f10-04-exigibilidad/FUENTES.json",
+      "sha256": "0831900e4ab3986a3ec99f5425dd0931618eaf8e703d1e51f5d92332355b9f9a"
+    },
+    {
+      "file": "evidence/s1-20261112/f10-04-exigibilidad/REUTILIZACION.json",
+      "sha256": "43021fa6563d22080299a14dc34f93e9c7b04398d3257b09c9eeb7f9eee02ba9"
+    },
+    {
+      "file": "evidence/s1-20261112/f10-04-exigibilidad/review/DICTAMEN.md",
+      "sha256": "6460a84c622068d7e02d0085901e7520d7791a0df42045a6f465f0d9420e3855"
+    },
+    {
+      "file": "docs/PLAN-F1005-CIERRE-MFA.md",
+      "sha256": "71b943bcfe59e18d601e810103b040c7369f560f7046c487d8b737517d3e1c33"
+    },
+    {
+      "file": "docs/PASO-038-CIERRE-POLITICA-MFA.md",
+      "sha256": "90c3f44d533d2124832b9c8f8da67e44d88e4851b199511a3881596f12d809c2"
+    },
+    {
+      "file": "evidence/s1-20261116/f10-05-cierre/RESULTADOS.md",
+      "sha256": "32161144773ef38e0c1d16f50145b57e10b86827ed73e28c56236aa19a86ac46"
+    },
+    {
+      "file": "evidence/s1-20261116/f10-05-cierre/MATRIZ-CIERRE.md",
+      "sha256": "2d805b4e2ac697e39d6da11c97c37b6edd68e611fceb607d1586a11113be2e40"
+    },
+    {
+      "file": "evidence/s1-20261116/f10-05-cierre/INTEGRIDAD.json",
+      "sha256": "1908cce18ce878f54539cb34db2fb8d274c4fd2916fc9f46008e11649aad6aa1"
+    },
+    {
+      "file": "evidence/s1-20261116/f10-05-cierre/REUTILIZACION.json",
+      "sha256": "8c7cca3b5765b23557af59fd8d5787f7a62d4309cf2a1883fd570d0d41f838ab"
+    },
+    {
+      "file": "evidence/s1-20261116/f10-05-cierre/review/DICTAMEN.md",
+      "sha256": "0f870f323297f4218d953c3c932f8b64d304cedb7a2821a398d404255de58106"
+    },
+    {
+      "file": "docs/PLAN-F1101-COORDINADOR-AUTENTICACION.md",
+      "sha256": "8c93f1635d4dca3d7cb5c078de122cf0b86d3a08cdd92e67f9e4803a4ba8b7aa"
+    },
+    {
+      "file": "docs/PASO-039-COORDINADOR-AUTENTICACION.md",
+      "sha256": "8b9b2117d13a828ae076ff4f472c31ecf2f90d7ca4a6ef4cfc12c9315deb294f"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-01-coordinador/RESULTADOS.md",
+      "sha256": "61e7806423efac5a968ec5601e7659af2858255b83a862709a7275ee3610b8d6"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-01-coordinador/INTEGRIDAD.json",
+      "sha256": "a356cdeee584b173cdb631748299ba64e007b385acb6a6de0e5a5f01e73f103c"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-01-coordinador/EJECUCIONES.json",
+      "sha256": "3418d7dc0adb6eb0f70e98ce37607404c7fe8429068a4785e54e76cf42c40f42"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-01-coordinador/CAMBIOS.diff",
+      "sha256": "5833756279e666f7917b08f18c391e706b932a8fb549ba2f73e6a7b62629bd1f"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-01-coordinador/ROJO-VERDE.txt",
+      "sha256": "bc83876c220ff168a39443569e505205b95f440dc2d7602028c2e1ef953c48df"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-01-coordinador/FRONTEND-LABORATORIO.json",
+      "sha256": "776f8512dce0e3776f1dd2f2f24aa445178ec338aa10d3a65e93f35a018749c7"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-01-coordinador/NAVEGADOR-LOGIN.json",
+      "sha256": "6e53f72b9813587768a0a570d6e8fa12fc77b36ea245a49a0a80c2cc85872733"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-01-coordinador/NAVEGADOR-RECUPERACION.json",
+      "sha256": "b928a06f84e7b64add624dedf14a7616c64b89bf63ed56af2b5a6d05424531f3"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-01-coordinador/REPRODUCIR.md",
+      "sha256": "1d801bd67fefbab633d6918f50d3ad5d92b5242d207b365f602690ceb5019d27"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-01-coordinador/review/DICTAMEN.md",
+      "sha256": "1938bbec5d8d1b9d943fc375720184e67e21181e56bfe7aa50d6fe816bd4c47d"
+    },
+    {
+      "file": "docs/PLAN-F1102-REAUTENTICACION-FAMILIAS.md",
+      "sha256": "1a7740998e7809e55f0342a798aeb7fd183feaadbecaa809a76079754cc1f079"
+    },
+    {
+      "file": "docs/PASO-040-REAUTENTICACION-FAMILIAS.md",
+      "sha256": "02cec020f1144fc8142993974395902b94181671e398c6a7d51269d0c1fdc06b"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-02-reauth/RESULTADOS.md",
+      "sha256": "28a9c980184d42be847754ee47c148ff8e12d930e8a11705daf260283aba2888"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-02-reauth/MATRIZ-FAMILIAS.md",
+      "sha256": "e638d37f43fddd85a4c0877351740b27a2fa5e960e30d2fe2815502cb11f2f98"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-02-reauth/INTEGRIDAD.json",
+      "sha256": "023a04b07cece757dc5ff39101b78e14eccd95d5f30016312755bd477bdb3fb5"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-02-reauth/EJECUCIONES.json",
+      "sha256": "2302027582d0019c01dc2835ae043e163266f9917c6141aebfe674eb33750913"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-02-reauth/CAMBIOS.diff",
+      "sha256": "00c7c24a19d0455915c0050d8c80c1e687d7f11b3f49f9f7a4dc623b52dbab61"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-02-reauth/ROJO-VERDE.json",
+      "sha256": "48fb659c5923950b6a78f153f6a0260bb729e3e38369ee240920404d266df3bd"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-02-reauth/BROWSER-REFERENCE.json",
+      "sha256": "cbe81ebaca8331ce4637d3b2628039bd1ec54a5ffd1937ddca6bf2801f053fcc"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-02-reauth/BROWSER-CORRECTED.json",
+      "sha256": "a1d490ec8d02e381cc56028c204e9031ed4462fb2152645a1b7bab98b17bec94"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-02-reauth/INTENTOS-NAVEGADOR.json",
+      "sha256": "fc70aeb0f2585ca72249eff760c667e4f59288a7b751ce5dfc1de1f9ad930849"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-02-reauth/NAVEGADOR-REAUTH.json",
+      "sha256": "59957cb81cdba80164b43b8b74dd21d59a72e1609cbf96d2fcd8871809b1c773"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-02-reauth/NAVEGADOR-REGRESION-LOGIN.json",
+      "sha256": "439246db7d64b53678e5a2018fd5b4c2fbaa4e8d4b245418fec9829cb97f5ec4"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-02-reauth/FRONTEND-LABORATORIO.json",
+      "sha256": "cbddaee08565d3398795a0a846ef6de30a0524593e31bf917947d80653904b7e"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-02-reauth/review/DICTAMEN.md",
+      "sha256": "8221268a401f6fc2a4be5a5fdda538498da2aa1439e8b60696c4d627bba5d395"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-02-reauth/SINCRONIZACION-RAIZ.json",
+      "sha256": "d783065d7a71439b10e45002e4c9e01233685efc5d078a9f7748b199e31bc087"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-02-reauth/DELTA-RAIZ.diff",
+      "sha256": "b1d3b363d01873d1ce60463cbccaa334e4431dd2ca3acbcd5271c4bf8e026a6a"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-02-reauth/review/ADENDA-RAIZ.md",
+      "sha256": "a54366142620860f280449d30a1cb47c9b165b82feb38a31a20fdd234a8f44bf"
+    },
+    {
+      "file": "docs/PLAN-F1103-BORRADORES-Y-SESIONES.md",
+      "sha256": "bc4beb4ba7abcbb46f7c404881a7a5336b1c21af0b98ce8cf4f97d9b8825e793"
+    },
+    {
+      "file": "docs/PASO-041-BORRADORES-Y-SESIONES.md",
+      "sha256": "7f99434551defbdd977234ae552d90e5f015932b3727a8e2ade700529bc53a65"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-03-contexto/admin/CAMBIOS.diff",
+      "sha256": "34fb5828c6f7db5ba7f4051d65eac0ce9b1594b9eec2e3bd470972f896a59b0c"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-03-contexto/admin/HASHES.json",
+      "sha256": "a023118c97a6f59cb4e947ca7027eef120eef186e2c9c71027976e1c5ce2c5e1"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-03-contexto/admin/RESULTADO.md",
+      "sha256": "7e91581993ffc7c10e5e786e977c1768386b0c6dae003d7d79cd60c82b154e5c"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-03-contexto/browser-auth-recovery-context-result.json",
+      "sha256": "3d9a9031828aa9c9a049adc25df5c658f8ee0cdbf6ecb1b7512d153c7293fa5a"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-03-contexto/browser-mfa-reauthentication-result.json",
+      "sha256": "eb8fd85082595b46af2dea99ba4d2992f991b18fb52b732c4489f7a1ef612432"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-03-contexto/browser-mfa-result.json",
+      "sha256": "74f4342199fd413181d2f15ecfa86d35da551c19fbee882568e3ef874ece8b6d"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-03-contexto/CAMBIOS.diff",
+      "sha256": "38a9d7c71e91c78996048d1a61aaa83f50547c5bf392fab4d6bc478770f7f1d1"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-03-contexto/catalog/CAMBIOS.diff",
+      "sha256": "a47aa47538b79b3bf10af0694f875ee1bec6f37bed41120377422a30ddc7d16c"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-03-contexto/catalog/HASHES.json",
+      "sha256": "68e24bf48475bff4a051db8a7abc9d95c74f6833496d0bec8f8bb8453792518f"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-03-contexto/catalog/RESULTADOS.md",
+      "sha256": "ad4e53acfa752d0b541df8f02d23e27d874c28b3aced5e68efa92dedca9b9cac"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-03-contexto/EJECUCIONES.json",
+      "sha256": "3d78b2f9fdd514b85af345667b0b00bba0e5927964bf911bdfdf8d9b5b4f4972"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-03-contexto/FRONTEND-LABORATORIO.json",
+      "sha256": "aad5c3976cf5f4f6a43db9c707892202783875e2849b276b248f0a287d0172bd"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-03-contexto/INTEGRIDAD.json",
+      "sha256": "1b48b57335c760b6c70a679de00790c061c1918c4c8602a6f9c8e8ae4dc6b6dc"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-03-contexto/INTENTOS-NAVEGADOR.json",
+      "sha256": "6c3a5a304cf125f20a1d6b83727e9684fe1faabfee3a2b0dbc4465e107f71124"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-03-contexto/MATRIZ-REUTILIZACION.md",
+      "sha256": "11d72e887117a9fbb8490edb918c7b8b67e37f13c2e3475a8f4fcb0e937ff1d8"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-03-contexto/RESULTADOS.md",
+      "sha256": "b9082f564e6c16a88a34fd0ff25bdc554f7513b45b780e5e4809f0dc207a9079"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-03-contexto/review/ADENDA-RAIZ.md",
+      "sha256": "4c04dfd8c179a8d8b426b90255cd498b343f42806c053f01505a9f7d2b74c7f8"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-03-contexto/review/DICTAMEN.md",
+      "sha256": "744d0d3fa2351c0e3e8817766f330e6d483af26565a7fa821fb40854b0d6b523"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-03-contexto/review/RESULTADOS-INDEPENDIENTES.json",
+      "sha256": "a189ade6a74b98c3f6aca7db2624f71eadc8b63d89ae01c023982cb56c13c6dc"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-03-contexto/ROJO-VERDE-COORDINADOR.json",
+      "sha256": "de0ea15b9089a3d3fcc2623eb042f62a8bb98727f2edac2b54b1b0f70054fe4c"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-03-contexto/SINCRONIZACION-RAIZ.json",
+      "sha256": "26b948ceceaed330de075bd0b9aa428b111f51ec75d8b22442b7837590f891bc"
+    },
+    {
+      "file": "docs/PLAN-F1104-VISUAL-IDIOMAS-Y-QA.md",
+      "sha256": "77abbe6c61f1f7666df8ea11c0ae475716cf411ca615c21de5b8d889b3fc98d0"
+    },
+    {
+      "file": "docs/PASO-042-ASPECTO-IDIOMAS-Y-QA.md",
+      "sha256": "f08a947cb94c7339f60c11494d719f62fc34bb0c045e9064d0e031de77fbd746"
+    },
+    {
+      "file": "docs/QA-F11-REAUTENTICACION-EN-DE-ES.md",
+      "sha256": "2d94232380002c32aa3c97436304b61dac2f3f1c11b0158f06483e5e8bcd747d"
+    },
+    {
+      "file": "docs/QA-F11-REAUTENTICACION-EN-DE-ES.json",
+      "sha256": "05fd98ee02e6c4f9c49bfe3ad67297a46d343454aa88ccfd816d2ccc37eaa442"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-04-visual/CAMBIOS.diff",
+      "sha256": "8e32e27f3367f007c65153789ce77aea9b41d9ae7b1b1e979180975c2bd8859b"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-04-visual/CAPTURAS.json",
+      "sha256": "0b69a9879bed019eb4f78b43f5fb9fc8e838914ca590394dfb451b410d97d8b1"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-04-visual/CATALOGO-QA-DELTA.json",
+      "sha256": "f8f49e559feeb0192846a0f5288263343339ab4e4ea0d3cee0f11af131bb8c01"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-04-visual/DELTA-RAIZ.diff",
+      "sha256": "7a9228aae6008965ef5f6004c397128efc5cb7c44284a288e9558372873737c7"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-04-visual/EJECUCIONES.json",
+      "sha256": "835df06adaea4e3c7d87146079937fd1fe5d61d0c2c2302ab9e71f6fb8dea912"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-04-visual/FRONTEND.json",
+      "sha256": "2779ba6cdb3e9446c24ffcd080dfdedfa11c70f5cb3e74bd93ec2b78f3a32183"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-04-visual/INTEGRIDAD.json",
+      "sha256": "abda3b8abfad7d55296f41247a0043a4a1b93bdb649fd6cc1a0aa5da9a1177b2"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-04-visual/INTENTOS.json",
+      "sha256": "e61954b7473002e3b3d32027525bc108a4ac572ba59395859160634deb7a5230"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-04-visual/INVESTIGACION.json",
+      "sha256": "7d2589b554abb8ffff8bd2eb31f97387c6ab515641ab395ccc04c394eb3283f6"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-04-visual/native-dialog-escape-canary.json",
+      "sha256": "20d5ab9439fb77c6d64ed31b69aa1eeded0c9e7ec6be8ee8d2fc0c6fd6de8d62"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-04-visual/native-dialog-focus-canary.json",
+      "sha256": "47cab9f42e20249f6e05b712a4470774e49e8323fa13c2f818df9281c6bbb180"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-04-visual/NAVEGADOR.json",
+      "sha256": "03b66fd329a4b398c1ce71634f5b1d2d43fba40e48a64eab7c32900e21bff553"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-04-visual/RESULTADOS.md",
+      "sha256": "f1295221d864689233bf2ac28a135bbd22c8f105b1cb30c3e818c888677a6a81"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-04-visual/review/ADENDA-RAIZ.md",
+      "sha256": "0d1802e811fdddca83d5729e0f407a2bc652e39e47b61c9ea1c89cc936b8cb7f"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-04-visual/review/ARCHIVOS-Y-SIMBOLOS.md",
+      "sha256": "f884fd3a69053824c6b6964696cf90324d8cff3b4da1a56170cfa75f04033232"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-04-visual/review/DICTAMEN.md",
+      "sha256": "a2c714150d95dca2304b52cd57b520caf83d8b7b35edc38f6edc24f96a220f58"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-04-visual/review/INVARIANCE-PROBE.JSON",
+      "sha256": "060a726e8d1ab4e386b162d58fc58d919c02a16589694fcf9ebbf8526f23dfc9"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-04-visual/review/LOCALE-PROBE.JSON",
+      "sha256": "a3fca6c0733c5df474bfb873840544f435e433c897a677a00007dd660a42d68e"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-04-visual/review/NAME-FOCUS-BEFORE42.JSON",
+      "sha256": "41f25912c3ea9bc10ff7d607b99e072664dc86737740efd2041383f95332e8ae"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-04-visual/review/NAME-FOCUS-CORRECTED42V2.JSON",
+      "sha256": "3cf909a80bbd87f4c49f101534e9f5e5bbd28856a98a9e0424ebaf4d6b2bafa9"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-04-visual/review/NAME-FOCUS-ROOT42.JSON",
+      "sha256": "c18254d0f60cb85ac7487d8cd8e821357d17ce6e3c29e8dd802560c32fcaa4d5"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-04-visual/review/NATIVE-CLOSE-BEFORE42.JSON",
+      "sha256": "9710d8b9356888e5f98bd138126c66904b32e5ffc38639ffb7f98f6ddc6190aa"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-04-visual/review/NATIVE-CLOSE-CORRECTED42.JSON",
+      "sha256": "4648ed810095c5b6a67a43b608f3a889c173bd0ec6ee37bde045c8b6a50e40ab"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-04-visual/review/NATIVE-CLOSE-CORRECTED42V2.JSON",
+      "sha256": "9fa0a2ae8b87d61683520014ce7f3bd69211392cbc5ae57e5c35ab95a7a867e6"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-04-visual/review/NATIVE-CLOSE-ROOT42.JSON",
+      "sha256": "75acd5a4ac28aaf1c6a7c001337dd7392923a8a992a57f0949be809501b17672"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-04-visual/review/PRODUCTO-REVISADO.diff",
+      "sha256": "a12260227a0dbcda86791b377e184bd62f795c6be9a5d841754e4521fbbb050d"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-04-visual/review/ROOT-DELTA-CHECK.json",
+      "sha256": "3b4528d4d663bf11b096cf73cbee3b12ffc3d2e5926c583c086d5d25f0609fa5"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-04-visual/review/SHA256SUMS-REVIEW.txt",
+      "sha256": "1949db5be7b9945328289acd3b6ee6effe0c5c6e7f083eaefc398d0bb158014f"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-04-visual/review/SONDAS-PROPIAS.json",
+      "sha256": "a302ce2f68cba57916d199a2218f2b6d555ccf5b847ef2ee38929a091f6b3cd5"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-04-visual/review/SOURCE-PROBE.JSON",
+      "sha256": "dc322d37c43f4adf439b333b1c0b0612352cd91ee111fb20b4c897cb952d66ce"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-04-visual/review/VERIFICACION-FINAL.json",
+      "sha256": "9cbea0da22acf315f33654a03c897ec822bf76bda520ddd6844bc5a0e70ff6fa"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-04-visual/ROJO-VERDE.json",
+      "sha256": "899b1560b79d85aac0b10c681a16b4e14d22b78bb3f9d95fcc26770fcfc48e12"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-04-visual/SINCRONIZACION-RAIZ.json",
+      "sha256": "4a847d50f3402b34fb5dbd87bbb82d65b433448de39474102fbfdb89f609423f"
+    },
+    {
+      "file": "docs/PLAN-F1105-CIERRE-REAUTENTICACION.md",
+      "sha256": "0ad33fc311fe3444019cb6095b3b92fe19c4b09a2d3792b1a433fee2e3e08b81"
+    },
+    {
+      "file": "docs/PASO-043-CIERRE-REAUTENTICACION.md",
+      "sha256": "716c787e2b167a8f9dec0ca3e0a138973e31baa647c625aa51aac9f387fb45d2"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-05-cierre/antes-correccion/EJECUCIONES.json",
+      "sha256": "2231ebbe0dfc6794394e9ec3f62572ac72dc7376e4ed04deb70db273e06b6c75"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-05-cierre/antes-correccion/INTEGRIDAD.json",
+      "sha256": "16e00e7b7439cf88fec89d0849757f39eadb1d9aa0a9379c8253b229490ca2ee"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-05-cierre/antes-correccion/REPRODUCIR.json",
+      "sha256": "5fa9f0718683186aee9774dec98238de81d6a75603516e38c1c1c40e166e2c36"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-05-cierre/antes-correccion/REUTILIZACION.json",
+      "sha256": "aef8ff3b88feb7c9b671e4764969f03386445c8395f97d4f97aeed096ae21e48"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-05-cierre/CAMBIOS.diff",
+      "sha256": "967838aae5e2c68b5dd16b8be604ffbf2f92edfbf24c49d2e38fb9df893155a2"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-05-cierre/EJECUCIONES.json",
+      "sha256": "c5821a45016deaf039daf6d6562fba3b1b1a831ac0ccd58a6ddae7b61cc9ab11"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-05-cierre/FRONTEND.json",
+      "sha256": "4d91275e5f8ec8fb4be24bbf5dc533e026da7b5cbf5bc81516b2df50b978fbcb"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-05-cierre/INTEGRIDAD.json",
+      "sha256": "43638f1e0e5938f7244c5faf048267874971e72655570877f1f8f103ad72872f"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-05-cierre/MATRIZ-CIERRE.md",
+      "sha256": "6ec922ceef60dcd823139e28aef81db246cb99f80b101657bbcec78bdddb737c"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-05-cierre/REPRODUCIR.json",
+      "sha256": "f59072a2deb126ff29f78ea946cc61304d473b4f46107a43e3b3feb8936dbda0"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-05-cierre/RESULTADOS.md",
+      "sha256": "0372d29d7d57392e7589304fc17c8f43f671d92fdcbb7c05996485ee8227b6fb"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-05-cierre/REUTILIZACION.json",
+      "sha256": "9f6ee45428af3e67b81a3ea38e44ab8cd579a6bc5fa125c71700010655d31df6"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-05-cierre/review/COMPROBACIONES.json",
+      "sha256": "c14c247f78e44ca6bf42c1f48cba8b13cc913cafe28f9e96f1f5b989ffccc144"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-05-cierre/review/DICTAMEN.md",
+      "sha256": "3ee61b9233c11530f612fabb1d5fc1430d2855dbd2ef882b4adde0dca2ca2633"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-05-cierre/review/operation-dialog-green.log",
+      "sha256": "26ab38d161cc49c991fa446995df7ed8cf31b76d9d7ab7b9267f59e4850739d0"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-05-cierre/review/operation-dialog-probe.mjs",
+      "sha256": "a1cd07069bf393e1e30520c0e9585e585468e9d65c766c43ac6d81c48f698ebf"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-05-cierre/review/operation-dialog-red.log",
+      "sha256": "8658796d7f03272ecb715eb5d5c0ebd8a37b7695269273754bd4cea57a28c48c"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-05-cierre/review/SHA256SUMS",
+      "sha256": "6261964a57c674d0c78d560463ca6fbdfa285bdffb0a1ab2593d432004dd9b1b"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-05-cierre/review/SONDAS-PROPIAS.json",
+      "sha256": "3061cb4599c84192c2b6c3d44b593119ab6471f68f75e0361426bb2f4173a07d"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-05-cierre/review/verify_closure.py",
+      "sha256": "2fde102b0cc8a8ebf061d09c3364aa7838d9817ecf6c1f435180f83a63d8a8b9"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-05-cierre/ROJO-VERDE.json",
+      "sha256": "0d31cbcfcc4bfee08710566326a2bed5915d5fc0f215711aecd2b8b5af5885ba"
+    },
+    {
+      "file": "evidence/s1-20261116/f11-05-cierre/SINCRONIZACION-RAIZ.json",
+      "sha256": "586b5b58af379c415d95d072247ee809b7fd84e976c018a445a012a4b4140af7"
+    },
+    {
+      "file": "docs/PLAN-F1201-CANDIDATA-COMPLETA.md",
+      "sha256": "b5aeb9e6fa160c2d25284aaeb345d8fc0d8437d3ee3b02f39a4d5729f593def7"
+    },
+    {
+      "file": "docs/PASO-044-CANDIDATA-COMPLETA-MFA.md",
+      "sha256": "a0a160c2ae87aec70ed29f429274acbf35f1c8c8538e1c6e5c6a3094e22908d2"
+    },
+    {
+      "file": "docs/CANDIDATA-MFA-F12-48-01.md",
+      "sha256": "a5d0da2797bb68fe7fba25d3326ce3b2d2847210984bed434901f05c38a64d8d"
+    },
+    {
+      "file": "docs/F12-CANDIDATA-48-01.json",
+      "sha256": "b57eb5360590628cfdd64297c40226e62ad206888bde9776064548e082254ae1"
+    },
+    {
+      "file": "docs/DISTRIBUCION48-AUTHENTICATION-PERFIL.json",
+      "sha256": "aeba73fe81b49ea8b11b95adad6086a3c28c31ec22fda65e57ef874ab462b3d7"
+    },
+    {
+      "file": "tools/tests/test_distribution48_authentication.py",
+      "sha256": "755a13bee6db99792064fdb8ff3df05a703e3c66c672d024c2ff714e2ea3fe87"
+    },
+    {
+      "file": "evidence/s1-20261116/f12-01-candidata/CAMBIOS.diff",
+      "sha256": "364ff11480e58af68add7a5eeb34fb7a71d01ad90cd7068b4c7c58b6f27ece6c"
+    },
+    {
+      "file": "evidence/s1-20261116/f12-01-candidata/CONJUNTO.json",
+      "sha256": "994c68dcc1c870e05893b3e5d9d19e8f7275657c9800e360750d6c2a52853d18"
+    },
+    {
+      "file": "evidence/s1-20261116/f12-01-candidata/DELTA-RAIZ.diff",
+      "sha256": "1f5033113657841e854f6b72a93920d72e32d01e2ec5aaa3d588266a6d100eeb"
+    },
+    {
+      "file": "evidence/s1-20261116/f12-01-candidata/EJECUCIONES.json",
+      "sha256": "9e173b3609744024f52dc61ff81c3336a3b9ab58450dbfae7d5b19818bd6ebbe"
+    },
+    {
+      "file": "evidence/s1-20261116/f12-01-candidata/INTEGRIDAD.json",
+      "sha256": "279b1b9f926efe287f94aeba58a418ae9b98b142b76ade8af47f8919d60fdc63"
+    },
+    {
+      "file": "evidence/s1-20261116/f12-01-candidata/LABORATORIO.json",
+      "sha256": "446ca9488a87ba9075c2880638adc823afc99b9e63ab5cecdf0eaf43f1c98145"
+    },
+    {
+      "file": "evidence/s1-20261116/f12-01-candidata/PROVEEDORES.json",
+      "sha256": "50707dda2f087029750cea01e3badd21fc11873dfc7c00661131ff721c5ecfe4"
+    },
+    {
+      "file": "evidence/s1-20261116/f12-01-candidata/REPRODUCIR.md",
+      "sha256": "210b67aa7cdd486f84a488780f4dceec11b2299428410275f485a8b2242a4c48"
+    },
+    {
+      "file": "evidence/s1-20261116/f12-01-candidata/RESULTADOS.md",
+      "sha256": "3200407d8e6842af59cae0d57b39a52237faf9cde6918d1f01be976c02cc04a5"
+    },
+    {
+      "file": "evidence/s1-20261116/f12-01-candidata/REUTILIZACION.json",
+      "sha256": "2287bc5a4c3238697fab351164c8ecbb47ef41b1395c85ee97bc4fb475e45051"
+    },
+    {
+      "file": "evidence/s1-20261116/f12-01-candidata/review/APPLICATION.json",
+      "sha256": "604cb6eb9fff99d8ca31ed2cc10b3e8f3a926cc55ac1af722bbdde42552811d3"
+    },
+    {
+      "file": "evidence/s1-20261116/f12-01-candidata/review/DICTAMEN.md",
+      "sha256": "4b46bc86ab9d8722095db42a511433d77f652070eaf77a703dd002f1ca207765"
+    },
+    {
+      "file": "evidence/s1-20261116/f12-01-candidata/review/INVENTARIO.json",
+      "sha256": "f174f315dea695aef95edcc25dcddcd72d54f15ccb8a0892cb8b6c8439ae3487"
+    },
+    {
+      "file": "evidence/s1-20261116/f12-01-candidata/review/METADATOS.json",
+      "sha256": "9e667f49566eb7173414767743d97b1f405a9069c52dc111c658f6aadae06450"
+    },
+    {
+      "file": "evidence/s1-20261116/f12-01-candidata/review/REVISION.json",
+      "sha256": "67384c6bf30f84012840f01f7bad94bc656b4cd9a7cacea3bb478a78f6db0ba1"
+    },
+    {
+      "file": "evidence/s1-20261116/f12-01-candidata/review/SHA256SUMS.txt",
+      "sha256": "3d4adc0054b59c55138314efea3692c676a5a9d5b022a80f3d1e2b75ee61f2fb"
+    },
+    {
+      "file": "evidence/s1-20261116/f12-01-candidata/review/STAGING.json",
+      "sha256": "3a91eeda3dcff8549d965db2d1d885a94b7e8d9c7cddfac1026245f764045bc4"
+    },
+    {
+      "file": "evidence/s1-20261116/f12-01-candidata/SINCRONIZACION-RAIZ.json",
+      "sha256": "f75bd6f89554ce55974acd558c50661e3c4ed1e97ee3fe973fa86e868e0141ed"
+    },
+    {
+      "file": "docs/PLAN-F1202-MATRIZ-HTTP-MFA.md",
+      "sha256": "09f2db3cd72e388a9a858273db7dcdfcf942d6680652c209c84021f7367d3d8a"
+    },
+    {
+      "file": "docs/PASO-045-MATRIZ-HTTP-MFA.md",
+      "sha256": "e27b2e667a3e415f932f851900b82ab2f603fb0df493e42d88df6629eccc4a25"
+    },
+    {
+      "file": "development/server/tests/RackClick.Quality.Tests/MfaHttpMatrixFixture.cs",
+      "sha256": "044054e8188f71e870fb1d679ca21267052d80223109812958c001ab344d124e"
+    },
+    {
+      "file": "development/server/tests/RackClick.Quality.Tests/MfaHttpMatrixTests.cs",
+      "sha256": "7e92ce37f79dc6b71f54299d0dbd4022c23cf811e18897a39e224e64385e95a4"
+    },
+    {
+      "file": "evidence/s1-20261116/f12-02-http/COMPILACION.json",
+      "sha256": "ba33735a314c4a5e4c1a47d8af81cd4610130f56168290ebf3fee8bf2435bdbf"
+    },
+    {
+      "file": "evidence/s1-20261116/f12-02-http/EJECUCIONES.json",
+      "sha256": "5ef66dfcb34a26929c1b7428128107a4f51636f0d36b197532f7640454efb459"
+    },
+    {
+      "file": "evidence/s1-20261116/f12-02-http/INTEGRIDAD.json",
+      "sha256": "e00bda918189092ae6cd5cb2c547744e4bb77fcaf0aac46b3d6503b4baa8825f"
+    },
+    {
+      "file": "evidence/s1-20261116/f12-02-http/INTENTOS.json",
+      "sha256": "326c951b219703298a6ed73721025b9909543fda84c32191aa9aef3e37680f80"
+    },
+    {
+      "file": "evidence/s1-20261116/f12-02-http/INVESTIGACION-Y-REUTILIZACION.md",
+      "sha256": "865f480d806a66ec592ec138c65cc0b080d4df7d2f60cc89376c4d68195a2c1f"
+    },
+    {
+      "file": "evidence/s1-20261116/f12-02-http/MATRIZ.md",
+      "sha256": "015814c0283dc01514d310a27fa2463ad47601dba0cae80bd1a117c4dd3bcdd4"
+    },
+    {
+      "file": "evidence/s1-20261116/f12-02-http/REPRODUCIR.md",
+      "sha256": "07500a8933261844b44a55ad2bc6cc865f366f61190aae3fa5cf89921cb72a3b"
+    },
+    {
+      "file": "evidence/s1-20261116/f12-02-http/RESULTADOS.md",
+      "sha256": "982af6a7486788fba5af99361deb54805b04fe5707280271ba5bb2aa4c86f2e9"
+    },
+    {
+      "file": "evidence/s1-20261116/f12-02-http/review/ARCHIVOS-Y-SIMBOLOS.md",
+      "sha256": "114d033ee953ab66457c04bd726e781062aad19df21c32fddf0f2b87617066f7"
+    },
+    {
+      "file": "evidence/s1-20261116/f12-02-http/review/BUILD-INDEPENDIENTE.json",
+      "sha256": "9b2b5614dfd6f65e1a78696a1e1e23ade4627f9af6228a485d00cd866cab9661"
+    },
+    {
+      "file": "evidence/s1-20261116/f12-02-http/review/CHECKS-REVISION.json",
+      "sha256": "b7bd476f672ba1465e4b238657507cfef9acd1f811fb1540cd7cebdb6e247336"
+    },
+    {
+      "file": "evidence/s1-20261116/f12-02-http/review/DICTAMEN.md",
+      "sha256": "392ff4208679185f002239f3a65e9410a4820e67e7b2dd908e3d4ddaddbc6a38"
+    },
+    {
+      "file": "evidence/s1-20261116/f12-02-http/review/IDENTIDADES-INDEPENDIENTES.json",
+      "sha256": "d79b105d3216b4902b2b0f1eb327f31fd8fe1738cbaaf6017fed8642ceb3150a"
+    },
+    {
+      "file": "evidence/s1-20261116/f12-02-http/review/IndependentMfaHttpTests.cs",
+      "sha256": "7050c2ee21dcfe1f34462ae0b76c500d65de9d68d0e1634781566c82fff3214b"
+    },
+    {
+      "file": "evidence/s1-20261116/f12-02-http/review/RESULTADOS-INDEPENDIENTES.json",
+      "sha256": "0792092eb2b77c59fa5a3407469191b7274aa0ab8ba117a57ab487ba6f3c5e0a"
+    },
+    {
+      "file": "evidence/s1-20261116/f12-02-http/review/SHA256SUMS",
+      "sha256": "f3d6fd0e0d4dd25e12212d8f92d2876bf3393c09dd0d9906f4531273514c11c8"
+    },
+    {
+      "file": "docs/PLAN-F1203-HTTPS-PROVEEDOR-REAL.md",
+      "sha256": "f697da12ab844119df32c4d399a72f1ed6c0a10190bf2a3ca31453a14f4170f0"
+    },
+    {
+      "file": "docs/PASO-046-HTTPS-PROVEEDOR-REAL.md",
+      "sha256": "4bff90d078017cdd09f4e7b4ca9aede0393ddca7a097d0dbce086d6d951232f9"
+    },
+    {
+      "file": "evidence/s1-20261116/f12-03-https/EJECUCION-NATIVA.json",
+      "sha256": "6a06eb1e727e2d260be3ebbfa5f39f3cff30f266a89bdd643581674386b3a03a"
+    },
+    {
+      "file": "evidence/s1-20261116/f12-03-https/INTEGRIDAD.json",
+      "sha256": "18b9c1de5010e311607140faf132c1c069c2ec21936318e596c1b4966264b0b5"
+    },
+    {
+      "file": "evidence/s1-20261116/f12-03-https/INVESTIGACION.md",
+      "sha256": "65c84c2696f3bbe6d1a256195ec9c0332b193ec340c5d36793734f5c1ad414c9"
+    },
+    {
+      "file": "evidence/s1-20261116/f12-03-https/MATRIZ.md",
+      "sha256": "ade151ced293d23070ce66e43650696a672588d4b9a1cebfc0aa180b60be1ad0"
+    },
+    {
+      "file": "evidence/s1-20261116/f12-03-https/preparacion-inicial/RESULTADOS.md",
+      "sha256": "5b33d06c6a7859e219cce580ece80519122275caec0e6696567be7fc0bdea5f4"
+    },
+    {
+      "file": "evidence/s1-20261116/f12-03-https/PREPARACION.json",
+      "sha256": "ca363602bcb1a73aa897d1a390218bd3ade11dca7b38474a3624226c0dd7a59a"
+    },
+    {
+      "file": "evidence/s1-20261116/f12-03-https/PRESERVACION.json",
+      "sha256": "903bb9dd255d1cfb884c05462e86bda4405218791875a2cf346f556b43d6c47b"
+    },
+    {
+      "file": "evidence/s1-20261116/f12-03-https/RECONCILIACION-RAICES.json",
+      "sha256": "128391349dd4f666534916fcf07bcb27b018ff0c639c9b260fab1ca9c17aeadb"
+    },
+    {
+      "file": "evidence/s1-20261116/f12-03-https/RECORRIDOS.json",
+      "sha256": "5f139391df5f5709d241470c9ef66b799b01ad70921814f370530e971cca6351"
+    },
+    {
+      "file": "evidence/s1-20261116/f12-03-https/RESULTADOS.md",
+      "sha256": "2786892bf7873e01f459ef713855ecde6a78a3d4daa2f1397dfc171e72819dc0"
+    },
+    {
+      "file": "evidence/s1-20261116/f12-03-https/REUTILIZACION.json",
+      "sha256": "673ffd93242e42a909f2688fabee8e59e1416df1e27ebe76ca68d31fb3d58327"
+    },
+    {
+      "file": "evidence/s1-20261116/f12-03-https/review/check_evidence.py",
+      "sha256": "65aeaa131c3221b9714b07aa129d18dfa08ce35745085b393efb9e8ce12215b1"
+    },
+    {
+      "file": "evidence/s1-20261116/f12-03-https/review/CONTROLES.json",
+      "sha256": "643c3fb2fc559fd000c72c6c6e265b3c8ecb03780600205ba1504576daeabccc"
+    },
+    {
+      "file": "evidence/s1-20261116/f12-03-https/review/DICTAMEN.md",
+      "sha256": "5dae0e632b48ad9f6a358f6e3eea08e169fe66e9051c7ae19eee6b08d0c4dc50"
+    },
+    {
+      "file": "evidence/s1-20261116/f12-03-https/review/SHA256SUMS",
+      "sha256": "8a6180cc1494c7ecc3a8f56a62cd965fb4323fcb762179da1bf8b8fefc18e7e2"
+    },
+    {
+      "file": "docs/PLAN-F1204-REVISION-SEGURIDAD.md",
+      "sha256": "577b3cfe143c69a83090306d178bb688661999abdeaebc52e2537b237991ee1a"
+    },
+    {
+      "file": "docs/PASO-047-REVISION-SEGURIDAD.md",
+      "sha256": "f3040bc70b9669db618fd476e165b46ca99020168c4541a9db3eb66ccca6100a"
+    },
+    {
+      "file": "evidence/s1-20261117/f12-04-rutas/BROWSER-RESULTADO.json",
+      "sha256": "6d51d2b11e35e3d73956bd641669880be0f99dc553fab4e7c0a630c6516f3465"
+    },
+    {
+      "file": "evidence/s1-20261117/f12-04-rutas/BUSQUEDAS.json",
+      "sha256": "9db1000bb69d8c37f631b50244add9ececdb477c6655898b7cc2f3317e30cfcd"
+    },
+    {
+      "file": "evidence/s1-20261117/f12-04-rutas/CANDIDATA.json",
+      "sha256": "74db3bf24c406113899e1118eff2f645204f31fd79de5aaa1466b2e4af9c5b10"
+    },
+    {
+      "file": "evidence/s1-20261117/f12-04-rutas/INTEGRIDAD-PREVIA.json",
+      "sha256": "b14c52fc1ef09ea461ea67e32574931d1279637faffaa16a54f3c722e5ffbd8a"
+    },
+    {
+      "file": "evidence/s1-20261117/f12-04-rutas/INVESTIGACION.md",
+      "sha256": "fc9029e91c3c757698824845b2352a4e486ae06961e1833f001fbfa51b9b3171"
+    },
+    {
+      "file": "evidence/s1-20261117/f12-04-rutas/MATRIZ.md",
+      "sha256": "41d4d228f617d2fbc3911178bb5d539b260d6b48b2e39ec75bcabf44bca8aab1"
+    },
+    {
+      "file": "evidence/s1-20261117/f12-04-rutas/NAVEGADOR-COMPROBACIONES.json",
+      "sha256": "851fc45063de50af40538e688b596ed7d6e2e7db8efa1ccbdca5e2ae3a97c702"
+    },
+    {
+      "file": "evidence/s1-20261117/f12-04-rutas/NODE-RESULTADO.json",
+      "sha256": "ff09eb8cceb4859d49cb019a32a0b3f6879a6c7691f371144884a9c31576244c"
+    },
+    {
+      "file": "evidence/s1-20261117/f12-04-rutas/PYTHON-RESULTADO.json",
+      "sha256": "3e9800970899fc199e58384fea3b1a92c29bb462bcc8f114a42f4bab6ff9a648"
+    },
+    {
+      "file": "evidence/s1-20261117/f12-04-rutas/QUALITY-RESULTADO.json",
+      "sha256": "fe23d6c8e0f7e9a1fd878b2646caa4b3dfe12117a18d37a8dc26f147bdc3c05e"
+    },
+    {
+      "file": "evidence/s1-20261117/f12-04-rutas/REPRODUCIR-run_checks.py",
+      "sha256": "53700e9310c720fe99cf7dfe34f0f329cd999751f2f6f0f2918505a905bc8600"
+    },
+    {
+      "file": "evidence/s1-20261117/f12-04-rutas/REPRODUCIR-runtime_profile.py",
+      "sha256": "f40e5b5f4ef95ebf142e94804048c8eef62080bbbcbeeb56dfcaca28d256f4d0"
+    },
+    {
+      "file": "evidence/s1-20261117/f12-04-rutas/REPRODUCIR-static_review.py",
+      "sha256": "6c5bebf6fe3aa825e6f7e9eb4045ac16aea3b108b1cc473e6c898c33ac0a53d0"
+    },
+    {
+      "file": "evidence/s1-20261117/f12-04-rutas/RESULTADOS.md",
+      "sha256": "967425e2556371199e45c1301a86a0495267ff465658ecb36d4778425d4a68f8"
+    },
+    {
+      "file": "evidence/s1-20261117/f12-04-rutas/review/DICTAMEN.md",
+      "sha256": "b572a47899829ed7787f9831ada9378871012a310a1299e0da9fa6478f5cb253"
+    },
+    {
+      "file": "evidence/s1-20261117/f12-04-rutas/review/SHA256SUMS",
+      "sha256": "a1a528e4983edae1b3cf08ab3d132e42a1aefaffffd2038b282b9e907f0ae495"
+    },
+    {
+      "file": "evidence/s1-20261117/f12-04-rutas/review/VERIFICACION.json",
+      "sha256": "df9443dc701296b5cd979e160cd5de4670c4df28e8331caeba67ebcfcd5aad6a"
+    },
+    {
+      "file": "evidence/s1-20261117/f12-04-rutas/RUNTIME-PRIVILEGIOS.json",
+      "sha256": "35fa23507383a312cfdd8e73664c3c593a3c5aa802cb6217d466580abb2d1388"
+    },
+    {
+      "file": "evidence/s1-20261117/f12-04-rutas/RUNTIME-RESULTADO.json",
+      "sha256": "a55e8bc0b26bdc80fc01aaa38c063d6b540caf7c917cd8685f3ee22e7558426b"
+    },
+    {
+      "file": "evidence/s1-20261117/f12-04-rutas/SQL-INVENTARIO.json",
+      "sha256": "83ac9ed64f53b674ac35a46e349e5f6f20f4b86a37e1a86d209520d015d37da1"
+    },
+    {
+      "file": "docs/PLAN-F1205-GUIONES-Y-REVISION.md",
+      "sha256": "cd4b71f9eb05b4ae5dee3667589cbade040952e80e204cfdaa74e0dc9780ac96"
+    },
+    {
+      "file": "docs/GUION-QA-MFA-F12-48-01.md",
+      "sha256": "2f2471501e13e35f61d202d787c16b1d35e1b19c265c1d2aa34ab1083fbf7bff"
+    },
+    {
+      "file": "docs/F12-DISPOSICION-QA-48-01.json",
+      "sha256": "3de3f5893a0407ba45cc34df1f0f70522868e74e7e68fa79ad31996e2666b50a"
+    },
+    {
+      "file": "docs/PASO-048-GUIONES-Y-REVISION-MFA.md",
+      "sha256": "9bf8852da81674be9a6490d1c426d2e0081202028a9d0f695b09f36dd92b8702"
+    },
+    {
+      "file": "evidence/s1-20261117/f12-05-guiones/CONTRASTE.json",
+      "sha256": "0a6d34107e5331ddc2ca112ff4f0b7ae29f0b17a5062632cad266c913d73eaee"
+    },
+    {
+      "file": "evidence/s1-20261117/f12-05-guiones/INVESTIGACION-Y-ALCANCE.md",
+      "sha256": "820c7bbd0238a2d9718e6979105b12dc1ec2558f4256241a11db0a081d186daf"
+    },
+    {
+      "file": "evidence/s1-20261117/f12-05-guiones/REFERENCIAS.json",
+      "sha256": "adc8120a8ad31083ae8634227fc7e57ddbd3f5506e5730817413b7ec4634edfb"
+    },
+    {
+      "file": "evidence/s1-20261117/f12-05-guiones/RESULTADOS.md",
+      "sha256": "b2d0fb2b4fba779d2d226e66a7e05d23b919a18b6a7e10a4b3074e6d48c127bc"
+    },
+    {
+      "file": "evidence/s1-20261117/f12-05-guiones/review/DICTAMEN.md",
+      "sha256": "acde617412bb3b47a3ac53a790dffa99137375b8a5520e8d6fa87de4cbbad383"
+    },
+    {
+      "file": "evidence/s1-20261117/f12-05-guiones/review/SHA256SUMS",
+      "sha256": "d8666e168286af749b4ea3a57729bcda4d765da36b81b24c67de533d7f8ff012"
+    },
+    {
+      "file": "evidence/s1-20261117/f12-05-guiones/review/VERIFICACION.json",
+      "sha256": "b5b7e06e71a77a0502493dd3a61f79c478447781be3b63c1510f0c638874d898"
+    },
+    {
+      "file": "docs/PLAN-I0105-CANDIDATA-DESHACER-GRUPOS.md",
+      "sha256": "4ae0809e66c43b34150f20b89b4178c4ad34b6692cd07f4814e9e7eeb82402d0"
+    },
+    {
+      "file": "docs/PASO-049-CANDIDATA-DESHACER-GRUPOS.md",
+      "sha256": "8f2dfb88315c603ad0f5d4815070d2ac90a5910ed74164190e0a29c2ea36a148"
+    },
+    {
+      "file": "evidence/s1-20261117/i01-05-candidata/API-RESULTADO.json",
+      "sha256": "e0cd0e805c94333f6b4f22b22f867495896cc017f9fe86ad6a86b93a88dd974b"
+    },
+    {
+      "file": "evidence/s1-20261117/i01-05-candidata/CANDIDATA.json",
+      "sha256": "9c346f48668d559de0d4ff732edf340794ec04ba72bb57749a541b1cb5e47e51"
+    },
+    {
+      "file": "evidence/s1-20261117/i01-05-candidata/COORDINACION.json",
+      "sha256": "a328f1bc73c85db4776b1f85b1f3183b290e45e1acab99d7011afae0a2fd22ee"
+    },
+    {
+      "file": "evidence/s1-20261117/i01-05-candidata/FUENTES.json",
+      "sha256": "7bfb351df34a09099cab3560b1567c3f0dfa3927c88d21020c8c741ccaf4718d"
+    },
+    {
+      "file": "evidence/s1-20261117/i01-05-candidata/GUI-RESULTADO.json",
+      "sha256": "ad9d1a06a8ec9c35e0f0a7b602a9b28a5110adf8f6066148b46f7215dc57048a"
+    },
+    {
+      "file": "evidence/s1-20261117/i01-05-candidata/INTEGRIDAD.json",
+      "sha256": "4010cf454511c785afbcd55ada4ee24aac756bf9837ea9dbc475739763c706cb"
+    },
+    {
+      "file": "evidence/s1-20261117/i01-05-candidata/INVESTIGACION.md",
+      "sha256": "bd7c4da2c244e4c18d80ec757a82966c1f90172687bc5018ecd0b34cf1052459"
+    },
+    {
+      "file": "evidence/s1-20261117/i01-05-candidata/MATRIZ.md",
+      "sha256": "377140bf6f96fb89e13b2c1521d798d828a47a62e0412c3b88953874bf624948"
+    },
+    {
+      "file": "evidence/s1-20261117/i01-05-candidata/NODE-RESULTADO.json",
+      "sha256": "2b64103a2ff6bbdcb70bb53a04545a961b07dce5f51cf9cda422e708ddbe8c22"
+    },
+    {
+      "file": "evidence/s1-20261117/i01-05-candidata/RESULTADOS.md",
+      "sha256": "685c8e00f2e2acc24f1db03998a7ed1e73ed5a2c42f39fa4915784835dc5f708"
+    },
+    {
+      "file": "evidence/s1-20261117/i01-05-candidata/review/DICTAMEN.md",
+      "sha256": "d04c4fdbd9d590812790205e759f472211f71cd6a9ad4f857566e0853445fba7"
+    },
+    {
+      "file": "evidence/s1-20261117/i01-05-candidata/review/SHA256SUMS",
+      "sha256": "cdab2e79a0f269d2918f1537e9e8e07b50056a1cab2a99b51e2cac3f55ba0f69"
+    },
+    {
+      "file": "evidence/s1-20261117/i01-05-candidata/review/VERIFICACION.json",
+      "sha256": "56debb57acf15ff2e6fbb46c0a46f5d20d583c3f3333ad1fc120f665c0e9d31a"
+    },
+    {
+      "file": "docs/PLAN-I0106-GUIONES-CANDIDATA.md",
+      "sha256": "26164696cfae10f45e2a24911485e1b59fe440bf8bc7c55b0c43577931fa271a"
+    },
+    {
+      "file": "docs/GUION-QA-I01-GRUPOS-CANDIDATA.md",
+      "sha256": "76d0148fe64b6f555bee10bc9448efa181130c73fc829961c9974909b85fa6ad"
+    },
+    {
+      "file": "docs/PASO-050-GUIONES-CANDIDATA.md",
+      "sha256": "a8b762adc4fb6db7769912615eaf97463d272b3d291efee1a121e17600c81854"
+    },
+    {
+      "file": "evidence/s1-20261117/i01-06-guiones/CAMBIOS.diff",
+      "sha256": "f58723c35110747c89b1b8e883a535175d3f39b5c8a0efe989e3b6436d5d6840"
+    },
+    {
+      "file": "evidence/s1-20261117/i01-06-guiones/CANDIDATA-GUIA.json",
+      "sha256": "199dfdb9d172a550df5b88d017baf1e3a48ebb4282b555f3a3f65ca8f88ac139"
+    },
+    {
+      "file": "evidence/s1-20261117/i01-06-guiones/CONSERVACION.json",
+      "sha256": "8d994447ad13d9e4acfe397fdfe504dcfcfcde892775afbf2ed6201690881ca6"
+    },
+    {
+      "file": "evidence/s1-20261117/i01-06-guiones/CORRECCION-MANIFIESTO.md",
+      "sha256": "e1394631c72c97c8ee5819b271d966f5b7ccdb9945ff06cb3a42a5865dea61ac"
+    },
+    {
+      "file": "evidence/s1-20261117/i01-06-guiones/EDGE-GUIA.json",
+      "sha256": "49f6a1997505ac23091b49b1c8d66675f193a3acfb2c5f47f0bdc6d2a963fc6e"
+    },
+    {
+      "file": "evidence/s1-20261117/i01-06-guiones/focos/browser-qa-group-guide.mjs",
+      "sha256": "2cdee5c90ac7759b73da0f36a636bacd7376accd43a3bf916561abeb2b7a06b1"
+    },
+    {
+      "file": "evidence/s1-20261117/i01-06-guiones/FUENTES.json",
+      "sha256": "37436d1148b6171255690739270dd9d6cb2c6400e23f0206cb1ee52ebca09ea8"
+    },
+    {
+      "file": "evidence/s1-20261117/i01-06-guiones/INVESTIGACION.md",
+      "sha256": "bb62029ab9f053e897366e389097ebafb2b75817c09d37f7944a4502c1cfe98d"
+    },
+    {
+      "file": "evidence/s1-20261117/i01-06-guiones/MUTACIONES.json",
+      "sha256": "36c123549d504e4e5d82f5bdf14be2a8f8b54a5347561b8be50c03c3d18d70d6"
+    },
+    {
+      "file": "evidence/s1-20261117/i01-06-guiones/PRUEBAS.json",
+      "sha256": "9f9cd5c0734028fed38ef2157aa1a2b59cc451cbf2f3e74089000cdb6d7c776c"
+    },
+    {
+      "file": "evidence/s1-20261117/i01-06-guiones/RESULTADOS.md",
+      "sha256": "18ab329d7799e6175bb72248b61678d9d8c8449fb05e3e9704c9beb4f21a81f6"
+    },
+    {
+      "file": "evidence/s1-20261117/i01-06-guiones/review/CONSULTADOS.json",
+      "sha256": "b92cc252f0968340bb25063dd3eadb99b43b10330917b379d8124ea99f610eda"
+    },
+    {
+      "file": "evidence/s1-20261117/i01-06-guiones/review/CONTROLES-ANTES.json",
+      "sha256": "5399adfa11db656a8fe609091c219e26cf010184b1d4714b19d4d799e69d8379"
+    },
+    {
+      "file": "evidence/s1-20261117/i01-06-guiones/review/CONTROLES-ANTES.log",
+      "sha256": "730e418094be3def891cb5bfe975d8f936a574e0cd85faaa3d1266c0f3cfaf9f"
+    },
+    {
+      "file": "evidence/s1-20261117/i01-06-guiones/review/CONTROLES-FINAL.json",
+      "sha256": "e9b5c3a24730fdba345d5ccbcc7b11bab35f035ec16bda415999618e1b1a116b"
+    },
+    {
+      "file": "evidence/s1-20261117/i01-06-guiones/review/CONTROLES-FINAL.log",
+      "sha256": "ce6b65ccd167102f965a33c30455b7fcff0d41ab321bc26026ee841ece8d378d"
+    },
+    {
+      "file": "evidence/s1-20261117/i01-06-guiones/review/DICTAMEN.md",
+      "sha256": "3781b3a608174e6760eaa63840488ba4044df712ec0426352fec12ba90296d39"
+    },
+    {
+      "file": "evidence/s1-20261117/i01-06-guiones/review/GENERADOS.json",
+      "sha256": "3bc07541332b7c34fb7e305f211709c9d97f31a7dd576339fb3ac5b94b276056"
+    },
+    {
+      "file": "evidence/s1-20261117/i01-06-guiones/review/PYTHON-SUITE-FINAL.log",
+      "sha256": "1a94bbe292b3641bb60868e113f78f67903745734aa8deabe772a8031d2eed17"
+    },
+    {
+      "file": "evidence/s1-20261117/i01-06-guiones/review/SHA256SUMS.txt",
+      "sha256": "c68117e192cdf30045b15608ad6aa6ea2dded9e8cc52708be753d6bb99805b60"
+    },
+    {
+      "file": "evidence/s1-20261117/i01-06-guiones/review/test_independent_i0106.py",
+      "sha256": "1f23775b78e28c150c73c5f9e34673e5c61591d157071baf4799bb118f767263"
+    },
+    {
+      "file": "evidence/s1-20261117/i01-06-guiones/review/VERIFICACION.json",
+      "sha256": "c326e8b1e5c48343b22fdcfcbd1eceb89ad4120a9af79af9610d74696e9a18e8"
+    },
+    {
+      "file": "docs/PLAN-I0107-CIERRE-DESHACER-GRUPOS.md",
+      "sha256": "a3f9539aef55fda29629de5617714845d89d12c12f2c5b951758732a255cf86a"
+    },
+    {
+      "file": "docs/PASO-051-CIERRE-DESHACER-GRUPOS.md",
+      "sha256": "2e5d42c2cea260e6f51725ef0f529ccab9196a4411aec44e65fcc4f0323ff273"
+    },
+    {
+      "file": "evidence/s1-20261117/i01-07-cierre/ALCANCE-REVISION.json",
+      "sha256": "59b28d7ba7bcc124b01df9523b59d3276151db746365b1381696c2f35e7448da"
+    },
+    {
+      "file": "evidence/s1-20261117/i01-07-cierre/EJECUCIONES-REUTILIZADAS.json",
+      "sha256": "71c6b1c761f8e0beaa9e18adf6ea68dc97adeee8be82eacb00829c8677734ed0"
+    },
+    {
+      "file": "evidence/s1-20261117/i01-07-cierre/INTEGRIDAD.json",
+      "sha256": "29b12fd9089b7fde51b04ab7bbfa332df4614e239fe1518bfed23666b1da404a"
+    },
+    {
+      "file": "evidence/s1-20261117/i01-07-cierre/INVESTIGACION.md",
+      "sha256": "be7d5d2b9e9536b830d30030d6fe31353e9cdd44b56e2c69774aa7e180f507bb"
+    },
+    {
+      "file": "evidence/s1-20261117/i01-07-cierre/MATRIZ.md",
+      "sha256": "96314283d42de594feed848669aa63b8c67d2c5814cab5045f49be2e6ac7401b"
+    },
+    {
+      "file": "evidence/s1-20261117/i01-07-cierre/RESULTADOS.md",
+      "sha256": "c7bb2b05859a3009438e9982c32b559d6f809f116bbd0e7f874452d4167878aa"
+    },
+    {
+      "file": "evidence/s1-20261117/i01-07-cierre/review/DICTAMEN.md",
+      "sha256": "796623c7bea00436c543ac9f7fa362f3e0b37bdd6121a426409d8cdfecd012b9"
+    },
+    {
+      "file": "evidence/s1-20261117/i01-07-cierre/review/HASHES-CONSULTADOS.json",
+      "sha256": "0b41797398ba3bc2319aaee3f40ff74bcc61902e5b98953884a0c5ab0aee27b3"
+    },
+    {
+      "file": "evidence/s1-20261117/i01-07-cierre/review/SHA256SUMS",
+      "sha256": "1bf3a1171f497d191acf999457eae86616f6ad3f2943f5da4ee373d98c2a6ef9"
+    },
+    {
+      "file": "evidence/s1-20261117/i01-07-cierre/review/VERIFICACION-INICIAL.json",
+      "sha256": "2737815daf5a6615afdf7f9c69e3c104c31635e59262e47ab5c307e02bbe483f"
+    },
+    {
+      "file": "evidence/s1-20261117/i01-07-cierre/review/VERIFICACION.json",
+      "sha256": "660fdda8883ecccfe0ccba82e24767545b5c7c0faa311fff7fe0dd9ebb3d2e87"
+    },
+    {
+      "file": "evidence/s1-20261117/i01-07-cierre/TRAZABILIDAD.json",
+      "sha256": "b85cf963e260c635c5c9bf072caed018be1d1e1fec2bab5f0a3753279982f691"
+    },
+    {
+      "file": "docs/CATALOGO-COMPENSACIONES-I02.json",
+      "sha256": "f7fc6e68f401aaa04cf13a6fad7558274050b56990001e6ed68c1b213daaf793"
+    },
+    {
+      "file": "docs/CONTRATO-REHACER-COLABORATIVO-I02.md",
+      "sha256": "0af834469688fdf2b61ad42c25468efc9b7e4ba5cd2cc21b7803b59c8016795b"
+    },
+    {
+      "file": "docs/PLAN-I0201-CATALOGO-REHACER.md",
+      "sha256": "5ee474154e4e377aa0d9ff8b60962630c79c0ab32c01f9500303a2985e5c4fac"
+    },
+    {
+      "file": "docs/PASO-052-CATALOGO-Y-SEMANTICA-REHACER.md",
+      "sha256": "dcf43ea2def9cb937757d907778887087e292741e8229f3205b234171d50157e"
+    },
+    {
+      "file": "evidence/s1-20261117/i02-01-catalogo/ALCANCE-REVISION.json",
+      "sha256": "4cf5ddfefa2cac9574e0a23ec47bfce19d0fb32789c2bf918c73de6193f1dd95"
+    },
+    {
+      "file": "evidence/s1-20261117/i02-01-catalogo/CONTROL-CATALOGO.json",
+      "sha256": "8d5cf1f563b9ec56dcf667588da799f05e040b6565ec061b1d0f15a7f3c8e5e8"
+    },
+    {
+      "file": "evidence/s1-20261117/i02-01-catalogo/FUENTES.json",
+      "sha256": "d4534b958a8cbee34e84ea4d18ae4e867594b6df1b7996069f38f95b8c0c1cea"
+    },
+    {
+      "file": "evidence/s1-20261117/i02-01-catalogo/INVESTIGACION.md",
+      "sha256": "99f8a46957b6d8e966e8a2ce826a16e2b2d624d0532a813970b531cd76787e50"
+    },
+    {
+      "file": "evidence/s1-20261117/i02-01-catalogo/RESULTADOS.md",
+      "sha256": "938a91b4e2f1b91d778b886e09a8d70348cd0d865a634d4a83d80b939c99d091"
+    },
+    {
+      "file": "evidence/s1-20261117/i02-01-catalogo/review/C1.json",
+      "sha256": "820adf852be2b77d396a52d751d3ac52f753a9db229801f24588c337542043fa"
+    },
+    {
+      "file": "evidence/s1-20261117/i02-01-catalogo/review/C2.json",
+      "sha256": "f5aa57da26b009a2308f358538a6100ded848062f9eeadb082acfff735f645fe"
+    },
+    {
+      "file": "evidence/s1-20261117/i02-01-catalogo/review/C3.json",
+      "sha256": "4140b34b01d1ede757388284265ec62b6e15ce90f2ea36dc77e297df2ce252a0"
+    },
+    {
+      "file": "evidence/s1-20261117/i02-01-catalogo/review/C4.json",
+      "sha256": "7349d2c1ccef5ede2a23de62f7ca1ab2eb8f912e89c891bb5401420b848267ad"
+    },
+    {
+      "file": "evidence/s1-20261117/i02-01-catalogo/review/C5.json",
+      "sha256": "3de4ada8e96c6e918c839292f62465010264509a8c496cc977af6bffd3a3c4c8"
+    },
+    {
+      "file": "evidence/s1-20261117/i02-01-catalogo/review/C6.json",
+      "sha256": "a0554807fe701a2f1935e301a31216c43149f07924d29a2ef6ef2836f3643092"
+    },
+    {
+      "file": "evidence/s1-20261117/i02-01-catalogo/review/CONTROLES.json",
+      "sha256": "db6c7a7aa95b411da93a83c143d01d8b1df4ebae964db21ba55333b3808c7469"
+    },
+    {
+      "file": "evidence/s1-20261117/i02-01-catalogo/review/DICTAMEN.md",
+      "sha256": "49b4de0510e74eecbf96b6e79a76b626abdbc23fc729bf52bb4a6f89900d2d7f"
+    },
+    {
+      "file": "evidence/s1-20261117/i02-01-catalogo/review/FUENTES-CONSULTADAS.json",
+      "sha256": "9bc143aef2f3d60333044c53c7fbc0fb3b9a40ed88a73070ce211840eccd5067"
+    },
+    {
+      "file": "evidence/s1-20261117/i02-01-catalogo/review/SHA256SUMS",
+      "sha256": "bf7f5f65eccb4c5057bdb54806d9d8d03bab19a4b46a694621a84cac906c8b75"
+    },
+    {
+      "file": "evidence/s1-20261117/i02-01-catalogo/review/VERIFICACION.json",
+      "sha256": "a3a8895cfc0367214763b438da68a17d2cc6bcc9a9a58b5013c4ffc79579539d"
+    },
+    {
+      "file": "docs/CONTRATO-EVIDENCIA-Y-CONSENTIMIENTO-GRUPOS-I02.md",
+      "sha256": "b8efd17cbe02d2f055afc8ced91459de867a3a6168be092336b29b66b8d3f0ce"
+    },
+    {
+      "file": "docs/PERFIL-EVIDENCIA-GRUPOS-V2-I02.json",
+      "sha256": "e88674535a72e5305757e2eecc3c78657c1841f11910f2afeaa94365975436f8"
+    },
+    {
+      "file": "docs/PLAN-I0202-EVIDENCIA-CONSENTIMIENTO.md",
+      "sha256": "96744c1825f91021e5f08e8c4318e49721c0a1edad3cdf593d939cbd69d75dce"
+    },
+    {
+      "file": "docs/PASO-053-EVIDENCIA-Y-CONSENTIMIENTO-GRUPOS.md",
+      "sha256": "7a32b176810b168fc7e50a28f5ec64dee3338261e2b9b2a54f0e0fa9ac94ecec"
+    },
+    {
+      "file": "evidence/s1-20261117/i02-02-evidencia/ALCANCE-REVISION.json",
+      "sha256": "73581d87e7a5acd7b900d0a4e32a276be153334e6b19b41143140e9185353916"
+    },
+    {
+      "file": "evidence/s1-20261117/i02-02-evidencia/CONTROL-DEFINICION.json",
+      "sha256": "f7931b8c4ac3de33acacdb553a5dac50b688394a118971019587075e6ca5d675"
+    },
+    {
+      "file": "evidence/s1-20261117/i02-02-evidencia/ESCENARIOS-DE-DISENO.json",
+      "sha256": "8605274e52a17579970a8c51d8ab4e23cfca525014c9714a9ba3d524ac945bd2"
+    },
+    {
+      "file": "evidence/s1-20261117/i02-02-evidencia/FUENTES.json",
+      "sha256": "d2cbebaa374e361fdb5b76c33091c2844cac60bde61dc5d45f790772232114ed"
+    },
+    {
+      "file": "evidence/s1-20261117/i02-02-evidencia/INVESTIGACION.md",
+      "sha256": "8f03563a736aa089b543484c600950c4f70fc9c0f6837373553033315e20cb35"
+    },
+    {
+      "file": "evidence/s1-20261117/i02-02-evidencia/RESULTADOS.md",
+      "sha256": "d72b6ad5fda7c84d0ba479e0f9b036a10231988e003b00b34543df29af2f8148"
+    },
+    {
+      "file": "evidence/s1-20261117/i02-02-evidencia/review/CONTROLES-RESULTADO.json",
+      "sha256": "6bc8c1e2dab88e4786ec2e22a37ccf1ce30d1b802415745a587361d1b7d123af"
+    },
+    {
+      "file": "evidence/s1-20261117/i02-02-evidencia/review/controles_independientes.py",
+      "sha256": "0697a633878df17d70204ab1d9393ebb6040145f640c95e0f65beb3bc3d5c45f"
+    },
+    {
+      "file": "evidence/s1-20261117/i02-02-evidencia/review/DICTAMEN.md",
+      "sha256": "bcdcb7e5dd29dd5eed1395588f28bbd8bb9812dbf6a6fdc73185a6c18638ec1d"
+    },
+    {
+      "file": "evidence/s1-20261117/i02-02-evidencia/review/ESCENARIOS-REVISADOS.json",
+      "sha256": "b302259fd2eaa7ce80c6500ebf959a0e1c732a4cefde502bbed46fb1989609d7"
+    },
+    {
+      "file": "evidence/s1-20261117/i02-02-evidencia/review/PRIMER-PASE-CONTROLES.json",
+      "sha256": "01edb0999a8d5ac88360c2299d770849e952a9ec7709b8318a2ae24f1814033a"
+    },
+    {
+      "file": "evidence/s1-20261117/i02-02-evidencia/review/sellar_revision.py",
+      "sha256": "b8689e6e1f68f78e7750f5009816ded8b693d4595a1b1fde936e65be09de04ce"
+    },
+    {
+      "file": "evidence/s1-20261117/i02-02-evidencia/review/SHA256SUMS",
+      "sha256": "1f29ac53f5425b07401034f79975d59bdd89369e39d8f17cc6353069f871dde5"
+    },
+    {
+      "file": "evidence/s1-20261117/i02-02-evidencia/review/VERIFICACION.json",
+      "sha256": "ef387cb160b04ea1a1ed04e37dd2ba492ede1fd6534ad4bb789fb3553676cf8e"
+    },
+    {
+      "file": "docs/CONTRATO-GUARDAS-INVERSAS-I02.md",
+      "sha256": "23b99c138e5c4bb39704d30295dbe4e383978214c8e21968db3b9dfa40595205"
+    },
+    {
+      "file": "docs/MATRIZ-GUARDAS-INVERSAS-I02.json",
+      "sha256": "552397a4f7c1e27dcff66741f2d1630d68ed316fbf7b228f66785d08cdc407ea"
+    },
+    {
+      "file": "docs/PLAN-I0203-GUARDAS-INVERSAS.md",
+      "sha256": "315d68c94df725fc67446cc0dfc9ae3886da6a933ba60c5d2d3d27b942be1d41"
+    },
+    {
+      "file": "docs/PASO-054-GUARDAS-INVERSAS.md",
+      "sha256": "dba53fb5b64cf650c9326cedb03e7e9a3a6800559eacdd8e9d27898b2c701398"
+    },
+    {
+      "file": "evidence/s1-20261118/i02-03-guardas/ALCANCE-REVISION.json",
+      "sha256": "a03f4e3f4110e9135eb27cd055b022580e2ce4d59326162e897928002ddd4588"
+    },
+    {
+      "file": "evidence/s1-20261118/i02-03-guardas/CONTROL-PROTOCOLO.json",
+      "sha256": "5980c296c79a7877bac59a18f69866307dc0375fd4cdbbcb67e6f29918aa010d"
+    },
+    {
+      "file": "evidence/s1-20261118/i02-03-guardas/ESCENARIOS-PROTOCOLO.json",
+      "sha256": "04883f37c4736f4e939d25ae6bd5a45aebca565f37da22f5d0c5a4948eff4ea5"
+    },
+    {
+      "file": "evidence/s1-20261118/i02-03-guardas/FUENTES.json",
+      "sha256": "999ed27aa2a0fe0b833a63656535eabae1fa7c6d7f583c973de0cb492f4ff47c"
+    },
+    {
+      "file": "evidence/s1-20261118/i02-03-guardas/INVESTIGACION.md",
+      "sha256": "ede182e5e4c92149019a62d9841ef37d274a39e454e1099ba7737c4c5bf01d66"
+    },
+    {
+      "file": "evidence/s1-20261118/i02-03-guardas/RESULTADOS.md",
+      "sha256": "2c67d7955e0c14477956d94a4b5c62d85ba6560e28a125888f44570da2013301"
+    },
+    {
+      "file": "evidence/s1-20261118/i02-03-guardas/review/CONTROLES-RESULTADO.json",
+      "sha256": "63492772f6ac0d74442c60202492cccb32de41e92005d81b9c85c79e3b1c1cd7"
+    },
+    {
+      "file": "evidence/s1-20261118/i02-03-guardas/review/controles_independientes.py",
+      "sha256": "e01bf5b220dbb0253d5901e1e503309e04846881ac5137ed14b803af0d2a34c1"
+    },
+    {
+      "file": "evidence/s1-20261118/i02-03-guardas/review/DICTAMEN.md",
+      "sha256": "850aa4b9c8ba34e1891d73296d684244a12e5d8743858f88bd4667f4b2bd41dc"
+    },
+    {
+      "file": "evidence/s1-20261118/i02-03-guardas/review/FUENTES-CONSULTADAS.json",
+      "sha256": "af23117e167bf46288392c44979bf6f741a3de51f18a201bc39e4fffd5eb4567"
+    },
+    {
+      "file": "evidence/s1-20261118/i02-03-guardas/review/PRIMER-PASE-CONTROLES.json",
+      "sha256": "cb2ceed5fef9452b466d90c31706def7f2c76a8f8965ffa95ffd2d00c59b49c2"
+    },
+    {
+      "file": "evidence/s1-20261118/i02-03-guardas/review/sellar_revision.py",
+      "sha256": "45f3c561fa068e3741acf8a029d86b167cc0c197a1ef2585a590e876f1d051a2"
+    },
+    {
+      "file": "evidence/s1-20261118/i02-03-guardas/review/SHA256SUMS",
+      "sha256": "913f330e7d3ba774e34f95a8fcdd1c7319068ab015e365718cf8d06cb88a79e4"
+    },
+    {
+      "file": "evidence/s1-20261118/i02-03-guardas/review/VERIFICACION.json",
+      "sha256": "3d73ba802714c3a8f800c1b1fa036a0961d7170b5b09b0bd4d0e1aec7822f16b"
+    },
+    {
+      "file": "evidence/s1-20261118/i02-03-guardas/TRANSPORTE-CALCULADO.json",
+      "sha256": "6259621b2e908d5dd0c00de9973fbf90ac4201a36650042b88759023e7daac8a"
+    },
+    {
+      "file": "development/server/src/RackClick.Server/InventoryCompensationEffects.cs",
+      "sha256": "e6e9e8d527529046d4fd28ca4803250a5e949a92bc5609f6ed94f948c17a8401"
+    },
+    {
+      "file": "development/server/src/RackClick.Server/CompensationEvidenceTransport.cs",
+      "sha256": "70154ec96a20d2e31d914c57c7fd993396f206101a5158b047b44afdedc0234e"
+    },
+    {
+      "file": "development/server/src/RackClick.Server/CompensationEvidenceStore.cs",
+      "sha256": "0fa595aa5a999dfd040a5276cd712fcd729762473467a23778cc94e74d6d9275"
+    },
+    {
+      "file": "development/server/tests/RackClick.Quality.Tests/InventoryCompensationEffectsTests.cs",
+      "sha256": "27796c6a36cd5ce37977e7140d16abf6d9fa0cc6a6a81758401de3247dfa34bd"
+    },
+    {
+      "file": "development/server/tests/RackClick.Quality.Tests/CompensationEvidenceTransportTests.cs",
+      "sha256": "a087e5f92674383a551c9820fa42dda2c6d2bc14ce2311467d2f1c7f398fb3f4"
+    },
+    {
+      "file": "development/server/tests/RackClick.Quality.Tests/CompensationEvidenceStoreTests.cs",
+      "sha256": "e68084b04f53b9aa5b8e65c65b5977a23d7a9407420c3bf21657629e3932a3cd"
+    },
+    {
+      "file": "development/server/database/components/compensation-evidence-v2.sql",
+      "sha256": "96ddf78da52e9ad23cacc69f93952ba8580834cd4a5947611211d927dc9f2793"
+    },
+    {
+      "file": "docs/PLAN-I0204-IMPLEMENTACION.md",
+      "sha256": "c35b7af7e39a14c30a15e4e3cf4eff4c011e692c9549697af7c09eedb666fc55"
+    },
+    {
+      "file": "evidence/s1-20261118/i02-04-implementacion/ALCANCE-REVISION-BASES-01.json",
+      "sha256": "89cb586974932ef9eb0476c1703e0613f6cbdd89993c35f7f975f8923d640ccf"
+    },
+    {
+      "file": "evidence/s1-20261118/i02-04-implementacion/EJECUCIONES-BASES-01.json",
+      "sha256": "2facad429819a9aac8327768aa1873d297b25d72c46cd22c3b82f8871f27c4ac"
+    },
+    {
+      "file": "evidence/s1-20261118/i02-04-implementacion/FUENTES-BASES-01.json",
+      "sha256": "056514388000b3a6adb133d2ffa7903094faecbc79c80f4cda80feb01c58f318"
+    },
+    {
+      "file": "evidence/s1-20261118/i02-04-implementacion/INVESTIGACION.md",
+      "sha256": "403b326420ab2a64eefab6ccb9cf7bb2a1d479fa6677c26a479192a5edfccd5d"
+    },
+    {
+      "file": "evidence/s1-20261118/i02-04-implementacion/RESULTADOS-BASES-01.md",
+      "sha256": "3dde8a3759042d70890194f170008b59a40aba81b655842f205fa4bdd6733f65"
+    },
+    {
+      "file": "evidence/s1-20261118/i02-04-implementacion/review/CONTROL-ESTATICO.json",
+      "sha256": "dee2cf66d56b24472e99e5290f57fdd19601c71ba3d093f48c35fa4868874c34"
+    },
+    {
+      "file": "evidence/s1-20261118/i02-04-implementacion/review/controles/review_faults.sql",
+      "sha256": "1af696664e50786405ddf7c65d662aa837e6c02d13f11d5e913a2f02715b602e"
+    },
+    {
+      "file": "evidence/s1-20261118/i02-04-implementacion/review/controles/ReviewProbe.cs",
+      "sha256": "3c6e5411daa0b7a5e49e2a8431a3281968a4c8935e64d5dc82278378e4ba47ec"
+    },
+    {
+      "file": "evidence/s1-20261118/i02-04-implementacion/review/controles/ReviewProbe.csproj",
+      "sha256": "2eeff145c5eee6a106d40c904b1d3df4f586c955a44a8cfa3131f290a313fc1c"
+    },
+    {
+      "file": "evidence/s1-20261118/i02-04-implementacion/review/controles/run_review.py",
+      "sha256": "79451367280a35f55fae7a41a881904605bc1e501314a4fc4c21d0af3734c335"
+    },
+    {
+      "file": "evidence/s1-20261118/i02-04-implementacion/review/DICTAMEN.md",
+      "sha256": "57aabcd33861cc1b450ff5fc82a6b46b439d5bbf462444e370327216526dc8c3"
+    },
+    {
+      "file": "evidence/s1-20261118/i02-04-implementacion/review/EJECUCIONES-PROPIAS.json",
+      "sha256": "773e38ee7e7f13d68857937dd1f6018aad9075ea7846354de724bc8f0472517f"
+    },
+    {
+      "file": "evidence/s1-20261118/i02-04-implementacion/review/FUENTES-CONSULTADAS.json",
+      "sha256": "5e8c8c3831fde70f17f644f15fea490fabb8d7b01eb8088fb3772326112a45f2"
+    },
+    {
+      "file": "evidence/s1-20261118/i02-04-implementacion/review/SHA256SUMS",
+      "sha256": "616be2b583d5953df775eacc86bb1c7875c8f3f57fef3eed403c7b648b770352"
+    },
+    {
+      "file": "evidence/s1-20261118/i02-04-implementacion/review/VERIFICACION.json",
+      "sha256": "5063b4d12cc350c44954796e81d7eb4fba5284f481c3c265204904812340f7cc"
+    },
+    {
+      "file": "development/server/tests/RackClick.Quality.Tests/CompensationEvidenceConcurrencyTests.cs",
+      "sha256": "b7b1fbae4ce177635ea7060438f2dacedea4c9078209d3c7d6b2e8c77a546202"
+    },
+    {
+      "file": "docs/PLAN-I0205-PRUEBAS.md",
+      "sha256": "01b589525f4e8865532ac77b2a8a4afcd11a23b0a43790f78faaf18c6a7868e1"
+    },
+    {
+      "file": "docs/I02-05-MANUAL-Y-COBERTURA.md",
+      "sha256": "6ecc09b613cc036d8ead640e433e0b5d208a0b06f0f21b0978f9c56d566445ef"
+    },
+    {
+      "file": "evidence/s1-20261118/i02-05-pruebas/COBERTURA.json",
+      "sha256": "55666fc531c263e541882bd6ecf26dac18f7c2de64dfe2cf717bd35a5ecaaa4a"
+    },
+    {
+      "file": "evidence/s1-20261118/i02-05-pruebas/EJECUCIONES.json",
+      "sha256": "36cd884dc6b90673181661aeac9d53b2353b8acfcab254fcb7969c7f47a79505"
+    },
+    {
+      "file": "evidence/s1-20261118/i02-05-pruebas/FUENTES.json",
+      "sha256": "500042bd4991340817809396a3b4297c33ac0589ddc4769eb329459500618030"
+    },
+    {
+      "file": "evidence/s1-20261118/i02-05-pruebas/INVESTIGACION.md",
+      "sha256": "78dadb662f10eab0e60c1d8ee76455d8c73edb7b38a44f30925f89c91d14f343"
+    },
+    {
+      "file": "evidence/s1-20261118/i02-05-pruebas/RESULTADOS.md",
+      "sha256": "253d70a4f563690daafc32e415d038856899d5d68aa2e6c6cd054b444724a577"
+    },
+    {
+      "file": "evidence/s1-20261118/i02-05-pruebas/review/DICTAMEN.md",
+      "sha256": "f7bc2842e2cfc18e56429b9338c85ed02845fac2a60c14fb623e56e5af5a0299"
+    },
+    {
+      "file": "evidence/s1-20261118/i02-05-pruebas/review/VERIFICACION.json",
+      "sha256": "d39eb26d574a1fcbd9c8dfaad72639204b19b3123a92d392557776436f1e727b"
+    },
+    {
+      "file": "development/server/src/RackClick.Server/CompensationGroupEvidenceRows.cs",
+      "sha256": "657ec8b4c922e3e0c8a93d05d01cdddf6b892b6c6ee8f4fbe2a7b3e47f7c953f"
+    },
+    {
+      "file": "development/server/src/RackClick.Server/CompensationGroupEvidenceDocument.cs",
+      "sha256": "71bd7bd43baa4105ae6e6eb5a6c3b7e0d41c9aedc7a97bb98205d77285371773"
+    },
+    {
+      "file": "development/server/tests/RackClick.Quality.Tests/CompensationGroupEvidenceRowsTests.cs",
+      "sha256": "6b928684a724d6e3406812110a6f6f984e57fe648451d6f25e3d241b7b188f69"
+    },
+    {
+      "file": "development/server/tests/RackClick.Quality.Tests/CompensationGroupEvidenceRowsPostgresTests.cs",
+      "sha256": "3bb04f463b481112ae13f19446e518d026aac6c5680e402cec9e8a3c7de4e009"
+    },
+    {
+      "file": "development/server/tests/RackClick.Quality.Tests/CompensationGroupEvidenceDocumentTests.cs",
+      "sha256": "847eb77fded4cd06f94730b5cf149c78fd3a1a0313d265541e5c6e8e14a3b153"
+    },
+    {
+      "file": "docs/PLAN-I0204-SEMANTICA-02.md",
+      "sha256": "8abe19cf89315c66b3272db6a2fd0b51dca624fda5920ca6fa7822aa5a12e94f"
+    },
+    {
+      "file": "evidence/s1-20261118/i02-04-semantica/ALCANCE-REVISION.json",
+      "sha256": "a8752f47074233e952dcfc27fa4407d1481ce12f68b0175be35562a8fbd00aae"
+    },
+    {
+      "file": "evidence/s1-20261118/i02-04-semantica/EJECUCIONES.json",
+      "sha256": "85afc1201f65cd3875b6df854177f6f8555e3371a60197bf3b566f9d949dd4de"
+    },
+    {
+      "file": "evidence/s1-20261118/i02-04-semantica/FUENTES.json",
+      "sha256": "7b8147a822d1a824c91ea6fe0e1d0d4d6fdab64d7fb3be655487eac724b9a7f1"
+    },
+    {
+      "file": "evidence/s1-20261118/i02-04-semantica/INVESTIGACION.md",
+      "sha256": "04dcaddcba39d7818035eaa1f005e1597d319a798015dca12b4ff509da954a79"
+    },
+    {
+      "file": "evidence/s1-20261118/i02-04-semantica/RESOLUCION-M01.md",
+      "sha256": "34de4aefc7696ef425c691ab24479baa2db4caf74cfce3063a90438177b9c402"
+    },
+    {
+      "file": "evidence/s1-20261118/i02-04-semantica/RESULTADOS.md",
+      "sha256": "f4ece454b216fea44f4851c05a37f402f948332cf7126f1d981a4fe074a90f32"
+    },
+    {
+      "file": "evidence/s1-20261118/i02-04-semantica/review/DICTAMEN.md",
+      "sha256": "b7ae5ee5cc96d148444b9b9a4888be41840fab93cf980958ab12934cecfefe4e"
+    },
+    {
+      "file": "evidence/s1-20261118/i02-04-semantica/review/SHA256SUMS",
+      "sha256": "f205b0f6a0ca431d78429b149500da82ee235935cb9e93aded3d36587bc1257e"
+    },
+    {
+      "file": "evidence/s1-20261118/i02-04-semantica/review/SONDA.json",
+      "sha256": "f5d9d748086a6e71e53f59c60f20c39a0cc96f795f0a86c4ad31c977dcbd925f"
+    },
+    {
+      "file": "evidence/s1-20261118/i02-04-semantica/review/VERIFICACION.json",
+      "sha256": "300813dc713fe40cfa9d6b7594f17e35ccd18f0eaaf07d7faacbe8802b713e9d"
     }
   ],
   "baseResults": [
@@ -1700,20 +3368,17 @@
       "title": "Implementar recuperación local cuando no quedan clave, sobre ni códigos",
       "ledgerTitle": "Implementar recuperación local cuando no quedan clave, sobre ni códigos",
       "classification": "resultado_base",
-      "state": "parcial_acreditado",
-      "currentContext": "F-09.01–.04 técnicos: CLI local de pérdida con cinco fases, finalización/recibo/guarda y proyección48 mínima no actualizable. Ensayo real en instancia separada de E: pérdida de toda su clave v1, arranque rechazado sin listener, mantenimiento SYSTEM, servidor estándar, regreso HTTPS mediante enrolamiento restringido/TOTP2, credenciales antiguas revocadas e inventario sentinel conservado. Regresión378/378 y revisión independiente40/40 reutilizadas; revisión nativa final favorable por lectura de fuentes/recibos. 221/232fuentes previas conservadas,11modificadas/4nuevas,total236; sin dependencias nuevas. D sin acceso; dos servicios previos de E Running con iguales PID, propios detenidos/puertos y tareas0. Fallos del arnés preservados, cliente HTTPAdmin separado de mantenimientoSYSTEM. F-09.05, seis hitos completos, instalador/Restore48, mantenimientoAdmin, custodia externa y QA/adopción pendientes.",
+      "state": "cerrado_acreditado",
+      "currentContext": "F-09.01–.05 cerrados técnicamente tras revisión conjunta. Se conserva la CLI local de cinco fases, arranque cerrado y regreso del último administrador sólo con TOTP nuevo. Inventario y autoridad conservados, seguridad antigua revocada y sin bypass remoto. Reutilizados378/378 y40/40 históricos y ensayo SCM/PG17/DPAPI/HTTPS de E; hoy514fuentes/577binarios y cinco recibos sanitizados/cincoCLI/16fases contrastados, sin ejecutar VM o pruebas funcionales nuevas. Base de emergencia conservada en20 con deltas de host/recursos de inventario identificados; no mismaDLL ni ensayo nativo de20. Cuatro hitos técnicos conciliados; entrega/manual operativo, mantenimientoAdmin sinSYSTEM, variantes y custodia/aceptación siguen pendientes. D conservada.",
       "contextIsCurrentOverride": true,
       "contextEvidence": [
-        "docs/PLAN-F0904-ENSAYO-PERDIDA-MFA.md",
-        "docs/PASO-032-ENSAYO-PERDIDA-MFA.md",
-        "evidence/s1-20261111/f09-04-ensayo-perdida/RESULTADOS.md",
-        "evidence/s1-20261111/f09-04-ensayo-perdida/MATRIZ-CRITERIO.md",
-        "evidence/s1-20261111/f09-04-ensayo-perdida/NATIVO.json",
-        "evidence/s1-20261111/f09-04-ensayo-perdida/FUENTES.json",
-        "evidence/s1-20261111/f09-04-ensayo-perdida/FOCOS.json",
-        "evidence/s1-20261111/f09-04-ensayo-perdida/CAMBIOS.patch",
-        "evidence/s1-20261111/f09-04-ensayo-perdida/INVESTIGACION-NATIVA.md",
-        "evidence/s1-20261111/f09-04-ensayo-perdida/review/DICTAMEN.md"
+        "docs/PLAN-F0905-CIERRE-EMERGENCIA.md",
+        "docs/PASO-033-CIERRE-EMERGENCIA-MFA.md",
+        "evidence/s1-20261112/f09-05-cierre/RESULTADOS.md",
+        "evidence/s1-20261112/f09-05-cierre/MATRIZ-CIERRE.md",
+        "evidence/s1-20261112/f09-05-cierre/REUTILIZACION.json",
+        "evidence/s1-20261112/f09-05-cierre/EVIDENCIA-CONTRASTADA.json",
+        "evidence/s1-20261112/f09-05-cierre/review/DICTAMEN.md"
       ],
       "closureCriterion": "Administrador recupera acceso mediante enrolamiento nuevo después de pérdida total simulada; no se borra inventario ni se reactivan sesiones; ninguna ruta remota permite eludir factor.",
       "ledgerClosureCriterion": "Administrador recupera acceso mediante enrolamiento nuevo después de pérdida total simulada; no se borra inventario ni se reactivan sesiones; ninguna ruta remota permite eludir factor.",
@@ -1723,8 +3388,8 @@
         "F-07"
       ],
       "weightPoints": "5/2",
-      "closedPoints": "2",
-      "completedCheckpoints": 4,
+      "closedPoints": "5/2",
+      "completedCheckpoints": 5,
       "totalCheckpoints": 5,
       "checkpoints": [
         {
@@ -1810,11 +3475,21 @@
         {
           "id": "F-09.05",
           "text": "Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "docs/PLAN-F0905-CIERRE-EMERGENCIA.md",
+            "docs/PASO-033-CIERRE-EMERGENCIA-MFA.md",
+            "evidence/s1-20261112/f09-05-cierre/RESULTADOS.md",
+            "evidence/s1-20261112/f09-05-cierre/MATRIZ-CIERRE.md",
+            "evidence/s1-20261112/f09-05-cierre/REUTILIZACION.json",
+            "evidence/s1-20261112/f09-05-cierre/EVIDENCIA-CONTRASTADA.json",
+            "evidence/s1-20261112/f09-05-cierre/review/DICTAMEN.md"
+          ],
           "weight_points": "1/2",
           "closure_review_required": true,
-          "review_evidence": []
+          "review_evidence": [
+            "evidence/s1-20261112/f09-05-cierre/review/DICTAMEN.md"
+          ]
         }
       ],
       "ledgerAlignmentRequired": [],
@@ -1824,18 +3499,59 @@
     {
       "id": "F-10",
       "area": "F",
-      "title": "Cerrar política y administración MFA conforme a gracia45",
-      "ledgerTitle": "Completar panel/política MFA por usuario y obligatoriedad antes de producción",
+      "title": "Completar panel y política MFA con gracia45 y exención global",
+      "ledgerTitle": "Completar panel y política MFA con gracia45 y exención global",
       "classification": "resultado_base",
-      "state": "pendiente_de_cierre_acreditado",
-      "currentContext": "El panel propio/por usuario y la política45 ya se implementaron. La regla vigente es45días, cuentas existentes desde activación y exención del administrador global Systemhaus; administradores de cliente no están exentos. El resumen y dos criterios congelados del ledger contienen redacción anterior: conciliarlos formalmente antes de acreditar F-10, sin reabrir una decisión de Wascar.",
+      "state": "cerrado_acreditado",
+      "currentContext": "F-10.01–.05 cerrados técnicamente con revisión conjunta distinta. Panel/API de factor propio/métodos ajenos, autoridad/reautenticación, revisión/idempotencia/auditoría, último administrador, revocación, concesiones, concurrencia/rollback, transición45 y exigibilidad contrastados. Reutilización verificada de51casosPGdistintos,66Node y Edge1/8; no ejecuciones nuevas ni suma de regresiones superpuestas.26fuentes distintas/48SQL y cuatro dictámenes sellados contrastados. Los79archivos de aplicación y cinco ZIP20 llevan exactamente servidor768/frontend035 aprobados. Integración acreditada sólo como contenido de artefacto, no New20/reinicio/Restore48 ni custodia/operación instalada. Aceptación del criterio completo por Wascar pendiente; prueba administrativa10 sólo parcial histórica. D/VM/DB sin acceso; sin producto, build, commits o publicación. V4/pesos intactos; F07/F08/F09/F11 mantienen estados propios.",
       "contextIsCurrentOverride": true,
       "contextEvidence": [
         "docs/DECISION-MFA-GRACIA-45-DIAS-29-10-2026.md",
-        "docs/MFA-DASHBOARD-GRACIA-45-29-10-2026.md"
+        "docs/PLAN-F1001-ADMINISTRACION-MFA.md",
+        "docs/CONCILIACION-F10-GRACIA45-V4.md",
+        "docs/PASO-034-ADMINISTRACION-MFA.md",
+        "evidence/s1-20261112/f10-01-administracion/RESULTADOS.md",
+        "evidence/s1-20261112/f10-01-administracion/MATRIZ-CRITERIO.md",
+        "evidence/s1-20261112/f10-01-administracion/REUTILIZACION.json",
+        "evidence/s1-20261112/f10-01-administracion/PRUEBAS.json",
+        "evidence/s1-20261112/f10-01-administracion/FUENTES.json",
+        "evidence/s1-20261112/f10-01-administracion/REBASE.json",
+        "evidence/s1-20261112/f10-01-administracion/baseline-v3/PLAN-CIERRE-RACKCLICK.json",
+        "evidence/s1-20261112/f10-01-administracion/review/DICTAMEN.md",
+        "docs/PLAN-F1002-REVOCACION-CONCURRENCIA.md",
+        "docs/PASO-035-REVOCACION-CONCURRENCIA-MFA.md",
+        "evidence/s1-20261112/f10-02-revocacion/RESULTADOS.md",
+        "evidence/s1-20261112/f10-02-revocacion/MATRIZ-CRITERIO.md",
+        "evidence/s1-20261112/f10-02-revocacion/PRUEBAS.json",
+        "evidence/s1-20261112/f10-02-revocacion/FUENTES.json",
+        "evidence/s1-20261112/f10-02-revocacion/REUTILIZACION.json",
+        "evidence/s1-20261112/f10-02-revocacion/review/DICTAMEN.md",
+        "docs/PLAN-F1003-TRANSICION-GRACIA.md",
+        "docs/PASO-036-TRANSICION-GRACIA-MFA.md",
+        "evidence/s1-20261112/f10-03-transicion/RESULTADOS.md",
+        "evidence/s1-20261112/f10-03-transicion/MATRIZ-CRITERIO.md",
+        "evidence/s1-20261112/f10-03-transicion/PRUEBAS.json",
+        "evidence/s1-20261112/f10-03-transicion/FUENTES.json",
+        "evidence/s1-20261112/f10-03-transicion/REUTILIZACION.json",
+        "evidence/s1-20261112/f10-03-transicion/review/DICTAMEN.md",
+        "docs/PLAN-F1004-EXIGIBILIDAD-MFA.md",
+        "docs/PASO-037-EXIGIBILIDAD-MFA.md",
+        "evidence/s1-20261112/f10-04-exigibilidad/RESULTADOS.md",
+        "evidence/s1-20261112/f10-04-exigibilidad/MATRIZ-CRITERIO.md",
+        "evidence/s1-20261112/f10-04-exigibilidad/PRUEBAS.json",
+        "evidence/s1-20261112/f10-04-exigibilidad/FUENTES.json",
+        "evidence/s1-20261112/f10-04-exigibilidad/REUTILIZACION.json",
+        "evidence/s1-20261112/f10-04-exigibilidad/review/DICTAMEN.md",
+        "docs/PLAN-F1005-CIERRE-MFA.md",
+        "docs/PASO-038-CIERRE-POLITICA-MFA.md",
+        "evidence/s1-20261116/f10-05-cierre/RESULTADOS.md",
+        "evidence/s1-20261116/f10-05-cierre/MATRIZ-CIERRE.md",
+        "evidence/s1-20261116/f10-05-cierre/INTEGRIDAD.json",
+        "evidence/s1-20261116/f10-05-cierre/REUTILIZACION.json",
+        "evidence/s1-20261116/f10-05-cierre/review/DICTAMEN.md"
       ],
-      "closureCriterion": "Panel y servidor aplican gracia45 a usuarios/técnicos/administradores de cliente, fecha de activación para existentes y exención del administrador global; protegen sesiones, reautenticación, métodos ajenos y recuperación/último administrador, con negativos y revisión independiente.",
-      "ledgerClosureCriterion": "Panel y servidor cumplen política por usuario con sesiones/revisión/último admin protegidos; transición de producción obliga factor a todos y sus negativos están revisados. No pedir otra decisión sobre la obligatoriedad ya confirmada.",
+      "closureCriterion": "Panel y servidor aplican MFA por usuario conforme a45días: altas desde creación, existentes desde activación persistida; lector/técnico/administrador de cliente exigibles al vencer, administrador global exento por ambas capacidades con desactivación sólo propia. Sesiones, revisión, reautenticación, métodos ajenos y último administrador protegidos; negativos revisados. No pedir otra decisión sobre la política confirmada.",
+      "ledgerClosureCriterion": "Panel y servidor aplican MFA por usuario conforme a45días: altas desde creación, existentes desde activación persistida; lector/técnico/administrador de cliente exigibles al vencer, administrador global exento por ambas capacidades con desactivación sólo propia. Sesiones, revisión, reautenticación, métodos ajenos y último administrador protegidos; negativos revisados. No pedir otra decisión sobre la política confirmada.",
       "dependencies": [
         "F-07",
         "F-08",
@@ -1843,52 +3559,111 @@
         "F-11"
       ],
       "weightPoints": "5/2",
-      "closedPoints": "0",
-      "completedCheckpoints": 0,
+      "closedPoints": "5/2",
+      "completedCheckpoints": 5,
       "totalCheckpoints": 5,
       "checkpoints": [
         {
           "id": "F-10.01",
           "text": "Implementar API/panel de activar/desactivar y reset MFA con capacidad global vigente, revisión/idempotencia, auditoría y protección del último administrador.",
-          "status": "pending",
-          "evidence": [],
-          "weight_points": "1/2"
+          "status": "done",
+          "evidence": [
+            "docs/DECISION-MFA-GRACIA-45-DIAS-29-10-2026.md",
+            "docs/PLAN-F1001-ADMINISTRACION-MFA.md",
+            "docs/CONCILIACION-F10-GRACIA45-V4.md",
+            "docs/PASO-034-ADMINISTRACION-MFA.md",
+            "evidence/s1-20261112/f10-01-administracion/RESULTADOS.md",
+            "evidence/s1-20261112/f10-01-administracion/MATRIZ-CRITERIO.md",
+            "evidence/s1-20261112/f10-01-administracion/REUTILIZACION.json",
+            "evidence/s1-20261112/f10-01-administracion/PRUEBAS.json",
+            "evidence/s1-20261112/f10-01-administracion/FUENTES.json",
+            "evidence/s1-20261112/f10-01-administracion/REBASE.json",
+            "evidence/s1-20261112/f10-01-administracion/baseline-v3/PLAN-CIERRE-RACKCLICK.json",
+            "evidence/s1-20261112/f10-01-administracion/review/DICTAMEN.md"
+          ],
+          "weight_points": "1/2",
+          "review_evidence": [
+            "evidence/s1-20261112/f10-01-administracion/review/DICTAMEN.md"
+          ]
         },
         {
           "id": "F-10.02",
           "text": "Cambios revocan sesiones/desafíos y no permiten elevar una sesión password-only tras nueva concesión; probar cambios concurrentes y rollback.",
-          "status": "pending",
-          "evidence": [],
-          "weight_points": "1/2"
+          "status": "done",
+          "evidence": [
+            "docs/PLAN-F1002-REVOCACION-CONCURRENCIA.md",
+            "docs/PASO-035-REVOCACION-CONCURRENCIA-MFA.md",
+            "evidence/s1-20261112/f10-02-revocacion/RESULTADOS.md",
+            "evidence/s1-20261112/f10-02-revocacion/MATRIZ-CRITERIO.md",
+            "evidence/s1-20261112/f10-02-revocacion/PRUEBAS.json",
+            "evidence/s1-20261112/f10-02-revocacion/FUENTES.json",
+            "evidence/s1-20261112/f10-02-revocacion/REUTILIZACION.json",
+            "evidence/s1-20261112/f10-02-revocacion/review/DICTAMEN.md"
+          ],
+          "weight_points": "1/2",
+          "review_evidence": [
+            "evidence/s1-20261112/f10-02-revocacion/review/DICTAMEN.md"
+          ]
         },
         {
           "id": "F-10.03",
-          "text": "Concretar transición de cuentas existentes y altas nuevas; registrar cómo se elimina excepción D7.",
-          "status": "pending",
-          "evidence": [],
-          "weight_points": "1/2"
+          "text": "Concretar y comprobar la transición de cuentas existentes desde activación persistida y altas nuevas desde creación; conservar la exención global confirmada y distinguirla de la antigua excepción temporal D7, sin reiniciar el plazo al desactivar.",
+          "status": "done",
+          "evidence": [
+            "docs/PLAN-F1003-TRANSICION-GRACIA.md",
+            "docs/PASO-036-TRANSICION-GRACIA-MFA.md",
+            "evidence/s1-20261112/f10-03-transicion/RESULTADOS.md",
+            "evidence/s1-20261112/f10-03-transicion/MATRIZ-CRITERIO.md",
+            "evidence/s1-20261112/f10-03-transicion/PRUEBAS.json",
+            "evidence/s1-20261112/f10-03-transicion/FUENTES.json",
+            "evidence/s1-20261112/f10-03-transicion/REUTILIZACION.json",
+            "evidence/s1-20261112/f10-03-transicion/review/DICTAMEN.md"
+          ],
+          "weight_points": "1/2",
+          "review_evidence": [
+            "evidence/s1-20261112/f10-03-transicion/review/DICTAMEN.md"
+          ]
         },
         {
           "id": "F-10.04",
-          "text": "Antes de producción aplicar MFA a todos, incluidos lector/admin, revocar password-only y comprobar que no hay alternativa de login inseguro.",
-          "status": "pending",
-          "evidence": [],
-          "weight_points": "1/2"
+          "text": "Aplicar obligatoriedad al vencer45días a lectores, técnicos y administradores de cliente; revocar sesiones password-only cuando corresponda y comprobar que ninguna alternativa elude el factor exigible. Conservar la exención del administrador global por ambas capacidades y sólo para su propia desactivación.",
+          "status": "done",
+          "evidence": [
+            "docs/PLAN-F1004-EXIGIBILIDAD-MFA.md",
+            "docs/PASO-037-EXIGIBILIDAD-MFA.md",
+            "evidence/s1-20261112/f10-04-exigibilidad/RESULTADOS.md",
+            "evidence/s1-20261112/f10-04-exigibilidad/MATRIZ-CRITERIO.md",
+            "evidence/s1-20261112/f10-04-exigibilidad/PRUEBAS.json",
+            "evidence/s1-20261112/f10-04-exigibilidad/FUENTES.json",
+            "evidence/s1-20261112/f10-04-exigibilidad/REUTILIZACION.json",
+            "evidence/s1-20261112/f10-04-exigibilidad/review/DICTAMEN.md"
+          ],
+          "weight_points": "1/2",
+          "review_evidence": [
+            "evidence/s1-20261112/f10-04-exigibilidad/review/DICTAMEN.md"
+          ]
         },
         {
           "id": "F-10.05",
           "text": "Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "docs/PLAN-F1005-CIERRE-MFA.md",
+            "docs/PASO-038-CIERRE-POLITICA-MFA.md",
+            "evidence/s1-20261116/f10-05-cierre/RESULTADOS.md",
+            "evidence/s1-20261116/f10-05-cierre/MATRIZ-CIERRE.md",
+            "evidence/s1-20261116/f10-05-cierre/INTEGRIDAD.json",
+            "evidence/s1-20261116/f10-05-cierre/REUTILIZACION.json",
+            "evidence/s1-20261116/f10-05-cierre/review/DICTAMEN.md"
+          ],
           "weight_points": "1/2",
           "closure_review_required": true,
-          "review_evidence": []
+          "review_evidence": [
+            "evidence/s1-20261116/f10-05-cierre/review/DICTAMEN.md"
+          ]
         }
       ],
-      "ledgerAlignmentRequired": [
-        "F-10.03",
-        "F-10.04"
-      ],
+      "ledgerAlignmentRequired": [],
       "checkpointTextRole": "Copia literal del ledger congelado para trazabilidad. La decisión vigente y currentContext prevalecen para programar; los criterios señalados requieren conciliación versionada antes de acreditación.",
       "source": "docs/PLAN-CIERRE-RACKCLICK.json"
     },
@@ -1898,13 +3673,127 @@
       "title": "Integrar segundo paso y todos los formularios de reautenticación",
       "ledgerTitle": "Integrar segundo paso y todos los formularios de reautenticación",
       "classification": "resultado_base",
-      "state": "pendiente_de_cierre_acreditado",
-      "currentContext": "El coordinador actual ya gestiona login con desafío 202, enrolamiento, verificación TOTP y canje limitado de códigos. Panel y login MFA se probaron en navegador; D11 confirmó el proveedor Windows real y el flujo TOTP por HTTPS. Falta completar la reautenticación por familia de operación sensible y la persistencia de intenciones inciertas al navegar o recargar; no rehacer el login ni afirmar que la GUI carece de MFA.",
+      "state": "cerrado_acreditado",
+      "currentContext": "F11.01–.05 cerrados técnicamente con revisión independiente conjunta. Coordinador de login/enroll/verify/recuperación y13entradas de reauth preservan actor, borrador e intención; consulta original y reintento explícito. Revisión43 reprodujoR01: logout tardío enOperationDialog borraba sesión local nueva; corregido con actor+CSRFcapturados,1líneaproducto/6tests. Rojo2PASS4FAIL→6PASS,foco47 yregresión1395/1395Node101archivos; cincoFacts finalesEdge/Kestrel/PG17.11/24bloques con frontendf46d,Quality774/servidor768,0omitidas,clústerpropio detenido. DI/HTTPloopback; noSCM/DPAPI/TLS/VM. Invariancia97evidencias39–42,78fuentesprevias+test,17recursosfrontend/5ZIP20; códigos de recuperación realmente canjeados hacia nuevofactor. Trececallbacks no significa trecenavegadores ni todaRC9/WCAG. Raíz sólo deltaOperation/test, conservaData20ajena. QA181–186planned, observaciones/catálogoguíaintactos. Frontendf46dprivado;20sigueapp035. Hitosimplementación/pruebas/revisióndone; integración/aceptaciónpending. Próximo44/F12.01fija candidata completa. Dconservada sinacceso.",
       "contextIsCurrentOverride": true,
       "contextEvidence": [
         "docs/MFA-DASHBOARD-GRACIA-45-29-10-2026.md",
         "docs/PUNTO3-FUNCIONES-PENDIENTES.md",
-        "evidence/s1-20261102/demo50-auth-diagnostic/RESULTADOS.md"
+        "evidence/s1-20261102/demo50-auth-diagnostic/RESULTADOS.md",
+        "docs/PLAN-F1101-COORDINADOR-AUTENTICACION.md",
+        "docs/PASO-039-COORDINADOR-AUTENTICACION.md",
+        "evidence/s1-20261116/f11-01-coordinador/RESULTADOS.md",
+        "evidence/s1-20261116/f11-01-coordinador/INTEGRIDAD.json",
+        "evidence/s1-20261116/f11-01-coordinador/EJECUCIONES.json",
+        "evidence/s1-20261116/f11-01-coordinador/CAMBIOS.diff",
+        "evidence/s1-20261116/f11-01-coordinador/ROJO-VERDE.txt",
+        "evidence/s1-20261116/f11-01-coordinador/FRONTEND-LABORATORIO.json",
+        "evidence/s1-20261116/f11-01-coordinador/NAVEGADOR-LOGIN.json",
+        "evidence/s1-20261116/f11-01-coordinador/NAVEGADOR-RECUPERACION.json",
+        "evidence/s1-20261116/f11-01-coordinador/REPRODUCIR.md",
+        "evidence/s1-20261116/f11-01-coordinador/review/DICTAMEN.md",
+        "docs/PLAN-F1102-REAUTENTICACION-FAMILIAS.md",
+        "docs/PASO-040-REAUTENTICACION-FAMILIAS.md",
+        "evidence/s1-20261116/f11-02-reauth/RESULTADOS.md",
+        "evidence/s1-20261116/f11-02-reauth/MATRIZ-FAMILIAS.md",
+        "evidence/s1-20261116/f11-02-reauth/INTEGRIDAD.json",
+        "evidence/s1-20261116/f11-02-reauth/EJECUCIONES.json",
+        "evidence/s1-20261116/f11-02-reauth/CAMBIOS.diff",
+        "evidence/s1-20261116/f11-02-reauth/ROJO-VERDE.json",
+        "evidence/s1-20261116/f11-02-reauth/BROWSER-REFERENCE.json",
+        "evidence/s1-20261116/f11-02-reauth/BROWSER-CORRECTED.json",
+        "evidence/s1-20261116/f11-02-reauth/INTENTOS-NAVEGADOR.json",
+        "evidence/s1-20261116/f11-02-reauth/NAVEGADOR-REAUTH.json",
+        "evidence/s1-20261116/f11-02-reauth/NAVEGADOR-REGRESION-LOGIN.json",
+        "evidence/s1-20261116/f11-02-reauth/FRONTEND-LABORATORIO.json",
+        "evidence/s1-20261116/f11-02-reauth/review/DICTAMEN.md",
+        "evidence/s1-20261116/f11-02-reauth/SINCRONIZACION-RAIZ.json",
+        "evidence/s1-20261116/f11-02-reauth/DELTA-RAIZ.diff",
+        "evidence/s1-20261116/f11-02-reauth/review/ADENDA-RAIZ.md",
+        "docs/PLAN-F1103-BORRADORES-Y-SESIONES.md",
+        "docs/PASO-041-BORRADORES-Y-SESIONES.md",
+        "evidence/s1-20261116/f11-03-contexto/admin/CAMBIOS.diff",
+        "evidence/s1-20261116/f11-03-contexto/admin/HASHES.json",
+        "evidence/s1-20261116/f11-03-contexto/admin/RESULTADO.md",
+        "evidence/s1-20261116/f11-03-contexto/browser-auth-recovery-context-result.json",
+        "evidence/s1-20261116/f11-03-contexto/browser-mfa-reauthentication-result.json",
+        "evidence/s1-20261116/f11-03-contexto/browser-mfa-result.json",
+        "evidence/s1-20261116/f11-03-contexto/CAMBIOS.diff",
+        "evidence/s1-20261116/f11-03-contexto/catalog/CAMBIOS.diff",
+        "evidence/s1-20261116/f11-03-contexto/catalog/HASHES.json",
+        "evidence/s1-20261116/f11-03-contexto/catalog/RESULTADOS.md",
+        "evidence/s1-20261116/f11-03-contexto/EJECUCIONES.json",
+        "evidence/s1-20261116/f11-03-contexto/FRONTEND-LABORATORIO.json",
+        "evidence/s1-20261116/f11-03-contexto/INTEGRIDAD.json",
+        "evidence/s1-20261116/f11-03-contexto/INTENTOS-NAVEGADOR.json",
+        "evidence/s1-20261116/f11-03-contexto/MATRIZ-REUTILIZACION.md",
+        "evidence/s1-20261116/f11-03-contexto/RESULTADOS.md",
+        "evidence/s1-20261116/f11-03-contexto/review/ADENDA-RAIZ.md",
+        "evidence/s1-20261116/f11-03-contexto/review/DICTAMEN.md",
+        "evidence/s1-20261116/f11-03-contexto/review/RESULTADOS-INDEPENDIENTES.json",
+        "evidence/s1-20261116/f11-03-contexto/ROJO-VERDE-COORDINADOR.json",
+        "evidence/s1-20261116/f11-03-contexto/SINCRONIZACION-RAIZ.json",
+        "docs/PLAN-F1104-VISUAL-IDIOMAS-Y-QA.md",
+        "docs/PASO-042-ASPECTO-IDIOMAS-Y-QA.md",
+        "docs/QA-F11-REAUTENTICACION-EN-DE-ES.md",
+        "docs/QA-F11-REAUTENTICACION-EN-DE-ES.json",
+        "evidence/s1-20261116/f11-04-visual/CAMBIOS.diff",
+        "evidence/s1-20261116/f11-04-visual/CAPTURAS.json",
+        "evidence/s1-20261116/f11-04-visual/CATALOGO-QA-DELTA.json",
+        "evidence/s1-20261116/f11-04-visual/DELTA-RAIZ.diff",
+        "evidence/s1-20261116/f11-04-visual/EJECUCIONES.json",
+        "evidence/s1-20261116/f11-04-visual/FRONTEND.json",
+        "evidence/s1-20261116/f11-04-visual/INTEGRIDAD.json",
+        "evidence/s1-20261116/f11-04-visual/INTENTOS.json",
+        "evidence/s1-20261116/f11-04-visual/INVESTIGACION.json",
+        "evidence/s1-20261116/f11-04-visual/native-dialog-escape-canary.json",
+        "evidence/s1-20261116/f11-04-visual/native-dialog-focus-canary.json",
+        "evidence/s1-20261116/f11-04-visual/NAVEGADOR.json",
+        "evidence/s1-20261116/f11-04-visual/RESULTADOS.md",
+        "evidence/s1-20261116/f11-04-visual/review/ADENDA-RAIZ.md",
+        "evidence/s1-20261116/f11-04-visual/review/ARCHIVOS-Y-SIMBOLOS.md",
+        "evidence/s1-20261116/f11-04-visual/review/DICTAMEN.md",
+        "evidence/s1-20261116/f11-04-visual/review/INVARIANCE-PROBE.JSON",
+        "evidence/s1-20261116/f11-04-visual/review/LOCALE-PROBE.JSON",
+        "evidence/s1-20261116/f11-04-visual/review/NAME-FOCUS-BEFORE42.JSON",
+        "evidence/s1-20261116/f11-04-visual/review/NAME-FOCUS-CORRECTED42V2.JSON",
+        "evidence/s1-20261116/f11-04-visual/review/NAME-FOCUS-ROOT42.JSON",
+        "evidence/s1-20261116/f11-04-visual/review/NATIVE-CLOSE-BEFORE42.JSON",
+        "evidence/s1-20261116/f11-04-visual/review/NATIVE-CLOSE-CORRECTED42.JSON",
+        "evidence/s1-20261116/f11-04-visual/review/NATIVE-CLOSE-CORRECTED42V2.JSON",
+        "evidence/s1-20261116/f11-04-visual/review/NATIVE-CLOSE-ROOT42.JSON",
+        "evidence/s1-20261116/f11-04-visual/review/PRODUCTO-REVISADO.diff",
+        "evidence/s1-20261116/f11-04-visual/review/ROOT-DELTA-CHECK.json",
+        "evidence/s1-20261116/f11-04-visual/review/SHA256SUMS-REVIEW.txt",
+        "evidence/s1-20261116/f11-04-visual/review/SONDAS-PROPIAS.json",
+        "evidence/s1-20261116/f11-04-visual/review/SOURCE-PROBE.JSON",
+        "evidence/s1-20261116/f11-04-visual/review/VERIFICACION-FINAL.json",
+        "evidence/s1-20261116/f11-04-visual/ROJO-VERDE.json",
+        "evidence/s1-20261116/f11-04-visual/SINCRONIZACION-RAIZ.json",
+        "docs/PLAN-F1105-CIERRE-REAUTENTICACION.md",
+        "docs/PASO-043-CIERRE-REAUTENTICACION.md",
+        "evidence/s1-20261116/f11-05-cierre/antes-correccion/EJECUCIONES.json",
+        "evidence/s1-20261116/f11-05-cierre/antes-correccion/INTEGRIDAD.json",
+        "evidence/s1-20261116/f11-05-cierre/antes-correccion/REPRODUCIR.json",
+        "evidence/s1-20261116/f11-05-cierre/antes-correccion/REUTILIZACION.json",
+        "evidence/s1-20261116/f11-05-cierre/CAMBIOS.diff",
+        "evidence/s1-20261116/f11-05-cierre/EJECUCIONES.json",
+        "evidence/s1-20261116/f11-05-cierre/FRONTEND.json",
+        "evidence/s1-20261116/f11-05-cierre/INTEGRIDAD.json",
+        "evidence/s1-20261116/f11-05-cierre/MATRIZ-CIERRE.md",
+        "evidence/s1-20261116/f11-05-cierre/REPRODUCIR.json",
+        "evidence/s1-20261116/f11-05-cierre/RESULTADOS.md",
+        "evidence/s1-20261116/f11-05-cierre/REUTILIZACION.json",
+        "evidence/s1-20261116/f11-05-cierre/review/COMPROBACIONES.json",
+        "evidence/s1-20261116/f11-05-cierre/review/DICTAMEN.md",
+        "evidence/s1-20261116/f11-05-cierre/review/operation-dialog-green.log",
+        "evidence/s1-20261116/f11-05-cierre/review/operation-dialog-probe.mjs",
+        "evidence/s1-20261116/f11-05-cierre/review/operation-dialog-red.log",
+        "evidence/s1-20261116/f11-05-cierre/review/SHA256SUMS",
+        "evidence/s1-20261116/f11-05-cierre/review/SONDAS-PROPIAS.json",
+        "evidence/s1-20261116/f11-05-cierre/review/verify_closure.py",
+        "evidence/s1-20261116/f11-05-cierre/ROJO-VERDE.json",
+        "evidence/s1-20261116/f11-05-cierre/SINCRONIZACION-RAIZ.json"
       ],
       "closureCriterion": "Login y cada familia de reauth completan factor para mismo actor, conservan borrador y recuperan respuesta sin duplicar; navegador/ENDEES revisados antes de habilitar QA.",
       "ledgerClosureCriterion": "Login y cada familia de reauth completan factor para mismo actor, conservan borrador y recuperan respuesta sin duplicar; navegador/ENDEES revisados antes de habilitar QA.",
@@ -1914,46 +3803,182 @@
         "F-10"
       ],
       "weightPoints": "5/2",
-      "closedPoints": "0",
-      "completedCheckpoints": 0,
+      "closedPoints": "5/2",
+      "completedCheckpoints": 5,
       "totalCheckpoints": 5,
       "checkpoints": [
         {
           "id": "F-11.01",
           "text": "Coordinador de autenticación termina login/enrolamiento/verificación/recuperación antes de entregar Session al resto de la GUI.",
-          "status": "pending",
-          "evidence": [],
-          "weight_points": "1/2"
+          "status": "done",
+          "evidence": [
+            "docs/PLAN-F1101-COORDINADOR-AUTENTICACION.md",
+            "docs/PASO-039-COORDINADOR-AUTENTICACION.md",
+            "evidence/s1-20261116/f11-01-coordinador/RESULTADOS.md",
+            "evidence/s1-20261116/f11-01-coordinador/INTEGRIDAD.json",
+            "evidence/s1-20261116/f11-01-coordinador/EJECUCIONES.json",
+            "evidence/s1-20261116/f11-01-coordinador/CAMBIOS.diff",
+            "evidence/s1-20261116/f11-01-coordinador/ROJO-VERDE.txt",
+            "evidence/s1-20261116/f11-01-coordinador/FRONTEND-LABORATORIO.json",
+            "evidence/s1-20261116/f11-01-coordinador/NAVEGADOR-LOGIN.json",
+            "evidence/s1-20261116/f11-01-coordinador/NAVEGADOR-RECUPERACION.json",
+            "evidence/s1-20261116/f11-01-coordinador/REPRODUCIR.md",
+            "evidence/s1-20261116/f11-01-coordinador/review/DICTAMEN.md"
+          ],
+          "weight_points": "1/2",
+          "review_evidence": [
+            "evidence/s1-20261116/f11-01-coordinador/review/DICTAMEN.md"
+          ]
         },
         {
           "id": "F-11.02",
           "text": "Integrar reauth de operaciones inciertas, usuarios/password/estado/sesiones, favoritos, plantillas, preferencias y paletas; continuar sólo mismo actor.",
-          "status": "pending",
-          "evidence": [],
-          "weight_points": "1/2"
+          "status": "done",
+          "evidence": [
+            "docs/PLAN-F1102-REAUTENTICACION-FAMILIAS.md",
+            "docs/PASO-040-REAUTENTICACION-FAMILIAS.md",
+            "evidence/s1-20261116/f11-02-reauth/RESULTADOS.md",
+            "evidence/s1-20261116/f11-02-reauth/MATRIZ-FAMILIAS.md",
+            "evidence/s1-20261116/f11-02-reauth/INTEGRIDAD.json",
+            "evidence/s1-20261116/f11-02-reauth/EJECUCIONES.json",
+            "evidence/s1-20261116/f11-02-reauth/CAMBIOS.diff",
+            "evidence/s1-20261116/f11-02-reauth/ROJO-VERDE.json",
+            "evidence/s1-20261116/f11-02-reauth/BROWSER-REFERENCE.json",
+            "evidence/s1-20261116/f11-02-reauth/BROWSER-CORRECTED.json",
+            "evidence/s1-20261116/f11-02-reauth/INTENTOS-NAVEGADOR.json",
+            "evidence/s1-20261116/f11-02-reauth/NAVEGADOR-REAUTH.json",
+            "evidence/s1-20261116/f11-02-reauth/NAVEGADOR-REGRESION-LOGIN.json",
+            "evidence/s1-20261116/f11-02-reauth/FRONTEND-LABORATORIO.json",
+            "evidence/s1-20261116/f11-02-reauth/review/DICTAMEN.md",
+            "evidence/s1-20261116/f11-02-reauth/SINCRONIZACION-RAIZ.json",
+            "evidence/s1-20261116/f11-02-reauth/DELTA-RAIZ.diff",
+            "evidence/s1-20261116/f11-02-reauth/review/ADENDA-RAIZ.md"
+          ],
+          "weight_points": "1/2",
+          "review_evidence": [
+            "evidence/s1-20261116/f11-02-reauth/review/DICTAMEN.md",
+            "evidence/s1-20261116/f11-02-reauth/review/ADENDA-RAIZ.md"
+          ]
         },
         {
           "id": "F-11.03",
           "text": "Conservar borradores/journal/intención y no reenviar escritura bajo otra identidad; tratar pérdida de respuesta, caducidad/recarga y segunda sesión.",
-          "status": "pending",
-          "evidence": [],
-          "weight_points": "1/2"
+          "status": "done",
+          "evidence": [
+            "docs/PLAN-F1103-BORRADORES-Y-SESIONES.md",
+            "docs/PASO-041-BORRADORES-Y-SESIONES.md",
+            "evidence/s1-20261116/f11-03-contexto/admin/CAMBIOS.diff",
+            "evidence/s1-20261116/f11-03-contexto/admin/HASHES.json",
+            "evidence/s1-20261116/f11-03-contexto/admin/RESULTADO.md",
+            "evidence/s1-20261116/f11-03-contexto/browser-auth-recovery-context-result.json",
+            "evidence/s1-20261116/f11-03-contexto/browser-mfa-reauthentication-result.json",
+            "evidence/s1-20261116/f11-03-contexto/browser-mfa-result.json",
+            "evidence/s1-20261116/f11-03-contexto/CAMBIOS.diff",
+            "evidence/s1-20261116/f11-03-contexto/catalog/CAMBIOS.diff",
+            "evidence/s1-20261116/f11-03-contexto/catalog/HASHES.json",
+            "evidence/s1-20261116/f11-03-contexto/catalog/RESULTADOS.md",
+            "evidence/s1-20261116/f11-03-contexto/EJECUCIONES.json",
+            "evidence/s1-20261116/f11-03-contexto/FRONTEND-LABORATORIO.json",
+            "evidence/s1-20261116/f11-03-contexto/INTEGRIDAD.json",
+            "evidence/s1-20261116/f11-03-contexto/INTENTOS-NAVEGADOR.json",
+            "evidence/s1-20261116/f11-03-contexto/MATRIZ-REUTILIZACION.md",
+            "evidence/s1-20261116/f11-03-contexto/RESULTADOS.md",
+            "evidence/s1-20261116/f11-03-contexto/review/ADENDA-RAIZ.md",
+            "evidence/s1-20261116/f11-03-contexto/review/DICTAMEN.md",
+            "evidence/s1-20261116/f11-03-contexto/review/RESULTADOS-INDEPENDIENTES.json",
+            "evidence/s1-20261116/f11-03-contexto/ROJO-VERDE-COORDINADOR.json",
+            "evidence/s1-20261116/f11-03-contexto/SINCRONIZACION-RAIZ.json"
+          ],
+          "weight_points": "1/2",
+          "review_evidence": [
+            "evidence/s1-20261116/f11-03-contexto/review/DICTAMEN.md",
+            "evidence/s1-20261116/f11-03-contexto/review/ADENDA-RAIZ.md"
+          ]
         },
         {
           "id": "F-11.04",
           "text": "Mantener aspecto RC9 y EN/DE/ES; catálogo con pasos exactos y estado no disponible hasta integración real, regenerar guía cuando corresponda sin alterar observaciones.",
-          "status": "pending",
-          "evidence": [],
-          "weight_points": "1/2"
+          "status": "done",
+          "evidence": [
+            "docs/PLAN-F1104-VISUAL-IDIOMAS-Y-QA.md",
+            "docs/PASO-042-ASPECTO-IDIOMAS-Y-QA.md",
+            "docs/QA-F11-REAUTENTICACION-EN-DE-ES.md",
+            "docs/QA-F11-REAUTENTICACION-EN-DE-ES.json",
+            "evidence/s1-20261116/f11-04-visual/CAMBIOS.diff",
+            "evidence/s1-20261116/f11-04-visual/CAPTURAS.json",
+            "evidence/s1-20261116/f11-04-visual/CATALOGO-QA-DELTA.json",
+            "evidence/s1-20261116/f11-04-visual/DELTA-RAIZ.diff",
+            "evidence/s1-20261116/f11-04-visual/EJECUCIONES.json",
+            "evidence/s1-20261116/f11-04-visual/FRONTEND.json",
+            "evidence/s1-20261116/f11-04-visual/INTEGRIDAD.json",
+            "evidence/s1-20261116/f11-04-visual/INTENTOS.json",
+            "evidence/s1-20261116/f11-04-visual/INVESTIGACION.json",
+            "evidence/s1-20261116/f11-04-visual/native-dialog-escape-canary.json",
+            "evidence/s1-20261116/f11-04-visual/native-dialog-focus-canary.json",
+            "evidence/s1-20261116/f11-04-visual/NAVEGADOR.json",
+            "evidence/s1-20261116/f11-04-visual/RESULTADOS.md",
+            "evidence/s1-20261116/f11-04-visual/review/ADENDA-RAIZ.md",
+            "evidence/s1-20261116/f11-04-visual/review/ARCHIVOS-Y-SIMBOLOS.md",
+            "evidence/s1-20261116/f11-04-visual/review/DICTAMEN.md",
+            "evidence/s1-20261116/f11-04-visual/review/INVARIANCE-PROBE.JSON",
+            "evidence/s1-20261116/f11-04-visual/review/LOCALE-PROBE.JSON",
+            "evidence/s1-20261116/f11-04-visual/review/NAME-FOCUS-BEFORE42.JSON",
+            "evidence/s1-20261116/f11-04-visual/review/NAME-FOCUS-CORRECTED42V2.JSON",
+            "evidence/s1-20261116/f11-04-visual/review/NAME-FOCUS-ROOT42.JSON",
+            "evidence/s1-20261116/f11-04-visual/review/NATIVE-CLOSE-BEFORE42.JSON",
+            "evidence/s1-20261116/f11-04-visual/review/NATIVE-CLOSE-CORRECTED42.JSON",
+            "evidence/s1-20261116/f11-04-visual/review/NATIVE-CLOSE-CORRECTED42V2.JSON",
+            "evidence/s1-20261116/f11-04-visual/review/NATIVE-CLOSE-ROOT42.JSON",
+            "evidence/s1-20261116/f11-04-visual/review/PRODUCTO-REVISADO.diff",
+            "evidence/s1-20261116/f11-04-visual/review/ROOT-DELTA-CHECK.json",
+            "evidence/s1-20261116/f11-04-visual/review/SHA256SUMS-REVIEW.txt",
+            "evidence/s1-20261116/f11-04-visual/review/SONDAS-PROPIAS.json",
+            "evidence/s1-20261116/f11-04-visual/review/SOURCE-PROBE.JSON",
+            "evidence/s1-20261116/f11-04-visual/review/VERIFICACION-FINAL.json",
+            "evidence/s1-20261116/f11-04-visual/ROJO-VERDE.json",
+            "evidence/s1-20261116/f11-04-visual/SINCRONIZACION-RAIZ.json"
+          ],
+          "weight_points": "1/2",
+          "review_evidence": [
+            "evidence/s1-20261116/f11-04-visual/review/DICTAMEN.md",
+            "evidence/s1-20261116/f11-04-visual/review/ADENDA-RAIZ.md"
+          ]
         },
         {
           "id": "F-11.05",
           "text": "Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "docs/PLAN-F1105-CIERRE-REAUTENTICACION.md",
+            "docs/PASO-043-CIERRE-REAUTENTICACION.md",
+            "evidence/s1-20261116/f11-05-cierre/antes-correccion/EJECUCIONES.json",
+            "evidence/s1-20261116/f11-05-cierre/antes-correccion/INTEGRIDAD.json",
+            "evidence/s1-20261116/f11-05-cierre/antes-correccion/REPRODUCIR.json",
+            "evidence/s1-20261116/f11-05-cierre/antes-correccion/REUTILIZACION.json",
+            "evidence/s1-20261116/f11-05-cierre/CAMBIOS.diff",
+            "evidence/s1-20261116/f11-05-cierre/EJECUCIONES.json",
+            "evidence/s1-20261116/f11-05-cierre/FRONTEND.json",
+            "evidence/s1-20261116/f11-05-cierre/INTEGRIDAD.json",
+            "evidence/s1-20261116/f11-05-cierre/MATRIZ-CIERRE.md",
+            "evidence/s1-20261116/f11-05-cierre/REPRODUCIR.json",
+            "evidence/s1-20261116/f11-05-cierre/RESULTADOS.md",
+            "evidence/s1-20261116/f11-05-cierre/REUTILIZACION.json",
+            "evidence/s1-20261116/f11-05-cierre/review/COMPROBACIONES.json",
+            "evidence/s1-20261116/f11-05-cierre/review/DICTAMEN.md",
+            "evidence/s1-20261116/f11-05-cierre/review/operation-dialog-green.log",
+            "evidence/s1-20261116/f11-05-cierre/review/operation-dialog-probe.mjs",
+            "evidence/s1-20261116/f11-05-cierre/review/operation-dialog-red.log",
+            "evidence/s1-20261116/f11-05-cierre/review/SHA256SUMS",
+            "evidence/s1-20261116/f11-05-cierre/review/SONDAS-PROPIAS.json",
+            "evidence/s1-20261116/f11-05-cierre/review/verify_closure.py",
+            "evidence/s1-20261116/f11-05-cierre/ROJO-VERDE.json",
+            "evidence/s1-20261116/f11-05-cierre/SINCRONIZACION-RAIZ.json"
+          ],
           "weight_points": "1/2",
           "closure_review_required": true,
-          "review_evidence": []
+          "review_evidence": [
+            "evidence/s1-20261116/f11-05-cierre/review/DICTAMEN.md"
+          ]
         }
       ],
       "ledgerAlignmentRequired": [],
@@ -1966,12 +3991,106 @@
       "title": "Acreditar MFA y fundamento sobre la candidata completa por HTTP/HTTPS",
       "ledgerTitle": "Acreditar MFA y fundamento sobre la candidata completa por HTTP/HTTPS",
       "classification": "resultado_base",
-      "state": "pendiente_de_cierre_acreditado",
-      "currentContext": "Candidata43 y D11 identificadas: servicio/HTTPS/DPAPI reales; TOTP del cargador corregido probado con cuenta sintetica y permiso global denegado. Completar matriz de seguridad/codigos/recuperacion/reauth; no anunciar ausencia de proveedor o deshabilitar lo ya probado por Wascar.",
+      "state": "cerrado_acreditado",
+      "currentContext": "F12.01–.05 contrastados sobre la candidata interna44 exacta (manifiesto3ef5e4e9, servidor768, SQL48, frontendf46d). F12.05 actualiza guion/registro de disposición y obtiene revisión independiente, reutilizando evidencias44–47 por hash; cero nuevos ensayos del producto. Contraste fresco de integridad/sellos/etiquetas;98evidencias previas,644fuentes raíz/656worktree y2021payloads preservados. Se conservan55casos45(52HTTP+3aux),3recorridos/16bloques46 con arnésexit1/flagsraícesfalse y raízadicionalnoatribuida, resultados47 y scanner297clasificado(no0). ZIP no instalador, QA181–186planned, sin habilitación MFA/VM/D/build/commits/push. Sólo.05donepeso0;2699/84=32.13 sin incremento. No aceptación instalada ni cierre automático de hitos más amplios. Siguiente49/A-01.01.",
       "contextIsCurrentOverride": true,
       "contextEvidence": [
         "evidence/s1-20261102/vm11-d/RESULTADOS.md",
-        "evidence/s1-20261102/demo50-auth-diagnostic/RESULTADOS.md"
+        "evidence/s1-20261102/demo50-auth-diagnostic/RESULTADOS.md",
+        "docs/PLAN-F1201-CANDIDATA-COMPLETA.md",
+        "docs/PASO-044-CANDIDATA-COMPLETA-MFA.md",
+        "docs/CANDIDATA-MFA-F12-48-01.md",
+        "docs/F12-CANDIDATA-48-01.json",
+        "docs/DISTRIBUCION48-AUTHENTICATION-PERFIL.json",
+        "tools/tests/test_distribution48_authentication.py",
+        "evidence/s1-20261116/f12-01-candidata/CAMBIOS.diff",
+        "evidence/s1-20261116/f12-01-candidata/CONJUNTO.json",
+        "evidence/s1-20261116/f12-01-candidata/DELTA-RAIZ.diff",
+        "evidence/s1-20261116/f12-01-candidata/EJECUCIONES.json",
+        "evidence/s1-20261116/f12-01-candidata/INTEGRIDAD.json",
+        "evidence/s1-20261116/f12-01-candidata/LABORATORIO.json",
+        "evidence/s1-20261116/f12-01-candidata/PROVEEDORES.json",
+        "evidence/s1-20261116/f12-01-candidata/REPRODUCIR.md",
+        "evidence/s1-20261116/f12-01-candidata/RESULTADOS.md",
+        "evidence/s1-20261116/f12-01-candidata/REUTILIZACION.json",
+        "evidence/s1-20261116/f12-01-candidata/review/APPLICATION.json",
+        "evidence/s1-20261116/f12-01-candidata/review/DICTAMEN.md",
+        "evidence/s1-20261116/f12-01-candidata/review/INVENTARIO.json",
+        "evidence/s1-20261116/f12-01-candidata/review/METADATOS.json",
+        "evidence/s1-20261116/f12-01-candidata/review/REVISION.json",
+        "evidence/s1-20261116/f12-01-candidata/review/SHA256SUMS.txt",
+        "evidence/s1-20261116/f12-01-candidata/review/STAGING.json",
+        "evidence/s1-20261116/f12-01-candidata/SINCRONIZACION-RAIZ.json",
+        "docs/PLAN-F1202-MATRIZ-HTTP-MFA.md",
+        "docs/PASO-045-MATRIZ-HTTP-MFA.md",
+        "development/server/tests/RackClick.Quality.Tests/MfaHttpMatrixFixture.cs",
+        "development/server/tests/RackClick.Quality.Tests/MfaHttpMatrixTests.cs",
+        "evidence/s1-20261116/f12-02-http/COMPILACION.json",
+        "evidence/s1-20261116/f12-02-http/EJECUCIONES.json",
+        "evidence/s1-20261116/f12-02-http/INTEGRIDAD.json",
+        "evidence/s1-20261116/f12-02-http/INTENTOS.json",
+        "evidence/s1-20261116/f12-02-http/INVESTIGACION-Y-REUTILIZACION.md",
+        "evidence/s1-20261116/f12-02-http/MATRIZ.md",
+        "evidence/s1-20261116/f12-02-http/REPRODUCIR.md",
+        "evidence/s1-20261116/f12-02-http/RESULTADOS.md",
+        "evidence/s1-20261116/f12-02-http/review/ARCHIVOS-Y-SIMBOLOS.md",
+        "evidence/s1-20261116/f12-02-http/review/BUILD-INDEPENDIENTE.json",
+        "evidence/s1-20261116/f12-02-http/review/CHECKS-REVISION.json",
+        "evidence/s1-20261116/f12-02-http/review/DICTAMEN.md",
+        "evidence/s1-20261116/f12-02-http/review/IDENTIDADES-INDEPENDIENTES.json",
+        "evidence/s1-20261116/f12-02-http/review/IndependentMfaHttpTests.cs",
+        "evidence/s1-20261116/f12-02-http/review/RESULTADOS-INDEPENDIENTES.json",
+        "evidence/s1-20261116/f12-02-http/review/SHA256SUMS",
+        "docs/PLAN-F1203-HTTPS-PROVEEDOR-REAL.md",
+        "docs/PASO-046-HTTPS-PROVEEDOR-REAL.md",
+        "evidence/s1-20261116/f12-03-https/EJECUCION-NATIVA.json",
+        "evidence/s1-20261116/f12-03-https/INTEGRIDAD.json",
+        "evidence/s1-20261116/f12-03-https/INVESTIGACION.md",
+        "evidence/s1-20261116/f12-03-https/MATRIZ.md",
+        "evidence/s1-20261116/f12-03-https/preparacion-inicial/RESULTADOS.md",
+        "evidence/s1-20261116/f12-03-https/PREPARACION.json",
+        "evidence/s1-20261116/f12-03-https/PRESERVACION.json",
+        "evidence/s1-20261116/f12-03-https/RECONCILIACION-RAICES.json",
+        "evidence/s1-20261116/f12-03-https/RECORRIDOS.json",
+        "evidence/s1-20261116/f12-03-https/RESULTADOS.md",
+        "evidence/s1-20261116/f12-03-https/REUTILIZACION.json",
+        "evidence/s1-20261116/f12-03-https/review/check_evidence.py",
+        "evidence/s1-20261116/f12-03-https/review/CONTROLES.json",
+        "evidence/s1-20261116/f12-03-https/review/DICTAMEN.md",
+        "evidence/s1-20261116/f12-03-https/review/SHA256SUMS",
+        "docs/PLAN-F1204-REVISION-SEGURIDAD.md",
+        "docs/PASO-047-REVISION-SEGURIDAD.md",
+        "evidence/s1-20261117/f12-04-rutas/BROWSER-RESULTADO.json",
+        "evidence/s1-20261117/f12-04-rutas/BUSQUEDAS.json",
+        "evidence/s1-20261117/f12-04-rutas/CANDIDATA.json",
+        "evidence/s1-20261117/f12-04-rutas/INTEGRIDAD-PREVIA.json",
+        "evidence/s1-20261117/f12-04-rutas/INVESTIGACION.md",
+        "evidence/s1-20261117/f12-04-rutas/MATRIZ.md",
+        "evidence/s1-20261117/f12-04-rutas/NAVEGADOR-COMPROBACIONES.json",
+        "evidence/s1-20261117/f12-04-rutas/NODE-RESULTADO.json",
+        "evidence/s1-20261117/f12-04-rutas/PYTHON-RESULTADO.json",
+        "evidence/s1-20261117/f12-04-rutas/QUALITY-RESULTADO.json",
+        "evidence/s1-20261117/f12-04-rutas/REPRODUCIR-run_checks.py",
+        "evidence/s1-20261117/f12-04-rutas/REPRODUCIR-runtime_profile.py",
+        "evidence/s1-20261117/f12-04-rutas/REPRODUCIR-static_review.py",
+        "evidence/s1-20261117/f12-04-rutas/RESULTADOS.md",
+        "evidence/s1-20261117/f12-04-rutas/review/DICTAMEN.md",
+        "evidence/s1-20261117/f12-04-rutas/review/SHA256SUMS",
+        "evidence/s1-20261117/f12-04-rutas/review/VERIFICACION.json",
+        "evidence/s1-20261117/f12-04-rutas/RUNTIME-PRIVILEGIOS.json",
+        "evidence/s1-20261117/f12-04-rutas/RUNTIME-RESULTADO.json",
+        "evidence/s1-20261117/f12-04-rutas/SQL-INVENTARIO.json",
+        "docs/PLAN-F1205-GUIONES-Y-REVISION.md",
+        "docs/GUION-QA-MFA-F12-48-01.md",
+        "docs/F12-DISPOSICION-QA-48-01.json",
+        "docs/PASO-048-GUIONES-Y-REVISION-MFA.md",
+        "evidence/s1-20261117/f12-05-guiones/CONTRASTE.json",
+        "evidence/s1-20261117/f12-05-guiones/INVESTIGACION-Y-ALCANCE.md",
+        "evidence/s1-20261117/f12-05-guiones/REFERENCIAS.json",
+        "evidence/s1-20261117/f12-05-guiones/RESULTADOS.md",
+        "evidence/s1-20261117/f12-05-guiones/review/DICTAMEN.md",
+        "evidence/s1-20261117/f12-05-guiones/review/SHA256SUMS",
+        "evidence/s1-20261117/f12-05-guiones/review/VERIFICACION.json"
       ],
       "closureCriterion": "Evidencia identifica bytes/esquema/proveedor/entorno y demuestra flujos positivos/negativos MFA completos más controles afectados; ninguna omisión pasa por éxito, sin anunciar QA/producción por pruebas del almacén.",
       "ledgerClosureCriterion": "Evidencia identifica bytes/esquema/proveedor/entorno y demuestra flujos positivos/negativos MFA completos más controles afectados; ninguna omisión pasa por éxito, sin anunciar QA/producción por pruebas del almacén.",
@@ -1986,55 +4105,157 @@
       ],
       "weightPoints": "0",
       "closedPoints": "0",
-      "completedCheckpoints": 0,
+      "completedCheckpoints": 5,
       "totalCheckpoints": 5,
       "checkpoints": [
         {
           "id": "F-12.01",
           "text": "Fijar conjunto aplicación/SQL/frontend/dependencias/operadores y un proveedor de laboratorio controlado explícitamente separado de custodia productiva D2; no bloquear pruebas sintéticas por decisión de custodia aún abierta.",
-          "status": "in_progress",
+          "status": "done",
           "evidence": [
-            "docs/REVISION-MFA-L1-RONDA2-CODEX-25-10-2026.md",
-            "evidence/s1-20261025/mfa-l1-ronda2-codex/CIERRE.md",
-            "evidence/s1-20261025/mfa-l1-ronda2-codex/REVISION-SEGURIDAD.md",
-            "evidence/s1-20261025/mfa-l1-ronda2-codex/RESULTADO-REGRESION-ORIGINAL.json",
-            "evidence/s1-20261025/mfa-l1-ronda2-codex/RESULTADO-RUNTIME-Y-CLI.json"
+            "docs/PLAN-F1201-CANDIDATA-COMPLETA.md",
+            "docs/PASO-044-CANDIDATA-COMPLETA-MFA.md",
+            "docs/CANDIDATA-MFA-F12-48-01.md",
+            "docs/F12-CANDIDATA-48-01.json",
+            "docs/DISTRIBUCION48-AUTHENTICATION-PERFIL.json",
+            "tools/tests/test_distribution48_authentication.py",
+            "evidence/s1-20261116/f12-01-candidata/CAMBIOS.diff",
+            "evidence/s1-20261116/f12-01-candidata/CONJUNTO.json",
+            "evidence/s1-20261116/f12-01-candidata/DELTA-RAIZ.diff",
+            "evidence/s1-20261116/f12-01-candidata/EJECUCIONES.json",
+            "evidence/s1-20261116/f12-01-candidata/INTEGRIDAD.json",
+            "evidence/s1-20261116/f12-01-candidata/LABORATORIO.json",
+            "evidence/s1-20261116/f12-01-candidata/PROVEEDORES.json",
+            "evidence/s1-20261116/f12-01-candidata/REPRODUCIR.md",
+            "evidence/s1-20261116/f12-01-candidata/RESULTADOS.md",
+            "evidence/s1-20261116/f12-01-candidata/REUTILIZACION.json",
+            "evidence/s1-20261116/f12-01-candidata/review/APPLICATION.json",
+            "evidence/s1-20261116/f12-01-candidata/review/DICTAMEN.md",
+            "evidence/s1-20261116/f12-01-candidata/review/INVENTARIO.json",
+            "evidence/s1-20261116/f12-01-candidata/review/METADATOS.json",
+            "evidence/s1-20261116/f12-01-candidata/review/REVISION.json",
+            "evidence/s1-20261116/f12-01-candidata/review/SHA256SUMS.txt",
+            "evidence/s1-20261116/f12-01-candidata/review/STAGING.json",
+            "evidence/s1-20261116/f12-01-candidata/SINCRONIZACION-RAIZ.json"
           ],
-          "weight_points": "0"
+          "weight_points": "0",
+          "review_evidence": [
+            "evidence/s1-20261116/f12-01-candidata/review/DICTAMEN.md"
+          ]
         },
         {
           "id": "F-12.02",
           "text": "Comprobar por HTTP desafío202 sin sesión, finalidad/rutas exactas, CSRF/Origin/rate/cookies, intentos/replay/concurrencia/caducidad tras última espera y reset/política/restore.",
-          "status": "in_progress",
+          "status": "done",
           "evidence": [
-            "docs/REVISION-MFA-L1-RONDA2-CODEX-25-10-2026.md",
-            "evidence/s1-20261025/mfa-l1-ronda2-codex/CIERRE.md",
-            "evidence/s1-20261025/mfa-l1-ronda2-codex/REVISION-SEGURIDAD.md",
-            "evidence/s1-20261025/mfa-l1-ronda2-codex/RESULTADO-REGRESION-ORIGINAL.json",
-            "evidence/s1-20261025/mfa-l1-ronda2-codex/RESULTADO-RUNTIME-Y-CLI.json"
+            "docs/PLAN-F1202-MATRIZ-HTTP-MFA.md",
+            "docs/PASO-045-MATRIZ-HTTP-MFA.md",
+            "development/server/tests/RackClick.Quality.Tests/MfaHttpMatrixFixture.cs",
+            "development/server/tests/RackClick.Quality.Tests/MfaHttpMatrixTests.cs",
+            "evidence/s1-20261116/f12-02-http/COMPILACION.json",
+            "evidence/s1-20261116/f12-02-http/EJECUCIONES.json",
+            "evidence/s1-20261116/f12-02-http/INTEGRIDAD.json",
+            "evidence/s1-20261116/f12-02-http/INTENTOS.json",
+            "evidence/s1-20261116/f12-02-http/INVESTIGACION-Y-REUTILIZACION.md",
+            "evidence/s1-20261116/f12-02-http/MATRIZ.md",
+            "evidence/s1-20261116/f12-02-http/REPRODUCIR.md",
+            "evidence/s1-20261116/f12-02-http/RESULTADOS.md",
+            "evidence/s1-20261116/f12-02-http/review/ARCHIVOS-Y-SIMBOLOS.md",
+            "evidence/s1-20261116/f12-02-http/review/BUILD-INDEPENDIENTE.json",
+            "evidence/s1-20261116/f12-02-http/review/CHECKS-REVISION.json",
+            "evidence/s1-20261116/f12-02-http/review/DICTAMEN.md",
+            "evidence/s1-20261116/f12-02-http/review/IDENTIDADES-INDEPENDIENTES.json",
+            "evidence/s1-20261116/f12-02-http/review/IndependentMfaHttpTests.cs",
+            "evidence/s1-20261116/f12-02-http/review/RESULTADOS-INDEPENDIENTES.json",
+            "evidence/s1-20261116/f12-02-http/review/SHA256SUMS"
           ],
-          "weight_points": "0"
+          "weight_points": "0",
+          "review_evidence": [
+            "evidence/s1-20261116/f12-02-http/review/DICTAMEN.md"
+          ]
         },
         {
           "id": "F-12.03",
           "text": "Con proveedor real final comprobar HTTPS/Secure en navegador y regresión afectada después de MFA, sin trasladar pruebas por similitud de DLL.",
-          "status": "pending",
-          "evidence": [],
-          "weight_points": "0"
+          "status": "done",
+          "evidence": [
+            "docs/PLAN-F1203-HTTPS-PROVEEDOR-REAL.md",
+            "docs/PASO-046-HTTPS-PROVEEDOR-REAL.md",
+            "evidence/s1-20261116/f12-03-https/EJECUCION-NATIVA.json",
+            "evidence/s1-20261116/f12-03-https/INTEGRIDAD.json",
+            "evidence/s1-20261116/f12-03-https/INVESTIGACION.md",
+            "evidence/s1-20261116/f12-03-https/MATRIZ.md",
+            "evidence/s1-20261116/f12-03-https/preparacion-inicial/RESULTADOS.md",
+            "evidence/s1-20261116/f12-03-https/PREPARACION.json",
+            "evidence/s1-20261116/f12-03-https/PRESERVACION.json",
+            "evidence/s1-20261116/f12-03-https/RECONCILIACION-RAICES.json",
+            "evidence/s1-20261116/f12-03-https/RECORRIDOS.json",
+            "evidence/s1-20261116/f12-03-https/RESULTADOS.md",
+            "evidence/s1-20261116/f12-03-https/REUTILIZACION.json",
+            "evidence/s1-20261116/f12-03-https/review/check_evidence.py",
+            "evidence/s1-20261116/f12-03-https/review/CONTROLES.json",
+            "evidence/s1-20261116/f12-03-https/review/DICTAMEN.md",
+            "evidence/s1-20261116/f12-03-https/review/SHA256SUMS"
+          ],
+          "weight_points": "0",
+          "review_evidence": [
+            "evidence/s1-20261116/f12-03-https/review/DICTAMEN.md"
+          ]
         },
         {
           "id": "F-12.04",
           "text": "Revisión final acotada por rutas: SQL externo parametrizado/identificadores cerrados, datos hostiles literales DOM/SVG/reportes, autorización lectura/escritura, secretos y roles runtime DML sin DDL. SAST complementa, no sustituye pruebas negativas.",
-          "status": "pending",
-          "evidence": [],
-          "weight_points": "0"
+          "status": "done",
+          "evidence": [
+            "docs/PLAN-F1204-REVISION-SEGURIDAD.md",
+            "docs/PASO-047-REVISION-SEGURIDAD.md",
+            "evidence/s1-20261117/f12-04-rutas/BROWSER-RESULTADO.json",
+            "evidence/s1-20261117/f12-04-rutas/BUSQUEDAS.json",
+            "evidence/s1-20261117/f12-04-rutas/CANDIDATA.json",
+            "evidence/s1-20261117/f12-04-rutas/INTEGRIDAD-PREVIA.json",
+            "evidence/s1-20261117/f12-04-rutas/INVESTIGACION.md",
+            "evidence/s1-20261117/f12-04-rutas/MATRIZ.md",
+            "evidence/s1-20261117/f12-04-rutas/NAVEGADOR-COMPROBACIONES.json",
+            "evidence/s1-20261117/f12-04-rutas/NODE-RESULTADO.json",
+            "evidence/s1-20261117/f12-04-rutas/PYTHON-RESULTADO.json",
+            "evidence/s1-20261117/f12-04-rutas/QUALITY-RESULTADO.json",
+            "evidence/s1-20261117/f12-04-rutas/REPRODUCIR-run_checks.py",
+            "evidence/s1-20261117/f12-04-rutas/REPRODUCIR-runtime_profile.py",
+            "evidence/s1-20261117/f12-04-rutas/REPRODUCIR-static_review.py",
+            "evidence/s1-20261117/f12-04-rutas/RESULTADOS.md",
+            "evidence/s1-20261117/f12-04-rutas/review/DICTAMEN.md",
+            "evidence/s1-20261117/f12-04-rutas/review/SHA256SUMS",
+            "evidence/s1-20261117/f12-04-rutas/review/VERIFICACION.json",
+            "evidence/s1-20261117/f12-04-rutas/RUNTIME-PRIVILEGIOS.json",
+            "evidence/s1-20261117/f12-04-rutas/RUNTIME-RESULTADO.json",
+            "evidence/s1-20261117/f12-04-rutas/SQL-INVENTARIO.json"
+          ],
+          "weight_points": "0",
+          "review_evidence": [
+            "evidence/s1-20261117/f12-04-rutas/review/DICTAMEN.md"
+          ]
         },
         {
           "id": "F-12.05",
           "text": "Actualizar guiones/evidencias de candidata y obtener revisión independiente antes de habilitar MFA en QA.",
-          "status": "pending",
-          "evidence": [],
-          "weight_points": "0"
+          "status": "done",
+          "evidence": [
+            "docs/PLAN-F1205-GUIONES-Y-REVISION.md",
+            "docs/GUION-QA-MFA-F12-48-01.md",
+            "docs/F12-DISPOSICION-QA-48-01.json",
+            "docs/PASO-048-GUIONES-Y-REVISION-MFA.md",
+            "evidence/s1-20261117/f12-05-guiones/CONTRASTE.json",
+            "evidence/s1-20261117/f12-05-guiones/INVESTIGACION-Y-ALCANCE.md",
+            "evidence/s1-20261117/f12-05-guiones/REFERENCIAS.json",
+            "evidence/s1-20261117/f12-05-guiones/RESULTADOS.md",
+            "evidence/s1-20261117/f12-05-guiones/review/DICTAMEN.md",
+            "evidence/s1-20261117/f12-05-guiones/review/SHA256SUMS",
+            "evidence/s1-20261117/f12-05-guiones/review/VERIFICACION.json"
+          ],
+          "weight_points": "0",
+          "review_evidence": [
+            "evidence/s1-20261117/f12-05-guiones/review/DICTAMEN.md"
+          ]
         }
       ],
       "ledgerAlignmentRequired": [],
@@ -2324,34 +4545,64 @@
       "title": "Ofrecer e integrar Deshacer de crecimiento/reducción pura de grupos",
       "ledgerTitle": "Ofrecer e integrar Deshacer de crecimiento/reducción pura de grupos",
       "classification": "resultado_base",
-      "state": "parcial_acreditado",
-      "currentContext": "I-01.01/02/03/04 completos técnicamente en laboratorio. Consulta, reintento y cancelación originales; invalidación por revisión, permiso, cuenta y cliente con vías de diálogo/edición rápida protegidas. Ensayo READ sin EDIT con Edge/PostgreSQL 17.11 PASS 21,83 s y revisión distinta de la matriz acumulada. I-01.05/06/07 pendientes: candidata coordinada, QA disponible y cierre del resultado completo.",
-      "contextIsCurrentOverride": false,
+      "state": "cerrado_acreditado",
+      "currentContext": "I-01.01–.07 completos técnicamente con revisión distinta del cierre conjunto. Ambas inversas puras GUI/API con UUID/filas/atributos/fechas/extremos exactos, conflictos/revocación/replay/rollback sin pérdida; candidata F12-48-01 DLL768/frontendf46d/SQL48 y26operadores fijados. Evidencia49 y50 reutilizada por identidad, no nueva ejecución:20API/54Node/Edge4bloques+revisor2PG,53Python/Edgeguía8bloques+revisor4controles. Guiones condicionales a selección real, notas/180casos conservados.51contrasta162evidencias/644fuentesraíz/656worktree y2021payloads, sin código/build/PG/Node/Edge/VM nuevo. SóloI01.07done+5/14;2789/84=33.20,74checkpoints/12resultados técnicos; hitos técnicosI01 conciliados. aceptacion_objetivo permanecepending, no Pass deWascar, disponibilidad instalada ni adopción. Observaciones46exit1/raícesfalse y47scanner297clasificadas conservadas. D/selecciones/notas intactas. Seguir52/I02.01 para semántica deRehacer, sin implementarla por este cierre.",
+      "contextIsCurrentOverride": true,
       "contextEvidence": [
-        "docs/C2-EVIDENCIA-GRUPOS-25-10-2026.md",
-        "docs/C2-INVERSA-CRECIMIENTO-25-10-2026.md",
-        "docs/C2-INVERSA-REDUCCION-25-10-2026.md",
-        "evidence/s1-20261025/c2-inversa-reduccion-codex/CIERRE.md",
-        "development/frontend/src/InventoryPanel.jsx",
-        "docs/C2-GUI-GRUPOS-25-10-2026.md",
-        "evidence/s1-20261025/c2-gui-grupos-codex/CIERRE.md",
-        "evidence/s1-20261025/c2-gui-grupos-codex/REVISION.md",
-        "docs/C2-CONSULTA-PENDIENTE-25-10-2026.md",
-        "evidence/s1-20261025/c2-query-codex/CIERRE.md",
-        "evidence/s1-20261025/c2-query-codex/REVISION.md",
-        "docs/C2-CONTEXTO-OPERACION-25-10-2026.md",
-        "evidence/s1-20261025/c2-context-codex/CIERRE.md",
-        "evidence/s1-20261025/c2-context-codex/REVISION.md",
-        "docs/C2-REVISION-PERMISOS-25-10-2026.md",
-        "evidence/s1-20261025/c2-eligibility-codex/CIERRE.md",
-        "evidence/s1-20261025/c2-eligibility-codex/REVISION.md",
-        "docs/C2-EDICIONES-RAPIDAS-25-10-2026.md",
-        "evidence/s1-20261025/c2-instant-codex/CIERRE.md",
-        "evidence/s1-20261025/c2-instant-codex/REVISION.md",
-        "docs/C2-MATRIZ-RECUPERACION-25-10-2026.md",
-        "evidence/s1-20261025/c2-permission-codex/CIERRE.md",
-        "evidence/s1-20261025/c2-permission-codex/EDGE-PG.json",
-        "evidence/s1-20261025/c2-permission-codex/REVISION-I0103.md"
+        "docs/PLAN-I0105-CANDIDATA-DESHACER-GRUPOS.md",
+        "docs/PASO-049-CANDIDATA-DESHACER-GRUPOS.md",
+        "evidence/s1-20261117/i01-05-candidata/API-RESULTADO.json",
+        "evidence/s1-20261117/i01-05-candidata/CANDIDATA.json",
+        "evidence/s1-20261117/i01-05-candidata/COORDINACION.json",
+        "evidence/s1-20261117/i01-05-candidata/FUENTES.json",
+        "evidence/s1-20261117/i01-05-candidata/GUI-RESULTADO.json",
+        "evidence/s1-20261117/i01-05-candidata/INTEGRIDAD.json",
+        "evidence/s1-20261117/i01-05-candidata/INVESTIGACION.md",
+        "evidence/s1-20261117/i01-05-candidata/MATRIZ.md",
+        "evidence/s1-20261117/i01-05-candidata/NODE-RESULTADO.json",
+        "evidence/s1-20261117/i01-05-candidata/RESULTADOS.md",
+        "evidence/s1-20261117/i01-05-candidata/review/DICTAMEN.md",
+        "evidence/s1-20261117/i01-05-candidata/review/SHA256SUMS",
+        "evidence/s1-20261117/i01-05-candidata/review/VERIFICACION.json",
+        "docs/PLAN-I0106-GUIONES-CANDIDATA.md",
+        "docs/GUION-QA-I01-GRUPOS-CANDIDATA.md",
+        "docs/PASO-050-GUIONES-CANDIDATA.md",
+        "evidence/s1-20261117/i01-06-guiones/CAMBIOS.diff",
+        "evidence/s1-20261117/i01-06-guiones/CANDIDATA-GUIA.json",
+        "evidence/s1-20261117/i01-06-guiones/CONSERVACION.json",
+        "evidence/s1-20261117/i01-06-guiones/CORRECCION-MANIFIESTO.md",
+        "evidence/s1-20261117/i01-06-guiones/EDGE-GUIA.json",
+        "evidence/s1-20261117/i01-06-guiones/focos/browser-qa-group-guide.mjs",
+        "evidence/s1-20261117/i01-06-guiones/FUENTES.json",
+        "evidence/s1-20261117/i01-06-guiones/INVESTIGACION.md",
+        "evidence/s1-20261117/i01-06-guiones/MUTACIONES.json",
+        "evidence/s1-20261117/i01-06-guiones/PRUEBAS.json",
+        "evidence/s1-20261117/i01-06-guiones/RESULTADOS.md",
+        "evidence/s1-20261117/i01-06-guiones/review/CONSULTADOS.json",
+        "evidence/s1-20261117/i01-06-guiones/review/CONTROLES-ANTES.json",
+        "evidence/s1-20261117/i01-06-guiones/review/CONTROLES-ANTES.log",
+        "evidence/s1-20261117/i01-06-guiones/review/CONTROLES-FINAL.json",
+        "evidence/s1-20261117/i01-06-guiones/review/CONTROLES-FINAL.log",
+        "evidence/s1-20261117/i01-06-guiones/review/DICTAMEN.md",
+        "evidence/s1-20261117/i01-06-guiones/review/GENERADOS.json",
+        "evidence/s1-20261117/i01-06-guiones/review/PYTHON-SUITE-FINAL.log",
+        "evidence/s1-20261117/i01-06-guiones/review/SHA256SUMS.txt",
+        "evidence/s1-20261117/i01-06-guiones/review/test_independent_i0106.py",
+        "evidence/s1-20261117/i01-06-guiones/review/VERIFICACION.json",
+        "docs/PLAN-I0107-CIERRE-DESHACER-GRUPOS.md",
+        "docs/PASO-051-CIERRE-DESHACER-GRUPOS.md",
+        "evidence/s1-20261117/i01-07-cierre/ALCANCE-REVISION.json",
+        "evidence/s1-20261117/i01-07-cierre/EJECUCIONES-REUTILIZADAS.json",
+        "evidence/s1-20261117/i01-07-cierre/INTEGRIDAD.json",
+        "evidence/s1-20261117/i01-07-cierre/INVESTIGACION.md",
+        "evidence/s1-20261117/i01-07-cierre/MATRIZ.md",
+        "evidence/s1-20261117/i01-07-cierre/RESULTADOS.md",
+        "evidence/s1-20261117/i01-07-cierre/review/DICTAMEN.md",
+        "evidence/s1-20261117/i01-07-cierre/review/HASHES-CONSULTADOS.json",
+        "evidence/s1-20261117/i01-07-cierre/review/SHA256SUMS",
+        "evidence/s1-20261117/i01-07-cierre/review/VERIFICACION-INICIAL.json",
+        "evidence/s1-20261117/i01-07-cierre/review/VERIFICACION.json",
+        "evidence/s1-20261117/i01-07-cierre/TRAZABILIDAD.json"
       ],
       "closureCriterion": "Ambas inversas puras funcionan en GUI con UUID/atributos/fechas/extremos exactos; conflictos/revocación/replay/rollback sin pérdida ni éxito falso; build/hash, prueba, revisión distinta y QA registrados.",
       "ledgerClosureCriterion": "Ambas inversas puras funcionan en GUI con UUID/atributos/fechas/extremos exactos; conflictos/revocación/replay/rollback sin pérdida ni éxito falso; build/hash, prueba, revisión distinta y QA registrados.",
@@ -2359,8 +4610,8 @@
         "Candidata14/MFA estable coordinada"
       ],
       "weightPoints": "5/2",
-      "closedPoints": "10/7",
-      "completedCheckpoints": 4,
+      "closedPoints": "5/2",
+      "completedCheckpoints": 7,
       "totalCheckpoints": 7,
       "checkpoints": [
         {
@@ -2438,25 +4689,90 @@
         {
           "id": "I-01.05",
           "text": "Congelar candidata coordinada con MFA/instalación y probar API+GUI sobre sus bytes; revisión distinta.",
-          "status": "pending",
-          "evidence": [],
-          "weight_points": "5/14"
+          "status": "done",
+          "evidence": [
+            "docs/PLAN-I0105-CANDIDATA-DESHACER-GRUPOS.md",
+            "docs/PASO-049-CANDIDATA-DESHACER-GRUPOS.md",
+            "evidence/s1-20261117/i01-05-candidata/API-RESULTADO.json",
+            "evidence/s1-20261117/i01-05-candidata/CANDIDATA.json",
+            "evidence/s1-20261117/i01-05-candidata/COORDINACION.json",
+            "evidence/s1-20261117/i01-05-candidata/FUENTES.json",
+            "evidence/s1-20261117/i01-05-candidata/GUI-RESULTADO.json",
+            "evidence/s1-20261117/i01-05-candidata/INTEGRIDAD.json",
+            "evidence/s1-20261117/i01-05-candidata/INVESTIGACION.md",
+            "evidence/s1-20261117/i01-05-candidata/MATRIZ.md",
+            "evidence/s1-20261117/i01-05-candidata/NODE-RESULTADO.json",
+            "evidence/s1-20261117/i01-05-candidata/RESULTADOS.md",
+            "evidence/s1-20261117/i01-05-candidata/review/DICTAMEN.md",
+            "evidence/s1-20261117/i01-05-candidata/review/SHA256SUMS",
+            "evidence/s1-20261117/i01-05-candidata/review/VERIFICACION.json"
+          ],
+          "weight_points": "5/14",
+          "review_evidence": [
+            "evidence/s1-20261117/i01-05-candidata/review/DICTAMEN.md"
+          ]
         },
         {
           "id": "I-01.06",
           "text": "Añadir guiones por botón/campo, habilitados sólo en candidata seleccionada real; conservar resultados.",
-          "status": "pending",
-          "evidence": [],
-          "weight_points": "5/14"
+          "status": "done",
+          "evidence": [
+            "docs/PLAN-I0106-GUIONES-CANDIDATA.md",
+            "docs/GUION-QA-I01-GRUPOS-CANDIDATA.md",
+            "docs/PASO-050-GUIONES-CANDIDATA.md",
+            "evidence/s1-20261117/i01-06-guiones/CAMBIOS.diff",
+            "evidence/s1-20261117/i01-06-guiones/CANDIDATA-GUIA.json",
+            "evidence/s1-20261117/i01-06-guiones/CONSERVACION.json",
+            "evidence/s1-20261117/i01-06-guiones/CORRECCION-MANIFIESTO.md",
+            "evidence/s1-20261117/i01-06-guiones/EDGE-GUIA.json",
+            "evidence/s1-20261117/i01-06-guiones/focos/browser-qa-group-guide.mjs",
+            "evidence/s1-20261117/i01-06-guiones/FUENTES.json",
+            "evidence/s1-20261117/i01-06-guiones/INVESTIGACION.md",
+            "evidence/s1-20261117/i01-06-guiones/MUTACIONES.json",
+            "evidence/s1-20261117/i01-06-guiones/PRUEBAS.json",
+            "evidence/s1-20261117/i01-06-guiones/RESULTADOS.md",
+            "evidence/s1-20261117/i01-06-guiones/review/CONSULTADOS.json",
+            "evidence/s1-20261117/i01-06-guiones/review/CONTROLES-ANTES.json",
+            "evidence/s1-20261117/i01-06-guiones/review/CONTROLES-ANTES.log",
+            "evidence/s1-20261117/i01-06-guiones/review/CONTROLES-FINAL.json",
+            "evidence/s1-20261117/i01-06-guiones/review/CONTROLES-FINAL.log",
+            "evidence/s1-20261117/i01-06-guiones/review/DICTAMEN.md",
+            "evidence/s1-20261117/i01-06-guiones/review/GENERADOS.json",
+            "evidence/s1-20261117/i01-06-guiones/review/PYTHON-SUITE-FINAL.log",
+            "evidence/s1-20261117/i01-06-guiones/review/SHA256SUMS.txt",
+            "evidence/s1-20261117/i01-06-guiones/review/test_independent_i0106.py",
+            "evidence/s1-20261117/i01-06-guiones/review/VERIFICACION.json"
+          ],
+          "weight_points": "5/14",
+          "review_evidence": [
+            "evidence/s1-20261117/i01-06-guiones/review/DICTAMEN.md"
+          ]
         },
         {
           "id": "I-01.07",
           "text": "Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "docs/PLAN-I0107-CIERRE-DESHACER-GRUPOS.md",
+            "docs/PASO-051-CIERRE-DESHACER-GRUPOS.md",
+            "evidence/s1-20261117/i01-07-cierre/ALCANCE-REVISION.json",
+            "evidence/s1-20261117/i01-07-cierre/EJECUCIONES-REUTILIZADAS.json",
+            "evidence/s1-20261117/i01-07-cierre/INTEGRIDAD.json",
+            "evidence/s1-20261117/i01-07-cierre/INVESTIGACION.md",
+            "evidence/s1-20261117/i01-07-cierre/MATRIZ.md",
+            "evidence/s1-20261117/i01-07-cierre/RESULTADOS.md",
+            "evidence/s1-20261117/i01-07-cierre/review/DICTAMEN.md",
+            "evidence/s1-20261117/i01-07-cierre/review/HASHES-CONSULTADOS.json",
+            "evidence/s1-20261117/i01-07-cierre/review/SHA256SUMS",
+            "evidence/s1-20261117/i01-07-cierre/review/VERIFICACION-INICIAL.json",
+            "evidence/s1-20261117/i01-07-cierre/review/VERIFICACION.json",
+            "evidence/s1-20261117/i01-07-cierre/TRAZABILIDAD.json"
+          ],
           "weight_points": "5/14",
           "closure_review_required": true,
-          "review_evidence": []
+          "review_evidence": [
+            "evidence/s1-20261117/i01-07-cierre/review/DICTAMEN.md"
+          ]
         }
       ],
       "ledgerAlignmentRequired": [],
@@ -2469,14 +4785,12 @@
       "title": "Cerrar alcance restante de compensación colaborativa y Rehacer",
       "ledgerTitle": "Cerrar alcance restante de compensación colaborativa y Rehacer",
       "classification": "resultado_base",
-      "state": "pendiente_de_cierre_acreditado",
-      "currentContext": "implementacion: Existen atributos seis campos/aliasRJ45 y API puras de grupos. No undo general/redo; mixtos/reordenamientos, roles/properties, mover/borrar/conexiones carecen de inversa general.; integracion: Atributos integrados históricamente; puras fuera de14.; prueba: Rechazos seguros y pruebas acotadas no cumplen inversas faltantes.; revision: Sin revisión de catálogo completo de compensaciones.; qa: QA36/59 atributos; no aceptación del contrato general.",
-      "contextIsCurrentOverride": false,
+      "state": "parcial_acreditado",
+      "currentContext": "55 integrado y revisado: catálogo33/8 sin recorte, evidencia/autoridad/consentimiento/inversas/Redo/API/migración49. Regresión R966/966, ROOT155/155, migración26/26 y frontera ROOT49 7/7; roundtrips reales y revisiones distintas. D/VM/QA/paquetes48 conservados.56 sigue en progreso,57 pendiente; sin nueva candidata49 Windows/adopción. Sólo55 obtiene5/12: cierre restante2929/84=34.87;78done201pending1in_progress.",
+      "contextIsCurrentOverride": true,
       "contextEvidence": [
-        "docs/CONTRATO-SERVIDOR-v0.1.md",
-        "docs/C2-CONCILIACION-INVENTARIO.md",
-        "docs/API-COMPENSACION-POE-S1.md",
-        "docs/C2-INVERSA-REDUCCION-25-10-2026.md"
+        "docs/PASO-055-IMPLEMENTACION-REHACER.md",
+        "evidence/s1-20261118/i02-04-cierre/RESULTADOS.md"
       ],
       "closureCriterion": "Tabla completa soportado/no soportado y motivo; toda inversa prometida tiene prueba de cambios ajenos y QA; un rechazo422 nunca se cuenta como undo cumplido.",
       "ledgerClosureCriterion": "Tabla completa soportado/no soportado y motivo; toda inversa prometida tiene prueba de cambios ajenos y QA; un rechazo422 nunca se cuenta como undo cumplido.",
@@ -2485,44 +4799,177 @@
         "Decisión expresa si se propone limitar Undo/Redo"
       ],
       "weightPoints": "5/2",
-      "closedPoints": "0",
-      "completedCheckpoints": 0,
+      "closedPoints": "5/3",
+      "completedCheckpoints": 4,
       "totalCheckpoints": 6,
       "checkpoints": [
         {
           "id": "I-02.01",
           "text": "Fijar catálogo finito y semántica de Rehacer; no copiar historial offline30niveles ni suponer cualquier inversa de cualquier comando.",
-          "status": "pending",
-          "evidence": [],
-          "weight_points": "5/12"
+          "status": "done",
+          "evidence": [
+            "docs/CATALOGO-COMPENSACIONES-I02.json",
+            "docs/CONTRATO-REHACER-COLABORATIVO-I02.md",
+            "docs/PLAN-I0201-CATALOGO-REHACER.md",
+            "docs/PASO-052-CATALOGO-Y-SEMANTICA-REHACER.md",
+            "evidence/s1-20261117/i02-01-catalogo/ALCANCE-REVISION.json",
+            "evidence/s1-20261117/i02-01-catalogo/CONTROL-CATALOGO.json",
+            "evidence/s1-20261117/i02-01-catalogo/FUENTES.json",
+            "evidence/s1-20261117/i02-01-catalogo/INVESTIGACION.md",
+            "evidence/s1-20261117/i02-01-catalogo/RESULTADOS.md",
+            "evidence/s1-20261117/i02-01-catalogo/review/C1.json",
+            "evidence/s1-20261117/i02-01-catalogo/review/C2.json",
+            "evidence/s1-20261117/i02-01-catalogo/review/C3.json",
+            "evidence/s1-20261117/i02-01-catalogo/review/C4.json",
+            "evidence/s1-20261117/i02-01-catalogo/review/C5.json",
+            "evidence/s1-20261117/i02-01-catalogo/review/C6.json",
+            "evidence/s1-20261117/i02-01-catalogo/review/CONTROLES.json",
+            "evidence/s1-20261117/i02-01-catalogo/review/DICTAMEN.md",
+            "evidence/s1-20261117/i02-01-catalogo/review/FUENTES-CONSULTADAS.json",
+            "evidence/s1-20261117/i02-01-catalogo/review/SHA256SUMS",
+            "evidence/s1-20261117/i02-01-catalogo/review/VERIFICACION.json"
+          ],
+          "weight_points": "5/12",
+          "review_evidence": [
+            "evidence/s1-20261117/i02-01-catalogo/review/DICTAMEN.md"
+          ]
         },
         {
           "id": "I-02.02",
           "text": "Definir evidencia/consentimiento nuevo para grupos mixtos/reordenados y extremos reservados hoy rechazados.",
-          "status": "pending",
-          "evidence": [],
-          "weight_points": "5/12"
+          "status": "done",
+          "evidence": [
+            "docs/CONTRATO-EVIDENCIA-Y-CONSENTIMIENTO-GRUPOS-I02.md",
+            "docs/PERFIL-EVIDENCIA-GRUPOS-V2-I02.json",
+            "docs/PLAN-I0202-EVIDENCIA-CONSENTIMIENTO.md",
+            "docs/PASO-053-EVIDENCIA-Y-CONSENTIMIENTO-GRUPOS.md",
+            "evidence/s1-20261117/i02-02-evidencia/ALCANCE-REVISION.json",
+            "evidence/s1-20261117/i02-02-evidencia/CONTROL-DEFINICION.json",
+            "evidence/s1-20261117/i02-02-evidencia/ESCENARIOS-DE-DISENO.json",
+            "evidence/s1-20261117/i02-02-evidencia/FUENTES.json",
+            "evidence/s1-20261117/i02-02-evidencia/INVESTIGACION.md",
+            "evidence/s1-20261117/i02-02-evidencia/RESULTADOS.md",
+            "evidence/s1-20261117/i02-02-evidencia/review/CONTROLES-RESULTADO.json",
+            "evidence/s1-20261117/i02-02-evidencia/review/controles_independientes.py",
+            "evidence/s1-20261117/i02-02-evidencia/review/DICTAMEN.md",
+            "evidence/s1-20261117/i02-02-evidencia/review/ESCENARIOS-REVISADOS.json",
+            "evidence/s1-20261117/i02-02-evidencia/review/PRIMER-PASE-CONTROLES.json",
+            "evidence/s1-20261117/i02-02-evidencia/review/sellar_revision.py",
+            "evidence/s1-20261117/i02-02-evidencia/review/SHA256SUMS",
+            "evidence/s1-20261117/i02-02-evidencia/review/VERIFICACION.json"
+          ],
+          "weight_points": "5/12",
+          "review_evidence": [
+            "evidence/s1-20261117/i02-02-evidencia/review/DICTAMEN.md"
+          ]
         },
         {
           "id": "I-02.03",
           "text": "Por cada inversa incluida: comparar after completo/estado actual, identidad, revisión, autorización y locks; no UPSERT ni desplazar cables actuales.",
-          "status": "pending",
-          "evidence": [],
-          "weight_points": "5/12"
+          "status": "done",
+          "evidence": [
+            "docs/CONTRATO-GUARDAS-INVERSAS-I02.md",
+            "docs/MATRIZ-GUARDAS-INVERSAS-I02.json",
+            "docs/PLAN-I0203-GUARDAS-INVERSAS.md",
+            "docs/PASO-054-GUARDAS-INVERSAS.md",
+            "evidence/s1-20261118/i02-03-guardas/ALCANCE-REVISION.json",
+            "evidence/s1-20261118/i02-03-guardas/CONTROL-PROTOCOLO.json",
+            "evidence/s1-20261118/i02-03-guardas/ESCENARIOS-PROTOCOLO.json",
+            "evidence/s1-20261118/i02-03-guardas/FUENTES.json",
+            "evidence/s1-20261118/i02-03-guardas/INVESTIGACION.md",
+            "evidence/s1-20261118/i02-03-guardas/RESULTADOS.md",
+            "evidence/s1-20261118/i02-03-guardas/review/CONTROLES-RESULTADO.json",
+            "evidence/s1-20261118/i02-03-guardas/review/controles_independientes.py",
+            "evidence/s1-20261118/i02-03-guardas/review/DICTAMEN.md",
+            "evidence/s1-20261118/i02-03-guardas/review/FUENTES-CONSULTADAS.json",
+            "evidence/s1-20261118/i02-03-guardas/review/PRIMER-PASE-CONTROLES.json",
+            "evidence/s1-20261118/i02-03-guardas/review/sellar_revision.py",
+            "evidence/s1-20261118/i02-03-guardas/review/SHA256SUMS",
+            "evidence/s1-20261118/i02-03-guardas/review/VERIFICACION.json",
+            "evidence/s1-20261118/i02-03-guardas/TRANSPORTE-CALCULADO.json"
+          ],
+          "weight_points": "5/12",
+          "review_evidence": [
+            "evidence/s1-20261118/i02-03-guardas/review/DICTAMEN.md"
+          ]
         },
         {
           "id": "I-02.04",
           "text": "Implementar alcance contractual pendiente. Un recorte requiere decisión expresa de Wascar.",
-          "status": "pending",
-          "evidence": [],
-          "weight_points": "5/12"
+          "status": "done",
+          "evidence": [
+            "development/server/src/RackClick.Server/InventoryCompensationEffects.cs",
+            "development/server/src/RackClick.Server/CompensationEvidenceTransport.cs",
+            "development/server/src/RackClick.Server/CompensationEvidenceStore.cs",
+            "development/server/tests/RackClick.Quality.Tests/InventoryCompensationEffectsTests.cs",
+            "development/server/tests/RackClick.Quality.Tests/CompensationEvidenceTransportTests.cs",
+            "development/server/tests/RackClick.Quality.Tests/CompensationEvidenceStoreTests.cs",
+            "development/server/database/components/compensation-evidence-v2.sql",
+            "docs/PLAN-I0204-IMPLEMENTACION.md",
+            "evidence/s1-20261118/i02-04-implementacion/ALCANCE-REVISION-BASES-01.json",
+            "evidence/s1-20261118/i02-04-implementacion/EJECUCIONES-BASES-01.json",
+            "evidence/s1-20261118/i02-04-implementacion/FUENTES-BASES-01.json",
+            "evidence/s1-20261118/i02-04-implementacion/INVESTIGACION.md",
+            "evidence/s1-20261118/i02-04-implementacion/RESULTADOS-BASES-01.md",
+            "evidence/s1-20261118/i02-04-implementacion/review/CONTROL-ESTATICO.json",
+            "evidence/s1-20261118/i02-04-implementacion/review/controles/review_faults.sql",
+            "evidence/s1-20261118/i02-04-implementacion/review/controles/ReviewProbe.cs",
+            "evidence/s1-20261118/i02-04-implementacion/review/controles/ReviewProbe.csproj",
+            "evidence/s1-20261118/i02-04-implementacion/review/controles/run_review.py",
+            "evidence/s1-20261118/i02-04-implementacion/review/DICTAMEN.md",
+            "evidence/s1-20261118/i02-04-implementacion/review/EJECUCIONES-PROPIAS.json",
+            "evidence/s1-20261118/i02-04-implementacion/review/FUENTES-CONSULTADAS.json",
+            "evidence/s1-20261118/i02-04-implementacion/review/SHA256SUMS",
+            "evidence/s1-20261118/i02-04-implementacion/review/VERIFICACION.json",
+            "development/server/src/RackClick.Server/CompensationGroupEvidenceRows.cs",
+            "development/server/src/RackClick.Server/CompensationGroupEvidenceDocument.cs",
+            "development/server/tests/RackClick.Quality.Tests/CompensationGroupEvidenceRowsTests.cs",
+            "development/server/tests/RackClick.Quality.Tests/CompensationGroupEvidenceRowsPostgresTests.cs",
+            "development/server/tests/RackClick.Quality.Tests/CompensationGroupEvidenceDocumentTests.cs",
+            "docs/PLAN-I0204-SEMANTICA-02.md",
+            "evidence/s1-20261118/i02-04-semantica/ALCANCE-REVISION.json",
+            "evidence/s1-20261118/i02-04-semantica/EJECUCIONES.json",
+            "evidence/s1-20261118/i02-04-semantica/FUENTES.json",
+            "evidence/s1-20261118/i02-04-semantica/INVESTIGACION.md",
+            "evidence/s1-20261118/i02-04-semantica/RESOLUCION-M01.md",
+            "evidence/s1-20261118/i02-04-semantica/RESULTADOS.md",
+            "evidence/s1-20261118/i02-04-semantica/review/DICTAMEN.md",
+            "evidence/s1-20261118/i02-04-semantica/review/SHA256SUMS",
+            "evidence/s1-20261118/i02-04-semantica/review/SONDA.json",
+            "evidence/s1-20261118/i02-04-semantica/review/VERIFICACION.json",
+            "docs/PASO-055-IMPLEMENTACION-REHACER.md",
+            "evidence/s1-20261118/i02-04-cierre/RESULTADOS.md",
+            "evidence/s1-20261118/i02-04-cierre/EJECUCIONES.json",
+            "evidence/s1-20261118/i02-04-cierre/COBERTURA-33-8.json",
+            "evidence/s1-20261118/i02-04-cierre/CONSERVACION.json"
+          ],
+          "weight_points": "5/12",
+          "review_evidence": [
+            "evidence/s1-20261118/i02-04-implementacion/review/DICTAMEN.md",
+            "evidence/s1-20261118/i02-04-semantica/review/DICTAMEN.md",
+            "evidence/s1-20261118/i02-04-cierre/review/DICTAMEN-FINAL.md"
+          ]
         },
         {
           "id": "I-02.05",
           "text": "Probar cambios ajenos, reutilización UUID, evidencia corrupta, concurrencia/replay/rollback; integrar GUI/manual y revisión distinta.",
-          "status": "pending",
-          "evidence": [],
-          "weight_points": "5/12"
+          "status": "in_progress",
+          "evidence": [
+            "development/server/tests/RackClick.Quality.Tests/CompensationEvidenceConcurrencyTests.cs",
+            "docs/PLAN-I0205-PRUEBAS.md",
+            "docs/I02-05-MANUAL-Y-COBERTURA.md",
+            "evidence/s1-20261118/i02-05-pruebas/COBERTURA.json",
+            "evidence/s1-20261118/i02-05-pruebas/EJECUCIONES.json",
+            "evidence/s1-20261118/i02-05-pruebas/FUENTES.json",
+            "evidence/s1-20261118/i02-05-pruebas/INVESTIGACION.md",
+            "evidence/s1-20261118/i02-05-pruebas/RESULTADOS.md",
+            "evidence/s1-20261118/i02-05-pruebas/review/DICTAMEN.md",
+            "evidence/s1-20261118/i02-05-pruebas/review/VERIFICACION.json"
+          ],
+          "weight_points": "5/12",
+          "review_evidence": [
+            "evidence/s1-20261118/i02-05-pruebas/review/DICTAMEN.md"
+          ]
         },
         {
           "id": "I-02.06",
@@ -12335,9 +14782,11 @@
       "references": [
         "E-07",
         "F-10",
-        "E-05"
+        "E-05",
+        "I-01",
+        "I-02"
       ],
-      "output": "Continuar paso33/F-09.05: revisar conjuntamente F-09.01–.04, límites y entrega operativa. Reutilizar378/378,40/40 y ensayo nativo completo en E sin repetir la pérdida ni tocar D. Conciliar mantenimiento Admin, segunda pérdida/retirada posterior, candidata/operadores/manual48 y aceptación; no acreditar seis hitos por inercia."
+      "output": "55 completado técnicamente en fuentes49 y laboratorio, sin recorte33/8. Continuar56 con GUI/manual EN/DE/ES, nuevas guardas/recorridos por familia y revisión;57 cierra I02. Reutilizar regresión966, ROOT155, fronteras7 y roundtrips reales sin repetir por inercia. D/VM/QA y paquetes48 intactos. Cierre restante34,87/100, no porcentaje global nuevo."
     },
     {
       "id": "SIG-RECUPERACION-02",

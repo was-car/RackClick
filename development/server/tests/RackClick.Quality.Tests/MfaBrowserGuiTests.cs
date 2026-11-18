@@ -20,6 +20,21 @@ public sealed class MfaBrowserGuiTests
 {
     [Fact]
     public async Task BrowserEnrollsThenRequiresSecondFactorOnTheNextLogin()
+        => await RunScenario("browser-mfa-login.mjs");
+
+    [Fact]
+    public async Task BrowserReauthenticatesOriginalUserThroughMfaBeforeResumingOperations()
+        => await RunScenario("browser-mfa-reauthentication.mjs");
+
+    [Fact]
+    public async Task BrowserRecoversOriginalIntentAcrossReloadAndIndependentSessions()
+        => await RunScenario("browser-auth-recovery-context.mjs");
+
+    [Fact]
+    public async Task BrowserPreservesRc9AuthenticationAppearanceAndThreeLanguages()
+        => await RunScenario("browser-authentication-locales.mjs");
+
+    private async Task RunScenario(string scriptName)
     {
         var admin = Environment.GetEnvironmentVariable("RACKCLICK_TEST_PG_ADMIN");
         var frontend = Environment.GetEnvironmentVariable("RACKCLICK_MFA_GUI_FRONTEND");
@@ -27,7 +42,7 @@ public sealed class MfaBrowserGuiTests
             "Explicit isolated PostgreSQL laboratory and frontend build are required.");
         var repository = RepositoryRoot();
         var node = Path.Combine(repository, ".local", "node-v24.21.0-win-x64", "node.exe");
-        var browserScript = Path.Combine(repository, "development", "frontend", "tests", "browser-mfa-login.mjs");
+        var browserScript = Path.Combine(repository, "development", "frontend", "tests", scriptName);
         Assert.True(File.Exists(node) && File.Exists(browserScript), "Existing Node and browser fixture are required.");
         Assert.True(File.Exists(Path.Combine(frontend!, "index.html")), "The explicit frontend build is missing.");
         var output = Environment.GetEnvironmentVariable("RACKCLICK_MFA_GUI_OUTPUT")
@@ -70,7 +85,8 @@ public sealed class MfaBrowserGuiTests
             TestContext.Current.CancellationToken);
         Assert.True(process.ExitCode == 0, "Browser MFA scenario failed; inspect its sanitized laboratory result.");
         Assert.Equal(1, await laboratory.Count("SELECT count(*) FROM app_mfa_factor WHERE state='active'"));
-        Assert.Equal(1, await laboratory.Count("SELECT count(*) FROM app_session WHERE mfa_verified_at IS NOT NULL"));
+        Assert.Equal(scriptName == "browser-auth-recovery-context.mjs" ? 2 : 1,
+            await laboratory.Count("SELECT count(*) FROM app_session WHERE mfa_verified_at IS NOT NULL"));
         Assert.True(await laboratory.Count("SELECT count(*) FROM app_mfa_challenge WHERE consumed_at IS NOT NULL") >= 2,
             "Successful enrollment and verification must both consume their challenges.");
     }

@@ -1,0 +1,712 @@
+{
+  "reportDate": "2026-11-16",
+  "basis": "Fresh read-only verification of preserved evidence and current bytes; no new test, build or VM execution.",
+  "sourceCount": 26,
+  "sources": [
+    {
+      "path": "development/frontend/src/MfaAccountPanel.jsx",
+      "sha256": "223da2b675e7e4ae69d055fae5248c6ec27a3537bd583882a1d034dac1491189"
+    },
+    {
+      "path": "development/frontend/src/mfa-account.ts",
+      "sha256": "2e077aefcc4bdc9de8d8705d10a2a60952192c64feb0873d6d63a1a8fd28865a"
+    },
+    {
+      "path": "development/frontend/tests/browser-mfa-dashboard.mjs",
+      "sha256": "fb34c0061ca2fb774db2653a859b60829ceb21822950054780b778d266a6d8ae"
+    },
+    {
+      "path": "development/server/database/015-mfa-account-policy.sql",
+      "sha256": "36534bccce71bd0e8792d91ad916003642412d927156109e24e44682dc1b6ade"
+    },
+    {
+      "path": "development/server/src/RackClick.Server/AdminGrantWrites.cs",
+      "sha256": "2d83ecb92e676c9545094a8d45001243dc230c1c9ab8c6157390d894c5e2a97b"
+    },
+    {
+      "path": "development/server/src/RackClick.Server/AdminGroupMembers.cs",
+      "sha256": "f8ea9b29b411cb24ca55f35c5e0670510a5a04680ed0e8286bb79bf067cb52c9"
+    },
+    {
+      "path": "development/server/src/RackClick.Server/AdminUsers.cs",
+      "sha256": "68cb22d572ed8747bf9c49c04298d3c307c91c702387614f9f7d712f957bc513"
+    },
+    {
+      "path": "development/server/src/RackClick.Server/MfaAccountEndpoints.cs",
+      "sha256": "12ced121733cdb613e684477a442bbdcebf3f894eb76caf434b82ee6d0df225f"
+    },
+    {
+      "path": "development/server/src/RackClick.Server/MfaAccountManagement.cs",
+      "sha256": "0309a10a7ce310b5fd8add098f44bc679ed315f9f9cc7f05c8b8c55de9b45363"
+    },
+    {
+      "path": "development/server/src/RackClick.Server/MfaGraceEnforcement.cs",
+      "sha256": "acac645d660f0c5c2e051fbc206b5a123f9d37dc0fe57a070ba4867ed66a852c"
+    },
+    {
+      "path": "development/server/src/RackClick.Server/MfaStore.Enrollment.cs",
+      "sha256": "0333e5c96daf53b9fc5dae5f9765f7d33b9fe1a45c8a484be2ac36ea128d9727"
+    },
+    {
+      "path": "development/server/src/RackClick.Server/MfaStore.Recovery.cs",
+      "sha256": "4838087285a07629396ee42f767a091e6068055bf9cdf1a3b23db00d33a688f2"
+    },
+    {
+      "path": "development/server/src/RackClick.Server/MfaStore.cs",
+      "sha256": "7fdc78964f9d95d29ebeca09d98b100a2aae28680a72ee493f1ee5bc124b736a"
+    },
+    {
+      "path": "development/server/src/RackClick.Server/PostgresStore.Authentication.cs",
+      "sha256": "ab148d80144c3b0ba672e2a8ae80764de9a8a65cf84d4774d8305b8eafc683ab"
+    },
+    {
+      "path": "development/server/src/RackClick.Server/PostgresStore.cs",
+      "sha256": "238d09e683f3aec99213a3cd4639a48b84f05513670f651d07a7c3abac970d7a"
+    },
+    {
+      "path": "development/server/src/RackClick.Server/Program.cs",
+      "sha256": "4942bf5457ceedefff82b25adceb2bdf628a6f0bbb4d2cd637724a4273c35aeb"
+    },
+    {
+      "path": "development/server/src/RackClick.Server/SchemaMigrations.cs",
+      "sha256": "0edfc6137243d4983cae6ace490700537d3d49d7caaed1ebfef9520752b4b634"
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/MfaAccountManagementTests.cs",
+      "sha256": "f00a7b1f6d25cb5c621824a7139730a1de0e56fd34f9b3a48b08dbeb10396a65"
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/MfaAdministrationClosureTests.cs",
+      "sha256": "160ee43b89f0fc1606cc1c12be7480448ee1dcba00841468452bf5444bb643c7"
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/MfaAdministrationConcurrencyTests.cs",
+      "sha256": "a202195a1d70e7602f96cfd67876ad06e438e840cc02b5178071c0ef86cd15f2"
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/MfaDashboardHttpTests.cs",
+      "sha256": "27f827ccae77b34868103a90a632a92b4082b81e8b7a10746a4432e0044f2f91"
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/MfaGraceAccessBoundaryTests.cs",
+      "sha256": "b336a3cf528de1a7ba87c47957433f266956b24bbb460ec1d761c531ea91b95f"
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/MfaGraceEnforcementTests.cs",
+      "sha256": "702b6b88d2d2c5ac088eae77ad3b9fd28b844a0f3c2558bee03585d4310d780f"
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/MfaGraceTransitionTests.cs",
+      "sha256": "5a11b84a54f7a949e71c7a11a40d4191ac2ad9855c36229e7c767267cb4b4c7a"
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/MfaLastAdministratorRecoveryTests.cs",
+      "sha256": "cbf89d394abac2427cd7df5fdfb8de4950f0e67bf5ca1e32ae901d003b022c6f"
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/MfaRestrictedRecoveryHttpTests.cs",
+      "sha256": "51e1bcaf6a03b06560b245c1344f0aea4ab079150896f40288c4767d848b6594"
+    }
+  ],
+  "priorReferenceCount": 14,
+  "priorReferences": [
+    {
+      "path": "docs/CONCILIACION-F10-GRACIA45-V4.md",
+      "sha256": "0dd4d95d8bd79e00cd018472817b1a13b1a25adba1e8075d091cbcbae3555222"
+    },
+    {
+      "path": "docs/DECISION-MFA-GRACIA-45-DIAS-29-10-2026.md",
+      "sha256": "639b4f61f14448a4c83c3dd40cf1f45a4fc38ca13bc0dc759851c6f3c92e3b76"
+    },
+    {
+      "path": "evidence/s1-20261111/f07-05-enrolamiento/RESULTADOS.md",
+      "sha256": "d1a87e8b4e3a41cda93da188d6e5fd13ae5d628097ee15978e84efd3f9379d96"
+    },
+    {
+      "path": "evidence/s1-20261111/f08-02-recuperacion/RESULTADOS.md",
+      "sha256": "528b3010d78053e4054193b44f702d79ba8511d6bfcbaa806166dced40288b7a"
+    },
+    {
+      "path": "evidence/s1-20261112/f10-01-administracion/FUENTES.json",
+      "sha256": "54dfb91f31afa11f8c04f862c46e8ecf3bf9034d6dadcfda116cc54754deb19a"
+    },
+    {
+      "path": "evidence/s1-20261112/f10-01-administracion/PRUEBAS.json",
+      "sha256": "40891a7eb46a2e20d9fc939a95c5961220723a20832a21f21f56d56f2d11e8c4"
+    },
+    {
+      "path": "evidence/s1-20261112/f10-01-administracion/RESULTADOS.md",
+      "sha256": "77001ea178a8193426e6843cd8bcc2a8cbd2a8e408ca4e4e78d8ff5dc294fe7c"
+    },
+    {
+      "path": "evidence/s1-20261112/f10-01-administracion/review/DICTAMEN.md",
+      "sha256": "3dd01a58c3be13e54aa1c3e83026e2353315dcba17c05d7471e8c4a3bf43ad99"
+    },
+    {
+      "path": "evidence/s1-20261112/f10-02-revocacion/PRUEBAS.json",
+      "sha256": "17b87fec5e238de05461122fa44766d1daafdc2f5bb345639da49b745b95c5a7"
+    },
+    {
+      "path": "evidence/s1-20261112/f10-02-revocacion/RESULTADOS.md",
+      "sha256": "6020aaab40a4f243783d12dedb5614a4176e38729a3cc0e1461c2a8d9ff369b4"
+    },
+    {
+      "path": "evidence/s1-20261112/f10-02-revocacion/review/DICTAMEN.md",
+      "sha256": "feb3769342e73cf0e75f64d652ec0b06262ff67e40df78159952e681c78da9ea"
+    },
+    {
+      "path": "evidence/s1-20261112/f10-03-transicion/PRUEBAS.json",
+      "sha256": "9c4870aeeaf35d1cd8637b4193dac200517619a8d536424608b19cfb51719605"
+    },
+    {
+      "path": "evidence/s1-20261112/f10-03-transicion/RESULTADOS.md",
+      "sha256": "98b36da7fbf05e2ca5d3c355157598b9c94ac724a259f15eb5bbfd598f6a1021"
+    },
+    {
+      "path": "evidence/s1-20261112/f10-03-transicion/review/DICTAMEN.md",
+      "sha256": "921ecb9d1eb309012c1e18762bef48fe863b9e5b79ab52135cf21c39707d17d1"
+    }
+  ],
+  "priorReviews": 4,
+  "historicalPgRuns": [
+    {
+      "checkpoint": "F-10.01",
+      "receipt": "evidence/s1-20261112/f10-01-administracion/PRUEBAS.json",
+      "receiptSha256": "40891a7eb46a2e20d9fc939a95c5961220723a20832a21f21f56d56f2d11e8c4",
+      "review": "evidence/s1-20261112/f10-01-administracion/review/DICTAMEN.md",
+      "reviewSha256": "3dd01a58c3be13e54aa1c3e83026e2353315dcba17c05d7471e8c4a3bf43ad99",
+      "trxSha256": "6d0f7e058f4ebf06f8b35c6e0bb0e0197f6e081add84daf672df180ca5c0a429",
+      "cases": 24,
+      "failed": 0,
+      "omitted": 0,
+      "newExecution": false,
+      "caseNames": [
+        "RackClick.Quality.Tests.MfaLastAdministratorRecoveryTests.DisableCannotCancelRecoveryPendingEvenWithAnAuthorizedMfaSession(selfGlobal: True)",
+        "RackClick.Quality.Tests.MfaDashboardHttpTests.SelfActivationOverHttpRevokesTheOldSessionAndRequiresEnrollmentBeforeApiAccess",
+        "RackClick.Quality.Tests.MfaAccountManagementTests.ConflictsInvalidPasswordsUnavailableProviderAndForeignTargetsDoNotMutate",
+        "RackClick.Quality.Tests.MfaLastAdministratorRecoveryTests.ValidCodesDoNotReactivateAnInactiveAccountOrBypassAFactorLock(factorLocked: False)",
+        "RackClick.Quality.Tests.MfaAccountManagementTests.SelfChangingAnActiveFactorRequiresCompletedMfaAndCurrentGlobalPrivilegesAreRechecked",
+        "RackClick.Quality.Tests.MfaAccountManagementTests.ResetRevokesFactorSessionsChallengesAndRecoveryCodesAndPreservesMandatoryEnrollment",
+        "RackClick.Quality.Tests.MfaLastAdministratorRecoveryTests.ValidCodesDoNotReactivateAnInactiveAccountOrBypassAFactorLock(factorLocked: True)",
+        "RackClick.Quality.Tests.MfaAccountManagementTests.AdministratorMutationRequiresCurrentCompletedMfaAndCannotBypassOwnPasswordRoute",
+        "RackClick.Quality.Tests.MfaAccountManagementTests.ExistingUsersHaveFortyFiveDaysFromRolloutAndNoInventedCreationDate",
+        "RackClick.Quality.Tests.MfaAccountManagementTests.NewAccountsHaveTheirOwnCreationDeadlineAndCannotExtendItByDisabling",
+        "RackClick.Quality.Tests.MfaDashboardHttpTests.PersonalAndAdminHttpReadsArePrivateAndMutationsKeepOriginCsrfActorAndRevisionGuards",
+        "RackClick.Quality.Tests.MfaLastAdministratorRecoveryTests.DisableCannotCancelRecoveryPendingEvenWithAnAuthorizedMfaSession(selfGlobal: False)",
+        "RackClick.Quality.Tests.MfaAccountManagementTests.SelfEnableRevokesEverySessionAndChallengeAndRequiresEnrollmentWithoutAnApiSession",
+        "RackClick.Quality.Tests.MfaAccountManagementTests.ClientScopedAdministrativeGrantsDoNotCreateTheGlobalAdministratorException",
+        "RackClick.Quality.Tests.MfaAdministrationClosureTests.AdminMayDisableAnotherFactorWithinGraceWithoutExtendingDeadlineAndReplayIsExact",
+        "RackClick.Quality.Tests.MfaAccountManagementTests.OnlyTheGlobalAdministratorMayDisableTheirOwnFactorAfterDeadline",
+        "RackClick.Quality.Tests.MfaAccountManagementTests.EnableReplayReturnsTheExactReceiptWithoutDuplicatingAuditOrRevision",
+        "RackClick.Quality.Tests.MfaAccountManagementTests.AuditFailureRollsBackPolicyFactorSessionChallengeRecoveryAndRevision",
+        "RackClick.Quality.Tests.MfaDashboardHttpTests.AdministrativeChangesRequireCompletedMfaAndTheAdminNeverReceivesAnotherUsersSeed",
+        "RackClick.Quality.Tests.MfaAdministrationClosureTests.OwnResetRequiresPasswordAndVerifiedMfaAndPreservesDeadlineWhileForcingEnrollment",
+        "RackClick.Quality.Tests.MfaAccountManagementTests.SelfDisableWithinGraceRequiresPasswordAndCompletedMfaAndRevokesRecoveryMaterial",
+        "RackClick.Quality.Tests.MfaAccountManagementTests.AdministratorCannotDisableAnotherUsersFactorAfterTheirDeadline",
+        "RackClick.Quality.Tests.MfaLastAdministratorRecoveryTests.TheOnlyGlobalAdministratorRecoversWithoutAnotherAdministratorAndKeepsAuthority",
+        "RackClick.Quality.Tests.MfaAccountManagementTests.OrdinaryUsersCannotDisableAfterDeadlineEvenWithACompletedMfaSession"
+      ]
+    },
+    {
+      "checkpoint": "F-10.02",
+      "receipt": "evidence/s1-20261112/f10-02-revocacion/PRUEBAS.json",
+      "receiptSha256": "17b87fec5e238de05461122fa44766d1daafdc2f5bb345639da49b745b95c5a7",
+      "review": "evidence/s1-20261112/f10-02-revocacion/review/DICTAMEN.md",
+      "reviewSha256": "feb3769342e73cf0e75f64d652ec0b06262ff67e40df78159952e681c78da9ea",
+      "trxSha256": "257fcd181687add3757044a06ad3f120a5e13795d0d024dbb0537e021138f0f3",
+      "cases": 33,
+      "failed": 0,
+      "omitted": 0,
+      "newExecution": false,
+      "caseNames": [
+        "RackClick.Quality.Tests.MfaAccountManagementTests.NewAccountsHaveTheirOwnCreationDeadlineAndCannotExtendItByDisabling",
+        "RackClick.Quality.Tests.MfaGraceEnforcementTests.GlobalAdministratorIsExemptButClientScopedGrantsDoNotExemptAUser",
+        "RackClick.Quality.Tests.MfaDashboardHttpTests.SelfActivationOverHttpRevokesTheOldSessionAndRequiresEnrollmentBeforeApiAccess",
+        "RackClick.Quality.Tests.MfaAdministrationConcurrencyTests.AuthorityOrSessionRevokedWhileWaitingCannotAuthorizeTheQueuedChange(revokeSession: False)",
+        "RackClick.Quality.Tests.MfaGraceEnforcementTests.CompletedMfaSessionsContinueAfterGraceButUnavailableProviderCannotIssuePasswordSession",
+        "RackClick.Quality.Tests.MfaAdministrationClosureTests.AdminMayDisableAnotherFactorWithinGraceWithoutExtendingDeadlineAndReplayIsExact",
+        "RackClick.Quality.Tests.MfaAccountManagementTests.ExistingUsersHaveFortyFiveDaysFromRolloutAndNoInventedCreationDate",
+        "RackClick.Quality.Tests.MfaAccountManagementTests.OnlyTheGlobalAdministratorMayDisableTheirOwnFactorAfterDeadline",
+        "RackClick.Quality.Tests.MfaGraceEnforcementTests.GraceAllowsPasswordSessionAndNewAccountsDoNotInheritAnOldDeadline",
+        "RackClick.Quality.Tests.MfaGraceEnforcementTests.ExistingAccountsUseRolloutAndPasswordOnlySessionsLoseAccessAtExpiry",
+        "RackClick.Quality.Tests.MfaGraceEnforcementTests.RealProviderRolloutInitializationIsPersistedAndNeverRestarted",
+        "RackClick.Quality.Tests.MfaAdministrationConcurrencyTests.ConcurrentIdenticalRequestReturnsOneReceiptAndDoesNotRepeatRevocationOrAudit",
+        "RackClick.Quality.Tests.MfaAdministrationConcurrencyTests.NewGlobalGrantsOrGroupMembershipNeverUpgradeAPasswordOnlySession(byMembership: False)",
+        "RackClick.Quality.Tests.MfaAccountManagementTests.AdministratorMutationRequiresCurrentCompletedMfaAndCannotBypassOwnPasswordRoute",
+        "RackClick.Quality.Tests.MfaAccountManagementTests.AdministratorCannotDisableAnotherUsersFactorAfterTheirDeadline",
+        "RackClick.Quality.Tests.MfaAccountManagementTests.EnableReplayReturnsTheExactReceiptWithoutDuplicatingAuditOrRevision",
+        "RackClick.Quality.Tests.MfaAccountManagementTests.SelfChangingAnActiveFactorRequiresCompletedMfaAndCurrentGlobalPrivilegesAreRechecked",
+        "RackClick.Quality.Tests.MfaDashboardHttpTests.AdministrativeChangesRequireCompletedMfaAndTheAdminNeverReceivesAnotherUsersSeed",
+        "RackClick.Quality.Tests.MfaDashboardHttpTests.PersonalAndAdminHttpReadsArePrivateAndMutationsKeepOriginCsrfActorAndRevisionGuards",
+        "RackClick.Quality.Tests.MfaGraceEnforcementTests.ExpiredLoginCreatesEnrollmentChallengeWithoutAnApiSessionAndAuditsOnlyOnce",
+        "RackClick.Quality.Tests.MfaAccountManagementTests.AuditFailureRollsBackPolicyFactorSessionChallengeRecoveryAndRevision",
+        "RackClick.Quality.Tests.MfaGraceEnforcementTests.SessionRevalidationUsesDatabaseTimeAfterAnAccountLockWait",
+        "RackClick.Quality.Tests.MfaAdministrationConcurrencyTests.DifferentConcurrentChangesAtTheSameRevisionCommitOnlyOneAndRevokeAllTargetAccess",
+        "RackClick.Quality.Tests.MfaAccountManagementTests.OrdinaryUsersCannotDisableAfterDeadlineEvenWithACompletedMfaSession",
+        "RackClick.Quality.Tests.MfaAdministrationConcurrencyTests.NewGlobalGrantsOrGroupMembershipNeverUpgradeAPasswordOnlySession(byMembership: True)",
+        "RackClick.Quality.Tests.MfaAccountManagementTests.SelfEnableRevokesEverySessionAndChallengeAndRequiresEnrollmentWithoutAnApiSession",
+        "RackClick.Quality.Tests.MfaAccountManagementTests.ResetRevokesFactorSessionsChallengesAndRecoveryCodesAndPreservesMandatoryEnrollment",
+        "RackClick.Quality.Tests.MfaAccountManagementTests.SelfDisableWithinGraceRequiresPasswordAndCompletedMfaAndRevokesRecoveryMaterial",
+        "RackClick.Quality.Tests.MfaAccountManagementTests.ConflictsInvalidPasswordsUnavailableProviderAndForeignTargetsDoNotMutate",
+        "RackClick.Quality.Tests.MfaAdministrationConcurrencyTests.AuthorityOrSessionRevokedWhileWaitingCannotAuthorizeTheQueuedChange(revokeSession: True)",
+        "RackClick.Quality.Tests.MfaAccountManagementTests.ClientScopedAdministrativeGrantsDoNotCreateTheGlobalAdministratorException",
+        "RackClick.Quality.Tests.MfaAdministrationConcurrencyTests.FailureInReceiptAfterAuditRollsBackEveryRevocationAndRevisionAndAllowsANewAttempt",
+        "RackClick.Quality.Tests.MfaAdministrationClosureTests.OwnResetRequiresPasswordAndVerifiedMfaAndPreservesDeadlineWhileForcingEnrollment"
+      ]
+    },
+    {
+      "checkpoint": "F-10.03",
+      "receipt": "evidence/s1-20261112/f10-03-transicion/PRUEBAS.json",
+      "receiptSha256": "9c4870aeeaf35d1cd8637b4193dac200517619a8d536424608b19cfb51719605",
+      "review": "evidence/s1-20261112/f10-03-transicion/review/DICTAMEN.md",
+      "reviewSha256": "921ecb9d1eb309012c1e18762bef48fe863b9e5b79ab52135cf21c39707d17d1",
+      "trxSha256": "e1c8e83197d8c4a73e19bcc912109f12f91def42d49c324375164a534795079b",
+      "cases": 31,
+      "failed": 0,
+      "omitted": 0,
+      "newExecution": false,
+      "caseNames": [
+        "RackClick.Quality.Tests.MfaAdministrationClosureTests.OwnResetRequiresPasswordAndVerifiedMfaAndPreservesDeadlineWhileForcingEnrollment",
+        "RackClick.Quality.Tests.MfaAdministrationClosureTests.AdminMayDisableAnotherFactorWithinGraceWithoutExtendingDeadlineAndReplayIsExact",
+        "RackClick.Quality.Tests.MfaGraceTransitionTests.RealSchema14MigrationPreservesUnknownCreationAndDoesNotActivateOrRestartGrace",
+        "RackClick.Quality.Tests.MfaGraceTransitionTests.DisablingAnOldOrNewFactorAndRecomposingTheStoreNeverRestartsItsDeadline(legacy: False)",
+        "RackClick.Quality.Tests.MfaGraceEnforcementTests.CompletedMfaSessionsContinueAfterGraceButUnavailableProviderCannotIssuePasswordSession",
+        "RackClick.Quality.Tests.MfaAccountManagementTests.ResetRevokesFactorSessionsChallengesAndRecoveryCodesAndPreservesMandatoryEnrollment",
+        "RackClick.Quality.Tests.MfaDashboardHttpTests.AdministrativeChangesRequireCompletedMfaAndTheAdminNeverReceivesAnotherUsersSeed",
+        "RackClick.Quality.Tests.MfaAccountManagementTests.ExistingUsersHaveFortyFiveDaysFromRolloutAndNoInventedCreationDate",
+        "RackClick.Quality.Tests.MfaGraceEnforcementTests.GraceAllowsPasswordSessionAndNewAccountsDoNotInheritAnOldDeadline",
+        "RackClick.Quality.Tests.MfaGraceEnforcementTests.GlobalAdministratorIsExemptButClientScopedGrantsDoNotExemptAUser",
+        "RackClick.Quality.Tests.MfaGraceTransitionTests.GlobalExemptionHasNoTemporaryExpiryAndEndsWhenOneGlobalCapabilityIsRemoved",
+        "RackClick.Quality.Tests.MfaAccountManagementTests.SelfChangingAnActiveFactorRequiresCompletedMfaAndCurrentGlobalPrivilegesAreRechecked",
+        "RackClick.Quality.Tests.MfaAccountManagementTests.EnableReplayReturnsTheExactReceiptWithoutDuplicatingAuditOrRevision",
+        "RackClick.Quality.Tests.MfaAccountManagementTests.AdministratorMutationRequiresCurrentCompletedMfaAndCannotBypassOwnPasswordRoute",
+        "RackClick.Quality.Tests.MfaAccountManagementTests.NewAccountsHaveTheirOwnCreationDeadlineAndCannotExtendItByDisabling",
+        "RackClick.Quality.Tests.MfaAccountManagementTests.AuditFailureRollsBackPolicyFactorSessionChallengeRecoveryAndRevision",
+        "RackClick.Quality.Tests.MfaGraceEnforcementTests.SessionRevalidationUsesDatabaseTimeAfterAnAccountLockWait",
+        "RackClick.Quality.Tests.MfaAccountManagementTests.AdministratorCannotDisableAnotherUsersFactorAfterTheirDeadline",
+        "RackClick.Quality.Tests.MfaGraceTransitionTests.DisablingAnOldOrNewFactorAndRecomposingTheStoreNeverRestartsItsDeadline(legacy: True)",
+        "RackClick.Quality.Tests.MfaGraceTransitionTests.HttpAccountsBeforeAndAfterRolloutUsePersistedDatesAndReplayNeverRenewsThem",
+        "RackClick.Quality.Tests.MfaAccountManagementTests.ClientScopedAdministrativeGrantsDoNotCreateTheGlobalAdministratorException",
+        "RackClick.Quality.Tests.MfaAccountManagementTests.OrdinaryUsersCannotDisableAfterDeadlineEvenWithACompletedMfaSession",
+        "RackClick.Quality.Tests.MfaGraceEnforcementTests.RealProviderRolloutInitializationIsPersistedAndNeverRestarted",
+        "RackClick.Quality.Tests.MfaAccountManagementTests.SelfEnableRevokesEverySessionAndChallengeAndRequiresEnrollmentWithoutAnApiSession",
+        "RackClick.Quality.Tests.MfaAccountManagementTests.OnlyTheGlobalAdministratorMayDisableTheirOwnFactorAfterDeadline",
+        "RackClick.Quality.Tests.MfaAccountManagementTests.ConflictsInvalidPasswordsUnavailableProviderAndForeignTargetsDoNotMutate",
+        "RackClick.Quality.Tests.MfaAccountManagementTests.SelfDisableWithinGraceRequiresPasswordAndCompletedMfaAndRevokesRecoveryMaterial",
+        "RackClick.Quality.Tests.MfaGraceEnforcementTests.ExistingAccountsUseRolloutAndPasswordOnlySessionsLoseAccessAtExpiry",
+        "RackClick.Quality.Tests.MfaGraceEnforcementTests.ExpiredLoginCreatesEnrollmentChallengeWithoutAnApiSessionAndAuditsOnlyOnce",
+        "RackClick.Quality.Tests.MfaDashboardHttpTests.PersonalAndAdminHttpReadsArePrivateAndMutationsKeepOriginCsrfActorAndRevisionGuards",
+        "RackClick.Quality.Tests.MfaDashboardHttpTests.SelfActivationOverHttpRevokesTheOldSessionAndRequiresEnrollmentBeforeApiAccess"
+      ]
+    },
+    {
+      "checkpoint": "F-10.04",
+      "receipt": "evidence/s1-20261112/f10-04-exigibilidad/PRUEBAS.json",
+      "receiptSha256": "71d21ad456349756527833018810ab4e2185fcf1d9a66b39054169854290a06d",
+      "review": "evidence/s1-20261112/f10-04-exigibilidad/review/DICTAMEN.md",
+      "reviewSha256": "6460a84c622068d7e02d0085901e7520d7791a0df42045a6f465f0d9420e3855",
+      "trxSha256": "bec67b9440aceb453c4d3cb06c7fc0c3bf6c161b046d3b35930ead7478b479ec",
+      "cases": 44,
+      "failed": 0,
+      "omitted": 0,
+      "newExecution": false,
+      "caseNames": [
+        "RackClick.Quality.Tests.MfaAccountManagementTests.SelfEnableRevokesEverySessionAndChallengeAndRequiresEnrollmentWithoutAnApiSession",
+        "RackClick.Quality.Tests.MfaGraceEnforcementTests.SessionRevalidationUsesDatabaseTimeAfterAnAccountLockWait",
+        "RackClick.Quality.Tests.MfaGraceTransitionTests.RealSchema14MigrationPreservesUnknownCreationAndDoesNotActivateOrRestartGrace",
+        "RackClick.Quality.Tests.MfaLastAdministratorRecoveryTests.ValidCodesDoNotReactivateAnInactiveAccountOrBypassAFactorLock(factorLocked: False)",
+        "RackClick.Quality.Tests.MfaLastAdministratorRecoveryTests.ValidCodesDoNotReactivateAnInactiveAccountOrBypassAFactorLock(factorLocked: True)",
+        "RackClick.Quality.Tests.MfaAccountManagementTests.OnlyTheGlobalAdministratorMayDisableTheirOwnFactorAfterDeadline",
+        "RackClick.Quality.Tests.MfaGraceAccessBoundaryTests.ExpiryClosesEachScopedRolesOldCookieAndOnlyConfirmedEnrollmentRestoresApi(role: \"technician\")",
+        "RackClick.Quality.Tests.MfaAdministrationClosureTests.AdminMayDisableAnotherFactorWithinGraceWithoutExtendingDeadlineAndReplayIsExact",
+        "RackClick.Quality.Tests.MfaRestrictedRecoveryHttpTests.RecoveryNeverAuthorizesTheApiUntilTheNewFactorIsConfirmed(globalAdministrator: True)",
+        "RackClick.Quality.Tests.MfaGraceEnforcementTests.GlobalAdministratorIsExemptButClientScopedGrantsDoNotExemptAUser",
+        "RackClick.Quality.Tests.MfaDashboardHttpTests.AdministrativeChangesRequireCompletedMfaAndTheAdminNeverReceivesAnotherUsersSeed",
+        "RackClick.Quality.Tests.MfaGraceTransitionTests.GlobalExemptionHasNoTemporaryExpiryAndEndsWhenOneGlobalCapabilityIsRemoved",
+        "RackClick.Quality.Tests.MfaAccountManagementTests.AdministratorCannotDisableAnotherUsersFactorAfterTheirDeadline",
+        "RackClick.Quality.Tests.MfaGraceEnforcementTests.RealProviderRolloutInitializationIsPersistedAndNeverRestarted",
+        "RackClick.Quality.Tests.MfaLastAdministratorRecoveryTests.DisableCannotCancelRecoveryPendingEvenWithAnAuthorizedMfaSession(selfGlobal: False)",
+        "RackClick.Quality.Tests.MfaAccountManagementTests.ResetRevokesFactorSessionsChallengesAndRecoveryCodesAndPreservesMandatoryEnrollment",
+        "RackClick.Quality.Tests.MfaAccountManagementTests.AdministratorMutationRequiresCurrentCompletedMfaAndCannotBypassOwnPasswordRoute",
+        "RackClick.Quality.Tests.MfaGraceAccessBoundaryTests.ExpiryDerivesVerifyRequirementAndHistoricLoginCannotTurnTheChallengeIntoASession",
+        "RackClick.Quality.Tests.MfaGraceTransitionTests.HttpAccountsBeforeAndAfterRolloutUsePersistedDatesAndReplayNeverRenewsThem",
+        "RackClick.Quality.Tests.MfaGraceEnforcementTests.GraceAllowsPasswordSessionAndNewAccountsDoNotInheritAnOldDeadline",
+        "RackClick.Quality.Tests.MfaAccountManagementTests.EnableReplayReturnsTheExactReceiptWithoutDuplicatingAuditOrRevision",
+        "RackClick.Quality.Tests.MfaAccountManagementTests.AuditFailureRollsBackPolicyFactorSessionChallengeRecoveryAndRevision",
+        "RackClick.Quality.Tests.MfaGraceAccessBoundaryTests.MissingProviderAndHistoricLoginNeverBypassExpiryWithOrWithoutAnActiveFactor(factor: True)",
+        "RackClick.Quality.Tests.MfaAccountManagementTests.OrdinaryUsersCannotDisableAfterDeadlineEvenWithACompletedMfaSession",
+        "RackClick.Quality.Tests.MfaGraceTransitionTests.DisablingAnOldOrNewFactorAndRecomposingTheStoreNeverRestartsItsDeadline(legacy: False)",
+        "RackClick.Quality.Tests.MfaAccountManagementTests.ClientScopedAdministrativeGrantsDoNotCreateTheGlobalAdministratorException",
+        "RackClick.Quality.Tests.MfaGraceAccessBoundaryTests.MissingProviderAndHistoricLoginNeverBypassExpiryWithOrWithoutAnActiveFactor(factor: False)",
+        "RackClick.Quality.Tests.MfaAccountManagementTests.SelfDisableWithinGraceRequiresPasswordAndCompletedMfaAndRevokesRecoveryMaterial",
+        "RackClick.Quality.Tests.MfaGraceEnforcementTests.CompletedMfaSessionsContinueAfterGraceButUnavailableProviderCannotIssuePasswordSession",
+        "RackClick.Quality.Tests.MfaLastAdministratorRecoveryTests.TheOnlyGlobalAdministratorRecoversWithoutAnotherAdministratorAndKeepsAuthority",
+        "RackClick.Quality.Tests.MfaGraceEnforcementTests.ExistingAccountsUseRolloutAndPasswordOnlySessionsLoseAccessAtExpiry",
+        "RackClick.Quality.Tests.MfaRestrictedRecoveryHttpTests.RecoveryNeverAuthorizesTheApiUntilTheNewFactorIsConfirmed(globalAdministrator: False)",
+        "RackClick.Quality.Tests.MfaAccountManagementTests.SelfChangingAnActiveFactorRequiresCompletedMfaAndCurrentGlobalPrivilegesAreRechecked",
+        "RackClick.Quality.Tests.MfaLastAdministratorRecoveryTests.DisableCannotCancelRecoveryPendingEvenWithAnAuthorizedMfaSession(selfGlobal: True)",
+        "RackClick.Quality.Tests.MfaDashboardHttpTests.PersonalAndAdminHttpReadsArePrivateAndMutationsKeepOriginCsrfActorAndRevisionGuards",
+        "RackClick.Quality.Tests.MfaGraceAccessBoundaryTests.ExpiryClosesEachScopedRolesOldCookieAndOnlyConfirmedEnrollmentRestoresApi(role: \"customer-admin\")",
+        "RackClick.Quality.Tests.MfaAccountManagementTests.ConflictsInvalidPasswordsUnavailableProviderAndForeignTargetsDoNotMutate",
+        "RackClick.Quality.Tests.MfaAdministrationClosureTests.OwnResetRequiresPasswordAndVerifiedMfaAndPreservesDeadlineWhileForcingEnrollment",
+        "RackClick.Quality.Tests.MfaAccountManagementTests.NewAccountsHaveTheirOwnCreationDeadlineAndCannotExtendItByDisabling",
+        "RackClick.Quality.Tests.MfaGraceAccessBoundaryTests.ExpiryClosesEachScopedRolesOldCookieAndOnlyConfirmedEnrollmentRestoresApi(role: \"reader\")",
+        "RackClick.Quality.Tests.MfaGraceTransitionTests.DisablingAnOldOrNewFactorAndRecomposingTheStoreNeverRestartsItsDeadline(legacy: True)",
+        "RackClick.Quality.Tests.MfaDashboardHttpTests.SelfActivationOverHttpRevokesTheOldSessionAndRequiresEnrollmentBeforeApiAccess",
+        "RackClick.Quality.Tests.MfaAccountManagementTests.ExistingUsersHaveFortyFiveDaysFromRolloutAndNoInventedCreationDate",
+        "RackClick.Quality.Tests.MfaGraceEnforcementTests.ExpiredLoginCreatesEnrollmentChallengeWithoutAnApiSessionAndAuditsOnlyOnce"
+      ]
+    }
+  ],
+  "uniquePgCases": 51,
+  "uniqueByClass": {
+    "MfaAccountManagementTests": 14,
+    "MfaAdministrationClosureTests": 2,
+    "MfaAdministrationConcurrencyTests": 7,
+    "MfaDashboardHttpTests": 3,
+    "MfaGraceAccessBoundaryTests": 6,
+    "MfaGraceEnforcementTests": 7,
+    "MfaGraceTransitionTests": 5,
+    "MfaLastAdministratorRecoveryTests": 5,
+    "MfaRestrictedRecoveryHttpTests": 2
+  },
+  "unionBasis": "44 latest successful cases plus7 disjoint concurrency cases; earlier regressions are subsets, not extra credit.",
+  "node": {
+    "tests": 66,
+    "passCount": 66,
+    "omitted": 0,
+    "newExecution": false,
+    "logSha256": "24ef9a4f1a51fcfe7d363fab3b2d94283048c552024077ef1cb69c760cf9ca82"
+  },
+  "browser": {
+    "cases": 1,
+    "checks": 8,
+    "newExecution": false,
+    "trxSha256": "b78bf7bab295cac17dbb41e17244125f080d3844a73532f827583be5a7e73049",
+    "failedAttemptsPreserved": 2
+  },
+  "serverSha256": "768df75ea0db5afa349d4d8a4191856cd83b29a19b35ab4d1541b3b5f3f177bf",
+  "testsSha256": "3ed633483a1da58ab7b092e7555ea40711888c5e26787a4e20e5ffe7edfc84f6",
+  "frontendSha256": "03537b7f59e0d71ef83f45401a95377578f716ce26030ab9ff6086570c017ef4",
+  "candidate": {
+    "profile": "schema48-admin-data-01",
+    "schema": 48,
+    "manifestSha256": "f7b971f31dd5f424dbce35c9c18a4c6c75c8968f31d10c5df8bbfe215e5b8a53",
+    "applicationPayload": 76,
+    "metadata": 3,
+    "archives": [
+      {
+        "path": ".local/admin-data-package20/build01/RackClick-Bundle-48-20.zip",
+        "bytes": 120035617,
+        "sha256": "c69a82210a4f221058c088d01e5b70a13c4ec1855386692c44774cc6ee28efea"
+      },
+      {
+        "path": ".local/admin-data-package20/build01/RackClick-Payload-20.zip",
+        "bytes": 120237171,
+        "sha256": "df4cef5142a3eb7eac302bd3a4d058bfc2092bb258b4332280a2301253bb669a"
+      },
+      {
+        "path": ".local/admin-data-package20/build01/RackClick-Servidor-20.zip",
+        "bytes": 120265531,
+        "sha256": "532e966250a0a54e07aac8f3b2812813c7782c9e5872d6f0630b7eae66f53043"
+      },
+      {
+        "path": ".local/admin-data-package20/build01/RackClick-Core20.zip",
+        "bytes": 9630869,
+        "sha256": "b514876ed664a6a3ae7b733993e2522a70dc752651865cb7564c0a04cc5f1577"
+      },
+      {
+        "path": ".local/admin-data-package20/build01/RackClick-Windows-Online-20.zip",
+        "bytes": 11555659,
+        "sha256": "2644dc115ed03086a5a1d60b5e6418989350ebaf08942e8c07d81a5bdda813fb"
+      }
+    ],
+    "members": [
+      {
+        "archive": "RackClick-Bundle-48-20.zip",
+        "applicationPayload": 76,
+        "applicationMetadata": 3,
+        "allIdentical": true
+      },
+      {
+        "archive": "RackClick-Core20.zip",
+        "applicationPayload": 76,
+        "applicationMetadata": 3,
+        "allIdentical": true
+      },
+      {
+        "archive": "RackClick-Payload-20.zip",
+        "member": "RackClick-Instalador/RackClick.zip",
+        "child": "RackClick-Bundle-48-20.zip",
+        "sha256": "c69a82210a4f221058c088d01e5b70a13c4ec1855386692c44774cc6ee28efea",
+        "identical": true
+      },
+      {
+        "archive": "RackClick-Servidor-20.zip",
+        "member": "RackClick-Servidor-20/Servidor.zip",
+        "child": "RackClick-Payload-20.zip",
+        "sha256": "df4cef5142a3eb7eac302bd3a4d058bfc2092bb258b4332280a2301253bb669a",
+        "identical": true
+      },
+      {
+        "archive": "RackClick-Windows-Online-20.zip",
+        "member": "RackClick-Windows-Online-20/RackClick-Core20.zip",
+        "child": "RackClick-Core20.zip",
+        "sha256": "b514876ed664a6a3ae7b733993e2522a70dc752651865cb7564c0a04cc5f1577",
+        "identical": true
+      }
+    ],
+    "contentVerified": true,
+    "newNativeInstallExecuted": false,
+    "newRebootExecuted": false,
+    "wascarFullAcceptance": false
+  },
+  "productChanged": false,
+  "qaUnchanged": true,
+  "vmAccessed": false,
+  "dbAccessed": false,
+  "commitsOrPush": false,
+  "sqlFilesVerified": 48,
+  "sqlChain": [
+    {
+      "path": "development/server/database/001-foundation.sql",
+      "sha256": "7dde6df0ff55b44e86bf98195bd603073767a5b9e816f182c5378bea03eba77d",
+      "testArtifactIdentical": true
+    },
+    {
+      "path": "development/server/database/002-inventory.sql",
+      "sha256": "d8fdd2541c5ee1eb837e41590a5f368ff22c672daac06cf53f7498ec5f1eb36b",
+      "testArtifactIdentical": true
+    },
+    {
+      "path": "development/server/database/003-operation-cancellation.sql",
+      "sha256": "c6c27f6943915baffe85efc19bce338a4999637cb4da1063c3e5deb5f9d724ea",
+      "testArtifactIdentical": true
+    },
+    {
+      "path": "development/server/database/004-session-identity.sql",
+      "sha256": "6946d04d10d735f9d992500f604468ad8b78888e82b07534af9d6d680a803767",
+      "testArtifactIdentical": true
+    },
+    {
+      "path": "development/server/database/005-audit-context.sql",
+      "sha256": "614e7dbe6cc69331d782175122f5241d2ec5fbf4567f675d73b471329f001d25",
+      "testArtifactIdentical": true
+    },
+    {
+      "path": "development/server/database/006-audit-state-intent.sql",
+      "sha256": "7494e4e44073e198756ec4ae73b138ce6972aa885eb2d5281c915e52ecc37961",
+      "testArtifactIdentical": true
+    },
+    {
+      "path": "development/server/database/007-audit-context-families.sql",
+      "sha256": "f125aa941552d23360644a6ea10327d2c477ff2847ab4f9c02716f06ed3b3d8b",
+      "testArtifactIdentical": true
+    },
+    {
+      "path": "development/server/database/008-user-catalog-favorites.sql",
+      "sha256": "e23e0cc7b57375e06acf401ca2e8e5e7fe0a38f84d6b681f40210200d8c0401f",
+      "testArtifactIdentical": true
+    },
+    {
+      "path": "development/server/database/009-private-device-templates.sql",
+      "sha256": "a5240911a702980dbba9ed0d978f822418e32b2fc14e68fb8fcf9ca6e219d96c",
+      "testArtifactIdentical": true
+    },
+    {
+      "path": "development/server/database/010-customer-shared-device-templates.sql",
+      "sha256": "4fd9ba9d005cc7bba49a2d1bcfc089e6d613f25a043895a252daf99b09b3ea07",
+      "testArtifactIdentical": true
+    },
+    {
+      "path": "development/server/database/011-user-preferences.sql",
+      "sha256": "1bce7225069f3511e240ebea28ef66a1317ef04048b24bf88f7b886fde136d74",
+      "testArtifactIdentical": true
+    },
+    {
+      "path": "development/server/database/012-user-port-colors.sql",
+      "sha256": "3f740b4e7eb57dc630fcb737f5bb330970bc2d27bfdd33cec3dcfabf720b2820",
+      "testArtifactIdentical": true
+    },
+    {
+      "path": "development/server/database/013-user-category-colors.sql",
+      "sha256": "908021ef7d6d2d1a4d33168ae151fa9343e993e1948b82b19838b30c85eb765c",
+      "testArtifactIdentical": true
+    },
+    {
+      "path": "development/server/database/014-mfa.sql",
+      "sha256": "4a2e93311093d2372f33ff00c8318f63d7d773552540c83371754aa83ba1eba8",
+      "testArtifactIdentical": true
+    },
+    {
+      "path": "development/server/database/015-mfa-account-policy.sql",
+      "sha256": "36534bccce71bd0e8792d91ad916003642412d927156109e24e44682dc1b6ade",
+      "testArtifactIdentical": true
+    },
+    {
+      "path": "development/server/database/016-hardware-mounting.sql",
+      "sha256": "c2402ce8741bbb3ab24ecd11e2203263704297dd08330b0111e5e5a3cb89b6e0",
+      "testArtifactIdentical": true
+    },
+    {
+      "path": "development/server/database/017-hardware-catalog.sql",
+      "sha256": "d037ef96c84ee8b7211b933bf2775da6a6e28b19451818c19ca3056516d21615",
+      "testArtifactIdentical": true
+    },
+    {
+      "path": "development/server/database/018-commercial-hardware.sql",
+      "sha256": "71b9151c7ddd8b2c8b28f2de49f4ef312b3ca6d406f1054685424392c85535ad",
+      "testArtifactIdentical": true
+    },
+    {
+      "path": "development/server/database/019-aruba-hardware.sql",
+      "sha256": "9db0bace668df025e81684fe60439229d9124da053d62c741af9ba0cba2c79f7",
+      "testArtifactIdentical": true
+    },
+    {
+      "path": "development/server/database/020-fortinet-hardware.sql",
+      "sha256": "9cbb64c1c4d53f495dfd04ea2eb00453b2abc9d22ebd7d622583243feb2d24b9",
+      "testArtifactIdentical": true
+    },
+    {
+      "path": "development/server/database/021-synology-hardware.sql",
+      "sha256": "fbfcc6a922c1d07e8633fee50f20a954d0c38e657de6a8d0e75da990cbff31b4",
+      "testArtifactIdentical": true
+    },
+    {
+      "path": "development/server/database/022-diskstation-hardware.sql",
+      "sha256": "d67794d0a82461d2056cbc384f3913762261629ff878a33b8c835ad80629d877",
+      "testArtifactIdentical": true
+    },
+    {
+      "path": "development/server/database/023-qnap-hardware.sql",
+      "sha256": "d7d2a1466813da72cff26051ae29c84f9f980b9f6479743d7ed420ce3d897694",
+      "testArtifactIdentical": true
+    },
+    {
+      "path": "development/server/database/024-batch50-hardware.sql",
+      "sha256": "b7fecc598251da6b5c28e52db21d9b0fe4c44f3813de24b368e1799963915abc",
+      "testArtifactIdentical": true
+    },
+    {
+      "path": "development/server/database/025-batch50b-hardware.sql",
+      "sha256": "be311295d6cd1dd50318a91bc6b9cad2e4689e06842d12e405119946821562dc",
+      "testArtifactIdentical": true
+    },
+    {
+      "path": "development/server/database/026-batch100-hardware.sql",
+      "sha256": "b3f9047f237c1f0597aab565bb1751e9ce3c58209b8385bd85609b42a40c42e5",
+      "testArtifactIdentical": true
+    },
+    {
+      "path": "development/server/database/027-batch100b-hardware.sql",
+      "sha256": "fd6bb3534915d8a717c0203cbe71f0273413ef6748652b1770ef23a40764e8b4",
+      "testArtifactIdentical": true
+    },
+    {
+      "path": "development/server/database/028-batch100c-hardware.sql",
+      "sha256": "049a472b6c5e4334f17d096a10bc524de967d3ead46e1c89725bf0b396a663cd",
+      "testArtifactIdentical": true
+    },
+    {
+      "path": "development/server/database/029-selected506a-hardware.sql",
+      "sha256": "7046bc379ff8a74a3c73136e10f5c957c17bee5568e168ad8f612d3067d54034",
+      "testArtifactIdentical": true
+    },
+    {
+      "path": "development/server/database/030-selected506b-hardware.sql",
+      "sha256": "7b8b868b61e3409c6ac53d5cc6ccbf299a2c9cdd978b92d10274d9f9ce5610df",
+      "testArtifactIdentical": true
+    },
+    {
+      "path": "development/server/database/031-selected506c-hardware.sql",
+      "sha256": "477480d0d28c40d5294f0c16d2f5d0db947d98c5bed64bfb0d869f86cb510446",
+      "testArtifactIdentical": true
+    },
+    {
+      "path": "development/server/database/032-selected506d-hardware.sql",
+      "sha256": "66ff8cedfc5de135f214482b6ec0689664eabca7b67839b1a85d868a7bc54604",
+      "testArtifactIdentical": true
+    },
+    {
+      "path": "development/server/database/033-selected506e-hardware.sql",
+      "sha256": "041fb68477a9af37d155e54a5e3d7d1c5b8fcfafe1ca2f40dc067d93e90f0eed",
+      "testArtifactIdentical": true
+    },
+    {
+      "path": "development/server/database/034-selected506f-hardware.sql",
+      "sha256": "7114b3189380f15fa99c57daaaa0023ab5c38c06321dceb50c79243da85bfa3c",
+      "testArtifactIdentical": true
+    },
+    {
+      "path": "development/server/database/035-selected506g-hardware.sql",
+      "sha256": "6a2aa1917cf526f79b975e6ca4f36abc641aefbffaf602433d63a7560140563b",
+      "testArtifactIdentical": true
+    },
+    {
+      "path": "development/server/database/036-physical-media.sql",
+      "sha256": "7ebd4d8b52313c0fa4707b6c90fe1a179fc465ab5208d0d07df974d7992706c5",
+      "testArtifactIdentical": true
+    },
+    {
+      "path": "development/server/database/037-selected506h-hardware.sql",
+      "sha256": "932f8987402aad179b4e7cb50d7da2002e194ef50a8c1e84197e66ef221ad3ed",
+      "testArtifactIdentical": true
+    },
+    {
+      "path": "development/server/database/038-selected506i-hardware.sql",
+      "sha256": "3c56b15d2c8c46262a79b702689faedabea979a5c65d4453bc965b529969aab7",
+      "testArtifactIdentical": true
+    },
+    {
+      "path": "development/server/database/039-selected506j-hardware.sql",
+      "sha256": "217d2c16bdd38bc6cf88fa74abe93dd90ca651e129ad98570e3709202697b0e9",
+      "testArtifactIdentical": true
+    },
+    {
+      "path": "development/server/database/040-hardware-families.sql",
+      "sha256": "7ac5d01fc5cd283828f63972d70b58ddfa5bcb0399c4debe98bf4e3a5ee5eee5",
+      "testArtifactIdentical": true
+    },
+    {
+      "path": "development/server/database/041-selected506k-hardware.sql",
+      "sha256": "126f19c37209fec296d5229b5d457587b28a85b24f0b6d8b1f2b4f5510127620",
+      "testArtifactIdentical": true
+    },
+    {
+      "path": "development/server/database/042-hardware-family-l.sql",
+      "sha256": "b2af3b7b5e1f232f1ff0565001a0dea81448b16353132f0207e565be69656f53",
+      "testArtifactIdentical": true
+    },
+    {
+      "path": "development/server/database/043-selected506l-hardware.sql",
+      "sha256": "be28876d62a2067a1ccc95220af14e1a7f11b8b78735ab51127df2e2bd13fef6",
+      "testArtifactIdentical": true
+    },
+    {
+      "path": "development/server/database/044-german-cpe-hardware.sql",
+      "sha256": "503a69c8878b526d1c1341bf98427c4ad8c958c439e7504d66a9c17d5eb2c277",
+      "testArtifactIdentical": true
+    },
+    {
+      "path": "development/server/database/045-german-repeaters-hardware.sql",
+      "sha256": "ebba463b7e3118c2b851b404ae7e895e46d671d5ca712b6dd9792cce6991f590",
+      "testArtifactIdentical": true
+    },
+    {
+      "path": "development/server/database/046-mfa-key-rotation.sql",
+      "sha256": "70339aac225c7540d6f04c93245ab738fdc60ac9a56aa6462158ab369963bbc2",
+      "testArtifactIdentical": true
+    },
+    {
+      "path": "development/server/database/047-mfa-loss-reset.sql",
+      "sha256": "579d6f8602441c915cb34963e3847d534345b2209dc2df56411e3381057d1e46",
+      "testArtifactIdentical": true
+    },
+    {
+      "path": "development/server/database/048-mfa-loss-startup.sql",
+      "sha256": "e730ac80059aac986a086aa6c7737bdd0c3f8a24c3c653cc365c2ea9c3d7e210",
+      "testArtifactIdentical": true
+    }
+  ]
+}

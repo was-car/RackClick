@@ -64,7 +64,7 @@ export function OperationDialog({ api, session, project, draft, recovery, lang, 
   finally{if(queryAlive.current)setBusy(false);if(queryController.current===controller)queryController.current=null;}
  }
  async function authenticate() {
-  setBusy(true); try { const identity = await api.login(session.user.userName, password); setPassword(''); if (identity.user.id !== actorId) { try { await api.logout(); } catch {} api.csrf = ''; api.actorId = ''; throw { code: 'actor_changed', status: 409 }; } setError(null); } catch (e) { setError(e); } finally { setBusy(false); }
+  setBusy(true); try { const identity = await api.login(session.user.userName, password); setPassword(''); if (identity.user.id !== actorId) { const rejectedActor=api.actorId,rejectedCsrf=api.csrf;try { await api.logout(); } catch {}if((api.actorId||api.csrf)&&(api.actorId!==rejectedActor||api.csrf!==rejectedCsrf))return;api.csrf = ''; api.actorId = ''; throw { code: 'actor_changed', status: 409 }; } setError(null); } catch (e) { setError(e); } finally { setBusy(false); }
  }
  async function submit(e) {
   e.preventDefault(); if (busy || completed) return;

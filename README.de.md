@@ -24,21 +24,25 @@ Edition20 enthält den neuenAdministrationsbereich; dernativeNeuinstallationstes
 
 ## Quellen ausprobieren
 
+> Die aktuellen main-Quellen verwenden Schema 49. Die ältere Quelldemo-Anleitung beschreibt den geprüften Ablauf für48; ihr Starter akzeptiert49 noch nicht. Für eine direkt nutzbare Installation Online20 verwenden. Entwicklerprüfungen für49: [Anleitung](docs/I02-04-VERIFICACION-REPRODUCIBLE.md).
+
 Die **[Windows-Anleitung zur Quelldemo](docs/GETTING-STARTED.de.md)** beschreibt Voraussetzungen, Klonen, offiziell bezogene und festgelegte Werkzeuge, Build, Prüfung, Anmeldung und Beenden.
 
 Das Beispiel enthält **10 synthetische Kunden, 68 Racks, 311 Geräte, 5.408 Ports und 623 Verbindungen**. Es enthält ausschließlich Inventar, keine Konten, Sitzungen oder MFA-Faktoren. Jeder Start erzeugt ein separates lokales PostgreSQL-Labor und zufällige Zugangsdaten. Die Demo verwendet HTTP auf Loopback und deaktiviert MFA ausdrücklich. Sie ist weder der Windows-Dienstinstaller noch eine Bereitstellung im Netzwerk.
 
 Die optionale **[dreisprachige Demo50](docs/DEMO50.de.md)** enthält **17 englische, 17 deutsche und 16 spanische fiktive Firmennamen** sowie 180 Racks, 1.563 Geräte, 20.665 Ports und 2.207 Verbindungen. [HTML-Betrachter](development/examples/demo50-trilingual03/DATOS-DEMO50/VER-50-CLIENTES.html) aus dem heruntergeladenen Klon öffnen. Das Quellinventar bleibt Schema43 und deckt 868 historische Profil-/Revisionspaare ab; der aktuelle Katalog enthält 884 Revisionen. Der geprüfte Lader benötigt einen leeren Server mit Schema48 und importiert keine Anmeldedaten. Die Quelldemo mit zehn Kunden bleibt getrennt.
 
-## Entwicklungsstand · 12. November 2026
+## Entwicklungsstand · 18. November 2026
 
-Das aktuelle Quellschema ist **48**. Die Windows-Testinstallation A enthält alle **50 synthetischen Kunden**. Nach einem echten Neustart wurden automatischer Dienststart, reguläre HTTPS-Prüfung, Datenbestand und eine Sicherung geprüft. A wurde mit Edition17 installiert und anschließend mit einer gesondert geprüften, begrenzten Fertigstellung fehlender Aufgaben/Belege abgeschlossen. Edition18 behebt den Installerfehler; eine vollständige Neuinstallation18 ist noch nicht ausgeführt. Die erste automatische HTTPS-Prüfung nach dem Start schlug fehl, die spätere offizielle manuelle Prüfung war erfolgreich. **Restore48 bleibt gesperrt**; die endgültige Produktionsabnahme steht aus.
+Die Entwicklungsquellen verwenden jetzt **Schema 49**. Der herunterladbare **Windows-Installer Online20 bleibt bei Schema 48**. Diese Quellaktualisierung ersetzt keine Release-Dateien und aktualisiert keine installierten Server.
 
-MFA-Wiederherstellungscodes, lokale Notfall-/Verlustwiederherstellung, Rotation, Sicherungskatalog und Versionsaufbewahrung besitzen implementierte, unabhängig geprüfte interne Komponenten mit begrenzten Labortests. Die Grenzen bleiben im nummerierten Plan dokumentiert; damit sind nicht alle Wiederherstellungs- und Wartungsszenarien produktiv abgenommen.
+Schritt 55 implementiert das Backend für Rückgängig/Wiederholen im vollständigen Vertrag mit **33 Befehlen und8 Varianten**: serverseitige Evidenz, aktuelle Berechtigungen, Vorschau/Bestätigung/Zustimmung, transaktionale Anwendung, Wiederholung bestätigter Anfragen, Abbruch und Wiederaufnahme nach Neuladen. PostgreSQL17.11:966/966 Regressionsfälle; separater Integrationsabgleich155/155; große Portgruppen7/7. Die Suiten überlappen. Echte Datenbanksicherung/Wiederherstellung und unabhängige Prüfung stehen im [Bericht zuSchritt 55](docs/PASO-055-IMPLEMENTACION-REHACER.md).
 
+**Oberfläche und Handbuch aus Schritt 56 sind noch nicht fertig.** Schema 49 ist weder ein neuer Windows-Installer noch für die Produktion abgenommen. Bestehende Installationen und die50 synthetischen Beispielkunden bleiben erhalten. Maßgeblich ist der [nummerierte Plan](docs/PLAN-PENDIENTES-NUMERADO.md):34,87/100 beim Abschluss der Restarbeit, kein Gesamtprozentsatz des Produkts.
 
+Die bisherigen Quelldemo-Starter und der eigenständige Demo50-Lader bleiben auf ihre geprüften Schemata einschließlich48 festgelegt und lehnen49 ab. Diese Schutzprüfung nicht umgehen. Für die direkt nutzbare Inventardemo Online20 verwenden; für ein getrenntes Entwicklungslabor die [Schema 49-Prüfanleitung](docs/I02-04-VERIFICACION-REPRODUCIBLE.md).
 
-Offline-Parität, Wiederherstellung, Leistung und abschließende QA folgen der [Master-Roadmap](docs/HOJA-DE-RUTA-MAESTRA.md). SNMP/LLDP-Erkennung und echte Identitätsföderation bleiben spätere Vorhaben. Dies ist ein öffentlicher Entwicklungsstand, keine abgenommene Produktionsversion.
+Offline-Parität, Wiederherstellung, Leistung und abschließende QA folgen der [zentralen Roadmap](docs/HOJA-DE-RUTA-MAESTRA.md). SNMP/LLDP-Erkennung und echte Identitätsföderation bleiben späterer Umfang. Dies ist ein Entwicklungsstand der Quellen, keine abgenommene Produktionsversion.
 
 ## Technik und Repository
 

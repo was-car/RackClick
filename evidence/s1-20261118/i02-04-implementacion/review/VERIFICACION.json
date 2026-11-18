@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-18",
+  "scope": "First isolated implementation batch of I-02.04; seven pinned component/source/test files only",
+  "reviewer": "independent security agent; not implementer",
+  "baseAccepted": true,
+  "checkpointComplete": false,
+  "creditAdded": 0,
+  "codeNotWired": true,
+  "newInverseEnabled": false,
+  "checkpointRemains": "in_progress",
+  "productFilesEdited": [],
+  "reviewerArtifactsOnly": true,
+  "sourcePinsMatch": true,
+  "serverDllSha256": "346867a0b14e3aec243b3a788e13181e733beba9ebad918a281a9a2799de47f2",
+  "freshUnitControls": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0
+  },
+  "freshPostgreSqlControls": {
+    "version": "17.11",
+    "total": 12,
+    "passed": 12,
+    "failed": 0,
+    "newOwnCluster": true,
+    "clusterStopped": true,
+    "runtimeNoSuperuser": true,
+    "runtimeNotOwner": true,
+    "runtimeNoDdl": true,
+    "componentTablesSelectInsertOnly": true
+  },
+  "streamingCase": {
+    "byteLength": 9437201,
+    "parts": 145,
+    "generatedStream": true,
+    "payloadNotGloballyCollected": true,
+    "provesSemanticForwardBounds": false
+  },
+  "ownProbeBuild": {
+    "errors": 0,
+    "warnings": 0,
+    "uniquePrivateBinlogs": 1
+  },
+  "authorLogsAreNotReviewerRuns": true,
+  "blockingFindingsInAcceptedScope": 0,
+  "informationalIntegrationLimits": 5,
+  "notExecuted": [
+    "New inverse/Redo execution",
+    "Full 12-section semantic evidence/producers/root",
+    "New API authentication/CSRF/Origin/MFA and revocation concurrency",
+    "Consent/TTL/epoch/replay/lock protocol",
+    "Full v1/v2 integration",
+    "Network loss or precise ReleaseAsync failure",
+    "Maximum semantic volume memory/time profiling",
+    "GUI/installer/Restore/Wascar QA"
+  ],
+  "vmAccessed": false,
+  "dAccessed": false,
+  "installed": false,
+  "committed": false,
+  "pushed": false,
+  "globalProgressChanged": false
+}

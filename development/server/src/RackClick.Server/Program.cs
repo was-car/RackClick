@@ -13,10 +13,23 @@ bool mfaRequireAll = args.Contains("--mfa-require-all", StringComparer.Ordinal);
 bool mfaBackupInventory = args.Contains("--mfa-backup-inventory", StringComparer.Ordinal);
 bool mfaKeyMaintenance = args.Contains("--mfa-key-maintenance", StringComparer.Ordinal);
 bool mfaEmergencyRecovery = args.Contains("--mfa-emergency-recovery", StringComparer.Ordinal);
-if ((bootstrap ? 1 : 0) + (migrate ? 1 : 0) + (recoverAdmin ? 1 : 0) + (mfaKeysInit ? 1 : 0) + (mfaRequireAll ? 1 : 0) + (mfaBackupInventory ? 1 : 0) + (mfaKeyMaintenance ? 1 : 0) + (mfaEmergencyRecovery ? 1 : 0) > 1)
+bool compensationSchema = args.Contains("--compensation-schema", StringComparer.Ordinal);
+if ((bootstrap ? 1 : 0) + (migrate ? 1 : 0) + (recoverAdmin ? 1 : 0) + (mfaKeysInit ? 1 : 0) + (mfaRequireAll ? 1 : 0) + (mfaBackupInventory ? 1 : 0) + (mfaKeyMaintenance ? 1 : 0) + (mfaEmergencyRecovery ? 1 : 0) + (compensationSchema ? 1 : 0) > 1)
 {
     Console.WriteLine(JsonSerializer.Serialize(new { status = "rejected", error = "cli_mode_conflict" }));
     Environment.ExitCode = 1;
+    return;
+}
+// Explicit local schema49 protocol: no configuration fallback or listener.
+if (compensationSchema)
+{
+    if (args.Length != 1 || !Console.IsInputRedirected)
+    {
+        Console.WriteLine(JsonSerializer.Serialize(new { status = "rejected", code = "compensation_schema_arguments_invalid" }));
+        Environment.ExitCode = 1;
+        return;
+    }
+    Environment.ExitCode = await CompensationSchemaCommand.RunAsync(Console.In, Console.Out, CancellationToken.None);
     return;
 }
 // Explicit local authority is evaluated before host configuration, protected SQL material or a listener.
@@ -253,12 +266,14 @@ app.Use(async (context, next) =>
         if (context.Request.Method is not ("GET" or "HEAD" or "OPTIONS") &&
             !string.Equals(context.Request.Headers.Origin.ToString(), publicOrigin, StringComparison.Ordinal))
             throw new DomainError(403, "origin_invalid");
-        long bodyLimit = InventoryDataAdministrationEndpoints.IsLargeInventoryDataRequest(context.Request)
+        long? bodyLimit = InventoryCompensationEndpoints.IsAcknowledgementRequest(context.Request) ? null
+            : InventoryCompensationEndpoints.IsCommandRequest(context.Request) ? CompensationRequestProtocol.GroupBodyBytes
+            : InventoryDataAdministrationEndpoints.IsLargeInventoryDataRequest(context.Request)
             ? InventoryDataAdministrationEndpoints.MaximumBodyBytes : PrivateDeviceTemplates.IsConfigurationCreate(context.Request)
             ? PrivateDeviceTemplates.MaximumConfigurationBodyBytes : 16_384;
         var bodyFeature = context.Features.Get<Microsoft.AspNetCore.Http.Features.IHttpMaxRequestBodySizeFeature>();
         if (bodyFeature is { IsReadOnly: false }) bodyFeature.MaxRequestBodySize = bodyLimit;
-        if (context.Request.ContentLength > bodyLimit) throw new DomainError(413, "request_too_large");
+        if (bodyLimit.HasValue && context.Request.ContentLength > bodyLimit.Value) throw new DomainError(413, "request_too_large");
         if (context.Request.Path.StartsWithSegments("/api") && context.Request.Path != "/api/v1/auth/login" &&
             context.Request.Path != "/api/v1/auth/mfa/verify" && context.Request.Path != "/api/v1/auth/mfa/enroll/start" &&
             context.Request.Path != "/api/v1/auth/mfa/enroll/confirm" && context.Request.Path != "/api/v1/auth/mfa/recover")
@@ -692,17 +707,9 @@ app.MapPost("/api/v1/customers/{id:guid}/reports/rack-svg", async Task<IResult> 
 });
 app.MapGet("/api/v1/customers/{id:guid}/reports/rack-svg/operations/{requestId:guid}", async Task<IResult> (Guid id, Guid requestId, HttpContext c) =>
     Results.Ok(await inventory.RackSvgReportStatus(Identity(c).Actor, id, requestId, c.RequestAborted)));
-app.MapPost("/api/v1/customers/{id:guid}/commands", async Task<IResult> (Guid id, InventoryCommandRequest input, HttpContext c) =>
-    Results.Content(await inventory.Execute(InventoryActor(c), id, input, Revision(c), RequestId(c), c.RequestAborted), "application/json"));
-app.MapPost("/api/v1/customers/{id:guid}/commands/preview", async Task<IResult> (Guid id, InventoryCommandRequest input, HttpContext c) =>
-    Results.Content(await inventory.Preview(InventoryActor(c), id, input, Revision(c), c.RequestAborted), "application/json"));
+app.MapInventoryCompensation(inventory,cancellations);
 app.MapGet("/api/v1/customers/{id:guid}/operations/{requestId:guid}", async Task<IResult> (Guid id, Guid requestId, HttpContext c) =>
     Results.Content(await inventory.Operation(Identity(c).Actor, id, requestId, c.RequestAborted), "application/json"));
-app.MapPost("/api/v1/customers/{id:guid}/operations/{requestId:guid}/cancel", async Task<IResult> (Guid id, Guid requestId, InventoryCommandRequest original, HttpContext c) =>
-{
-    if (RequestId(c) != requestId) throw new DomainError(422, "request_id_mismatch");
-    return Results.Content(await cancellations.Cancel(InventoryActor(c), id, original, Revision(c), requestId, c.RequestAborted), "application/json");
-});
 app.MapGet("/api/v1/admin/users", async Task<IResult> (HttpContext c) =>
 {
     var result = await store.ReadUsers(Identity(c).Actor, c.RequestAborted);

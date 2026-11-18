@@ -1,0 +1,48 @@
+{
+  "id": "C2",
+  "title": "Bounded source support and pending boundaries",
+  "status": "PASS",
+  "kind": "independent_documentary_static_control_not_product_test",
+  "facts": {
+    "variants": 8,
+    "boundedUndoVariants": [
+      "V01",
+      "V03",
+      "V04"
+    ],
+    "changedColumns": [
+      "color",
+      "face",
+      "label",
+      "poe",
+      "status",
+      "type",
+      "watts"
+    ],
+    "guiFields": [
+      "color",
+      "face",
+      "label",
+      "poe",
+      "status",
+      "watts"
+    ],
+    "pendingVariants": [
+      "V02",
+      "V05",
+      "V06",
+      "V07",
+      "V08"
+    ],
+    "redoApplicationOccurrences": [],
+    "controlCommandInverse": "not_implemented",
+    "sourceRules": [
+      "growth_preserves_old_groups",
+      "growth_preserves_old_ports",
+      "reduction_preserves_next_groups",
+      "reduction_preserves_next_ports"
+    ],
+    "testDefinitionInspectedNotRun": "test_inventory_compensation.py:test_compensation_invalid_unsupported_foreign_and_noop explicitly rejects compensation of a compensation",
+    "limitation": "Static rules and existing test definitions, no fresh behavioral claim."
+  }
+}

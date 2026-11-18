@@ -1,0 +1,443 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "rackclick_security independent subagent /root/f1204_security_review",
+  "checkpoint": "F-12.04",
+  "criterionMet": true,
+  "reviewStatus": "favorable_bounded_with_documented_minor_observation",
+  "utc": "2026-11-17T10:02:56.628802+00:00",
+  "checks": {
+    "rootPins": true,
+    "worktreePins": true,
+    "sealed-evidencePins": true,
+    "candidateManifest": true,
+    "candidatePair": true,
+    "sql48": true,
+    "sqlInventoryPins": true,
+    "scannerInputPins": true,
+    "scannerClassification": true,
+    "python26": true,
+    "quality28": true,
+    "node64Archived": true,
+    "browserArchived": true,
+    "pairInArchivedModes": true,
+    "runtimePrivilegeMatrix": true,
+    "pythonPrivateRecord": true,
+    "qualityPrivateRecord": true,
+    "nodePrivateRecord": true,
+    "browserPrivateRecord": true,
+    "runtimePrivateRecord": true,
+    "qualityTrxPin": true,
+    "browserReportPins": true,
+    "f12-02-httpPin": true,
+    "f12-03-httpsPin": true,
+    "priorCountsAndCaveats": true,
+    "scriptPin:run_checks.py": true,
+    "scriptPin:runtime_profile.py": true,
+    "scriptPin:static_review.py": true,
+    "independentNodeSubset": true
+  },
+  "details": {
+    "rootPins": {
+      "count": 644,
+      "changed": []
+    },
+    "worktreePins": {
+      "count": 656,
+      "changed": []
+    },
+    "sealed-evidencePins": {
+      "count": 76,
+      "changed": []
+    },
+    "candidateManifest": {
+      "manifestSha256": "3ef5e4e923395fe0533bd0e40430ed78516984e453fdd3905e829988ad4b2e37",
+      "entries": 76
+    },
+    "sql48": {
+      "count": 48
+    },
+    "sqlInventoryPins": {
+      "sites": 53,
+      "files": 18
+    },
+    "scannerInputPins": {
+      "count": 323
+    },
+    "scannerClassification": {
+      "counts": {
+        "asignacion_dinamica_csrf": 10,
+        "identificador_catalogo": 286,
+        "comparacion_perfil_catalogo": 1
+      },
+      "rawFindings": 297,
+      "exitCode": 10,
+      "contextsRejected": [],
+      "scannerRerun": false
+    },
+    "runtimePrivilegeMatrix": {
+      "relations": 53,
+      "protected": 9,
+      "individualPrivilegeCells": 371,
+      "profileChecks": 10,
+      "deniedStatements": 11,
+      "mismatches": [],
+      "postgresRerun": false
+    },
+    "pythonPrivateRecord": {
+      "recordExists": true
+    },
+    "qualityPrivateRecord": {
+      "recordExists": true
+    },
+    "nodePrivateRecord": {
+      "recordExists": true
+    },
+    "browserPrivateRecord": {
+      "recordExists": true
+    },
+    "runtimePrivateRecord": {
+      "recordExists": true
+    },
+    "independentNodeSubset": {
+      "command": [
+        "C:\\RackClick_SVR\\.local\\node-v24.21.0-win-x64\\node.exe",
+        "--test",
+        "--test-reporter=tap",
+        "tests/inventory-rack-svg.test.mjs",
+        "tests/foundation-auth-scope.test.mjs"
+      ],
+      "workingDirectory": "C:\\RackClick_SVR\\.local\\github-installable-20261112\\worktree\\development\\frontend",
+      "exitCode": 0,
+      "tail": [
+        "  ...",
+        "1..29",
+        "# tests 29",
+        "# suites 0",
+        "# pass 29",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# todo 0",
+        "# duration_ms 471.7782"
+      ],
+      "stdoutSha256": "31fb28a4a40cc18ca721b61acd260e04dac3e7265495a93befc749a5986e53fa",
+      "stderr": ""
+    }
+  },
+  "allAutomatedChecksPass": true,
+  "executedByReviewer": [
+    "Python -B read-only integrity/count/classification assertions",
+    "Node --test: inventory-rack-svg.test.mjs + foundation-auth-scope.test.mjs"
+  ],
+  "notExecutedByReviewer": [
+    "PostgreSQL",
+    "HTTP/API",
+    "Quality/vstest",
+    "browser/Edge",
+    "TLS/Windows provider",
+    "Gitleaks scanner",
+    "build/install",
+    "VM/services/credentials"
+  ],
+  "noProductEdits": true,
+  "completedUtc": "2026-11-17T10:04:27.287885+00:00",
+  "head": "25c6226e0c82696e496e483e506035cd7cade4fa",
+  "qaPins": [
+    {
+      "tree": "root",
+      "path": "docs/QA-CASOS-WASCAR.json",
+      "sha256": "17748973272ff3e039af18bac9d6e5daf70c49337ad35e814bae462438803436",
+      "unchanged": true
+    },
+    {
+      "tree": "root",
+      "path": "GUIA-QA-WASCAR.html",
+      "sha256": "379c491503ca65a37d1e00dd679e3b234fde13bd40b4b8d186eecbfdede1bb5f",
+      "unchanged": true
+    },
+    {
+      "tree": "worktree",
+      "path": "docs/QA-CASOS-WASCAR.json",
+      "sha256": "b405f453de04f809beeae185e29192fffd578ba3fe0d2ab0acff9583cea6b698",
+      "unchanged": true
+    },
+    {
+      "tree": "worktree",
+      "path": "GUIA-QA-WASCAR.html",
+      "sha256": "0e759aba85bde305742a10efec725694ad142359dde5df4ac9bcc80f1991a517",
+      "unchanged": true
+    }
+  ],
+  "finalSourceAndPriorEvidencePinsUnchanged": true,
+  "sourceFilesConsulted": [
+    {
+      "path": "development/server/src/RackClick.Server/Program.cs",
+      "sha256": "4942bf5457ceedefff82b25adceb2bdf628a6f0bbb4d2cd637724a4273c35aeb",
+      "symbols": [
+        "middleware API: Host/HTTPS/Origin/sesión/CSRF y logging limitado"
+      ]
+    },
+    {
+      "path": "development/server/src/RackClick.Server/PostgresStore.cs",
+      "sha256": "238d09e683f3aec99213a3cd4639a48b84f05513670f651d07a7c3abac970d7a",
+      "symbols": [
+        "Command",
+        "Can",
+        "RequireCurrentSession",
+        "Session",
+        "RejectReportOperation"
+      ]
+    },
+    {
+      "path": "development/server/src/RackClick.Server/PostgresStore.Authentication.cs",
+      "sha256": "ab148d80144c3b0ba672e2a8ae80764de9a8a65cf84d4774d8305b8eafc683ab",
+      "symbols": [
+        "AuthenticateCore",
+        "LoginOutcome"
+      ]
+    },
+    {
+      "path": "development/server/src/RackClick.Server/AdminUsers.cs",
+      "sha256": "68cb22d572ed8747bf9c49c04298d3c307c91c702387614f9f7d712f957bc513",
+      "symbols": [
+        "RequireSecurity (lectura parcial)"
+      ]
+    },
+    {
+      "path": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "sha256": "302f407acc7857dd97abb7ad7ea15272d88296ba50bee7c6b5fad67502c80d87",
+      "symbols": [
+        "Cmd",
+        "Row",
+        "Snapshot",
+        "ReadAuthorizedSnapshot",
+        "Execute",
+        "Apply",
+        "Hierarchy"
+      ]
+    },
+    {
+      "path": "development/server/src/RackClick.Server/InventoryDataAdministration.cs",
+      "sha256": "b2f20dc879756a645bb26fd9cb24a44c637063a5f9819820cd2ffd94b238b192",
+      "symbols": [
+        "DataAuthority",
+        "DataCounts",
+        "PreviewInventoryData",
+        "InventoryDataOperation",
+        "ExecuteInventoryData",
+        "InsertInventoryData"
+      ]
+    },
+    {
+      "path": "development/server/src/RackClick.Server/InventoryDataAdministrationArchive.cs",
+      "sha256": "dac1651afdf9f19391c2607e9545aa15d0ba0921a74d91950e427da1e5c16ff5",
+      "symbols": [
+        "DataKeys",
+        "DecodeInventoryData",
+        "ParseInventoryData",
+        "ValidateInventoryDataCustomer (lectura parcial)"
+      ]
+    },
+    {
+      "path": "development/server/src/RackClick.Server/InventoryDataAdministrationCancellation.cs",
+      "sha256": "642e545569dea9b801d3147cbc58cf7f58c5161e99552c545d69f333916a619e",
+      "symbols": [
+        "CancelInventoryData",
+        "StoredDataFence"
+      ]
+    },
+    {
+      "path": "development/server/src/RackClick.Server/InventoryDataAdministrationEndpoints.cs",
+      "sha256": "d81f18e6bcc52752dd65d326b3829f42a86ebcb9d3b01ecd5e9caa93113a638d",
+      "symbols": [
+        "MapInventoryDataAdministration",
+        "IsLargeInventoryDataRequest",
+        "Actor"
+      ]
+    },
+    {
+      "path": "development/server/src/RackClick.Server/InventoryPrintableReports.cs",
+      "sha256": "4f8cebc0340c661af3b06c756f1cb38164c48bf7c3b164c480312b0338a26346",
+      "symbols": [
+        "PrintableWriter.Text",
+        "Row",
+        "Cell (lectura parcial)"
+      ]
+    },
+    {
+      "path": "development/server/src/RackClick.Server/InventoryRackSvgReports.cs",
+      "sha256": "6c7b2d25a0ada37cc8f5d5b6491ea25f145c94da79424a04907038bca38a8e73",
+      "symbols": [
+        "ParseRackSvgFilter",
+        "BuildRackSvg escritores XML (lectura parcial)"
+      ]
+    },
+    {
+      "path": "development/server/src/RackClick.Server/InventoryReports.cs",
+      "sha256": "478ee8d7a4d01395b4a028985826e57078ed90786bcb22dee5354c6852ccd439",
+      "symbols": [
+        "BuildReportCsv"
+      ]
+    },
+    {
+      "path": "development/server/src/RackClick.Server/InventorySpreadsheetReports.cs",
+      "sha256": "9fe12235bdb4e994d807b7698432a0632410e0a7f67645ce5f7e816746689caa",
+      "symbols": [
+        "SpreadsheetXml/Row inlineStr (lectura parcial)"
+      ]
+    },
+    {
+      "path": "development/server/src/RackClick.Server/InventoryRc9ExcelReports.cs",
+      "sha256": "6ec34257ef9e77582ea43c01bba2fa9d51a408b80a36d7f1bbc43b45c8a8498d",
+      "symbols": [
+        "Text",
+        "Cell (lectura parcial)"
+      ]
+    },
+    {
+      "path": "development/frontend/src/InventoryRackSvgExport.jsx",
+      "sha256": "81eb6c9e3d83b8ae0697c11b113fd2e96f9cddcff08c5c52209dedcac91feb51",
+      "symbols": [
+        "run",
+        "download",
+        "JSX de nombres"
+      ]
+    },
+    {
+      "path": "development/frontend/src/inventory-rack-svg.ts",
+      "sha256": "e02cee82550737eb3940bd60099f5a6e4857568ffe0e6b7fc6c3dee181122000",
+      "symbols": [
+        "prepareRackSvg",
+        "validateRackSvgXml",
+        "downloadRackSvg (lectura parcial + tests)"
+      ]
+    },
+    {
+      "path": "development/frontend/tests/inventory-rack-svg.test.mjs",
+      "sha256": "007dcb6ba97c638ca2f9a62fdf5788bbd41c746f9730275bd2bd52a981b83733",
+      "symbols": [
+        "suite ejecutada Node"
+      ]
+    },
+    {
+      "path": "development/frontend/tests/foundation-auth-scope.test.mjs",
+      "sha256": "62353b0f2a082eb21060f26606d64e4f18da3eaf29234642e1921348626271c6",
+      "symbols": [
+        "suite ejecutada Node"
+      ]
+    },
+    {
+      "path": "development/server/tests/RackClick.Quality.Tests/InventoryDataAdministrationTests.cs",
+      "sha256": "f0453b4c6de8477d6679335a89df445188e708de3d49e95c92c9faf58df13efc",
+      "symbols": [
+        "PermissionsCsrfOriginActorAndSelectiveBodyLimitsAreEnforced",
+        "ClosedArchiveRejectsDuplicatesUnknownFieldsForeignReferencesAndInvalidHardwareWithoutMutation",
+        "ExplicitCancellationFencesUnrecordedIntentButCannotUndoACommit",
+        "ConcurrentImportsSerializeAndAuthorityRevokedDuringHouseWaitIsRechecked (lectura parcial; no ejecución propia)"
+      ]
+    },
+    {
+      "path": "tools/windows/RackClick.Instance.ps1",
+      "sha256": "d8ca1d6e525c3050ccdfc2adb4d548f168968962895e5e9d47ec70e192b022dc",
+      "symbols": [
+        "Get-InstanceCatalogTables",
+        "Get-InstanceRuntimeGrantsSql",
+        "Get-InstanceMissingTableRightsSql"
+      ]
+    },
+    {
+      "path": "tools/windows/RackClick.Stage.ps1",
+      "sha256": "9d7f2b5fdb9744d68518bf973da09c5c77f2bfdab5d24b7ef796c13298a71891",
+      "symbols": [
+        "Get-StageServerFileCount"
+      ]
+    }
+  ],
+  "evidenceConsulted": [
+    {
+      "path": "BROWSER-RESULTADO.json",
+      "sha256": "6d51d2b11e35e3d73956bd641669880be0f99dc553fab4e7c0a630c6516f3465"
+    },
+    {
+      "path": "BUSQUEDAS.json",
+      "sha256": "9db1000bb69d8c37f631b50244add9ececdb477c6655898b7cc2f3317e30cfcd"
+    },
+    {
+      "path": "CANDIDATA.json",
+      "sha256": "74db3bf24c406113899e1118eff2f645204f31fd79de5aaa1466b2e4af9c5b10"
+    },
+    {
+      "path": "INTEGRIDAD-PREVIA.json",
+      "sha256": "b14c52fc1ef09ea461ea67e32574931d1279637faffaa16a54f3c722e5ffbd8a"
+    },
+    {
+      "path": "INVESTIGACION.md",
+      "sha256": "fc9029e91c3c757698824845b2352a4e486ae06961e1833f001fbfa51b9b3171"
+    },
+    {
+      "path": "MATRIZ.md",
+      "sha256": "41d4d228f617d2fbc3911178bb5d539b260d6b48b2e39ec75bcabf44bca8aab1"
+    },
+    {
+      "path": "NAVEGADOR-COMPROBACIONES.json",
+      "sha256": "851fc45063de50af40538e688b596ed7d6e2e7db8efa1ccbdca5e2ae3a97c702"
+    },
+    {
+      "path": "NODE-RESULTADO.json",
+      "sha256": "ff09eb8cceb4859d49cb019a32a0b3f6879a6c7691f371144884a9c31576244c"
+    },
+    {
+      "path": "PYTHON-RESULTADO.json",
+      "sha256": "3e9800970899fc199e58384fea3b1a92c29bb462bcc8f114a42f4bab6ff9a648"
+    },
+    {
+      "path": "QUALITY-RESULTADO.json",
+      "sha256": "fe23d6c8e0f7e9a1fd878b2646caa4b3dfe12117a18d37a8dc26f147bdc3c05e"
+    },
+    {
+      "path": "REPRODUCIR-run_checks.py",
+      "sha256": "53700e9310c720fe99cf7dfe34f0f329cd999751f2f6f0f2918505a905bc8600"
+    },
+    {
+      "path": "REPRODUCIR-runtime_profile.py",
+      "sha256": "f40e5b5f4ef95ebf142e94804048c8eef62080bbbcbeeb56dfcaca28d256f4d0"
+    },
+    {
+      "path": "REPRODUCIR-static_review.py",
+      "sha256": "6c5bebf6fe3aa825e6f7e9eb4045ac16aea3b108b1cc473e6c898c33ac0a53d0"
+    },
+    {
+      "path": "RESULTADOS.md",
+      "sha256": "7b9d98c21d6814d87a1d1a6a99eb69eb4d8c903fbbfd4907850876a0de28723e"
+    },
+    {
+      "path": "RUNTIME-PRIVILEGIOS.json",
+      "sha256": "35fa23507383a312cfdd8e73664c3c593a3c5aa802cb6217d466580abb2d1388"
+    },
+    {
+      "path": "RUNTIME-RESULTADO.json",
+      "sha256": "a55e8bc0b26bdc80fc01aaa38c063d6b540caf7c917cd8685f3ee22e7558426b"
+    },
+    {
+      "path": "SQL-INVENTARIO.json",
+      "sha256": "83ac9ed64f53b674ac35a46e349e5f6f20f4b86a37e1a86d209520d015d37da1"
+    }
+  ],
+  "findings": [
+    {
+      "id": "REV-47-01",
+      "severity": "low",
+      "type": "evidence_reproduction",
+      "status": "documented",
+      "description": "Dos copias archivadas REPRODUCIR derivan ROOT de __file__ y no se ejecutan desde evidence; RESULTADOS ya indica ubicación privada original. No invalida resultados ni es defecto de producto."
+    }
+  ],
+  "productFindingsBlocking": 0,
+  "reviewScope": "Criterio literal acotado F-12.04; no SAST completo, pentest, adopción ni F-12.05",
+  "ledgerEdited": false,
+  "credentialAccessed": false,
+  "vmAccessed": false,
+  "buildPerformed": false,
+  "installed": false,
+  "committed": false
+}

@@ -3,11 +3,78 @@ import argparse
 import hashlib
 import html
 import json
+import stat
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 CATALOG = ROOT / 'docs/QA-CASOS-WASCAR.json'
 OUTPUT = ROOT / 'GUIA-QA-WASCAR.html'
+
+
+def selected_candidate(directory, cfg):
+    """Measure a selected application snapshot, never its DB or private accounts.
+
+    This is an availability hint at generation time, not a running-host attestation.
+    Unknown/missing/redirected artifacts fail closed for candidate-bound cases only.
+    """
+    def plain(path):
+        for item in (path, *path.parents):
+            info = item.lstat()
+            if stat.S_ISLNK(info.st_mode) or getattr(info, 'st_file_attributes', 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+                raise ValueError('Redirected QA artifact')
+        return path
+
+    def digest(path):
+        plain(path)
+        if not path.is_file():
+            raise ValueError('Missing QA artifact')
+        with path.open('rb') as stream:
+            return hashlib.file_digest(stream, 'sha256').hexdigest()
+
+    try:
+        original = Path(cfg.get('artifactDirectory', str(directory)))
+        if not original.is_absolute() or '..' in original.parts:
+            return None
+        artifacts = plain(original).resolve(strict=True)
+        if artifacts != directory and artifacts.parent != directory / 'versions':
+            return None
+        manifest = plain(artifacts / 'manifest.json')
+        if manifest.stat().st_size > 1_000_000:
+            return None
+        manifest_bytes = manifest.read_bytes()
+        data = json.loads(manifest_bytes)
+        if data.get('kind') != 'RackClickDistributionManifest' or set(data.get('distributions', {})) != {'server', 'frontend'}:
+            return None
+        expected = {}
+        for section, files in data['distributions'].items():
+            for name, value in files.items():
+                parts = name.split('/')
+                if not name or any(p in ('', '.', '..') or ':' in p or '\\' in p for p in parts):
+                    return None
+                expected[section + '/' + name] = value
+        if not 2 <= len(expected) <= 1000 or data.get('fileCount') != len(expected):
+            return None
+        actual = set()
+        pending = [artifacts / section for section in ('server', 'frontend')]
+        while pending:
+            folder = plain(pending.pop())
+            for child in folder.iterdir():
+                plain(child)
+                if child.is_dir():
+                    pending.append(child)
+                elif child.is_file():
+                    actual.add(child.relative_to(artifacts).as_posix())
+                else:
+                    return None
+        if actual != set(expected) or any(digest(artifacts / name) != value for name, value in expected.items()):
+            return None
+        pair = dict(bundle=expected['frontend/app.js'], dll=expected['server/RackClick.Server.dll'],
+                    manifest=hashlib.sha256(manifest_bytes).hexdigest(), schema=data['schema'], fileCount=len(expected))
+        if pair['bundle'] != cfg.get('bundleSha256') or pair['dll'] != cfg.get('dllSha256'):
+            return None
+        return pair
+    except (OSError, ValueError, TypeError, KeyError, AttributeError):
+        return None
 
 
 def context(root=ROOT, profile='manual'):
@@ -29,6 +96,7 @@ def context(root=ROOT, profile='manual'):
                   configured=True)
     restored = directory / 'RESTORE-ESTADO.json'
     result['restored'] = profile == 'rc9' and restored.is_file() and json.loads(restored.read_text(encoding='utf-8')).get('restored') is True
+    result['selectedCandidate'] = selected_candidate(directory, cfg)
     return result
 
 
@@ -38,6 +106,9 @@ def render(catalog, ctx):
         raise ValueError('Duplicate QA IDs')
     rows = []
     metadata = {}
+    group_candidate_available = (ctx['configured'] and ctx['roles'] and
+        any(ctx.get('selectedCandidate') == build and ctx['bundle'] == build['bundle'] and
+            ctx.get('dll') == build['dll'] for build in catalog.get('inventoryGroupUndoBuilds', [])))
     member_builds = catalog.get('membersBuilds', [{'bundle': catalog.get('membersBundle'), 'dll': catalog.get('membersDll')}])
     customer_member_builds = catalog.get('customerMembersBuilds', [{'bundle': catalog.get('customerMembersBundle'), 'dll': catalog.get('customerMembersDll')}])
     grant_builds = catalog.get('grantBuilds', [])
@@ -107,11 +178,13 @@ def render(catalog, ctx):
     }
     for case in cases:
         feature = case['feature']
-        if feature not in ('base', 'roles', 'groupsGui', 'membersGui', 'customerMembersGui', 'grantsGui', 'userStateGui', 'userPasswordGui', 'userSessionsGui', 'userEffectivePermissionsGui', 'auditGui', 'auditFiltersGui', 'auditDetailsGui', 'auditAdministrativeGui', 'adminNavigationGui', 'inventoryMovementGui', 'adminSelectionGui', 'inventoryDuplicateGui', 'inventoryPoeFaceGui', 'restored', 'planned') and feature not in additional_builds or not case['steps']:
+        if feature not in ('base', 'roles', 'groupsGui', 'membersGui', 'customerMembersGui', 'grantsGui', 'userStateGui', 'userPasswordGui', 'userSessionsGui', 'userEffectivePermissionsGui', 'auditGui', 'auditFiltersGui', 'auditDetailsGui', 'auditAdministrativeGui', 'adminNavigationGui', 'inventoryMovementGui', 'adminSelectionGui', 'inventoryDuplicateGui', 'inventoryPoeFaceGui', 'inventoryGroupUndoGui', 'restored', 'planned') and feature not in additional_builds or not case['steps']:
             raise ValueError('Invalid QA case')
         available = ctx['configured'] and (feature == 'base' or feature == 'roles' and ctx['roles'] or
                     feature == 'groupsGui' and (ctx['bundle'] in catalog.get('groupsBundles', [catalog['groupsBundle']]) or any(ctx['bundle'] == build['bundle'] and ctx.get('dll') == build['dll'] for build in group_builds)) or feature == 'membersGui' and any(ctx['bundle'] == build['bundle'] and ctx.get('dll') == build['dll'] for build in member_builds) or feature == 'customerMembersGui' and any(ctx['bundle'] == build['bundle'] and ctx.get('dll') == build['dll'] for build in customer_member_builds) or feature == 'grantsGui' and any(ctx['bundle'] == build['bundle'] and ctx.get('dll') == build['dll'] for build in grant_builds) or feature == 'userStateGui' and any(ctx['bundle'] == build['bundle'] and ctx.get('dll') == build['dll'] for build in user_state_builds) or feature == 'userPasswordGui' and any(ctx['bundle'] == build['bundle'] and ctx.get('dll') == build['dll'] for build in user_password_builds) or feature == 'userSessionsGui' and any(ctx['bundle'] == build['bundle'] and ctx.get('dll') == build['dll'] for build in user_sessions_builds) or feature == 'userEffectivePermissionsGui' and ctx['roles'] and any(ctx['bundle'] == build['bundle'] and ctx.get('dll') == build['dll'] for build in user_effective_permissions_builds) or feature == 'auditGui' and ctx['roles'] and any(ctx['bundle'] == build['bundle'] and ctx.get('dll') == build['dll'] for build in audit_builds) or feature == 'auditFiltersGui' and ctx['roles'] and any(ctx['bundle'] == build['bundle'] and ctx.get('dll') == build['dll'] for build in audit_filter_builds) or feature == 'auditDetailsGui' and ctx['roles'] and any(ctx['bundle'] == build['bundle'] and ctx.get('dll') == build['dll'] for build in audit_detail_builds) or feature == 'auditAdministrativeGui' and ctx['roles'] and any(ctx['bundle'] == build['bundle'] and ctx.get('dll') == build['dll'] for build in audit_administrative_builds) or feature == 'adminNavigationGui' and ctx['roles'] and any(ctx['bundle'] == build['bundle'] and ctx.get('dll') == build['dll'] for build in admin_navigation_builds) or feature == 'inventoryMovementGui' and ctx['roles'] and any(ctx['bundle'] == build['bundle'] and ctx.get('dll') == build['dll'] for build in inventory_movement_builds) or feature == 'adminSelectionGui' and ctx['roles'] and any(ctx['bundle'] == build['bundle'] and ctx.get('dll') == build['dll'] for build in admin_selection_builds) or feature == 'inventoryDuplicateGui' and ctx['roles'] and any(ctx['bundle'] == build['bundle'] and ctx.get('dll') == build['dll'] for build in inventory_duplicate_builds) or feature == 'inventoryPoeFaceGui' and ctx['roles'] and any(ctx['bundle'] == build['bundle'] and ctx.get('dll') == build['dll'] for build in inventory_poe_face_builds) or feature == 'restored' and ctx.get('restored', False) or feature in additional_builds and ctx['roles'] and any(ctx['bundle'] == build['bundle'] and ctx.get('dll') == build['dll'] for build in additional_builds[feature]))
         fingerprint = hashlib.sha256(json.dumps(case, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+        if feature == 'inventoryGroupUndoGui':
+            available = group_candidate_available
         metadata[case['id']] = {'hash': fingerprint, 'available': available}
         e = html.escape
         steps = ''.join('<li>' + e(s) + '</li>' for s in case['steps'])

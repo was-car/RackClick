@@ -1,0 +1,830 @@
+{
+  "schemaVersion": 1,
+  "catalogId": "I02-inventory-compensation-v1",
+  "date": "2026-11-17",
+  "scope": "Finite inventory command catalogue plus typed variants; no general Undo/Redo implementation or approved scope reduction",
+  "status": "defined_reviewed_implementation_pending",
+  "currentCandidate": {
+    "id": "F12-48-01",
+    "schema": 48,
+    "serverSha256": "768df75ea0db5afa349d4d8a4191856cd83b29a19b35ab4d1541b3b5f3f177bf",
+    "frontendSha256": "f46d3b692a6c04a73753425ae29bf809090456992792bc39a2f0478d9181dff7",
+    "installedCandidateNotChanged": true
+  },
+  "dispatchSource": "development/server/src/RackClick.Server/InventoryStore.cs",
+  "dispatchSourceSha256": "302f407acc7857dd97abb7ad7ea15272d88296ba50bee7c6b5fad67502c80d87",
+  "observedCommandCount": 33,
+  "observedCommands": [
+    {
+      "id": "C01",
+      "command": "building.create",
+      "handler": "Hierarchy",
+      "family": "hierarchy",
+      "currentForward": "dispatched_subject_to_existing_rules",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "contractDisposition": "included_pending_implementation",
+      "inverseIntent": "remove_created_subgraph",
+      "currentCommandCapability": "inventory.edit",
+      "futureAuthorization": "Revalidar read y la capacidad del efecto real. Eliminar sitio/edificio/sala/rack/equipo exige inventory.delete; reducción de grupos por editPortGroups conserva read+edit. Revalidar acceso a catálogo/plantilla/perfil cuando corresponda; no reutilizar ciegamente el helper actual para nuevas inversas de borrado.",
+      "requiredEvidence": "Fila completa, padre/ubicación y propiedades, dependencias incidentes, existencia y capacidad actuales.",
+      "reason": "Sin manejador inverso autorizado/validado para esta acción; el forward y su auditoría no acreditan compensación.",
+      "nextCheckpoints": [
+        "I-02.02",
+        "I-02.03",
+        "I-02.04",
+        "I-02.05"
+      ]
+    },
+    {
+      "id": "C02",
+      "command": "building.delete",
+      "handler": "Hierarchy",
+      "family": "hierarchy",
+      "currentForward": "dispatched_subject_to_existing_rules",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "contractDisposition": "included_pending_implementation",
+      "inverseIntent": "restore_removed_rows",
+      "currentCommandCapability": "inventory.delete",
+      "futureAuthorization": "Revalidar read y la capacidad del efecto real. Eliminar sitio/edificio/sala/rack/equipo exige inventory.delete; reducción de grupos por editPortGroups conserva read+edit. Revalidar acceso a catálogo/plantilla/perfil cuando corresponda; no reutilizar ciegamente el helper actual para nuevas inversas de borrado.",
+      "requiredEvidence": "Fila completa, padre/ubicación y propiedades, dependencias incidentes, existencia y capacidad actuales.",
+      "reason": "Sin manejador inverso autorizado/validado para esta acción; el forward y su auditoría no acreditan compensación.",
+      "nextCheckpoints": [
+        "I-02.02",
+        "I-02.03",
+        "I-02.04",
+        "I-02.05"
+      ]
+    },
+    {
+      "id": "C03",
+      "command": "building.update",
+      "handler": "Hierarchy",
+      "family": "hierarchy",
+      "currentForward": "dispatched_subject_to_existing_rules",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "contractDisposition": "included_pending_implementation",
+      "inverseIntent": "restore_prior_rows_or_relation",
+      "currentCommandCapability": "inventory.edit",
+      "futureAuthorization": "Revalidar read y la capacidad del efecto real. Eliminar sitio/edificio/sala/rack/equipo exige inventory.delete; reducción de grupos por editPortGroups conserva read+edit. Revalidar acceso a catálogo/plantilla/perfil cuando corresponda; no reutilizar ciegamente el helper actual para nuevas inversas de borrado.",
+      "requiredEvidence": "Fila completa, padre/ubicación y propiedades, dependencias incidentes, existencia y capacidad actuales.",
+      "reason": "Sin manejador inverso autorizado/validado para esta acción; el forward y su auditoría no acreditan compensación.",
+      "nextCheckpoints": [
+        "I-02.02",
+        "I-02.03",
+        "I-02.04",
+        "I-02.05"
+      ]
+    },
+    {
+      "id": "C04",
+      "command": "connections.create",
+      "handler": "Connections",
+      "family": "connections",
+      "currentForward": "dispatched_subject_to_existing_rules",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "contractDisposition": "included_pending_implementation",
+      "inverseIntent": "remove_created_subgraph",
+      "currentCommandCapability": "inventory.edit",
+      "futureAuthorization": "Revalidar read y la capacidad del efecto real. Eliminar sitio/edificio/sala/rack/equipo exige inventory.delete; reducción de grupos por editPortGroups conserva read+edit. Revalidar acceso a catálogo/plantilla/perfil cuando corresponda; no reutilizar ciegamente el helper actual para nuevas inversas de borrado.",
+      "requiredEvidence": "Fila del cable y ambos extremos/ordinales, atributos/fechas/estado; ocupación, reserva y compatibilidad vigentes; lote atómico.",
+      "reason": "Sin manejador inverso autorizado/validado para esta acción; el forward y su auditoría no acreditan compensación.",
+      "nextCheckpoints": [
+        "I-02.02",
+        "I-02.03",
+        "I-02.04",
+        "I-02.05"
+      ]
+    },
+    {
+      "id": "C05",
+      "command": "connections.createBatch",
+      "handler": "Connections",
+      "family": "connections",
+      "currentForward": "dispatched_subject_to_existing_rules",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "contractDisposition": "included_pending_implementation",
+      "inverseIntent": "remove_created_subgraph",
+      "currentCommandCapability": "inventory.edit",
+      "futureAuthorization": "Revalidar read y la capacidad del efecto real. Eliminar sitio/edificio/sala/rack/equipo exige inventory.delete; reducción de grupos por editPortGroups conserva read+edit. Revalidar acceso a catálogo/plantilla/perfil cuando corresponda; no reutilizar ciegamente el helper actual para nuevas inversas de borrado.",
+      "requiredEvidence": "Fila del cable y ambos extremos/ordinales, atributos/fechas/estado; ocupación, reserva y compatibilidad vigentes; lote atómico.",
+      "reason": "Sin manejador inverso autorizado/validado para esta acción; el forward y su auditoría no acreditan compensación.",
+      "nextCheckpoints": [
+        "I-02.02",
+        "I-02.03",
+        "I-02.04",
+        "I-02.05"
+      ]
+    },
+    {
+      "id": "C06",
+      "command": "connections.disconnect",
+      "handler": "Connections",
+      "family": "connections",
+      "currentForward": "dispatched_subject_to_existing_rules",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "contractDisposition": "included_pending_implementation",
+      "inverseIntent": "restore_removed_rows",
+      "currentCommandCapability": "inventory.edit",
+      "futureAuthorization": "Revalidar read y la capacidad del efecto real. Eliminar sitio/edificio/sala/rack/equipo exige inventory.delete; reducción de grupos por editPortGroups conserva read+edit. Revalidar acceso a catálogo/plantilla/perfil cuando corresponda; no reutilizar ciegamente el helper actual para nuevas inversas de borrado.",
+      "requiredEvidence": "Fila del cable y ambos extremos/ordinales, atributos/fechas/estado; ocupación, reserva y compatibilidad vigentes; lote atómico.",
+      "reason": "Sin manejador inverso autorizado/validado para esta acción; el forward y su auditoría no acreditan compensación.",
+      "nextCheckpoints": [
+        "I-02.02",
+        "I-02.03",
+        "I-02.04",
+        "I-02.05"
+      ]
+    },
+    {
+      "id": "C07",
+      "command": "connections.reconnect",
+      "handler": "Connections",
+      "family": "connections",
+      "currentForward": "dispatched_subject_to_existing_rules",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "contractDisposition": "included_pending_implementation",
+      "inverseIntent": "restore_prior_rows_or_relation",
+      "currentCommandCapability": "inventory.edit",
+      "futureAuthorization": "Revalidar read y la capacidad del efecto real. Eliminar sitio/edificio/sala/rack/equipo exige inventory.delete; reducción de grupos por editPortGroups conserva read+edit. Revalidar acceso a catálogo/plantilla/perfil cuando corresponda; no reutilizar ciegamente el helper actual para nuevas inversas de borrado.",
+      "requiredEvidence": "Fila del cable y ambos extremos/ordinales, atributos/fechas/estado; ocupación, reserva y compatibilidad vigentes; lote atómico.",
+      "reason": "Sin manejador inverso autorizado/validado para esta acción; el forward y su auditoría no acreditan compensación.",
+      "nextCheckpoints": [
+        "I-02.02",
+        "I-02.03",
+        "I-02.04",
+        "I-02.05"
+      ]
+    },
+    {
+      "id": "C08",
+      "command": "connections.update",
+      "handler": "Connections",
+      "family": "connections",
+      "currentForward": "dispatched_subject_to_existing_rules",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "contractDisposition": "included_pending_implementation",
+      "inverseIntent": "restore_prior_rows_or_relation",
+      "currentCommandCapability": "inventory.edit",
+      "futureAuthorization": "Revalidar read y la capacidad del efecto real. Eliminar sitio/edificio/sala/rack/equipo exige inventory.delete; reducción de grupos por editPortGroups conserva read+edit. Revalidar acceso a catálogo/plantilla/perfil cuando corresponda; no reutilizar ciegamente el helper actual para nuevas inversas de borrado.",
+      "requiredEvidence": "Fila del cable y ambos extremos/ordinales, atributos/fechas/estado; ocupación, reserva y compatibilidad vigentes; lote atómico.",
+      "reason": "Sin manejador inverso autorizado/validado para esta acción; el forward y su auditoría no acreditan compensación.",
+      "nextCheckpoints": [
+        "I-02.02",
+        "I-02.03",
+        "I-02.04",
+        "I-02.05"
+      ]
+    },
+    {
+      "id": "C09",
+      "command": "device.create",
+      "handler": "Device",
+      "family": "device",
+      "currentForward": "dispatched_subject_to_existing_rules",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "contractDisposition": "included_pending_implementation",
+      "inverseIntent": "remove_created_subgraph",
+      "currentCommandCapability": "inventory.edit",
+      "futureAuthorization": "Revalidar read y la capacidad del efecto real. Eliminar sitio/edificio/sala/rack/equipo exige inventory.delete; reducción de grupos por editPortGroups conserva read+edit. Revalidar acceso a catálogo/plantilla/perfil cuando corresponda; no reutilizar ciegamente el helper actual para nuevas inversas de borrado.",
+      "requiredEvidence": "Fila completa y contexto de sala/rack/montaje/orden; hijos, puertos y cables afectados; no desplazar ocupantes.",
+      "reason": "Sin manejador inverso autorizado/validado para esta acción; el forward y su auditoría no acreditan compensación.",
+      "nextCheckpoints": [
+        "I-02.02",
+        "I-02.03",
+        "I-02.04",
+        "I-02.05"
+      ]
+    },
+    {
+      "id": "C10",
+      "command": "device.createFromCatalog",
+      "handler": "CreateFromCatalog",
+      "family": "template_creation",
+      "currentForward": "dispatched_subject_to_existing_rules",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "contractDisposition": "included_pending_implementation",
+      "inverseIntent": "remove_created_subgraph",
+      "currentCommandCapability": "inventory.edit",
+      "futureAuthorization": "Revalidar read y la capacidad del efecto real. Eliminar sitio/edificio/sala/rack/equipo exige inventory.delete; reducción de grupos por editPortGroups conserva read+edit. Revalidar acceso a catálogo/plantilla/perfil cuando corresponda; no reutilizar ciegamente el helper actual para nuevas inversas de borrado.",
+      "requiredEvidence": "Definición y revisión usadas, todos los UUID creados y permisos actuales de la fuente; no regenerar desde una plantilla distinta.",
+      "reason": "Sin manejador inverso autorizado/validado para esta acción; el forward y su auditoría no acreditan compensación.",
+      "nextCheckpoints": [
+        "I-02.02",
+        "I-02.03",
+        "I-02.04",
+        "I-02.05"
+      ]
+    },
+    {
+      "id": "C11",
+      "command": "device.createFromPrivateTemplate",
+      "handler": "CreateFromPrivateTemplate",
+      "family": "template_creation",
+      "currentForward": "dispatched_subject_to_existing_rules",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "contractDisposition": "included_pending_implementation",
+      "inverseIntent": "remove_created_subgraph",
+      "currentCommandCapability": "inventory.edit",
+      "futureAuthorization": "Revalidar read y la capacidad del efecto real. Eliminar sitio/edificio/sala/rack/equipo exige inventory.delete; reducción de grupos por editPortGroups conserva read+edit. Revalidar acceso a catálogo/plantilla/perfil cuando corresponda; no reutilizar ciegamente el helper actual para nuevas inversas de borrado.",
+      "requiredEvidence": "Definición y revisión usadas, todos los UUID creados y permisos actuales de la fuente; no regenerar desde una plantilla distinta.",
+      "reason": "Sin manejador inverso autorizado/validado para esta acción; el forward y su auditoría no acreditan compensación.",
+      "nextCheckpoints": [
+        "I-02.02",
+        "I-02.03",
+        "I-02.04",
+        "I-02.05"
+      ]
+    },
+    {
+      "id": "C12",
+      "command": "device.createFromSharedTemplate",
+      "handler": "CreateFromSharedTemplate",
+      "family": "template_creation",
+      "currentForward": "dispatched_subject_to_existing_rules",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "contractDisposition": "included_pending_implementation",
+      "inverseIntent": "remove_created_subgraph",
+      "currentCommandCapability": "inventory.edit",
+      "futureAuthorization": "Revalidar read y la capacidad del efecto real. Eliminar sitio/edificio/sala/rack/equipo exige inventory.delete; reducción de grupos por editPortGroups conserva read+edit. Revalidar acceso a catálogo/plantilla/perfil cuando corresponda; no reutilizar ciegamente el helper actual para nuevas inversas de borrado.",
+      "requiredEvidence": "Definición y revisión usadas, todos los UUID creados y permisos actuales de la fuente; no regenerar desde una plantilla distinta.",
+      "reason": "Sin manejador inverso autorizado/validado para esta acción; el forward y su auditoría no acreditan compensación.",
+      "nextCheckpoints": [
+        "I-02.02",
+        "I-02.03",
+        "I-02.04",
+        "I-02.05"
+      ]
+    },
+    {
+      "id": "C13",
+      "command": "device.createHardware",
+      "handler": "CreateHardware",
+      "family": "hardware",
+      "currentForward": "dispatched_subject_to_existing_rules",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "contractDisposition": "included_pending_implementation",
+      "inverseIntent": "remove_created_subgraph",
+      "currentCommandCapability": "inventory.edit",
+      "futureAuthorization": "Revalidar read y la capacidad del efecto real. Eliminar sitio/edificio/sala/rack/equipo exige inventory.delete; reducción de grupos por editPortGroups conserva read+edit. Revalidar acceso a catálogo/plantilla/perfil cuando corresponda; no reutilizar ciegamente el helper actual para nuevas inversas de borrado.",
+      "requiredEvidence": "Objeto/grupos/puertos/perfil/revisión/cotas, soporte/slot/capacidad y montaje; padres existentes y sin ocupantes ajenos.",
+      "reason": "Sin manejador inverso autorizado/validado para esta acción; el forward y su auditoría no acreditan compensación.",
+      "nextCheckpoints": [
+        "I-02.02",
+        "I-02.03",
+        "I-02.04",
+        "I-02.05"
+      ]
+    },
+    {
+      "id": "C14",
+      "command": "device.delete",
+      "handler": "DeleteInventory",
+      "family": "inventory_delete",
+      "currentForward": "dispatched_subject_to_existing_rules",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "contractDisposition": "included_pending_implementation",
+      "inverseIntent": "restore_removed_rows",
+      "currentCommandCapability": "inventory.delete",
+      "futureAuthorization": "Revalidar read y la capacidad del efecto real. Eliminar sitio/edificio/sala/rack/equipo exige inventory.delete; reducción de grupos por editPortGroups conserva read+edit. Revalidar acceso a catálogo/plantilla/perfil cuando corresponda; no reutilizar ciegamente el helper actual para nuevas inversas de borrado.",
+      "requiredEvidence": "Árbol/filas/IDs/fechas/propiedades/montajes y todos los cables/endpoints incidentes, incluso externos al lote; restauración íntegra sin UPSERT.",
+      "reason": "Sin manejador inverso autorizado/validado para esta acción; el forward y su auditoría no acreditan compensación.",
+      "nextCheckpoints": [
+        "I-02.02",
+        "I-02.03",
+        "I-02.04",
+        "I-02.05"
+      ]
+    },
+    {
+      "id": "C15",
+      "command": "device.editPortGroups",
+      "handler": "EditPortGroups",
+      "family": "port_groups",
+      "currentForward": "dispatched_subject_to_existing_rules",
+      "currentUndo": "partial",
+      "currentRedo": "not_implemented",
+      "contractDisposition": "existing_variants_preserved_remaining_variants_pending",
+      "inverseIntent": "restore_prior_rows_or_relation",
+      "currentCommandCapability": "inventory.edit",
+      "futureAuthorization": "Revalidar read y la capacidad del efecto real. Eliminar sitio/edificio/sala/rack/equipo exige inventory.delete; reducción de grupos por editPortGroups conserva read+edit. Revalidar acceso a catálogo/plantilla/perfil cuando corresponda; no reutilizar ciegamente el helper actual para nuevas inversas de borrado.",
+      "requiredEvidence": "Grupos/puertos/conexiones/endpoints completos, dispositivo/perfil y orden/identidad. Puras ya soportadas; mixtas/reordenadas/retype siguen pendientes.",
+      "reason": "Cobertura sólo de variantes explicitadas; no generalizar a todos los campos o ediciones estructurales.",
+      "nextCheckpoints": [
+        "I-02.02",
+        "I-02.03",
+        "I-02.04",
+        "I-02.05"
+      ]
+    },
+    {
+      "id": "C16",
+      "command": "device.move",
+      "handler": "Device",
+      "family": "device",
+      "currentForward": "dispatched_subject_to_existing_rules",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "contractDisposition": "included_pending_implementation",
+      "inverseIntent": "restore_prior_rows_or_relation",
+      "currentCommandCapability": "inventory.edit",
+      "futureAuthorization": "Revalidar read y la capacidad del efecto real. Eliminar sitio/edificio/sala/rack/equipo exige inventory.delete; reducción de grupos por editPortGroups conserva read+edit. Revalidar acceso a catálogo/plantilla/perfil cuando corresponda; no reutilizar ciegamente el helper actual para nuevas inversas de borrado.",
+      "requiredEvidence": "Fila completa y contexto de sala/rack/montaje/orden; hijos, puertos y cables afectados; no desplazar ocupantes.",
+      "reason": "Sin manejador inverso autorizado/validado para esta acción; el forward y su auditoría no acreditan compensación.",
+      "nextCheckpoints": [
+        "I-02.02",
+        "I-02.03",
+        "I-02.04",
+        "I-02.05"
+      ]
+    },
+    {
+      "id": "C17",
+      "command": "device.reorder",
+      "handler": "Device",
+      "family": "device",
+      "currentForward": "dispatched_subject_to_existing_rules",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "contractDisposition": "included_pending_implementation",
+      "inverseIntent": "restore_prior_rows_or_relation",
+      "currentCommandCapability": "inventory.edit",
+      "futureAuthorization": "Revalidar read y la capacidad del efecto real. Eliminar sitio/edificio/sala/rack/equipo exige inventory.delete; reducción de grupos por editPortGroups conserva read+edit. Revalidar acceso a catálogo/plantilla/perfil cuando corresponda; no reutilizar ciegamente el helper actual para nuevas inversas de borrado.",
+      "requiredEvidence": "Fila completa y contexto de sala/rack/montaje/orden; hijos, puertos y cables afectados; no desplazar ocupantes.",
+      "reason": "Sin manejador inverso autorizado/validado para esta acción; el forward y su auditoría no acreditan compensación.",
+      "nextCheckpoints": [
+        "I-02.02",
+        "I-02.03",
+        "I-02.04",
+        "I-02.05"
+      ]
+    },
+    {
+      "id": "C18",
+      "command": "device.update",
+      "handler": "Device",
+      "family": "device",
+      "currentForward": "dispatched_subject_to_existing_rules",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "contractDisposition": "included_pending_implementation",
+      "inverseIntent": "restore_prior_rows_or_relation",
+      "currentCommandCapability": "inventory.edit",
+      "futureAuthorization": "Revalidar read y la capacidad del efecto real. Eliminar sitio/edificio/sala/rack/equipo exige inventory.delete; reducción de grupos por editPortGroups conserva read+edit. Revalidar acceso a catálogo/plantilla/perfil cuando corresponda; no reutilizar ciegamente el helper actual para nuevas inversas de borrado.",
+      "requiredEvidence": "Fila completa y contexto de sala/rack/montaje/orden; hijos, puertos y cables afectados; no desplazar ocupantes.",
+      "reason": "Sin manejador inverso autorizado/validado para esta acción; el forward y su auditoría no acreditan compensación.",
+      "nextCheckpoints": [
+        "I-02.02",
+        "I-02.03",
+        "I-02.04",
+        "I-02.05"
+      ]
+    },
+    {
+      "id": "C19",
+      "command": "devices.delete",
+      "handler": "DeleteInventory",
+      "family": "inventory_delete",
+      "currentForward": "dispatched_subject_to_existing_rules",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "contractDisposition": "included_pending_implementation",
+      "inverseIntent": "restore_removed_rows",
+      "currentCommandCapability": "inventory.delete",
+      "futureAuthorization": "Revalidar read y la capacidad del efecto real. Eliminar sitio/edificio/sala/rack/equipo exige inventory.delete; reducción de grupos por editPortGroups conserva read+edit. Revalidar acceso a catálogo/plantilla/perfil cuando corresponda; no reutilizar ciegamente el helper actual para nuevas inversas de borrado.",
+      "requiredEvidence": "Árbol/filas/IDs/fechas/propiedades/montajes y todos los cables/endpoints incidentes, incluso externos al lote; restauración íntegra sin UPSERT.",
+      "reason": "Sin manejador inverso autorizado/validado para esta acción; el forward y su auditoría no acreditan compensación.",
+      "nextCheckpoints": [
+        "I-02.02",
+        "I-02.03",
+        "I-02.04",
+        "I-02.05"
+      ]
+    },
+    {
+      "id": "C20",
+      "command": "operations.compensate",
+      "handler": "CompensatePorts",
+      "family": "compensation_control",
+      "currentForward": "dispatched_subject_to_existing_rules",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "contractDisposition": "typed_chain_and_redo_pending",
+      "inverseIntent": "meta",
+      "currentCommandCapability": "inventory.edit",
+      "futureAuthorization": "Revalidar read y la capacidad del efecto real. Eliminar sitio/edificio/sala/rack/equipo exige inventory.delete; reducción de grupos por editPortGroups conserva read+edit. Revalidar acceso a catálogo/plantilla/perfil cuando corresponda; no reutilizar ciegamente el helper actual para nuevas inversas de borrado.",
+      "requiredEvidence": "Enlace causal a operación propia y variante tipada; no compensar ciegamente cualquier compensación. Rehacer necesita contrato explícito nuevo.",
+      "reason": "Sólo despacha atributos y grupos puros; no existe Rehacer de la compensación ni inversa genérica de su recibo.",
+      "nextCheckpoints": [
+        "I-02.02",
+        "I-02.03",
+        "I-02.04",
+        "I-02.05"
+      ],
+      "currentControlRole": "bounded_compensation_dispatcher"
+    },
+    {
+      "id": "C21",
+      "command": "ports.update",
+      "handler": "UpdatePorts",
+      "family": "port_attributes",
+      "currentForward": "dispatched_subject_to_existing_rules",
+      "currentUndo": "partial",
+      "currentRedo": "not_implemented",
+      "contractDisposition": "existing_variants_preserved_remaining_variants_pending",
+      "inverseIntent": "restore_prior_rows_or_relation",
+      "currentCommandCapability": "inventory.edit",
+      "futureAuthorization": "Revalidar read y la capacidad del efecto real. Eliminar sitio/edificio/sala/rack/equipo exige inventory.delete; reducción de grupos por editPortGroups conserva read+edit. Revalidar acceso a catálogo/plantilla/perfil cuando corresponda; no reutilizar ciegamente el helper actual para nuevas inversas de borrado.",
+      "requiredEvidence": "Filas completas antes/después, mismo equipo/grupo/familia/IDs; seis campos públicos y alias RJ45 derivados ya acotados. Roles/properties requieren ampliar evidencia y reglas.",
+      "reason": "Cobertura sólo de variantes explicitadas; no generalizar a todos los campos o ediciones estructurales.",
+      "nextCheckpoints": [
+        "I-02.02",
+        "I-02.03",
+        "I-02.04",
+        "I-02.05"
+      ]
+    },
+    {
+      "id": "C22",
+      "command": "rack.assignRoom",
+      "handler": "Hierarchy",
+      "family": "hierarchy",
+      "currentForward": "dispatched_subject_to_existing_rules",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "contractDisposition": "included_pending_implementation",
+      "inverseIntent": "restore_prior_rows_or_relation",
+      "currentCommandCapability": "inventory.edit",
+      "futureAuthorization": "Revalidar read y la capacidad del efecto real. Eliminar sitio/edificio/sala/rack/equipo exige inventory.delete; reducción de grupos por editPortGroups conserva read+edit. Revalidar acceso a catálogo/plantilla/perfil cuando corresponda; no reutilizar ciegamente el helper actual para nuevas inversas de borrado.",
+      "requiredEvidence": "Fila completa, padre/ubicación y propiedades, dependencias incidentes, existencia y capacidad actuales.",
+      "reason": "Sin manejador inverso autorizado/validado para esta acción; el forward y su auditoría no acreditan compensación.",
+      "nextCheckpoints": [
+        "I-02.02",
+        "I-02.03",
+        "I-02.04",
+        "I-02.05"
+      ]
+    },
+    {
+      "id": "C23",
+      "command": "rack.create",
+      "handler": "Hierarchy",
+      "family": "hierarchy",
+      "currentForward": "dispatched_subject_to_existing_rules",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "contractDisposition": "included_pending_implementation",
+      "inverseIntent": "remove_created_subgraph",
+      "currentCommandCapability": "inventory.edit",
+      "futureAuthorization": "Revalidar read y la capacidad del efecto real. Eliminar sitio/edificio/sala/rack/equipo exige inventory.delete; reducción de grupos por editPortGroups conserva read+edit. Revalidar acceso a catálogo/plantilla/perfil cuando corresponda; no reutilizar ciegamente el helper actual para nuevas inversas de borrado.",
+      "requiredEvidence": "Fila completa, padre/ubicación y propiedades, dependencias incidentes, existencia y capacidad actuales.",
+      "reason": "Sin manejador inverso autorizado/validado para esta acción; el forward y su auditoría no acreditan compensación.",
+      "nextCheckpoints": [
+        "I-02.02",
+        "I-02.03",
+        "I-02.04",
+        "I-02.05"
+      ]
+    },
+    {
+      "id": "C24",
+      "command": "rack.createHardware",
+      "handler": "CreateRackHardware",
+      "family": "hardware",
+      "currentForward": "dispatched_subject_to_existing_rules",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "contractDisposition": "included_pending_implementation",
+      "inverseIntent": "remove_created_subgraph",
+      "currentCommandCapability": "inventory.edit",
+      "futureAuthorization": "Revalidar read y la capacidad del efecto real. Eliminar sitio/edificio/sala/rack/equipo exige inventory.delete; reducción de grupos por editPortGroups conserva read+edit. Revalidar acceso a catálogo/plantilla/perfil cuando corresponda; no reutilizar ciegamente el helper actual para nuevas inversas de borrado.",
+      "requiredEvidence": "Rack y definición/perfil/revisión exactos, capacidad, propiedades y dependencias.",
+      "reason": "Sin manejador inverso autorizado/validado para esta acción; el forward y su auditoría no acreditan compensación.",
+      "nextCheckpoints": [
+        "I-02.02",
+        "I-02.03",
+        "I-02.04",
+        "I-02.05"
+      ]
+    },
+    {
+      "id": "C25",
+      "command": "rack.delete",
+      "handler": "DeleteInventory",
+      "family": "inventory_delete",
+      "currentForward": "dispatched_subject_to_existing_rules",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "contractDisposition": "included_pending_implementation",
+      "inverseIntent": "restore_removed_rows",
+      "currentCommandCapability": "inventory.delete",
+      "futureAuthorization": "Revalidar read y la capacidad del efecto real. Eliminar sitio/edificio/sala/rack/equipo exige inventory.delete; reducción de grupos por editPortGroups conserva read+edit. Revalidar acceso a catálogo/plantilla/perfil cuando corresponda; no reutilizar ciegamente el helper actual para nuevas inversas de borrado.",
+      "requiredEvidence": "Árbol/filas/IDs/fechas/propiedades/montajes y todos los cables/endpoints incidentes, incluso externos al lote; restauración íntegra sin UPSERT.",
+      "reason": "Sin manejador inverso autorizado/validado para esta acción; el forward y su auditoría no acreditan compensación.",
+      "nextCheckpoints": [
+        "I-02.02",
+        "I-02.03",
+        "I-02.04",
+        "I-02.05"
+      ]
+    },
+    {
+      "id": "C26",
+      "command": "rack.duplicate",
+      "handler": "DuplicateRack",
+      "family": "rack_duplicate",
+      "currentForward": "dispatched_subject_to_existing_rules",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "contractDisposition": "included_pending_implementation",
+      "inverseIntent": "remove_created_subgraph",
+      "currentCommandCapability": "inventory.edit",
+      "futureAuthorization": "Revalidar read y la capacidad del efecto real. Eliminar sitio/edificio/sala/rack/equipo exige inventory.delete; reducción de grupos por editPortGroups conserva read+edit. Revalidar acceso a catálogo/plantilla/perfil cuando corresponda; no reutilizar ciegamente el helper actual para nuevas inversas de borrado.",
+      "requiredEvidence": "Subgrafo realmente creado y opciones originales, UUID distintos de la fuente; deshacer sólo el duplicado intacto, no tocar el rack fuente.",
+      "reason": "Sin manejador inverso autorizado/validado para esta acción; el forward y su auditoría no acreditan compensación.",
+      "nextCheckpoints": [
+        "I-02.02",
+        "I-02.03",
+        "I-02.04",
+        "I-02.05"
+      ]
+    },
+    {
+      "id": "C27",
+      "command": "rack.update",
+      "handler": "Hierarchy",
+      "family": "hierarchy",
+      "currentForward": "dispatched_subject_to_existing_rules",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "contractDisposition": "included_pending_implementation",
+      "inverseIntent": "restore_prior_rows_or_relation",
+      "currentCommandCapability": "inventory.edit",
+      "futureAuthorization": "Revalidar read y la capacidad del efecto real. Eliminar sitio/edificio/sala/rack/equipo exige inventory.delete; reducción de grupos por editPortGroups conserva read+edit. Revalidar acceso a catálogo/plantilla/perfil cuando corresponda; no reutilizar ciegamente el helper actual para nuevas inversas de borrado.",
+      "requiredEvidence": "Fila completa, padre/ubicación y propiedades, dependencias incidentes, existencia y capacidad actuales.",
+      "reason": "Sin manejador inverso autorizado/validado para esta acción; el forward y su auditoría no acreditan compensación.",
+      "nextCheckpoints": [
+        "I-02.02",
+        "I-02.03",
+        "I-02.04",
+        "I-02.05"
+      ]
+    },
+    {
+      "id": "C28",
+      "command": "room.create",
+      "handler": "Hierarchy",
+      "family": "hierarchy",
+      "currentForward": "dispatched_subject_to_existing_rules",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "contractDisposition": "included_pending_implementation",
+      "inverseIntent": "remove_created_subgraph",
+      "currentCommandCapability": "inventory.edit",
+      "futureAuthorization": "Revalidar read y la capacidad del efecto real. Eliminar sitio/edificio/sala/rack/equipo exige inventory.delete; reducción de grupos por editPortGroups conserva read+edit. Revalidar acceso a catálogo/plantilla/perfil cuando corresponda; no reutilizar ciegamente el helper actual para nuevas inversas de borrado.",
+      "requiredEvidence": "Fila completa, padre/ubicación y propiedades, dependencias incidentes, existencia y capacidad actuales.",
+      "reason": "Sin manejador inverso autorizado/validado para esta acción; el forward y su auditoría no acreditan compensación.",
+      "nextCheckpoints": [
+        "I-02.02",
+        "I-02.03",
+        "I-02.04",
+        "I-02.05"
+      ]
+    },
+    {
+      "id": "C29",
+      "command": "room.delete",
+      "handler": "Hierarchy",
+      "family": "hierarchy",
+      "currentForward": "dispatched_subject_to_existing_rules",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "contractDisposition": "included_pending_implementation",
+      "inverseIntent": "restore_removed_rows",
+      "currentCommandCapability": "inventory.delete",
+      "futureAuthorization": "Revalidar read y la capacidad del efecto real. Eliminar sitio/edificio/sala/rack/equipo exige inventory.delete; reducción de grupos por editPortGroups conserva read+edit. Revalidar acceso a catálogo/plantilla/perfil cuando corresponda; no reutilizar ciegamente el helper actual para nuevas inversas de borrado.",
+      "requiredEvidence": "Fila completa, padre/ubicación y propiedades, dependencias incidentes, existencia y capacidad actuales.",
+      "reason": "Sin manejador inverso autorizado/validado para esta acción; el forward y su auditoría no acreditan compensación.",
+      "nextCheckpoints": [
+        "I-02.02",
+        "I-02.03",
+        "I-02.04",
+        "I-02.05"
+      ]
+    },
+    {
+      "id": "C30",
+      "command": "room.update",
+      "handler": "Hierarchy",
+      "family": "hierarchy",
+      "currentForward": "dispatched_subject_to_existing_rules",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "contractDisposition": "included_pending_implementation",
+      "inverseIntent": "restore_prior_rows_or_relation",
+      "currentCommandCapability": "inventory.edit",
+      "futureAuthorization": "Revalidar read y la capacidad del efecto real. Eliminar sitio/edificio/sala/rack/equipo exige inventory.delete; reducción de grupos por editPortGroups conserva read+edit. Revalidar acceso a catálogo/plantilla/perfil cuando corresponda; no reutilizar ciegamente el helper actual para nuevas inversas de borrado.",
+      "requiredEvidence": "Fila completa, padre/ubicación y propiedades, dependencias incidentes, existencia y capacidad actuales.",
+      "reason": "Sin manejador inverso autorizado/validado para esta acción; el forward y su auditoría no acreditan compensación.",
+      "nextCheckpoints": [
+        "I-02.02",
+        "I-02.03",
+        "I-02.04",
+        "I-02.05"
+      ]
+    },
+    {
+      "id": "C31",
+      "command": "site.create",
+      "handler": "Hierarchy",
+      "family": "hierarchy",
+      "currentForward": "dispatched_subject_to_existing_rules",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "contractDisposition": "included_pending_implementation",
+      "inverseIntent": "remove_created_subgraph",
+      "currentCommandCapability": "inventory.edit",
+      "futureAuthorization": "Revalidar read y la capacidad del efecto real. Eliminar sitio/edificio/sala/rack/equipo exige inventory.delete; reducción de grupos por editPortGroups conserva read+edit. Revalidar acceso a catálogo/plantilla/perfil cuando corresponda; no reutilizar ciegamente el helper actual para nuevas inversas de borrado.",
+      "requiredEvidence": "Fila completa, padre/ubicación y propiedades, dependencias incidentes, existencia y capacidad actuales.",
+      "reason": "Sin manejador inverso autorizado/validado para esta acción; el forward y su auditoría no acreditan compensación.",
+      "nextCheckpoints": [
+        "I-02.02",
+        "I-02.03",
+        "I-02.04",
+        "I-02.05"
+      ]
+    },
+    {
+      "id": "C32",
+      "command": "site.delete",
+      "handler": "Hierarchy",
+      "family": "hierarchy",
+      "currentForward": "dispatched_subject_to_existing_rules",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "contractDisposition": "included_pending_implementation",
+      "inverseIntent": "restore_removed_rows",
+      "currentCommandCapability": "inventory.delete",
+      "futureAuthorization": "Revalidar read y la capacidad del efecto real. Eliminar sitio/edificio/sala/rack/equipo exige inventory.delete; reducción de grupos por editPortGroups conserva read+edit. Revalidar acceso a catálogo/plantilla/perfil cuando corresponda; no reutilizar ciegamente el helper actual para nuevas inversas de borrado.",
+      "requiredEvidence": "Fila completa, padre/ubicación y propiedades, dependencias incidentes, existencia y capacidad actuales.",
+      "reason": "Sin manejador inverso autorizado/validado para esta acción; el forward y su auditoría no acreditan compensación.",
+      "nextCheckpoints": [
+        "I-02.02",
+        "I-02.03",
+        "I-02.04",
+        "I-02.05"
+      ]
+    },
+    {
+      "id": "C33",
+      "command": "site.update",
+      "handler": "Hierarchy",
+      "family": "hierarchy",
+      "currentForward": "dispatched_subject_to_existing_rules",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "contractDisposition": "included_pending_implementation",
+      "inverseIntent": "restore_prior_rows_or_relation",
+      "currentCommandCapability": "inventory.edit",
+      "futureAuthorization": "Revalidar read y la capacidad del efecto real. Eliminar sitio/edificio/sala/rack/equipo exige inventory.delete; reducción de grupos por editPortGroups conserva read+edit. Revalidar acceso a catálogo/plantilla/perfil cuando corresponda; no reutilizar ciegamente el helper actual para nuevas inversas de borrado.",
+      "requiredEvidence": "Fila completa, padre/ubicación y propiedades, dependencias incidentes, existencia y capacidad actuales.",
+      "reason": "Sin manejador inverso autorizado/validado para esta acción; el forward y su auditoría no acreditan compensación.",
+      "nextCheckpoints": [
+        "I-02.02",
+        "I-02.03",
+        "I-02.04",
+        "I-02.05"
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "id": "V01",
+      "command": "ports.update",
+      "variant": "status/label/color/face/poe/watts y alias RJ45 derivado",
+      "undo": "bounded_implemented",
+      "redo": "not_implemented",
+      "limits": "1..256puertos; mismo equipo/grupo/familia; before/after completos; campos inmutables conservados; revisión agregada exacta",
+      "evidence": [
+        "docs/API-COMPENSACION-POE-S1.md",
+        "development/server/src/RackClick.Server/InventoryCompensation.cs",
+        "development/server/tests/test_inventory_compensation.py"
+      ]
+    },
+    {
+      "id": "V02",
+      "command": "ports.update",
+      "variant": "powerRole/properties editables según reglas del forward",
+      "undo": "not_implemented",
+      "redo": "not_implemented",
+      "limits": "No permite alterar rol fijo/metadatos físicos protegidos ni familia/UUID. Evidencia y revalidación eléctrica completas pendientes.",
+      "evidence": [
+        "development/server/src/RackClick.Server/InventoryDevices.cs",
+        "development/server/src/RackClick.Server/InventoryCompensation.cs"
+      ]
+    },
+    {
+      "id": "V03",
+      "command": "device.editPortGroups",
+      "variant": "crecimiento puro",
+      "undo": "bounded_implemented",
+      "redo": "not_implemented",
+      "limits": "Dispositivo genérico mutable; evidencia completa, <=32grupos, <=256puertos+grupos afectados; sin renombrar/reordenar/retype ni cambiar supervivientes.",
+      "evidence": [
+        "evidence/s1-20261117/i01-05-candidata/RESULTADOS.md"
+      ]
+    },
+    {
+      "id": "V04",
+      "command": "device.editPortGroups",
+      "variant": "reducción pura",
+      "undo": "bounded_implemented",
+      "redo": "not_implemented",
+      "limits": "UUID/filas/fechas/endpoints originales; evidencia completa; límites existentes; extremo remoto ocupado/bloqueado/reservado no se desplaza ni acepta sin nuevo contrato.",
+      "evidence": [
+        "evidence/s1-20261117/i01-05-candidata/RESULTADOS.md"
+      ]
+    },
+    {
+      "id": "V05",
+      "command": "device.editPortGroups",
+      "variant": "mezcla de altas y bajas",
+      "undo": "not_implemented",
+      "redo": "not_implemented",
+      "limits": "Incluida como pendiente. No partir la transacción en dos inversas parciales para eludir su alcance.",
+      "evidence": [
+        "development/server/src/RackClick.Server/InventoryGroupGrowthCompensation.cs",
+        "development/server/src/RackClick.Server/InventoryGroupReductionCompensation.cs"
+      ]
+    },
+    {
+      "id": "V06",
+      "command": "device.editPortGroups",
+      "variant": "renombre/prefijo/orden de grupos o puertos retenidos",
+      "undo": "not_implemented",
+      "redo": "not_implemented",
+      "limits": "Incluida como pendiente; misma identidad y orden exacto, sin homogeneizar puertos.",
+      "evidence": [
+        "development/server/src/RackClick.Server/InventoryImpact.cs"
+      ]
+    },
+    {
+      "id": "V07",
+      "command": "device.editPortGroups",
+      "variant": "cambio compatible de tipo/familia permitido por el editor genérico",
+      "undo": "not_implemented",
+      "redo": "not_implemented",
+      "limits": "No extender al hardware de perfil fijo; revalidar conectores, potencia, roles y enlaces actuales.",
+      "evidence": [
+        "development/server/src/RackClick.Server/InventoryImpact.cs"
+      ]
+    },
+    {
+      "id": "V08",
+      "command": "device.editPortGroups",
+      "variant": "restaurar enlaces sobre extremos actualmente reservados",
+      "undo": "not_implemented_for_reserved_case",
+      "redo": "not_implemented",
+      "limits": "Definir evidencia/preview/consentimiento nuevo en I02.02; no liberar reserva, desconectar ocupante o tratar rechazo seguro como Undo cumplido.",
+      "evidence": [
+        "development/server/src/RackClick.Server/InventoryGroupReductionCompensation.cs"
+      ]
+    }
+  ],
+  "plannedRedo": {
+    "command": "operations.redo",
+    "currentlyDispatched": false,
+    "payloadKeys": [
+      "operationId"
+    ],
+    "operationIdMeaning": "Confirmed own Undo receipt U; server resolves original operation O and its evidence",
+    "clientSuppliedBeforeOrAfterAllowed": false,
+    "bodyOrReceiptContractImplemented": false,
+    "source": "docs/CONTRATO-REHACER-COLABORATIVO-I02.md"
+  },
+  "noChangeCases": [
+    "Reading, querying a receipt and previews do not undo a committed mutation.",
+    "Canceling a not-yet-committed intent is not Undo.",
+    "A no-op has no data inverse; audit/revision are not rewound."
+  ],
+  "boundary": "Imports, field-package merge, full JSON/demo load, backup/restore and security/admin APIs do not dispatch through InventoryStore.Apply. Their existing obligations are neither implemented nor silently excluded by this inventory catalogue; no generic project-snapshot undo is implied.",
+  "scopeReductionApproved": false,
+  "otherCheckpointsCompleted": false,
+  "qaAvailabilityChanged": false,
+  "definitionOnly": true,
+  "newRedoAvailable": false,
+  "existingCompensationIsPreserved": true
+}

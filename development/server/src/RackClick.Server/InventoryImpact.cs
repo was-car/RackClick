@@ -41,7 +41,7 @@ public sealed partial class InventoryStore
         {
             Guid device = Id(payload, "deviceId");
             RequireLegacyMutableDevice(await Row(db, tx, actor, customer, "inventory_device", device, ct));
-            ports = Ids(payload, "removedPortIds");
+            ports = CompensationRequestProtocol.ReadGroupPortIds(JsonSerializer.SerializeToElement(payload["removedPortIds"], Json));
             foreach (Guid id in ports)
             {
                 var port = await Row(db, tx, actor, customer, "inventory_port", id, ct);
@@ -96,13 +96,10 @@ public sealed partial class InventoryStore
             if (!await PostgresStore.Can(db, tx, actor, customer, capability, ct))
                 throw new DomainError(403, "forbidden");
         }
-        // Preliminary checks hide the target without locks. Follow writers' customer -> actor/session order.
-        await Authorize();
-        long revision;
-        await using (var command = Cmd(db, tx, "SELECT revision FROM customer WHERE systemhaus_id=@house AND id=@customer FOR SHARE",
-            ("house", actor.HouseId), ("customer", customer)))
-            revision = await command.ExecuteScalarAsync(ct) is long current ? current : throw new DomainError(404, "not_found");
-        await PostgresStore.RequireCurrentSession(db, tx, actor, ct);
+        // Original-effect preview shares maintenance/request/house/customer/
+        // session admission. Its capability is the ORIGINAL command's effect,
+        // not the opposite capability required by an inverse of that command.
+        long revision=await InventoryInverseAuthority.AcquireAsync(db,tx,actor,customer,Guid.NewGuid(),ct);
         await Authorize();
         Revisions.Require(expected, revision);
         // The customer lock keeps inventory stable while ReadCommitted observes current authorization after waits.
@@ -142,7 +139,7 @@ public sealed partial class InventoryStore
         var groups = Array(payload, "groups", 32).Select(g => g as JsonObject ?? throw new DomainError(422, "port_group_invalid")).ToArray();
         var oldIds = await QueryIds(db, tx, "SELECT id FROM inventory_port WHERE systemhaus_id=@house AND customer_id=@customer AND device_id=@device", ct,
             ("house", actor.HouseId), ("customer", customer), ("device", device));
-        Guid[] removed = Ids(payload, "removedPortIds"); var retained = new HashSet<Guid>(); var existingGroups = new HashSet<Guid>();
+        Guid[] removed = CompensationRequestProtocol.ReadGroupPortIds(JsonSerializer.SerializeToElement(payload["removedPortIds"], Json)); var retained = new HashSet<Guid>(); var existingGroups = new HashSet<Guid>();
         var beforePorts = new List<JsonObject>();
         foreach (var g in groups)
         {

@@ -1,0 +1,126 @@
+{
+  "kind": "Required protocol checks, not product tests executed in54",
+  "count": 20,
+  "cases": [
+    {
+      "id": "P01",
+      "input": "Cambio de un campo no visible",
+      "requiredOutcome": "Comparación completa rechaza, no sólo campo editado.",
+      "runtimeExecution": "pending_I-02.05"
+    },
+    {
+      "id": "P02",
+      "input": "Cambio en otro rack del cliente",
+      "requiredOutcome": "Nuevo intento falla fence cliente aunque filas locales parezcan iguales.",
+      "runtimeExecution": "pending_I-02.05"
+    },
+    {
+      "id": "P03",
+      "input": "UUID ocupado en otro cliente",
+      "requiredOutcome": "Ausencia se comprueba globalmente en su tabla tipada; conflicto genérico sin revelar fila.",
+      "runtimeExecution": "pending_I-02.05"
+    },
+    {
+      "id": "P04",
+      "input": "Objeto nuevo en descendencia o cable de borde",
+      "requiredOutcome": "Comparar conjuntos exactos; no borrarlo como efecto de cascade.",
+      "runtimeExecution": "pending_I-02.05"
+    },
+    {
+      "id": "P05",
+      "input": "Otra petición con mismo consentimiento",
+      "requiredOutcome": "A lo sumo un primer commit; replay confirmado antes de consumo/TTL.",
+      "runtimeExecution": "pending_I-02.05"
+    },
+    {
+      "id": "P06",
+      "input": "Revocación mientras se esperan locks",
+      "requiredOutcome": "Orden casa→cliente→identidad y revalidación impide efecto con permiso ya revocado.",
+      "runtimeExecution": "pending_I-02.05"
+    },
+    {
+      "id": "P07",
+      "input": "Expira durante espera o aplicación",
+      "requiredOutcome": "clock_timestamp tras espera y precommit; rollback integral.",
+      "runtimeExecution": "pending_I-02.05"
+    },
+    {
+      "id": "P08",
+      "input": "Puerto de destino ocupado por otro cable",
+      "requiredOutcome": "Conflicto; no desconexión/UPSERT para resolverlo.",
+      "runtimeExecution": "pending_I-02.05"
+    },
+    {
+      "id": "P09",
+      "input": "Puerto reservado ausente a restaurar",
+      "requiredOutcome": "Ausencia real y fila objetivo reservada demostrada; consentimiento exacto, reserva conservada.",
+      "runtimeExecution": "pending_I-02.05"
+    },
+    {
+      "id": "P10",
+      "input": "Nuevo hardware/perfil o plantilla cambió",
+      "requiredOutcome": "Restaurar sólo versión/filas originales y revalidar fuente actual; no reexpandir desde latest.",
+      "runtimeExecution": "pending_I-02.05"
+    },
+    {
+      "id": "P11",
+      "input": "Borrado de entidad frente a reducción de grupos",
+      "requiredOutcome": "Permisos dependen de efecto: delete de entidad vs read+edit de grupos.",
+      "runtimeExecution": "pending_I-02.05"
+    },
+    {
+      "id": "P12",
+      "input": "Doble orden de locks",
+      "requiredOutcome": "Comparar grafo con admin/import/mantenimiento; no añadir lock de casa después de cliente.",
+      "runtimeExecution": "pending_I-02.05"
+    },
+    {
+      "id": "P13",
+      "input": "Parte UTF8 dividida o manifiesto incompleto",
+      "requiredOutcome": "Flujo incremental y validación de completitud; nada parcial ni downgrade.",
+      "runtimeExecution": "pending_I-02.05"
+    },
+    {
+      "id": "P14",
+      "input": "Límites 3072/9216",
+      "requiredOutcome": "DTO específico lleva todos los IDs con límites bytes medidos, sin ampliar comandos ajenos.",
+      "runtimeExecution": "pending_I-02.05"
+    },
+    {
+      "id": "P15",
+      "input": "Cambio after(U) antes de Redo",
+      "requiredOutcome": "Conflicto por recibo causal/revisión, no renovar revisión automáticamente.",
+      "runtimeExecution": "pending_I-02.05"
+    },
+    {
+      "id": "P16",
+      "input": "Error de auditoría/recibo o conexión se corta",
+      "requiredOutcome": "Rollback/resultado incierto se resuelve por solicitud original; no éxito por apariencia.",
+      "runtimeExecution": "pending_I-02.05"
+    },
+    {
+      "id": "P17",
+      "input": "V1 completa con suplemento actual",
+      "requiredOutcome": "No atribuir historia remota; conserva source digest y fence inmediato.",
+      "runtimeExecution": "pending_I-02.05"
+    },
+    {
+      "id": "P18",
+      "input": "Disco/retención sin evidencia completa",
+      "requiredOutcome": "No reconstruir desde navegador o tratar422comoUndo; no acreditar funcionalidad.",
+      "runtimeExecution": "pending_I-02.05"
+    },
+    {
+      "id": "P19",
+      "input": "U/R/U2 cadena tipada",
+      "requiredOutcome": "Vincular recibo inmediato admitido; no inversa genérica de operations.compensate.",
+      "runtimeExecution": "pending_I-02.05"
+    },
+    {
+      "id": "P20",
+      "input": "Valores NULL, watts y alias legacy",
+      "requiredOutcome": "No normalizar ni convertir a booleano/número de etiqueta; comparación y escritura exactas.",
+      "runtimeExecution": "pending_I-02.05"
+    }
+  ]
+}

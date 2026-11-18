@@ -1,0 +1,29 @@
+# Paso 46 · HTTPS, proveedor Windows y regresión MFA
+
+16.11.2026. **F-12.03 completado técnicamente con revisión independiente favorable y observaciones conservadas.** Se conservó D sin acceso. No se creó una Release, no se cambió el producto y no se habilitó QA.
+
+La candidata44 exacta se ejecutó en un laboratorio nuevo de E: servidor768, SQL48, frontendf46d/18 archivos, .NET10.0.12 y PostgreSQL17.11. Proveedor Windows normal de confianza fija SYSTEM/Administradores, almacén DPAPI nuevo y cuenta estándar real, sin DI o proveedor sintético. Se contrastaron SID de aplicación/runtime, cadena SCM, PID/CreationDate, rutas desde el operador elevado y diagnóstico de confianza fija. Los metadatos que WMI oculta al usuario estándar se observaron desde el operador y se cruzaron por stdin con la observación del hijo.
+
+**3 recorridos Edge/CDP, 16 bloques de aserciones, todos PASS**, ejecutados una vez: enrolamiento y siguiente login (7); reautenticación de alta de usuario y preferencias (4); códigos de recuperación hacia factor nuevo (5). El negativo de credencial TOTP, API401 antes del factor, desafío202 sin sesión, recarga, EN/DE/ES, sesión sólo tras MFA, mismo actor/intención, consulta/cancelación explícitas y revocación de la sesión anterior quedaron contrastados. La pérdida de sesión de reautenticación se provoca con logout real y la respuesta incierta con intercepción CDP antes de commit; no es una caducidad natural por reloj. No se alteran los controles del servidor. Las pausas62s entre recorridos respetan el limiter real.
+
+Kestrel/TLS real en localhost:58486, cadena de2 certificados con raíz propia, SAN/nombrelocalhost y leafSHA pinado; callback permisivo ausente, Edge sin bypass, CDPsecurityState=secure/protocoloTLS e isSecureContext. Cookie de desafío Secure/HttpOnly/Strict, Path/api/v1/auth/mfa; sesión Secure/HttpOnly/Strict, Path/. Los resultados Node por sí solos son etiquetas: los pines, configuración normal, observación de identidad, diagnóstico y enrolamiento real ligan el resultado al proveedor final. Se reutilizan55 casos de la matriz de45 (52 con peticionesHTTP y3 auxiliares) sobre la misma DLL, sin contarlos como una nueva ejecución nativa.
+
+## Resultado del arnés y raíces: observación conservada
+
+**El arnés original terminó con exit1**, porque su comparación global de raíces no fue idéntica. No se cambia ese recibo a Passed ni se repiten los recorridos. Los3JSON originales PASS se releyeron bajo la cuenta estándar y sus hashes coinciden con los del hijo. El fallo pertenece al control final de snapshot, después de los16 bloques funcionales.
+
+La CA pública propia se importó temporalmente en LocalMachineRoot de E tras pin/ausencia previa y journal durable; la rutaCurrentUser había fallado por exigir UI en sesión no interactiva. La confianza temporal alcanza a todos los usuarios de E; **no se afirma que MachineRoot nunca cambió**. Hay recuperador pinado disponible para interrupciones; no se ensayó un corte durante la importación. No se importó PFX/clave privada ni se omitió la validación TLS.
+
+La retirada propia quedó confirmada de nuevo por lectura independiente del arnés: **CA propia ausente;17 raíces anteriores aún presentes;18 raíces después**. Aparece una raíz adicional con Subject `CN=Microsoft Identity Verification Root Certificate Authority 2020, O=Microsoft Corporation, C=US`, thumbprintF40042E2E5F7E8EF8189FED15519AECE42C3BFA2. **Su causa no se ha medido**: no se atribuye automáticamente a Windows/Edge ni se afirma igualdad global de almacenes o restauración exacta de CurrentUser. Se conserva ese certificado ajeno; no se borra para fabricar un verde. Journal y observación fresca están ligados por SHA256. La revisión final debe valorar el cumplimiento acotado de F12.03 con esta observación explícita.
+
+## Preparación y límites
+
+Se preservan los intentos:04falló por espera heredada de pipes de pg_ctl; sonda WinPS5.1/PG17.11 de salida directa volvió en0,767s con daemon vivo y paró sólo su clúster.05Provision pasó; Context ausente hizo rechazar TASK_VALIDATE_ONLY antes de crear tarea, corregido en sidecar. Browser inicial paró antes de CA/MFA por metadatos WMI ocultos; el siguiente por importaciónCurrentUser no interactiva. Esos fallos del arnés no son defectos del producto. Los prefijos VoidTaskResult pertenecen al padre y no causaron el rechazo del hijo.
+
+E se apagó externamente entre intentos y Wascar confirmó su nuevo encendido. El agente no operó power/snapshots. Se conservó el recibo antiguo en history y se pidió expresamente el nuevo arranque manual. Al final ambos servicios propios están detenidos/manuales,0 tareas propias restantes y servidor terminóexit0porStopnormal. Los4 servicios previos conservan estados/modos; los PID cambiaron por el reinicio y no se declaran idénticos. Se conservan parcial04, cuenta/almacén/DB/recibos05, PFX y perfiles privados para diagnóstico.
+
+Sólo se adaptaron guiones privados externos; paquete05, app, SQL, frontend, fuentes raíz/worktree y evidencias43–45 permanecen fijados. El servidor no se recompiló. No se acredita instalador, reinicio automático de esta candidata, rotación, recuperación portable de claves, revisión47 ni aceptación48/Wascar. No se anuncia disponibilidad QA ni nueva cifra global. El checkpoint tiene peso0: **índice32,13/100 del cierre restante sin incremento**.
+
+[Recorridos y respuestas sanitizadas](RECORRIDOS.json) · [identidad y ejecución](EJECUCION-NATIVA.json) · [raíces](RECONCILIACION-RAICES.json) · [preservación](PRESERVACION.json) · [integridad](INTEGRIDAD.json). PREPARACION.json/REUTILIZACION.json y preparacion-inicial son snapshots iniciales anteriores a E; no describen el estado final.
+
+[Dictamen independiente](review/DICTAMEN.md). Se acepta el criterio técnico con las observaciones del arnés; no se declara su salida0 ni restauración global exacta.

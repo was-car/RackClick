@@ -1,0 +1,93 @@
+{
+  "id": "C6",
+  "title": "Separate source/evidence/QA preservation and reviewed inputs",
+  "status": "PASS",
+  "kind": "independent_documentary_static_control_not_product_test",
+  "facts": {
+    "sources": [
+      {
+        "tree": "root",
+        "sourceEntriesUnchanged": 644,
+        "sameCompositionAsOtherTreeClaimed": false
+      },
+      {
+        "tree": "worktree",
+        "sourceEntriesUnchanged": 656,
+        "sameCompositionAsOtherTreeClaimed": false
+      }
+    ],
+    "priorEvidencePerTree": 176,
+    "priorEvidenceHashComparisons": 352,
+    "protectedQA": [
+      {
+        "tree": "root",
+        "path": "GUIA-QA-RESTAURADO.html",
+        "sha256": "bf5d802cc34651cd17297731a637a4630a9dfe3ba765fa5e9421fb38ac92bb14"
+      },
+      {
+        "tree": "root",
+        "path": "GUIA-QA-WASCAR.html",
+        "sha256": "5f099909d2bbf11add9b26a26913316f733a5ccbc1787df6619bc4637350d6cf"
+      },
+      {
+        "tree": "root",
+        "path": "docs/QA-CASOS-WASCAR.json",
+        "sha256": "419ac64f3c3e3ee2a7b49c65e8b46ccdfe491c5932e84fb04e7f5d291add52f7"
+      },
+      {
+        "tree": "root",
+        "path": "tools/windows/qa_guide.py",
+        "sha256": "19a6e0ad7f913a01bf7e78920d0631bd14d0313f1c3f9fe392716d187977a512"
+      },
+      {
+        "tree": "root",
+        "path": "tools/tests/test_qa_group_guide.py",
+        "sha256": "c1d64403183aa548c14cc801438fde0f6cedc5b08ecfa3165a082c22e4bdf7e9"
+      },
+      {
+        "tree": "root",
+        "path": "tools/tests/test_qa_guide.py",
+        "sha256": "b005f32de8417e54b24dd4883e0b0f9766fe7f736bde4624bd44671261f73c26"
+      },
+      {
+        "tree": "worktree",
+        "path": "GUIA-QA-RESTAURADO.html",
+        "sha256": "cdbeb293f039af2dbd4f678d72dbf29c44eadac3f77494071e779eecbb0aac1a"
+      },
+      {
+        "tree": "worktree",
+        "path": "GUIA-QA-WASCAR.html",
+        "sha256": "212cc8d65ebbed255e2cbe159e209ce2a4c21c7b40e9da838c8fec00c206bd04"
+      },
+      {
+        "tree": "worktree",
+        "path": "docs/QA-CASOS-WASCAR.json",
+        "sha256": "419ac64f3c3e3ee2a7b49c65e8b46ccdfe491c5932e84fb04e7f5d291add52f7"
+      },
+      {
+        "tree": "worktree",
+        "path": "tools/windows/qa_guide.py",
+        "sha256": "19a6e0ad7f913a01bf7e78920d0631bd14d0313f1c3f9fe392716d187977a512"
+      },
+      {
+        "tree": "worktree",
+        "path": "tools/tests/test_qa_group_guide.py",
+        "sha256": "c1d64403183aa548c14cc801438fde0f6cedc5b08ecfa3165a082c22e4bdf7e9"
+      },
+      {
+        "tree": "worktree",
+        "path": "tools/tests/test_qa_guide.py",
+        "sha256": "b005f32de8417e54b24dd4883e0b0f9766fe7f736bde4624bd44671261f73c26"
+      }
+    ],
+    "reviewInputsUnchanged": 24,
+    "heads": {
+      "root": "7b4f3e8a9eb9b7278f0347b3cdd473348966e821",
+      "worktree": "25c6226e0c82696e496e483e506035cd7cade4fa"
+    },
+    "newProductTests": 0,
+    "applicationAndSQLWritten": false,
+    "postgresHttpNodeBrowserVmDAccountsServicesAccessed": false,
+    "note": "HTTP here means product/lab HTTP tests; two official documentation pages were read through web tool. Candidate 2021 payload claim was read from author evidence, not independently remeasured."
+  }
+}

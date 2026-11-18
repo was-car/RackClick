@@ -1,0 +1,422 @@
+{
+  "date": "2026-11-12",
+  "new": {
+    "mode": "new",
+    "exitCode": 0,
+    "counts": {
+      "total": "6",
+      "executed": "6",
+      "passed": "6",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": [
+      {
+        "name": "RackClick.Quality.Tests.MfaGraceAccessBoundaryTests.ExpiryClosesEachScopedRolesOldCookieAndOnlyConfirmedEnrollmentRestoresApi(role: \"reader\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaGraceAccessBoundaryTests.ExpiryDerivesVerifyRequirementAndHistoricLoginCannotTurnTheChallengeIntoASession",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaGraceAccessBoundaryTests.MissingProviderAndHistoricLoginNeverBypassExpiryWithOrWithoutAnActiveFactor(factor: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaGraceAccessBoundaryTests.ExpiryClosesEachScopedRolesOldCookieAndOnlyConfirmedEnrollmentRestoresApi(role: \"customer-admin\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaGraceAccessBoundaryTests.MissingProviderAndHistoricLoginNeverBypassExpiryWithOrWithoutAnActiveFactor(factor: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaGraceAccessBoundaryTests.ExpiryClosesEachScopedRolesOldCookieAndOnlyConfirmedEnrollmentRestoresApi(role: \"technician\")",
+        "outcome": "Passed"
+      }
+    ],
+    "serverSha256": "768df75ea0db5afa349d4d8a4191856cd83b29a19b35ab4d1541b3b5f3f177bf",
+    "testsSha256": "3ed633483a1da58ab7b092e7555ea40711888c5e26787a4e20e5ffe7edfc84f6",
+    "trxSha256": "d0e2e83bd1ce6ef65efff6f49ae8791bdf2e88ea68f06c8753a22541cb39b977",
+    "newIsolatedPg": true,
+    "postgresql": "17.11",
+    "ownClusterStopped": true,
+    "provider": "synthetic DI only in HTTP/browser fixtures",
+    "vmAccessed": false
+  },
+  "regression": {
+    "mode": "foci",
+    "exitCode": 0,
+    "counts": {
+      "total": "44",
+      "executed": "44",
+      "passed": "44",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "cases": [
+      {
+        "name": "RackClick.Quality.Tests.MfaAccountManagementTests.SelfEnableRevokesEverySessionAndChallengeAndRequiresEnrollmentWithoutAnApiSession",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaGraceEnforcementTests.SessionRevalidationUsesDatabaseTimeAfterAnAccountLockWait",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaGraceTransitionTests.RealSchema14MigrationPreservesUnknownCreationAndDoesNotActivateOrRestartGrace",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaLastAdministratorRecoveryTests.ValidCodesDoNotReactivateAnInactiveAccountOrBypassAFactorLock(factorLocked: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaLastAdministratorRecoveryTests.ValidCodesDoNotReactivateAnInactiveAccountOrBypassAFactorLock(factorLocked: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaAccountManagementTests.OnlyTheGlobalAdministratorMayDisableTheirOwnFactorAfterDeadline",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaGraceAccessBoundaryTests.ExpiryClosesEachScopedRolesOldCookieAndOnlyConfirmedEnrollmentRestoresApi(role: \"technician\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaAdministrationClosureTests.AdminMayDisableAnotherFactorWithinGraceWithoutExtendingDeadlineAndReplayIsExact",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaRestrictedRecoveryHttpTests.RecoveryNeverAuthorizesTheApiUntilTheNewFactorIsConfirmed(globalAdministrator: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaGraceEnforcementTests.GlobalAdministratorIsExemptButClientScopedGrantsDoNotExemptAUser",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaDashboardHttpTests.AdministrativeChangesRequireCompletedMfaAndTheAdminNeverReceivesAnotherUsersSeed",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaGraceTransitionTests.GlobalExemptionHasNoTemporaryExpiryAndEndsWhenOneGlobalCapabilityIsRemoved",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaAccountManagementTests.AdministratorCannotDisableAnotherUsersFactorAfterTheirDeadline",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaGraceEnforcementTests.RealProviderRolloutInitializationIsPersistedAndNeverRestarted",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaLastAdministratorRecoveryTests.DisableCannotCancelRecoveryPendingEvenWithAnAuthorizedMfaSession(selfGlobal: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaAccountManagementTests.ResetRevokesFactorSessionsChallengesAndRecoveryCodesAndPreservesMandatoryEnrollment",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaAccountManagementTests.AdministratorMutationRequiresCurrentCompletedMfaAndCannotBypassOwnPasswordRoute",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaGraceAccessBoundaryTests.ExpiryDerivesVerifyRequirementAndHistoricLoginCannotTurnTheChallengeIntoASession",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaGraceTransitionTests.HttpAccountsBeforeAndAfterRolloutUsePersistedDatesAndReplayNeverRenewsThem",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaGraceEnforcementTests.GraceAllowsPasswordSessionAndNewAccountsDoNotInheritAnOldDeadline",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaAccountManagementTests.EnableReplayReturnsTheExactReceiptWithoutDuplicatingAuditOrRevision",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaAccountManagementTests.AuditFailureRollsBackPolicyFactorSessionChallengeRecoveryAndRevision",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaGraceAccessBoundaryTests.MissingProviderAndHistoricLoginNeverBypassExpiryWithOrWithoutAnActiveFactor(factor: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaAccountManagementTests.OrdinaryUsersCannotDisableAfterDeadlineEvenWithACompletedMfaSession",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaGraceTransitionTests.DisablingAnOldOrNewFactorAndRecomposingTheStoreNeverRestartsItsDeadline(legacy: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaAccountManagementTests.ClientScopedAdministrativeGrantsDoNotCreateTheGlobalAdministratorException",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaGraceAccessBoundaryTests.MissingProviderAndHistoricLoginNeverBypassExpiryWithOrWithoutAnActiveFactor(factor: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaAccountManagementTests.SelfDisableWithinGraceRequiresPasswordAndCompletedMfaAndRevokesRecoveryMaterial",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaGraceEnforcementTests.CompletedMfaSessionsContinueAfterGraceButUnavailableProviderCannotIssuePasswordSession",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaLastAdministratorRecoveryTests.TheOnlyGlobalAdministratorRecoversWithoutAnotherAdministratorAndKeepsAuthority",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaGraceEnforcementTests.ExistingAccountsUseRolloutAndPasswordOnlySessionsLoseAccessAtExpiry",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaRestrictedRecoveryHttpTests.RecoveryNeverAuthorizesTheApiUntilTheNewFactorIsConfirmed(globalAdministrator: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaAccountManagementTests.SelfChangingAnActiveFactorRequiresCompletedMfaAndCurrentGlobalPrivilegesAreRechecked",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaLastAdministratorRecoveryTests.DisableCannotCancelRecoveryPendingEvenWithAnAuthorizedMfaSession(selfGlobal: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaDashboardHttpTests.PersonalAndAdminHttpReadsArePrivateAndMutationsKeepOriginCsrfActorAndRevisionGuards",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaGraceAccessBoundaryTests.ExpiryClosesEachScopedRolesOldCookieAndOnlyConfirmedEnrollmentRestoresApi(role: \"customer-admin\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaAccountManagementTests.ConflictsInvalidPasswordsUnavailableProviderAndForeignTargetsDoNotMutate",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaAdministrationClosureTests.OwnResetRequiresPasswordAndVerifiedMfaAndPreservesDeadlineWhileForcingEnrollment",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaAccountManagementTests.NewAccountsHaveTheirOwnCreationDeadlineAndCannotExtendItByDisabling",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaGraceAccessBoundaryTests.ExpiryClosesEachScopedRolesOldCookieAndOnlyConfirmedEnrollmentRestoresApi(role: \"reader\")",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaGraceTransitionTests.DisablingAnOldOrNewFactorAndRecomposingTheStoreNeverRestartsItsDeadline(legacy: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaDashboardHttpTests.SelfActivationOverHttpRevokesTheOldSessionAndRequiresEnrollmentBeforeApiAccess",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaAccountManagementTests.ExistingUsersHaveFortyFiveDaysFromRolloutAndNoInventedCreationDate",
+        "outcome": "Passed"
+      },
+      {
+        "name": "RackClick.Quality.Tests.MfaGraceEnforcementTests.ExpiredLoginCreatesEnrollmentChallengeWithoutAnApiSessionAndAuditsOnlyOnce",
+        "outcome": "Passed"
+      }
+    ],
+    "serverSha256": "768df75ea0db5afa349d4d8a4191856cd83b29a19b35ab4d1541b3b5f3f177bf",
+    "testsSha256": "3ed633483a1da58ab7b092e7555ea40711888c5e26787a4e20e5ffe7edfc84f6",
+    "trxSha256": "bec67b9440aceb453c4d3cb06c7fc0c3bf6c161b046d3b35930ead7478b479ec",
+    "newIsolatedPg": true,
+    "postgresql": "17.11",
+    "ownClusterStopped": true,
+    "provider": "synthetic DI only in HTTP/browser fixtures",
+    "vmAccessed": false
+  },
+  "attempts": [
+    {
+      "mode": "new",
+      "exitCode": 0,
+      "counts": {
+        "total": "6",
+        "executed": "6",
+        "passed": "6",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "cases": [
+        {
+          "name": "RackClick.Quality.Tests.MfaGraceAccessBoundaryTests.ExpiryClosesEachScopedRolesOldCookieAndOnlyConfirmedEnrollmentRestoresApi(role: \"reader\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.MfaGraceAccessBoundaryTests.ExpiryDerivesVerifyRequirementAndHistoricLoginCannotTurnTheChallengeIntoASession",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.MfaGraceAccessBoundaryTests.MissingProviderAndHistoricLoginNeverBypassExpiryWithOrWithoutAnActiveFactor(factor: True)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.MfaGraceAccessBoundaryTests.ExpiryClosesEachScopedRolesOldCookieAndOnlyConfirmedEnrollmentRestoresApi(role: \"customer-admin\")",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.MfaGraceAccessBoundaryTests.MissingProviderAndHistoricLoginNeverBypassExpiryWithOrWithoutAnActiveFactor(factor: False)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.MfaGraceAccessBoundaryTests.ExpiryClosesEachScopedRolesOldCookieAndOnlyConfirmedEnrollmentRestoresApi(role: \"technician\")",
+          "outcome": "Passed"
+        }
+      ],
+      "serverSha256": "768df75ea0db5afa349d4d8a4191856cd83b29a19b35ab4d1541b3b5f3f177bf",
+      "testsSha256": "3ed633483a1da58ab7b092e7555ea40711888c5e26787a4e20e5ffe7edfc84f6",
+      "trxSha256": "d0e2e83bd1ce6ef65efff6f49ae8791bdf2e88ea68f06c8753a22541cb39b977",
+      "newIsolatedPg": true,
+      "postgresql": "17.11",
+      "ownClusterStopped": true,
+      "provider": "synthetic DI only in HTTP/browser fixtures",
+      "vmAccessed": false
+    },
+    {
+      "mode": "new",
+      "exitCode": 1,
+      "counts": {
+        "total": "6",
+        "executed": "6",
+        "passed": "3",
+        "failed": "3",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "cases": [
+        {
+          "name": "RackClick.Quality.Tests.MfaGraceAccessBoundaryTests.ExpiryClosesEachScopedRolesOldCookieAndOnlyConfirmedEnrollmentRestoresApi(role: \"technician\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.MfaGraceAccessBoundaryTests.MissingProviderAndHistoricLoginNeverBypassExpiryWithOrWithoutAnActiveFactor(factor: True)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.MfaGraceAccessBoundaryTests.ExpiryClosesEachScopedRolesOldCookieAndOnlyConfirmedEnrollmentRestoresApi(role: \"reader\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.MfaGraceAccessBoundaryTests.ExpiryDerivesVerifyRequirementAndHistoricLoginCannotTurnTheChallengeIntoASession",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.MfaGraceAccessBoundaryTests.ExpiryClosesEachScopedRolesOldCookieAndOnlyConfirmedEnrollmentRestoresApi(role: \"customer-admin\")",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.MfaGraceAccessBoundaryTests.MissingProviderAndHistoricLoginNeverBypassExpiryWithOrWithoutAnActiveFactor(factor: False)",
+          "outcome": "Passed"
+        }
+      ],
+      "serverSha256": "768df75ea0db5afa349d4d8a4191856cd83b29a19b35ab4d1541b3b5f3f177bf",
+      "testsSha256": "75556d330491c971ee6fc654a08d5c2c49c0c9c7250cdc96728f996ed3ca6345",
+      "trxSha256": "eb65d68221154230f4f813c27776f003196a8407d0ce3b7543ea85a8282c2567",
+      "newIsolatedPg": true,
+      "postgresql": "17.11",
+      "ownClusterStopped": true,
+      "provider": "synthetic DI only in HTTP/browser fixtures",
+      "vmAccessed": false
+    }
+  ],
+  "builds": [
+    {
+      "mode": "build",
+      "exitCode": 0,
+      "serverSha256": "768df75ea0db5afa349d4d8a4191856cd83b29a19b35ab4d1541b3b5f3f177bf",
+      "testsSha256": "3ed633483a1da58ab7b092e7555ea40711888c5e26787a4e20e5ffe7edfc84f6",
+      "serverUnchanged": true,
+      "buildProjectReferences": false,
+      "binlogs": [
+        {
+          "name": "build-20261112-112040--2016--YoW7Cx.binlog",
+          "sha256": "e01742139c62a2c91e7eb175417c6f4036107109252f37af9e86bf1c54296772"
+        }
+      ]
+    },
+    {
+      "mode": "build",
+      "exitCode": 0,
+      "serverSha256": "768df75ea0db5afa349d4d8a4191856cd83b29a19b35ab4d1541b3b5f3f177bf",
+      "testsSha256": "75556d330491c971ee6fc654a08d5c2c49c0c9c7250cdc96728f996ed3ca6345",
+      "serverUnchanged": true,
+      "buildProjectReferences": false,
+      "binlogs": [
+        {
+          "name": "build-20261112-111928--34824--hl2Dh4.binlog",
+          "sha256": "ded9f09e4bd9fbb0b3f55f22e0530aa7e1a6f63e6e396e68f7c5799f9f0dd4af"
+        }
+      ]
+    }
+  ],
+  "uniqueCases": 44,
+  "newCasesIncluded": 6,
+  "initialAttempt": {
+    "passed": 3,
+    "failed": 3,
+    "cause": "fixture_status_used_actor_from_removed_synthetic_session_instead_of_http_session",
+    "productDefect": false
+  },
+  "environment": "Windows, SDK10.0.401, PG17.11, bases y clústeres nuevos; runtime separado sin DDL. Clústeres propios detenidos.",
+  "host": "HTTP TestServer con esquema HTTPS, sin listener/TLS nativos. DI sintética para enrolar/verificar; dos casos sin proveedor. TOTP y cifrado reales con material sintético de laboratorio, sin DPAPI ni identidad SCM.",
+  "vmAccessed": false
+}

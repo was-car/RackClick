@@ -1,0 +1,183 @@
+{
+  "step": 50,
+  "checkpoint": "I-01.06",
+  "status": "done",
+  "creditAdded": "5/14",
+  "closureBefore": "2729/84",
+  "closureAfter": "2759/84",
+  "roundedClosure": 32.85,
+  "globalProductPercentage": null,
+  "done": 73,
+  "pending": 207,
+  "inProgress": 0,
+  "weightedTasksComplete": 11,
+  "baseline": "RC-CIERRE-20261112-v4",
+  "frozenStructureSha256": "e7a85f3f5f95421bed4b4aecd190a2190910634be52f2208d3d8f59b101ae9ee",
+  "otherCheckpointsAndMilestonesUnchanged": true,
+  "reviewSha256": "3781b3a608174e6760eaa63840488ba4044df712ec0426352fec12ba90296d39",
+  "python": {
+    "passed": 53,
+    "new": 18,
+    "old": 35,
+    "skipped": 0
+  },
+  "edge": {
+    "scenarios": 1,
+    "checks": 8,
+    "jsExceptions": 0,
+    "profile": "fresh synthetic",
+    "finalHtmlIdenticalAfterFix": true
+  },
+  "independentOwnControls": 4,
+  "reviewFinding": "Mixed manifest read/hash corrected and independently rechecked",
+  "currentQaSelections": [
+    {
+      "tree": "root",
+      "profile": "manual",
+      "newCasesAvailable": false,
+      "selectedBundle": "687260736d117682f1abd36e7ae4bf9919e3d80e938e930f17b09d997d10a3f8",
+      "selectedDll": "77b883254a64702836b7e2c5dc7543cd79075320251b374d73878646fba161be"
+    },
+    {
+      "tree": "root",
+      "profile": "rc9",
+      "newCasesAvailable": false,
+      "selectedBundle": "94340045725ba369379e7bde3fbde01ff2a9b6552aaada946d4c9e401e042569",
+      "selectedDll": "15586afdd75f0c244dd5b8123aab33a6264c43ad7f62831f8e7442404dfa0f0d"
+    },
+    {
+      "tree": "worktree",
+      "profile": "manual",
+      "newCasesAvailable": false,
+      "selectedBundle": "",
+      "selectedDll": ""
+    },
+    {
+      "tree": "worktree",
+      "profile": "rc9",
+      "newCasesAvailable": false,
+      "selectedBundle": "",
+      "selectedDll": ""
+    }
+  ],
+  "newCases": [
+    "QA-112",
+    "QA-113",
+    "QA-114",
+    "QA-115",
+    "QA-116",
+    "QA-117"
+  ],
+  "oldCasesPreserved": 180,
+  "totalCaseIds": 186,
+  "browserStorageScriptByteIdentical": true,
+  "userNotesRead": false,
+  "sourcePreserved": {
+    "root": 643,
+    "worktree": 655
+  },
+  "sourceSnapshotCounts": {
+    "root": 644,
+    "worktree": 656
+  },
+  "authorizedExistingSourceChanged": "tools/windows/qa_guide.py in both trees; sole exception matched to reviewed final hash",
+  "priorEvidencePreserved": 137,
+  "candidatePayloadsPreserved": 2021,
+  "candidate20ArchivesPreserved": 5,
+  "productChanged": false,
+  "productBuilt": false,
+  "postgresqlRun": false,
+  "vmAccessed": false,
+  "dAccessed": false,
+  "selectionChanged": false,
+  "installed": false,
+  "mfaActivated": false,
+  "commitsOrPush": false,
+  "published": false,
+  "receiptOrAcceptanceInvented": false,
+  "unrelatedWorkPreserved": true,
+  "deliveryFilesScanned": 44,
+  "scannerRawFindings": 0,
+  "scannerUnreviewed": 0,
+  "closingDocumentDeltas": [
+    {
+      "path": "docs/PLAN-I0106-GUIONES-CANDIDATA.md",
+      "reviewedSha256": "3188f88a55b2df88d3443322499083f5bffa1867cf8d20d5ea2f754068082caa",
+      "finalSha256": "26164696cfae10f45e2a24911485e1b59fe440bf8bc7c55b0c43577931fa271a",
+      "scope": "Sólo estado/checklist/crédito/referencia al dictamen, sin alterar pruebas ni límites"
+    },
+    {
+      "path": "docs/PASO-050-GUIONES-CANDIDATA.md",
+      "reviewedSha256": "68189b60a754b874001735a9302f998f2e91f99ee3b7e6c8ffda6fe0450b942d",
+      "finalSha256": "a8b762adc4fb6db7769912615eaf97463d272b3d291efee1a121e17600c81854",
+      "scope": "Sólo estado/checklist/crédito/referencia al dictamen, sin alterar pruebas ni límites; precisión documental de preservación643/655+única herramienta autorizada modificada"
+    },
+    {
+      "path": "evidence/s1-20261117/i01-06-guiones/RESULTADOS.md",
+      "reviewedSha256": "1ebd591d38d445445505fac3855ebdb79dc7f23b87d9eecfa165c3858228995e",
+      "finalSha256": "18ab329d7799e6175bb72248b61678d9d8c8449fb05e3e9704c9beb4f21a81f6",
+      "scope": "Sólo estado/checklist/crédito/referencia al dictamen, sin alterar pruebas ni límites; precisión documental de preservación643/655+única herramienta autorizada modificada"
+    }
+  ],
+  "generatorChecks": [
+    {
+      "tree": "worktree",
+      "command": "tools/progress_report.py --check",
+      "exitCode": 0
+    },
+    {
+      "tree": "worktree",
+      "command": "tools/build_master_roadmap.py --check",
+      "exitCode": 0
+    },
+    {
+      "tree": "worktree",
+      "command": "tools/build_remaining_work_plan.py --check",
+      "exitCode": 0
+    },
+    {
+      "tree": "worktree",
+      "command": "tools/windows/qa_guide.py --check",
+      "exitCode": 0
+    },
+    {
+      "tree": "worktree",
+      "command": "tools/windows/qa_guide.py --profile rc9 --check",
+      "exitCode": 0
+    },
+    {
+      "tree": "root",
+      "command": "tools/progress_report.py --check",
+      "exitCode": 0
+    },
+    {
+      "tree": "root",
+      "command": "tools/build_master_roadmap.py --check",
+      "exitCode": 0
+    },
+    {
+      "tree": "root",
+      "command": "tools/build_remaining_work_plan.py --check",
+      "exitCode": 0
+    },
+    {
+      "tree": "root",
+      "command": "tools/windows/qa_guide.py --check",
+      "exitCode": 0
+    },
+    {
+      "tree": "root",
+      "command": "tools/windows/qa_guide.py --profile rc9 --check",
+      "exitCode": 0
+    }
+  ],
+  "nextStep": 51,
+  "nextCheckpoint": "I-01.07",
+  "verificationPreparationNotes": [
+    "Initial inherited all-source immutable assertion stopped on qa_guide.py, the authorized tool change; final rule preserves643/655 and demands the reviewer hash for that sole changed path.",
+    "Generated root/worktree master registries legitimately carry different hashes of existing per-tree input documents; each is regenerated/checked in its own tree, not copied as equal.",
+    "The documentary preservation clarification made a generated registry stale; verification stopped, registries were regenerated after that final edit, and all10 generator checks passed.",
+    "First Edge harness attempt lacked its own output parent and stopped before opening browser. Final eight-block browser run passed.",
+    "Initial HTML comparison used LF bytes against native Windows CRLF output; exact native-byte comparison confirmed the Edge HTML stayed identical after the manifest fix."
+  ]
+}

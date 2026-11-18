@@ -1,0 +1,188 @@
+{
+  "documentVersion": 1,
+  "profileId": "I02-group-evidence-consent-v2-design",
+  "date": "2026-11-17",
+  "status": "defined_reviewed_implementation_pending",
+  "definitionOnly": true,
+  "runtimeSchemaImplemented": false,
+  "newConsentAvailable": false,
+  "proposedEvidenceFormatVersion": 2,
+  "sourceCommand": "device.editPortGroups",
+  "catalogVariants": [
+    "V05",
+    "V06",
+    "V07",
+    "V08"
+  ],
+  "existingV1MustRemainSupported": true,
+  "rewriteHistoricalAudit": false,
+  "scopeReductionApproved": false,
+  "identityFields": [
+    "evidenceId",
+    "formatVersion",
+    "rowSchemaProfile",
+    "systemhausId",
+    "customerId",
+    "deviceId",
+    "actorId",
+    "sourceOperationId",
+    "sourceRequestId",
+    "beforeRevision",
+    "afterRevision",
+    "sourceAction",
+    "sourceResultDigest"
+  ],
+  "serverOwnedSections": [
+    "beforeGroups",
+    "afterGroups",
+    "beforePorts",
+    "afterPorts",
+    "beforeConnections",
+    "afterConnections",
+    "beforeConnectionEndpoints",
+    "afterConnectionEndpoints",
+    "deviceAnchor",
+    "externalPortAnchors",
+    "externalGroupAnchors",
+    "externalDeviceAnchors"
+  ],
+  "perStateLogicalBounds": {
+    "groups": 32,
+    "ports": 3072,
+    "connections": 3072,
+    "connectionEndpoints": 6144,
+    "externalPorts": 3072,
+    "externalGroups": 3072,
+    "externalDevices": 3072,
+    "deviceAnchor": 1
+  },
+  "rootOperationUnionBounds": {
+    "groups": 64,
+    "ports": 6144,
+    "connections": 3072,
+    "connectionEndpoints": 6144
+  },
+  "storage": {
+    "design": "Immutable transactional manifest and bounded binary parts; no DDL implemented",
+    "partMaxBytes": 65536,
+    "wholeEvidenceMaxBytes": null,
+    "wholeEvidenceBoundMeaning": "Derived from existing valid forward row/count limits; no inherited8MiB truncation or new256ID restriction for mixed/order scope",
+    "hashAlgorithm": "SHA256",
+    "manifestFields": [
+      "partIndex",
+      "partCount",
+      "partByteLength",
+      "partSha256",
+      "section",
+      "rowCount",
+      "canonicalByteLength",
+      "rootDigest"
+    ],
+    "completeOnlyWhenAllPartsVerifiedInSameTransaction": true,
+    "parsePartialEvidence": false,
+    "storagePartLimitIsFunctionalScopeLimit": false
+  },
+  "deltaKinds": [
+    "mixedAddedRemoved",
+    "groupMetadata",
+    "groupOrder",
+    "portOrder",
+    "compatibleRetype",
+    "restoreWithReservedEndpoints"
+  ],
+  "deltaFields": [
+    "addedGroupIds",
+    "removedGroupIds",
+    "updatedGroupIds",
+    "addedPortIds",
+    "removedPortIds",
+    "updatedPortIds",
+    "removedConnectionIds",
+    "restoredConnectionIds",
+    "reservedPortIds"
+  ],
+  "idsByUuidNotGnOrArrayIndex": true,
+  "originalGroupEditCreatesConnections": false,
+  "restoreExternalPortRows": false,
+  "reuseOccupiedIdsOrDisconnectThirdParty": false,
+  "reservedEligibilityRequiresExactRecordedAfterIncludingAbsence": true,
+  "reservedEndpointCases": [
+    "existingReservedUnchanged",
+    "restoredAbsentWithRecordedReservedTarget"
+  ],
+  "consent": {
+    "recordIsAuthorizationCredential": false,
+    "referenceKind": "Server-created UUID lookup reference; never sufficient without session,CSRF,scope,permissions and matching server record",
+    "lifetimeSeconds": 300,
+    "maxReservedPortIds": 9216,
+    "clock": "PostgreSQL clock_timestamp after waits and before commit",
+    "bindingFields": [
+      "consentId",
+      "previewId",
+      "issuerEpoch",
+      "actorId",
+      "sessionBindingDigest",
+      "systemhausId",
+      "customerId",
+      "deviceId",
+      "sourceOperationId",
+      "sourceUndoOperationId",
+      "direction",
+      "evidenceRootDigest",
+      "expectedRevision",
+      "candidateDigest",
+      "impactDigest",
+      "reservedPortIds",
+      "reservedStateDigest",
+      "acknowledgedImpact",
+      "acknowledgedReserved",
+      "issuedAtUtc",
+      "expiresAtUtc"
+    ],
+    "serverOnlyBindings": [
+      "sessionBindingDigest",
+      "issuerEpoch"
+    ],
+    "directions": [
+      "undoGroupV2",
+      "redoGroupV2"
+    ],
+    "states": [
+      "issued",
+      "consumed",
+      "expired",
+      "revoked"
+    ],
+    "steps": [
+      "serverPreview",
+      "explicitAcknowledgementCreatesConsent",
+      "mutationConsumesConsentAtomically"
+    ],
+    "acknowledgementExtendsPreviewExpiry": false,
+    "consumptionAndInventoryAuditAndReceiptCommitTogether": true,
+    "requestHeaderDesignName": "X-RackClick-Consent-Id",
+    "payloadOperationIdOnlyRemainsUnchanged": true,
+    "referenceIncludedInV2RequestDigestAndJournal": true,
+    "sessionOrCsrfSecretsPersistedInJournal": false,
+    "sameConsentDifferentRequestAllowed": false,
+    "committedReplayRequiresUnusedOrUnexpiredConsent": false,
+    "newExecutionAfterRestartRequiresNewPreviewAndConsent": true,
+    "reservationClearedByConsent": false,
+    "permissionGrantedByConsent": false
+  },
+  "legacyV1ReservedSupplement": {
+    "allowedOnlyForCompleteValidV1": true,
+    "originalAuditRewritten": false,
+    "historicalRemoteRowsInvented": false,
+    "currentEligibilityCapturedUnderSameRevisionAndLocks": true,
+    "currentEligibilityFence": "Current customer revision = expected revision = after of the immediately eligible causal receipt under52; firstUndo after(O), redo after(U), typed later chain uses its new admitted receipt. Never historical remote rows or automatic revision renewal",
+    "supplementAppendedWithSourceV1Digest": true,
+    "invalidOrIncompleteV1ReconstructedFromBrowser": false
+  },
+  "implementationFollowup": [
+    "I-02.03",
+    "I-02.04",
+    "I-02.05",
+    "I-02.06"
+  ]
+}

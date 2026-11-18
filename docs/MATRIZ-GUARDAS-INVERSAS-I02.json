@@ -1,0 +1,1309 @@
+{
+  "documentVersion": 1,
+  "date": "2026-11-18",
+  "status": "protocol_reviewed_implementation_pending",
+  "checkpoint": "I-02.03",
+  "protocolOnly": true,
+  "runtimeUniversalGuardsImplemented": false,
+  "newInverseAvailable": false,
+  "scopeReductionApproved": false,
+  "catalogSha256": "f7fc6e68f401aaa04cf13a6fad7558274050b56990001e6ed68c1b213daaf793",
+  "sourceProfileSha256": "e88674535a72e5305757e2eecc3c78657c1841f11910f2afeaa94365975436f8",
+  "observedCommandCount": 33,
+  "variantCount": 8,
+  "profiles": {
+    "entityCreate": {
+      "undoEffect": "deleteExactCreatedClosure",
+      "redoEffect": "restoreExactCreatedClosure",
+      "undoCapabilities": [
+        "inventory.read",
+        "inventory.delete"
+      ],
+      "redoCapabilities": [
+        "inventory.read",
+        "inventory.edit"
+      ],
+      "compare": "Complete created root/subgraph after plus all incident cables, boundary endpoints and absence of unrecorded descendants or occupants; target deleted closure must currently be absent for redo.",
+      "anchors": [
+        "typedParentChain",
+        "currentClosure",
+        "boundaryEndpoints",
+        "placementOccupants"
+      ],
+      "tables": [
+        "inventory_site",
+        "inventory_building",
+        "inventory_room",
+        "inventory_rack",
+        "inventory_device",
+        "inventory_port_group",
+        "inventory_port",
+        "inventory_connection",
+        "inventory_connection_endpoint"
+      ]
+    },
+    "entityDelete": {
+      "undoEffect": "restoreExactDeletedClosure",
+      "redoEffect": "deleteExactRestoredClosure",
+      "undoCapabilities": [
+        "inventory.read",
+        "inventory.edit"
+      ],
+      "redoCapabilities": [
+        "inventory.read",
+        "inventory.delete"
+      ],
+      "compare": "After absence for every deleted typed UUID, complete surviving anchors and all boundary links; redo compares complete after(U) restored rows/closure and proves no new descendants or incident links.",
+      "anchors": [
+        "typedParentChain",
+        "currentClosure",
+        "boundaryEndpoints",
+        "placementOccupants"
+      ],
+      "tables": [
+        "inventory_site",
+        "inventory_building",
+        "inventory_room",
+        "inventory_rack",
+        "inventory_device",
+        "inventory_port_group",
+        "inventory_port",
+        "inventory_connection",
+        "inventory_connection_endpoint"
+      ]
+    },
+    "entityUpdate": {
+      "undoEffect": "restoreExactRootFields",
+      "redoEffect": "restoreExactOriginalAfterFields",
+      "undoCapabilities": [
+        "inventory.read",
+        "inventory.edit"
+      ],
+      "redoCapabilities": [
+        "inventory.read",
+        "inventory.edit"
+      ],
+      "compare": "Complete typed root row, unchanged/old/new parent chains and physical dependencies; target parent belongs to same customer. Children/cables are comparison anchors, never overwritten to force the target.",
+      "anchors": [
+        "typedParentChain",
+        "currentClosure",
+        "boundaryEndpoints",
+        "placementOccupants"
+      ],
+      "tables": [
+        "inventory_site",
+        "inventory_building",
+        "inventory_room",
+        "inventory_rack",
+        "inventory_device",
+        "inventory_port_group",
+        "inventory_port",
+        "inventory_connection",
+        "inventory_connection_endpoint"
+      ]
+    },
+    "deviceMove": {
+      "undoEffect": "restorePlacementAndRecordedOrder",
+      "redoEffect": "restoreOriginalAfterPlacementAndOrder",
+      "undoCapabilities": [
+        "inventory.read",
+        "inventory.edit"
+      ],
+      "redoCapabilities": [
+        "inventory.read",
+        "inventory.edit"
+      ],
+      "compare": "Complete moved device and all affected siblings with order rows changed by the original; source/destination rack/room, mount parent/slot, location-dependent wiring and capacity after excluding this same moving object. No renumbering unrelated siblings.",
+      "anchors": [
+        "typedParentChain",
+        "sourceAndTargetContainer",
+        "affectedSiblingOrder",
+        "mountSlotOccupants",
+        "boundaryEndpoints"
+      ],
+      "tables": [
+        "inventory_rack",
+        "inventory_room",
+        "inventory_device",
+        "inventory_port_group",
+        "inventory_port",
+        "inventory_connection",
+        "inventory_connection_endpoint"
+      ]
+    },
+    "deviceOrder": {
+      "undoEffect": "restoreExactSiblingOrder",
+      "redoEffect": "restoreOriginalAfterSiblingOrder",
+      "undoCapabilities": [
+        "inventory.read",
+        "inventory.edit"
+      ],
+      "redoCapabilities": [
+        "inventory.read",
+        "inventory.edit"
+      ],
+      "compare": "Exact membership/UUID/full row set for every sibling whose order changes, not just the first/last device or ordinal numbers. Deferred uniqueness may resolve the recorded permutation in one transaction; no merge of a newer list.",
+      "anchors": [
+        "sourceAndTargetContainer",
+        "affectedSiblingOrder"
+      ],
+      "tables": [
+        "inventory_rack",
+        "inventory_room",
+        "inventory_device"
+      ]
+    },
+    "groups": {
+      "undoEffect": "applyExactBeforeDeltaAtomically",
+      "redoEffect": "applyExactOriginalAfterDeltaAtomically",
+      "undoCapabilities": [
+        "inventory.read",
+        "inventory.edit"
+      ],
+      "redoCapabilities": [
+        "inventory.read",
+        "inventory.edit"
+      ],
+      "compare": "Complete local groups/ports/cables/endpoints after, device anchor and external anchors; exact added/removed/retained delta and sort_order by UUID. New links only the original proven set. Restore absent rows, remove exactly added rows, update retained rows in one transaction.",
+      "anchors": [
+        "typedParentChain",
+        "currentClosure",
+        "externalDeviceAndGroupAnchors",
+        "boundaryEndpoints",
+        "placementOccupants"
+      ],
+      "tables": [
+        "inventory_device",
+        "inventory_port_group",
+        "inventory_port",
+        "inventory_connection",
+        "inventory_connection_endpoint"
+      ]
+    },
+    "ports": {
+      "undoEffect": "restoreExactRecordedPortValues",
+      "redoEffect": "restoreExactOriginalAfterPortValues",
+      "undoCapabilities": [
+        "inventory.read",
+        "inventory.edit"
+      ],
+      "redoCapabilities": [
+        "inventory.read",
+        "inventory.edit"
+      ],
+      "compare": "Every selected full port row plus owning device/group and all links/power dependencies; do not use gn as identity or normalize nullable watts or RJ45 aliases. Fixed hardware power roles/physical properties cannot be edited.",
+      "anchors": [
+        "typedParentChain",
+        "currentClosure",
+        "boundaryEndpoints",
+        "powerDependencies"
+      ],
+      "tables": [
+        "inventory_device",
+        "inventory_port_group",
+        "inventory_port",
+        "inventory_connection",
+        "inventory_connection_endpoint"
+      ]
+    },
+    "linkCreate": {
+      "undoEffect": "removeExactCreatedLinks",
+      "redoEffect": "restoreExactCreatedLinks",
+      "undoCapabilities": [
+        "inventory.read",
+        "inventory.edit"
+      ],
+      "redoCapabilities": [
+        "inventory.read",
+        "inventory.edit"
+      ],
+      "compare": "Full connection rows, two endpoint rows by ordinal, full involved port rows and owner anchors; before removing prove exact after and no changed cable metadata. Before restore prove typed link IDs absent and every target endpoint empty/compatible.",
+      "anchors": [
+        "externalDeviceAndGroupAnchors",
+        "boundaryEndpoints",
+        "powerDependencies"
+      ],
+      "tables": [
+        "inventory_device",
+        "inventory_port_group",
+        "inventory_port",
+        "inventory_connection",
+        "inventory_connection_endpoint"
+      ]
+    },
+    "linkDelete": {
+      "undoEffect": "restoreExactDisconnectedLinks",
+      "redoEffect": "removeExactRestoredLinks",
+      "undoCapabilities": [
+        "inventory.read",
+        "inventory.edit"
+      ],
+      "redoCapabilities": [
+        "inventory.read",
+        "inventory.edit"
+      ],
+      "compare": "After absence for original link UUIDs, both endpoint targets empty, full current endpoint anchors and original two endpoint rows; redo exact after(U). Never disconnect a newer occupant.",
+      "anchors": [
+        "externalDeviceAndGroupAnchors",
+        "boundaryEndpoints",
+        "powerDependencies"
+      ],
+      "tables": [
+        "inventory_device",
+        "inventory_port_group",
+        "inventory_port",
+        "inventory_connection",
+        "inventory_connection_endpoint"
+      ]
+    },
+    "linkUpdate": {
+      "undoEffect": "restoreExactLinkMetadata",
+      "redoEffect": "restoreExactOriginalAfterLinkMetadata",
+      "undoCapabilities": [
+        "inventory.read",
+        "inventory.edit"
+      ],
+      "redoCapabilities": [
+        "inventory.read",
+        "inventory.edit"
+      ],
+      "compare": "Full cable row and exact two endpoints; UUID, creation date, properties, note/color/patch and endpoint ownership are compared even if the original changed one field.",
+      "anchors": [
+        "externalDeviceAndGroupAnchors",
+        "boundaryEndpoints"
+      ],
+      "tables": [
+        "inventory_device",
+        "inventory_port_group",
+        "inventory_port",
+        "inventory_connection",
+        "inventory_connection_endpoint"
+      ]
+    },
+    "linkReconnect": {
+      "undoEffect": "restoreOriginalEndpointPair",
+      "redoEffect": "restoreOriginalAfterEndpointPair",
+      "undoCapabilities": [
+        "inventory.read",
+        "inventory.edit"
+      ],
+      "redoCapabilities": [
+        "inventory.read",
+        "inventory.edit"
+      ],
+      "compare": "Full cable metadata and ordered old/new pair; port set union contains up to four distinct UUIDs. A target port may be attached only to this same cable where proven; another link is conflict. No blanket disconnect of target.",
+      "anchors": [
+        "externalDeviceAndGroupAnchors",
+        "boundaryEndpoints",
+        "powerDependencies"
+      ],
+      "tables": [
+        "inventory_device",
+        "inventory_port_group",
+        "inventory_port",
+        "inventory_connection",
+        "inventory_connection_endpoint"
+      ]
+    },
+    "causalControl": {
+      "undoEffect": "selectTypedRedoOfAdmittedCompensationOnly",
+      "redoEffect": "selectTypedNextUndoOfAdmittedRedoOnly",
+      "undoCapabilities": [
+        "inventory.read",
+        "capability_of_resolved_effect"
+      ],
+      "redoCapabilities": [
+        "inventory.read",
+        "capability_of_resolved_effect"
+      ],
+      "compare": "operations.compensate is a dispatcher/causal control, not an arbitrary invertible command. Resolve admitted original/undo/redo typed receipts, operation/action/digests and immediate causal revision; then apply the resolved profile. Never inverse(compensate(any receipt)).",
+      "anchors": [
+        "typedCausalReceipts",
+        "resolvedProfileAnchors"
+      ],
+      "tables": [
+        "operation",
+        "audit_event"
+      ]
+    }
+  },
+  "commands": [
+    {
+      "id": "C01",
+      "command": "building.create",
+      "profile": "entityCreate",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "runtimeImplementationNew": false,
+      "commonGuards": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "G12"
+      ],
+      "commandSpecificCheck": "Building root/site anchor; removal requires no unrecorded rooms or downstream objects.",
+      "sourceDispatch": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "futureVerification": "I-02.04 implementation and I-02.05 product tests for both directions; no runtime credit from this matrix"
+    },
+    {
+      "id": "C02",
+      "command": "building.delete",
+      "profile": "entityDelete",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "runtimeImplementationNew": false,
+      "commonGuards": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "G12"
+      ],
+      "commandSpecificCheck": "Hierarchy delete currently relies on FK validity; capture the actual removed set, never infer a cascade that did not happen.",
+      "sourceDispatch": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "futureVerification": "I-02.04 implementation and I-02.05 product tests for both directions; no runtime credit from this matrix"
+    },
+    {
+      "id": "C03",
+      "command": "building.update",
+      "profile": "entityUpdate",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "runtimeImplementationNew": false,
+      "commonGuards": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "G12"
+      ],
+      "commandSpecificCheck": "Compare site_id/name/properties and actual root row; validate both site anchors if reparented.",
+      "sourceDispatch": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "futureVerification": "I-02.04 implementation and I-02.05 product tests for both directions; no runtime credit from this matrix"
+    },
+    {
+      "id": "C04",
+      "command": "connections.create",
+      "profile": "linkCreate",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "runtimeImplementationNew": false,
+      "commonGuards": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "G12"
+      ],
+      "commandSpecificCheck": "One original link with two exact endpoints; no invented endpoint object.",
+      "sourceDispatch": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "futureVerification": "I-02.04 implementation and I-02.05 product tests for both directions; no runtime credit from this matrix"
+    },
+    {
+      "id": "C05",
+      "command": "connections.createBatch",
+      "profile": "linkCreate",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "runtimeImplementationNew": false,
+      "commonGuards": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "G12"
+      ],
+      "commandSpecificCheck": "All original links and endpoints as one atomic batch; IDs/group/type explicit, no partial per-link success.",
+      "sourceDispatch": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "futureVerification": "I-02.04 implementation and I-02.05 product tests for both directions; no runtime credit from this matrix"
+    },
+    {
+      "id": "C06",
+      "command": "connections.disconnect",
+      "profile": "linkDelete",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "runtimeImplementationNew": false,
+      "commonGuards": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "G12"
+      ],
+      "commandSpecificCheck": "Reinsert original link date/UUID/endpoints only after current endpoint eligibility and reserved consent.",
+      "sourceDispatch": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "futureVerification": "I-02.04 implementation and I-02.05 product tests for both directions; no runtime credit from this matrix"
+    },
+    {
+      "id": "C07",
+      "command": "connections.reconnect",
+      "profile": "linkReconnect",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "runtimeImplementationNew": false,
+      "commonGuards": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "G12"
+      ],
+      "commandSpecificCheck": "Preserve cable identity and compare old/new endpoint union; candidate target may not be occupied by a different cable.",
+      "sourceDispatch": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "futureVerification": "I-02.04 implementation and I-02.05 product tests for both directions; no runtime credit from this matrix"
+    },
+    {
+      "id": "C08",
+      "command": "connections.update",
+      "profile": "linkUpdate",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "runtimeImplementationNew": false,
+      "commonGuards": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "G12"
+      ],
+      "commandSpecificCheck": "Metadata inverse does not grant authority to move endpoints.",
+      "sourceDispatch": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "futureVerification": "I-02.04 implementation and I-02.05 product tests for both directions; no runtime credit from this matrix"
+    },
+    {
+      "id": "C09",
+      "command": "device.create",
+      "profile": "entityCreate",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "runtimeImplementationNew": false,
+      "commonGuards": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "G12"
+      ],
+      "commandSpecificCheck": "Complete generated groups/ports/subgraph and rack/room ownership, not just the returned device ID.",
+      "sourceDispatch": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "futureVerification": "I-02.04 implementation and I-02.05 product tests for both directions; no runtime credit from this matrix"
+    },
+    {
+      "id": "C10",
+      "command": "device.createFromCatalog",
+      "profile": "entityCreate",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "runtimeImplementationNew": false,
+      "commonGuards": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "G12"
+      ],
+      "commandSpecificCheck": "Frozen original catalogue provenance and rows; catalogue read/source eligibility must be rechecked, no latest template expansion.",
+      "sourceDispatch": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "futureVerification": "I-02.04 implementation and I-02.05 product tests for both directions; no runtime credit from this matrix"
+    },
+    {
+      "id": "C11",
+      "command": "device.createFromPrivateTemplate",
+      "profile": "entityCreate",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "runtimeImplementationNew": false,
+      "commonGuards": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "G12"
+      ],
+      "commandSpecificCheck": "Frozen original private-template provenance; private source ownership and use authorization must be checked separately.",
+      "sourceDispatch": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "futureVerification": "I-02.04 implementation and I-02.05 product tests for both directions; no runtime credit from this matrix"
+    },
+    {
+      "id": "C12",
+      "command": "device.createFromSharedTemplate",
+      "profile": "entityCreate",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "runtimeImplementationNew": false,
+      "commonGuards": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "G12"
+      ],
+      "commandSpecificCheck": "Frozen shared-template provenance and current source use authorization; no substitution by changed shared template.",
+      "sourceDispatch": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "futureVerification": "I-02.04 implementation and I-02.05 product tests for both directions; no runtime credit from this matrix"
+    },
+    {
+      "id": "C13",
+      "command": "device.createHardware",
+      "profile": "entityCreate",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "runtimeImplementationNew": false,
+      "commonGuards": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "G12"
+      ],
+      "commandSpecificCheck": "Exact immutable hardware definition key/revision, mount parent/slot and dimensions; no current-default SKU.",
+      "sourceDispatch": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "futureVerification": "I-02.04 implementation and I-02.05 product tests for both directions; no runtime credit from this matrix"
+    },
+    {
+      "id": "C14",
+      "command": "device.delete",
+      "profile": "entityDelete",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "runtimeImplementationNew": false,
+      "commonGuards": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "G12"
+      ],
+      "commandSpecificCheck": "Exact removed device/subgraph including mounted children and boundary cables actually removed, no table-wide restore.",
+      "sourceDispatch": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "futureVerification": "I-02.04 implementation and I-02.05 product tests for both directions; no runtime credit from this matrix"
+    },
+    {
+      "id": "C15",
+      "command": "device.editPortGroups",
+      "profile": "groups",
+      "currentUndo": "partial",
+      "currentRedo": "not_implemented",
+      "runtimeImplementationNew": false,
+      "commonGuards": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "G12"
+      ],
+      "commandSpecificCheck": "All V03–V08; read+edit even when reducing ports/groups. Do not impose entity-delete capability or split mixed delta.",
+      "sourceDispatch": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "futureVerification": "I-02.04 implementation and I-02.05 product tests for both directions; no runtime credit from this matrix"
+    },
+    {
+      "id": "C16",
+      "command": "device.move",
+      "profile": "deviceMove",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "runtimeImplementationNew": false,
+      "commonGuards": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "G12"
+      ],
+      "commandSpecificCheck": "Mounted support and children move only if their exact original affected set is proven; validate both locations.",
+      "sourceDispatch": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "futureVerification": "I-02.04 implementation and I-02.05 product tests for both directions; no runtime credit from this matrix"
+    },
+    {
+      "id": "C17",
+      "command": "device.reorder",
+      "profile": "deviceOrder",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "runtimeImplementationNew": false,
+      "commonGuards": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "G12"
+      ],
+      "commandSpecificCheck": "Every changed sibling row belongs to the same recorded container; no foreign order write.",
+      "sourceDispatch": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "futureVerification": "I-02.04 implementation and I-02.05 product tests for both directions; no runtime credit from this matrix"
+    },
+    {
+      "id": "C18",
+      "command": "device.update",
+      "profile": "entityUpdate",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "runtimeImplementationNew": false,
+      "commonGuards": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "G12"
+      ],
+      "commandSpecificCheck": "Dose/end-device/rack equipment full row and protected hardware fields; power budget and mounts revalidated.",
+      "sourceDispatch": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "futureVerification": "I-02.04 implementation and I-02.05 product tests for both directions; no runtime credit from this matrix"
+    },
+    {
+      "id": "C19",
+      "command": "devices.delete",
+      "profile": "entityDelete",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "runtimeImplementationNew": false,
+      "commonGuards": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "G12"
+      ],
+      "commandSpecificCheck": "Multi-device closure and shared boundary cable set deduplicated by UUID; all-or-nothing across selected roots.",
+      "sourceDispatch": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "futureVerification": "I-02.04 implementation and I-02.05 product tests for both directions; no runtime credit from this matrix"
+    },
+    {
+      "id": "C20",
+      "command": "operations.compensate",
+      "profile": "causalControl",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "runtimeImplementationNew": false,
+      "commonGuards": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "G12"
+      ],
+      "commandSpecificCheck": "No current inverse of this receipt; future Redo must resolve typed causal source and delegate to its exact effect profile.",
+      "sourceDispatch": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "futureVerification": "I-02.04 implementation and I-02.05 product tests for both directions; no runtime credit from this matrix"
+    },
+    {
+      "id": "C21",
+      "command": "ports.update",
+      "profile": "ports",
+      "currentUndo": "partial",
+      "currentRedo": "not_implemented",
+      "runtimeImplementationNew": false,
+      "commonGuards": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "G12"
+      ],
+      "commandSpecificCheck": "V01 bounded six fields/alias and V02 role/properties; full physical constraints remain, not a family-changing command.",
+      "sourceDispatch": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "futureVerification": "I-02.04 implementation and I-02.05 product tests for both directions; no runtime credit from this matrix"
+    },
+    {
+      "id": "C22",
+      "command": "rack.assignRoom",
+      "profile": "entityUpdate",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "runtimeImplementationNew": false,
+      "commonGuards": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "G12"
+      ],
+      "commandSpecificCheck": "Full rack row plus old/new room/building/site; do not change device room/rack attributes that were not changed originally.",
+      "sourceDispatch": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "futureVerification": "I-02.04 implementation and I-02.05 product tests for both directions; no runtime credit from this matrix"
+    },
+    {
+      "id": "C23",
+      "command": "rack.create",
+      "profile": "entityCreate",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "runtimeImplementationNew": false,
+      "commonGuards": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "G12"
+      ],
+      "commandSpecificCheck": "Recorded new rack and only its original created closure; new later equipment prevents its deletion.",
+      "sourceDispatch": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "futureVerification": "I-02.04 implementation and I-02.05 product tests for both directions; no runtime credit from this matrix"
+    },
+    {
+      "id": "C24",
+      "command": "rack.createHardware",
+      "profile": "entityCreate",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "runtimeImplementationNew": false,
+      "commonGuards": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "G12"
+      ],
+      "commandSpecificCheck": "Exact rack hardware key/revision/size/mount bounds; cannot recreate from a newer revision.",
+      "sourceDispatch": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "futureVerification": "I-02.04 implementation and I-02.05 product tests for both directions; no runtime credit from this matrix"
+    },
+    {
+      "id": "C25",
+      "command": "rack.delete",
+      "profile": "entityDelete",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "runtimeImplementationNew": false,
+      "commonGuards": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "G12"
+      ],
+      "commandSpecificCheck": "Exact rack/equipment/mount/group/port/link closure removed in original; restored slots and rack context must fit.",
+      "sourceDispatch": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "futureVerification": "I-02.04 implementation and I-02.05 product tests for both directions; no runtime credit from this matrix"
+    },
+    {
+      "id": "C26",
+      "command": "rack.duplicate",
+      "profile": "entityCreate",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "runtimeImplementationNew": false,
+      "commonGuards": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "G12"
+      ],
+      "commandSpecificCheck": "Only created duplicate subgraph is target; source rack is a dependency/provenance, never overwritten or duplicated again.",
+      "sourceDispatch": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "futureVerification": "I-02.04 implementation and I-02.05 product tests for both directions; no runtime credit from this matrix"
+    },
+    {
+      "id": "C27",
+      "command": "rack.update",
+      "profile": "entityUpdate",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "runtimeImplementationNew": false,
+      "commonGuards": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "G12"
+      ],
+      "commandSpecificCheck": "Full rack row, capacity and locked occupants; shrinking cannot displace/resize equipment.",
+      "sourceDispatch": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "futureVerification": "I-02.04 implementation and I-02.05 product tests for both directions; no runtime credit from this matrix"
+    },
+    {
+      "id": "C28",
+      "command": "room.create",
+      "profile": "entityCreate",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "runtimeImplementationNew": false,
+      "commonGuards": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "G12"
+      ],
+      "commandSpecificCheck": "Building anchor and no unrecorded racks/Dosen/end devices before inverse deletion.",
+      "sourceDispatch": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "futureVerification": "I-02.04 implementation and I-02.05 product tests for both directions; no runtime credit from this matrix"
+    },
+    {
+      "id": "C29",
+      "command": "room.delete",
+      "profile": "entityDelete",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "runtimeImplementationNew": false,
+      "commonGuards": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "G12"
+      ],
+      "commandSpecificCheck": "Capture actual removal only; FK refusal in original is not a successful deletion to undo.",
+      "sourceDispatch": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "futureVerification": "I-02.04 implementation and I-02.05 product tests for both directions; no runtime credit from this matrix"
+    },
+    {
+      "id": "C30",
+      "command": "room.update",
+      "profile": "entityUpdate",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "runtimeImplementationNew": false,
+      "commonGuards": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "G12"
+      ],
+      "commandSpecificCheck": "Full room row and building/site anchors for parent change; do not rewrite descendants.",
+      "sourceDispatch": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "futureVerification": "I-02.04 implementation and I-02.05 product tests for both directions; no runtime credit from this matrix"
+    },
+    {
+      "id": "C31",
+      "command": "site.create",
+      "profile": "entityCreate",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "runtimeImplementationNew": false,
+      "commonGuards": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "G12"
+      ],
+      "commandSpecificCheck": "Customer anchor and no unrecorded descendant closure before inverse deletion.",
+      "sourceDispatch": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "futureVerification": "I-02.04 implementation and I-02.05 product tests for both directions; no runtime credit from this matrix"
+    },
+    {
+      "id": "C32",
+      "command": "site.delete",
+      "profile": "entityDelete",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "runtimeImplementationNew": false,
+      "commonGuards": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "G12"
+      ],
+      "commandSpecificCheck": "After absence plus current customer anchor; actual deleted closure, no synthetic cascade.",
+      "sourceDispatch": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "futureVerification": "I-02.04 implementation and I-02.05 product tests for both directions; no runtime credit from this matrix"
+    },
+    {
+      "id": "C33",
+      "command": "site.update",
+      "profile": "entityUpdate",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "runtimeImplementationNew": false,
+      "commonGuards": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "G12"
+      ],
+      "commandSpecificCheck": "Full site row; untouched child identity/context cannot be silently changed.",
+      "sourceDispatch": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "futureVerification": "I-02.04 implementation and I-02.05 product tests for both directions; no runtime credit from this matrix"
+    }
+  ],
+  "variants": [
+    {
+      "id": "V01",
+      "command": "ports.update",
+      "profile": "ports",
+      "currentUndo": "bounded_implemented",
+      "currentRedo": "not_implemented",
+      "currentLimits": "1..256puertos; mismo equipo/grupo/familia; before/after completos; campos inmutables conservados; revisión agregada exacta",
+      "requiredAdditionalChecks": "Full 18-column port rows, same device/group/family, literal six fields and derived RJ45 alias; retain legacy NULL/decimal/value differences.",
+      "evidence": [
+        "docs/API-COMPENSACION-POE-S1.md",
+        "development/server/src/RackClick.Server/InventoryCompensation.cs",
+        "development/server/tests/test_inventory_compensation.py"
+      ]
+    },
+    {
+      "id": "V02",
+      "command": "ports.update",
+      "profile": "ports",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "currentLimits": "No permite alterar rol fijo/metadatos físicos protegidos ni familia/UUID. Evidencia y revalidación eléctrica completas pendientes.",
+      "requiredAdditionalChecks": "Compare full rows plus role/physical-property protection and all current electrical links; no inferred role from label.",
+      "evidence": [
+        "development/server/src/RackClick.Server/InventoryDevices.cs",
+        "development/server/src/RackClick.Server/InventoryCompensation.cs"
+      ]
+    },
+    {
+      "id": "V03",
+      "command": "device.editPortGroups",
+      "profile": "groups",
+      "currentUndo": "bounded_implemented",
+      "currentRedo": "not_implemented",
+      "currentLimits": "Dispositivo genérico mutable; evidencia completa, <=32grupos, <=256puertos+grupos afectados; sin renombrar/reordenar/retype ni cambiar supervivientes.",
+      "requiredAdditionalChecks": "Compare whole group evidence after, stable survivor rows and added exact ID sets before deletion; unchanged cables, no new incident links.",
+      "evidence": [
+        "evidence/s1-20261117/i01-05-candidata/RESULTADOS.md"
+      ]
+    },
+    {
+      "id": "V04",
+      "command": "device.editPortGroups",
+      "profile": "groups",
+      "currentUndo": "bounded_implemented",
+      "currentRedo": "not_implemented",
+      "currentLimits": "UUID/filas/fechas/endpoints originales; evidencia completa; límites existentes; extremo remoto ocupado/bloqueado/reservado no se desplaza ni acepta sin nuevo contrato.",
+      "requiredAdditionalChecks": "Complete after comparison and original absent IDs, external endpoints locked/empty; reserved case still not available in v1.",
+      "evidence": [
+        "evidence/s1-20261117/i01-05-candidata/RESULTADOS.md"
+      ]
+    },
+    {
+      "id": "V05",
+      "command": "device.editPortGroups",
+      "profile": "groups",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "currentLimits": "Incluida como pendiente. No partir la transacción en dos inversas parciales para eludir su alcance.",
+      "requiredAdditionalChecks": "One mixed delta with exact created/deleted/retained sets; all before/after sections complete, transaction cannot split into pure halves.",
+      "evidence": [
+        "development/server/src/RackClick.Server/InventoryGroupGrowthCompensation.cs",
+        "development/server/src/RackClick.Server/InventoryGroupReductionCompensation.cs"
+      ]
+    },
+    {
+      "id": "V06",
+      "command": "device.editPortGroups",
+      "profile": "groups",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "currentLimits": "Incluida como pendiente; misma identidad y orden exacto, sin homogeneizar puertos.",
+      "requiredAdditionalChecks": "Exact group/port UUID and sort_order, names/prefix values individually; greater than256 reorder remains included.",
+      "evidence": [
+        "development/server/src/RackClick.Server/InventoryImpact.cs"
+      ]
+    },
+    {
+      "id": "V07",
+      "command": "device.editPortGroups",
+      "profile": "groups",
+      "currentUndo": "not_implemented",
+      "currentRedo": "not_implemented",
+      "currentLimits": "No extender al hardware de perfil fijo; revalidar conectores, potencia, roles y enlaces actuales.",
+      "requiredAdditionalChecks": "Mutable generic device only, retained family/type deltas and current link/power/face constraints; fixed hardware stays fixed.",
+      "evidence": [
+        "development/server/src/RackClick.Server/InventoryImpact.cs"
+      ]
+    },
+    {
+      "id": "V08",
+      "command": "device.editPortGroups",
+      "profile": "groups",
+      "currentUndo": "not_implemented_for_reserved_case",
+      "currentRedo": "not_implemented",
+      "currentLimits": "Definir evidencia/preview/consentimiento nuevo en I02.02; no liberar reserva, desconectar ocupante o tratar rechazo seguro como Undo cumplido.",
+      "requiredAdditionalChecks": "Existing reserved and absent-to-restore reserved cases; current anchors and exact list/new consent, no reservation clearing or occupied endpoint displacement.",
+      "evidence": [
+        "development/server/src/RackClick.Server/InventoryGroupReductionCompensation.cs"
+      ]
+    }
+  ],
+  "plannedRedo": {
+    "name": "operations.redo",
+    "currentlyDispatched": false,
+    "resolve": "Typed immediate U and root original with server evidence; current state compared to after(U), target after(O), future causal chains use immediate admitted receipt, no receipt-as-blanket-permission",
+    "effectCapabilities": "Resolved profile redoCapabilities, revalidated before replay and commit",
+    "payloadKeys": [
+      "operationId"
+    ]
+  },
+  "lockOrder": [
+    "requestAdvisory",
+    "systemhausShareForNewInverseProtocol",
+    "customerUpdate",
+    "currentUserAndSessionShareViaExistingHelper",
+    "minimalOwnOperationAndTypedEffectMetadataRead",
+    "effectAuthorizationAndConfirmedReplay",
+    "causalReceiptAndImmutableEvidenceReads",
+    "consentRowUpdateWhenRequired",
+    "siteThenBuildingThenRoomThenRack",
+    "deviceIncludingMountParents",
+    "portGroup",
+    "portLocalAndRemote",
+    "connection",
+    "connectionEndpointByConnectionAndOrdinal"
+  ],
+  "ordinaryHttpBodyLimitBytes": 16384,
+  "proposedGroupOnlyBodyLimitBytes": 262144,
+  "proposedAckOnlyBodyLimitBytes": 524288,
+  "maxGroupPortsPerState": 3072,
+  "maxReservedPortIds": 9216,
+  "evidencePartMaxBytes": 65536,
+  "currentProofVariantIds": [
+    "V01",
+    "V03",
+    "V04"
+  ],
+  "futureRuntimeProofVariantIds": [
+    "V02",
+    "V05",
+    "V06",
+    "V07",
+    "V08"
+  ],
+  "implementationAndExecutionPending": [
+    "I-02.04",
+    "I-02.05",
+    "I-02.06"
+  ],
+  "confirmedReplayRequiresHistoricalEvidence": false,
+  "effectCapabilityChosenByServerMetadata": true
+}
