@@ -2,9 +2,11 @@
 
 Este manual amplía los primeros pasos con62capítulos,215pasos por idioma y recorridos de instalación, operación, administrador, técnico, usuario de cliente y MFA. Los perfiles organizan la lectura: los permisos reales dependen de capacidades y ámbitos, no del título del perfil.
 
+La edición02 añade la [referencia detallada](reference/index.html): fichas de controles, campos, estados, opciones, instalación e interfaces operativas, con EN/DE/ES, búsqueda, mapas de controles y vínculos exactos a fuentes. Consulta su [matriz y pendientes](reference/COVERAGE-TOTAL.json): enlazar todos los controles identificados no equivale por sí solo a demostrar cada combinación ni a ejecutar todos los errores. La edición01 se conserva intacta.
+
 ## Abrirlo
 
-1. Descarga el [ZIP del manual](https://github.com/was-car/RackClick/raw/refs/heads/main/docs/manual/RackClick-Manual-EN-DE-ES-01.zip) y extráelo completo en una carpeta nueva.
+1. Descarga el [ZIP del manual02](https://github.com/was-car/RackClick/raw/refs/heads/main/docs/manual/RackClick-Manual-EN-DE-ES-02.zip) y extráelo completo en una carpeta nueva.
 2. Abre `RackClick-Manual/ABRIR-MANUAL.html` con Edge, Chrome o Firefox y elige Español, English o Deutsch.
 3. Usa el filtro de perfil y el buscador. Pulsa un capítulo para desplegar sus pasos y una imagen para ampliarla. Escape cierra la ampliación. El botón de impresión permite imprimir la vista elegida o guardarla como PDF desde el navegador.
 

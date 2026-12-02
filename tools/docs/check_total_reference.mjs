@@ -1,0 +1,46 @@
+// Real Edge/CDP inspection of the local documentation artifact. No application server.
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {createServer} from 'node:net';
+import {once} from 'node:events';
+import {mkdir,writeFile,readFile} from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+import {randomUUID,createHash} from 'node:crypto';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..'),file=process.argv[3]?path.resolve(process.argv[3]):path.join(root,'docs/manual/index.html'),out=process.argv[2];
+if(path.basename(file)!=='index.html')throw Error('Explicit manual index.html required.');
+if(!out||!path.isAbsolute(out)||!path.resolve(out).toLowerCase().split(path.sep).includes('.local'))throw Error('Explicit new private output required.');
+await mkdir(out,{recursive:false});const profile=path.join(root,'.local/manual-browser',randomUUID());await mkdir(profile,{recursive:true});
+const net=createServer();net.listen(0,'127.0.0.1');await once(net,'listening');const port=net.address().port;await new Promise(r=>net.close(r));if(port===55018)throw Error('Excluded port');
+const child=spawn('C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',['--headless=new','--disable-gpu','--no-first-run','--no-default-browser-check','--remote-debugging-address=127.0.0.1','--remote-debugging-port='+port,'--user-data-dir='+profile,'about:blank'],{windowsHide:true,stdio:'ignore'});
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));const errors=[],checks=[],sockets=[];let browser,tab;
+async function poll(fn,label){const end=Date.now()+20000;while(Date.now()<end){try{const v=await fn();if(v)return v}catch{}await sleep(60)}throw Error('Timeout: '+label)}
+class CDP{constructor(ws){this.ws=ws;this.n=0;this.p=new Map();ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.id){const p=this.p.get(m.id);if(!p)return;this.p.delete(m.id);clearTimeout(p.timer);m.error?p.reject(Error(m.error.message)):p.resolve(m.result)}else if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails.text);else if(m.method==='Log.entryAdded'&&m.params.entry.level==='error')errors.push(m.params.entry.text)})}static async open(url){const ws=new WebSocket(url);await new Promise((ok,no)=>{ws.addEventListener('open',ok,{once:true});ws.addEventListener('error',no,{once:true})});sockets.push(ws);return new CDP(ws)}send(method,params={}){const id=++this.n;return new Promise((ok,no)=>{const timer=setTimeout(()=>no(Error('CDP timeout '+method)),15000);this.p.set(id,{resolve:ok,reject:no,timer});this.ws.send(JSON.stringify({id,method,params}))})}async eval(expression){const r=await this.send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||'Evaluation failed');return r.result.value}}
+const visible=`e=>!e.hidden&&e.getBoundingClientRect().width>0&&e.getBoundingClientRect().height>0`;
+async function click(selector){await tab.eval(`document.querySelector(${JSON.stringify(selector)}).click()`);await sleep(100)}
+async function select(selector,value){await tab.eval(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});e.value=${JSON.stringify(value)};e.dispatchEvent(new Event('change',{bubbles:true}))})()`);await sleep(150)}
+async function viewport(width){await tab.send('Emulation.setDeviceMetricsOverride',{width,height:1100,deviceScaleFactor:1,mobile:false});await sleep(100)}
+async function shot(name){const r=await tab.send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});await writeFile(path.join(out,name),Buffer.from(r.data,'base64'))}
+try{
+ const info=await poll(async()=>(await fetch('http://127.0.0.1:'+port+'/json/version')).json(),'Edge');browser=await CDP.open(info.webSocketDebuggerUrl);
+ const ctx=await browser.send('Target.createBrowserContext'),target=await browser.send('Target.createTarget',{url:'about:blank',browserContextId:ctx.browserContextId});const t=await poll(async()=>(await(await fetch('http://127.0.0.1:'+port+'/json/list')).json()).find(x=>x.id===target.targetId),'target');tab=await CDP.open(t.webSocketDebuggerUrl);for(const d of ['Runtime','Page','Log'])await tab.send(d+'.enable');await viewport(1600);await tab.send('Page.navigate',{url:pathToFileURL(file).href});
+ await poll(()=>tab.eval(`document.querySelectorAll('.card').length>90`),'reference ready');assert.equal(await tab.eval('location.protocol'),'file:');assert.deepEqual(errors,[]);checks.push('file:// loads with CSP and no script exceptions.');
+ const cardCount=await tab.eval(`document.querySelectorAll('.card').length`),entryCount=await tab.eval(`document.querySelectorAll('.entry').length`);assert.ok(cardCount>140&&entryCount>2000);checks.push('All contracts and literal message dictionaries render.');
+ for(const lang of ['es','en','de']){
+  await select('#language',lang);assert.equal(await tab.eval('document.documentElement.lang'),lang);assert.equal(await tab.eval(`document.querySelectorAll('.card').length`),cardCount);assert.equal(await tab.eval(`document.querySelectorAll('.entry').length`),entryCount);
+  await select('#area','admin');assert.ok(await tab.eval(`document.querySelectorAll('.card:not([hidden])').length>0`));await tab.eval('scrollTo(0,0)');await shot('reference-admin-'+lang+'.png');
+  await select('#area','inventory');assert.ok(await tab.eval(`document.querySelectorAll('.card:not([hidden])').length>30`));await select('#area','shared');assert.equal(await tab.eval(`document.querySelectorAll('.card:not([hidden])').length`),21);
+  await select('#area','windows');assert.ok(await tab.eval(`document.querySelectorAll('.card:not([hidden])').length>=4`));await select('#area','messages');assert.equal(await tab.eval(`document.querySelectorAll('.card:not([hidden])').length`),67);
+  await click('#clear');await tab.eval(`(()=>{const e=document.querySelector('#search');e.value='<img onerror=alert(1)>unmatched';e.dispatchEvent(new Event('input',{bubbles:true}))})()`);assert.equal(await tab.eval(`document.querySelectorAll('.card:not([hidden])').length`),0);assert.equal(await tab.eval(`document.querySelectorAll('img').length`),0);await click('#clear');
+  await viewport(390);await tab.eval('scrollTo(0,0)');assert.equal(await tab.eval(`document.documentElement.scrollWidth>innerWidth+2`),false,'Mobile document overflow');await shot('reference-mobile-'+lang+'.png');await viewport(1600);checks.push(lang+': language, filters, literal search and mobile layout.');
+ }
+ await select('#language','es');await click('#contents a[href="#shared-OperationDialog"]');assert.equal(await tab.eval(`document.querySelector('#shared-OperationDialog').open`),true);await tab.eval(`document.querySelector('#shared-OperationDialog').open=false`);await click('#contents a[href="#shared-OperationDialog"]');assert.equal(await tab.eval(`document.querySelector('#shared-OperationDialog').open`),true,'Repeated fragment reopens card');
+ await select('#area','admin');assert.equal(await tab.eval(`document.querySelector('#shared-OperationDialog').hidden`),true);await select('#language','en');assert.equal(await tab.eval(`document.querySelector('#area').value`),'admin');assert.equal(await tab.eval(`document.querySelector('#shared-OperationDialog').hidden`),true,'Language does not override filters');await click('#clear');
+ assert.equal(await tab.eval(`(()=>{const ids=[...document.querySelectorAll('[id]')].map(e=>e.id);return ids.length-new Set(ids).size})()`),0,'Unique DOM IDs');
+ assert.equal(await tab.eval(`[...document.querySelectorAll('input,select')].every(e=>e.labels.length>0||e.getAttribute('aria-label'))`),true);
+ assert.equal(await tab.eval(`[...document.querySelectorAll('a[href^="#"]')].filter(a=>!document.getElementById(a.hash.slice(1))).length`),0,'All fragment targets exist');
+ const before=await tab.eval(`[...document.querySelectorAll('details')].map(e=>e.open)`);await tab.eval(`dispatchEvent(new Event('beforeprint'))`);assert.equal(await tab.eval(`[...document.querySelectorAll('details')].every(e=>e.open)`),true);await tab.eval(`dispatchEvent(new Event('afterprint'))`);assert.deepEqual(await tab.eval(`[...document.querySelectorAll('details')].map(e=>e.open)`),before);
+ assert.deepEqual(errors,[]);checks.push('Same-hash navigation, filter preservation, unique IDs, all anchors, labels and print restoration.');
+ const report={result:'PASS',browser:info.Browser,mode:'file-only documentation',contracts:cardCount,entries:entryCount,languages:['es','en','de'],htmlSha256:createHash('sha256').update(await readFile(file)).digest('hex'),checks,errors,applicationServerUsed:false,vmAccessed:false};await writeFile(path.join(out,'RESULTADOS.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));
+}catch(error){await writeFile(path.join(out,'ERROR.private.json'),JSON.stringify({result:'FAIL',message:String(error.message),checks,errors},null,2)+'\n');if(tab)try{await shot('failure.private.png')}catch{}throw error}
+finally{if(browser)try{await browser.send('Browser.close')}catch{}for(const s of sockets)s.close();if(child.exitCode===null)child.kill()}

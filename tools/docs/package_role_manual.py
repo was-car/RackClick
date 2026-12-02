@@ -10,6 +10,15 @@ def files():
  for item in coverage['images']:
   p=(DOC/item['path']).resolve();assert p.is_relative_to(ROOT)
   data=p.read_bytes();assert digest(data)==item['sha256'];members[p.relative_to(ROOT).as_posix()]=data
+ # Edition02 adds a bounded reference tree. Never include old ZIPs, tool caches,
+ # symlinks or arbitrary files by recursively packaging the documentation folder.
+ reference=DOC/'reference'
+ if reference.is_dir():
+  expected=['index.html','README.md','COVERAGE-TOTAL.json','analysis-tool.json','surface.json','admin-contracts.json','inventory-contracts.json','shared-contracts.json','windows-surface.json','source/rc9.generated.reference.txt']
+  for name in expected:
+   p=reference/name;assert p.is_file() and not p.is_symlink(),'reference_missing_or_link'
+   assert p.resolve().is_relative_to(ROOT),'reference_outside_root'
+   members[p.relative_to(ROOT).as_posix()]=p.read_bytes()
  starter='<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RackClick · Manual</title><body><main><h1>RackClick · Manual HTML</h1><p>Abre el manual / Open the manual / Handbuch öffnen:</p><ul><li><a href="docs/manual/index.html?lang=es">Español</a></li><li><a href="docs/manual/index.html?lang=en">English</a></li><li><a href="docs/manual/index.html?lang=de">Deutsch</a></li></ul><p>Primero extrae toda la carpeta. Extract the whole folder first. Zuerst den gesamten Ordner entpacken.</p><p>Es documentación; no instala ni inicia RackClick. Documentation only; does not install or start RackClick. Nur Dokumentation; installiert oder startet RackClick nicht.</p></main></body></html>\n'
  members['ABRIR-MANUAL.html']=starter.encode()
  members['LEEME.txt']='RackClick manual HTML EN / DE / ES\n\n1. Extrae todo el ZIP / Extract the whole ZIP / ZIP vollständig entpacken.\n2. Abre ABRIR-MANUAL.html y elige idioma / Open it and choose language / Öffnen und Sprache wählen.\n3. Navega por perfil y usa búsqueda / Choose profile and search / Profil und Suche verwenden.\n\nNo requiere PowerShell para leer. No PowerShell is required to read. Zum Lesen ist kein PowerShell nötig.\nLas imágenes son locales; las referencias técnicas a GitHub requieren Internet. Local images; GitHub source references require Internet. Lokale Bilder; GitHub-Quellen benötigen Internet.\nNo es un instalador ni una actualización. Not an installer or update. Kein Installations- oder Updatepaket.\n'.encode()

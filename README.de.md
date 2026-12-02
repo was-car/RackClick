@@ -2,7 +2,7 @@
 
 **[English](README.md) · [Deutsch](README.de.md) · [Español](README.es.md)**
 
-**Detailliertes HTML-Handbuch nach Profil:** [ZIP herunterladen](https://github.com/was-car/RackClick/raw/refs/heads/main/docs/manual/RackClick-Manual-EN-DE-ES-01.zip) · [so öffnen](docs/manual/README.md). Installation, Administration, Technik, kundenspezifischer Zugriff und MFA: 62 Kapitel, 215 Schritte je Sprache und bebilderte Anleitungen.
+**Detailliertes HTML-Handbuch nach Profil:** [ZIP herunterladen](https://github.com/was-car/RackClick/raw/refs/heads/main/docs/manual/RackClick-Manual-EN-DE-ES-02.zip) · [so öffnen](docs/manual/README.md). Installation, Administration, Technik, kundenspezifischer Zugriff und MFA: 62 Kapitel, 215 Schritte je Sprache und bebilderte Anleitungen.
 
 RackClick dokumentiert ein Netzwerk so, wie man es vor Ort vorfindet: **Kunden, Räume, Racks, Geräte und ihre tatsächlichen Ports**. Rack öffnen, zwischen Vorder- und Rückseite wechseln und mit **Klick–Klick** zwei kompatible Ports auswählen, um ein Kabel zu dokumentieren. Seine Endpunkte lassen sich durch die Kundeninfrastruktur verfolgen, ohne den physischen Zusammenhang zu verlieren.
 

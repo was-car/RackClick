@@ -1,3 +1,11 @@
+## 02.12.2026 · Manual02: referencia detallada de controles y campos
+
+Se amplía el manual01 sin sustituir sus62recorridos/36imágenes. ReferenciaHTML localEN/DE/ES con87fichas,255descripcionesdecampos,406acciones y248estados;1082sitiosAST y campos/variantes dinámicos enlazados o clasificados,67diccionarios como apéndice literal yWindows con campos/acciones/CLI/errores por disponibilidad. Los números son documentación, no funciones nuevas ni pruebas de ejecución.
+
+Revisión independiente corrige selectores de importación, idioma localMFA, acciones opuestas/lecturas confundidas y validaciones opcionales, más omisiones del universoWindows y exposición delrenderer. Parser externo pineado, sin nueva dependencia/productbuild. Mapas de control se identifican como documentación, no capturas. `totalCoverageClaimed` continúafalse: queda la validación exhaustiva de combinaciones/errores transitivos y variantes no fotografiadas, sin anunciar100%absoluto. WindowsOnline20/schema48 y fuentes51 se separan; sin instalador nuevo ni activaciónMFA.
+
+Documentación/ZIP02 se ensayan como archivos locales y extracción nueva. Evidencia en `evidence/s1-20261202/manual-total/`; [alcance y límites](docs/MANUAL-REFERENCIA-DETALLADA-02-12-2026.md). D,todaslasVM y puerto55018 conservados. **55,07/100 del cierre restante**, sin crédito ni nuevo porcentaje global; QApersonal/paso90 permanecen aparte.
+
 ## 02.12.2026 · Manual HTML detallado por perfiles EN/DE/ES
 
 La guía inicial se amplía con62capítulos/215pasosporidioma,36imágenescomentadas y anexo302referenciashistóricas. HTMLlocal con búsqueda/perfiles/índice/zoom/Escape/impresión yZIPdocumental01 (noinstalador). InstalaciónOnline20/48 separada de fuentes51; administración,técnico,clienteacotado yMFA según capacidades, gracia45/exención global, copias/restore y límites.9vistasroles nuevas sobrePGsintético conservan50proyectos;9MFAhistóricas sinsecretos;18guide51reutilizadas. NavegadorHTML yZIPextraídoPASS, sin cambiosproducto/VM/D/55018 ni créditos. Revisiónindependiente yescaneo de publicación documentados en `evidence/s1-20261202/manual-html-role/`.

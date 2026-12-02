@@ -1,0 +1,53 @@
+{
+  "result": "PASS",
+  "checks": [
+    {
+      "command": "tools/docs/extract_manual_surface.cjs --root <repository> --parser <external TypeScript6.0.3> --check",
+      "exitCode": 0,
+      "outputSha256": "7e038b7ca6a7cd1fedd30536e259371c447edee993c2933458d00f789f4c927c"
+    },
+    {
+      "command": "-X utf8 -B tools/docs/extract_windows_manual.py --check",
+      "exitCode": 0,
+      "outputSha256": "e9eba855d059119c758c5f7cf8eb4180d730c75ea29983ddf759457e79791d97"
+    },
+    {
+      "command": "-X utf8 -B tools/docs/extract_windows_manual.py --selftest",
+      "exitCode": 0,
+      "outputSha256": "c2fb9c0b60fe9de8b8c233a3970eb64322abc7a812021665271e99cea2a286d2"
+    },
+    {
+      "command": "-X utf8 -B tools/docs/build_total_reference.py --check --require-bound",
+      "exitCode": 0,
+      "outputSha256": "a444305799f5c8a8b02df51ee97dfaf5cec762e5fb887a95f3b8f4d8ebd3efe0"
+    },
+    {
+      "command": "-X utf8 -B tools/docs/build_role_manual.py --check",
+      "exitCode": 0,
+      "outputSha256": "a2b1edaf3266f8c855cffe49fa0626331d00583fa1935474856150fcc0826856"
+    },
+    {
+      "command": "-X utf8 -B tools/docs/test_total_reference.py",
+      "exitCode": 0,
+      "outputSha256": "99e7d1933ed46f8f5315563449840b7ddec88ce9bbde4eef5c7959e9919a2398"
+    },
+    {
+      "command": "-X utf8 -B tools/docs/package_role_manual.py verify --output docs/manual/RackClick-Manual-EN-DE-ES-02.zip",
+      "exitCode": 0,
+      "outputSha256": "36f3e5d79fd794e1f08026cc54232c654c0a114c5c539f64c3582c4bc3dd492a"
+    },
+    {
+      "command": "-X utf8 -B tools/progress_report.py --check",
+      "exitCode": 0,
+      "outputSha256": "11053c23b49c6621f860584a0fcd3a4e134cf82f4e172e0aefb1d50600802526"
+    }
+  ],
+  "productSourcesUnchanged": 543,
+  "oldManualZip01Preserved": true,
+  "historicalSealsPreserved": 4,
+  "ledgerPreserved": true,
+  "metricClosureRemaining": 55.06818181818182,
+  "applicationExecuted": false,
+  "vmAccessed": false,
+  "allRuntimeCombinationsClaimed": false
+}
