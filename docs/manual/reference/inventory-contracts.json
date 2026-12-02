@@ -424,31 +424,56 @@
           }
         },
         {
-          "key": "development/frontend/src/MountedPhysicalRack.jsx:52:13",
+          "key": "expand-mounted-child",
           "sourceSites": [
-            "development/frontend/src/MountedPhysicalRack.jsx:52:13",
+            "development/frontend/src/MountedPhysicalRack.jsx:52:13"
+          ],
+          "meaning": {
+            "es": "Ampliar o compactar la vista de este equipo hijo montado.",
+            "en": "Expand/compact this mounted child’s view.",
+            "de": "Ansicht dieses montierten Kindgeräts vergrößern/verkleinern."
+          },
+          "result": {
+            "es": "Alterna entre ancho proporcional y tamaño completo del dibujo. UUID, soporte, ranura, medidas guardadas, U y cables no cambian.",
+            "en": "Toggles proportional width/full-size drawing. UUID, support, slot, saved dimensions, U and cables remain unchanged.",
+            "de": "Wechselt proportionale Breite/vollständige Zeichnung. UUID, Träger, Platz, Maße, U und Kabel bleiben."
+          },
+          "failure": {
+            "es": "La presentación no modifica el servidor. Si el control está bloqueado, resuelve el borrador o la intención que lo bloquea; no inventes una confirmación.",
+            "en": "Presentation does not change server data. If disabled, resolve the blocking draft or intention; never invent confirmation.",
+            "de": "Darstellung ändert keine Serverdaten. Bei Sperre blockierenden Entwurf/Auftrag klären; keine Bestätigung erfinden."
+          },
+          "cancellation": {
+            "es": "No requiere cancelar un comando: sólo cambia estado local. Para volver, navega o selecciona de nuevo; esto no deshace datos confirmados.",
+            "en": "No command cancellation: only local state changes. Navigate or select again to return; committed data is not undone.",
+            "de": "Kein Befehlsabbruch: nur lokaler Zustand. Zum Zurückkehren erneut navigieren/auswählen; bestätigte Daten bleiben."
+          }
+        },
+        {
+          "key": "mounted-profile-details",
+          "sourceSites": [
             "development/frontend/src/MountedPhysicalRack.jsx:62:4",
             "development/frontend/src/MountedPhysicalRack.jsx:62:42"
           ],
           "meaning": {
-            "es": "Desplegar o plegar el panel/detalle identificado. El mismo control se repite por objeto/grupo/puerto: lee siempre el nombre y UUID de la fila antes de usarlo.",
-            "en": "Expand or collapse the identified panel/detail. The control repeats for each object/group/port: always read its row's name/UUID before using it.",
-            "de": "Genannten Bereich/Details auf- oder zuklappen. Das Feld wiederholt sich je Objekt/Gruppe/Port: stets Name/UUID der Zeile vor Nutzung lesen."
+            "es": "Mostrar u ocultar detalles del perfil montado.",
+            "en": "Show/hide mounted profile details.",
+            "de": "Details des montierten Profils ein-/ausblenden."
           },
           "result": {
-            "es": "Se muestra u oculta información, sin editar inventario ni ampliar permisos.",
-            "en": "Information appears/hides without editing inventory or expanding permissions.",
-            "de": "Information wird angezeigt/verborgen, ohne Inventar oder Rechte zu ändern."
+            "es": "details/summary revela revisión, dimensiones y modelo disponibles. No cambia el tamaño de representación del botón Ampliar ni reserva otras U.",
+            "en": "details/summary reveals available revision, dimensions and model. Does not change the Expand button’s rendering size or reserve more U.",
+            "de": "details/summary zeigt verfügbare Revision, Maße und Modell. Ändert weder Größe der Vergrößern-Funktion noch U-Belegung."
           },
           "failure": {
-            "es": "Si falla la lectura, conserva el contexto y usa Actualizar; un dato antiguo no confirma una escritura nueva.",
-            "en": "If reading fails, retain context and Refresh; old data does not confirm a new write.",
-            "de": "Bei Lesefehler Kontext behalten und aktualisieren; alte Daten bestätigen keine neue Änderung."
+            "es": "La presentación no modifica el servidor. Si el control está bloqueado, resuelve el borrador o la intención que lo bloquea; no inventes una confirmación.",
+            "en": "Presentation does not change server data. If disabled, resolve the blocking draft or intention; never invent confirmation.",
+            "de": "Darstellung ändert keine Serverdaten. Bei Sperre blockierenden Entwurf/Auftrag klären; keine Bestätigung erfinden."
           },
           "cancellation": {
-            "es": "Repite el gesto para cerrar o desmarcar; no hay escritura ni cancelación de servidor.",
-            "en": "Repeat the gesture to close/untick; no server write or cancellation occurs.",
-            "de": "Geste zum Schließen/Abwählen wiederholen; keine Serveränderung oder -stornierung."
+            "es": "No requiere cancelar un comando: sólo cambia estado local. Para volver, navega o selecciona de nuevo; esto no deshace datos confirmados.",
+            "en": "No command cancellation: only local state changes. Navigate or select again to return; committed data is not undone.",
+            "de": "Kein Befehlsabbruch: nur lokaler Zustand. Zum Zurückkehren erneut navigieren/auswählen; bestätigte Daten bleiben."
           }
         }
       ],
@@ -591,24 +616,24 @@
             "development/frontend/src/ConnectionBatchFields.jsx:11:1214"
           ],
           "meaning": {
-            "es": "Retirar del borrador la fila/grupo/paso identificado y revisar los elementos que dependían de él.",
-            "en": "Remove the identified draft row/group/path and review dependent items.",
-            "de": "Genannte Zeile/Gruppe/Durchgang aus Entwurf entfernen und abhängige Elemente prüfen."
+            "es": "Quitar esta pareja del borrador de conexiones.",
+            "en": "Remove this pair from the connection draft.",
+            "de": "Dieses Paar aus dem Verbindungsentwurf entfernen."
           },
           "result": {
-            "es": "Cambia la propuesta local; al guardar una retirada real requiere revisar impacto/confirmación.",
-            "en": "The local proposal changes; saving an actual removal requires impact review/acknowledgement.",
-            "de": "Lokaler Vorschlag ändert sich; tatsächliches Entfernen beim Speichern erfordert Auswirkungsprüfung/Zustimmung."
+            "es": "Elimina inmediatamente la fila mediante filter y pone confirmReserved=false. No aparece confirmación para esta retirada local y ningún cable existente se desconecta. Cambiar grupo vacía el puerto de ese lado; editar extremos/añadir pareja también revoca el consentimiento de reservados.",
+            "en": "Immediately filters out this row and resets confirmReserved=false. No confirmation appears for this local removal; no existing cable is disconnected. Changing a group clears that side’s port; editing endpoints/adding a pair also resets reserved-port consent.",
+            "de": "Entfernt sofort diese Zeile per filter und setzt confirmReserved=false. Keine Bestätigung für lokale Entfernung; kein vorhandenes Kabel wird getrennt. Gruppenwechsel leert Port dieser Seite; Enden ändern/Paar hinzufügen entfernt Zustimmung reservierter Ports."
           },
           "failure": {
-            "es": "No se puede actuar durante bloqueo; rechazar el diálogo de confirmación conserva el borrador previo.",
-            "en": "Unavailable while locked; declining confirmation retains the previous draft.",
-            "de": "Während Sperre nicht möglich; abgelehnte Bestätigung erhält vorherigen Entwurf."
+            "es": "La presentación no modifica el servidor. Si el control está bloqueado, resuelve el borrador o la intención que lo bloquea; no inventes una confirmación.",
+            "en": "Presentation does not change server data. If disabled, resolve the blocking draft or intention; never invent confirmation.",
+            "de": "Darstellung ändert keine Serverdaten. Bei Sperre blockierenden Entwurf/Auftrag klären; keine Bestätigung erfinden."
           },
           "cancellation": {
-            "es": "Antes de guardar puedes cancelar el formulario; después consulta el recibo o Deshacer elegible.",
-            "en": "Before saving cancel the form; afterwards query the receipt or an eligible Undo.",
-            "de": "Vor Speichern Formular abbrechen; danach Beleg abfragen oder zulässiges Rückgängig nutzen."
+            "es": "Para recuperarla añade otra pareja y vuelve a elegir extremos y consentimiento. No es un Undo de un cable del servidor.",
+            "en": "To restore it add a pair and reselect endpoints/consent. Not Undo of a server cable.",
+            "de": "Zum Wiederherstellen Paar hinzufügen und Enden/Zustimmung erneut wählen. Kein Rückgängigmachen eines Serverkabels."
           }
         },
         {
@@ -1704,24 +1729,24 @@
             "development/frontend/src/HardwareRoomFace.jsx:15:320"
           ],
           "meaning": {
-            "es": "Desplegar o plegar el panel/detalle identificado.",
-            "en": "Expand or collapse the identified panel/detail.",
-            "de": "Genannten Bereich/Details auf- oder zuklappen."
+            "es": "Ampliar/compactar la vista del repetidor de sala compatible.",
+            "en": "Expand/compact the supported room repeater view.",
+            "de": "Ansicht des unterstützten Raum-Repeaters vergrößern/verkleinern."
           },
           "result": {
-            "es": "Se muestra u oculta información, sin editar inventario ni ampliar permisos.",
-            "en": "Information appears/hides without editing inventory or expanding permissions.",
-            "de": "Information wird angezeigt/verborgen, ohne Inventar oder Rechte zu ändern."
+            "es": "Sólo para el perfil de repetidor identificado por HardwareRoomFace; setExpanded alterna el dibujo. No mide cable, crea puertos, energiza ni reserva U.",
+            "en": "Only for the repeater profile recognized by HardwareRoomFace; setExpanded toggles artwork. Does not measure cable, create ports, energize or reserve U.",
+            "de": "Nur für das von HardwareRoomFace erkannte Repeaterprofil; setExpanded schaltet Zeichnung. Keine Kabelmessung, Ports, Energie oder U-Belegung."
           },
           "failure": {
-            "es": "Si falla la lectura, conserva el contexto y usa Actualizar; un dato antiguo no confirma una escritura nueva.",
-            "en": "If reading fails, retain context and Refresh; old data does not confirm a new write.",
-            "de": "Bei Lesefehler Kontext behalten und aktualisieren; alte Daten bestätigen keine neue Änderung."
+            "es": "La presentación no modifica el servidor. Si el control está bloqueado, resuelve el borrador o la intención que lo bloquea; no inventes una confirmación.",
+            "en": "Presentation does not change server data. If disabled, resolve the blocking draft or intention; never invent confirmation.",
+            "de": "Darstellung ändert keine Serverdaten. Bei Sperre blockierenden Entwurf/Auftrag klären; keine Bestätigung erfinden."
           },
           "cancellation": {
-            "es": "Repite el gesto para cerrar o desmarcar; no hay escritura ni cancelación de servidor.",
-            "en": "Repeat the gesture to close/untick; no server write or cancellation occurs.",
-            "de": "Geste zum Schließen/Abwählen wiederholen; keine Serveränderung oder -stornierung."
+            "es": "No requiere cancelar un comando: sólo cambia estado local. Para volver, navega o selecciona de nuevo; esto no deshace datos confirmados.",
+            "en": "No command cancellation: only local state changes. Navigate or select again to return; committed data is not undone.",
+            "de": "Kein Befehlsabbruch: nur lokaler Zustand. Zum Zurückkehren erneut navigieren/auswählen; bestätigte Daten bleiben."
           }
         },
         {
@@ -2649,32 +2674,57 @@
           }
         },
         {
-          "key": "development/frontend/src/InventoryClientImport.jsx:73:5",
+          "key": "assignment-page",
           "sourceSites": [
             "development/frontend/src/InventoryClientImport.jsx:73:5",
-            "development/frontend/src/InventoryClientImport.jsx:73:287",
+            "development/frontend/src/InventoryClientImport.jsx:73:287"
+          ],
+          "meaning": {
+            "es": "Página anterior/siguiente de asignaciones que hay que revisar.",
+            "en": "Previous/next page of assignments to review.",
+            "de": "Vorige/nächste Seite der zu prüfenden Zuordnungen."
+          },
+          "result": {
+            "es": "Cambia assignmentPage y desmarca reviewed. Revisar la página y volver a reconocer el mapeo antes de obtener plan.",
+            "en": "Changes assignmentPage and clears reviewed. Review the page and acknowledge mapping again before obtaining a plan.",
+            "de": "Ändert assignmentPage und entfernt reviewed. Seite prüfen und Zuordnung vor Plan erneut bestätigen."
+          },
+          "failure": {
+            "es": "La presentación no modifica el servidor. Si el control está bloqueado, resuelve el borrador o la intención que lo bloquea; no inventes una confirmación.",
+            "en": "Presentation does not change server data. If disabled, resolve the blocking draft or intention; never invent confirmation.",
+            "de": "Darstellung ändert keine Serverdaten. Bei Sperre blockierenden Entwurf/Auftrag klären; keine Bestätigung erfinden."
+          },
+          "cancellation": {
+            "es": "No requiere cancelar un comando: sólo cambia estado local. Para volver, navega o selecciona de nuevo; esto no deshace datos confirmados.",
+            "en": "No command cancellation: only local state changes. Navigate or select again to return; committed data is not undone.",
+            "de": "Kein Befehlsabbruch: nur lokaler Zustand. Zum Zurückkehren erneut navigieren/auswählen; bestätigte Daten bleiben."
+          }
+        },
+        {
+          "key": "identity-map-page",
+          "sourceSites": [
             "development/frontend/src/InventoryClientImport.jsx:79:351",
             "development/frontend/src/InventoryClientImport.jsx:79:528"
           ],
           "meaning": {
-            "es": "Mostrar más registros o cambiar a la página anterior/siguiente de la lista indicada. El mismo control se repite por objeto/grupo/puerto: lee siempre el nombre y UUID de la fila antes de usarlo.",
-            "en": "Show more records or move to the indicated list's previous/next page. The control repeats for each object/group/port: always read its row's name/UUID before using it.",
-            "de": "Weitere Datensätze oder vorherige/nächste Seite der genannten Liste anzeigen. Das Feld wiederholt sich je Objekt/Gruppe/Port: stets Name/UUID der Zeile vor Nutzung lesen."
+            "es": "Página del mapa de UUID del plan.",
+            "en": "Page through the plan’s UUID map.",
+            "de": "Durch UUID-Abbildung des Plans blättern."
           },
           "result": {
-            "es": "Se conserva el filtro/contexto; revisar una página no confirma por sí solo todos los efectos.",
-            "en": "Filter/context stays; reviewing one page alone does not confirm the whole impact.",
-            "de": "Filter/Kontext bleibt; eine Seite prüfen bestätigt noch nicht alle Auswirkungen."
+            "es": "Cambia sólo mapPage,50filas por página. No cambia asignaciones, reviewed, archivos o plan; no es una edición.",
+            "en": "Changes only mapPage,50rows/page. Does not alter assignments, reviewed, files or plan; not an edit.",
+            "de": "Ändert nur mapPage,50Zeilen/Seite. Zuordnungen, reviewed, Dateien und Plan unverändert; keine Bearbeitung."
           },
           "failure": {
-            "es": "Límite de página o lectura en curso desactiva el botón; no significa que se hayan borrado filas.",
-            "en": "Page boundary/loading disables the button; rows have not therefore been deleted.",
-            "de": "Seitengrenze/Ladevorgang deaktiviert Schaltfläche; Zeilen wurden dadurch nicht gelöscht."
+            "es": "La presentación no modifica el servidor. Si el control está bloqueado, resuelve el borrador o la intención que lo bloquea; no inventes una confirmación.",
+            "en": "Presentation does not change server data. If disabled, resolve the blocking draft or intention; never invent confirmation.",
+            "de": "Darstellung ändert keine Serverdaten. Bei Sperre blockierenden Entwurf/Auftrag klären; keine Bestätigung erfinden."
           },
           "cancellation": {
-            "es": "Cambia solo el estado visual; volver o cerrar no cancela escrituras del servidor.",
-            "en": "Only visual state changes; returning/closing does not cancel server writes.",
-            "de": "Ändert nur sichtbaren Zustand; Zurück/Schließen storniert keine Serveränderungen."
+            "es": "No requiere cancelar un comando: sólo cambia estado local. Para volver, navega o selecciona de nuevo; esto no deshace datos confirmados.",
+            "en": "No command cancellation: only local state changes. Navigate or select again to return; committed data is not undone.",
+            "de": "Kein Befehlsabbruch: nur lokaler Zustand. Zum Zurückkehren erneut navigieren/auswählen; bestätigte Daten bleiben."
           }
         },
         {
@@ -2704,30 +2754,55 @@
           }
         },
         {
-          "key": "development/frontend/src/InventoryClientImport.jsx:75:403",
+          "key": "discard-sources",
           "sourceSites": [
-            "development/frontend/src/InventoryClientImport.jsx:75:403",
+            "development/frontend/src/InventoryClientImport.jsx:75:403"
+          ],
+          "meaning": {
+            "es": "Reiniciar archivos y fuentes importadas.",
+            "en": "Reset imported files and sources.",
+            "de": "Importdateien und Quellen zurücksetzen."
+          },
+          "result": {
+            "es": "Vacía sources y files, y retirePlan limpia plan, revisión, confirmaciones, literal, rescate, recibo y página del mapa. Debes elegir/cargar archivos de nuevo. No revierte datos confirmados.",
+            "en": "Clears sources/files; retirePlan clears plan, review, acknowledgements, literal, rescue, receipt and map page. Select/stage files again. Does not undo committed data.",
+            "de": "Leert sources/files; retirePlan entfernt Plan, Prüfung, Bestätigungen, Literal, Rettung, Beleg und Abbildungsseite. Dateien erneut wählen/bereitstellen. Bestätigte Daten bleiben."
+          },
+          "failure": {
+            "es": "La presentación no modifica el servidor. Si el control está bloqueado, resuelve el borrador o la intención que lo bloquea; no inventes una confirmación.",
+            "en": "Presentation does not change server data. If disabled, resolve the blocking draft or intention; never invent confirmation.",
+            "de": "Darstellung ändert keine Serverdaten. Bei Sperre blockierenden Entwurf/Auftrag klären; keine Bestätigung erfinden."
+          },
+          "cancellation": {
+            "es": "No requiere cancelar un comando: sólo cambia estado local. Para volver, navega o selecciona de nuevo; esto no deshace datos confirmados.",
+            "en": "No command cancellation: only local state changes. Navigate or select again to return; committed data is not undone.",
+            "de": "Kein Befehlsabbruch: nur lokaler Zustand. Zum Zurückkehren erneut navigieren/auswählen; bestätigte Daten bleiben."
+          }
+        },
+        {
+          "key": "retire-preview",
+          "sourceSites": [
             "development/frontend/src/InventoryClientImport.jsx:81:571"
           ],
           "meaning": {
-            "es": "Descartar archivo, vista previa o selección de trabajo local indicada. El mismo control se repite por objeto/grupo/puerto: lee siempre el nombre y UUID de la fila antes de usarlo.",
-            "en": "Discard the indicated local working file, preview or selection. The control repeats for each object/group/port: always read its row's name/UUID before using it.",
-            "de": "Angegebene lokale Arbeitsdatei, Vorschau oder Auswahl verwerfen. Das Feld wiederholt sich je Objekt/Gruppe/Port: stets Name/UUID der Zeile vor Nutzung lesen."
+            "es": "Retirar el plan para preparar otra vista previa.",
+            "en": "Retire the plan to prepare another preview.",
+            "de": "Plan für neue Vorschau verwerfen."
           },
           "result": {
-            "es": "Se reinicia el borrador y sus confirmaciones; no elimina datos ya confirmados del servidor.",
-            "en": "Draft and acknowledgement reset; already committed server data is not deleted.",
-            "de": "Entwurf und Zustimmung werden zurückgesetzt; bestätigte Serverdaten bleiben erhalten."
+            "es": "retirePlan conserva files y sources, pero limpia plan y sus revisión/consentimientos/literal/rescate/recibo/mapPage. Revisa de nuevo el mapeo; el plan anterior no puede confirmarse desde esta vista.",
+            "en": "retirePlan keeps files/sources but clears plan and its review/acknowledgements/literal/rescue/receipt/mapPage. Review mapping again; old plan cannot be confirmed from this view.",
+            "de": "retirePlan erhält files/sources, entfernt aber Plan und Prüfung/Bestätigungen/Literal/Rettung/Beleg/mapPage. Zuordnung erneut prüfen; alter Plan hier nicht bestätigbar."
           },
           "failure": {
-            "es": "No se permite mientras otra operación bloquea el panel; primero resuelve su referencia.",
-            "en": "Unavailable while another operation locks the panel; resolve its reference first.",
-            "de": "Nicht verfügbar, solange ein Vorgang den Bereich sperrt; zuerst dessen Referenz klären."
+            "es": "La presentación no modifica el servidor. Si el control está bloqueado, resuelve el borrador o la intención que lo bloquea; no inventes una confirmación.",
+            "en": "Presentation does not change server data. If disabled, resolve the blocking draft or intention; never invent confirmation.",
+            "de": "Darstellung ändert keine Serverdaten. Bei Sperre blockierenden Entwurf/Auftrag klären; keine Bestätigung erfinden."
           },
           "cancellation": {
-            "es": "Repite el gesto para cerrar o desmarcar; no hay escritura ni cancelación de servidor.",
-            "en": "Repeat the gesture to close/untick; no server write or cancellation occurs.",
-            "de": "Geste zum Schließen/Abwählen wiederholen; keine Serveränderung oder -stornierung."
+            "es": "No requiere cancelar un comando: sólo cambia estado local. Para volver, navega o selecciona de nuevo; esto no deshace datos confirmados.",
+            "en": "No command cancellation: only local state changes. Navigate or select again to return; committed data is not undone.",
+            "de": "Kein Befehlsabbruch: nur lokaler Zustand. Zum Zurückkehren erneut navigieren/auswählen; bestätigte Daten bleiben."
           }
         },
         {
@@ -4235,20 +4310,48 @@
           }
         },
         {
-          "key": "development/frontend/src/InventoryInternalTopology.jsx:52:48",
+          "key": "open-manual-topology",
           "sourceSites": [
-            "development/frontend/src/InventoryInternalTopology.jsx:52:48",
+            "development/frontend/src/InventoryInternalTopology.jsx:52:48"
+          ],
+          "meaning": {
+            "es": "Editar manualmente pasos internos del equipo.",
+            "en": "Manually edit internal device steps.",
+            "de": "Interne Geräteschritte manuell bearbeiten."
+          },
+          "result": {
+            "es": "topologyEditorDraft abre nodos actuales; editar o retirar requiere sus validaciones y confirmaciones. Revisión obsoleta bloquea guardar.",
+            "en": "topologyEditorDraft opens current nodes; edits/removals require their validation/acknowledgements. Stale revision blocks Save.",
+            "de": "topologyEditorDraft öffnet aktuelle Knoten; Änderungen/Entfernung benötigen Prüfungen/Bestätigungen. Veraltete Revision sperrt Speichern."
+          },
+          "failure": {
+            "es": "Permisos/revisión/validación pueden rechazar. Si la respuesta es incierta, conserva la operación y consúltala antes de otra escritura.",
+            "en": "Authority/revision/validation may reject. If uncertain, retain the operation and query before another write.",
+            "de": "Berechtigung/Revision/Validierung kann ablehnen. Bei Unklarheit Vorgang behalten und vor weiterer Änderung abfragen."
+          },
+          "cancellation": {
+            "es": "Antes de enviar, Cancelar conserva inventario. Después del envío, cerrar no revierte un commit; usa la recuperación de esa intención.",
+            "en": "Before dispatch, Cancel preserves inventory. After dispatch, closing cannot undo a commit; use that intent's recovery.",
+            "de": "Vor Versand erhält Abbrechen das Inventar. Danach macht Schließen keinen Commit rückgängig; Wiederaufnahme genau dieser Absicht nutzen."
+          },
+          "controlFactoryCallIds": [
+            "development/frontend/src/InventoryInternalTopology.jsx:52:135"
+          ]
+        },
+        {
+          "key": "seed-profile-topology",
+          "sourceSites": [
             "development/frontend/src/InventoryInternalTopology.jsx:52:225"
           ],
           "meaning": {
-            "es": "Abrir el editor del objeto/puerto/conexión concreto conservando su UUID. El mismo control se repite por objeto/grupo/puerto: lee siempre el nombre y UUID de la fila antes de usarlo.",
-            "en": "Open the specific object/port/connection editor while retaining its UUID. The control repeats for each object/group/port: always read its row's name/UUID before using it.",
-            "de": "Editor des konkreten Objekts/Ports/der Verbindung unter Erhalt der UUID öffnen. Das Feld wiederholt sich je Objekt/Gruppe/Port: stets Name/UUID der Zeile vor Nutzung lesen."
+            "es": "Preparar pasos internos sugeridos por el catálogo.",
+            "en": "Prepare catalogue-suggested internal steps.",
+            "de": "Vom Katalog vorgeschlagene interne Schritte vorbereiten."
           },
           "result": {
-            "es": "Puedes revisar campos y alcance; el cambio persiste solo tras Guardar confirmado.",
-            "en": "Fields/scope can be reviewed; changes persist only after confirmed Save.",
-            "de": "Felder/Umfang werden prüfbar; Änderung bleibt erst nach bestätigtem Speichern bestehen."
+            "es": "Sólo equipo con perfil y cero nodos. topologyCatalogDraft muestra ayuda, revisión y Guardar; no modifica el catálogo ni crea pasos por abrirlo. La validación/revisión del equipo sigue vigente.",
+            "en": "Only a profiled device with zero nodes. topologyCatalogDraft shows help, review and Save; opening does not change catalogue or create steps. Device validation/revision remains.",
+            "de": "Nur Gerät mit Profil und null Knoten. topologyCatalogDraft zeigt Hilfe, Prüfung und Speichern; Öffnen ändert Katalog/Schritte nicht. Geräteprüfung/-revision gilt weiter."
           },
           "failure": {
             "es": "Permisos/revisión/validación pueden rechazar. Si la respuesta es incierta, conserva la operación y consúltala antes de otra escritura.",
@@ -6457,28 +6560,228 @@
           }
         },
         {
-          "key": "development/frontend/src/InventoryPanel.jsx:242:711",
+          "key": "edit-rack",
           "sourceSites": [
-            "development/frontend/src/InventoryPanel.jsx:242:711",
-            "development/frontend/src/InventoryPanel.jsx:242:1451",
-            "development/frontend/src/InventoryPanel.jsx:242:2010",
-            "development/frontend/src/InventoryPanel.jsx:242:2565",
-            "development/frontend/src/InventoryPanel.jsx:242:4348",
-            "development/frontend/src/InventoryPanel.jsx:242:4422",
-            "development/frontend/src/InventoryPanel.jsx:242:4497",
+            "development/frontend/src/InventoryPanel.jsx:242:711"
+          ],
+          "meaning": {
+            "es": "Editar nombre, sala, ubicación y capacidad del rack.",
+            "en": "Edit rack name, room, location and capacity.",
+            "de": "Rackname, Raum, Standort und Kapazität bearbeiten."
+          },
+          "result": {
+            "es": "rackEditor(r) conserva UUID; la capacidad se bloquea si tiene perfil hardware. Revisar la sala opcional antes de guardar.",
+            "en": "rackEditor(r) retains UUID; capacity is locked for hardware-profile racks. Review optional room before Save.",
+            "de": "rackEditor(r) erhält UUID; Kapazität bei Hardwareprofil gesperrt. Optionalen Raum vor Speichern prüfen."
+          },
+          "failure": {
+            "es": "Permisos/revisión/validación pueden rechazar. Si la respuesta es incierta, conserva la operación y consúltala antes de otra escritura.",
+            "en": "Authority/revision/validation may reject. If uncertain, retain the operation and query before another write.",
+            "de": "Berechtigung/Revision/Validierung kann ablehnen. Bei Unklarheit Vorgang behalten und vor weiterer Änderung abfragen."
+          },
+          "cancellation": {
+            "es": "Antes de enviar, Cancelar conserva inventario. Después del envío, cerrar no revierte un commit; usa la recuperación de esa intención.",
+            "en": "Before dispatch, Cancel preserves inventory. After dispatch, closing cannot undo a commit; use that intent's recovery.",
+            "de": "Vor Versand erhält Abbrechen das Inventar. Danach macht Schließen keinen Commit rückgängig; Wiederaufnahme genau dieser Absicht nutzen."
+          }
+        },
+        {
+          "key": "edit-site",
+          "sourceSites": [
+            "development/frontend/src/InventoryPanel.jsx:242:1451"
+          ],
+          "meaning": {
+            "es": "Editar el nombre del sitio.",
+            "en": "Edit the site name.",
+            "de": "Standortnamen bearbeiten."
+          },
+          "result": {
+            "es": "hierarchy(site,site) prepara site.update del mismo UUID. No añade edificio ni cambia la jerarquía por abrirlo.",
+            "en": "hierarchy(site,site) prepares site.update of same UUID. Opening does not add a building or change hierarchy.",
+            "de": "hierarchy(site,site) bereitet site.update derselben UUID vor. Öffnen fügt kein Gebäude hinzu und ändert Hierarchie nicht."
+          },
+          "failure": {
+            "es": "Permisos/revisión/validación pueden rechazar. Si la respuesta es incierta, conserva la operación y consúltala antes de otra escritura.",
+            "en": "Authority/revision/validation may reject. If uncertain, retain the operation and query before another write.",
+            "de": "Berechtigung/Revision/Validierung kann ablehnen. Bei Unklarheit Vorgang behalten und vor weiterer Änderung abfragen."
+          },
+          "cancellation": {
+            "es": "Antes de enviar, Cancelar conserva inventario. Después del envío, cerrar no revierte un commit; usa la recuperación de esa intención.",
+            "en": "Before dispatch, Cancel preserves inventory. After dispatch, closing cannot undo a commit; use that intent's recovery.",
+            "de": "Vor Versand erhält Abbrechen das Inventar. Danach macht Schließen keinen Commit rückgängig; Wiederaufnahme genau dieser Absicht nutzen."
+          }
+        },
+        {
+          "key": "edit-building",
+          "sourceSites": [
+            "development/frontend/src/InventoryPanel.jsx:242:2010"
+          ],
+          "meaning": {
+            "es": "Editar edificio y su sitio padre.",
+            "en": "Edit building and its parent site.",
+            "de": "Gebäude und übergeordneten Standort bearbeiten."
+          },
+          "result": {
+            "es": "Prepara building.update con nombre/siteId; elegir padre en ese formulario no equivale a trasladar un equipo.",
+            "en": "Prepares building.update with name/siteId; selecting parent is not moving a device.",
+            "de": "Bereitet building.update mit Name/siteId vor; Elternauswahl ist keine Geräteverschiebung."
+          },
+          "failure": {
+            "es": "Permisos/revisión/validación pueden rechazar. Si la respuesta es incierta, conserva la operación y consúltala antes de otra escritura.",
+            "en": "Authority/revision/validation may reject. If uncertain, retain the operation and query before another write.",
+            "de": "Berechtigung/Revision/Validierung kann ablehnen. Bei Unklarheit Vorgang behalten und vor weiterer Änderung abfragen."
+          },
+          "cancellation": {
+            "es": "Antes de enviar, Cancelar conserva inventario. Después del envío, cerrar no revierte un commit; usa la recuperación de esa intención.",
+            "en": "Before dispatch, Cancel preserves inventory. After dispatch, closing cannot undo a commit; use that intent's recovery.",
+            "de": "Vor Versand erhält Abbrechen das Inventar. Danach macht Schließen keinen Commit rückgängig; Wiederaufnahme genau dieser Absicht nutzen."
+          }
+        },
+        {
+          "key": "edit-room",
+          "sourceSites": [
+            "development/frontend/src/InventoryPanel.jsx:242:2565"
+          ],
+          "meaning": {
+            "es": "Editar sala y su edificio padre.",
+            "en": "Edit room and its parent building.",
+            "de": "Raum und übergeordnetes Gebäude bearbeiten."
+          },
+          "result": {
+            "es": "Prepara room.update del UUID actual con nombre/buildingId. El servidor comprueba padre y revisión al guardar.",
+            "en": "Prepares room.update of current UUID with name/buildingId. Server checks parent and revision at Save.",
+            "de": "Bereitet room.update aktueller UUID mit Name/buildingId vor. Server prüft Elternobjekt und Revision beim Speichern."
+          },
+          "failure": {
+            "es": "Permisos/revisión/validación pueden rechazar. Si la respuesta es incierta, conserva la operación y consúltala antes de otra escritura.",
+            "en": "Authority/revision/validation may reject. If uncertain, retain the operation and query before another write.",
+            "de": "Berechtigung/Revision/Validierung kann ablehnen. Bei Unklarheit Vorgang behalten und vor weiterer Änderung abfragen."
+          },
+          "cancellation": {
+            "es": "Antes de enviar, Cancelar conserva inventario. Después del envío, cerrar no revierte un commit; usa la recuperación de esa intención.",
+            "en": "Before dispatch, Cancel preserves inventory. After dispatch, closing cannot undo a commit; use that intent's recovery.",
+            "de": "Vor Versand erhält Abbrechen das Inventar. Danach macht Schließen keinen Commit rückgängig; Wiederaufnahme genau dieser Absicht nutzen."
+          }
+        },
+        {
+          "key": "edit-device-metadata",
+          "sourceSites": [
+            "development/frontend/src/InventoryPanel.jsx:242:4348"
+          ],
+          "meaning": {
+            "es": "Editar este equipo y sus metadatos.",
+            "en": "Edit this device and its metadata.",
+            "de": "Dieses Gerät und Metadaten bearbeiten."
+          },
+          "result": {
+            "es": "deviceEditor(d) abre la variante de edición del mismo equipo. No es el editor de grupos, traslado o cable; revisar sus campos propios.",
+            "en": "deviceEditor(d) opens editing of this same device. Not the group, move or cable editor; review its own fields.",
+            "de": "deviceEditor(d) öffnet Bearbeitung desselben Geräts. Nicht Gruppen-, Verschiebe- oder Kabeleditor; eigene Felder prüfen."
+          },
+          "failure": {
+            "es": "Permisos/revisión/validación pueden rechazar. Si la respuesta es incierta, conserva la operación y consúltala antes de otra escritura.",
+            "en": "Authority/revision/validation may reject. If uncertain, retain the operation and query before another write.",
+            "de": "Berechtigung/Revision/Validierung kann ablehnen. Bei Unklarheit Vorgang behalten und vor weiterer Änderung abfragen."
+          },
+          "cancellation": {
+            "es": "Antes de enviar, Cancelar conserva inventario. Después del envío, cerrar no revierte un commit; usa la recuperación de esa intención.",
+            "en": "Before dispatch, Cancel preserves inventory. After dispatch, closing cannot undo a commit; use that intent's recovery.",
+            "de": "Vor Versand erhält Abbrechen das Inventar. Danach macht Schließen keinen Commit rückgängig; Wiederaufnahme genau dieser Absicht nutzen."
+          }
+        },
+        {
+          "key": "move-device",
+          "sourceSites": [
+            "development/frontend/src/InventoryPanel.jsx:242:4422"
+          ],
+          "meaning": {
+            "es": "Trasladar este equipo a otro destino.",
+            "en": "Move this device to another destination.",
+            "de": "Dieses Gerät an anderes Ziel verschieben."
+          },
+          "result": {
+            "es": "moveDevice(d.id) diferencia rack y objeto de sala. Para sala excluye la actual e informa si no hay otra; para rack valida destino/ocupación. UUID y cables se conservan según contrato, no se duplica.",
+            "en": "moveDevice(d.id) distinguishes rack device and room object. Room case excludes current room and reports no other destination; rack case validates target/occupancy. UUID/cables retained by contract, not duplicated.",
+            "de": "moveDevice(d.id) unterscheidet Rackgerät und Raumobjekt. Raumfall schließt aktuellen Raum aus und meldet fehlendes Ziel; Rackfall prüft Ziel/Belegung. UUID/Kabel bleiben gemäß Vertrag; keine Kopie."
+          },
+          "failure": {
+            "es": "Permisos/revisión/validación pueden rechazar. Si la respuesta es incierta, conserva la operación y consúltala antes de otra escritura.",
+            "en": "Authority/revision/validation may reject. If uncertain, retain the operation and query before another write.",
+            "de": "Berechtigung/Revision/Validierung kann ablehnen. Bei Unklarheit Vorgang behalten und vor weiterer Änderung abfragen."
+          },
+          "cancellation": {
+            "es": "Antes de enviar, Cancelar conserva inventario. Después del envío, cerrar no revierte un commit; usa la recuperación de esa intención.",
+            "en": "Before dispatch, Cancel preserves inventory. After dispatch, closing cannot undo a commit; use that intent's recovery.",
+            "de": "Vor Versand erhält Abbrechen das Inventar. Danach macht Schließen keinen Commit rückgängig; Wiederaufnahme genau dieser Absicht nutzen."
+          }
+        },
+        {
+          "key": "edit-port",
+          "sourceSites": [
+            "development/frontend/src/InventoryPanel.jsx:242:4497"
+          ],
+          "meaning": {
+            "es": "Abrir el editor de puertos del equipo.",
+            "en": "Open this device’s port editor.",
+            "de": "Porteditor dieses Geräts öffnen."
+          },
+          "result": {
+            "es": "portEditor(d.id) trabaja por grupo/UUID/puerto explícitos y sus campos de estado/cara/PoE/rol aplicables. No renumera identidades por gn.",
+            "en": "portEditor(d.id) uses explicit group/UUID/port and applicable state/face/PoE/role fields. Does not replace identities by gn.",
+            "de": "portEditor(d.id) verwendet Gruppe/UUID/Port und passende Zustand/Seite/PoE/Rolle. Identitäten werden nicht durch gn ersetzt."
+          },
+          "failure": {
+            "es": "Permisos/revisión/validación pueden rechazar. Si la respuesta es incierta, conserva la operación y consúltala antes de otra escritura.",
+            "en": "Authority/revision/validation may reject. If uncertain, retain the operation and query before another write.",
+            "de": "Berechtigung/Revision/Validierung kann ablehnen. Bei Unklarheit Vorgang behalten und vor weiterer Änderung abfragen."
+          },
+          "cancellation": {
+            "es": "Antes de enviar, Cancelar conserva inventario. Después del envío, cerrar no revierte un commit; usa la recuperación de esa intención.",
+            "en": "Before dispatch, Cancel preserves inventory. After dispatch, closing cannot undo a commit; use that intent's recovery.",
+            "de": "Vor Versand erhält Abbrechen das Inventar. Danach macht Schließen keinen Commit rückgängig; Wiederaufnahme genau dieser Absicht nutzen."
+          }
+        },
+        {
+          "key": "edit-port-groups",
+          "sourceSites": [
             "development/frontend/src/InventoryPanel.jsx:242:4573",
-            "development/frontend/src/InventoryPanel.jsx:242:7025",
+            "development/frontend/src/InventoryPanel.jsx:242:7025"
+          ],
+          "meaning": {
+            "es": "Editar grupos y población de puertos.",
+            "en": "Edit port groups and port population.",
+            "de": "Portgruppen und Portbelegung bearbeiten."
+          },
+          "result": {
+            "es": "groupEditor(d.id) permite retener IDs de puertos y proponer altas/retiradas. No es editar sólo una etiqueta; revisar impacto de puertos/cables antes de guardar.",
+            "en": "groupEditor(d.id) retains port IDs and proposes additions/removals. More than a label change; review port/cable impact before Save.",
+            "de": "groupEditor(d.id) erhält Port-IDs und schlägt Hinzufügen/Entfernen vor. Mehr als Beschriftung; Port-/Kabelfolgen vor Speichern prüfen."
+          },
+          "failure": {
+            "es": "Permisos/revisión/validación pueden rechazar. Si la respuesta es incierta, conserva la operación y consúltala antes de otra escritura.",
+            "en": "Authority/revision/validation may reject. If uncertain, retain the operation and query before another write.",
+            "de": "Berechtigung/Revision/Validierung kann ablehnen. Bei Unklarheit Vorgang behalten und vor weiterer Änderung abfragen."
+          },
+          "cancellation": {
+            "es": "Antes de enviar, Cancelar conserva inventario. Después del envío, cerrar no revierte un commit; usa la recuperación de esa intención.",
+            "en": "Before dispatch, Cancel preserves inventory. After dispatch, closing cannot undo a commit; use that intent's recovery.",
+            "de": "Vor Versand erhält Abbrechen das Inventar. Danach macht Schließen keinen Commit rückgängig; Wiederaufnahme genau dieser Absicht nutzen."
+          }
+        },
+        {
+          "key": "edit-connection",
+          "sourceSites": [
             "development/frontend/src/InventoryPanel.jsx:259:652"
           ],
           "meaning": {
-            "es": "Abrir el editor del objeto/puerto/conexión concreto conservando su UUID. El mismo control se repite por objeto/grupo/puerto: lee siempre el nombre y UUID de la fila antes de usarlo.",
-            "en": "Open the specific object/port/connection editor while retaining its UUID. The control repeats for each object/group/port: always read its row's name/UUID before using it.",
-            "de": "Editor des konkreten Objekts/Ports/der Verbindung unter Erhalt der UUID öffnen. Das Feld wiederholt sich je Objekt/Gruppe/Port: stets Name/UUID der Zeile vor Nutzung lesen."
+            "es": "Editar el cable elegido.",
+            "en": "Edit the selected cable.",
+            "de": "Ausgewähltes Kabel bearbeiten."
           },
           "result": {
-            "es": "Puedes revisar campos y alcance; el cambio persiste solo tras Guardar confirmado.",
-            "en": "Fields/scope can be reviewed; changes persist only after confirmed Save.",
-            "de": "Felder/Umfang werden prüfbar; Änderung bleibt erst nach bestätigtem Speichern bestehen."
+            "es": "connectionEditor(chosenCable.id) mantiene la conexión seleccionada por UUID y muestra sus propiedades editables. Reconectar extremos es otro flujo.",
+            "en": "connectionEditor(chosenCable.id) keeps selected connection UUID and shows editable properties. Reconnecting endpoints is another flow.",
+            "de": "connectionEditor(chosenCable.id) erhält Verbindungs-UUID und zeigt bearbeitbare Eigenschaften. Enden neu verbinden ist anderer Ablauf."
           },
           "failure": {
             "es": "Permisos/revisión/validación pueden rechazar. Si la respuesta es incierta, conserva la operación y consúltala antes de otra escritura.",
@@ -6492,59 +6795,384 @@
           }
         },
         {
-          "key": "development/frontend/src/InventoryPanel.jsx:241:151",
+          "key": "focus-secondary",
           "sourceSites": [
-            "development/frontend/src/InventoryPanel.jsx:241:151",
-            "development/frontend/src/InventoryPanel.jsx:241:4918",
-            "development/frontend/src/InventoryPanel.jsx:242:264",
-            "development/frontend/src/InventoryPanel.jsx:243:182",
+            "development/frontend/src/InventoryPanel.jsx:241:151"
+          ],
+          "meaning": {
+            "es": "Ir a herramientas secundarias del cliente.",
+            "en": "Go to the customer’s secondary tools.",
+            "de": "Zu ergänzenden Kundenwerkzeugen wechseln."
+          },
+          "result": {
+            "es": "focusSection lleva foco y scroll a secondary si el elemento existe. No abre un objeto ni hace una lectura HTTP.",
+            "en": "focusSection focuses and scrolls to secondary if present. Does not open an object or perform an HTTP read.",
+            "de": "focusSection fokussiert und scrollt zu secondary, falls vorhanden. Öffnet kein Objekt und liest nicht per HTTP."
+          },
+          "failure": {
+            "es": "La presentación no modifica el servidor. Si el control está bloqueado, resuelve el borrador o la intención que lo bloquea; no inventes una confirmación.",
+            "en": "Presentation does not change server data. If disabled, resolve the blocking draft or intention; never invent confirmation.",
+            "de": "Darstellung ändert keine Serverdaten. Bei Sperre blockierenden Entwurf/Auftrag klären; keine Bestätigung erfinden."
+          },
+          "cancellation": {
+            "es": "No requiere cancelar un comando: sólo cambia estado local. Para volver, navega o selecciona de nuevo; esto no deshace datos confirmados.",
+            "en": "No command cancellation: only local state changes. Navigate or select again to return; committed data is not undone.",
+            "de": "Kein Befehlsabbruch: nur lokaler Zustand. Zum Zurückkehren erneut navigieren/auswählen; bestätigte Daten bleiben."
+          }
+        },
+        {
+          "key": "focus-primary",
+          "sourceSites": [
+            "development/frontend/src/InventoryPanel.jsx:243:182"
+          ],
+          "meaning": {
+            "es": "Volver a la zona principal de racks.",
+            "en": "Return to the main rack area.",
+            "de": "Zum Hauptbereich der Racks zurück."
+          },
+          "result": {
+            "es": "Sólo foco y scroll a primary; conserva rack y borradores.",
+            "en": "Only focuses/scrolls to primary; rack and drafts remain.",
+            "de": "Nur Fokus/Scroll zu primary; Rack und Entwürfe bleiben."
+          },
+          "failure": {
+            "es": "La presentación no modifica el servidor. Si el control está bloqueado, resuelve el borrador o la intención que lo bloquea; no inventes una confirmación.",
+            "en": "Presentation does not change server data. If disabled, resolve the blocking draft or intention; never invent confirmation.",
+            "de": "Darstellung ändert keine Serverdaten. Bei Sperre blockierenden Entwurf/Auftrag klären; keine Bestätigung erfinden."
+          },
+          "cancellation": {
+            "es": "No requiere cancelar un comando: sólo cambia estado local. Para volver, navega o selecciona de nuevo; esto no deshace datos confirmados.",
+            "en": "No command cancellation: only local state changes. Navigate or select again to return; committed data is not undone.",
+            "de": "Kein Befehlsabbruch: nur lokaler Zustand. Zum Zurückkehren erneut navigieren/auswählen; bestätigte Daten bleiben."
+          }
+        },
+        {
+          "key": "open-pending-command",
+          "sourceSites": [
+            "development/frontend/src/InventoryPanel.jsx:241:4918"
+          ],
+          "meaning": {
+            "es": "Reabrir la intención de inventario guardada.",
+            "en": "Reopen the saved inventory intention.",
+            "de": "Gespeicherten Inventarauftrag erneut öffnen."
+          },
+          "result": {
+            "es": "setRecovery(record) muestra el diálogo con su petición original. Abrirlo no consulta ni reenvía todavía; usar sus botones Consultar/Reintentar/Cancelar.",
+            "en": "setRecovery(record) displays the dialog with its original request. Opening does not query or resend; use its Query/Retry/Cancel controls.",
+            "de": "setRecovery(record) zeigt Dialog mit Originalanfrage. Öffnen fragt/sendet noch nicht; Abfragen/Wiederholen/Abbrechen im Dialog nutzen."
+          },
+          "failure": {
+            "es": "La presentación no modifica el servidor. Si el control está bloqueado, resuelve el borrador o la intención que lo bloquea; no inventes una confirmación.",
+            "en": "Presentation does not change server data. If disabled, resolve the blocking draft or intention; never invent confirmation.",
+            "de": "Darstellung ändert keine Serverdaten. Bei Sperre blockierenden Entwurf/Auftrag klären; keine Bestätigung erfinden."
+          },
+          "cancellation": {
+            "es": "No requiere cancelar un comando: sólo cambia estado local. Para volver, navega o selecciona de nuevo; esto no deshace datos confirmados.",
+            "en": "No command cancellation: only local state changes. Navigate or select again to return; committed data is not undone.",
+            "de": "Kein Befehlsabbruch: nur lokaler Zustand. Zum Zurückkehren erneut navigieren/auswählen; bestätigte Daten bleiben."
+          }
+        },
+        {
+          "key": "select-active-rack",
+          "sourceSites": [
+            "development/frontend/src/InventoryPanel.jsx:242:264"
+          ],
+          "meaning": {
+            "es": "Seleccionar este rack como activo.",
+            "en": "Select this rack as active.",
+            "de": "Dieses Rack als aktiv auswählen."
+          },
+          "result": {
+            "es": "Cambia activeRackId al UUID de la fila. No cambia la ubicación del rack ni sus equipos.",
+            "en": "Sets activeRackId to the row UUID. Does not move the rack or its devices.",
+            "de": "Setzt activeRackId auf Zeilen-UUID. Verschiebt weder Rack noch Geräte."
+          },
+          "failure": {
+            "es": "La presentación no modifica el servidor. Si el control está bloqueado, resuelve el borrador o la intención que lo bloquea; no inventes una confirmación.",
+            "en": "Presentation does not change server data. If disabled, resolve the blocking draft or intention; never invent confirmation.",
+            "de": "Darstellung ändert keine Serverdaten. Bei Sperre blockierenden Entwurf/Auftrag klären; keine Bestätigung erfinden."
+          },
+          "cancellation": {
+            "es": "No requiere cancelar un comando: sólo cambia estado local. Para volver, navega o selecciona de nuevo; esto no deshace datos confirmados.",
+            "en": "No command cancellation: only local state changes. Navigate or select again to return; committed data is not undone.",
+            "de": "Kein Befehlsabbruch: nur lokaler Zustand. Zum Zurückkehren erneut navigieren/auswählen; bestätigte Daten bleiben."
+          }
+        },
+        {
+          "key": "select-wire-inspector",
+          "sourceSites": [
             "development/frontend/src/InventoryPanel.jsx:259:214"
           ],
           "meaning": {
-            "es": "Abrir el objeto/rack identificado y llevar el foco a su ubicación real. El mismo control se repite por objeto/grupo/puerto: lee siempre el nombre y UUID de la fila antes de usarlo.",
-            "en": "Open the identified object/rack and focus its real location. The control repeats for each object/group/port: always read its row's name/UUID before using it.",
-            "de": "Genanntes Objekt/Rack öffnen und seinen echten Standort fokussieren. Das Feld wiederholt sich je Objekt/Gruppe/Port: stets Name/UUID der Zeile vor Nutzung lesen."
+            "es": "Seleccionar este cable para el inspector.",
+            "en": "Select this cable for the inspector.",
+            "de": "Dieses Kabel für Inspektor auswählen."
           },
           "result": {
-            "es": "La selección y el foco cambian; no se crea ni mueve inventario.",
-            "en": "Selection/focus change; no inventory is created or moved.",
-            "de": "Auswahl/Fokus ändern sich; kein Inventar wird erstellt oder verschoben."
+            "es": "setWire(c.id) selecciona la conexión por UUID. No conecta, desconecta ni reconecta extremos.",
+            "en": "setWire(c.id) selects connection by UUID. Does not connect, disconnect or reconnect endpoints.",
+            "de": "setWire(c.id) wählt Verbindung per UUID. Verbindet, trennt oder verbindet Enden nicht neu."
           },
           "failure": {
-            "es": "Si falla la lectura, conserva el contexto y usa Actualizar; un dato antiguo no confirma una escritura nueva.",
-            "en": "If reading fails, retain context and Refresh; old data does not confirm a new write.",
-            "de": "Bei Lesefehler Kontext behalten und aktualisieren; alte Daten bestätigen keine neue Änderung."
+            "es": "La presentación no modifica el servidor. Si el control está bloqueado, resuelve el borrador o la intención que lo bloquea; no inventes una confirmación.",
+            "en": "Presentation does not change server data. If disabled, resolve the blocking draft or intention; never invent confirmation.",
+            "de": "Darstellung ändert keine Serverdaten. Bei Sperre blockierenden Entwurf/Auftrag klären; keine Bestätigung erfinden."
           },
           "cancellation": {
-            "es": "Repite el gesto para cerrar o desmarcar; no hay escritura ni cancelación de servidor.",
-            "en": "Repeat the gesture to close/untick; no server write or cancellation occurs.",
-            "de": "Geste zum Schließen/Abwählen wiederholen; keine Serveränderung oder -stornierung."
+            "es": "No requiere cancelar un comando: sólo cambia estado local. Para volver, navega o selecciona de nuevo; esto no deshace datos confirmados.",
+            "en": "No command cancellation: only local state changes. Navigate or select again to return; committed data is not undone.",
+            "de": "Kein Befehlsabbruch: nur lokaler Zustand. Zum Zurückkehren erneut navigieren/auswählen; bestätigte Daten bleiben."
           }
         },
         {
-          "key": "development/frontend/src/InventoryPanel.jsx:241:276",
+          "key": "create-site",
           "sourceSites": [
-            "development/frontend/src/InventoryPanel.jsx:241:276",
-            "development/frontend/src/InventoryPanel.jsx:241:365",
+            "development/frontend/src/InventoryPanel.jsx:241:276"
+          ],
+          "meaning": {
+            "es": "Crear sitio: abrir su formulario de nombre.",
+            "en": "Create site: open its name form.",
+            "de": "Standort erstellen: Namensformular öffnen."
+          },
+          "result": {
+            "es": "Prepara site.create sin padre. Abrir no crea registros; Guardar pasa por la revisión/permisos actuales.",
+            "en": "Prepares site.create without a parent. Opening creates nothing; Save checks current revision/permissions.",
+            "de": "Bereitet site.create ohne Elternobjekt vor. Öffnen erstellt nichts; Speichern prüft aktuelle Revision/Rechte."
+          },
+          "failure": {
+            "es": "Permisos/revisión/validación pueden rechazar. Si la respuesta es incierta, conserva la operación y consúltala antes de otra escritura.",
+            "en": "Authority/revision/validation may reject. If uncertain, retain the operation and query before another write.",
+            "de": "Berechtigung/Revision/Validierung kann ablehnen. Bei Unklarheit Vorgang behalten und vor weiterer Änderung abfragen."
+          },
+          "cancellation": {
+            "es": "Antes de enviar, Cancelar conserva inventario. Después del envío, cerrar no revierte un commit; usa la recuperación de esa intención.",
+            "en": "Before dispatch, Cancel preserves inventory. After dispatch, closing cannot undo a commit; use that intent's recovery.",
+            "de": "Vor Versand erhält Abbrechen das Inventar. Danach macht Schließen keinen Commit rückgängig; Wiederaufnahme genau dieser Absicht nutzen."
+          }
+        },
+        {
+          "key": "create-building",
+          "sourceSites": [
+            "development/frontend/src/InventoryPanel.jsx:242:1534"
+          ],
+          "meaning": {
+            "es": "Crear edificio bajo el sitio de esta fila.",
+            "en": "Create a building under this row’s site.",
+            "de": "Gebäude unter dem Standort dieser Zeile erstellen."
+          },
+          "result": {
+            "es": "El borrador trae siteId del sitio elegido y permite revisar nombre/padre. No duplica el sitio ni crea racks.",
+            "en": "Draft starts with the selected siteId; review name/parent. Does not duplicate the site or create racks.",
+            "de": "Entwurf enthält gewählte siteId; Name/Elternobjekt prüfen. Kopiert Standort nicht und erstellt keine Racks."
+          },
+          "failure": {
+            "es": "Permisos/revisión/validación pueden rechazar. Si la respuesta es incierta, conserva la operación y consúltala antes de otra escritura.",
+            "en": "Authority/revision/validation may reject. If uncertain, retain the operation and query before another write.",
+            "de": "Berechtigung/Revision/Validierung kann ablehnen. Bei Unklarheit Vorgang behalten und vor weiterer Änderung abfragen."
+          },
+          "cancellation": {
+            "es": "Antes de enviar, Cancelar conserva inventario. Después del envío, cerrar no revierte un commit; usa la recuperación de esa intención.",
+            "en": "Before dispatch, Cancel preserves inventory. After dispatch, closing cannot undo a commit; use that intent's recovery.",
+            "de": "Vor Versand erhält Abbrechen das Inventar. Danach macht Schließen keinen Commit rückgängig; Wiederaufnahme genau dieser Absicht nutzen."
+          }
+        },
+        {
+          "key": "create-room",
+          "sourceSites": [
+            "development/frontend/src/InventoryPanel.jsx:242:2101"
+          ],
+          "meaning": {
+            "es": "Crear sala bajo el edificio indicado.",
+            "en": "Create a room under this building.",
+            "de": "Raum unter diesem Gebäude erstellen."
+          },
+          "result": {
+            "es": "Prepara room.create con buildingId. El padre debe seguir siendo válido al guardar.",
+            "en": "Prepares room.create with buildingId. Parent must remain valid at Save.",
+            "de": "Bereitet room.create mit buildingId vor. Elternobjekt muss beim Speichern gültig bleiben."
+          },
+          "failure": {
+            "es": "Permisos/revisión/validación pueden rechazar. Si la respuesta es incierta, conserva la operación y consúltala antes de otra escritura.",
+            "en": "Authority/revision/validation may reject. If uncertain, retain the operation and query before another write.",
+            "de": "Berechtigung/Revision/Validierung kann ablehnen. Bei Unklarheit Vorgang behalten und vor weiterer Änderung abfragen."
+          },
+          "cancellation": {
+            "es": "Antes de enviar, Cancelar conserva inventario. Después del envío, cerrar no revierte un commit; usa la recuperación de esa intención.",
+            "en": "Before dispatch, Cancel preserves inventory. After dispatch, closing cannot undo a commit; use that intent's recovery.",
+            "de": "Vor Versand erhält Abbrechen das Inventar. Danach macht Schließen keinen Commit rückgängig; Wiederaufnahme genau dieser Absicht nutzen."
+          }
+        },
+        {
+          "key": "create-rack",
+          "sourceSites": [
+            "development/frontend/src/InventoryPanel.jsx:241:365"
+          ],
+          "meaning": {
+            "es": "Crear rack nuevo.",
+            "en": "Create a new rack.",
+            "de": "Neues Rack erstellen."
+          },
+          "result": {
+            "es": "Abre nombre, sala opcional, capacidad inicial42U y ubicación. No copia dispositivos o cables de otro rack.",
+            "en": "Opens name, optional room, initial42U capacity and location. Copies no other rack’s devices/cables.",
+            "de": "Öffnet Name, optionalen Raum, anfängliche42U-Kapazität und Standorttext. Kopiert keine Geräte/Kabel eines anderen Racks."
+          },
+          "failure": {
+            "es": "Permisos/revisión/validación pueden rechazar. Si la respuesta es incierta, conserva la operación y consúltala antes de otra escritura.",
+            "en": "Authority/revision/validation may reject. If uncertain, retain the operation and query before another write.",
+            "de": "Berechtigung/Revision/Validierung kann ablehnen. Bei Unklarheit Vorgang behalten und vor weiterer Änderung abfragen."
+          },
+          "cancellation": {
+            "es": "Antes de enviar, Cancelar conserva inventario. Después del envío, cerrar no revierte un commit; usa la recuperación de esa intención.",
+            "en": "Before dispatch, Cancel preserves inventory. After dispatch, closing cannot undo a commit; use that intent's recovery.",
+            "de": "Vor Versand erhält Abbrechen das Inventar. Danach macht Schließen keinen Commit rückgängig; Wiederaufnahme genau dieser Absicht nutzen."
+          }
+        },
+        {
+          "key": "create-device",
+          "sourceSites": [
             "development/frontend/src/InventoryPanel.jsx:241:449",
-            "development/frontend/src/InventoryPanel.jsx:241:529",
-            "development/frontend/src/InventoryPanel.jsx:242:785",
-            "development/frontend/src/InventoryPanel.jsx:242:1534",
-            "development/frontend/src/InventoryPanel.jsx:242:2101",
-            "development/frontend/src/InventoryPanel.jsx:242:2648",
-            "development/frontend/src/InventoryPanel.jsx:242:2753",
-            "development/frontend/src/InventoryPanel.jsx:242:6919",
+            "development/frontend/src/InventoryPanel.jsx:242:6919"
+          ],
+          "meaning": {
+            "es": "Abrir alta de un equipo y elegir su rack.",
+            "en": "Open device creation and choose its rack.",
+            "de": "Geräteanlage öffnen und Rack wählen."
+          },
+          "result": {
+            "es": "El rack se propone desde activo → primer rack → vacío. Puedes elegir otro en el formulario. La selección inicial no obliga a colocar el equipo en el activo; guardar sigue validando el destino.",
+            "en": "Rack initial choice is active → first rack → empty. You can choose another in the form. Initial selection does not force the active rack; Save still validates the destination.",
+            "de": "Rack-Vorauswahl: aktiv → erstes Rack → leer. Im Formular anderes Rack wählbar. Vorauswahl erzwingt aktives Rack nicht; Speichern prüft weiterhin Ziel."
+          },
+          "failure": {
+            "es": "Permisos/revisión/validación pueden rechazar. Si la respuesta es incierta, conserva la operación y consúltala antes de otra escritura.",
+            "en": "Authority/revision/validation may reject. If uncertain, retain the operation and query before another write.",
+            "de": "Berechtigung/Revision/Validierung kann ablehnen. Bei Unklarheit Vorgang behalten und vor weiterer Änderung abfragen."
+          },
+          "cancellation": {
+            "es": "Antes de enviar, Cancelar conserva inventario. Después del envío, cerrar no revierte un commit; usa la recuperación de esa intención.",
+            "en": "Before dispatch, Cancel preserves inventory. After dispatch, closing cannot undo a commit; use that intent's recovery.",
+            "de": "Vor Versand erhält Abbrechen das Inventar. Danach macht Schließen keinen Commit rückgängig; Wiederaufnahme genau dieser Absicht nutzen."
+          }
+        },
+        {
+          "key": "create-hardware",
+          "sourceSites": [
+            "development/frontend/src/InventoryPanel.jsx:241:529"
+          ],
+          "meaning": {
+            "es": "Añadir hardware mediante perfil.",
+            "en": "Add hardware using a profile.",
+            "de": "Hardware über Profil hinzufügen."
+          },
+          "result": {
+            "es": "Abre HardwareCreationFields con destinos rack/sala/soporte y perfil de partida. La selección de un modelo sólo prepara el borrador.",
+            "en": "Opens HardwareCreationFields with rack/room/support destinations and initial profile. Choosing a model only prepares the draft.",
+            "de": "Öffnet HardwareCreationFields mit Rack-/Raum-/Trägerzielen und Startprofil. Modellauswahl bereitet nur Entwurf vor."
+          },
+          "failure": {
+            "es": "Permisos/revisión/validación pueden rechazar. Si la respuesta es incierta, conserva la operación y consúltala antes de otra escritura.",
+            "en": "Authority/revision/validation may reject. If uncertain, retain the operation and query before another write.",
+            "de": "Berechtigung/Revision/Validierung kann ablehnen. Bei Unklarheit Vorgang behalten und vor weiterer Änderung abfragen."
+          },
+          "cancellation": {
+            "es": "Antes de enviar, Cancelar conserva inventario. Después del envío, cerrar no revierte un commit; usa la recuperación de esa intención.",
+            "en": "Before dispatch, Cancel preserves inventory. After dispatch, closing cannot undo a commit; use that intent's recovery.",
+            "de": "Vor Versand erhält Abbrechen das Inventar. Danach macht Schließen keinen Commit rückgängig; Wiederaufnahme genau dieser Absicht nutzen."
+          }
+        },
+        {
+          "key": "duplicate-rack",
+          "sourceSites": [
+            "development/frontend/src/InventoryPanel.jsx:242:785"
+          ],
+          "meaning": {
+            "es": "Duplicar este rack.",
+            "en": "Duplicate this rack.",
+            "de": "Dieses Rack duplizieren."
+          },
+          "result": {
+            "es": "Solicita nombre y opción de incluir conexiones internas elegibles. Si se incluyen puertos reservados exige reconocimiento. Sólo Guardar confirmado crea la copia.",
+            "en": "Requests name and choice of eligible internal connections. Included reserved ports require acknowledgement. Only confirmed Save creates the copy.",
+            "de": "Verlangt Name und Auswahl geeigneter interner Verbindungen. Enthaltene reservierte Ports erfordern Zustimmung. Erst bestätigtes Speichern erzeugt Kopie."
+          },
+          "failure": {
+            "es": "Permisos/revisión/validación pueden rechazar. Si la respuesta es incierta, conserva la operación y consúltala antes de otra escritura.",
+            "en": "Authority/revision/validation may reject. If uncertain, retain the operation and query before another write.",
+            "de": "Berechtigung/Revision/Validierung kann ablehnen. Bei Unklarheit Vorgang behalten und vor weiterer Änderung abfragen."
+          },
+          "cancellation": {
+            "es": "Antes de enviar, Cancelar conserva inventario. Después del envío, cerrar no revierte un commit; usa la recuperación de esa intención.",
+            "en": "Before dispatch, Cancel preserves inventory. After dispatch, closing cannot undo a commit; use that intent's recovery.",
+            "de": "Vor Versand erhält Abbrechen das Inventar. Danach macht Schließen keinen Commit rückgängig; Wiederaufnahme genau dieser Absicht nutzen."
+          }
+        },
+        {
+          "key": "create-dose",
+          "sourceSites": [
+            "development/frontend/src/InventoryPanel.jsx:242:2648"
+          ],
+          "meaning": {
+            "es": "Crear una Dose en la sala de esta fila.",
+            "en": "Create a wall outlet in this row’s room.",
+            "de": "Dose im Raum dieser Zeile erstellen."
+          },
+          "result": {
+            "es": "Prepara equipo de tipo dose con roomId; revisar nombre, grupos/puertos y cara. No ocupa automáticamente U de rack.",
+            "en": "Prepares a dose device with roomId; review name, groups/ports and face. Does not automatically occupy rack U.",
+            "de": "Bereitet dose mit roomId vor; Name, Gruppen/Ports und Seite prüfen. Belegt nicht automatisch Rack-U."
+          },
+          "failure": {
+            "es": "Permisos/revisión/validación pueden rechazar. Si la respuesta es incierta, conserva la operación y consúltala antes de otra escritura.",
+            "en": "Authority/revision/validation may reject. If uncertain, retain the operation and query before another write.",
+            "de": "Berechtigung/Revision/Validierung kann ablehnen. Bei Unklarheit Vorgang behalten und vor weiterer Änderung abfragen."
+          },
+          "cancellation": {
+            "es": "Antes de enviar, Cancelar conserva inventario. Después del envío, cerrar no revierte un commit; usa la recuperación de esa intención.",
+            "en": "Before dispatch, Cancel preserves inventory. After dispatch, closing cannot undo a commit; use that intent's recovery.",
+            "de": "Vor Versand erhält Abbrechen das Inventar. Danach macht Schließen keinen Commit rückgängig; Wiederaufnahme genau dieser Absicht nutzen."
+          }
+        },
+        {
+          "key": "create-room-endpoint",
+          "sourceSites": [
+            "development/frontend/src/InventoryPanel.jsx:242:2753"
+          ],
+          "meaning": {
+            "es": "Crear dispositivo final de sala.",
+            "en": "Create a room endpoint.",
+            "de": "Raum-Endgerät erstellen."
+          },
+          "result": {
+            "es": "Prepara endDevice en esa sala con sus puertos documentados. No inventa enlace ni alimentación por elegirlo.",
+            "en": "Prepares endDevice in that room with documented ports. Selection invents no cable or power supply.",
+            "de": "Bereitet endDevice in diesem Raum mit dokumentierten Ports vor. Auswahl erfindet keine Verbindung oder Stromversorgung."
+          },
+          "failure": {
+            "es": "Permisos/revisión/validación pueden rechazar. Si la respuesta es incierta, conserva la operación y consúltala antes de otra escritura.",
+            "en": "Authority/revision/validation may reject. If uncertain, retain the operation and query before another write.",
+            "de": "Berechtigung/Revision/Validierung kann ablehnen. Bei Unklarheit Vorgang behalten und vor weiterer Änderung abfragen."
+          },
+          "cancellation": {
+            "es": "Antes de enviar, Cancelar conserva inventario. Después del envío, cerrar no revierte un commit; usa la recuperación de esa intención.",
+            "en": "Before dispatch, Cancel preserves inventory. After dispatch, closing cannot undo a commit; use that intent's recovery.",
+            "de": "Vor Versand erhält Abbrechen das Inventar. Danach macht Schließen keinen Commit rückgängig; Wiederaufnahme genau dieser Absicht nutzen."
+          }
+        },
+        {
+          "key": "prepare-connection-pairs",
+          "sourceSites": [
             "development/frontend/src/InventoryPanel.jsx:259:72"
           ],
           "meaning": {
-            "es": "Abrir duplicación del rack con nombre nuevo y opción de incluir sus conexiones internas elegibles; revisar reserva antes de guardar.",
-            "en": "Open rack duplication with a new name and choice of eligible internal connections; review reservations before saving.",
-            "de": "Rackduplikation mit neuem Namen und optional passenden internen Verbindungen öffnen; Reservierungen vor Speichern prüfen."
+            "es": "Abrir el borrador de parejas de conexiones.",
+            "en": "Open the connection-pair draft.",
+            "de": "Entwurf für Verbindungspaare öffnen."
           },
           "result": {
-            "es": "El formulario pide nombre y estructura; abrirlo no crea el objeto.",
-            "en": "The form asks for name/structure; opening it creates no object.",
-            "de": "Formular fragt Name/Struktur ab; Öffnen erstellt kein Objekt."
+            "es": "Cada lado ofrece dos selectores: Grupo/tipo (su opción identifica el equipo) y Puerto. Cambiar grupo vacía el puerto de ese lado y el consentimiento de reservados. No conecta hasta confirmar Guardar.",
+            "en": "Each side has two selectors: Group/type (option identifies the device) and Port. Changing group clears that side’s port and reserved consent. No connection before confirmed Save.",
+            "de": "Jede Seite hat zwei Auswahlen: Gruppe/Typ (Option identifiziert Gerät) und Port. Gruppenwechsel leert Port dieser Seite und Reservierungszustimmung. Keine Verbindung vor bestätigtem Speichern."
           },
           "failure": {
             "es": "Permisos/revisión/validación pueden rechazar. Si la respuesta es incierta, conserva la operación y consúltala antes de otra escritura.",
@@ -6558,24 +7186,71 @@
           }
         },
         {
-          "key": "development/frontend/src/InventoryPanel.jsx:241:674",
+          "key": "delete-selected-devices",
           "sourceSites": [
-            "development/frontend/src/InventoryPanel.jsx:241:674",
-            "development/frontend/src/InventoryPanel.jsx:242:885",
-            "development/frontend/src/InventoryPanel.jsx:242:1662",
-            "development/frontend/src/InventoryPanel.jsx:242:2225",
-            "development/frontend/src/InventoryPanel.jsx:242:2886",
+            "development/frontend/src/InventoryPanel.jsx:241:674"
+          ],
+          "meaning": {
+            "es": "Preparar eliminación del lote seleccionado de1–64equipos.",
+            "en": "Prepare deletion of1–64selected devices.",
+            "de": "Löschung von1–64ausgewählten Geräten vorbereiten."
+          },
+          "result": {
+            "es": "Valida UUID/selección y abre lista de alcance e impacto destructivo. Guardar exige inventory.delete, revisión actual y confirmación; todavía no borra.",
+            "en": "Validates UUIDs/selection and opens scope list plus destructive impact. Save requires inventory.delete, current revision and confirmation; no deletion yet.",
+            "de": "Prüft UUIDs/Auswahl und öffnet Umfangsliste mit Löschfolgen. Speichern erfordert inventory.delete, aktuelle Revision und Bestätigung; noch keine Löschung."
+          },
+          "failure": {
+            "es": "Permisos/revisión/validación pueden rechazar. Si la respuesta es incierta, conserva la operación y consúltala antes de otra escritura.",
+            "en": "Authority/revision/validation may reject. If uncertain, retain the operation and query before another write.",
+            "de": "Berechtigung/Revision/Validierung kann ablehnen. Bei Unklarheit Vorgang behalten und vor weiterer Änderung abfragen."
+          },
+          "cancellation": {
+            "es": "Antes de enviar, Cancelar conserva inventario. Después del envío, cerrar no revierte un commit; usa la recuperación de esa intención.",
+            "en": "Before dispatch, Cancel preserves inventory. After dispatch, closing cannot undo a commit; use that intent's recovery.",
+            "de": "Vor Versand erhält Abbrechen das Inventar. Danach macht Schließen keinen Commit rückgängig; Wiederaufnahme genau dieser Absicht nutzen."
+          }
+        },
+        {
+          "key": "delete-rack",
+          "sourceSites": [
+            "development/frontend/src/InventoryPanel.jsx:242:885"
+          ],
+          "meaning": {
+            "es": "Preparar eliminación de este rack.",
+            "en": "Prepare deletion of this rack.",
+            "de": "Löschung dieses Racks vorbereiten."
+          },
+          "result": {
+            "es": "Nombre bloqueado e impacto de rack/descendientes/cables antes de confirmar. El servidor valida el alcance y puede rechazar.",
+            "en": "Locked name and rack/dependent/cable impact before confirmation. Server validates scope and may reject.",
+            "de": "Gesperrter Name und Rack-/Unterobjekt-/Kabelfolgen vor Bestätigung. Server prüft Umfang und kann ablehnen."
+          },
+          "failure": {
+            "es": "Permisos/revisión/validación pueden rechazar. Si la respuesta es incierta, conserva la operación y consúltala antes de otra escritura.",
+            "en": "Authority/revision/validation may reject. If uncertain, retain the operation and query before another write.",
+            "de": "Berechtigung/Revision/Validierung kann ablehnen. Bei Unklarheit Vorgang behalten und vor weiterer Änderung abfragen."
+          },
+          "cancellation": {
+            "es": "Antes de enviar, Cancelar conserva inventario. Después del envío, cerrar no revierte un commit; usa la recuperación de esa intención.",
+            "en": "Before dispatch, Cancel preserves inventory. After dispatch, closing cannot undo a commit; use that intent's recovery.",
+            "de": "Vor Versand erhält Abbrechen das Inventar. Danach macht Schließen keinen Commit rückgängig; Wiederaufnahme genau dieser Absicht nutzen."
+          }
+        },
+        {
+          "key": "delete-device",
+          "sourceSites": [
             "development/frontend/src/InventoryPanel.jsx:242:4721"
           ],
           "meaning": {
-            "es": "Abrir la revisión de eliminación del objeto o conjunto explícitamente seleccionado. El mismo control se repite por objeto/grupo/puerto: lee siempre el nombre y UUID de la fila antes de usarlo.",
-            "en": "Open deletion review for the explicitly selected object/set. The control repeats for each object/group/port: always read its row's name/UUID before using it.",
-            "de": "Löschprüfung des ausdrücklich gewählten Objekts/Satzes öffnen. Das Feld wiederholt sich je Objekt/Gruppe/Port: stets Name/UUID der Zeile vor Nutzung lesen."
+            "es": "Preparar eliminación de este equipo.",
+            "en": "Prepare deletion of this device.",
+            "de": "Löschung dieses Geräts vorbereiten."
           },
           "result": {
-            "es": "Rack/equipo muestra su impacto cuando el flujo lo prepara; las eliminaciones de otros niveles siguen sus validaciones y no se prometen como cascada automática. Abrir la revisión no elimina.",
-            "en": "Rack/device impact appears when this flow prepares it; other hierarchy deletions follow their validations and are not promised as automatic cascades. Opening review deletes nothing.",
-            "de": "Rack-/Geräteauswirkung erscheint bei entsprechender Vorbereitung; andere Hierarchielöschungen folgen ihren Prüfungen, keine automatische Kaskade zugesagt. Prüföffnung löscht nichts."
+            "es": "Abre impacto destructivo de ese UUID y conexiones. No borrar por número visible de puerto ni por nombre repetido.",
+            "en": "Opens destructive impact of this UUID and connections. Never delete by visible port number or duplicate name.",
+            "de": "Öffnet Löschfolgen dieser UUID und Verbindungen. Nicht nach sichtbarer Portnummer oder gleichem Namen löschen."
           },
           "failure": {
             "es": "Permisos/revisión/validación pueden rechazar. Si la respuesta es incierta, conserva la operación y consúltala antes de otra escritura.",
@@ -6589,60 +7264,238 @@
           }
         },
         {
-          "key": "development/frontend/src/InventoryPanel.jsx:241:906",
+          "key": "delete-site",
           "sourceSites": [
-            "development/frontend/src/InventoryPanel.jsx:241:906",
-            "development/frontend/src/InventoryPanel.jsx:241:5195"
+            "development/frontend/src/InventoryPanel.jsx:242:1662"
           ],
           "meaning": {
-            "es": "Descartar archivo, vista previa o selección de trabajo local indicada. El mismo control se repite por objeto/grupo/puerto: lee siempre el nombre y UUID de la fila antes de usarlo.",
-            "en": "Discard the indicated local working file, preview or selection. The control repeats for each object/group/port: always read its row's name/UUID before using it.",
-            "de": "Angegebene lokale Arbeitsdatei, Vorschau oder Auswahl verwerfen. Das Feld wiederholt sich je Objekt/Gruppe/Port: stets Name/UUID der Zeile vor Nutzung lesen."
+            "es": "Solicitar eliminación del sitio seleccionado.",
+            "en": "Request deletion of selected site.",
+            "de": "Löschung des gewählten Standorts anfordern."
           },
           "result": {
-            "es": "Se reinicia el borrador y sus confirmaciones; no elimina datos ya confirmados del servidor.",
-            "en": "Draft and acknowledgement reset; already committed server data is not deleted.",
-            "de": "Entwurf und Zustimmung werden zurückgesetzt; bestätigte Serverdaten bleiben erhalten."
+            "es": "Muestra nombre bloqueado; esta rama no obtiene previsualización destructiva de rack/equipo. Guardar envía site.delete y el servidor puede rechazar por dependencias.",
+            "en": "Shows locked name; this branch does not obtain rack/device destructive preview. Save sends site.delete; dependencies may cause server rejection.",
+            "de": "Zeigt gesperrten Namen; kein destruktiver Rack-/Gerätevorschauablauf. Speichern sendet site.delete; Abhängigkeiten können Ablehnung bewirken."
           },
           "failure": {
-            "es": "No se permite mientras otra operación bloquea el panel; primero resuelve su referencia.",
-            "en": "Unavailable while another operation locks the panel; resolve its reference first.",
-            "de": "Nicht verfügbar, solange ein Vorgang den Bereich sperrt; zuerst dessen Referenz klären."
+            "es": "Permisos/revisión/validación pueden rechazar. Si la respuesta es incierta, conserva la operación y consúltala antes de otra escritura.",
+            "en": "Authority/revision/validation may reject. If uncertain, retain the operation and query before another write.",
+            "de": "Berechtigung/Revision/Validierung kann ablehnen. Bei Unklarheit Vorgang behalten und vor weiterer Änderung abfragen."
           },
           "cancellation": {
-            "es": "Repite el gesto para cerrar o desmarcar; no hay escritura ni cancelación de servidor.",
-            "en": "Repeat the gesture to close/untick; no server write or cancellation occurs.",
-            "de": "Geste zum Schließen/Abwählen wiederholen; keine Serveränderung oder -stornierung."
+            "es": "Antes de enviar, Cancelar conserva inventario. Después del envío, cerrar no revierte un commit; usa la recuperación de esa intención.",
+            "en": "Before dispatch, Cancel preserves inventory. After dispatch, closing cannot undo a commit; use that intent's recovery.",
+            "de": "Vor Versand erhält Abbrechen das Inventar. Danach macht Schließen keinen Commit rückgängig; Wiederaufnahme genau dieser Absicht nutzen."
           }
         },
         {
-          "key": "development/frontend/src/InventoryPanel.jsx:241:1096",
+          "key": "delete-building",
           "sourceSites": [
-            "development/frontend/src/InventoryPanel.jsx:241:1096",
-            "development/frontend/src/InventoryPanel.jsx:241:1351",
-            "development/frontend/src/InventoryPanel.jsx:241:1676",
+            "development/frontend/src/InventoryPanel.jsx:242:2225"
+          ],
+          "meaning": {
+            "es": "Solicitar eliminación del edificio.",
+            "en": "Request deletion of this building.",
+            "de": "Löschung dieses Gebäudes anfordern."
+          },
+          "result": {
+            "es": "Nombre bloqueado y comando building.delete al guardar. Sin la previsualización de rack/equipo; no promete cascada ni elimina salas por abrirlo.",
+            "en": "Locked name and building.delete at Save. No rack/device preview; no promised cascade and opening does not delete rooms.",
+            "de": "Gesperrter Name und building.delete beim Speichern. Keine Rack-/Gerätevorschau oder zugesagte Kaskade; Öffnen löscht keine Räume."
+          },
+          "failure": {
+            "es": "Permisos/revisión/validación pueden rechazar. Si la respuesta es incierta, conserva la operación y consúltala antes de otra escritura.",
+            "en": "Authority/revision/validation may reject. If uncertain, retain the operation and query before another write.",
+            "de": "Berechtigung/Revision/Validierung kann ablehnen. Bei Unklarheit Vorgang behalten und vor weiterer Änderung abfragen."
+          },
+          "cancellation": {
+            "es": "Antes de enviar, Cancelar conserva inventario. Después del envío, cerrar no revierte un commit; usa la recuperación de esa intención.",
+            "en": "Before dispatch, Cancel preserves inventory. After dispatch, closing cannot undo a commit; use that intent's recovery.",
+            "de": "Vor Versand erhält Abbrechen das Inventar. Danach macht Schließen keinen Commit rückgängig; Wiederaufnahme genau dieser Absicht nutzen."
+          }
+        },
+        {
+          "key": "delete-room",
+          "sourceSites": [
+            "development/frontend/src/InventoryPanel.jsx:242:2886"
+          ],
+          "meaning": {
+            "es": "Solicitar eliminación de la sala.",
+            "en": "Request deletion of this room.",
+            "de": "Löschung dieses Raums anfordern."
+          },
+          "result": {
+            "es": "Nombre bloqueado y room.delete al guardar. Sin previsualización destructiva de rack/equipo; el servidor conserva sus comprobaciones sobre racks/equipos dependientes.",
+            "en": "Locked name and room.delete at Save. No rack/device destructive preview; server still checks dependent racks/devices.",
+            "de": "Gesperrter Name und room.delete beim Speichern. Keine destruktive Rack-/Gerätevorschau; Server prüft weiterhin abhängige Racks/Geräte."
+          },
+          "failure": {
+            "es": "Permisos/revisión/validación pueden rechazar. Si la respuesta es incierta, conserva la operación y consúltala antes de otra escritura.",
+            "en": "Authority/revision/validation may reject. If uncertain, retain the operation and query before another write.",
+            "de": "Berechtigung/Revision/Validierung kann ablehnen. Bei Unklarheit Vorgang behalten und vor weiterer Änderung abfragen."
+          },
+          "cancellation": {
+            "es": "Antes de enviar, Cancelar conserva inventario. Después del envío, cerrar no revierte un commit; usa la recuperación de esa intención.",
+            "en": "Before dispatch, Cancel preserves inventory. After dispatch, closing cannot undo a commit; use that intent's recovery.",
+            "de": "Vor Versand erhält Abbrechen das Inventar. Danach macht Schließen keinen Commit rückgängig; Wiederaufnahme genau dieser Absicht nutzen."
+          }
+        },
+        {
+          "key": "clear-device-selection",
+          "sourceSites": [
+            "development/frontend/src/InventoryPanel.jsx:241:906"
+          ],
+          "meaning": {
+            "es": "Desmarcar todos los equipos seleccionados.",
+            "en": "Clear all selected devices.",
+            "de": "Alle ausgewählten Geräte abwählen."
+          },
+          "result": {
+            "es": "Vacía selectedDevices; para un lote habrá que marcar sus equipos de nuevo. Ningún equipo se elimina.",
+            "en": "Clears selectedDevices; select devices again for another batch. No device is deleted.",
+            "de": "Leert selectedDevices; Geräte für neuen Stapel erneut wählen. Kein Gerät wird gelöscht."
+          },
+          "failure": {
+            "es": "La presentación no modifica el servidor. Si el control está bloqueado, resuelve el borrador o la intención que lo bloquea; no inventes una confirmación.",
+            "en": "Presentation does not change server data. If disabled, resolve the blocking draft or intention; never invent confirmation.",
+            "de": "Darstellung ändert keine Serverdaten. Bei Sperre blockierenden Entwurf/Auftrag klären; keine Bestätigung erfinden."
+          },
+          "cancellation": {
+            "es": "No requiere cancelar un comando: sólo cambia estado local. Para volver, navega o selecciona de nuevo; esto no deshace datos confirmados.",
+            "en": "No command cancellation: only local state changes. Navigate or select again to return; committed data is not undone.",
+            "de": "Kein Befehlsabbruch: nur lokaler Zustand. Zum Zurückkehren erneut navigieren/auswählen; bestätigte Daten bleiben."
+          }
+        },
+        {
+          "key": "clear-click-click",
+          "sourceSites": [
+            "development/frontend/src/InventoryPanel.jsx:241:5195"
+          ],
+          "meaning": {
+            "es": "Cancelar la selección Click-Click y la reconexión local.",
+            "en": "Clear Click-Click selection and local reconnection.",
+            "de": "Click-Click-Auswahl und lokale Neuverbindung verwerfen."
+          },
+          "result": {
+            "es": "Pone selection y reconnect a null. Vuelve a elegir el primer extremo si quieres comenzar; cables persistidos intactos.",
+            "en": "Sets selection and reconnect to null. Choose the first endpoint again to restart; existing cables remain.",
+            "de": "Setzt selection und reconnect auf null. Zum Neubeginn erstes Ende erneut wählen; vorhandene Kabel bleiben."
+          },
+          "failure": {
+            "es": "La presentación no modifica el servidor. Si el control está bloqueado, resuelve el borrador o la intención que lo bloquea; no inventes una confirmación.",
+            "en": "Presentation does not change server data. If disabled, resolve the blocking draft or intention; never invent confirmation.",
+            "de": "Darstellung ändert keine Serverdaten. Bei Sperre blockierenden Entwurf/Auftrag klären; keine Bestätigung erfinden."
+          },
+          "cancellation": {
+            "es": "No requiere cancelar un comando: sólo cambia estado local. Para volver, navega o selecciona de nuevo; esto no deshace datos confirmados.",
+            "en": "No command cancellation: only local state changes. Navigate or select again to return; committed data is not undone.",
+            "de": "Kein Befehlsabbruch: nur lokaler Zustand. Zum Zurückkehren erneut navigieren/auswählen; bestätigte Daten bleiben."
+          }
+        },
+        {
+          "key": "open-catalogue",
+          "sourceSites": [
+            "development/frontend/src/InventoryPanel.jsx:241:1096"
+          ],
+          "meaning": {
+            "es": "Abrir el catálogo de equipos.",
+            "en": "Open the device catalogue.",
+            "de": "Gerätekatalog öffnen."
+          },
+          "result": {
+            "es": "Activa catalogOpen. Buscar/elegir se realiza dentro del panel; abrir no crea un equipo.",
+            "en": "Sets catalogOpen. Search/choose inside the panel; opening creates no device.",
+            "de": "Setzt catalogOpen. Im Bereich suchen/wählen; Öffnen erstellt kein Gerät."
+          },
+          "failure": {
+            "es": "La presentación no modifica el servidor. Si el control está bloqueado, resuelve el borrador o la intención que lo bloquea; no inventes una confirmación.",
+            "en": "Presentation does not change server data. If disabled, resolve the blocking draft or intention; never invent confirmation.",
+            "de": "Darstellung ändert keine Serverdaten. Bei Sperre blockierenden Entwurf/Auftrag klären; keine Bestätigung erfinden."
+          },
+          "cancellation": {
+            "es": "No requiere cancelar un comando: sólo cambia estado local. Para volver, navega o selecciona de nuevo; esto no deshace datos confirmados.",
+            "en": "No command cancellation: only local state changes. Navigate or select again to return; committed data is not undone.",
+            "de": "Kein Befehlsabbruch: nur lokaler Zustand. Zum Zurückkehren erneut navigieren/auswählen; bestätigte Daten bleiben."
+          }
+        },
+        {
+          "key": "open-private-templates",
+          "sourceSites": [
+            "development/frontend/src/InventoryPanel.jsx:241:1351"
+          ],
+          "meaning": {
+            "es": "Abrir las plantillas privadas.",
+            "en": "Open private templates.",
+            "de": "Private Vorlagen öffnen."
+          },
+          "result": {
+            "es": "Activa privateTemplatesOpen para la cuenta/contexto actual. Las operaciones y recibos se consultan dentro del diálogo.",
+            "en": "Sets privateTemplatesOpen for current account/context. Operations and receipts are queried inside the dialog.",
+            "de": "Setzt privateTemplatesOpen für aktuelles Konto/Kontext. Vorgänge und Belege werden im Dialog abgefragt."
+          },
+          "failure": {
+            "es": "La presentación no modifica el servidor. Si el control está bloqueado, resuelve el borrador o la intención que lo bloquea; no inventes una confirmación.",
+            "en": "Presentation does not change server data. If disabled, resolve the blocking draft or intention; never invent confirmation.",
+            "de": "Darstellung ändert keine Serverdaten. Bei Sperre blockierenden Entwurf/Auftrag klären; keine Bestätigung erfinden."
+          },
+          "cancellation": {
+            "es": "No requiere cancelar un comando: sólo cambia estado local. Para volver, navega o selecciona de nuevo; esto no deshace datos confirmados.",
+            "en": "No command cancellation: only local state changes. Navigate or select again to return; committed data is not undone.",
+            "de": "Kein Befehlsabbruch: nur lokaler Zustand. Zum Zurückkehren erneut navigieren/auswählen; bestätigte Daten bleiben."
+          }
+        },
+        {
+          "key": "open-shared-templates",
+          "sourceSites": [
+            "development/frontend/src/InventoryPanel.jsx:241:1676"
+          ],
+          "meaning": {
+            "es": "Abrir plantillas compartidas.",
+            "en": "Open shared templates.",
+            "de": "Geteilte Vorlagen öffnen."
+          },
+          "result": {
+            "es": "Activa sharedTemplatesOpen; no publica, importa ni consulta una intención por este clic.",
+            "en": "Sets sharedTemplatesOpen; this click does not publish, import or query an intention.",
+            "de": "Setzt sharedTemplatesOpen; dieser Klick veröffentlicht/importiert/prüft keinen Auftrag."
+          },
+          "failure": {
+            "es": "La presentación no modifica el servidor. Si el control está bloqueado, resuelve el borrador o la intención que lo bloquea; no inventes una confirmación.",
+            "en": "Presentation does not change server data. If disabled, resolve the blocking draft or intention; never invent confirmation.",
+            "de": "Darstellung ändert keine Serverdaten. Bei Sperre blockierenden Entwurf/Auftrag klären; keine Bestätigung erfinden."
+          },
+          "cancellation": {
+            "es": "No requiere cancelar un comando: sólo cambia estado local. Para volver, navega o selecciona de nuevo; esto no deshace datos confirmados.",
+            "en": "No command cancellation: only local state changes. Navigate or select again to return; committed data is not undone.",
+            "de": "Kein Befehlsabbruch: nur lokaler Zustand. Zum Zurückkehren erneut navigieren/auswählen; bestätigte Daten bleiben."
+          }
+        },
+        {
+          "key": "toggle-hierarchy",
+          "sourceSites": [
             "development/frontend/src/InventoryPanel.jsx:242:1072",
             "development/frontend/src/InventoryPanel.jsx:242:1222"
           ],
           "meaning": {
-            "es": "Desplegar o plegar el panel/detalle identificado. El mismo control se repite por objeto/grupo/puerto: lee siempre el nombre y UUID de la fila antes de usarlo.",
-            "en": "Expand or collapse the identified panel/detail. The control repeats for each object/group/port: always read its row's name/UUID before using it.",
-            "de": "Genannten Bereich/Details auf- oder zuklappen. Das Feld wiederholt sich je Objekt/Gruppe/Port: stets Name/UUID der Zeile vor Nutzung lesen."
+            "es": "Desplegar o plegar la jerarquía.",
+            "en": "Expand or collapse the hierarchy.",
+            "de": "Hierarchie auf-/zuklappen."
           },
           "result": {
-            "es": "Se muestra u oculta información, sin editar inventario ni ampliar permisos.",
-            "en": "Information appears/hides without editing inventory or expanding permissions.",
-            "de": "Information wird angezeigt/verborgen, ohne Inventar oder Rechte zu ändern."
+            "es": "El summary alterna details; onToggle sincroniza hierarchyOpen. No abre catálogo ni inicia edición.",
+            "en": "Summary toggles details; onToggle synchronizes hierarchyOpen. Does not open catalogue or start editing.",
+            "de": "Summary schaltet details; onToggle synchronisiert hierarchyOpen. Kein Katalog und keine Bearbeitung."
           },
           "failure": {
-            "es": "Si falla la lectura, conserva el contexto y usa Actualizar; un dato antiguo no confirma una escritura nueva.",
-            "en": "If reading fails, retain context and Refresh; old data does not confirm a new write.",
-            "de": "Bei Lesefehler Kontext behalten und aktualisieren; alte Daten bestätigen keine neue Änderung."
+            "es": "La presentación no modifica el servidor. Si el control está bloqueado, resuelve el borrador o la intención que lo bloquea; no inventes una confirmación.",
+            "en": "Presentation does not change server data. If disabled, resolve the blocking draft or intention; never invent confirmation.",
+            "de": "Darstellung ändert keine Serverdaten. Bei Sperre blockierenden Entwurf/Auftrag klären; keine Bestätigung erfinden."
           },
           "cancellation": {
-            "es": "Repite el gesto para cerrar o desmarcar; no hay escritura ni cancelación de servidor.",
-            "en": "Repeat the gesture to close/untick; no server write or cancellation occurs.",
-            "de": "Geste zum Schließen/Abwählen wiederholen; keine Serveränderung oder -stornierung."
+            "es": "No requiere cancelar un comando: sólo cambia estado local. Para volver, navega o selecciona de nuevo; esto no deshace datos confirmados.",
+            "en": "No command cancellation: only local state changes. Navigate or select again to return; committed data is not undone.",
+            "de": "Kein Befehlsabbruch: nur lokaler Zustand. Zum Zurückkehren erneut navigieren/auswählen; bestätigte Daten bleiben."
           }
         },
         {
@@ -6672,30 +7525,55 @@
           }
         },
         {
-          "key": "development/frontend/src/InventoryPanel.jsx:241:4288",
+          "key": "open-shared-template-recovery",
           "sourceSites": [
-            "development/frontend/src/InventoryPanel.jsx:241:4288",
+            "development/frontend/src/InventoryPanel.jsx:241:4288"
+          ],
+          "meaning": {
+            "es": "Abrir plantillas compartidas para recuperar su pendiente.",
+            "en": "Open shared templates to recover their pending operation.",
+            "de": "Geteilte Vorlagen zur Wiederaufnahme öffnen."
+          },
+          "result": {
+            "es": "Sólo abre el panel. El botón Consultar de ese diálogo, después de revalidar contexto, obtiene el recibo; no se atribuye ese GET a este acceso.",
+            "en": "Only opens the panel. Its Query control revalidates context and retrieves receipt; that GET is not performed by this opener.",
+            "de": "Öffnet nur den Bereich. Dessen Abfragen prüft Kontext und holt Beleg; dieser Öffner führt den GET nicht aus."
+          },
+          "failure": {
+            "es": "La presentación no modifica el servidor. Si el control está bloqueado, resuelve el borrador o la intención que lo bloquea; no inventes una confirmación.",
+            "en": "Presentation does not change server data. If disabled, resolve the blocking draft or intention; never invent confirmation.",
+            "de": "Darstellung ändert keine Serverdaten. Bei Sperre blockierenden Entwurf/Auftrag klären; keine Bestätigung erfinden."
+          },
+          "cancellation": {
+            "es": "No requiere cancelar un comando: sólo cambia estado local. Para volver, navega o selecciona de nuevo; esto no deshace datos confirmados.",
+            "en": "No command cancellation: only local state changes. Navigate or select again to return; committed data is not undone.",
+            "de": "Kein Befehlsabbruch: nur lokaler Zustand. Zum Zurückkehren erneut navigieren/auswählen; bestätigte Daten bleiben."
+          }
+        },
+        {
+          "key": "open-private-template-recovery",
+          "sourceSites": [
             "development/frontend/src/InventoryPanel.jsx:241:4625"
           ],
           "meaning": {
-            "es": "Consultar por GET el estado/recibo de la intención guardada, sin crear otra. El mismo control se repite por objeto/grupo/puerto: lee siempre el nombre y UUID de la fila antes de usarlo.",
-            "en": "Query the saved intent's state/receipt by GET without creating another. The control repeats for each object/group/port: always read its row's name/UUID before using it.",
-            "de": "Status/Beleg der gespeicherten Absicht per GET abfragen, ohne neue anzulegen. Das Feld wiederholt sich je Objekt/Gruppe/Port: stets Name/UUID der Zeile vor Nutzung lesen."
+            "es": "Abrir plantillas privadas para recuperar su pendiente.",
+            "en": "Open private templates to recover their pending operation.",
+            "de": "Private Vorlagen zur Wiederaufnahme öffnen."
           },
           "result": {
-            "es": "Confirmado muestra el recibo; no registrado/desconocido conserva la incertidumbre y la referencia.",
-            "en": "Committed displays the receipt; not recorded/unknown retains uncertainty and reference.",
-            "de": "Bestätigt zeigt den Beleg; nicht erfasst/unbekannt behält Unklarheit und Referenz."
+            "es": "Sólo abre el panel y conserva la referencia. Consulta, reintento o cancelación requieren la acción explícita dentro del diálogo.",
+            "en": "Only opens panel and retains reference. Query, retry or cancel requires an explicit action inside the dialog.",
+            "de": "Öffnet nur Bereich und erhält Referenz. Abfrage, Wiederholung oder Abbruch erfordert ausdrückliche Aktion im Dialog."
           },
           "failure": {
-            "es": "Un error de sesión/permiso exige renovar la misma identidad y consultar otra vez; no inferir rollback.",
-            "en": "Session/permission errors require renewing the same identity and querying again; do not infer rollback.",
-            "de": "Sitzungs-/Rechtefehler erfordert dieselbe Identität und neue Abfrage; kein Rollback ableiten."
+            "es": "La presentación no modifica el servidor. Si el control está bloqueado, resuelve el borrador o la intención que lo bloquea; no inventes una confirmación.",
+            "en": "Presentation does not change server data. If disabled, resolve the blocking draft or intention; never invent confirmation.",
+            "de": "Darstellung ändert keine Serverdaten. Bei Sperre blockierenden Entwurf/Auftrag klären; keine Bestätigung erfinden."
           },
           "cancellation": {
-            "es": "Consultar no cancela ni revierte. No borres la referencia para fabricar un estado final.",
-            "en": "Querying neither cancels nor rolls back. Do not delete the reference to fabricate finality.",
-            "de": "Abfragen storniert nichts und setzt nichts zurück. Referenz nicht zum Vortäuschen eines Endzustands löschen."
+            "es": "No requiere cancelar un comando: sólo cambia estado local. Para volver, navega o selecciona de nuevo; esto no deshace datos confirmados.",
+            "en": "No command cancellation: only local state changes. Navigate or select again to return; committed data is not undone.",
+            "de": "Kein Befehlsabbruch: nur lokaler Zustand. Zum Zurückkehren erneut navigieren/auswählen; bestätigte Daten bleiben."
           }
         },
         {
@@ -6972,9 +7850,9 @@
             "de": "Löschung gewählter UUID ihrer konkreten Ebene vorbereiten; keine Kaskade aller Kinder annehmen."
           },
           "result": {
-            "es": "Se muestra impacto de descendientes/puertos/cables antes de confirmar; abrir no elimina.",
-            "en": "Dependent-object/port/cable impact appears before confirmation; opening deletes nothing.",
-            "de": "Auswirkung auf Unterobjekte/Ports/Kabel erscheint vor Bestätigung; Öffnen löscht nichts."
+            "es": "Rack y device usan previsualización destructiva e impacto antes de confirmar. Site/building/room muestran nombre bloqueado y envían su delete al guardar, sin esa previsualización; el servidor puede rechazar dependencias. Abrir no elimina.",
+            "en": "Rack and device use destructive preview/impact before confirmation. Site/building/room show locked name and send delete at Save without that preview; server may reject dependencies. Opening deletes nothing.",
+            "de": "Rack und device verwenden destruktive Vorschau/Folgen vor Bestätigung. Site/building/room zeigen gesperrten Namen und senden delete beim Speichern ohne diese Vorschau; Server kann Abhängigkeiten ablehnen. Öffnen löscht nichts."
           },
           "failure": {
             "es": "Permisos/revisión/validación pueden rechazar. Si la respuesta es incierta, conserva la operación y consúltala antes de otra escritura.",

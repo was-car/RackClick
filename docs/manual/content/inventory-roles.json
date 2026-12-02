@@ -1291,8 +1291,8 @@
       "steps": {
         "es": [
           {
-            "action": "Abre el lote y añade cada par seleccionando equipo, grupo y puerto de origen y destino.",
-            "expect": "La lista identifica puertos concretos; números iguales de grupos distintos no se confunden."
+            "action": "Abre el lote y añade parejas. Por cada lado hay dos selectores: Grupo/tipo, cuya opción identifica el equipo, y Puerto.",
+            "expect": "Cambiar grupo vacía el puerto de ese lado y revoca el consentimiento de reservados. Los puertos se identifican por su grupo/UUID, no por el número aislado."
           },
           {
             "action": "Revisa pares, compatibilidad, ocupación y reservas; confirma todas las reservas requeridas y guarda una vez.",
@@ -1309,8 +1309,8 @@
         ],
         "en": [
           {
-            "action": "Open the batch and add each pair by selecting source/destination device, group and port.",
-            "expect": "The list identifies actual ports; matching numbers across different groups remain distinct."
+            "action": "Open the batch and add pairs. Each side has two selectors: Group/type, whose option identifies the device, and Port.",
+            "expect": "Changing group clears that side’s port and revokes reserved-port consent. Ports use group/UUID, never their number alone."
           },
           {
             "action": "Review pairs, compatibility, occupancy and reservations; acknowledge required reservations and save once.",
@@ -1327,8 +1327,8 @@
         ],
         "de": [
           {
-            "action": "Stapel öffnen und jedes Paar mit Quell-/Zielgerät, Gruppe und Port auswählen.",
-            "expect": "Die Liste benennt konkrete Ports; gleiche Nummern unterschiedlicher Gruppen bleiben verschieden."
+            "action": "Stapel öffnen und Paare hinzufügen. Jede Seite hat zwei Auswahlen: Gruppe/Typ, deren Option das Gerät identifiziert, und Port.",
+            "expect": "Gruppenwechsel leert Port dieser Seite und entfernt Reservierungszustimmung. Ports werden nach Gruppe/UUID statt nur Nummer identifiziert."
           },
           {
             "action": "Paare, Kompatibilität, Belegung und Reservierungen prüfen; erforderliche Reservierungen bestätigen und einmal speichern.",

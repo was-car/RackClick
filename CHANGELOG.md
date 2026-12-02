@@ -1,3 +1,9 @@
+## 02.12.2026 · Manual03: correcciones semánticas con revisión Astra Ultra
+
+Se separan efectos reales de botones que la referencia02 agrupaba incorrectamente, y el tutorial de parejas distingue sus dos selectores por lado.87fichas/255campos/441acciones/248estados;68fichas operativas,146códigos o estados y265citas. Exportación, cancelación, fallo/recibo y namespaces de wrappers/CLI quedan separados. ProcedenciaOnline20 por miembro:13idénticos+1plantilla con5sustituciones;17fuentes noincluidas sin inferir ausencia deDLL.
+
+21focos documentales rojo→verde, extractores/guardas y revisión independiente. Astra con razonamientoUltra se usó en agentes delegados por petición deWascar. ZIP03nuevo;ZIP01/02intactos. Sinproducto,DB,VM/D/55018,servicios oactivaciónMFA;55,07/100delcierre restante,sincrédito. totalCoverageClaimedfalse, sin100%absoluto niQApersonal. Véase docs/MANUAL-R3-REVISION-ASTRA-02-12-2026.md y evidence/s1-20261202/manual-total-r3-astra/.
+
 ## 02.12.2026 · Manual02: referencia detallada de controles y campos
 
 Se amplía el manual01 sin sustituir sus62recorridos/36imágenes. ReferenciaHTML localEN/DE/ES con87fichas,255descripcionesdecampos,406acciones y248estados;1082sitiosAST y campos/variantes dinámicos enlazados o clasificados,67diccionarios como apéndice literal yWindows con campos/acciones/CLI/errores por disponibilidad. Los números son documentación, no funciones nuevas ni pruebas de ejecución.

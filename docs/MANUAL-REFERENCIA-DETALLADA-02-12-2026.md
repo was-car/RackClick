@@ -1,3 +1,5 @@
+> Este informe corresponde al manual02, commit48a7b97 y su ZIP inmutable. La referencia vigente incorpora la [revisiónR3](MANUAL-R3-REVISION-ASTRA-02-12-2026.md); las cifras de este registro son históricas.
+
 # Manual de referencia detallada · 02.12.2026
 
 Petición de Wascar: ampliar el manual hasta cada detalle de la versión fijada, con documentación EN/DE/ES y revisión independiente. Se conserva el manual01, sus36imágenes y su evidencia. No se toca código del producto, D, otra VM, una instalación ni el laboratorio55018.

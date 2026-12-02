@@ -2262,9 +2262,9 @@
         ]
       },
       "result": {
-        "es": "Resultado propio de la acción; verificación actual exige exit0 y postboot_verified. No adopta el producto.",
-        "en": "Action-specific result; current verification needs exit0 and postboot_verified. Not product adoption.",
-        "de": "Aktionsspezifisches Ergebnis; aktuelle Prüfung braucht Exit0 und postboot_verified. Keine Produktabnahme."
+        "es": "Abre el navegador en la URL de esa instalación. Que aparezca una ventana no verifica servicio, sesión ni copia.",
+        "en": "Opens this installation URL in the browser. A window opening does not verify service, session or backup.",
+        "de": "Öffnet Installations-URL im Browser. Ein Fenster bestätigt weder Dienst noch Sitzung oder Backup."
       },
       "failure": {
         "es": "Conservar resultado y archivos. No repetir automáticamente, borrar parciales o ampliar permisos.",
@@ -2314,9 +2314,9 @@
         ]
       },
       "result": {
-        "es": "Resultado propio de la acción; verificación actual exige exit0 y postboot_verified. No adopta el producto.",
-        "en": "Action-specific result; current verification needs exit0 and postboot_verified. Not product adoption.",
-        "de": "Aktionsspezifisches Ergebnis; aktuelle Prüfung braucht Exit0 und postboot_verified. Keine Produktabnahme."
+        "es": "Abre localmente el archivo privado validado. No genera ni cambia credenciales y no acredita salud del servicio.",
+        "en": "Locally opens the validated private file. Does not generate/change credentials or verify service health.",
+        "de": "Öffnet geprüfte private Datei lokal. Erzeugt/ändert keine Zugangsdaten und prüft keinen Dienstzustand."
       },
       "failure": {
         "es": "Conservar resultado y archivos. No repetir automáticamente, borrar parciales o ampliar permisos.",
@@ -2366,9 +2366,9 @@
         ]
       },
       "result": {
-        "es": "Resultado propio de la acción; verificación actual exige exit0 y postboot_verified. No adopta el producto.",
-        "en": "Action-specific result; current verification needs exit0 and postboot_verified. Not product adoption.",
-        "de": "Aktionsspezifisches Ergebnis; aktuelle Prüfung braucht Exit0 und postboot_verified. Keine Produktabnahme."
+        "es": "La verificación del mismo intento exige exit0 y postboot_verified, con contrato y arranque correspondientes. No es adopción.",
+        "en": "Verification of the same attempt requires exit0 and postboot_verified with matching contract and boot. Not adoption.",
+        "de": "Prüfung desselben Versuchs erfordert Exit0 und postboot_verified mit passendem Vertrag und Boot. Keine Abnahme."
       },
       "failure": {
         "es": "Conservar resultado y archivos. No repetir automáticamente, borrar parciales o ampliar permisos.",
@@ -2418,9 +2418,9 @@
         ]
       },
       "result": {
-        "es": "Resultado propio de la acción; verificación actual exige exit0 y postboot_verified. No adopta el producto.",
-        "en": "Action-specific result; current verification needs exit0 and postboot_verified. Not product adoption.",
-        "de": "Aktionsspezifisches Ergebnis; aktuelle Prüfung braucht Exit0 und postboot_verified. Keine Produktabnahme."
+        "es": "Sólo lanza el exportador hijo. Puede devolver export_failed u otro fallo concreto, o export_cancelled (salida0, success=false, sin copia ni recibo administrativo). Una copia export_complete exige contrastar archivos, huella y recibo guardado; no es verificación tras reinicio. Un aviso tardío contradictorio conserva la incertidumbre.",
+        "en": "Only starts the child exporter. It may return export_failed or a specific failure, or export_cancelled (exit0, success=false, no copy and no administrative receipt). An export_complete copy requires files, digest and saved receipt verification; not a post-reboot check. A contradictory late warning leaves uncertainty.",
+        "de": "Startet nur Export-Kindprozess. Möglich sind export_failed/konkreter Fehler oder export_cancelled (Exit0, success=false, keine Kopie/kein Verwaltungsbeleg). Bei export_complete Dateien, Prüfsumme und gespeicherten Beleg prüfen; keine Neustartprüfung. Widersprüchliche späte Warnung lässt Ungewissheit bestehen."
       },
       "failure": {
         "es": "Conservar resultado y archivos. No repetir automáticamente, borrar parciales o ampliar permisos.",
@@ -2470,9 +2470,9 @@
         ]
       },
       "result": {
-        "es": "export_complete o export_cancelled. Backup original se conserva; no prueba recuperación completa ni custodia MFA.",
-        "en": "export_complete or export_cancelled. Original preserved; not proof of full recovery or MFA custody.",
-        "de": "export_complete oder export_cancelled. Original bleibt erhalten; kein Beleg vollständiger Wiederherstellung oder MFA-Verwahrung."
+        "es": "export_cancelled sale0 con success=false: no es una copia. export_complete se fija antes de escribir el recibo administrativo; según la fuente, un fallo tardío puede dejar salida0 y un aviso contradictorio. Un exit0 aislado no basta: comprobar copia, SHA256 y recibo guardado. Inferencia estática, no fallo reproducido. Original conservado; no prueba recuperación completa ni custodia MFA.",
+        "en": "export_cancelled exits0 with success=false: not a backup. export_complete is set before writing the administrative receipt; source indicates a late failure could leave exit0 with a contradictory warning. Exit0 alone is insufficient: verify copy, SHA256 and saved receipt. Static inference, not a reproduced failure. Original retained; no proof of full recovery or MFA custody.",
+        "de": "export_cancelled beendet mit0 und success=false: kein Backup. export_complete wird vor administrativem Beleg gesetzt; laut Quelle kann später Fehler Exit0 mit widersprüchlicher Warnung hinterlassen. Exit0 allein genügt nicht: Kopie, SHA256 und gespeicherten Beleg prüfen. Statische Ableitung, kein reproduzierter Fehler. Original bleibt; kein Beleg vollständiger Wiederherstellung/MFA-Verwahrung."
       },
       "failure": {
         "es": "Conservar resultado y archivos. No repetir automáticamente, borrar parciales o ampliar permisos.",

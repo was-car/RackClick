@@ -361,11 +361,22 @@ def assemble(root,read,line,field,action,state,fields,actions,states,interfaces,
          t('Abre exportador del código protegido de esa instalación; no es JSON de inventario del navegador.',
            'Opens that installation protected-code exporter; distinct from browser inventory JSON.',
            'Öffnet Export aus geschütztem Code dieser Installation; getrennt vom Browser-Inventar-JSON.'))]
+    panel_results={
+        'Open':t('Abre el navegador en la URL de esa instalación. Que aparezca una ventana no verifica servicio, sesión ni copia.',
+                 'Opens this installation URL in the browser. A window opening does not verify service, session or backup.',
+                 'Öffnet Installations-URL im Browser. Ein Fenster bestätigt weder Dienst noch Sitzung oder Backup.'),
+        'Access':t('Abre localmente el archivo privado validado. No genera ni cambia credenciales y no acredita salud del servicio.',
+                   'Locally opens the validated private file. Does not generate/change credentials or verify service health.',
+                   'Öffnet geprüfte private Datei lokal. Erzeugt/ändert keine Zugangsdaten und prüft keinen Dienstzustand.'),
+        'Verify':t('La verificación del mismo intento exige exit0 y postboot_verified, con contrato y arranque correspondientes. No es adopción.',
+                   'Verification of the same attempt requires exit0 and postboot_verified with matching contract and boot. Not adoption.',
+                   'Prüfung desselben Versuchs erfordert Exit0 und postboot_verified mit passendem Vertrag und Boot. Keine Abnahme.'),
+        'Export':t('Sólo lanza el exportador hijo. Puede devolver export_failed u otro fallo concreto, o export_cancelled (salida0, success=false, sin copia ni recibo administrativo). Una copia export_complete exige contrastar archivos, huella y recibo guardado; no es verificación tras reinicio. Un aviso tardío contradictorio conserva la incertidumbre.',
+                   'Only starts the child exporter. It may return export_failed or a specific failure, or export_cancelled (exit0, success=false, no copy and no administrative receipt). An export_complete copy requires files, digest and saved receipt verification; not a post-reboot check. A contradictory late warning leaves uncertainty.',
+                   'Startet nur Export-Kindprozess. Möglich sind export_failed/konkreter Fehler oder export_cancelled (Exit0, success=false, keine Kopie/kein Verwaltungsbeleg). Bei export_complete Dateien, Prüfsumme und gespeicherten Beleg prüfen; keine Neustartprüfung. Widersprüchliche späte Warnung lässt Ungewissheit bestehen.')}
     for key,literal,label,what in panel:
         action('installed.'+key.lower(),PANEL,"$panel"+key+".Text='"+literal+"'",label,what,
-            t('Resultado propio de la acción; verificación actual exige exit0 y postboot_verified. No adopta el producto.',
-              'Action-specific result; current verification needs exit0 and postboot_verified. Not product adoption.',
-              'Aktionsspezifisches Ergebnis; aktuelle Prüfung braucht Exit0 und postboot_verified. Keine Produktabnahme.'),
+            panel_results[key],
             t('Seleccionar recibo válido y contrastar URL, servicio e identidad antes de pulsar.',
               'Select a valid receipt and check URL, service and identity before clicking.',
               'Gültigen Beleg wählen und vor Klick URL, Dienst und Identität prüfen.'))
@@ -375,9 +386,9 @@ def assemble(root,read,line,field,action,state,fields,actions,states,interfaces,
         t('Elegir NTFS local permitido; crea destino nuevo bajo RackClick-Backups con manifest.json y data.dump, más SHA256 externo del manifiesto.',
           'Choose allowed local NTFS; creates new RackClick-Backups destination with manifest.json and data.dump plus external manifest SHA256.',
           'Erlaubtes lokales NTFS wählen; erstellt neues RackClick-Backups-Ziel mit manifest.json und data.dump sowie externem Manifest-SHA256.'),
-        t('export_complete o export_cancelled. Backup original se conserva; no prueba recuperación completa ni custodia MFA.',
-          'export_complete or export_cancelled. Original preserved; not proof of full recovery or MFA custody.',
-          'export_complete oder export_cancelled. Original bleibt erhalten; kein Beleg vollständiger Wiederherstellung oder MFA-Verwahrung.'))
+        t('export_cancelled sale0 con success=false: no es una copia. export_complete se fija antes de escribir el recibo administrativo; según la fuente, un fallo tardío puede dejar salida0 y un aviso contradictorio. Un exit0 aislado no basta: comprobar copia, SHA256 y recibo guardado. Inferencia estática, no fallo reproducido. Original conservado; no prueba recuperación completa ni custodia MFA.',
+          'export_cancelled exits0 with success=false: not a backup. export_complete is set before writing the administrative receipt; source indicates a late failure could leave exit0 with a contradictory warning. Exit0 alone is insufficient: verify copy, SHA256 and saved receipt. Static inference, not a reproduced failure. Original retained; no proof of full recovery or MFA custody.',
+          'export_cancelled beendet mit0 und success=false: kein Backup. export_complete wird vor administrativem Beleg gesetzt; laut Quelle kann später Fehler Exit0 mit widersprüchlicher Warnung hinterlassen. Exit0 allein genügt nicht: Kopie, SHA256 und gespeicherten Beleg prüfen. Statische Ableitung, kein reproduzierter Fehler. Original bleibt; kein Beleg vollständiger Wiederherstellung/MFA-Verwahrung.'))
     # Exact current CLI modes; expanded contracts in interfaces, never filled input examples.
     append_cli(read,line,action,interfaces)
     append_operators(action)

@@ -1,5 +1,7 @@
 # Cobertura documental total de la versión fijada · 02.12.2026
 
+> Continuidad R3: la publicación y descarga de la edición02 ya se comprobaron en el commit `48a7b97eff4ec817f930d4498312899e739bdd63`. La secuencia de abajo conserva el estado previo a aquel push. La [edición03 y su revisión Astra Ultra](MANUAL-R3-REVISION-ASTRA-02-12-2026.md) rectifican semánticas y amplían resultados operativos; su publicación se acredita por separado. El universo identificado no se convierte en una afirmación de cobertura absoluta ni en QA personal.
+
 Wascar pide explicar cada detalle, no sólo los62recorridos del manual01. La autorización es completar esa cobertura; no se cambia código del producto, D/VM, APIs, cuentas instaladas o resultados personales. Se preserva el ZIP01 y su evidencia. Nuevo manual/documentación02 sólo se publica tras revisión, sin nueva puntuación del ledger (55,07/100).
 
 ## Qué significa «total» y cómo se comprobará

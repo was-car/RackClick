@@ -3,7 +3,7 @@ from pathlib import Path,PurePosixPath
 import argparse,hashlib,json,re,zipfile,html
 ROOT=Path(__file__).resolve().parents[2];DOC=ROOT/'docs/manual'
 digest=lambda b:hashlib.sha256(b).hexdigest()
-def files():
+def files(edition):
  coverage=json.loads((DOC/'COVERAGE.json').read_text('utf-8'));members={}
  for name in ['index.html','COVERAGE.json','README.md']:
   p=DOC/name;members['docs/manual/'+name]=p.read_bytes()
@@ -15,6 +15,7 @@ def files():
  reference=DOC/'reference'
  if reference.is_dir():
   expected=['index.html','README.md','COVERAGE-TOTAL.json','analysis-tool.json','surface.json','admin-contracts.json','inventory-contracts.json','shared-contracts.json','windows-surface.json','source/rc9.generated.reference.txt']
+  if int(edition)>=3:expected+=['windows-operation-results.json','native20-comparison.json']
   for name in expected:
    p=reference/name;assert p.is_file() and not p.is_symlink(),'reference_missing_or_link'
    assert p.resolve().is_relative_to(ROOT),'reference_outside_root'
@@ -25,7 +26,7 @@ def files():
  return members
 def build(edition,output):
  assert re.fullmatch(r'\d{2}',edition),'edition_invalid';assert not output.exists(),'output_exists'
- members=files();manifest=dict(edition=edition,type='RackClickHtmlManual',applicationInstaller=False,files=[dict(path=p,sha256=digest(data),bytes=len(data)) for p,data in sorted(members.items())])
+ members=files(edition);manifest=dict(edition=edition,type='RackClickHtmlManual',applicationInstaller=False,files=[dict(path=p,sha256=digest(data),bytes=len(data)) for p,data in sorted(members.items())])
  members['MANIFEST.json']=(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n').encode()
  output.parent.mkdir(parents=True,exist_ok=True)
  with zipfile.ZipFile(output,'x',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:

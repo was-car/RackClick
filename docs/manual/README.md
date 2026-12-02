@@ -1,3 +1,5 @@
+> Edición03: rectificación semántica contrastada con Astra Ultra,68fichas de resultados operativos/146códigos o estados y comparación de miembros del ZIPOnline20. Se conservan ZIP01 y ZIP02. Los mapas no son capturas instaladas y no se declara100%absoluto del sistema. [Detalle y límites](../MANUAL-R3-REVISION-ASTRA-02-12-2026.md).
+
 # Manual HTML de RackClick · EN / DE / ES
 
 Este manual amplía los primeros pasos con62capítulos,215pasos por idioma y recorridos de instalación, operación, administrador, técnico, usuario de cliente y MFA. Los perfiles organizan la lectura: los permisos reales dependen de capacidades y ámbitos, no del título del perfil.
@@ -6,7 +8,7 @@ La edición02 añade la [referencia detallada](reference/index.html): fichas de 
 
 ## Abrirlo
 
-1. Descarga el [ZIP del manual02](https://github.com/was-car/RackClick/raw/refs/heads/main/docs/manual/RackClick-Manual-EN-DE-ES-02.zip) y extráelo completo en una carpeta nueva.
+1. Descarga el [ZIP del manual02](https://github.com/was-car/RackClick/raw/refs/heads/main/docs/manual/RackClick-Manual-EN-DE-ES-03.zip) y extráelo completo en una carpeta nueva.
 2. Abre `RackClick-Manual/ABRIR-MANUAL.html` con Edge, Chrome o Firefox y elige Español, English o Deutsch.
 3. Usa el filtro de perfil y el buscador. Pulsa un capítulo para desplegar sus pasos y una imagen para ampliarla. Escape cierra la ampliación. El botón de impresión permite imprimir la vista elegida o guardarla como PDF desde el navegador.
 

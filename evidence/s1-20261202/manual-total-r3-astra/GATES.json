@@ -1,0 +1,76 @@
+{
+  "result": "PASS",
+  "checks": [
+    {
+      "command": "tools/docs/extract_manual_surface.cjs --root <repository> --parser <external TypeScript6.0.3> --check",
+      "exitCode": 0,
+      "outputSha256": "7e038b7ca6a7cd1fedd30536e259371c447edee993c2933458d00f789f4c927c"
+    },
+    {
+      "command": "-X utf8 -B tools/docs/extract_windows_manual.py --check",
+      "exitCode": 0,
+      "outputSha256": "e9eba855d059119c758c5f7cf8eb4180d730c75ea29983ddf759457e79791d97"
+    },
+    {
+      "command": "-X utf8 -B tools/docs/extract_windows_manual.py --selftest",
+      "exitCode": 0,
+      "outputSha256": "c2fb9c0b60fe9de8b8c233a3970eb64322abc7a812021665271e99cea2a286d2"
+    },
+    {
+      "command": "-X utf8 -B tools/docs/compare_native20_reference.py --archive <pinned public Online20 ZIP cache> --check",
+      "exitCode": 0,
+      "outputSha256": "207836d9c032b3177d0a36a4df7d1856dea550da8038cc3396459d32a2ee9314"
+    },
+    {
+      "command": "-X utf8 -B tools/docs/build_total_reference.py --check --require-bound",
+      "exitCode": 0,
+      "outputSha256": "9de53dfc6b67db10929c0cf7ea20479d2a10436970291e2d8df6239f78ca09e9"
+    },
+    {
+      "command": "-X utf8 -B tools/docs/build_role_manual.py --check",
+      "exitCode": 0,
+      "outputSha256": "a2b1edaf3266f8c855cffe49fa0626331d00583fa1935474856150fcc0826856"
+    },
+    {
+      "command": "-X utf8 -B tools/docs/test_reference_semantics_r3.py",
+      "exitCode": 0,
+      "outputSha256": "5327378f237c0226920759fe597caeb6f93f5cbac167a71e91476d83e211df7a"
+    },
+    {
+      "command": "-X utf8 -B tools/docs/test_windows_results_r3.py",
+      "exitCode": 0,
+      "outputSha256": "223d3ee053e4f29028f4bb3b431054ec0cb9d31ad3c7d7bc459d708ffe871e75"
+    },
+    {
+      "command": "-X utf8 -B tools/docs/test_total_reference.py",
+      "exitCode": 0,
+      "outputSha256": "907ed19e69e0ef32043131427d13c2ab7008032806f3774d313bbd5d1626d790"
+    },
+    {
+      "command": "-X utf8 -B tools/docs/package_role_manual.py verify --output docs/manual/RackClick-Manual-EN-DE-ES-03.zip",
+      "exitCode": 0,
+      "outputSha256": "cf92af2f839c661e1a5c8c4f9463e5a3f20f0e145baadc1b1ffcd5dcfbbfaccc"
+    },
+    {
+      "command": "-X utf8 -B tools/progress_report.py --check",
+      "exitCode": 0,
+      "outputSha256": "11053c23b49c6621f860584a0fcd3a4e134cf82f4e172e0aefb1d50600802526"
+    }
+  ],
+  "productSourcesUnchanged": 543,
+  "oldManualZipsPreserved": [
+    "01",
+    "02"
+  ],
+  "historicalSealsPreserved": 5,
+  "ledgerPreserved": true,
+  "metricClosureRemaining": 55.06818181818182,
+  "applicationExecuted": false,
+  "vmAccessed": false,
+  "totalCoverageClaimed": false,
+  "zip03": {
+    "sha256": "279f8c123ca63fee8fea9d71ea4cd832534afe763ea8e3ba231a97d18b5d7592",
+    "bytes": 8528640,
+    "entries": 54
+  }
+}

@@ -28,6 +28,28 @@ def require_bound(coverage):
         raise ValueError('documentation_binding_incomplete')
 def build():
     surface=load('surface.json');contracts=all_contracts();windows=load('windows-surface.json')
+    chapters={c['id'] for f in (ROOT/'docs/manual/content').glob('*.json')for c in json.loads(f.read_text('utf-8-sig')).get('chapters',[])}
+    supplemental=[]
+    if (DOC/'windows-operation-results.json').is_file():
+        op=load('windows-operation-results.json')
+        for pin in op['sourcePins']:
+            if sha(source_bytes(pin['path']))!=pin['sha256']:raise ValueError('operator_source_changed:'+pin['path'])
+        action_ids={e['id']for e in windows['actions']};state_ids={e['id']for e in windows['states']}
+        if len({e['id']for e in op['results']})!=len(op['results']):raise ValueError('operator_result_duplicate_id')
+        op_sources={pin['path']for pin in op['sourcePins']}
+        for e in op['results']:
+            if set(e.get('actionIds',[]))-action_ids or set(e.get('stateIds',[]))-state_ids:raise ValueError('operator_result_link_unknown:'+e['id'])
+            for key in ['label','channel','meaning','resolution','safeRetry','evidenceRequired','doesNotProve']:
+                if not all(e.get(key,{}).get(l)for l in LANGS):raise ValueError('operator_translation_missing:'+e['id']+':'+key)
+            if set(e.get('chapters',[]))-chapters:raise ValueError('operator_chapter_unknown:'+e['id'])
+            for ref in e.get('references',[])+[dict(source=e['source'],line=e['line'])]:
+                if ref['source']not in op_sources or not isinstance(ref['line'],int)or not 1<=ref['line']<=len(source_bytes(ref['source']).splitlines()):raise ValueError('operator_reference_invalid:'+e['id'])
+        windows['operatorResults']=op['results'];supplemental=op['sourcePins']
+    if (DOC/'native20-comparison.json').is_file():
+        comparison=load('native20-comparison.json')
+        for row in comparison['comparisons']:
+            if sha(source_bytes(row['path']))!=row['currentSha256']:raise ValueError('native_comparison_source_changed:'+row['path'])
+        windows['nativeComparison']=[dict(id='online20-members',label=dict(es='Qué fuentes coinciden con el paquete Online20 fijado',en='Which sources match the pinned Online20 package',de='Welche Quellen zum festgelegten Online20-Paket passen'),meaning=dict(es='13 miembros son idénticos; el lanzador coincide tras5sustituciones cerradas de empaquetado.17 fuentes no están incluidas como código fuente. No se deduce ausencia de DLL o de función.',en='13members are identical; launcher matches after5closed packaging substitutions.17sources are not shipped as source code. This does not imply missing DLLs or functionality.',de='13Mitglieder sind identisch; Starter passt nach5festgelegten Paket-Ersetzungen.17Quellen werden nicht als Quellcode geliefert. Fehlende DLLs/Funktionen werden nicht abgeleitet.'),result=comparison['limits'],comparison=comparison)]
     nodes={n['id']:n for n in surface['nodes']}
     fs=surface['fieldSchemas']
     # Expanded factory descriptors retain a definition/call-site id as well as an
@@ -75,6 +97,9 @@ def build():
     coverage=dict(schemaVersion=1,date='2026-12-02',scope='source51 / documented Windows protocols; not runtime test coverage',languages=list(LANGS),sourceFileCount=len(pins),sourcePins=pins,sourceNodeCount=len(nodes),boundNodeCount=len(refs),classifiedNodeCount=len([n for n in nodes if n in by_class and n not in refs]),unbound=unbound,pendingClassifications=pending,contractCount=len(contracts),entryCounts={k:sum(len(c.get(k,[]))for c in contracts)for k in ('fields','actions','states')},bindings=refs,independentReviewAccepted=False,totalCoverageClaimed=False,coverageNote='Counts alone do not establish completeness. Source-derived message/descriptor and semantic review gates are explicit; unresolved items remain open.')
     coverage['dynamicDomains']={k:dict(total=len(v),bound=len(extra_bound[k]),classified=len({e['sourceSite']for e in classifications if e.get('domain')==k and e['sourceSite']not in extra_bound[k]}),unbound=sorted(v-set(extra_bound[k])-{e['sourceSite']for e in classifications if e.get('domain')==k}))for k,v in extra_domains.items()}
     coverage['messageCatalogue']=surface['userText']['counts']
+    coverage['operatorResultCount']=len(windows.get('operatorResults',[]))
+    coverage['operatorResultSourceCount']=len(supplemental)
+    coverage['nativeComparisonAvailable']='nativeComparison'in windows
     payload=dict(productBaseline=surface['productBaseline'],contracts=contracts,windows=windows,nodes=list(nodes.values()),coverage=coverage,classifications=classifications,fieldSchemas=surface.get('fieldSchemas'),userText=surface.get('userText'),feedbackRouters=surface.get('feedbackRouters'))
     raw=json.dumps(payload,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
     css=Path(__file__).with_name('total_reference.css').read_text('utf-8')
