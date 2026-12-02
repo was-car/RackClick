@@ -1,3 +1,7 @@
+## 02.12.2026 · Corrección de conservación de bytes en GitHub
+
+Después de publicar5fbe389, el contraste independiente índice/raw detectó normalizaciónCRLF en cuatro archivos raíz sujetos a hashes. Se conserva-text para BASELINE-SOURCES.json, PUBLICATION-TRANSFORMS.json y guíasI04/I05; se regeneraPUBLIC-SELECTION sin reescribir el commit previo.4negativos fallan antes y pasan después, checkoutLF conserva bytes exactos. Fuentes543,build1428,50clientes,18capturas yreleaseWindows intactos;55,07/100sin crédito nuevo. Evidencia separada: `evidence/s1-20261202/github-current-quickstart-eol/`.
+
 ## 02.12.2026 · GitHub: fuentes51, Demo50 y primeros pasos ilustrados
 
 Actualización seleccionada desde clon separado para que una persona nueva entienda RackClick y pruebe las fuentes actuales. README y guía de primeros pasos EN/DE/ES,18 capturas reales con flechas y números, catálogo actual y50 clientes sintéticos sin seguridad. Nueva entrada `tools/start_demo50.py`: build privado con locks, base/roles/credenciales nuevos, carga nativa Demo50 una sola vez, HTTP sólo loopback y MFA explícitamente desactivado; cada ejecución crea otra demo. El lanzador histórico conserva sus perfiles15/45/48.
