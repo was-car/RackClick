@@ -1,0 +1,2997 @@
+{
+  "chapters": [
+    {
+      "id": "adm-access",
+      "roles": [
+        "admin",
+        "tech",
+        "client"
+      ],
+      "edition": "both",
+      "title": {
+        "es": "Quién puede administrar y qué significa «cliente»",
+        "en": "Who can administer and what “client” means",
+        "de": "Wer verwalten darf und was „Kunde“ bedeutet"
+      },
+      "summary": {
+        "es": "Los perfiles de este manual organizan tareas; los permisos reales proceden de capacidades y ámbitos concedidos por el servidor. No existe aquí un portal independiente de clientes ni un rol automático por su nombre.",
+        "en": "Manual profiles organize tasks; actual access comes from server-authorized capabilities and scopes. There is no separate customer portal or automatic name-based role here.",
+        "de": "Die Profile dieses Handbuchs ordnen Aufgaben; tatsächlicher Zugriff folgt serverseitig gewährten Fähigkeiten und Geltungsbereichen. Ein eigenes Kundenportal oder eine automatische namensbasierte Rolle wird hier nicht angeboten."
+      },
+      "where": {
+        "es": "Barra lateral → Usuarios; Secciones de administración; Clientes",
+        "en": "Sidebar → Users; Administration sections; Clients",
+        "de": "Seitenleiste → Benutzer; Administrationsbereiche; Kunden"
+      },
+      "prerequisites": {
+        "es": [
+          "Cuenta activa y sesión válida de RackClick. No usar la cuenta Windows para entrar a la aplicación."
+        ],
+        "en": [
+          "An active RackClick account and valid session. Do not use the Windows account as application credentials."
+        ],
+        "de": [
+          "Aktives RackClick-Konto und gültige Sitzung. Das Windows-Konto ist nicht die Anwendungsanmeldung."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "Inicia sesión con la cuenta asignada y abre Todos los clientes.",
+            "expect": "Aparecen solo clientes permitidos; una cuenta nueva sin concesiones puede no ver ninguno."
+          },
+          {
+            "action": "Si tu función es administrar seguridad, abre Usuarios. Si falta autoridad, pide a un administrador que revise tus Permisos efectivos.",
+            "expect": "La administración requiere security.manage global; administrar inventario de un cliente no concede ese permiso."
+          },
+          {
+            "action": "En Secciones de administración elige el panel de la tarea y comprueba Usuario seleccionado antes de actuar.",
+            "expect": "Navegar no guarda cambios ni asigna permisos; los paneles mantienen su destinatario y bloquean cambios de selección con trabajo pendiente."
+          }
+        ],
+        "en": [
+          {
+            "action": "Sign in with the assigned account and open All clients.",
+            "expect": "Only authorized clients appear; a new account without grants may see none."
+          },
+          {
+            "action": "For security administration, open Users. If authority is missing, ask an administrator to inspect your Effective permissions.",
+            "expect": "Administration requires global security.manage; managing a client inventory does not grant it."
+          },
+          {
+            "action": "Choose the task panel in Administration sections and check Selected user before acting.",
+            "expect": "Navigation does not save or grant access; panels retain their target and prevent selection changes during pending work."
+          }
+        ],
+        "de": [
+          {
+            "action": "Mit dem zugewiesenen Konto anmelden und Alle Kunden öffnen.",
+            "expect": "Nur erlaubte Kunden erscheinen; ein neues Konto ohne Zuweisungen sieht möglicherweise keine."
+          },
+          {
+            "action": "Für Sicherheitsverwaltung Benutzer öffnen. Bei fehlender Berechtigung die Effektiven Berechtigungen prüfen lassen.",
+            "expect": "Verwaltung benötigt globales security.manage; Kundeninventar zu verwalten gewährt dieses Recht nicht."
+          },
+          {
+            "action": "Im Administrationsbereich den Aufgabenbereich wählen und Gewählter Benutzer prüfen.",
+            "expect": "Navigation speichert nichts und vergibt keinen Zugriff; bei offenen Arbeiten bleibt das Ziel gesperrt."
+          }
+        ]
+      },
+      "results": {
+        "es": [
+          "Se distingue operador Windows, administrador de seguridad, técnico y lector del inventario sin inventar jerarquía AD."
+        ],
+        "en": [
+          "Windows operator, security administrator, technician and inventory reader are distinguished without inventing an AD hierarchy."
+        ],
+        "de": [
+          "Windows-Operator, Sicherheitsadministrator, Techniker und Inventarleser werden ohne erfundene AD-Hierarchie unterschieden."
+        ]
+      },
+      "limits": {
+        "es": [
+          "Las cuentas etiquetadas como «cliente» usan la misma aplicación con sus capacidades/ámbitos; no implican acceso administrativo.",
+          "La navegación organizada descrita corresponde a fuentes51. Online20/esquema48 conserva paneles anteriores; no obtiene estas mejoras descargando el mismo ZIP histórico."
+        ],
+        "en": [
+          "Accounts called “client” use the same application with their own capabilities/scopes; the label does not grant administration.",
+          "The organized navigation described is source51. Online20/schema48 retains earlier panels; downloading that historical ZIP does not add these improvements."
+        ],
+        "de": [
+          "Als „Kunde“ bezeichnete Konten nutzen dieselbe Anwendung mit eigenen Rechten/Bereichen; die Bezeichnung gewährt keine Verwaltung.",
+          "Die beschriebene Navigation gehört zu Quellen51. Online20/Schema48 behält frühere Bereiche; derselbe historische ZIP erhält dadurch keine neuen Funktionen."
+        ]
+      },
+      "images": [],
+      "sources": [
+        {
+          "path": "development/frontend/src/AdminSectionNavigation.jsx",
+          "note": "adminNavigationSections; shared selection and navigation guards."
+        },
+        {
+          "path": "development/server/src/RackClick.Server/AdminUsers.cs",
+          "note": "RequireSecurity checks current session and global security.manage."
+        },
+        {
+          "path": "docs/CONCILIACION-A02-DELEGACION-V5.md",
+          "note": "Explicit relationships; delegated QA execution, not AD inheritance or acceptance."
+        }
+      ],
+      "related": [
+        "adm-effective",
+        "adm-grants",
+        "mfa-policy"
+      ]
+    },
+    {
+      "id": "adm-users-create",
+      "roles": [
+        "admin"
+      ],
+      "edition": "both",
+      "title": {
+        "es": "Crear una cuenta y preparar su acceso",
+        "en": "Create an account and prepare access",
+        "de": "Konto anlegen und Zugriff vorbereiten"
+      },
+      "summary": {
+        "es": "El alta crea identidad y contraseña, no acceso automático a los clientes. Después se asignan grupos y concesiones explícitas.",
+        "en": "Creation establishes identity and password, not automatic client access. Explicit memberships and grants follow.",
+        "de": "Die Anlage erstellt Identität und Passwort, aber keinen automatischen Kundenzugriff. Mitgliedschaften und Berechtigungen folgen ausdrücklich."
+      },
+      "where": {
+        "es": "Usuarios → Crear cuenta",
+        "en": "Users → Create account",
+        "de": "Benutzer → Konto anlegen"
+      },
+      "prerequisites": {
+        "es": [
+          "Sesión con security.manage global; nombre nuevo de 1–100 caracteres Unicode válidos y contraseña privada de 16–1024 unidades UTF-16."
+        ],
+        "en": [
+          "A session with global security.manage; a new name of 1–100 valid Unicode characters and private password of 16–1024 UTF-16 units."
+        ],
+        "de": [
+          "Sitzung mit globalem security.manage; neuer Name mit 1–100 gültigen Unicode-Zeichen und privates Passwort mit 16–1024 UTF-16-Einheiten."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "Abre Crear cuenta y escribe Nombre de usuario y Contraseña (16–1024 caracteres). No pegues contraseñas en informes.",
+            "expect": "El formulario identifica un alta nueva, separada del usuario seleccionado para otras acciones."
+          },
+          {
+            "action": "Pulsa Crear usuario una vez y espera Alta confirmada por el servidor.",
+            "expect": "Solo la confirmación acredita el alta. Un nombre existente o revisión antigua produce rechazo, no otro usuario."
+          },
+          {
+            "action": "Comprueba la cuenta en Lista de cuentas y abre su preparación de acceso o Membresías de usuarios.",
+            "expect": "La cuenta no recibe clientes al crearse. Su UUID y la confirmación sirven para elegir el destinatario correcto."
+          },
+          {
+            "action": "Asigna una pertenencia apropiada y consulta Permisos efectivos antes de entregar el acceso.",
+            "expect": "Los permisos vienen de los grupos y ámbitos; el nombre de usuario o grupo no basta."
+          }
+        ],
+        "en": [
+          {
+            "action": "Open Create account and enter Username and Password (16–1024 characters). Keep the password out of reports.",
+            "expect": "This is a new-account form, separate from the selected target of other actions."
+          },
+          {
+            "action": "Click Create user once and wait for User creation confirmed by the server.",
+            "expect": "Only confirmation establishes creation. An existing name or stale revision is rejected, not duplicated."
+          },
+          {
+            "action": "Check Account list and open the account’s access preparation or User memberships.",
+            "expect": "Creating it grants no clients. Its UUID and creation receipt identify the correct target."
+          },
+          {
+            "action": "Assign an appropriate membership and inspect Effective permissions before handing over access.",
+            "expect": "Groups and scopes determine authority; an account or group name alone is insufficient."
+          }
+        ],
+        "de": [
+          {
+            "action": "Konto anlegen öffnen und Benutzername sowie Passwort (16–1024 Zeichen) eingeben. Passwörter nicht in Berichte übernehmen.",
+            "expect": "Das Formular erstellt ein neues Konto; die Auswahl anderer Benutzeraktionen bleibt getrennt."
+          },
+          {
+            "action": "Benutzer anlegen einmal anklicken und Benutzeranlage vom Server bestätigt abwarten.",
+            "expect": "Erst die Bestätigung belegt die Anlage. Vorhandener Name oder veraltete Revision wird abgewiesen."
+          },
+          {
+            "action": "Kontenliste prüfen und Zugriffsvorbereitung oder Benutzer zuordnen öffnen.",
+            "expect": "Die Anlage gewährt keine Kunden. UUID und Anlagebeleg bestimmen das richtige Ziel."
+          },
+          {
+            "action": "Passende Mitgliedschaft zuweisen und Effektive Berechtigungen vor der Übergabe prüfen.",
+            "expect": "Gruppen und Bereiche bestimmen den Zugriff; Konten- oder Gruppenname allein genügt nicht."
+          }
+        ]
+      },
+      "results": {
+        "es": [
+          "Cuenta creada y destinatario comprobado; credenciales entregadas por canal privado separado."
+        ],
+        "en": [
+          "The account exists and its target is checked; credentials are shared through a separate private channel."
+        ],
+        "de": [
+          "Konto angelegt und Ziel geprüft; Zugangsdaten über einen getrennten privaten Kanal übergeben."
+        ]
+      },
+      "limits": {
+        "es": [
+          "Ante alta sin confirmar, usa Consultar resultado original antes de repetir; no generes otra intención por una respuesta perdida."
+        ],
+        "en": [
+          "For unconfirmed creation, use Check original result before retrying; do not create another intention because a response was lost."
+        ],
+        "de": [
+          "Bei unbestätigter Anlage Ursprüngliches Ergebnis prüfen; eine verlorene Antwort rechtfertigt keinen neuen Auftrag."
+        ]
+      },
+      "images": [],
+      "sources": [
+        {
+          "path": "development/frontend/src/AdminUsers.jsx",
+          "note": "adminWords; create-user form and receipt handling."
+        },
+        {
+          "path": "development/frontend/src/AdminUserOnboarding.jsx",
+          "note": "Creation receipt and explicit follow-up selection."
+        },
+        {
+          "path": "development/server/src/RackClick.Server/AdminUsers.cs",
+          "note": "User creation, validation and security authorization."
+        }
+      ],
+      "related": [
+        "adm-user-memberships",
+        "adm-effective",
+        "adm-unconfirmed",
+        "mfa-policy"
+      ]
+    },
+    {
+      "id": "adm-users-state",
+      "roles": [
+        "admin"
+      ],
+      "edition": "both",
+      "title": {
+        "es": "Activar o desactivar una cuenta",
+        "en": "Activate or deactivate an account",
+        "de": "Konto aktivieren oder deaktivieren"
+      },
+      "summary": {
+        "es": "Desactivar impide nuevos accesos y termina sesiones. Reactivar permite un login nuevo; no revive sesiones antiguas ni cambia grupos o contraseña.",
+        "en": "Deactivation prevents access and ends sessions. Reactivation permits a new sign-in; it does not restore old sessions or change groups/password.",
+        "de": "Deaktivieren sperrt Zugriff und beendet Sitzungen. Reaktivieren erlaubt eine neue Anmeldung, stellt aber alte Sitzungen nicht wieder her und ändert weder Gruppen noch Passwort."
+      },
+      "where": {
+        "es": "Usuarios → Usuario seleccionado → Activación de cuentas",
+        "en": "Users → Selected user → Account activation",
+        "de": "Benutzer → Gewählter Benutzer → Konten aktivieren"
+      },
+      "prerequisites": {
+        "es": [
+          "security.manage global y otra cuenta administrativa utilizable si modificas tu propia cuenta."
+        ],
+        "en": [
+          "Global security.manage and another usable administrator if changing your own account."
+        ],
+        "de": [
+          "Globales security.manage und ein weiteres nutzbares Administratorkonto bei Änderung des eigenen Kontos."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "Selecciona la cuenta por nombre e ID y abre Activación de cuentas.",
+            "expect": "Destino de este panel corresponde a la persona prevista; no confundas cuentas homónimas."
+          },
+          {
+            "action": "En Estado de la cuenta elige Activar o Desactivar. Lee el aviso adicional si eres el destinatario.",
+            "expect": "Desactivar tu cuenta cerrará todas tus sesiones; el servidor protege al último administrador global activo de seguridad."
+          },
+          {
+            "action": "Pulsa Guardar estado de la cuenta y espera la confirmación. Actualiza la lista.",
+            "expect": "El estado confirmado coincide. Reactivar conserva contraseña, grupos y capacidades, y exige una sesión nueva."
+          }
+        ],
+        "en": [
+          {
+            "action": "Select the account by name and ID and open Account activation.",
+            "expect": "Panel target matches the intended person; do not confuse identical names."
+          },
+          {
+            "action": "In Account state choose Activate or Deactivate. Read the extra warning when you are the target.",
+            "expect": "Deactivating yourself ends all your sessions; the server protects the last active global security administrator."
+          },
+          {
+            "action": "Click Save account state, wait for confirmation and refresh the list.",
+            "expect": "The confirmed state matches. Reactivation retains password, groups and capabilities and requires a new session."
+          }
+        ],
+        "de": [
+          {
+            "action": "Konto anhand Name und ID wählen und Konten aktivieren öffnen.",
+            "expect": "Ziel dieses Bereichs ist die richtige Person; gleichnamige Konten nicht verwechseln."
+          },
+          {
+            "action": "Unter Kontostatus Aktivieren oder Deaktivieren wählen. Beim eigenen Konto Zusatzwarnung lesen.",
+            "expect": "Eigene Deaktivierung beendet alle Sitzungen; der letzte aktive globale Sicherheitsadministrator ist geschützt."
+          },
+          {
+            "action": "Kontostatus speichern anklicken, Bestätigung abwarten und Liste aktualisieren.",
+            "expect": "Der bestätigte Status stimmt. Reaktivierung behält Passwort, Gruppen und Rechte; eine neue Sitzung ist nötig."
+          }
+        ]
+      },
+      "results": {
+        "es": [
+          "Cambio persistido o rechazo explícito sin presentar una sesión cerrada como prueba de éxito."
+        ],
+        "en": [
+          "A persisted change or explicit rejection; losing a session is not treated as proof of success."
+        ],
+        "de": [
+          "Bestätigte Änderung oder ausdrückliche Ablehnung; Sitzungsverlust gilt nicht als Erfolgsbeleg."
+        ]
+      },
+      "limits": {
+        "es": [
+          "Cuenta inactiva no significa datos borrados. Si te desactivaste y falta respuesta, otro administrador debe reactivarte antes de recuperar tu solicitud."
+        ],
+        "en": [
+          "An inactive account is not deleted data. If you deactivated yourself and lost the response, another administrator must reactivate you before recovery."
+        ],
+        "de": [
+          "Inaktiv bedeutet nicht gelöscht. Bei eigener Deaktivierung und verlorener Antwort muss ein anderer Administrator vor der Auftragsprüfung reaktivieren."
+        ]
+      },
+      "images": [],
+      "sources": [
+        {
+          "path": "development/frontend/src/AdminUserState.jsx",
+          "note": "stateWords, target guard and self-deactivation acknowledgment."
+        },
+        {
+          "path": "development/server/src/RackClick.Server/AdminUserState.cs",
+          "note": "SetOrCancelUserState and last-administrator protection."
+        },
+        {
+          "path": "docs/PLAN-A01-PASOS-081-085.md",
+          "note": "Last-administrator protection is distinct from two-capability MFA exemption."
+        }
+      ],
+      "related": [
+        "adm-unconfirmed",
+        "adm-sessions",
+        "mfa-policy"
+      ]
+    },
+    {
+      "id": "adm-password",
+      "roles": [
+        "admin"
+      ],
+      "edition": "both",
+      "title": {
+        "es": "Restablecer una contraseña",
+        "en": "Reset a password",
+        "de": "Passwort zurücksetzen"
+      },
+      "summary": {
+        "es": "El restablecimiento fija una contraseña nueva, revoca todas las sesiones del destinatario y limpia su bloqueo de login. No sustituye el segundo factor.",
+        "en": "Reset sets a new password, revokes all target sessions and clears the login lock. It does not replace the second factor.",
+        "de": "Zurücksetzen vergibt ein neues Passwort, widerruft alle Zielsitzungen und hebt die Anmeldesperre auf. Der zweite Faktor wird dadurch nicht ersetzt."
+      },
+      "where": {
+        "es": "Usuarios → Usuario seleccionado → Restablecer contraseña",
+        "en": "Users → Selected user → Reset password",
+        "de": "Benutzer → Gewählter Benutzer → Passwort zurücksetzen"
+      },
+      "prerequisites": {
+        "es": [
+          "security.manage global; prepara la entrega privada de la contraseña nueva."
+        ],
+        "en": [
+          "Global security.manage; prepare private delivery of the new password."
+        ],
+        "de": [
+          "Globales security.manage; private Übergabe des neuen Passworts vorbereiten."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "Comprueba nombre/ID de Usuario seleccionado y abre Restablecer contraseña.",
+            "expect": "El panel muestra el mismo destinatario, no la cuenta que acaba de usarse en otro formulario."
+          },
+          {
+            "action": "Introduce Contraseña nueva (16–1024 unidades UTF-16); confirma el aviso si es tu propia cuenta.",
+            "expect": "La contraseña nueva no se guarda en el diario local. Grupos, estado activo y permisos no cambian."
+          },
+          {
+            "action": "Pulsa Restablecer contraseña una vez y espera confirmación; entrega el valor solo al titular.",
+            "expect": "Las sesiones anteriores quedan revocadas. El siguiente acceso usa contraseña nueva y MFA cuando corresponda."
+          },
+          {
+            "action": "Si falta respuesta, inicia sesión nueva con el mismo operador y usa Consultar resultado de restablecimiento.",
+            "expect": "Un 401 no confirma commit. Consulta el recibo original antes de intentar otro restablecimiento."
+          }
+        ],
+        "en": [
+          {
+            "action": "Check Selected user name/ID and open Reset password.",
+            "expect": "The panel has the same target, not an account from another form."
+          },
+          {
+            "action": "Enter New password (16–1024 UTF-16 units); acknowledge the warning for your own account.",
+            "expect": "The new password is not kept in the local journal. Groups, active state and permissions remain unchanged."
+          },
+          {
+            "action": "Click Reset password once, wait for confirmation and deliver the value only to the holder.",
+            "expect": "Previous sessions are revoked. The next sign-in uses the new password and MFA when required."
+          },
+          {
+            "action": "If the response is lost, start a new session as the same operator and use Check reset result.",
+            "expect": "A 401 does not prove commit. Check the original receipt before another reset."
+          }
+        ],
+        "de": [
+          {
+            "action": "Name/ID bei Gewählter Benutzer prüfen und Passwort zurücksetzen öffnen.",
+            "expect": "Der Bereich zeigt dasselbe Ziel, kein Konto eines anderen Formulars."
+          },
+          {
+            "action": "Neues Passwort (16–1024 UTF-16-Einheiten) eingeben; beim eigenen Konto die Warnung bestätigen.",
+            "expect": "Das neue Passwort bleibt nicht im lokalen Journal. Gruppen, Aktivstatus und Rechte bleiben unverändert."
+          },
+          {
+            "action": "Passwort zurücksetzen einmal anklicken, Bestätigung abwarten und Wert nur dem Inhaber übergeben.",
+            "expect": "Alte Sitzungen sind widerrufen. Neue Anmeldung nutzt das neue Passwort und gegebenenfalls MFA."
+          },
+          {
+            "action": "Bei verlorener Antwort als derselbe Operator neu anmelden und Reset-Ergebnis prüfen.",
+            "expect": "401 belegt keinen Commit. Vor einem weiteren Reset den Originalbeleg prüfen."
+          }
+        ]
+      },
+      "results": {
+        "es": [
+          "Contraseña cambiada con recibo o solicitud conservada como incierta."
+        ],
+        "en": [
+          "A confirmed password change or a request retained as uncertain."
+        ],
+        "de": [
+          "Bestätigter Passwortwechsel oder als ungewiss erhaltener Auftrag."
+        ]
+      },
+      "limits": {
+        "es": [
+          "No hay recuperación de la contraseña anterior por este panel. No incluir ninguna contraseña en capturas o auditorías."
+        ],
+        "en": [
+          "This panel cannot reveal the previous password. Never include a password in screenshots or audits."
+        ],
+        "de": [
+          "Das frühere Passwort kann hier nicht angezeigt werden. Keine Passwörter in Screenshots oder Prüfberichte aufnehmen."
+        ]
+      },
+      "images": [],
+      "sources": [
+        {
+          "path": "development/frontend/src/AdminUserPassword.jsx",
+          "note": "passwordWords and reset/retry/status flow."
+        },
+        {
+          "path": "development/server/src/RackClick.Server/AdminUserPassword.cs",
+          "note": "Password replacement, session revocation and operation receipt."
+        }
+      ],
+      "related": [
+        "adm-unconfirmed",
+        "mfa-admin-methods"
+      ]
+    },
+    {
+      "id": "adm-sessions",
+      "roles": [
+        "admin"
+      ],
+      "edition": "both",
+      "title": {
+        "es": "Consultar y cerrar una sesión concreta",
+        "en": "Inspect and close one session",
+        "de": "Eine Sitzung prüfen und beenden"
+      },
+      "summary": {
+        "es": "Se revoca el ID público de sesión seleccionado, sin mostrar cookies o tokens ni cerrar por error todas las sesiones de la persona.",
+        "en": "Revocation targets the selected public session ID without displaying cookies/tokens or inadvertently closing every session.",
+        "de": "Der Widerruf betrifft die gewählte öffentliche Sitzungs-ID; Cookies/Token werden nicht gezeigt und nicht versehentlich alle Sitzungen beendet."
+      },
+      "where": {
+        "es": "Usuarios → Usuario seleccionado → Sesiones",
+        "en": "Users → Selected user → Sessions",
+        "de": "Benutzer → Gewählter Benutzer → Sitzungen"
+      },
+      "prerequisites": {
+        "es": [
+          "security.manage global; distinguir la sesión actual de otras sesiones del mismo usuario."
+        ],
+        "en": [
+          "Global security.manage; distinguish the current session from other sessions of that user."
+        ],
+        "de": [
+          "Globales security.manage; aktuelle Sitzung von anderen Sitzungen dieses Benutzers unterscheiden."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "Selecciona el usuario y pulsa Consultar sesiones.",
+            "expect": "Se obtiene una lista del servidor con ID público, caducidad UTC e indicador de sesión actual."
+          },
+          {
+            "action": "Elige el ID de Sesión que quieres cerrar; vuelve a consultar si la lista está antigua.",
+            "expect": "Solo queda seleccionado ese ID. La cuenta, contraseña y las otras sesiones permanecen."
+          },
+          {
+            "action": "Pulsa Cerrar sesión seleccionada; confirma el aviso si se refiere a tu cuenta.",
+            "expect": "La revocación se informa únicamente después del recibo del servidor. Cerrar la sesión actual puede quitarte acceso."
+          },
+          {
+            "action": "Ante respuesta perdida, entra de nuevo como el mismo usuario y consulta el resultado original de revocación.",
+            "expect": "Una sesión nueva no cambia el ID destinatario del pedido anterior; no se revoca automáticamente otra."
+          }
+        ],
+        "en": [
+          {
+            "action": "Select the user and click Read sessions.",
+            "expect": "The server returns public ID, UTC expiry and current-session indication."
+          },
+          {
+            "action": "Choose the Session ID to close; read again if the list is stale.",
+            "expect": "Only that ID is selected. Account, password and other sessions remain."
+          },
+          {
+            "action": "Click Close selected session; acknowledge the warning when targeting your account.",
+            "expect": "Revocation is reported only after the server receipt. Closing the current session may remove your access."
+          },
+          {
+            "action": "After a lost response, sign in again as the same user and check the original revocation result.",
+            "expect": "The new session does not replace the target ID of the old request; no other session is automatically revoked."
+          }
+        ],
+        "de": [
+          {
+            "action": "Benutzer wählen und Sitzungen abrufen anklicken.",
+            "expect": "Der Server liefert öffentliche ID, UTC-Ablauf und Kennzeichnung der aktuellen Sitzung."
+          },
+          {
+            "action": "Die zu beendende Sitzungs-ID wählen; bei veralteter Liste erneut abrufen.",
+            "expect": "Nur diese ID ist gewählt. Konto, Passwort und andere Sitzungen bleiben erhalten."
+          },
+          {
+            "action": "Gewählte Sitzung beenden anklicken; beim eigenen Konto Warnung bestätigen.",
+            "expect": "Widerruf wird erst mit Serverbeleg gemeldet. Die aktuelle Sitzung zu beenden kann den Zugriff entziehen."
+          },
+          {
+            "action": "Bei verlorener Antwort als derselbe Benutzer neu anmelden und das ursprüngliche Widerrufsergebnis prüfen.",
+            "expect": "Die neue Sitzung ersetzt nicht die Ziel-ID des alten Auftrags; keine weitere wird automatisch widerrufen."
+          }
+        ]
+      },
+      "results": {
+        "es": [
+          "La sesión elegida queda revocada o su resultado sigue explícitamente pendiente."
+        ],
+        "en": [
+          "The selected session is revoked or its outcome stays explicitly pending."
+        ],
+        "de": [
+          "Die gewählte Sitzung ist widerrufen oder ihr Ergebnis bleibt ausdrücklich ausstehend."
+        ]
+      },
+      "limits": {
+        "es": [
+          "Los IDs públicos no son tokens de acceso. Una lista es una instantánea y puede cambiar mientras la miras."
+        ],
+        "en": [
+          "Public IDs are not access tokens. The list is a snapshot and can change while open."
+        ],
+        "de": [
+          "Öffentliche IDs sind keine Zugriffstoken. Die Liste ist eine Momentaufnahme und kann sich ändern."
+        ]
+      },
+      "images": [],
+      "sources": [
+        {
+          "path": "development/frontend/src/AdminUserSessions.jsx",
+          "note": "sessionWords, session selection and self-session warning."
+        },
+        {
+          "path": "development/server/src/RackClick.Server/AdminUserSessions.cs",
+          "note": "ReadUserSessions."
+        },
+        {
+          "path": "development/server/src/RackClick.Server/AdminUserSessionRevocation.cs",
+          "note": "Single-session revocation and original receipt."
+        }
+      ],
+      "related": [
+        "adm-unconfirmed",
+        "adm-users-state"
+      ]
+    },
+    {
+      "id": "adm-groups-create",
+      "roles": [
+        "admin"
+      ],
+      "edition": "both",
+      "title": {
+        "es": "Crear grupos de usuarios y grupos de clientes",
+        "en": "Create user groups and customer groups",
+        "de": "Benutzergruppen und Kundengruppen anlegen"
+      },
+      "summary": {
+        "es": "Un grupo de usuarios reúne personas; un grupo de clientes reúne clientes para aplicar un ámbito común. Son entidades distintas, aunque se llamen igual.",
+        "en": "A user group collects people; a customer group collects clients for a shared scope. They are separate entities even with the same name.",
+        "de": "Eine Benutzergruppe bündelt Personen, eine Kundengruppe Kunden für einen gemeinsamen Bereich. Auch bei gleichem Namen sind es unterschiedliche Objekte."
+      },
+      "where": {
+        "es": "Usuarios → Grupos y acceso → Crear grupo",
+        "en": "Users → Groups and access → Create group",
+        "de": "Benutzer → Gruppen und Zugriff → Gruppe anlegen"
+      },
+      "prerequisites": {
+        "es": [
+          "security.manage global; decide qué tipo de grupo necesitas y un nombre de 1–100 caracteres válidos."
+        ],
+        "en": [
+          "Global security.manage; decide which group type is needed and choose 1–100 valid characters for its name."
+        ],
+        "de": [
+          "Globales security.manage; benötigten Gruppentyp und Namen mit 1–100 gültigen Zeichen bestimmen."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "En Crear grupo elige Tipo de grupo: Grupo de usuarios o Grupo de clientes.",
+            "expect": "La selección determina la clase del objeto, no un permiso ni un vínculo automático."
+          },
+          {
+            "action": "Escribe Nombre del grupo y pulsa Crear grupo una vez.",
+            "expect": "Espera Alta de grupo confirmada por el servidor; el grupo nuevo nace sin miembros ni concesiones."
+          },
+          {
+            "action": "Actualiza los grupos y localiza su clase, nombre e ID en la lista correspondiente.",
+            "expect": "Los homónimos se distinguen por tipo y UUID. Abrir Relaciones de grupos solo lee relaciones."
+          },
+          {
+            "action": "Continúa con las membresías y, en un grupo de usuarios, sus capacidades y ámbitos.",
+            "expect": "Crear o abrir un grupo no concede acceso ni implica herencia de otros grupos."
+          }
+        ],
+        "en": [
+          {
+            "action": "In Create group choose Group type: User group or Customer group.",
+            "expect": "The selection determines the object class, not a permission or automatic relationship."
+          },
+          {
+            "action": "Enter Group name and click Create group once.",
+            "expect": "Wait for Group creation confirmed by the server; a new group has no members or grants."
+          },
+          {
+            "action": "Refresh groups and locate its class, name and ID in the appropriate list.",
+            "expect": "Identical names are distinguished by type and UUID. Group relationships is read-only."
+          },
+          {
+            "action": "Continue with memberships and, for a user group, its capabilities and scopes.",
+            "expect": "Creating or opening a group grants no access and implies no inheritance from other groups."
+          }
+        ],
+        "de": [
+          {
+            "action": "Unter Gruppe anlegen den Gruppentyp Benutzergruppe oder Kundengruppe wählen.",
+            "expect": "Die Auswahl bestimmt die Objektart, nicht eine Berechtigung oder automatische Beziehung."
+          },
+          {
+            "action": "Gruppenname eingeben und Gruppe anlegen einmal anklicken.",
+            "expect": "Gruppenanlage vom Server bestätigt abwarten; die neue Gruppe hat keine Mitglieder oder Rechte."
+          },
+          {
+            "action": "Gruppen aktualisieren und Art, Name sowie ID in der passenden Liste suchen.",
+            "expect": "Gleichnamige Gruppen werden durch Typ und UUID unterschieden. Gruppenbeziehungen ist schreibgeschützt."
+          },
+          {
+            "action": "Mitgliedschaften und bei Benutzergruppen Fähigkeiten/Bereiche festlegen.",
+            "expect": "Gruppe anlegen oder öffnen gewährt keinen Zugriff und keine Vererbung anderer Gruppen."
+          }
+        ]
+      },
+      "results": {
+        "es": [
+          "Grupo vacío creado con identidad estable, listo para asignaciones explícitas."
+        ],
+        "en": [
+          "An empty group with stable identity is ready for explicit assignments."
+        ],
+        "de": [
+          "Eine leere Gruppe mit stabiler Identität steht für ausdrückliche Zuweisungen bereit."
+        ]
+      },
+      "limits": {
+        "es": [
+          "No hay un interruptor de activación de grupo en este recorrido. Activación de cuentas no activa grupos ni asigna clientes."
+        ],
+        "en": [
+          "This flow has no group-activation switch. Account activation neither activates groups nor assigns clients."
+        ],
+        "de": [
+          "Dieser Ablauf hat keinen Gruppen-Aktivierungsschalter. Kontoaktivierung aktiviert keine Gruppen und weist keine Kunden zu."
+        ]
+      },
+      "images": [],
+      "sources": [
+        {
+          "path": "development/frontend/src/AdminGroupCreation.jsx",
+          "note": "creationWords and type/name form."
+        },
+        {
+          "path": "development/frontend/src/AdminGroups.jsx",
+          "note": "Two group kinds and revision-checked snapshot."
+        },
+        {
+          "path": "development/server/src/RackClick.Server/AdminGroupWrites.cs",
+          "note": "Create/cancel group and authoritative identities."
+        }
+      ],
+      "related": [
+        "adm-user-memberships",
+        "adm-customer-memberships",
+        "adm-grants",
+        "adm-effective"
+      ]
+    },
+    {
+      "id": "adm-user-memberships",
+      "roles": [
+        "admin"
+      ],
+      "edition": "both",
+      "title": {
+        "es": "Añadir o retirar usuarios de un grupo",
+        "en": "Add or remove users from a group",
+        "de": "Benutzer einer Gruppe zuordnen oder entfernen"
+      },
+      "summary": {
+        "es": "La pertenencia aplica las concesiones del grupo. Retirarla elimina solo esa aportación; otros grupos pueden mantener el acceso.",
+        "en": "Membership applies the group’s grants. Removal takes away only that contribution; other groups may retain access.",
+        "de": "Mitgliedschaft wendet Gruppenrechte an. Entfernen entzieht nur diesen Beitrag; andere Gruppen können Zugriff erhalten."
+      },
+      "where": {
+        "es": "Usuarios → Usuario seleccionado → Membresías de usuarios",
+        "en": "Users → Selected user → User memberships",
+        "de": "Benutzer → Gewählter Benutzer → Benutzer zuordnen"
+      },
+      "prerequisites": {
+        "es": [
+          "security.manage global; usuario y grupo ya creados. Verifica tipos e IDs cuando hay homónimos."
+        ],
+        "en": [
+          "Global security.manage; account and user group already created. Check types and IDs for identical names."
+        ],
+        "de": [
+          "Globales security.manage; Konto und Benutzergruppe sind angelegt. Bei gleichen Namen Typ und ID prüfen."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "Selecciona el usuario y abre Membresías de usuarios; elige Grupo de usuarios.",
+            "expect": "Se conserva la identidad del destinatario; no se puede seleccionar un grupo de clientes como grupo de personas."
+          },
+          {
+            "action": "En Acción elige Añadir o Retirar y pulsa Guardar asignación.",
+            "expect": "El servidor confirma la membresía o explica el rechazo. Retirar al último administrador de seguridad está protegido."
+          },
+          {
+            "action": "Abre la lista de grupos de usuarios o Relaciones de grupos y consulta Miembros y Permisos asignados del grupo por UUID.",
+            "expect": "La vista muestra relaciones explícitas. Varios grupos aportan permisos; no es herencia AD ni una jerarquía de carpetas."
+          },
+          {
+            "action": "Consulta Permisos efectivos del usuario para comprobar el resultado combinado.",
+            "expect": "Una pertenencia no demuestra por sí sola acceso a todos los clientes. Lectura, edición y ámbito deben coincidir."
+          }
+        ],
+        "en": [
+          {
+            "action": "Select the user, open User memberships and choose User group.",
+            "expect": "The target identity is retained; a customer group cannot serve as the people group."
+          },
+          {
+            "action": "Choose Add or Remove under Action and click Save assignment.",
+            "expect": "The server confirms membership or rejects it explicitly. Removing the last security administrator is protected."
+          },
+          {
+            "action": "Open the user group list or Group relationships and inspect Members and Assigned permissions by UUID.",
+            "expect": "The view shows explicit relationships. Multiple groups contribute permissions; this is not AD inheritance or a folder hierarchy."
+          },
+          {
+            "action": "Inspect the user’s Effective permissions to verify the combined result.",
+            "expect": "Membership alone does not establish access to all clients. Read, edit and scope must match."
+          }
+        ],
+        "de": [
+          {
+            "action": "Benutzer wählen, Benutzer zuordnen öffnen und Benutzergruppe auswählen.",
+            "expect": "Die Zielidentität bleibt erhalten; Kundengruppen sind keine Personengruppen."
+          },
+          {
+            "action": "Unter Aktion Hinzufügen oder Entfernen wählen und Zuweisung speichern anklicken.",
+            "expect": "Der Server bestätigt oder weist ausdrücklich ab. Der letzte Sicherheitsadministrator ist geschützt."
+          },
+          {
+            "action": "Benutzergruppenliste oder Gruppenbeziehungen öffnen und Mitglieder sowie Zugewiesene Berechtigungen anhand UUID prüfen.",
+            "expect": "Die Ansicht zeigt ausdrückliche Beziehungen. Mehrere Gruppen wirken mit; keine AD-Vererbung oder Ordnerhierarchie."
+          },
+          {
+            "action": "Effektive Berechtigungen des Benutzers prüfen.",
+            "expect": "Mitgliedschaft allein belegt keinen Zugriff auf alle Kunden. Lesen, Bearbeiten und Bereich müssen passen."
+          }
+        ]
+      },
+      "results": {
+        "es": [
+          "Asignación confirmada y efecto conjunto comprobable desde sus fuentes."
+        ],
+        "en": [
+          "A confirmed assignment with its combined effect traceable to sources."
+        ],
+        "de": [
+          "Bestätigte Zuweisung mit nachvollziehbarem Gesamtergebnis."
+        ]
+      },
+      "limits": {
+        "es": [
+          "Sin confirmación, conserva la solicitud original. Las cuentas inactivas pueden seguir siendo miembros, pero no tienen acceso efectivo."
+        ],
+        "en": [
+          "Without confirmation, retain the original request. Inactive accounts can remain members but have no effective access."
+        ],
+        "de": [
+          "Ohne Bestätigung Originalauftrag behalten. Inaktive Konten können Mitglieder bleiben, haben aber keinen wirksamen Zugriff."
+        ]
+      },
+      "images": [],
+      "sources": [
+        {
+          "path": "development/frontend/src/AdminGroupMembers.jsx",
+          "note": "memberWords, selected-user binding and assignment form."
+        },
+        {
+          "path": "development/frontend/src/AdminGroupRelations.jsx",
+          "note": "Read-only relations, UUID and no inheritance claim."
+        },
+        {
+          "path": "development/server/src/RackClick.Server/AdminGroupMembers.cs",
+          "note": "Membership mutation, revocation and last-administrator checks."
+        }
+      ],
+      "related": [
+        "adm-grants",
+        "adm-effective",
+        "adm-unconfirmed"
+      ]
+    },
+    {
+      "id": "adm-customer-memberships",
+      "roles": [
+        "admin"
+      ],
+      "edition": "both",
+      "title": {
+        "es": "Agrupar clientes y comprobar los vínculos",
+        "en": "Group clients and inspect relationships",
+        "de": "Kunden gruppieren und Beziehungen prüfen"
+      },
+      "summary": {
+        "es": "Una agrupación de clientes es un destino de permisos, no una colección de cuentas. Un cliente puede estar en varias agrupaciones explícitas.",
+        "en": "A customer group is a permission target, not a collection of user accounts. A client can belong to multiple explicit groups.",
+        "de": "Eine Kundengruppe ist Berechtigungsziel, keine Sammlung von Benutzerkonten. Ein Kunde kann mehreren ausdrücklichen Gruppen angehören."
+      },
+      "where": {
+        "es": "Usuarios → Grupos y acceso → Membresías de clientes",
+        "en": "Users → Groups and access → Customer memberships",
+        "de": "Benutzer → Gruppen und Zugriff → Kunden zuordnen"
+      },
+      "prerequisites": {
+        "es": [
+          "security.manage global; cliente y grupo de clientes existentes; revisar qué concesiones usan ese grupo antes de añadirlo."
+        ],
+        "en": [
+          "Global security.manage; existing client and customer group; inspect grants using the group before adding a client."
+        ],
+        "de": [
+          "Globales security.manage; Kunde und Kundengruppe vorhanden; vor Aufnahme die auf diese Gruppe gerichteten Rechte prüfen."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "En Membresías de clientes elige Grupo de clientes y Cliente por nombre/ID.",
+            "expect": "La selección es independiente de Usuario seleccionado; no cambia ninguna pertenencia de personas."
+          },
+          {
+            "action": "Elige Añadir o Retirar y pulsa Guardar cliente en grupo.",
+            "expect": "La confirmación aplica o retira la aportación del grupo a ese cliente; otros ámbitos pueden seguir concediendo acceso."
+          },
+          {
+            "action": "En Lista de grupos de clientes o Relaciones de grupos selecciona la agrupación y revisa Clientes de este grupo.",
+            "expect": "Aparecen miembros explícitos; el mismo cliente puede figurar en más de un grupo sin herencia entre grupos."
+          },
+          {
+            "action": "Sigue Grupos de usuarios con permisos sobre este grupo de clientes y comprueba su concesión y ámbito.",
+            "expect": "Se muestra quién aporta acceso; abrir ese vínculo solo navega. Confirma los permisos efectivos del usuario interesado."
+          }
+        ],
+        "en": [
+          {
+            "action": "In Customer memberships choose Customer group and Customer by name/ID.",
+            "expect": "This is separate from Selected user; no people membership is changed."
+          },
+          {
+            "action": "Choose Add or Remove and click Save customer in group.",
+            "expect": "Confirmation adds/removes this group’s contribution for that client; other scopes may still grant access."
+          },
+          {
+            "action": "In Customer group list or Group relationships select the group and inspect Customers in this group.",
+            "expect": "Members are explicit; the same client can appear in multiple groups without inheritance between groups."
+          },
+          {
+            "action": "Follow User groups with permissions on this customer group and inspect each grant and scope.",
+            "expect": "The source of access is shown; following a link only navigates. Check the relevant user’s effective permissions."
+          }
+        ],
+        "de": [
+          {
+            "action": "Unter Kunden zuordnen Kundengruppe und Kunde anhand Name/ID wählen.",
+            "expect": "Diese Auswahl ist unabhängig von Gewählter Benutzer und ändert keine Personenmitgliedschaft."
+          },
+          {
+            "action": "Hinzufügen oder Entfernen wählen und Kunden in Gruppe speichern anklicken.",
+            "expect": "Die Bestätigung fügt diesen Gruppenbeitrag hinzu oder entfernt ihn; andere Bereiche können Zugriff erhalten."
+          },
+          {
+            "action": "In Kundengruppenliste oder Gruppenbeziehungen die Gruppe wählen und Kunden dieser Gruppe prüfen.",
+            "expect": "Mitglieder sind ausdrücklich zugeordnet; derselbe Kunde kann ohne Gruppenvererbung mehrfach zugeordnet sein."
+          },
+          {
+            "action": "Benutzergruppen mit Berechtigungen für diese Kundengruppe folgen und Recht/Bereich prüfen.",
+            "expect": "Die Zugriffsquelle wird sichtbar; der Link navigiert nur. Effektive Rechte des betreffenden Benutzers prüfen."
+          }
+        ]
+      },
+      "results": {
+        "es": [
+          "Agrupación correcta y procedencia de acceso revisada antes de dar acceso a datos de clientes."
+        ],
+        "en": [
+          "Correct grouping and access sources checked before exposing client data."
+        ],
+        "de": [
+          "Gruppierung und Zugriffsquellen vor Freigabe von Kundendaten geprüft."
+        ]
+      },
+      "limits": {
+        "es": [
+          "Retirar un cliente del grupo no borra el cliente ni su inventario. No presupongas que revoca permisos recibidos por otro grupo."
+        ],
+        "en": [
+          "Removing a client from a group does not delete the client or inventory. It does not imply removal of grants from other groups."
+        ],
+        "de": [
+          "Entfernen löscht weder Kunde noch Inventar und entzieht nicht automatisch Rechte anderer Gruppen."
+        ]
+      },
+      "images": [],
+      "sources": [
+        {
+          "path": "development/frontend/src/AdminCustomerGroupMembers.jsx",
+          "note": "customerMemberWords and explicit customer assignment."
+        },
+        {
+          "path": "development/frontend/src/AdminGroupRelations.jsx",
+          "note": "Reverse user-group sources and customer relations."
+        },
+        {
+          "path": "development/server/src/RackClick.Server/AdminCustomerGroupMembers.cs",
+          "note": "Set/cancel membership authorization and transaction."
+        }
+      ],
+      "related": [
+        "adm-grants",
+        "adm-effective",
+        "adm-unconfirmed"
+      ]
+    },
+    {
+      "id": "adm-grants",
+      "roles": [
+        "admin"
+      ],
+      "edition": "both",
+      "title": {
+        "es": "Conceder capacidades con el ámbito correcto",
+        "en": "Grant capabilities with the correct scope",
+        "de": "Fähigkeiten im richtigen Bereich zuweisen"
+      },
+      "summary": {
+        "es": "Una concesión combina grupo de personas, capacidad y ámbito. La unión de concesiones positivas determina lo permitido; no se resuelve por nombres como «Admin» o «Técnico».",
+        "en": "A grant combines people group, capability and scope. Positive grants combine to determine access; labels such as “Admin” or “Technician” do not.",
+        "de": "Eine Zuweisung verbindet Personengruppe, Fähigkeit und Bereich. Positive Rechte werden vereinigt; Bezeichnungen wie „Admin“ oder „Techniker“ entscheiden nicht."
+      },
+      "where": {
+        "es": "Usuarios → Grupos y acceso → Permisos de grupos",
+        "en": "Users → Groups and access → Group permissions",
+        "de": "Benutzer → Gruppen und Zugriff → Gruppenberechtigungen"
+      },
+      "prerequisites": {
+        "es": [
+          "security.manage global; grupo de usuarios creado y cliente o grupo de clientes de destino identificado."
+        ],
+        "en": [
+          "Global security.manage; existing user group and identified target client/customer group."
+        ],
+        "de": [
+          "Globales security.manage; Benutzergruppe sowie Zielkunde/Kundengruppe bestimmt."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "Elige Grupo de usuarios y Capacidad. Para un técnico que consulta y cambia inventario, prepara inventory.read e inventory.edit como concesiones separadas.",
+            "expect": "Editar no concede lectura automáticamente. inventory.delete, reports.export o templates.publish son capacidades distintas."
+          },
+          {
+            "action": "En Ámbito elige Cliente o Grupo de clientes y el Objetivo exacto. Usa Todo el Systemhaus únicamente si se pretende alcance global.",
+            "expect": "Un ámbito global puede alcanzar todos los clientes. Un security.manage limitado a un cliente no concede administración global."
+          },
+          {
+            "action": "Elige Añadir y pulsa Guardar permiso del grupo. Para retirar, selecciona la Concesión existente por ID y usa Retirar.",
+            "expect": "El servidor rechaza duplicados o destinos incompatibles y protege la última administración de seguridad."
+          },
+          {
+            "action": "Revisa Permisos efectivos de una cuenta del grupo y prueba solo su cliente autorizado.",
+            "expect": "Se ve el alcance real y cada procedencia. Otras pertenencias pueden conservar derechos después de retirar esta concesión."
+          }
+        ],
+        "en": [
+          {
+            "action": "Choose User group and Capability. A technician who reads and edits inventory needs separate inventory.read and inventory.edit grants.",
+            "expect": "Edit does not automatically grant read. inventory.delete, reports.export and templates.publish are separate capabilities."
+          },
+          {
+            "action": "Select Customer or Customer group under Scope and choose the exact Target. Use Entire Systemhaus only for intended global authority.",
+            "expect": "A global scope can reach every client. Client-scoped security.manage does not grant global administration."
+          },
+          {
+            "action": "Choose Add and click Save group permission. To remove, select the Existing permission by ID and choose Remove.",
+            "expect": "The server rejects duplicates/incompatible targets and protects the last security administration path."
+          },
+          {
+            "action": "Inspect Effective permissions for a group member and use only its authorized client.",
+            "expect": "Actual scope and sources are visible. Other memberships can preserve access after this grant is removed."
+          }
+        ],
+        "de": [
+          {
+            "action": "Benutzergruppe und Fähigkeit wählen. Für lesende und bearbeitende Techniker inventory.read und inventory.edit getrennt zuweisen.",
+            "expect": "Bearbeiten gewährt nicht automatisch Lesen. inventory.delete, reports.export und templates.publish sind eigene Fähigkeiten."
+          },
+          {
+            "action": "Unter Geltungsbereich Kunde oder Kundengruppe samt genauem Ziel wählen. Gesamtes Systemhaus nur bei gewolltem globalem Zugriff nutzen.",
+            "expect": "Global kann alle Kunden erreichen. Kundenbezogenes security.manage gewährt keine globale Verwaltung."
+          },
+          {
+            "action": "Hinzufügen und Gruppenberechtigung speichern wählen. Zum Entfernen die Vorhandene Berechtigung anhand ID auswählen.",
+            "expect": "Der Server weist Duplikate/unpassende Ziele ab und schützt die letzte Sicherheitsverwaltung."
+          },
+          {
+            "action": "Effektive Berechtigungen eines Mitglieds prüfen und nur erlaubte Kunden aufrufen.",
+            "expect": "Wirksamer Bereich und Quellen erscheinen. Andere Mitgliedschaften können nach Entfernung Zugriff erhalten."
+          }
+        ]
+      },
+      "results": {
+        "es": [
+          "Acceso mínimo y explícito, verificable por grupo, capacidad y destino."
+        ],
+        "en": [
+          "Explicit least-needed access, traceable by group, capability and target."
+        ],
+        "de": [
+          "Ausdrücklicher erforderlicher Zugriff, nach Gruppe, Fähigkeit und Ziel prüfbar."
+        ]
+      },
+      "limits": {
+        "es": [
+          "Capacidades actuales: systemhaus.read/manage, customer.create/manage, inventory.read/edit/delete, security.manage, reports.export, templates.publish. Cada operación exige su combinación; ser «administrador» de nombre no sustituye esos controles.",
+          "No se documenta anidamiento AD ni Deny complejo. Retirar una concesión no elimina aportaciones de otros grupos."
+        ],
+        "en": [
+          "Current capabilities: systemhaus.read/manage, customer.create/manage, inventory.read/edit/delete, security.manage, reports.export, templates.publish. Each operation requires its combination; an “administrator” label is no substitute.",
+          "AD nesting and complex Deny are not documented as available. Removing a grant does not remove contributions from other groups."
+        ],
+        "de": [
+          "Aktuelle Fähigkeiten: systemhaus.read/manage, customer.create/manage, inventory.read/edit/delete, security.manage, reports.export, templates.publish. Jeder Vorgang benötigt seine Kombination; ein „Administrator“-Name genügt nicht.",
+          "AD-Verschachtelung und komplexes Deny werden nicht als verfügbar beschrieben. Entfernen löscht keine Beiträge anderer Gruppen."
+        ]
+      },
+      "images": [],
+      "sources": [
+        {
+          "path": "development/frontend/src/AdminGrants.jsx",
+          "note": "detailWords override and scope/target controls."
+        },
+        {
+          "path": "development/frontend/src/admin-grants.ts",
+          "note": "Closed capability list and request contract."
+        },
+        {
+          "path": "development/server/src/RackClick.Server/AdminGrantWrites.cs",
+          "note": "Scope and target validation; grant mutation."
+        }
+      ],
+      "related": [
+        "adm-effective",
+        "adm-user-memberships",
+        "adm-customer-memberships",
+        "mfa-policy"
+      ]
+    },
+    {
+      "id": "adm-effective",
+      "roles": [
+        "admin"
+      ],
+      "edition": "both",
+      "title": {
+        "es": "Explicar el acceso mediante permisos efectivos",
+        "en": "Explain access through effective permissions",
+        "de": "Zugriff anhand effektiver Berechtigungen erklären"
+      },
+      "summary": {
+        "es": "La consulta de solo lectura combina las concesiones del usuario y muestra su procedencia. Sirve para detectar accesos que un nombre de rol no explica.",
+        "en": "This read-only query combines user grants and shows their sources. It explains access that a role label alone cannot.",
+        "de": "Diese schreibgeschützte Abfrage vereinigt Benutzerrechte und zeigt ihre Quellen. Ein Rollenname allein erklärt den Zugriff nicht."
+      },
+      "where": {
+        "es": "Usuarios → Usuario seleccionado → Permisos efectivos",
+        "en": "Users → Selected user → Effective permissions",
+        "de": "Benutzer → Gewählter Benutzer → Effektive Berechtigungen"
+      },
+      "prerequisites": {
+        "es": [
+          "security.manage global para inspeccionar otra cuenta; usuario objetivo identificado."
+        ],
+        "en": [
+          "Global security.manage to inspect an account; identified target user."
+        ],
+        "de": [
+          "Globales security.manage zur Kontoprüfung; Zielbenutzer bestimmt."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "Selecciona la cuenta, abre Permisos efectivos y pulsa Consultar permisos.",
+            "expect": "Se lee una vista autorizada del servidor con usuario, estado y revisión. Una cuenta inactiva no muestra acceso efectivo."
+          },
+          {
+            "action": "Revisa Todo el Systemhaus y Clientes con acceso al inventario.",
+            "expect": "Capacidades globales y clientes autorizados se distinguen; un ámbito de cliente no se convierte en global."
+          },
+          {
+            "action": "Abre Procedencia de los permisos y comprueba Grupo de usuarios, Capacidad, Ámbito y Objetivo.",
+            "expect": "Cada aportación se relaciona con una concesión explícita. Un cliente sin inventory.read puede aparecer solo como procedencia."
+          },
+          {
+            "action": "Después de cambiar membresías o permisos, actualiza cuentas y vuelve a Consultar permisos.",
+            "expect": "La nueva revisión refleja las concesiones vigentes; una vista anterior no autoriza acciones nuevas."
+          }
+        ],
+        "en": [
+          {
+            "action": "Select the account, open Effective permissions and click Read permissions.",
+            "expect": "An authorized server view shows user, state and revision. An inactive account shows no effective access."
+          },
+          {
+            "action": "Inspect Entire Systemhaus and Customers with inventory access.",
+            "expect": "Global capabilities and authorized clients are distinct; client scope does not become global."
+          },
+          {
+            "action": "Inspect Permission sources and check User group, Capability, Scope and Target.",
+            "expect": "Each contribution follows an explicit grant. A client without inventory.read may appear only as a source."
+          },
+          {
+            "action": "After changing memberships/grants, refresh accounts and read permissions again.",
+            "expect": "The new revision reflects current grants; an old view authorizes no new action."
+          }
+        ],
+        "de": [
+          {
+            "action": "Konto wählen, Effektive Berechtigungen öffnen und Berechtigungen abrufen anklicken.",
+            "expect": "Autorisierte Serveransicht mit Benutzer, Status und Revision. Inaktive Konten zeigen keinen wirksamen Zugriff."
+          },
+          {
+            "action": "Gesamtes Systemhaus und Kunden mit Inventarzugriff prüfen.",
+            "expect": "Globale Fähigkeiten und erlaubte Kunden sind getrennt; Kundenbereich wird nicht global."
+          },
+          {
+            "action": "Berechtigungsquellen öffnen und Benutzergruppe, Berechtigung, Bereich sowie Ziel prüfen.",
+            "expect": "Jeder Beitrag stammt aus ausdrücklicher Zuweisung. Ein Kunde ohne inventory.read kann nur als Quelle erscheinen."
+          },
+          {
+            "action": "Nach Änderungen Konten aktualisieren und Rechte erneut abrufen.",
+            "expect": "Die neue Revision zeigt aktuelle Zuweisungen; eine alte Ansicht autorisiert nichts Neues."
+          }
+        ]
+      },
+      "results": {
+        "es": [
+          "Se conoce qué grupo concede cada acceso y dónde retirar o añadir la aportación necesaria."
+        ],
+        "en": [
+          "Each access source is known, including where to remove/add the required contribution."
+        ],
+        "de": [
+          "Jede Zugriffsquelle und die passende Änderungsstelle sind bekannt."
+        ]
+      },
+      "limits": {
+        "es": [
+          "Los nombres de capacidades desconocidas se muestran literalmente; eso no promete una función disponible. El servidor vuelve a autorizar toda lectura/escritura."
+        ],
+        "en": [
+          "Unknown capability names are shown literally, not promised as available features. Every read/write is authorized again by the server."
+        ],
+        "de": [
+          "Unbekannte Fähigkeitsnamen erscheinen unverändert und versprechen keine verfügbare Funktion. Der Server autorisiert jeden Zugriff erneut."
+        ]
+      },
+      "images": [],
+      "sources": [
+        {
+          "path": "development/frontend/src/AdminEffectivePermissions.jsx",
+          "note": "effectiveWords and current snapshot query."
+        },
+        {
+          "path": "development/server/src/RackClick.Server/AdminEffectivePermissions.cs",
+          "note": "Server projection of effective permissions and sources."
+        }
+      ],
+      "related": [
+        "adm-grants",
+        "adm-user-memberships",
+        "mfa-policy"
+      ]
+    },
+    {
+      "id": "adm-audit",
+      "roles": [
+        "admin"
+      ],
+      "edition": "both",
+      "title": {
+        "es": "Leer auditoría sin inventar el pasado",
+        "en": "Read the audit log without reconstructing history",
+        "de": "Protokoll lesen, ohne Vergangenheit zu erfinden"
+      },
+      "summary": {
+        "es": "La auditoría registra operaciones y sus identidades. La fecha es UTC; el nombre visible de una cuenta puede ser actual aunque el UUID registrado sea histórico.",
+        "en": "Audit records operations and identities. Dates are UTC; a displayed account name may be current while its recorded UUID is historical.",
+        "de": "Das Protokoll erfasst Vorgänge und Identitäten. Datum ist UTC; der sichtbare Kontoname kann aktuell sein, obwohl seine aufgezeichnete UUID historisch ist."
+      },
+      "where": {
+        "es": "Barra lateral → Auditoría",
+        "en": "Sidebar → Audit log",
+        "de": "Seitenleiste → Änderungsprotokoll"
+      },
+      "prerequisites": {
+        "es": [
+          "security.manage global; conoce la operación o un ID de evento, solicitud, autor o recurso que quieras contrastar."
+        ],
+        "en": [
+          "Global security.manage; identify the operation or event/request/actor/resource ID to investigate."
+        ],
+        "de": [
+          "Globales security.manage; Vorgang oder Ereignis-/Auftrags-/Akteur-/Ressourcen-ID für die Prüfung bestimmen."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "Abre Auditoría y pulsa Actualizar / más recientes.",
+            "expect": "Aparecen eventos autorizados del Systemhaus, con UTC, cuenta registrada, operación y UUIDs; no son avisos en directo."
+          },
+          {
+            "action": "En fuentes51, pega un UUID válido en ID del autor o ID del recurso auditado y pulsa Aplicar filtros; usa Limpiar filtros para volver.",
+            "expect": "Se filtra por el ID principal registrado, no automáticamente por todos los objetos de una jerarquía de cliente/rack."
+          },
+          {
+            "action": "Usa Más antiguos para paginar y Ver detalle para un evento. Si se ofrece, consulta su contexto y campos administrativos.",
+            "expect": "Solo se publican campos finitos guardados por el productor. Sin detalle no significa sin cambio; una cancelación no deshace un commit anterior."
+          },
+          {
+            "action": "Compara requestId/recurso y revisión con el recibo original y vuelve a leer los datos vigentes antes de actuar.",
+            "expect": "El nombre de cuenta no identifica necesariamente al operador humano. Se preserva la diferencia entre estado actual e histórico."
+          }
+        ],
+        "en": [
+          {
+            "action": "Open Audit log and click Refresh / latest.",
+            "expect": "Authorized Systemhaus events show UTC, recorded account, action and UUIDs; this is not live notification."
+          },
+          {
+            "action": "In source51 paste a valid UUID into Actor ID or Recorded resource ID and click Apply filters; Clear filters restores the unfiltered view.",
+            "expect": "Filtering matches the recorded main ID, not every object in a client/rack hierarchy."
+          },
+          {
+            "action": "Use Older events to paginate and View detail for an event. Inspect context/administrative fields when offered.",
+            "expect": "Only finite fields actually stored by the producer are published. Missing detail does not mean no change; cancellation does not undo a prior commit."
+          },
+          {
+            "action": "Compare requestId/resource/revision with the original receipt and read current data before acting.",
+            "expect": "An account name does not necessarily identify the human operator. Current and historical state remain distinct."
+          }
+        ],
+        "de": [
+          {
+            "action": "Änderungsprotokoll öffnen und Aktualisieren / neueste anklicken.",
+            "expect": "Autorisierte Systemhaus-Ereignisse zeigen UTC, Konto, Vorgang und UUIDs; keine Live-Benachrichtigungen."
+          },
+          {
+            "action": "In Quellen51 gültige UUID unter Akteur-ID oder Protokollierte Ressourcen-ID eingeben und Filter anwenden; Filter löschen setzt zurück.",
+            "expect": "Gefiltert wird die protokollierte Haupt-ID, nicht jedes Objekt einer Kunden-/Rack-Hierarchie."
+          },
+          {
+            "action": "Mit Ältere Ereignisse blättern und Details anzeigen öffnen. Kontext/Verwaltungsfelder prüfen, soweit angeboten.",
+            "expect": "Nur tatsächlich gespeicherte endliche Felder erscheinen. Fehlende Details bedeuten nicht keine Änderung; Abbruch macht keinen Commit rückgängig."
+          },
+          {
+            "action": "Auftrags-ID/Ressource/Revision mit dem Originalbeleg vergleichen und vor Änderungen aktuelle Daten lesen.",
+            "expect": "Kontoname bezeichnet nicht zwingend den menschlichen Operator. Aktueller und historischer Zustand bleiben getrennt."
+          }
+        ]
+      },
+      "results": {
+        "es": [
+          "Investigación trazable con IDs reales del evento, sin contraseñas ni datos reconstruidos por conjetura."
+        ],
+        "en": [
+          "Traceable investigation using event IDs without passwords or guessed historical values."
+        ],
+        "de": [
+          "Nachvollziehbare Prüfung anhand Ereignis-IDs ohne Passwörter oder erfundene historische Werte."
+        ]
+      },
+      "limits": {
+        "es": [
+          "Filtros, contexto y detalle ampliado descritos corresponden a fuentes51; no se atribuyen al frontend histórico48. No hay un historial completo de diferencias de todo el inventario.",
+          "No hay política de borrado por edad autorizada en A04. No borres auditoría/recibos para limpiar: pueden ser testigos de repetición y recuperación."
+        ],
+        "en": [
+          "The described filters/context/expanded details are source51, not attributed to the historical48 frontend. There is no complete diff history for all inventory.",
+          "A04 authorizes no age-based deletion policy. Do not delete audit/receipts as cleanup; they can be replay/recovery witnesses."
+        ],
+        "de": [
+          "Beschriebene Filter/Kontexte/erweiterte Details gehören zu Quellen51, nicht zum historischen Frontend48. Kein vollständiger Differenzverlauf des gesamten Inventars.",
+          "A04 genehmigt keine altersbasierte Löschung. Protokoll/Belege nicht zur Bereinigung löschen; sie können Wiederholungs-/Wiederherstellungszeugen sein."
+        ]
+      },
+      "images": [],
+      "sources": [
+        {
+          "path": "development/frontend/src/AdminAudit.jsx",
+          "note": "auditWords, filters, pagination and finite detail views."
+        },
+        {
+          "path": "development/frontend/src/AdminAuditContext.jsx",
+          "note": "Explicit recorded context, not reconstructed history."
+        },
+        {
+          "path": "development/server/src/RackClick.Server/AdminAudit.cs",
+          "note": "ReadAudit authorization and cursor."
+        },
+        {
+          "path": "docs/POLITICA-A04-RETENCION-Y-CORRELACION.md",
+          "note": "Retention and correlation limits."
+        }
+      ],
+      "related": [
+        "adm-unconfirmed"
+      ]
+    },
+    {
+      "id": "adm-unconfirmed",
+      "roles": [
+        "admin",
+        "tech",
+        "client"
+      ],
+      "edition": "both",
+      "title": {
+        "es": "Resolver respuestas perdidas y solicitudes pendientes",
+        "en": "Resolve lost responses and pending requests",
+        "de": "Verlorene Antworten und offene Aufträge klären"
+      },
+      "summary": {
+        "es": "Enviar un formulario no demuestra guardado. Un resultado desconocido requiere conservar la intención original, volver a autenticar al mismo actor y consultar su recibo.",
+        "en": "Sending a form does not prove a save. An unknown outcome requires retaining the original intent, reauthenticating the same actor and checking its receipt.",
+        "de": "Ein gesendetes Formular belegt keine Speicherung. Bei ungewissem Ergebnis Originalabsicht behalten, denselben Akteur erneut anmelden und Beleg prüfen."
+      },
+      "where": {
+        "es": "Panel original de la acción → aviso pendiente → Consultar resultado original o etiqueta específica de esa familia",
+        "en": "Original action panel → pending notice → Check original result or that family’s equivalent label",
+        "de": "Ursprünglicher Aktionsbereich → Hinweis auf offenen Auftrag → Ursprüngliches Ergebnis prüfen oder entsprechende Beschriftung"
+      },
+      "prerequisites": {
+        "es": [
+          "Mantener el navegador/diario y los IDs originales. No copiar contraseñas, cookies, tokens o CSRF a informes."
+        ],
+        "en": [
+          "Retain the browser journal and original IDs. Keep passwords, cookies, tokens and CSRF out of reports."
+        ],
+        "de": [
+          "Browserjournal und Original-IDs behalten. Passwörter, Cookies, Token und CSRF nicht in Berichte kopieren."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "Detén nuevas escrituras cuando aparezca confirmación incierta; identifica cuenta, destinatario y solicitud original del aviso.",
+            "expect": "El borrador conserva referencias, no una contraseña ni permiso para actuar como otra persona."
+          },
+          {
+            "action": "Si caducó la sesión, pulsa Iniciar sesión de nuevo del panel e introduce las credenciales del operador original; completa MFA si se pide.",
+            "expect": "Reautenticar no reenvía automáticamente la mutación. Cambiar de cuenta no puede apropiarse del pedido anterior."
+          },
+          {
+            "action": "Pulsa Consultar resultado original o su equivalente específico antes de reintentar.",
+            "expect": "Un resultado confirmado se recupera. No registrado mantiene la incertidumbre; 401/403/404 tampoco demuestran ausencia o cancelación."
+          },
+          {
+            "action": "Solo si el panel lo ofrece, reintenta la misma solicitud o cancela la intención aún sin confirmar; espera su recibo.",
+            "expect": "No se cambian UUID, cuerpo, destinatario o revisión para saltar un conflicto. Cancelar no revierte un cambio ya confirmado."
+          }
+        ],
+        "en": [
+          {
+            "action": "Stop new writes on an uncertain confirmation and identify actor, target and original request from the notice.",
+            "expect": "The draft retains references, not a password or authority to act as another person."
+          },
+          {
+            "action": "If the session expired, use the panel’s Sign in again as the original operator and complete required MFA.",
+            "expect": "Reauthentication does not automatically resend the mutation. Another account cannot adopt the earlier request."
+          },
+          {
+            "action": "Click Check original result or its family-specific equivalent before retrying.",
+            "expect": "A committed result is recovered. Not recorded remains uncertain; 401/403/404 do not prove absence/cancellation either."
+          },
+          {
+            "action": "Only when offered, retry the same request or cancel the unconfirmed intention and wait for its receipt.",
+            "expect": "Do not change UUID, body, target or revision to bypass conflict. Cancellation does not reverse an already committed change."
+          }
+        ],
+        "de": [
+          {
+            "action": "Bei ungewisser Bestätigung keine neuen Schreibvorgänge starten; Akteur, Ziel und Originalauftrag im Hinweis prüfen.",
+            "expect": "Der Entwurf enthält Referenzen, kein Passwort und keine Vollmacht für andere Personen."
+          },
+          {
+            "action": "Bei abgelaufener Sitzung im Bereich als ursprünglicher Operator Erneut anmelden und gegebenenfalls MFA abschließen.",
+            "expect": "Neuanmeldung sendet die Änderung nicht automatisch erneut. Ein anderes Konto übernimmt keinen alten Auftrag."
+          },
+          {
+            "action": "Vor Wiederholung Ursprüngliches Ergebnis prüfen oder entsprechende Aktion nutzen.",
+            "expect": "Ein Commit-Ergebnis wird abgerufen. Nicht aufgezeichnet bleibt ungewiss; auch 401/403/404 beweisen keine Abwesenheit/Abbruch."
+          },
+          {
+            "action": "Nur soweit angeboten denselben Auftrag wiederholen oder offene Absicht abbrechen und Beleg abwarten.",
+            "expect": "UUID, Inhalt, Ziel oder Revision nicht zum Umgehen eines Konflikts ändern. Abbruch macht keinen Commit rückgängig."
+          }
+        ]
+      },
+      "results": {
+        "es": [
+          "Cada intención queda confirmada, cancelada por su protocolo o expresamente pendiente; nunca se inventa el resultado."
+        ],
+        "en": [
+          "Each intention is confirmed, cancelled by its protocol or explicitly pending; the outcome is never invented."
+        ],
+        "de": [
+          "Jede Absicht ist bestätigt, protokollgemäß abgebrochen oder ausdrücklich offen; kein erfundenes Ergebnis."
+        ]
+      },
+      "limits": {
+        "es": [
+          "Las familias tienen textos y posibilidades distintas; no prometen un botón global de cancelar ni recuperación de todos los borradores. La pérdida total de recibos/fences exige diagnóstico."
+        ],
+        "en": [
+          "Families have different labels/actions; there is no promised universal cancel button or recovery of every draft. Total receipt/fence loss requires investigation."
+        ],
+        "de": [
+          "Familien besitzen unterschiedliche Beschriftungen/Aktionen; kein universeller Abbruchknopf oder Wiederherstellung jedes Entwurfs wird versprochen. Vollständiger Beleg-/Fence-Verlust erfordert Diagnose."
+        ]
+      },
+      "images": [],
+      "sources": [
+        {
+          "path": "docs/GUION-QA-MFA-F12-48-01.md",
+          "note": "Explicit reauthentication and pending-family workflow; historical48 candidate limits."
+        },
+        {
+          "path": "development/frontend/src/AdminUsers.jsx",
+          "note": "Creation pending journal and explicit check/retry."
+        },
+        {
+          "path": "development/frontend/src/MfaAccountPanel.jsx",
+          "note": "Own/admin MFA original request preservation."
+        },
+        {
+          "path": "docs/POLITICA-A04-RETENCION-Y-CORRELACION.md",
+          "note": "notRecorded and durable witness limits."
+        }
+      ],
+      "related": [
+        "mfa-verify",
+        "adm-audit",
+        "adm-users-create"
+      ]
+    },
+    {
+      "id": "mfa-policy",
+      "roles": [
+        "admin",
+        "tech",
+        "client"
+      ],
+      "edition": "native",
+      "title": {
+        "es": "Entender el plazo de 45 días y la exención global",
+        "en": "Understand the 45-day deadline and global exemption",
+        "de": "45-Tage-Frist und globale Ausnahme verstehen"
+      },
+      "summary": {
+        "es": "Usuarios, técnicos y administradores de clientes deben configurar MFA al vencer 45 días. Solo el administrador global con ambas capacidades globales está exento para su propia cuenta.",
+        "en": "Users, technicians and customer administrators must configure MFA after 45 days. Only a global administrator holding both global capabilities is exempt for their own account.",
+        "de": "Benutzer, Techniker und Kundenadministratoren müssen MFA nach 45 Tagen einrichten. Nur globale Administratoren mit beiden globalen Fähigkeiten sind für das eigene Konto ausgenommen."
+      },
+      "where": {
+        "es": "Aviso del dashboard → Gestionar mi MFA; Mi seguridad → Fecha límite de configuración",
+        "en": "Dashboard reminder → Manage my MFA; My security → Registration deadline",
+        "de": "Dashboard-Hinweis → Meine MFA verwalten; Meine Sicherheit → Einrichtungsfrist"
+      },
+      "prerequisites": {
+        "es": [
+          "Instalación con proveedor MFA real disponible y política activada de forma persistida; cuenta activa."
+        ],
+        "en": [
+          "An installation with a working real MFA provider and persistently activated policy; active account."
+        ],
+        "de": [
+          "Installation mit verfügbarem echtem MFA-Anbieter und dauerhaft aktivierter Richtlinie; aktives Konto."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "Abre Mi seguridad y lee el aviso y Fecha límite de configuración del servidor.",
+            "expect": "Se muestra el estado, días restantes o plazo vencido; el navegador no calcula una prórroga por su cuenta."
+          },
+          {
+            "action": "Si tu cuenta es nueva, cuenta desde creación; si ya existía, desde activación de la política. Configura MFA antes de la fecha.",
+            "expect": "La fecha se conserva tras reinicio y al desactivar un factor durante la gracia. No se reinician los 45 días."
+          },
+          {
+            "action": "Para comprobar una exención, un administrador consulta los permisos efectivos y verifica systemhaus.manage y security.manage en Todo el Systemhaus.",
+            "expect": "Una etiqueta «administrador», permisos de cliente o solo una de esas capacidades no concede exención."
+          },
+          {
+            "action": "Si el plazo venció, completa el enrolamiento requerido antes de volver a trabajar.",
+            "expect": "Contraseña sola y sesiones antiguas sin MFA no conceden acceso normal. Un reenrolamiento pendiente también obliga al global exento."
+          }
+        ],
+        "en": [
+          {
+            "action": "Open My security and read the server’s notice and Registration deadline.",
+            "expect": "State, days remaining or expired deadline appear; the browser does not grant its own extension."
+          },
+          {
+            "action": "For a new account count from creation; for an existing account from policy activation. Configure MFA before the date.",
+            "expect": "The date survives restart and deactivation during grace. The 45 days do not restart."
+          },
+          {
+            "action": "To check exemption, an administrator inspects effective permissions for both systemhaus.manage and security.manage at Entire Systemhaus scope.",
+            "expect": "An “administrator” label, client scopes or only one capability grants no exemption."
+          },
+          {
+            "action": "After expiry, complete required enrollment before resuming work.",
+            "expect": "Password alone and previous non-MFA sessions grant no normal access. Pending reenrollment also binds an exempt global administrator."
+          }
+        ],
+        "de": [
+          {
+            "action": "Meine Sicherheit öffnen und Serverhinweis sowie Einrichtungsfrist lesen.",
+            "expect": "Status, verbleibende Tage oder abgelaufene Frist erscheinen; der Browser gewährt keine Verlängerung."
+          },
+          {
+            "action": "Bei neuem Konto ab Erstellung, bei vorhandenem ab Richtlinienaktivierung rechnen. MFA vor Frist einrichten.",
+            "expect": "Die Frist bleibt nach Neustart und Deaktivierung während der Karenz erhalten. Keine neuen 45 Tage."
+          },
+          {
+            "action": "Für die Ausnahme effektive Rechte auf systemhaus.manage und security.manage jeweils Gesamtes Systemhaus prüfen lassen.",
+            "expect": "„Administrator“-Name, Kundenbereiche oder nur eine Fähigkeit gewähren keine Ausnahme."
+          },
+          {
+            "action": "Nach Fristablauf die erforderliche Einrichtung abschließen.",
+            "expect": "Passwort allein und alte Sitzungen ohne MFA erlauben keinen normalen Zugriff. Ausstehende Neueinrichtung bindet auch ausgenommene globale Administratoren."
+          }
+        ]
+      },
+      "results": {
+        "es": [
+          "Se conoce la fecha real y el motivo de la exigencia o exención sin cambiar relojes ni fechas SQL."
+        ],
+        "en": [
+          "The actual deadline and requirement/exemption reason are understood without changing clocks or SQL dates."
+        ],
+        "de": [
+          "Tatsächliche Frist und Grund der Pflicht/Ausnahme sind bekannt, ohne Uhr oder SQL-Daten zu ändern."
+        ]
+      },
+      "limits": {
+        "es": [
+          "Demo51 desactiva expresamente MFA. Un aviso «MFA no está disponible» no acredita exención ni configuración completa.",
+          "Perder una capacidad global puede quitar la exención; la comprobación vigente del servidor prevalece sobre una vista anterior.",
+          "La exención evita la obligación de configurar un factor por plazo; si el factor sigue activo, también el global debe verificarlo al iniciar sesión."
+        ],
+        "en": [
+          "Demo51 explicitly disables MFA. “MFA is not available” does not establish exemption or completed setup.",
+          "Losing a global capability may remove exemption; current server checks override an earlier view.",
+          "Exemption removes deadline-driven setup duty; while a factor remains active, the global administrator must still verify it at sign-in."
+        ],
+        "de": [
+          "Demo51 deaktiviert MFA ausdrücklich. „MFA ist nicht verfügbar“ belegt weder Ausnahme noch abgeschlossene Einrichtung.",
+          "Verlust einer globalen Fähigkeit kann die Ausnahme beenden; aktuelle Serverprüfung geht einer älteren Ansicht vor.",
+          "Die Ausnahme hebt nur die fristbedingte Einrichtungspflicht auf; solange ein Faktor aktiv bleibt, muss auch der globale Administrator ihn bei Anmeldung bestätigen."
+        ]
+      },
+      "images": [],
+      "sources": [
+        {
+          "path": "docs/DECISION-MFA-GRACIA-45-DIAS-29-10-2026.md",
+          "note": "User-confirmed grace and own-account global exemption."
+        },
+        {
+          "path": "development/server/src/RackClick.Server/MfaGraceEnforcement.cs",
+          "note": "Persisted policy and enforcement."
+        },
+        {
+          "path": "development/server/src/RackClick.Server/MfaAccountManagement.cs",
+          "note": "MfaAccountState, deadline and two global capabilities."
+        },
+        {
+          "path": "development/frontend/src/MfaAccountPanel.jsx",
+          "note": "MfaReminder and server-derived notice."
+        }
+      ],
+      "related": [
+        "mfa-enroll",
+        "mfa-own",
+        "adm-effective"
+      ]
+    },
+    {
+      "id": "mfa-enroll",
+      "roles": [
+        "admin",
+        "tech",
+        "client"
+      ],
+      "edition": "native",
+      "title": {
+        "es": "Configurar el autenticador por primera vez",
+        "en": "Set up the authenticator for the first time",
+        "de": "Authenticator erstmals einrichten"
+      },
+      "summary": {
+        "es": "El primer acceso con enrolamiento requiere confirmar un código del autenticador. Aceptar la contraseña solo crea un desafío restringido, sin abrir clientes.",
+        "en": "Enrollment sign-in requires confirming an authenticator code. Accepting the password creates only a restricted challenge, not client access.",
+        "de": "Die erste Einrichtung verlangt einen bestätigten Authenticator-Code. Ein richtiges Passwort erzeugt nur eine eingeschränkte Anfrage, keinen Kundenzugriff."
+      },
+      "where": {
+        "es": "Inicio de sesión → Configura tu autenticador",
+        "en": "Sign in → Set up your authenticator",
+        "de": "Anmeldung → Authenticator einrichten"
+      },
+      "prerequisites": {
+        "es": [
+          "Host con MFA disponible y cuenta que requiera enrolamiento; contraseña de aplicación y autenticador TOTP privado."
+        ],
+        "en": [
+          "A host with MFA available and an account requiring enrollment; application password and private TOTP authenticator."
+        ],
+        "de": [
+          "Host mit verfügbarem MFA und Konto mit Einrichtungspflicht; Anwendungspasswort und privater TOTP-Authenticator."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "En Usuario y Contraseña introduce tus credenciales y pulsa Iniciar sesión.",
+            "expect": "Si hace falta enrolar aparece Configura tu autenticador; no se muestra todavía el inventario."
+          },
+          {
+            "action": "Pulsa Configurar autenticador una vez y espera la preparación.",
+            "expect": "El QR y la Clave de configuración manual se muestran solo al titular en este formulario. No se envían a un generador QR externo."
+          },
+          {
+            "action": "En tu autenticador añade una cuenta basada en tiempo con seis dígitos y escanea el QR, o introduce la clave manual. Mantén ambos fuera de capturas.",
+            "expect": "El autenticador empieza a producir TOTP. Añadirlo en el móvil todavía no confirma el factor en RackClick."
+          },
+          {
+            "action": "Introduce Código de autenticación de seis dígitos y pulsa Confirmar autenticador e iniciar sesión.",
+            "expect": "Solo un código aceptado activa el factor, consume el desafío y concede una sesión nueva; entonces se abre la aplicación."
+          },
+          {
+            "action": "Cierra sesión y comprueba el siguiente acceso con un código actual distinto. Después prepara tus códigos de recuperación.",
+            "expect": "El siguiente login solicita verificación del factor activo. Los códigos de recuperación se generan expresamente, no por el mero enrolamiento."
+          }
+        ],
+        "en": [
+          {
+            "action": "Enter Username and Password and click Sign in.",
+            "expect": "When enrollment is required, Set up your authenticator appears; inventory stays unavailable."
+          },
+          {
+            "action": "Click Set up authenticator once and wait.",
+            "expect": "QR and Manual setup key are shown only to the holder in this form. No external QR-generation service receives them."
+          },
+          {
+            "action": "Add a time-based six-digit account in your authenticator and scan the QR or enter the manual key. Keep both out of screenshots.",
+            "expect": "The authenticator produces TOTP. Adding it on the phone does not yet confirm the RackClick factor."
+          },
+          {
+            "action": "Enter Six-digit authentication code and click Confirm authenticator and sign in.",
+            "expect": "Only an accepted code activates the factor, consumes the challenge and grants a new session; then the application opens."
+          },
+          {
+            "action": "Sign out and check the next sign-in with a different current code. Then prepare recovery codes.",
+            "expect": "The next sign-in verifies the active factor. Recovery codes require explicit generation; enrollment alone does not create them for you."
+          }
+        ],
+        "de": [
+          {
+            "action": "Benutzername und Passwort eingeben und Anmelden wählen.",
+            "expect": "Bei Einrichtungspflicht erscheint Authenticator einrichten; Inventar bleibt unzugänglich."
+          },
+          {
+            "action": "Authenticator einrichten einmal anklicken und warten.",
+            "expect": "QR und Schlüssel für die manuelle Einrichtung erscheinen nur dem Inhaber in diesem Formular. Kein externer QR-Dienst erhält sie."
+          },
+          {
+            "action": "Im Authenticator zeitbasiertes Konto mit sechs Ziffern hinzufügen, QR scannen oder Schlüssel manuell eingeben. Beides nicht fotografieren.",
+            "expect": "Der Authenticator erzeugt TOTP. Eintrag auf dem Telefon bestätigt den RackClick-Faktor noch nicht."
+          },
+          {
+            "action": "Sechsstelligen Authentifizierungscode eingeben und Authenticator bestätigen und anmelden wählen.",
+            "expect": "Erst ein akzeptierter Code aktiviert den Faktor, verbraucht die Anfrage und gewährt eine neue Sitzung."
+          },
+          {
+            "action": "Abmelden und nächste Anmeldung mit anderem aktuellen Code prüfen. Anschließend Wiederherstellungscodes vorbereiten.",
+            "expect": "Nächste Anmeldung prüft den aktiven Faktor. Wiederherstellungscodes werden ausdrücklich erzeugt, nicht allein durch Einrichtung."
+          }
+        ]
+      },
+      "results": {
+        "es": [
+          "Factor confirmado y acceso nuevo emitido después del segundo paso."
+        ],
+        "en": [
+          "A confirmed factor and new access issued after the second step."
+        ],
+        "de": [
+          "Bestätigter Faktor und erst nach zweitem Schritt gewährter Zugriff."
+        ]
+      },
+      "limits": {
+        "es": [
+          "No disponible en Demo51. Un desafío caducado requiere Volver al inicio de sesión; no continúes con un QR o respuesta antiguos.",
+          "Nunca publiques QR, semilla, TOTP ni claves, aunque pertenezcan al laboratorio."
+        ],
+        "en": [
+          "Unavailable in Demo51. For an expired challenge use Back to sign in; do not continue using an old QR/response.",
+          "Never publish QR, seed, TOTP or keys, including laboratory material."
+        ],
+        "de": [
+          "In Demo51 nicht verfügbar. Bei abgelaufener Anfrage Zurück zur Anmeldung; alten QR/alte Antwort nicht weiterverwenden.",
+          "QR, Seed, TOTP oder Schlüssel niemals veröffentlichen, auch nicht aus dem Labor."
+        ]
+      },
+      "images": [],
+      "sources": [
+        {
+          "path": "development/frontend/src/MfaChallengeForm.jsx",
+          "note": "Enrollment form and locally rendered QR."
+        },
+        {
+          "path": "development/frontend/src/mfa-words.ts",
+          "note": "EN/DE/ES field/button labels."
+        },
+        {
+          "path": "development/server/src/RackClick.Server/MfaStore.Enrollment.cs",
+          "note": "StartEnrollment and ConfirmEnrollment transaction."
+        },
+        {
+          "path": "development/server/src/RackClick.Server/Program.cs",
+          "note": "Challenge routes and cookie/session separation."
+        }
+      ],
+      "related": [
+        "mfa-verify",
+        "mfa-codes-generate",
+        "mfa-policy"
+      ]
+    },
+    {
+      "id": "mfa-verify",
+      "roles": [
+        "admin",
+        "tech",
+        "client"
+      ],
+      "edition": "native",
+      "title": {
+        "es": "Entrar con MFA y reautenticar sin repetir cambios",
+        "en": "Sign in with MFA and reauthenticate without repeating changes",
+        "de": "Mit MFA anmelden und erneut authentifizieren, ohne Änderungen zu wiederholen"
+      },
+      "summary": {
+        "es": "Un factor activo añade verificación tras la contraseña. El mismo diálogo puede aparecer al recuperar una sesión de un panel, pero no confirma automáticamente el trabajo pendiente.",
+        "en": "An active factor adds verification after the password. The same dialog can appear during panel reauthentication, without automatically confirming pending work.",
+        "de": "Ein aktiver Faktor verlangt nach dem Passwort Bestätigung. Derselbe Dialog kann bei Neuanmeldung eines Bereichs erscheinen, bestätigt aber offene Arbeit nicht automatisch."
+      },
+      "where": {
+        "es": "Inicio de sesión → Verifica tu inicio de sesión; o panel pendiente → Iniciar sesión de nuevo",
+        "en": "Sign in → Verify your sign-in; or pending panel → Sign in again",
+        "de": "Anmeldung → Anmeldung bestätigen; oder offener Bereich → Erneut anmelden"
+      },
+      "prerequisites": {
+        "es": [
+          "Cuenta activa con factor confirmado y código TOTP actual; host con proveedor disponible."
+        ],
+        "en": [
+          "Active account with confirmed factor and current TOTP code; host with available provider."
+        ],
+        "de": [
+          "Aktives Konto mit bestätigtem Faktor und aktuellem TOTP-Code; Host mit verfügbarem Anbieter."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "Introduce usuario y contraseña; si recuperas una solicitud, usa la cuenta original indicada en ese panel.",
+            "expect": "El desafío no concede aún acceso a API ni cambia el destinatario del trabajo pendiente."
+          },
+          {
+            "action": "En Verifica tu inicio de sesión introduce exactamente seis dígitos actuales y pulsa Verificar e iniciar sesión.",
+            "expect": "Un código aceptado crea sesión y CSRF nuevos. No reutilices uno ya aceptado ni confundas el código con la contraseña."
+          },
+          {
+            "action": "Si el código se rechaza, revisa el autenticador y utiliza su siguiente código; si hay límite de intentos, espera el aviso.",
+            "expect": "Un rechazo no abre clientes. No fuerces intentos en la única cuenta administrativa que necesitas."
+          },
+          {
+            "action": "Si venías de un borrador, vuelve al panel original y pulsa su consulta de resultado; si fue un login normal, abre Clientes.",
+            "expect": "Reautenticar no reenvía escrituras. Un diálogo sobre un borrador no es prueba de que ese borrador se guardó."
+          }
+        ],
+        "en": [
+          {
+            "action": "Enter username/password; when recovering a request, use the original account named by that panel.",
+            "expect": "The challenge grants no API access yet and does not change the pending work’s target."
+          },
+          {
+            "action": "In Verify your sign-in enter exactly six current digits and click Verify and sign in.",
+            "expect": "An accepted code creates a new session and CSRF. Do not reuse an accepted code or confuse it with the password."
+          },
+          {
+            "action": "If rejected, check the authenticator and use its next code; obey any attempt-limit notice.",
+            "expect": "Rejection grants no client access. Do not exhaust attempts on the only administrator you need."
+          },
+          {
+            "action": "If coming from a draft, return to its original panel and check the result; after ordinary login, open Clients.",
+            "expect": "Reauthentication resends no writes. A dialog over a draft does not prove that the draft was saved."
+          }
+        ],
+        "de": [
+          {
+            "action": "Benutzername/Passwort eingeben; bei Auftragswiederaufnahme das im Bereich genannte Originalkonto verwenden.",
+            "expect": "Die Anfrage gewährt noch keinen API-Zugriff und ändert kein Auftragsziel."
+          },
+          {
+            "action": "Unter Anmeldung bestätigen genau sechs aktuelle Ziffern eingeben und Bestätigen und anmelden wählen.",
+            "expect": "Ein akzeptierter Code erzeugt neue Sitzung und CSRF. Akzeptierten Code nicht wiederverwenden oder mit Passwort verwechseln."
+          },
+          {
+            "action": "Bei Ablehnung Authenticator prüfen und nächsten Code nutzen; Wartehinweis bei Versuchslimit beachten.",
+            "expect": "Ablehnung öffnet keine Kunden. Die einzige benötigte Administratorkennung nicht durch Versuche sperren."
+          },
+          {
+            "action": "Nach Entwurf zum Originalbereich zurückkehren und Ergebnis prüfen; nach normaler Anmeldung Kunden öffnen.",
+            "expect": "Neuanmeldung sendet keine Schreibvorgänge. Ein Dialog über Entwurf belegt keine Speicherung."
+          }
+        ]
+      },
+      "results": {
+        "es": [
+          "Acceso con segundo factor o rechazo explícito sin saltarse la verificación."
+        ],
+        "en": [
+          "Second-factor access or explicit rejection without bypassing verification."
+        ],
+        "de": [
+          "Zugriff mit zweitem Faktor oder ausdrückliche Ablehnung ohne Umgehung."
+        ]
+      },
+      "limits": {
+        "es": [
+          "Demo51 no permite probar este recorrido. Una captura de reautenticación anidada no representa necesariamente el primer login de una instalación.",
+          "Volver al inicio de sesión abandona el formulario; no desactiva el factor ni cancela una operación de inventario."
+        ],
+        "en": [
+          "Demo51 cannot exercise this flow. A nested reauthentication screenshot does not necessarily depict a fresh installation’s first login.",
+          "Back to sign in leaves the form; it does not deactivate the factor or cancel an inventory operation."
+        ],
+        "de": [
+          "Demo51 erlaubt diesen Ablauf nicht. Ein Screenshot verschachtelter Neuanmeldung zeigt nicht zwingend die Erstanmeldung einer Installation.",
+          "Zurück zur Anmeldung verlässt das Formular; deaktiviert weder Faktor noch offenen Inventarvorgang."
+        ]
+      },
+      "images": [],
+      "sources": [
+        {
+          "path": "development/frontend/src/MfaChallengeForm.jsx",
+          "note": "Verify/recovery modes and challenge identity guards."
+        },
+        {
+          "path": "development/frontend/src/mfa-words.ts",
+          "note": "Verification and error labels."
+        },
+        {
+          "path": "development/server/src/RackClick.Server/MfaStore.cs",
+          "note": "CompleteVerify and replay protection."
+        },
+        {
+          "path": "docs/GUION-QA-MFA-F12-48-01.md",
+          "note": "Normal login versus explicit family reauthentication."
+        }
+      ],
+      "related": [
+        "adm-unconfirmed",
+        "mfa-codes-redeem",
+        "mfa-enroll"
+      ]
+    },
+    {
+      "id": "mfa-own",
+      "roles": [
+        "admin",
+        "tech",
+        "client"
+      ],
+      "edition": "native",
+      "title": {
+        "es": "Activar, desactivar o cambiar tu propio autenticador",
+        "en": "Activate, deactivate or change your own authenticator",
+        "de": "Eigenen Authenticator aktivieren, deaktivieren oder wechseln"
+      },
+      "summary": {
+        "es": "Mi seguridad confirma tus cambios con contraseña actual. Un factor activo exige una sesión que ya completó MFA; la exención global no elimina estas comprobaciones.",
+        "en": "My security confirms own-account changes with the current password. An active factor requires an MFA-verified session; global exemption does not remove these checks.",
+        "de": "Meine Sicherheit bestätigt eigene Änderungen mit aktuellem Passwort. Ein aktiver Faktor verlangt MFA-bestätigte Sitzung; globale Ausnahme hebt diese Prüfungen nicht auf."
+      },
+      "where": {
+        "es": "Barra lateral → Mi seguridad → Autenticación multifactor",
+        "en": "Sidebar → My security → Multifactor authentication",
+        "de": "Seitenleiste → Meine Sicherheit → Mehrstufige Authentifizierung"
+      },
+      "prerequisites": {
+        "es": [
+          "Proveedor disponible, contraseña actual y, si hay factor activo, sesión MFA verificada. No uses Métodos de autenticación de otro usuario para tu propia cuenta."
+        ],
+        "en": [
+          "Available provider, current password and an MFA-verified session when a factor is active. Do not use another-user Authentication methods for your own account."
+        ],
+        "de": [
+          "Verfügbarer Anbieter, aktuelles Passwort und bei aktivem Faktor MFA-bestätigte Sitzung. Nicht den Fremdkonto-Bereich für das eigene Konto verwenden."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "Abre Mi seguridad y pulsa Actualizar estado; comprueba el usuario, estado del factor y fecha límite.",
+            "expect": "Los botones habilitados se derivan de la política del servidor, no de un permiso decidido por el navegador."
+          },
+          {
+            "action": "Elige Activar MFA para exigir configuración, Desactivar MFA si se permite o Exigir una nueva configuración del autenticador para reemplazarlo.",
+            "expect": "Activar obliga al siguiente enrolamiento cuando falta factor; restablecer invalida el anterior. Desactivar no amplía los 45 días."
+          },
+          {
+            "action": "Introduce Tu contraseña actual, marca Entiendo el efecto sobre esta cuenta y sus sesiones y pulsa Confirmar cambio.",
+            "expect": "Solo el recibo del servidor confirma. Se terminan las sesiones y desafíos de esa cuenta; desactivar/restablecer retira los códigos anteriores."
+          },
+          {
+            "action": "Inicia sesión de nuevo y completa el enrolamiento si quedó pendiente. Tras cambiar de autenticador genera nuevos códigos de recuperación.",
+            "expect": "Un global exento tampoco puede cancelar un reenrolamiento pendiente desactivando MFA. El factor nuevo se confirma antes del acceso normal."
+          }
+        ],
+        "en": [
+          {
+            "action": "Open My security, click Refresh status and check user, factor state and deadline.",
+            "expect": "Enabled actions follow server policy, not browser-decided authority."
+          },
+          {
+            "action": "Choose Activate MFA to require setup, Deactivate MFA when allowed, or Require authenticator setup again to replace it.",
+            "expect": "Activation requires next enrollment when no factor exists; reset invalidates the old factor. Deactivation does not extend 45 days."
+          },
+          {
+            "action": "Enter Your current password, acknowledge the effect on account/sessions and click Confirm change.",
+            "expect": "Only a server receipt confirms it. Account sessions/challenges end; deactivation/reset removes previous recovery codes."
+          },
+          {
+            "action": "Sign in again and complete pending enrollment. After changing authenticators, generate new recovery codes.",
+            "expect": "An exempt global administrator cannot cancel pending reenrollment by deactivating MFA. Confirm the new factor before normal access."
+          }
+        ],
+        "de": [
+          {
+            "action": "Meine Sicherheit öffnen, Status aktualisieren und Benutzer, Faktorstatus sowie Frist prüfen.",
+            "expect": "Freigegebene Aktionen folgen Serverrichtlinie, nicht einer Browserberechtigung."
+          },
+          {
+            "action": "MFA aktivieren, soweit erlaubt MFA deaktivieren oder Neue Authenticator-Einrichtung verlangen wählen.",
+            "expect": "Aktivierung fordert Einrichtung bei fehlendem Faktor; Reset macht alten Faktor ungültig. Deaktivierung verlängert die Frist nicht."
+          },
+          {
+            "action": "Ihr aktuelles Passwort eingeben, Konten-/Sitzungsauswirkung bestätigen und Änderung bestätigen wählen.",
+            "expect": "Erst der Serverbeleg bestätigt. Kontositzungen/-anfragen enden; Deaktivieren/Reset entfernt alte Wiederherstellungscodes."
+          },
+          {
+            "action": "Erneut anmelden und offene Einrichtung abschließen. Nach Wechsel neue Wiederherstellungscodes erzeugen.",
+            "expect": "Auch ausgenommene globale Administratoren können offene Neueinrichtung nicht durch Deaktivierung abbrechen. Neuer Faktor vor normalem Zugriff."
+          }
+        ]
+      },
+      "results": {
+        "es": [
+          "Cambio propio confirmado con reautenticación y política conservada."
+        ],
+        "en": [
+          "An own-account change confirmed with reauthentication and policy preserved."
+        ],
+        "de": [
+          "Eigene Änderung mit Neuauthentifizierung bestätigt; Richtlinie bleibt erhalten."
+        ]
+      },
+      "limits": {
+        "es": [
+          "Después del plazo solo el global con ambas capacidades globales puede desactivar su propio factor. Un administrador no usa esa exención sobre otra persona.",
+          "En Demo51 el panel informa indisponibilidad y no confirma cambios. No habilites configuración a mano para saltar ese límite."
+        ],
+        "en": [
+          "After the deadline only a global administrator holding both global capabilities can deactivate their own factor. This exemption cannot be used on someone else.",
+          "Demo51 reports unavailability and confirms no changes. Do not manually enable configuration to bypass that limit."
+        ],
+        "de": [
+          "Nach Frist darf nur ein globaler Administrator mit beiden globalen Fähigkeiten den eigenen Faktor deaktivieren. Die Ausnahme gilt nicht für andere.",
+          "Demo51 meldet Nichtverfügbarkeit und bestätigt keine Änderungen. Konfiguration nicht manuell zur Umgehung ändern."
+        ]
+      },
+      "images": [],
+      "sources": [
+        {
+          "path": "development/frontend/src/MfaAccountPanel.jsx",
+          "note": "Self form, password/ack and original-request journal."
+        },
+        {
+          "path": "development/frontend/src/mfa-account-words.ts",
+          "note": "Own-account action labels and policy notices."
+        },
+        {
+          "path": "development/server/src/RackClick.Server/MfaAccountManagement.cs",
+          "note": "ChangeMfaAccount checks, revocation and deadline rules."
+        },
+        {
+          "path": "docs/PASO-034-ADMINISTRACION-MFA.md",
+          "note": "Reviewed self/admin distinction."
+        }
+      ],
+      "related": [
+        "mfa-admin-methods",
+        "mfa-policy",
+        "mfa-codes-generate",
+        "adm-unconfirmed"
+      ]
+    },
+    {
+      "id": "mfa-admin-methods",
+      "roles": [
+        "admin"
+      ],
+      "edition": "native",
+      "title": {
+        "es": "Administrar los métodos MFA de otra persona",
+        "en": "Manage another person’s MFA methods",
+        "de": "MFA-Methoden einer anderen Person verwalten"
+      },
+      "summary": {
+        "es": "El administrador gestiona requisitos o restablecimientos; nunca recibe el QR ni la semilla del usuario. La persona confirma su autenticador en su propio login.",
+        "en": "Administrators manage requirements/resets, never the user’s QR or seed. The person confirms their authenticator during their own sign-in.",
+        "de": "Administratoren verwalten Pflicht/Reset, erhalten aber keinen fremden QR oder Seed. Der Inhaber bestätigt seinen Authenticator bei eigener Anmeldung."
+      },
+      "where": {
+        "es": "Usuarios → Usuario seleccionado → Métodos de autenticación",
+        "en": "Users → Selected user → Authentication methods",
+        "de": "Benutzer → Gewählter Benutzer → Authentifizierungsmethoden"
+      },
+      "prerequisites": {
+        "es": [
+          "security.manage global permite consultar el estado ajeno. Para cambiarlo se requiere además una sesión administrativa que haya completado MFA y una cuenta destinataria activa. Para tu propio factor usa Mi seguridad."
+        ],
+        "en": [
+          "Global security.manage permits reading another account’s status. Changes additionally require an MFA-verified administrative session and active target account. Use My security for your own factor."
+        ],
+        "de": [
+          "Globales security.manage erlaubt Lesen des fremden Status. Änderungen benötigen zusätzlich MFA-bestätigte Administratorsitzung und aktives Zielkonto. Eigenen Faktor unter Meine Sicherheit verwalten."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "Selecciona el usuario por nombre/ID y abre Métodos de autenticación; pulsa Actualizar estado.",
+            "expect": "El estado y fecha son del destinatario. No hay un QR ajeno ni campo para que el administrador introduzca una semilla por él."
+          },
+          {
+            "action": "Elige Activar MFA para exigir enrolamiento o Exigir una nueva configuración del autenticador para reemplazar uno perdido.",
+            "expect": "Restablecer desactiva el factor anterior. El cambio no se ejecuta por seleccionar una opción."
+          },
+          {
+            "action": "Lee el efecto, marca la confirmación y pulsa Confirmar cambio.",
+            "expect": "El commit revoca sesiones/desafíos del destinatario y registra auditoría. Este formulario no pide la contraseña del destinatario."
+          },
+          {
+            "action": "Pide al titular iniciar sesión con su propia contraseña y configurar/confirmar el autenticador nuevo. Después actualiza su estado.",
+            "expect": "La administración no concede acceso completo por sí sola; el titular debe confirmar el factor."
+          }
+        ],
+        "en": [
+          {
+            "action": "Select the user by name/ID, open Authentication methods and click Refresh status.",
+            "expect": "State/date belong to the target. There is no other-user QR or field for an administrator to enter their seed."
+          },
+          {
+            "action": "Choose Activate MFA to require enrollment or Require authenticator setup again for a lost-factor replacement.",
+            "expect": "Reset disables the old factor. Merely choosing an action does not execute it."
+          },
+          {
+            "action": "Read the effect, acknowledge it and click Confirm change.",
+            "expect": "Commit revokes the target’s sessions/challenges and records audit. This form does not ask for the target’s password."
+          },
+          {
+            "action": "Ask the holder to sign in with their own password and configure/confirm the new authenticator. Then refresh their state.",
+            "expect": "Administration alone grants no full access; the holder must confirm the factor."
+          }
+        ],
+        "de": [
+          {
+            "action": "Benutzer anhand Name/ID wählen, Authentifizierungsmethoden öffnen und Status aktualisieren.",
+            "expect": "Status/Frist gehören zum Ziel. Kein fremder QR und kein Feld für stellvertretende Seed-Eingabe."
+          },
+          {
+            "action": "MFA aktivieren für Einrichtungspflicht oder Neue Authenticator-Einrichtung verlangen bei Verlust wählen.",
+            "expect": "Reset deaktiviert den alten Faktor. Auswahl allein führt nichts aus."
+          },
+          {
+            "action": "Auswirkungen lesen, bestätigen und Änderung bestätigen wählen.",
+            "expect": "Commit widerruft Zielsitzungen/-anfragen und protokolliert. Das Formular verlangt nicht das Passwort des Zielbenutzers."
+          },
+          {
+            "action": "Inhaber mit eigenem Passwort anmelden und neuen Authenticator bestätigen lassen. Danach Status aktualisieren.",
+            "expect": "Verwaltung allein gewährt keinen Vollzugriff; der Inhaber muss den Faktor bestätigen."
+          }
+        ]
+      },
+      "results": {
+        "es": [
+          "Requisito o restablecimiento confirmado sin revelar el factor del usuario al administrador."
+        ],
+        "en": [
+          "Confirmed requirement/reset without disclosing the user’s factor to the administrator."
+        ],
+        "de": [
+          "Bestätigte Pflicht/Zurücksetzung ohne Offenlegung des fremden Faktors."
+        ]
+      },
+      "limits": {
+        "es": [
+          "Desactivar no cancela un reenrolamiento pendiente ni amplía la gracia. Tras el plazo no se permite desactivar otro usuario aprovechando tu exención global.",
+          "No disponible en Demo51. La disponibilidad del proveedor se comprueba por instalación; una captura del host de pruebas no habilita QA."
+        ],
+        "en": [
+          "Deactivation cannot cancel pending reenrollment or extend grace. Your global exemption cannot deactivate another user after expiry.",
+          "Unavailable in Demo51. Provider availability is installation-specific; a test-host screenshot does not enable QA."
+        ],
+        "de": [
+          "Deaktivieren beendet keine offene Neueinrichtung und verlängert keine Karenz. Eigene globale Ausnahme gilt nicht für fremde Konten nach Frist.",
+          "In Demo51 nicht verfügbar. Anbieterstatus gilt je Installation; ein Testhost-Screenshot aktiviert keine QA."
+        ]
+      },
+      "images": [],
+      "sources": [
+        {
+          "path": "development/frontend/src/MfaAccountPanel.jsx",
+          "note": "Admin target, self-service rejection and no target password."
+        },
+        {
+          "path": "development/server/src/RackClick.Server/MfaAccountEndpoints.cs",
+          "note": "ReadUserMfaStatus and UserMfa action routes."
+        },
+        {
+          "path": "development/server/src/RackClick.Server/MfaAccountManagement.cs",
+          "note": "RequireMfaManagementActor and own-only exemption."
+        },
+        {
+          "path": "docs/PASO-034-ADMINISTRACION-MFA.md",
+          "note": "Reviewed management authority and effect."
+        }
+      ],
+      "related": [
+        "mfa-own",
+        "mfa-enroll",
+        "mfa-policy",
+        "adm-audit"
+      ]
+    },
+    {
+      "id": "mfa-codes-generate",
+      "roles": [
+        "admin",
+        "tech",
+        "client"
+      ],
+      "edition": "native",
+      "title": {
+        "es": "Generar y custodiar diez códigos de recuperación",
+        "en": "Generate and safeguard ten recovery codes",
+        "de": "Zehn Wiederherstellungscodes erzeugen und verwahren"
+      },
+      "summary": {
+        "es": "Los códigos personales son de un solo uso y solo se muestran en la primera respuesta de generación. Generarlos reemplaza todos los anteriores.",
+        "en": "Personal codes are single-use and shown only in the first generation response. Generating replaces every previous code.",
+        "de": "Persönliche Codes gelten einmalig und erscheinen nur in der ersten Erzeugungsantwort. Neue Erzeugung ersetzt alle bisherigen Codes."
+      },
+      "where": {
+        "es": "Mi seguridad → Códigos de recuperación",
+        "en": "My security → Recovery codes",
+        "de": "Meine Sicherheit → Wiederherstellungscodes"
+      },
+      "prerequisites": {
+        "es": [
+          "MFA disponible, factor activo, sesión que completó MFA y contraseña actual. Prepara custodia privada fuera del servidor."
+        ],
+        "en": [
+          "Available MFA, active factor, MFA-verified session and current password. Prepare private storage outside the server."
+        ],
+        "de": [
+          "Verfügbares MFA, aktiver Faktor, MFA-bestätigte Sitzung und aktuelles Passwort. Private Aufbewahrung außerhalb des Servers vorbereiten."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "Abre Códigos de recuperación y lee Códigos sin usar.",
+            "expect": "El contador no revela los valores anteriores. Una sesión sin segundo factor debe verificarse antes de generar."
+          },
+          {
+            "action": "Introduce Contraseña actual y marca que generar códigos reemplaza todos los anteriores; pulsa Generar diez códigos de recuperación.",
+            "expect": "El servidor confirma una generación para tu propia cuenta. No es una acción administrativa para ver códigos ajenos."
+          },
+          {
+            "action": "Guárdalos privadamente o usa Descargar mis códigos y verifica que el archivo quedó bajo tu control fuera de esta instalación.",
+            "expect": "Solo esta respuesta muestra los diez valores. El archivo descargado contiene material secreto; no lo adjuntes a incidencias ni al repositorio."
+          },
+          {
+            "action": "Pulsa Ya los guardé; ocultar códigos y conserva tu copia separada del autenticador.",
+            "expect": "Se eliminan de la vista. Recibos, consultas y reintentos no vuelven a mostrarlos; si se perdieron, genera expresamente un conjunto nuevo."
+          }
+        ],
+        "en": [
+          {
+            "action": "Open Recovery codes and read Unused codes.",
+            "expect": "The count does not reveal prior values. A session without second-factor verification must verify first."
+          },
+          {
+            "action": "Enter Current password, acknowledge replacement of all prior codes and click Generate ten recovery codes.",
+            "expect": "The server confirms generation for your own account. Administrators cannot use this to view someone else’s codes."
+          },
+          {
+            "action": "Store them privately or use Download my codes and verify the file is under your control outside this installation.",
+            "expect": "Only this response shows all ten values. The download contains secrets; keep it out of issue reports and the repository."
+          },
+          {
+            "action": "Click I saved them safely; hide codes and keep the copy separate from the authenticator.",
+            "expect": "Values leave the view. Receipts/checks/retries cannot show them again; explicitly generate a replacement set if lost."
+          }
+        ],
+        "de": [
+          {
+            "action": "Wiederherstellungscodes öffnen und Unbenutzte Codes lesen.",
+            "expect": "Die Anzahl zeigt keine früheren Werte. Ohne zweiten Faktor zuerst Sitzung bestätigen."
+          },
+          {
+            "action": "Aktuelles Passwort eingeben, Ersetzung aller bisherigen Codes bestätigen und Zehn Wiederherstellungscodes erzeugen wählen.",
+            "expect": "Der Server bestätigt Erzeugung für das eigene Konto. Fremde Codes sind auch für Administratoren nicht sichtbar."
+          },
+          {
+            "action": "Privat sichern oder Meine Codes herunterladen nutzen und Datei außerhalb der Installation unter eigener Kontrolle prüfen.",
+            "expect": "Nur diese Antwort zeigt zehn Werte. Die Datei enthält Geheimnisse und gehört nicht in Tickets oder Repository."
+          },
+          {
+            "action": "Sicher gespeichert; Codes ausblenden wählen und Kopie getrennt vom Authenticator behalten.",
+            "expect": "Werte verschwinden. Belege/Abfragen/Wiederholungen zeigen sie nicht erneut; bei Verlust ausdrücklich Ersatz erzeugen."
+          }
+        ]
+      },
+      "results": {
+        "es": [
+          "Conjunto personal nuevo custodiado; códigos anteriores retirados."
+        ],
+        "en": [
+          "A safeguarded new personal set; prior codes retired."
+        ],
+        "de": [
+          "Neuer persönlicher Satz verwahrt; alte Codes ungültig."
+        ]
+      },
+      "limits": {
+        "es": [
+          "No se generan automáticamente al enrolar. Demo51 no puede generar ni canjear códigos. Una descarga iniciada no demuestra que guardaste el archivo.",
+          "Si la respuesta fue incierta, usa Comprobar solicitud original. Un recibo confirmado sin valores no permite reconstruirlos."
+        ],
+        "en": [
+          "Codes are not automatically generated by enrollment. Demo51 cannot generate/redeem them. Starting a download does not prove file storage.",
+          "For an uncertain response use Check original request. A confirmed receipt without values cannot reconstruct them."
+        ],
+        "de": [
+          "Einrichtung erzeugt Codes nicht automatisch. Demo51 kann sie weder erzeugen noch einlösen. Downloadstart belegt keine gespeicherte Datei.",
+          "Bei ungewisser Antwort Ursprüngliche Anfrage prüfen. Ein bestätigter Beleg ohne Werte kann sie nicht rekonstruieren."
+        ]
+      },
+      "images": [],
+      "sources": [
+        {
+          "path": "development/frontend/src/MfaRecoveryCodesPanel.jsx",
+          "note": "Explicit generation, one-time display, download and hide."
+        },
+        {
+          "path": "development/frontend/src/mfa-recovery-words.ts",
+          "note": "Recovery labels and single-use guidance."
+        },
+        {
+          "path": "development/server/src/RackClick.Server/MfaAccountRecoveryCodes.cs",
+          "note": "Own-authority and first-response-only values."
+        },
+        {
+          "path": "docs/PASO-028-CIERRE-CODIGOS-MFA.md",
+          "note": "Technical closure versus operational integration and custody."
+        }
+      ],
+      "related": [
+        "mfa-codes-redeem",
+        "mfa-own",
+        "adm-unconfirmed"
+      ]
+    },
+    {
+      "id": "mfa-codes-redeem",
+      "roles": [
+        "admin",
+        "tech",
+        "client"
+      ],
+      "edition": "native",
+      "title": {
+        "es": "Recuperar la cuenta tras perder el autenticador",
+        "en": "Recover an account after losing the authenticator",
+        "de": "Konto nach Authenticator-Verlust wiederherstellen"
+      },
+      "summary": {
+        "es": "La contraseña y un código guardado solo abren un enrolamiento restringido. No dan acceso completo hasta confirmar un autenticador nuevo.",
+        "en": "Password plus a saved recovery code permits only restricted enrollment. Full access requires confirming a new authenticator.",
+        "de": "Passwort und gespeicherter Code erlauben nur eingeschränkte Neueinrichtung. Vollzugriff verlangt einen bestätigten neuen Authenticator."
+      },
+      "where": {
+        "es": "Verifica tu inicio de sesión → Perdí mi autenticador",
+        "en": "Verify your sign-in → I lost my authenticator",
+        "de": "Anmeldung bestätigen → Ich habe meinen Authenticator verloren"
+      },
+      "prerequisites": {
+        "es": [
+          "Contraseña válida, código de recuperación propio previamente guardado, cuenta utilizable y almacén MFA disponible."
+        ],
+        "en": [
+          "Valid password, a previously saved own recovery code, usable account and available MFA store."
+        ],
+        "de": [
+          "Gültiges Passwort, zuvor gesicherter eigener Wiederherstellungscode, nutzbares Konto und verfügbarer MFA-Speicher."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "Inicia sesión con usuario y contraseña; en el desafío pulsa Perdí mi autenticador.",
+            "expect": "Se ofrece Código de recuperación sin mostrar inventario. Usar código del autenticador vuelve a la entrada TOTP."
+          },
+          {
+            "action": "Introduce un código propio guardado, completo, con o sin guiones, y pulsa Recuperar y configurar un autenticador nuevo.",
+            "expect": "Un canje válido consume el conjunto anterior y revoca sesiones/desafíos; solo queda autorizado el enrolamiento nuevo."
+          },
+          {
+            "action": "Configura el autenticador nuevo y confirma un TOTP actual mediante Confirmar autenticador e iniciar sesión.",
+            "expect": "Únicamente la confirmación nueva abre la API. La exención global no omite un enrolamiento pendiente."
+          },
+          {
+            "action": "Cierra sesión, comprueba el nuevo factor y genera un conjunto nuevo de códigos desde Mi seguridad.",
+            "expect": "La identidad, grupos y capacidades se conservan; los códigos antiguos no vuelven a servir."
+          }
+        ],
+        "en": [
+          {
+            "action": "Sign in with username/password; in the challenge click I lost my authenticator.",
+            "expect": "Recovery code is offered without opening inventory. Use authenticator code returns to TOTP entry."
+          },
+          {
+            "action": "Enter one complete saved code, with/without hyphens, and click Recover and set up a new authenticator.",
+            "expect": "Valid redemption consumes the previous set and revokes sessions/challenges; only new enrollment is authorized."
+          },
+          {
+            "action": "Set up the new authenticator and confirm a current TOTP with Confirm authenticator and sign in.",
+            "expect": "Only the new confirmation opens the API. Global exemption does not bypass pending enrollment."
+          },
+          {
+            "action": "Sign out, verify the new factor and generate a new set from My security.",
+            "expect": "Identity, groups and capabilities are retained; old codes never become usable again."
+          }
+        ],
+        "de": [
+          {
+            "action": "Mit Benutzername/Passwort anmelden und Ich habe meinen Authenticator verloren wählen.",
+            "expect": "Wiederherstellungscode erscheint ohne Inventarzugriff. Authenticator-Code verwenden kehrt zu TOTP zurück."
+          },
+          {
+            "action": "Gespeicherten vollständigen Code mit/ohne Bindestriche eingeben und Wiederherstellen und neuen Authenticator einrichten wählen.",
+            "expect": "Gültiges Einlösen verbraucht bisherigen Satz und widerruft Sitzungen/Anfragen; nur Neueinrichtung ist erlaubt."
+          },
+          {
+            "action": "Neuen Authenticator einrichten und aktuellen TOTP mit Authenticator bestätigen und anmelden bestätigen.",
+            "expect": "Erst neue Bestätigung öffnet die API. Globale Ausnahme umgeht keine offene Einrichtung."
+          },
+          {
+            "action": "Abmelden, neuen Faktor prüfen und neuen Satz unter Meine Sicherheit erzeugen.",
+            "expect": "Identität, Gruppen und Rechte bleiben erhalten; alte Codes werden nicht wieder gültig."
+          }
+        ]
+      },
+      "results": {
+        "es": [
+          "Cuenta recuperada mediante factor nuevo, sin sesión directa por presentar el código de recuperación."
+        ],
+        "en": [
+          "Account recovered through a new factor, never a direct session from presenting a recovery code."
+        ],
+        "de": [
+          "Konto über neuen Faktor wiederhergestellt, nie direkte Sitzung allein durch Wiederherstellungscode."
+        ]
+      },
+      "limits": {
+        "es": [
+          "Sin contraseña o códigos válidos, o con pérdida del almacén, no sigas probando esta vía. Pide restablecimiento administrativo o el procedimiento local adecuado.",
+          "No disponible en Demo51; no ensayes pérdida en la única cuenta global necesaria ni publiques los valores."
+        ],
+        "en": [
+          "Without valid password/codes, or after store loss, stop this route. Request authorized administrative reset or the proper local procedure.",
+          "Unavailable in Demo51; do not simulate loss on the sole needed global account or publish values."
+        ],
+        "de": [
+          "Ohne gültiges Passwort/Codes oder bei Speicherverlust diesen Weg beenden. Autorisierten administrativen Reset oder passendes lokales Verfahren anfordern.",
+          "In Demo51 nicht verfügbar; Verlust nicht am einzigen benötigten globalen Konto simulieren und keine Werte veröffentlichen."
+        ]
+      },
+      "images": [],
+      "sources": [
+        {
+          "path": "development/frontend/src/MfaChallengeForm.jsx",
+          "note": "Recovery toggle, code entry and replacement challenge."
+        },
+        {
+          "path": "development/server/src/RackClick.Server/MfaStore.Recovery.cs",
+          "note": "RedeemRecoveryCode, restricted enrollment and transaction."
+        },
+        {
+          "path": "docs/PASO-028-CIERRE-CODIGOS-MFA.md",
+          "note": "Preserved identity and no bypass for last/global administrator."
+        }
+      ],
+      "related": [
+        "mfa-codes-generate",
+        "mfa-enroll",
+        "mfa-admin-methods",
+        "mfa-emergency"
+      ]
+    },
+    {
+      "id": "mfa-emergency",
+      "roles": [
+        "operator",
+        "admin"
+      ],
+      "edition": "source51",
+      "title": {
+        "es": "Emergencia local por pérdida de claves o último acceso",
+        "en": "Local emergency after key or final-access loss",
+        "de": "Lokaler Notfall bei Schlüsselverlust oder letztem Zugang"
+      },
+      "summary": {
+        "es": "Existe un protocolo técnico local de pérdida con autoridad Windows, fuera de la web. No es un botón de acceso de emergencia ni una contraseña maestra. Su operador final de entrega sigue condicionado.",
+        "en": "A technical local loss protocol uses Windows authority outside the web. It is not an emergency-login button or master password. Final delivery operations remain conditional.",
+        "de": "Ein technisches lokales Verlustprotokoll nutzt Windows-Berechtigung außerhalb des Webs. Kein Notfall-Anmeldeknopf oder Masterpasswort. Endgültige Auslieferungsbedienung bleibt bedingt."
+      },
+      "where": {
+        "es": "Operación local del host Windows → protocolo --mfa-emergency-recovery; no existe acción web equivalente",
+        "en": "Local Windows-host operation → --mfa-emergency-recovery protocol; no equivalent web action",
+        "de": "Lokaler Windows-Hostbetrieb → Protokoll --mfa-emergency-recovery; keine entsprechende Webaktion"
+      },
+      "prerequisites": {
+        "es": [
+          "Operador Windows autorizado con token elevado/SYSTEM; instalación identificada, servicio detenido, material y guion revisados para esa candidata. El rol global de RackClick no concede por sí solo esta autoridad."
+        ],
+        "en": [
+          "Authorized Windows operator with elevated/SYSTEM token; identified installation, stopped service and candidate-specific reviewed procedure/material. A RackClick global role alone grants no such authority."
+        ],
+        "de": [
+          "Autorisierter Windows-Operator mit erhöhtem/SYSTEM-Token; bestimmte Installation, gestoppter Dienst und für Kandidat geprüftes Verfahren/Material. Globale RackClick-Rolle allein gewährt dies nicht."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "Determina si se perdió solo el autenticador, los códigos o el material del almacén. Conserva informes y detén intentos repetidos.",
+            "expect": "Pérdida de autenticador con contraseña/código válido usa el flujo personal; pérdida de claves puede impedir arrancar antes del listener."
+          },
+          {
+            "action": "Exige al responsable un guion fijado para la instalación y candidata, autorización Windows, copia verificada y custodia externa. Si falta, registra No disponible.",
+            "expect": "No se improvisan JSON, rutas, SIDs, claves ni SQL, ni se borra un fence para forzar arranque."
+          },
+          {
+            "action": "Solo con ese guion, el operador completa las fases prepare, export, apply, publish y complete, conservando el ID y los recibos de la operación.",
+            "expect": "El protocolo comprueba material/DB y revoca autoridad previa. Ninguna fase CLI concede una sesión de aplicación."
+          },
+          {
+            "action": "Tras recuperación verificada y arranque autorizado, el titular entra con contraseña y confirma un autenticador nuevo.",
+            "expect": "El acceso normal vuelve únicamente después del factor nuevo; inventario e identidades no se sustituyen por una sesión privilegiada fabricada."
+          }
+        ],
+        "en": [
+          {
+            "action": "Determine whether only the authenticator/codes or the store material was lost. Keep reports and stop repeated attempts.",
+            "expect": "Authenticator loss with valid password/code uses personal recovery; key loss may stop startup before the listener."
+          },
+          {
+            "action": "Require a procedure pinned to installation/candidate, Windows authority, verified backup and external custody. If missing, mark Unavailable.",
+            "expect": "Do not improvise JSON, paths, SIDs, keys or SQL, or delete a fence to force startup."
+          },
+          {
+            "action": "Only under that procedure does the operator complete prepare, export, apply, publish and complete, retaining operation ID/receipts.",
+            "expect": "The protocol checks material/database and revokes previous authority. No CLI phase grants an application session."
+          },
+          {
+            "action": "After verified recovery and authorized startup, the holder signs in with password and confirms a new authenticator.",
+            "expect": "Normal access returns only after the new factor; inventory/identities are not replaced with a fabricated privileged session."
+          }
+        ],
+        "de": [
+          {
+            "action": "Feststellen, ob nur Authenticator/Codes oder Speichermaterial fehlen. Berichte sichern und Wiederholungsversuche stoppen.",
+            "expect": "Bei Authenticator-Verlust mit Passwort/Code persönlichen Weg nutzen; Schlüsselverlust kann Start vor Listener blockieren."
+          },
+          {
+            "action": "Verfahren für Installation/Kandidat, Windows-Berechtigung, geprüfte Sicherung und externe Verwahrung verlangen. Fehlt etwas: Nicht verfügbar.",
+            "expect": "JSON, Pfade, SIDs, Schlüssel oder SQL nicht improvisieren; Fence nicht zum Erzwingen des Starts löschen."
+          },
+          {
+            "action": "Nur nach diesem Verfahren die Phasen prepare, export, apply, publish und complete ausführen; Vorgangs-ID/Belege behalten.",
+            "expect": "Protokoll prüft Material/Datenbank und widerruft alte Autorität. Keine CLI-Phase gewährt Anwendungssitzung."
+          },
+          {
+            "action": "Nach geprüfter Wiederherstellung und freigegebenem Start meldet sich der Inhaber mit Passwort an und bestätigt neuen Authenticator.",
+            "expect": "Normalzugriff erst nach neuem Faktor; Inventar/Identitäten werden nicht durch erfundene privilegierte Sitzung ersetzt."
+          }
+        ]
+      },
+      "results": {
+        "es": [
+          "Ruta de emergencia distinguida de recuperación personal, con pruebas técnicas enlazadas y sin prometer operación instalada no ensayada."
+        ],
+        "en": [
+          "Emergency distinguished from personal recovery, with linked technical evidence and no claim of untested installed operation."
+        ],
+        "de": [
+          "Notfall von persönlicher Wiederherstellung getrennt, mit technischen Nachweisen ohne ungetesteten Installationsbetrieb zu behaupten."
+        ]
+      },
+      "limits": {
+        "es": [
+          "Se ensayó pérdida sintética completa en laboratorio separado con mantenimiento SYSTEM. Operador definitivo, positivo Administrador sin SYSTEM, custodia externa real y aceptación instalada no se deducen de ese ensayo.",
+          "Este capítulo no autoriza ejecutar emergencia en D, Demo51 u Online20. No sustituirla por --recover-admin del Restore ni por importación JSON de inventario."
+        ],
+        "en": [
+          "Full synthetic loss was exercised in a separate lab with SYSTEM maintenance. Final operator, elevated-Administrator non-SYSTEM positive, real external custody and installed acceptance do not follow from it.",
+          "This chapter does not authorize emergency execution on D, Demo51 or Online20. Restore’s --recover-admin and inventory JSON import are not substitutes."
+        ],
+        "de": [
+          "Vollständiger synthetischer Verlust wurde separat mit SYSTEM-Wartung geprüft. Endbedienung, positiver Administratorbetrieb ohne SYSTEM, reale externe Verwahrung und Installationsannahme folgen daraus nicht.",
+          "Dieses Kapitel erlaubt keinen Notfalleinsatz auf D, Demo51 oder Online20. --recover-admin des Restore und Inventar-JSON-Import sind kein Ersatz."
+        ]
+      },
+      "images": [],
+      "sources": [
+        {
+          "path": "development/server/src/RackClick.Server/Program.cs",
+          "note": "Early explicit CLI route before web host."
+        },
+        {
+          "path": "development/server/src/RackClick.Server/MfaLossRecoveryCommand.cs",
+          "note": "Authorized local phased loss-reset input, no web session."
+        },
+        {
+          "path": "docs/PASO-032-ENSAYO-PERDIDA-MFA.md",
+          "note": "Real separated-lab loss trial and operating limits."
+        },
+        {
+          "path": "docs/PASO-033-CIERRE-EMERGENCIA-MFA.md",
+          "note": "Technical closure versus final operator/manual/acceptance."
+        }
+      ],
+      "related": [
+        "mfa-codes-redeem",
+        "mfa-admin-methods",
+        "mfa-custody",
+        "mfa-rotation"
+      ]
+    },
+    {
+      "id": "mfa-custody",
+      "roles": [
+        "operator",
+        "admin"
+      ],
+      "edition": "source51",
+      "title": {
+        "es": "Custodiar claves MFA y recuperar un sobre portable",
+        "en": "Safeguard MFA keys and recover a portable envelope",
+        "de": "MFA-Schlüssel verwahren und portablen Umschlag wiederherstellen"
+      },
+      "summary": {
+        "es": "El almacén Windows cifrado vive fuera de PostgreSQL. Un sobre RCKEY portable y su contraseña se custodian por separado del servidor y de los backups; una copia de inventario no contiene este material.",
+        "en": "The encrypted Windows store lives outside PostgreSQL. A portable RCKEY envelope and password are safeguarded separately from the server/backups; inventory copies do not contain this material.",
+        "de": "Der verschlüsselte Windows-Speicher liegt außerhalb PostgreSQL. Portabler RCKEY-Umschlag und Passwort werden getrennt von Server/Sicherungen verwahrt; Inventarkopien enthalten dieses Material nicht."
+      },
+      "where": {
+        "es": "Operación local de la instancia → mfa-keys y componentes de exportación/recuperación; sin panel web portable",
+        "en": "Local instance operation → mfa-keys and export/recovery components; no portable web panel",
+        "de": "Lokaler Instanzbetrieb → mfa-keys und Export-/Wiederherstellungskomponenten; kein portabler Webbereich"
+      },
+      "prerequisites": {
+        "es": [
+          "Custodio autorizado, guion específico revisado, identidad de instalación y SID lector correctos; destino nuevo y copia PostgreSQL verificada cuando se recupera una instancia completa."
+        ],
+        "en": [
+          "Authorized custodian, reviewed specific procedure, correct installation identity/reader SID; new target and verified PostgreSQL backup for full-instance recovery."
+        ],
+        "de": [
+          "Autorisierter Verwahrer, geprüftes spezifisches Verfahren, richtige Installationsidentität/Leser-SID; neues Ziel und geprüfte PostgreSQL-Sicherung für volle Instanzwiederherstellung."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "Identifica los tres elementos separados: backup PostgreSQL, sobre RCKEY cifrado y contraseña del sobre. Mantén un inventario privado de sus referencias.",
+            "expect": "Ninguno de ellos por separado demuestra recuperación completa. No se guarda contraseña junto al sobre ni se publica material en GitHub."
+          },
+          {
+            "action": "Para exportar, usa solo la herramienta/guion verificado que invoque ExportToFile y entregue ruta privada, longitud y SHA256; verifica el archivo bajo tu control.",
+            "expect": "Sale un sobre cifrado privado, no claves claras. El custodio puede ser distinto de la cuenta del servicio. No hay un botón web de exportación de claves."
+          },
+          {
+            "action": "Para recuperación, contrasta hash y origen y prepara un almacén nuevo. Si cambia la identidad física de instalación, exige adaptación explícita del destino.",
+            "expect": "Un destino existente no se sobrescribe. La API rechaza una identidad distinta sin autorización expresa de adaptación."
+          },
+          {
+            "action": "Recupera primero en un destino separado y comprueba lectura bajo el SID efectivo, factores/versiones, permisos y login según su plan de Restore.",
+            "expect": "DPAPI LocalMachine del origen no se copia como si fuera portable. Se reprotege material para el destino y se conservan las versiones necesarias."
+          }
+        ],
+        "en": [
+          {
+            "action": "Identify the three separate items: PostgreSQL backup, encrypted RCKEY envelope and its password. Maintain private references.",
+            "expect": "No single item establishes complete recovery. Keep the password apart from the envelope and all material out of GitHub."
+          },
+          {
+            "action": "For export, use only a verified tool/procedure invoking ExportToFile and returning private path, length and SHA256; verify the file under your control.",
+            "expect": "Output is a private encrypted envelope, not plaintext keys. Custodian may differ from the service account. There is no web key-export button."
+          },
+          {
+            "action": "For recovery, check hash/origin and prepare a new store. A changed physical installation identity requires explicit target adaptation.",
+            "expect": "Existing destinations are not overwritten. Different identity is rejected without explicit adaptation authority."
+          },
+          {
+            "action": "Recover into a separate target first and verify effective-SID reading, factors/versions, permissions and login under its Restore plan.",
+            "expect": "Source LocalMachine DPAPI is not copied as portable material. Material is reprotected for the target and required versions retained."
+          }
+        ],
+        "de": [
+          {
+            "action": "Drei getrennte Teile bestimmen: PostgreSQL-Sicherung, verschlüsselter RCKEY-Umschlag und dessen Passwort. Private Referenzen führen.",
+            "expect": "Kein Einzelteil belegt vollständige Wiederherstellung. Passwort getrennt vom Umschlag halten; nichts davon auf GitHub."
+          },
+          {
+            "action": "Für Export nur geprüfte Werkzeuganweisung mit ExportToFile, privatem Pfad, Länge und SHA256 nutzen; Datei selbst prüfen.",
+            "expect": "Ausgabe ist privater verschlüsselter Umschlag, keine Klartextschlüssel. Verwahrer kann vom Dienstkonto abweichen. Kein Web-Schlüsselexport."
+          },
+          {
+            "action": "Zur Wiederherstellung Hash/Herkunft prüfen und neuen Speicher vorbereiten. Geänderte physische Installation benötigt ausdrückliche Zielanpassung.",
+            "expect": "Vorhandenes Ziel wird nicht überschrieben. Andere Identität wird ohne ausdrückliche Anpassung abgewiesen."
+          },
+          {
+            "action": "Zuerst getrenntes Ziel wiederherstellen und Lesen unter effektiver SID, Faktoren/Versionen, Rechte und Login nach Restore-Plan prüfen.",
+            "expect": "Quell-DPAPI LocalMachine ist nicht einfach portabel. Material wird für das Ziel neu geschützt; benötigte Versionen bleiben."
+          }
+        ]
+      },
+      "results": {
+        "es": [
+          "Custodia y recuperación técnica diferenciadas de backups de inventario y copia de archivos DPAPI."
+        ],
+        "en": [
+          "Custody/technical recovery are distinguished from inventory backups and copying DPAPI files."
+        ],
+        "de": [
+          "Verwahrung/technische Wiederherstellung sind von Inventarsicherung und Kopieren von DPAPI-Dateien getrennt."
+        ]
+      },
+      "limits": {
+        "es": [
+          "Hay componentes y ensayos portables reales, no un asistente final universal de importación/exportación. No ejecutes llamadas por conjetura ni uses D como destino.",
+          "El software no puede demostrar custodia física externa ni excluir por sí solo el sobre de todas tus herramientas de backup. Eso debe organizarlo el operador."
+        ],
+        "en": [
+          "Real portable components/trials exist, not a final universal import/export wizard. Do not invent invocations or use D as target.",
+          "Software cannot prove physical external custody or exclude an envelope from all backup products. The operator must arrange that."
+        ],
+        "de": [
+          "Reale portable Komponenten/Versuche existieren, kein endgültiger allgemeiner Assistent. Aufrufe nicht erfinden oder D als Ziel nutzen.",
+          "Software beweist keine physische externe Verwahrung und schließt Umschläge nicht aus allen Sicherungswerkzeugen aus. Der Operator muss dies organisieren."
+        ]
+      },
+      "images": [],
+      "sources": [
+        {
+          "path": "development/server/src/RackClick.Server/WindowsMfaKeyRecoveryFiles.cs",
+          "note": "ExportToFile and RecoverFromFile, private file/custodian contract."
+        },
+        {
+          "path": "development/server/src/RackClick.Server/WindowsMfaKeyRecovery.cs",
+          "note": "Explicit source/target identity adaptation."
+        },
+        {
+          "path": "development/server/src/RackClick.Server/WindowsMfaKeyProvider.cs",
+          "note": "Windows encrypted versioned key store."
+        },
+        {
+          "path": "docs/PASO-017-RECUPERACION-PORTABLE-MFA.md",
+          "note": "Cross-Windows technical trial and service-token reading."
+        },
+        {
+          "path": "docs/PASO-018-CIERRE-RECUPERACION-PORTABLE-MFA.md",
+          "note": "Integrated DB/factor trial and deployment limits."
+        }
+      ],
+      "related": [
+        "mfa-emergency",
+        "mfa-rotation",
+        "mfa-codes-generate"
+      ]
+    },
+    {
+      "id": "mfa-rotation",
+      "roles": [
+        "operator",
+        "admin"
+      ],
+      "edition": "source51",
+      "title": {
+        "es": "Rotación y retirada de versiones sin perder backups",
+        "en": "Rotate and retire versions without losing backups",
+        "de": "Versionen rotieren und zurückziehen, ohne Sicherungen zu verlieren"
+      },
+      "summary": {
+        "es": "Rotar recifra factores y cambia la clave activa; retirar impide usar una versión no activa. Son operaciones distintas y ninguna permite borrar claves antiguas sin comprobar sus dependencias.",
+        "en": "Rotation reencryption changes the active key; retirement prevents use of an inactive version. They are distinct, and neither permits deleting old keys without checking dependencies.",
+        "de": "Rotation verschlüsselt Faktoren neu und wechselt aktiven Schlüssel; Rücknahme sperrt eine inaktive Version. Unterschiedliche Vorgänge, keiner erlaubt ungeprüftes Löschen alter Schlüssel."
+      },
+      "where": {
+        "es": "Coordinador de mantenimiento local y catálogo de backups; sin botón web de rotación",
+        "en": "Local maintenance coordinator and backup catalog; no web rotation button",
+        "de": "Lokaler Wartungskoordinator und Sicherungskatalog; kein Web-Rotationsknopf"
+      },
+      "prerequisites": {
+        "es": [
+          "Operador Windows autorizado, servicio identificado/detenido, herramienta revisada, acceso SQL de mantenimiento separado y declaración completa de raíces de backups retenidos."
+        ],
+        "en": [
+          "Authorized Windows operator, identified/stopped service, reviewed tool, separate maintenance SQL authority and complete declaration of retained backup roots."
+        ],
+        "de": [
+          "Autorisierter Windows-Operator, bestimmter/gestoppter Dienst, geprüftes Werkzeug, getrennte SQL-Wartungsautorität und vollständige Liste aufbewahrter Sicherungswurzeln."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "Antes de planificar una retirada, inventaría todas las copias retenidas, incluidas externas, y conserva manifiesto, dump, mfa-inventory y recibos verificables.",
+            "expect": "Un USB ausente o backup legacy sin clasificar es una dependencia pendiente, no prueba de que no existe."
+          },
+          {
+            "action": "Con un guion de la candidata, prepara y verifica el catálogo mediante Invoke-RackClickMfaKeyMaintenance.ps1; conserva catalogSha256 fuera del catálogo.",
+            "expect": "La herramienta vuelve a comprobar raíces declaradas y versiones requeridas. Incluso check es mantenimiento exclusivo, no consulta online inocua."
+          },
+          {
+            "action": "Para rotación usa solo el protocolo del coordinador: clave nueva comprobada, anillo aditivo, sobre externo autenticado, transacción de recifrado y publicación de activa nueva.",
+            "expect": "El testigo SQL y journal/fence distinguen abortado de commit. Tras commit se completa hacia delante, sin recrear el resultado por el exit de consola."
+          },
+          {
+            "action": "Para retirar una versión no activa, exige que ningún factor ni backup la necesite y confirma la operación identificada de retire.",
+            "expect": "Activa, desconocida o referenciada se rechaza. Retirar conserva archivo DPAPI y anillo anterior; no demuestra destrucción criptográfica."
+          },
+          {
+            "action": "Si hay interrupción, conserva operación, pins, journal y fence; sigue resume o la recuperación revisada de esa misma fase.",
+            "expect": "No borres bloqueos ni inventes otra operación. Solo después de comprobar DB/material se permite el arranque y su validación separada."
+          }
+        ],
+        "en": [
+          {
+            "action": "Before retirement, inventory every retained backup, including external copies, with manifest, dump, mfa-inventory and verifiable receipts.",
+            "expect": "A missing USB or unclassified legacy backup is unresolved dependency, not proof of absence."
+          },
+          {
+            "action": "Under a candidate-specific procedure prepare/check the catalog using Invoke-RackClickMfaKeyMaintenance.ps1; retain catalogSha256 separately.",
+            "expect": "The tool rechecks declared roots and required versions. Even check is exclusive maintenance, not a harmless online query."
+          },
+          {
+            "action": "For rotation use only the coordinator protocol: verified new key, additive ring, authenticated external envelope, reencryption transaction and new-active publication.",
+            "expect": "SQL witness and journal/fence distinguish abort from commit. After commit finish forward; console exit alone cannot reconstruct the result."
+          },
+          {
+            "action": "Before retire, require that no factor/backup needs the inactive version and confirm the identified retire operation.",
+            "expect": "Active, unknown or referenced versions are rejected. Retirement retains the DPAPI file/old ring; it does not prove cryptographic destruction."
+          },
+          {
+            "action": "After interruption retain operation, pins, journal and fence; follow resume or the reviewed recovery for that phase.",
+            "expect": "Do not delete guards or invent a new operation. Startup is allowed only after database/material checks, then separately validated."
+          }
+        ],
+        "de": [
+          {
+            "action": "Vor Rücknahme alle aufbewahrten Sicherungen einschließlich externer mit Manifest, Dump, mfa-inventory und Belegen erfassen.",
+            "expect": "Fehlender USB oder unklassifizierte Altsicherung ist offene Abhängigkeit, kein Nichtexistenzbeleg."
+          },
+          {
+            "action": "Nach kandidatenbezogenem Verfahren Katalog mit Invoke-RackClickMfaKeyMaintenance.ps1 vorbereiten/prüfen; catalogSha256 getrennt verwahren.",
+            "expect": "Werkzeug prüft Wurzeln und benötigte Versionen erneut. Auch check ist exklusive Wartung, keine harmlose Onlineabfrage."
+          },
+          {
+            "action": "Für Rotation nur Koordinatorprotokoll nutzen: geprüfter neuer Schlüssel, additiver Ring, authentisierter externer Umschlag, Umverschlüsselungstransaktion und neue aktive Version.",
+            "expect": "SQL-Zeuge und Journal/Fence unterscheiden Abbruch/Commit. Nach Commit vorwärts abschließen; Konsolenexit rekonstruiert kein Ergebnis."
+          },
+          {
+            "action": "Vor retire sicherstellen, dass kein Faktor/Backup die inaktive Version benötigt, und identifizierten Vorgang bestätigen.",
+            "expect": "Aktive, unbekannte oder referenzierte Version wird abgewiesen. DPAPI-Datei/alter Ring bleiben; keine kryptografische Vernichtung belegt."
+          },
+          {
+            "action": "Bei Unterbrechung Vorgang, Pins, Journal und Fence erhalten; resume bzw. geprüftes Phasenverfahren nutzen.",
+            "expect": "Sperren nicht löschen und keinen neuen Vorgang erfinden. Start erst nach Prüfung von Datenbank/Material, danach getrennte Validierung."
+          }
+        ]
+      },
+      "results": {
+        "es": [
+          "Versiones y backups relacionados por catálogo; operación local trazable o parada explícita, sin pérdida deliberada de material requerido."
+        ],
+        "en": [
+          "Catalog links versions/backups; a traceable local operation or explicit stop, without discarding required material."
+        ],
+        "de": [
+          "Katalog verbindet Versionen/Sicherungen; nachvollziehbarer Vorgang oder ausdrücklicher Stopp ohne Verlust benötigten Materials."
+        ]
+      },
+      "limits": {
+        "es": [
+          "La CLI de catálogo/retirada existe en fuentes. La rotación completa tiene coordinador y ensayos técnicos, no un botón o CLI pública final de rotación en Online20.",
+          "Los cortes de proceso ensayados no prueban apagón universal ni toda integración de servicio. No ejecutar este capítulo como un cambio automático en D."
+        ],
+        "en": [
+          "Catalog/retirement CLI exists in source. Full rotation has a coordinator and technical trials, not a final public rotation CLI/button in Online20.",
+          "Tested process cuts do not prove universal power-loss durability or all service integration. This chapter is not an automatic change instruction for D."
+        ],
+        "de": [
+          "Katalog-/Rücknahme-CLI liegt im Quellcode. Volle Rotation besitzt Koordinator und technische Versuche, keinen endgültigen öffentlichen Rotationsbefehl/Knopf in Online20.",
+          "Geprüfte Prozessabbrüche belegen keine allgemeine Stromausfallsicherheit oder gesamte Dienstintegration. Keine automatische Änderungsanweisung für D."
+        ]
+      },
+      "images": [],
+      "sources": [
+        {
+          "path": "docs/MANTENIMIENTO-CATALOGO-Y-RETIRADA-MFA.md",
+          "note": "Actual operator script actions, declared roots and resume limits."
+        },
+        {
+          "path": "docs/PROTOCOLO-ROTACION-MFA-v1.md",
+          "note": "Rotation phase contract."
+        },
+        {
+          "path": "docs/PASO-021-CAIDAS-ROTACION-MFA.md",
+          "note": "SQL commit witness, startup guards and process-cut limits."
+        },
+        {
+          "path": "docs/PASO-022-CIERRE-ROTACION-MFA.md",
+          "note": "Backup recovery dependency tests and final-delivery limits."
+        },
+        {
+          "path": "development/server/src/RackClick.Server/MfaRotationCoordinator.cs",
+          "note": "Internal rotation protocol."
+        },
+        {
+          "path": "tools/windows/Invoke-RackClickMfaKeyMaintenance.ps1",
+          "note": "Local catalog/retire/resume operator, not a rotate CLI."
+        }
+      ],
+      "related": [
+        "mfa-custody",
+        "mfa-emergency"
+      ]
+    }
+  ]
+}

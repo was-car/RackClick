@@ -1,0 +1,3020 @@
+{
+  "chapters": [
+    {
+      "id": "client-scope",
+      "roles": [
+        "admin",
+        "tech",
+        "client"
+      ],
+      "edition": "both",
+      "title": {
+        "es": "Entrar al cliente correcto y reconocer tus permisos",
+        "en": "Open the right customer and understand your permissions",
+        "de": "Den richtigen Kunden öffnen und Berechtigungen erkennen"
+      },
+      "summary": {
+        "es": "Una cuenta de cliente es una cuenta con ámbitos y capacidades; no existe un portal nuevo con derechos automáticos.",
+        "en": "A customer account is an account with scopes and capabilities, not a separate portal with automatic rights.",
+        "de": "Ein Kundenkonto besitzt Geltungsbereiche und Fähigkeiten; es ist kein eigenes Portal mit automatischen Rechten."
+      },
+      "where": {
+        "es": "Todos los clientes → cliente → Inventario / Gestionar infraestructura.",
+        "en": "All clients → customer → Inventory / Manage infrastructure.",
+        "de": "Alle Kunden → Kunde → Inventar / Infrastruktur verwalten."
+      },
+      "prerequisites": {
+        "es": [
+          "Sesión válida y acceso al cliente; para modificar, inventory.edit en su ámbito."
+        ],
+        "en": [
+          "Valid session and customer access; changes require inventory.edit in that scope."
+        ],
+        "de": [
+          "Gültige Sitzung und Kundenzugriff; Änderungen erfordern inventory.edit im betreffenden Bereich."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "Abre Todos los clientes y selecciona por nombre; comprueba el identificador si hay nombres repetidos.",
+            "expect": "Solo aparecen clientes autorizados; los nombres propios no cambian al traducir la interfaz."
+          },
+          {
+            "action": "Abre el cliente y despliega Inventario o Gestionar infraestructura; identifica sitio, sala y rack antes de actuar.",
+            "expect": "El contexto pertenece al cliente elegido; la navegación no concede permisos adicionales."
+          },
+          {
+            "action": "Con una cuenta lectora, consulta puertos y conexiones; si falta una acción, pide la capacidad concreta al administrador.",
+            "expect": "No intentes eludir un botón desactivado; la API también exige autorización y puede rechazar el acceso."
+          }
+        ],
+        "en": [
+          {
+            "action": "Open All clients and select a name; check its identifier when names repeat.",
+            "expect": "Only authorized customers appear; language changes do not translate user-entered names."
+          },
+          {
+            "action": "Open the customer and expand Inventory or Manage infrastructure; identify site, room and rack first.",
+            "expect": "The context belongs to the selected customer; navigation grants no additional permission."
+          },
+          {
+            "action": "With a read-only account, inspect ports and connections; request the specific capability if an action is missing.",
+            "expect": "Do not bypass a disabled control; the API also checks authority and can reject access."
+          }
+        ],
+        "de": [
+          {
+            "action": "Alle Kunden öffnen und einen Namen wählen; bei gleichen Namen die Kennung prüfen.",
+            "expect": "Nur berechtigte Kunden erscheinen; eigene Namen werden beim Sprachwechsel nicht übersetzt."
+          },
+          {
+            "action": "Kunden öffnen und Inventar oder Infrastruktur verwalten aufklappen; Standort, Raum und Rack zuerst bestimmen.",
+            "expect": "Der Kontext gehört zum gewählten Kunden; Navigation erweitert keine Rechte."
+          },
+          {
+            "action": "Mit einem Lesekonto Ports und Verbindungen ansehen; fehlende Fähigkeiten beim Administrator anfordern.",
+            "expect": "Deaktivierte Schaltflächen nicht umgehen; auch die API prüft Berechtigungen und kann den Zugriff ablehnen."
+          }
+        ]
+      },
+      "results": {
+        "es": [
+          "Cliente y ámbito identificados sin cambiar datos."
+        ],
+        "en": [
+          "Customer and scope identified without changing data."
+        ],
+        "de": [
+          "Kunde und Geltungsbereich sind ohne Datenänderung bestimmt."
+        ]
+      },
+      "limits": {
+        "es": [
+          "Los nombres administrador, técnico y cliente no sustituyen las capacidades. La documentación source51 no amplía el instalador48."
+        ],
+        "en": [
+          "Administrator, technician and customer names do not replace capabilities. Source51 documentation does not upgrade installer48."
+        ],
+        "de": [
+          "Die Bezeichnungen Administrator, Techniker und Kunde ersetzen keine Fähigkeiten. Source51-Dokumentation erweitert Installer48 nicht."
+        ]
+      },
+      "images": [
+        {
+          "paths": {
+            "es": "../images/guide51/01-clients-es.png",
+            "en": "../images/guide51/01-clients-en.png",
+            "de": "../images/guide51/01-clients-de.png"
+          },
+          "caption": {
+            "es": "Captura real de fuentes51 con datos ficticios; no acredita el instalador nativo48.",
+            "en": "Actual source51 screenshot with fictitious data; it does not demonstrate native48.",
+            "de": "Echte Aufnahme von source51 mit fiktiven Daten; kein Nachweis für native48."
+          },
+          "alt": {
+            "es": "Entrar al cliente correcto y reconocer tus permisos",
+            "en": "Open the right customer and understand your permissions",
+            "de": "Den richtigen Kunden öffnen und Berechtigungen erkennen"
+          },
+          "edition": "source51"
+        }
+      ],
+      "sources": [
+        {
+          "path": "development/frontend/src/InventoryPanel.jsx",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        },
+        {
+          "path": "development/frontend/src/InventoryReadViews.jsx",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        },
+        {
+          "path": "docs/P05-RESTAURACION-GLOBAL-Y-POR-CLIENTE.md",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        }
+      ],
+      "related": [
+        "inv-hierarchy",
+        "client-search"
+      ]
+    },
+    {
+      "id": "inv-hierarchy",
+      "roles": [
+        "admin",
+        "tech"
+      ],
+      "edition": "both",
+      "title": {
+        "es": "Crear y editar la jerarquía física",
+        "en": "Create and edit the physical hierarchy",
+        "de": "Die physische Hierarchie anlegen und bearbeiten"
+      },
+      "summary": {
+        "es": "Organiza Systemhaus → cliente → sitio → edificio → sala → rack; equipos de sala y equipos de rack tienen ubicaciones distintas.",
+        "en": "Organize Systemhaus → customer → site → building → room → rack; room objects and rack equipment have different locations.",
+        "de": "Systemhaus → Kunde → Standort → Gebäude → Raum → Rack ordnen; Raumobjekte und Rackgeräte haben unterschiedliche Standorte."
+      },
+      "where": {
+        "es": "Cliente → Gestionar infraestructura → Sitios, Edificios, Salas y Racks.",
+        "en": "Customer → Manage infrastructure → Sites, Buildings, Rooms and Racks.",
+        "de": "Kunde → Infrastruktur verwalten → Standorte, Gebäude, Räume und Racks."
+      },
+      "prerequisites": {
+        "es": [
+          "Cliente abierto con inventory.edit; anota la ruta física y nombres deseados."
+        ],
+        "en": [
+          "Open customer with inventory.edit; prepare the intended physical path and names."
+        ],
+        "de": [
+          "Geöffneter Kunde mit inventory.edit; physischen Pfad und gewünschte Namen vorbereiten."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "Crea primero el sitio; añade un edificio seleccionando ese sitio y una sala seleccionando ese edificio.",
+            "expect": "Cada alta se confirma por el servidor antes de usarla como padre del siguiente nivel."
+          },
+          {
+            "action": "Crea el rack, selecciona la sala y revisa nombre, altura U y ubicación antes de Guardar.",
+            "expect": "El rack aparece en la sala prevista; no se crean equipos ni cables al crear la estructura."
+          },
+          {
+            "action": "Para corregir un nombre usa Editar en ese objeto; espera Guardado por el servidor y recarga.",
+            "expect": "Se conserva su identidad; ante conflicto, carga la revisión actual y revisa el borrador antes de guardar otra vez."
+          }
+        ],
+        "en": [
+          {
+            "action": "Create the site first; add a building under that site and a room under that building.",
+            "expect": "The server confirms each creation before it becomes the next level's parent."
+          },
+          {
+            "action": "Create the rack, select its room and review name, U height and location before Save.",
+            "expect": "The rack appears in the intended room; creating structure creates no equipment or cables."
+          },
+          {
+            "action": "Use Edit on that object to correct a name; wait for Saved by the server, then reload.",
+            "expect": "Its identity is retained; after a conflict load the current revision and review the draft before saving again."
+          }
+        ],
+        "de": [
+          {
+            "action": "Zuerst Standort erstellen, dann Gebäude diesem Standort und Raum diesem Gebäude zuordnen.",
+            "expect": "Jede Erstellung wird vom Server bestätigt, bevor sie als übergeordnetes Objekt dient."
+          },
+          {
+            "action": "Rack erstellen, Raum wählen und Name, HE-Höhe und Standort vor Speichern prüfen.",
+            "expect": "Das Rack erscheint im vorgesehenen Raum; die Struktur legt keine Geräte oder Kabel an."
+          },
+          {
+            "action": "Zum Umbenennen Bearbeiten am Objekt verwenden; Vom Server gespeichert abwarten und neu laden.",
+            "expect": "Die Identität bleibt erhalten; bei Konflikt die aktuelle Revision laden und den Entwurf erneut prüfen."
+          }
+        ]
+      },
+      "results": {
+        "es": [
+          "Ruta física persistida y nombres visibles en el idioma elegido, sin traducir los datos."
+        ],
+        "en": [
+          "Physical path persisted and displayed in the chosen interface language without translating data."
+        ],
+        "de": [
+          "Physischer Pfad gespeichert und in der gewählten Oberflächensprache dargestellt; Datennamen bleiben unverändert."
+        ]
+      },
+      "limits": {
+        "es": [
+          "Un rack de perfil físico puede tener dimensiones fijadas por el modelo; no fuerces una altura incompatible."
+        ],
+        "en": [
+          "A hardware-profile rack may have model-fixed dimensions; do not force an incompatible height."
+        ],
+        "de": [
+          "Ein Rack mit Hardwareprofil kann feste Modellmaße haben; keine unpassende Höhe erzwingen."
+        ]
+      },
+      "images": [],
+      "sources": [
+        {
+          "path": "development/frontend/src/InventoryPanel.jsx",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        },
+        {
+          "path": "development/frontend/src/inventory-words.ts",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        }
+      ],
+      "related": [
+        "inv-rack-mounting",
+        "inv-room-objects",
+        "inv-delete-impact"
+      ]
+    },
+    {
+      "id": "inv-delete-impact",
+      "roles": [
+        "admin",
+        "tech"
+      ],
+      "edition": "source51",
+      "title": {
+        "es": "Eliminar con vista previa del impacto",
+        "en": "Delete with an impact preview",
+        "de": "Mit Auswirkungsvorschau löschen"
+      },
+      "summary": {
+        "es": "El borrado requiere revisar objetos dependientes y cables incidentes. Un lote no se reduce silenciosamente si falta un elemento.",
+        "en": "Deletion requires reviewing dependent objects and incident cables. A batch is not silently reduced when an item disappears.",
+        "de": "Vor dem Löschen abhängige Objekte und angeschlossene Kabel prüfen. Fehlt ein Element, wird ein Stapel nicht stillschweigend verkleinert."
+      },
+      "where": {
+        "es": "Gestionar infraestructura → Eliminar del objeto o selección de equipos.",
+        "en": "Manage infrastructure → object's Delete action or equipment selection.",
+        "de": "Infrastruktur verwalten → Löschen am Objekt oder Geräteauswahl."
+      },
+      "prerequisites": {
+        "es": [
+          "inventory.delete en el cliente; copia o instantánea previa si necesitas recuperar el estado."
+        ],
+        "en": [
+          "inventory.delete for the customer; save a backup or snapshot first if recovery is needed."
+        ],
+        "de": [
+          "inventory.delete beim Kunden; vorab Sicherung oder Snapshot erstellen, falls Wiederherstellung benötigt wird."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "Selecciona el objeto exacto; para equipos en lote revisa todos sus UUID y ubicaciones, no solo el nombre.",
+            "expect": "El formulario identifica el conjunto; el lote de equipos admite entre 1 y 64 seleccionados."
+          },
+          {
+            "action": "Lee la vista previa completa de descendientes, puertos y cables; distingue los equipos vecinos que permanecen.",
+            "expect": "Los cables incidentes pueden desaparecer aunque su otro extremo pertenezca a un equipo no eliminado."
+          },
+          {
+            "action": "Confirma solo si el alcance coincide y espera el guardado; si falta un seleccionado o cambia la revisión, cancela y vuelve a revisar.",
+            "expect": "Se confirma el conjunto completo o se rechaza; recargar verifica que no se borró un subconjunto inesperado."
+          }
+        ],
+        "en": [
+          {
+            "action": "Select the exact object; for a device batch review every UUID and location, not just names.",
+            "expect": "The form identifies the scope; a device batch accepts 1–64 selected devices."
+          },
+          {
+            "action": "Read the complete preview of descendants, ports and cables; identify neighboring devices that remain.",
+            "expect": "Incident cables may be removed even when their other endpoint belongs to a retained device."
+          },
+          {
+            "action": "Confirm only the reviewed scope and wait for saving; if an item disappears or the revision changes, cancel and review again.",
+            "expect": "The complete scope is committed or rejected; reloading verifies no unexpected subset was deleted."
+          }
+        ],
+        "de": [
+          {
+            "action": "Exaktes Objekt wählen; bei Gerätestapeln alle UUIDs und Standorte statt nur Namen prüfen.",
+            "expect": "Das Formular zeigt den Umfang; ein Gerätestapel umfasst 1–64 ausgewählte Geräte."
+          },
+          {
+            "action": "Die vollständige Vorschau von Unterobjekten, Ports und Kabeln lesen; verbleibende Nachbargeräte unterscheiden.",
+            "expect": "Angeschlossene Kabel können entfallen, obwohl das Gerät am anderen Ende erhalten bleibt."
+          },
+          {
+            "action": "Nur den geprüften Umfang bestätigen und Speichern abwarten; bei fehlendem Element oder neuer Revision abbrechen und neu prüfen.",
+            "expect": "Der ganze Umfang wird bestätigt oder abgelehnt; Neuladen prüft, dass kein unerwarteter Teil gelöscht wurde."
+          }
+        ]
+      },
+      "results": {
+        "es": [
+          "Borrado explícito y confirmado, con impacto comprendido."
+        ],
+        "en": [
+          "Explicit, confirmed deletion with understood impact."
+        ],
+        "de": [
+          "Bewusst bestätigte Löschung mit bekanntem Umfang."
+        ]
+      },
+      "limits": {
+        "es": [
+          "No equivale a borrar el usuario, sus permisos ni el cliente entero. Deshacer solo está disponible cuando el servidor declara elegible la operación."
+        ],
+        "en": [
+          "This does not delete the user, permissions or entire customer. Undo is available only when the server declares the operation eligible."
+        ],
+        "de": [
+          "Benutzer, Rechte oder gesamter Kunde werden damit nicht gelöscht. Rückgängig ist nur bei serverseitig zulässiger Operation verfügbar."
+        ]
+      },
+      "images": [],
+      "sources": [
+        {
+          "path": "development/frontend/src/InventoryPanel.jsx",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        },
+        {
+          "path": "development/frontend/src/inventory-words.ts",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        },
+        {
+          "path": "docs/MANUAL-DESHACER-REHACER-49.md",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        }
+      ],
+      "related": [
+        "inv-snapshots",
+        "tech-undo-redo",
+        "tech-conflicts-receipts"
+      ]
+    },
+    {
+      "id": "inv-rack-mounting",
+      "roles": [
+        "admin",
+        "tech"
+      ],
+      "edition": "both",
+      "title": {
+        "es": "Ordenar el rack y montar una bandeja con equipo",
+        "en": "Arrange the rack and mount equipment on a shelf",
+        "de": "Rack ordnen und ein Gerät auf einem Fachboden montieren"
+      },
+      "summary": {
+        "es": "El montaje representa la arquitectura física: un equipo de sobremesa ocupa una plaza compatible de su soporte, no U adicionales inventadas.",
+        "en": "Mounting represents physical architecture: a desktop device uses a compatible support slot, not invented extra U.",
+        "de": "Die Montage bildet den physischen Aufbau ab: Ein Tischgerät belegt einen passenden Platz auf seinem Träger, keine erfundenen zusätzlichen HE."
+      },
+      "where": {
+        "es": "Cliente → rack → añadir hardware; selector de rack, soporte y plaza.",
+        "en": "Customer → rack → add hardware; rack, support and slot selectors.",
+        "de": "Kunde → Rack → Hardware hinzufügen; Rack-, Träger- und Platzwahl."
+      },
+      "prerequisites": {
+        "es": [
+          "inventory.edit y rack con capacidad suficiente; para sobremesa, soporte compatible disponible."
+        ],
+        "en": [
+          "inventory.edit and enough rack capacity; desktop equipment requires an available compatible support."
+        ],
+        "de": [
+          "inventory.edit und genügend Rackkapazität; Tischgeräte benötigen einen passenden verfügbaren Träger."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "Abre el rack y cambia entre Frontal y Trasera para reconocer sus U y equipos actuales.",
+            "expect": "La cara cambia la presentación; no cambia identidades ni conexiones."
+          },
+          {
+            "action": "Añade primero la bandeja del catálogo; añade el firewall de sobremesa seleccionando esa bandeja y su plaza compatible.",
+            "expect": "La bandeja consume su altura; el equipo hijo queda asociado al soporte sin duplicar esa ocupación."
+          },
+          {
+            "action": "Reordena los elementos movibles del rack, guarda y recarga; si se rechaza capacidad o montaje, revisa soporte/plaza antes de repetir.",
+            "expect": "El conjunto soporte/hijos conserva su relación y los cables existentes; un montaje inválido no se fuerza."
+          }
+        ],
+        "en": [
+          {
+            "action": "Open the rack and switch Front/Rear to identify its U positions and current devices.",
+            "expect": "Changing face changes presentation, not identities or connections."
+          },
+          {
+            "action": "Add the catalog shelf first; add the desktop firewall using that shelf and a compatible slot.",
+            "expect": "The shelf consumes its height; the child is attached to its support without counting that height twice."
+          },
+          {
+            "action": "Reorder movable rack items, save and reload; on capacity or mount rejection review the support/slot before retrying.",
+            "expect": "Support and children keep their relationship and cables; invalid mounting is not forced."
+          }
+        ],
+        "de": [
+          {
+            "action": "Rack öffnen und Front/Rückseite wechseln, um HE-Positionen und Geräte zu erkennen.",
+            "expect": "Der Ansichtswechsel ändert Darstellung, nicht Identitäten oder Verbindungen."
+          },
+          {
+            "action": "Zuerst Katalog-Fachboden hinzufügen; danach Tisch-Firewall mit diesem Träger und passendem Platz anlegen.",
+            "expect": "Der Fachboden belegt seine Höhe; das Kindgerät wird ohne doppelte HE-Belegung zugeordnet."
+          },
+          {
+            "action": "Bewegliche Rackelemente umordnen, speichern und neu laden; bei Ablehnung Träger, Platz und Kapazität prüfen.",
+            "expect": "Träger und Kinder behalten Zuordnung und Kabel; ungültige Montage wird nicht erzwungen."
+          }
+        ]
+      },
+      "results": {
+        "es": [
+          "Rack con ocupación coherente y montaje persistido."
+        ],
+        "en": [
+          "Rack occupancy and persisted mounting remain coherent."
+        ],
+        "de": [
+          "Rackbelegung und gespeicherte Montage sind stimmig."
+        ]
+      },
+      "limits": {
+        "es": [
+          "Dimensiones y plazas dependen del perfil. El esquema visual no certifica ventilación, carga mecánica o un accesorio no documentado."
+        ],
+        "en": [
+          "Dimensions and slots depend on the profile. The diagram does not certify ventilation, mechanical load or undocumented accessories."
+        ],
+        "de": [
+          "Maße und Plätze hängen vom Profil ab. Die Zeichnung bestätigt weder Belüftung noch Traglast oder undokumentiertes Zubehör."
+        ]
+      },
+      "images": [
+        {
+          "paths": {
+            "es": "../images/guide51/02-rack-es.png",
+            "en": "../images/guide51/02-rack-en.png",
+            "de": "../images/guide51/02-rack-de.png"
+          },
+          "caption": {
+            "es": "Captura real de fuentes51 con datos ficticios; no acredita el instalador nativo48.",
+            "en": "Actual source51 screenshot with fictitious data; it does not demonstrate native48.",
+            "de": "Echte Aufnahme von source51 mit fiktiven Daten; kein Nachweis für native48."
+          },
+          "alt": {
+            "es": "Ordenar el rack y montar una bandeja con equipo",
+            "en": "Arrange the rack and mount equipment on a shelf",
+            "de": "Rack ordnen und ein Gerät auf einem Fachboden montieren"
+          },
+          "edition": "source51"
+        }
+      ],
+      "sources": [
+        {
+          "path": "development/frontend/src/HardwareCreationFields.jsx",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        },
+        {
+          "path": "development/frontend/src/hardware-mounting.ts",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        },
+        {
+          "path": "development/frontend/src/InventoryPanel.jsx",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        }
+      ],
+      "related": [
+        "inv-catalogue",
+        "tech-click-click"
+      ]
+    },
+    {
+      "id": "inv-catalogue",
+      "roles": [
+        "admin",
+        "tech"
+      ],
+      "edition": "both",
+      "title": {
+        "es": "Buscar fabricante, modelo y revisión del catálogo",
+        "en": "Search the catalogue by manufacturer, model and revision",
+        "de": "Im Katalog nach Hersteller, Modell und Revision suchen"
+      },
+      "summary": {
+        "es": "Usa la búsqueda compacta para elegir un perfil físico existente; catálogo investigado, perfil instalado y plantilla personalizada son conceptos distintos.",
+        "en": "Use compact search to select an existing physical profile; research catalogue, installed profile and custom template are different concepts.",
+        "de": "Die kompakte Suche wählt ein vorhandenes physisches Profil; recherchierter Katalog, installiertes Profil und eigene Vorlage sind unterschiedliche Dinge."
+      },
+      "where": {
+        "es": "Añadir equipo/hardware → catálogo → campo de búsqueda y lista desplegable.",
+        "en": "Add equipment/hardware → catalogue → search field and dropdown.",
+        "de": "Gerät/Hardware hinzufügen → Katalog → Suchfeld und Auswahlliste."
+      },
+      "prerequisites": {
+        "es": [
+          "inventory.edit y catálogo incluido en esa versión; conoce el SKU o revisión si el fabricante distingue variantes."
+        ],
+        "en": [
+          "inventory.edit and a catalogue included in that edition; identify the SKU or revision when variants differ."
+        ],
+        "de": [
+          "inventory.edit und Katalog der jeweiligen Ausgabe; bei Varianten SKU oder Revision bestimmen."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "Escribe Sophos, Fortinet, Aruba, FRITZ! o el nombre del modelo y abre la lista filtrada.",
+            "expect": "Los resultados se reducen sin extender una lista enorme por toda la página; no se crea todavía un equipo."
+          },
+          {
+            "action": "Selecciona la revisión exacta y revisa frontal, trasera, puertos, dimensiones y montaje antes de nombrarlo.",
+            "expect": "La variante elegida determina su arquitectura; dos nombres parecidos no garantizan la misma población de puertos."
+          },
+          {
+            "action": "Selecciona rack o sala y soporte cuando proceda; crea, espera confirmación y recarga.",
+            "expect": "Se guarda el perfil seleccionado con sus puertos interactivos; si falta el modelo, usa una plantilla genérica explícita, no otro SKU presentado como exacto."
+          }
+        ],
+        "en": [
+          {
+            "action": "Type Sophos, Fortinet, Aruba, FRITZ! or a model name and open the filtered list.",
+            "expect": "Results narrow without filling the whole page; no device has been created yet."
+          },
+          {
+            "action": "Select the exact revision and inspect front, rear, ports, dimensions and mounting before naming it.",
+            "expect": "The selected variant determines architecture; similar names do not guarantee identical port populations."
+          },
+          {
+            "action": "Choose rack or room and support when applicable; create, wait for confirmation and reload.",
+            "expect": "The selected profile and interactive ports persist; if absent, use an explicit generic template rather than presenting another SKU as exact."
+          }
+        ],
+        "de": [
+          {
+            "action": "Sophos, Fortinet, Aruba, FRITZ! oder Modellnamen eingeben und gefilterte Liste öffnen.",
+            "expect": "Die Ergebnisse werden eingegrenzt, ohne die Seite mit einer langen Liste zu füllen; noch kein Gerät entsteht."
+          },
+          {
+            "action": "Exakte Revision wählen und Front, Rückseite, Ports, Maße und Montage vor der Namensvergabe prüfen.",
+            "expect": "Die Variante bestimmt den Aufbau; ähnliche Namen garantieren keine gleiche Portbestückung."
+          },
+          {
+            "action": "Rack oder Raum und gegebenenfalls Träger wählen; erstellen, Bestätigung abwarten und neu laden.",
+            "expect": "Profil und interaktive Ports bleiben gespeichert; fehlt das Modell, ausdrücklich generische Vorlage statt eines angeblich identischen SKU verwenden."
+          }
+        ]
+      },
+      "results": {
+        "es": [
+          "Equipo del modelo correcto localizado y creado sin inventar conectores."
+        ],
+        "en": [
+          "Correct model selected and created without invented connectors."
+        ],
+        "de": [
+          "Richtiges Modell gefunden und ohne erfundene Anschlüsse angelegt."
+        ]
+      },
+      "limits": {
+        "es": [
+          "Los catálogos de fuentes51 y paquetes48 pueden diferir. Una imagen de referencia no concede licencia de redistribución ni acredita módulos opcionales."
+        ],
+        "en": [
+          "Source51 and packaged48 catalogues may differ. A reference image grants no redistribution license and proves no optional modules."
+        ],
+        "de": [
+          "Die Kataloge von source51 und Paket48 können abweichen. Ein Referenzbild erteilt keine Vertriebslizenz und belegt keine optionalen Module."
+        ]
+      },
+      "images": [
+        {
+          "paths": {
+            "es": "../images/guide51/03-catalogue-es.png",
+            "en": "../images/guide51/03-catalogue-en.png",
+            "de": "../images/guide51/03-catalogue-de.png"
+          },
+          "caption": {
+            "es": "Captura real de fuentes51 con datos ficticios; no acredita el instalador nativo48.",
+            "en": "Actual source51 screenshot with fictitious data; it does not demonstrate native48.",
+            "de": "Echte Aufnahme von source51 mit fiktiven Daten; kein Nachweis für native48."
+          },
+          "alt": {
+            "es": "Buscar fabricante, modelo y revisión del catálogo",
+            "en": "Search the catalogue by manufacturer, model and revision",
+            "de": "Im Katalog nach Hersteller, Modell und Revision suchen"
+          },
+          "edition": "source51"
+        }
+      ],
+      "sources": [
+        {
+          "path": "development/frontend/src/HardwareCreationFields.jsx",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        },
+        {
+          "path": "development/frontend/src/inventory-catalog-words.ts",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        },
+        {
+          "path": "docs/METODO-CATALOGO-POR-FAMILIAS.md",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        }
+      ],
+      "related": [
+        "inv-templates",
+        "tech-ports-groups"
+      ]
+    },
+    {
+      "id": "inv-templates",
+      "roles": [
+        "admin",
+        "tech"
+      ],
+      "edition": "source51",
+      "title": {
+        "es": "Usar plantillas privadas y compartidas",
+        "en": "Use private and shared templates",
+        "de": "Private und geteilte Vorlagen verwenden"
+      },
+      "summary": {
+        "es": "Reutiliza definiciones de equipos sin copiar sus UUID ni cables. Una plantilla privada pertenece a su usuario/contexto; compartirla no la convierte en catálogo universal.",
+        "en": "Reuse equipment definitions without copying UUIDs or cables. A private template belongs to its user/context; sharing does not make it a universal catalogue item.",
+        "de": "Gerätedefinitionen ohne Kopieren von UUIDs oder Kabeln wiederverwenden. Eine private Vorlage gehört zu Benutzer/Kontext; Teilen macht sie nicht zum Universalkatalog."
+      },
+      "where": {
+        "es": "Gestionar infraestructura → herramientas de plantillas; Añadir equipo → selector de plantilla.",
+        "en": "Manage infrastructure → template tools; Add equipment → template selector.",
+        "de": "Infrastruktur verwalten → Vorlagenwerkzeuge; Gerät hinzufügen → Vorlagenwahl."
+      },
+      "prerequisites": {
+        "es": [
+          "Acceso al cliente y capacidades actuales de gestión/uso de plantillas; inventory.edit para crear el equipo."
+        ],
+        "en": [
+          "Customer access and current template-management/use capabilities; inventory.edit to create equipment."
+        ],
+        "de": [
+          "Kundenzugriff und aktuelle Fähigkeiten zum Verwalten/Nutzen von Vorlagen; inventory.edit zum Anlegen eines Geräts."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "Abre las plantillas privadas desde el cliente actual y revisa la definición: tipo, altura, grupos y puertos.",
+            "expect": "Solo se ofrece el detalle autorizado para el usuario y cliente actuales; abrirlo no crea inventario."
+          },
+          {
+            "action": "Para reutilizar una plantilla compartida, selecciona la versión visible y revisa su vista previa; no presupongas que puede editarse.",
+            "expect": "Compartir y usar tienen controles propios; si falta autoridad, solicita el permiso en vez de copiar una definición oculta."
+          },
+          {
+            "action": "Crea un equipo nuevo con nombre y ubicación propios; guarda y revisa sus puertos tras recargar.",
+            "expect": "Se generan identidades nuevas; no se heredan cables, credenciales ni propiedad de la plantilla original."
+          }
+        ],
+        "en": [
+          {
+            "action": "Open private templates in the current customer and review type, height, groups and ports.",
+            "expect": "Only authorized details for the current user/customer are offered; opening creates no inventory."
+          },
+          {
+            "action": "To reuse a shared template, select its visible version and review its preview; do not assume edit rights.",
+            "expect": "Sharing and use have separate controls; request authority rather than copying a hidden definition."
+          },
+          {
+            "action": "Create a new device with its own name/location; save and inspect ports after reload.",
+            "expect": "New identities are generated; cables, credentials and original template ownership are not inherited."
+          }
+        ],
+        "de": [
+          {
+            "action": "Private Vorlagen beim aktuellen Kunden öffnen und Typ, Höhe, Gruppen und Ports prüfen.",
+            "expect": "Nur berechtigte Details des aktuellen Benutzers/Kunden erscheinen; Öffnen erzeugt kein Inventar."
+          },
+          {
+            "action": "Zum Nutzen einer geteilten Vorlage deren sichtbare Version wählen und Vorschau prüfen; Bearbeitungsrechte nicht voraussetzen.",
+            "expect": "Teilen und Nutzen haben eigene Kontrollen; Berechtigung anfordern statt eine verborgene Definition zu kopieren."
+          },
+          {
+            "action": "Neues Gerät mit eigenem Namen und Standort erstellen; speichern und Ports nach Neuladen prüfen.",
+            "expect": "Neue Identitäten entstehen; Kabel, Zugangsdaten und ursprünglicher Vorlagenbesitz werden nicht übernommen."
+          }
+        ]
+      },
+      "results": {
+        "es": [
+          "Definición reutilizada como equipo independiente y con permisos vigentes."
+        ],
+        "en": [
+          "Definition reused as an independent device under current permissions."
+        ],
+        "de": [
+          "Definition mit aktuellen Berechtigungen als eigenständiges Gerät wiederverwendet."
+        ]
+      },
+      "limits": {
+        "es": [
+          "Una copia de inventario no es una copia de seguridad de las plantillas privadas/compartidas. No asumas que un rol nominal permite publicarlas."
+        ],
+        "en": [
+          "An inventory copy does not back up private/shared templates. A role name alone does not permit publication."
+        ],
+        "de": [
+          "Eine Inventarsicherung sichert keine privaten/geteilten Vorlagen. Eine Rollenbezeichnung allein erlaubt keine Veröffentlichung."
+        ]
+      },
+      "images": [],
+      "sources": [
+        {
+          "path": "development/frontend/src/InventoryPrivateTemplates.jsx",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        },
+        {
+          "path": "development/frontend/src/InventorySharedTemplates.jsx",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        },
+        {
+          "path": "development/frontend/src/InventoryPanel.jsx",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        }
+      ],
+      "related": [
+        "inv-catalogue",
+        "inv-import-existing"
+      ]
+    },
+    {
+      "id": "tech-ports-groups",
+      "roles": [
+        "admin",
+        "tech"
+      ],
+      "edition": "source51",
+      "title": {
+        "es": "Editar puertos y grupos sin confundir identidades",
+        "en": "Edit ports and groups without confusing identities",
+        "de": "Ports und Gruppen mit eindeutigen Identitäten bearbeiten"
+      },
+      "summary": {
+        "es": "Los números de puerto pueden repetirse en grupos distintos. Las operaciones usan UUID, grupo y tipo, y conservan solo los puertos seleccionados explícitamente.",
+        "en": "Port numbers may repeat across groups. Operations use UUID, group and type, retaining only explicitly selected ports.",
+        "de": "Portnummern können sich zwischen Gruppen wiederholen. Vorgänge verwenden UUID, Gruppe und Typ; nur ausdrücklich gewählte Ports bleiben erhalten."
+      },
+      "where": {
+        "es": "Equipo → acciones de Puertos / editar grupos dentro de Gestionar infraestructura.",
+        "en": "Device → Ports / edit groups actions within Manage infrastructure.",
+        "de": "Gerät → Ports / Gruppen bearbeiten unter Infrastruktur verwalten."
+      },
+      "prerequisites": {
+        "es": [
+          "inventory.edit; identifica el equipo, su grupo y la cara física antes de seleccionar puertos."
+        ],
+        "en": [
+          "inventory.edit; identify the device, group and physical face before selecting ports."
+        ],
+        "de": [
+          "inventory.edit; Gerät, Gruppe und physische Seite vor der Portauswahl bestimmen."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "Abre Puertos, elige el grupo por nombre/tipo/identificador y marca los puertos concretos.",
+            "expect": "La selección se limita a ese grupo; cambiar de grupo no significa seleccionar todos los puertos del equipo."
+          },
+          {
+            "action": "Elige Estado, Etiqueta, Color o Cara y el valor; revisa la selección antes de Guardar.",
+            "expect": "Libre, Reservado, Desactivado y Defectuoso son estados documentados; el cambio confirmado conserva los UUID y cables ajenos al alcance."
+          },
+          {
+            "action": "Al editar grupos, conserva expresamente los puertos que seguirán; revisa el impacto de quitar puertos antes de confirmar.",
+            "expect": "No se identifica un puerto solo por su número. Si cambia la revisión o el tipo no admite el campo, se rechaza y debes revisar."
+          }
+        ],
+        "en": [
+          {
+            "action": "Open Ports, select the group by name/type/identifier and tick the actual ports.",
+            "expect": "Selection is limited to that group; changing group does not select every device port."
+          },
+          {
+            "action": "Choose Status, Label, Color or Face and its value; review selection before Save.",
+            "expect": "Free, Reserved, Disabled and Faulty are documented states; confirmed changes retain UUIDs and out-of-scope cables."
+          },
+          {
+            "action": "When editing groups, explicitly retain the ports to keep; review removal impact before confirming.",
+            "expect": "A number alone never identifies a port. A stale revision or incompatible field is rejected and needs review."
+          }
+        ],
+        "de": [
+          {
+            "action": "Ports öffnen, Gruppe anhand Name/Typ/Kennung wählen und konkrete Ports markieren.",
+            "expect": "Die Auswahl gilt nur für diese Gruppe; Gruppenwechsel wählt nicht alle Geräteports."
+          },
+          {
+            "action": "Status, Beschriftung, Farbe oder Seite und Wert wählen; Auswahl vor Speichern prüfen.",
+            "expect": "Frei, Reserviert, Deaktiviert und Defekt sind dokumentierte Zustände; UUIDs und nicht betroffene Kabel bleiben erhalten."
+          },
+          {
+            "action": "Beim Gruppenbearbeiten verbleibende Ports ausdrücklich beibehalten; Folgen entfernter Ports vor Bestätigung prüfen.",
+            "expect": "Eine Nummer allein identifiziert keinen Port. Veraltete Revision oder unpassendes Feld führen zur Ablehnung und erneuten Prüfung."
+          }
+        ]
+      },
+      "results": {
+        "es": [
+          "Metadatos y estructura modificados en un alcance explícito y comprobable tras recargar."
+        ],
+        "en": [
+          "Metadata and structure changed within an explicit scope verifiable after reload."
+        ],
+        "de": [
+          "Metadaten und Struktur sind in einem ausdrücklichen, nach Neuladen prüfbaren Umfang geändert."
+        ]
+      },
+      "limits": {
+        "es": [
+          "Los grupos de perfiles de fabricante pueden ser fijos. No conviertas una terminación IDC en RJ45 ni un radio en una boca física."
+        ],
+        "en": [
+          "Vendor-profile groups may be fixed. Do not turn IDC terminations into RJ45 sockets or radios into physical jacks."
+        ],
+        "de": [
+          "Gruppen eines Herstellerprofils können fest sein. IDC-Abschluss nicht als RJ45-Buchse und Funk nicht als physische Buchse behandeln."
+        ]
+      },
+      "images": [
+        {
+          "paths": {
+            "es": "../images/guide51/04-ports-es.png",
+            "en": "../images/guide51/04-ports-en.png",
+            "de": "../images/guide51/04-ports-de.png"
+          },
+          "caption": {
+            "es": "Captura real de fuentes51 con datos ficticios; no acredita el instalador nativo48.",
+            "en": "Actual source51 screenshot with fictitious data; it does not demonstrate native48.",
+            "de": "Echte Aufnahme von source51 mit fiktiven Daten; kein Nachweis für native48."
+          },
+          "alt": {
+            "es": "Editar puertos y grupos sin confundir identidades",
+            "en": "Edit ports and groups without confusing identities",
+            "de": "Ports und Gruppen mit eindeutigen Identitäten bearbeiten"
+          },
+          "edition": "source51"
+        }
+      ],
+      "sources": [
+        {
+          "path": "development/frontend/src/InventoryPanel.jsx",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        },
+        {
+          "path": "development/frontend/src/inventory-words.ts",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        }
+      ],
+      "related": [
+        "tech-power",
+        "tech-batches",
+        "inv-delete-impact"
+      ]
+    },
+    {
+      "id": "tech-power",
+      "roles": [
+        "admin",
+        "tech"
+      ],
+      "edition": "source51",
+      "title": {
+        "es": "Documentar PoE y alimentación AC",
+        "en": "Document PoE and AC power",
+        "de": "PoE und AC-Stromversorgung dokumentieren"
+      },
+      "summary": {
+        "es": "PoE y vatios son datos documentales, no telemetría ni prueba de suministro. Los roles AC describen entradas/salidas existentes y no calculan circuitos.",
+        "en": "PoE and watts are documentation, not telemetry or proof of supply. AC roles describe existing inlets/outlets without calculating circuits.",
+        "de": "PoE und Wattwerte sind Dokumentation, keine Telemetrie oder Versorgungsgarantie. AC-Rollen beschreiben vorhandene Ein-/Ausgänge ohne Stromkreisberechnung."
+      },
+      "where": {
+        "es": "Equipo → Puertos → campos PoE, Vatios y rol de alimentación; presupuesto PoE del equipo.",
+        "en": "Device → Ports → PoE, Watts and power-role fields; device PoE budget.",
+        "de": "Gerät → Ports → PoE, Watt und Stromanschlussrolle; PoE-Budget des Geräts."
+      },
+      "prerequisites": {
+        "es": [
+          "inventory.edit; datos del fabricante o comprobación de campo para los valores registrados."
+        ],
+        "en": [
+          "inventory.edit; vendor specifications or field verification for entered values."
+        ],
+        "de": [
+          "inventory.edit; Herstellerangaben oder Vor-Ort-Prüfung für eingetragene Werte."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "Selecciona los puertos de datos adecuados y registra PoE y vatios solo cuando tengas una fuente verificable.",
+            "expect": "La interfaz guarda valores explícitos; un campo vacío no se convierte en una potencia inventada."
+          },
+          {
+            "action": "Revisa el presupuesto PoE del equipo y los indicadores de cobertura antes de interpretar el total.",
+            "expect": "Una suma incompleta no demuestra capacidad suficiente ni consumo real; consulta los límites de cobertura."
+          },
+          {
+            "action": "Para AC selecciona un puerto de tipo power y asigna entrada, salida o sin especificar; guarda y recarga.",
+            "expect": "Un rol AC en RJ45 se rechaza. Los cables externos se conservan según el alcance y no aparece un circuito automático."
+          }
+        ],
+        "en": [
+          {
+            "action": "Select appropriate data ports and record PoE/watts only with a verifiable source.",
+            "expect": "The interface stores explicit values; an empty field does not become an invented wattage."
+          },
+          {
+            "action": "Review the device PoE budget and coverage indicators before interpreting the total.",
+            "expect": "An incomplete sum proves neither sufficient capacity nor real consumption; consult coverage limits."
+          },
+          {
+            "action": "For AC choose a power-type port and assign inlet, outlet or unspecified; save and reload.",
+            "expect": "Assigning an AC role to RJ45 is rejected. External cables follow the reviewed scope; no circuit is inferred."
+          }
+        ],
+        "de": [
+          {
+            "action": "Passende Datenports wählen und PoE/Watt nur mit nachprüfbarer Quelle eintragen.",
+            "expect": "Die Oberfläche speichert ausdrückliche Werte; ein leeres Feld wird nicht zu erfundener Leistung."
+          },
+          {
+            "action": "PoE-Budget und Abdeckungsanzeigen prüfen, bevor die Summe bewertet wird.",
+            "expect": "Eine unvollständige Summe belegt weder ausreichende Kapazität noch tatsächlichen Verbrauch; Abdeckungsgrenzen beachten."
+          },
+          {
+            "action": "Für AC einen power-Port wählen und Eingang, Ausgang oder unbestimmt zuordnen; speichern und neu laden.",
+            "expect": "Eine AC-Rolle an RJ45 wird abgelehnt. Externe Kabel folgen dem geprüften Umfang; kein Stromkreis wird abgeleitet."
+          }
+        ]
+      },
+      "results": {
+        "es": [
+          "Alimentación representada con datos y límites expresos."
+        ],
+        "en": [
+          "Power documented with explicit values and limits."
+        ],
+        "de": [
+          "Stromversorgung mit ausdrücklichen Angaben und Grenzen dokumentiert."
+        ]
+      },
+      "limits": {
+        "es": [
+          "No sustituye medición eléctrica ni diseño de circuitos. Conectar un puerto compatible no certifica que entregue energía."
+        ],
+        "en": [
+          "This does not replace electrical measurement or circuit design. Connecting compatible ports does not certify delivered power."
+        ],
+        "de": [
+          "Dies ersetzt weder elektrische Messung noch Stromkreisplanung. Kompatible verbundene Ports garantieren keine Energieversorgung."
+        ]
+      },
+      "images": [],
+      "sources": [
+        {
+          "path": "development/frontend/src/InventoryPanel.jsx",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        },
+        {
+          "path": "docs/I03-PRESUPUESTO-POE-COBERTURA.md",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        },
+        {
+          "path": "development/frontend/src/InventoryInternalTopology.jsx",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        }
+      ],
+      "related": [
+        "tech-passive-routes",
+        "tech-click-click"
+      ]
+    },
+    {
+      "id": "tech-click-click",
+      "roles": [
+        "admin",
+        "tech"
+      ],
+      "edition": "both",
+      "title": {
+        "es": "Conectar dos puertos con Click–Click",
+        "en": "Connect two ports with Click–Click",
+        "de": "Zwei Ports per Klick–Klick verbinden"
+      },
+      "summary": {
+        "es": "Cada clic selecciona un extremo físico concreto. El cable existe solo tras el commit del servidor, no por mostrar una selección local.",
+        "en": "Each click selects a specific physical endpoint. A cable exists only after the server commits, not merely after a local selection.",
+        "de": "Jeder Klick wählt einen konkreten physischen Anschluss. Ein Kabel besteht erst nach Server-Commit, nicht bereits durch lokale Auswahl."
+      },
+      "where": {
+        "es": "Rack → Frontal/Trasera → puertos del equipo; lista Conexiones para revisar el resultado.",
+        "en": "Rack → Front/Rear → device ports; Connections list to inspect the result.",
+        "de": "Rack → Front/Rückseite → Geräteports; Verbindungsliste zum Prüfen des Ergebnisses."
+      },
+      "prerequisites": {
+        "es": [
+          "inventory.edit en el cliente y dos extremos compatibles, existentes y disponibles."
+        ],
+        "en": [
+          "inventory.edit in the customer and two compatible, existing, available endpoints."
+        ],
+        "de": [
+          "inventory.edit beim Kunden und zwei kompatible, vorhandene, verfügbare Anschlüsse."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "Abre la cara donde está el primer puerto y haz clic en su conector; lee el extremo seleccionado.",
+            "expect": "La ayuda solicita el segundo extremo; aún no se ha guardado un cable."
+          },
+          {
+            "action": "Haz clic en el puerto de destino correcto, cambiando de cara o rack si hace falta; revisa cualquier advertencia.",
+            "expect": "Los puertos incompatibles, ocupados o bloqueados se rechazan. Una reserva requiere confirmación explícita."
+          },
+          {
+            "action": "Espera Guardado por el servidor, abre la conexión y comprueba ambos extremos; recarga para comprobar persistencia.",
+            "expect": "La lista y los puertos muestran el mismo cable. Si la respuesta es incierta, consulta la operación; no crees otro cable."
+          }
+        ],
+        "en": [
+          {
+            "action": "Open the face containing the first port, click its connector and read the selected endpoint.",
+            "expect": "The hint requests a second endpoint; no cable has been saved yet."
+          },
+          {
+            "action": "Click the correct destination, changing face or rack if necessary; review any warning.",
+            "expect": "Incompatible, occupied or blocked ports are rejected. A reservation requires explicit confirmation."
+          },
+          {
+            "action": "Wait for Saved by the server, open the connection and inspect both ends; reload to verify persistence.",
+            "expect": "The list and ports show the same cable. If the response is uncertain, query the operation instead of creating another cable."
+          }
+        ],
+        "de": [
+          {
+            "action": "Seite mit dem ersten Port öffnen, Anschluss anklicken und ausgewählten Endpunkt lesen.",
+            "expect": "Der Hinweis fordert den zweiten Endpunkt an; noch kein Kabel ist gespeichert."
+          },
+          {
+            "action": "Richtigen Zielport anklicken, gegebenenfalls Seite oder Rack wechseln; Warnung prüfen.",
+            "expect": "Unpassende, belegte oder gesperrte Ports werden abgelehnt. Reservierungen erfordern ausdrückliche Bestätigung."
+          },
+          {
+            "action": "Vom Server gespeichert abwarten, Verbindung öffnen und beide Enden prüfen; zum Persistenztest neu laden.",
+            "expect": "Liste und Ports zeigen dasselbe Kabel. Bei unklarer Antwort Vorgang abfragen statt ein zweites Kabel anzulegen."
+          }
+        ]
+      },
+      "results": {
+        "es": [
+          "Un cable confirmado entre los dos UUID de puerto elegidos."
+        ],
+        "en": [
+          "One confirmed cable between the selected port UUIDs."
+        ],
+        "de": [
+          "Ein bestätigtes Kabel zwischen den gewählten Port-UUIDs."
+        ]
+      },
+      "limits": {
+        "es": [
+          "Un dibujo no descubre automáticamente equipos de red ni valida cableado real. Solo se conectan objetos del cliente autorizado."
+        ],
+        "en": [
+          "A drawing neither discovers network devices automatically nor validates real cabling. Only authorized-customer objects can connect."
+        ],
+        "de": [
+          "Die Zeichnung erkennt weder Netzwerkgeräte automatisch noch prüft sie reale Verkabelung. Nur Objekte des berechtigten Kunden sind verbindbar."
+        ]
+      },
+      "images": [],
+      "sources": [
+        {
+          "path": "development/frontend/src/InventoryPanel.jsx",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        },
+        {
+          "path": "development/frontend/src/inventory-model.ts",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        }
+      ],
+      "related": [
+        "tech-reconnect",
+        "tech-batches",
+        "tech-conflicts-receipts"
+      ]
+    },
+    {
+      "id": "tech-reconnect",
+      "roles": [
+        "admin",
+        "tech"
+      ],
+      "edition": "source51",
+      "title": {
+        "es": "Reservar, reconectar o retirar un cable",
+        "en": "Reserve ports, reconnect or remove a cable",
+        "de": "Ports reservieren, Kabel umstecken oder entfernen"
+      },
+      "summary": {
+        "es": "Reconectar conserva un extremo y cambia el otro mediante una operación revisada. Reservado es distinto de desactivado o defectuoso.",
+        "en": "Reconnection retains one endpoint and changes the other through a reviewed operation. Reserved differs from disabled or faulty.",
+        "de": "Umstecken behält ein Ende und ändert das andere in einem geprüften Vorgang. Reserviert unterscheidet sich von deaktiviert oder defekt."
+      },
+      "where": {
+        "es": "Conexiones → cable seleccionado → acciones de edición/reconexión/eliminación.",
+        "en": "Connections → selected cable → edit/reconnect/delete actions.",
+        "de": "Verbindungen → ausgewähltes Kabel → Bearbeiten/Umstecken/Löschen."
+      },
+      "prerequisites": {
+        "es": [
+          "inventory.edit para conectar/reconectar; capacidad de eliminación cuando la acción lo requiera."
+        ],
+        "en": [
+          "inventory.edit for connection/reconnection; deletion authority when required by the action."
+        ],
+        "de": [
+          "inventory.edit zum Verbinden/Umstecken; Löschberechtigung, wenn die Aktion sie verlangt."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "Selecciona el cable en Conexiones y verifica sus dos extremos antes de cambiar nota o color.",
+            "expect": "El inspector identifica ese cable; editar metadatos no selecciona otro por nombre similar."
+          },
+          {
+            "action": "Elige reconectar, indica el extremo que se conserva y después el nuevo puerto; confirma las reservas enumeradas.",
+            "expect": "El nuevo extremo debe estar disponible y ser compatible; Desactivado o Defectuoso no se acepta para conectar."
+          },
+          {
+            "action": "Para retirar, usa Eliminar sobre el cable correcto y revisa la confirmación; tras guardar, recarga y comprueba los puertos.",
+            "expect": "Se retira el cable seleccionado sin eliminar los equipos; ante conflicto o resultado incierto conserva la referencia y consulta."
+          }
+        ],
+        "en": [
+          {
+            "action": "Select the cable in Connections and verify both endpoints before changing note or color.",
+            "expect": "The inspector identifies that cable; metadata edits do not select a similarly named cable."
+          },
+          {
+            "action": "Choose reconnect, identify the retained endpoint, then select the new port; confirm listed reservations.",
+            "expect": "The new endpoint must be available and compatible; Disabled or Faulty cannot receive a connection."
+          },
+          {
+            "action": "To remove a cable, use Delete on the correct one and review confirmation; after saving reload and inspect ports.",
+            "expect": "The selected cable is removed without deleting devices; on conflict or uncertainty retain the reference and query."
+          }
+        ],
+        "de": [
+          {
+            "action": "Kabel unter Verbindungen wählen und beide Enden vor Änderung von Notiz oder Farbe prüfen.",
+            "expect": "Der Inspektor zeigt dieses Kabel; Metadatenänderung wählt kein ähnlich benanntes Kabel."
+          },
+          {
+            "action": "Umstecken wählen, verbleibenden Anschluss bestimmen, dann neuen Port wählen; aufgeführte Reservierungen bestätigen.",
+            "expect": "Der neue Anschluss muss verfügbar und kompatibel sein; Deaktiviert oder Defekt erlaubt keine neue Verbindung."
+          },
+          {
+            "action": "Zum Entfernen Löschen am richtigen Kabel wählen und Bestätigung prüfen; nach Speichern neu laden und Ports prüfen.",
+            "expect": "Das gewählte Kabel verschwindet ohne Geräteleerung; bei Konflikt oder unklarem Ergebnis Referenz behalten und abfragen."
+          }
+        ]
+      },
+      "results": {
+        "es": [
+          "Conexión modificada o retirada en el alcance revisado."
+        ],
+        "en": [
+          "Connection changed or removed within the reviewed scope."
+        ],
+        "de": [
+          "Verbindung im geprüften Umfang geändert oder entfernt."
+        ]
+      },
+      "limits": {
+        "es": [
+          "Cambiar un estado de puerto no equivale a desconectar físicamente ni cortar energía. Una respuesta incierta no acredita que el cable permanezca igual."
+        ],
+        "en": [
+          "Changing port status neither physically unplugs it nor cuts power. An uncertain response does not prove the cable is unchanged."
+        ],
+        "de": [
+          "Ein Portstatus trennt weder physisch das Kabel noch die Energieversorgung. Unklare Antwort belegt keinen unveränderten Kabelzustand."
+        ]
+      },
+      "images": [],
+      "sources": [
+        {
+          "path": "development/frontend/src/InventoryPanel.jsx",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        },
+        {
+          "path": "development/frontend/src/inventory-words.ts",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        }
+      ],
+      "related": [
+        "tech-ports-groups",
+        "tech-undo-redo"
+      ]
+    },
+    {
+      "id": "tech-batches",
+      "roles": [
+        "admin",
+        "tech"
+      ],
+      "edition": "source51",
+      "title": {
+        "es": "Crear lotes de conexiones e importar pares CSV",
+        "en": "Create connection batches and import CSV pairs",
+        "de": "Verbindungsstapel erstellen und CSV-Paare importieren"
+      },
+      "summary": {
+        "es": "El lote enumera pares explícitos y se confirma íntegro. El importador CSV del rack conecta extremos existentes: no crea equipos ni interpreta un número como identidad universal.",
+        "en": "A batch lists explicit pairs and commits as a whole. Rack CSV import connects existing endpoints; it creates no devices and treats no number as a universal identity.",
+        "de": "Ein Stapel enthält ausdrückliche Paare und wird vollständig bestätigt. Rack-CSV verbindet vorhandene Anschlüsse; es erstellt keine Geräte und deutet keine Nummer als universelle Identität."
+      },
+      "where": {
+        "es": "Conexiones → lote de conexiones; Herramientas de inventario → Importar conexiones CSV al rack.",
+        "en": "Connections → connection batch; Inventory tools → Import rack connections from CSV.",
+        "de": "Verbindungen → Verbindungsstapel; Inventarwerkzeuge → Rack-Verbindungen aus CSV importieren."
+      },
+      "prerequisites": {
+        "es": [
+          "inventory.edit y puertos existentes; CSV requiere además la autoridad global de importación mostrada por el servidor."
+        ],
+        "en": [
+          "inventory.edit and existing ports; CSV additionally requires the server's global import authority."
+        ],
+        "de": [
+          "inventory.edit und vorhandene Ports; CSV erfordert zusätzlich die vom Server verlangte globale Importberechtigung."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "Abre el lote y añade cada par seleccionando equipo, grupo y puerto de origen y destino.",
+            "expect": "La lista identifica puertos concretos; números iguales de grupos distintos no se confunden."
+          },
+          {
+            "action": "Revisa pares, compatibilidad, ocupación y reservas; confirma todas las reservas requeridas y guarda una vez.",
+            "expect": "Si un par deja de ser válido se rechaza el conjunto; no se acepta silenciosamente una parte del lote."
+          },
+          {
+            "action": "Para CSV, abre su sección, selecciona el rack, lee el archivo y solicita vista previa; revisa diagnósticos y el plan antes de Confirmar importación.",
+            "expect": "Solo admite 1–128 pares existentes, hasta 4 MiB. Conserva el recibo y recarga para comprobar los cables."
+          },
+          {
+            "action": "Si se pierde una respuesta, usa Consultar operación; para abandonarla usa la cancelación expresa, no otro archivo ni otro UUID.",
+            "expect": "Cerrar la referencia local no cancela la intención del servidor; no hay reintento POST automático seguro por suposición."
+          }
+        ],
+        "en": [
+          {
+            "action": "Open the batch and add each pair by selecting source/destination device, group and port.",
+            "expect": "The list identifies actual ports; matching numbers across different groups remain distinct."
+          },
+          {
+            "action": "Review pairs, compatibility, occupancy and reservations; acknowledge required reservations and save once.",
+            "expect": "If a pair becomes invalid, the whole batch is rejected; no subset is silently accepted."
+          },
+          {
+            "action": "For CSV, open its section, select the rack, read the file and request preview; review diagnostics and plan before Confirm import.",
+            "expect": "Only 1–128 existing pairs up to 4 MiB are accepted. Retain the receipt and reload to check cables."
+          },
+          {
+            "action": "If a response is lost, use Query operation; abandon through explicit cancellation, not another file or UUID.",
+            "expect": "Closing a local reference does not cancel server intent; assuming a safe automatic POST retry is incorrect."
+          }
+        ],
+        "de": [
+          {
+            "action": "Stapel öffnen und jedes Paar mit Quell-/Zielgerät, Gruppe und Port auswählen.",
+            "expect": "Die Liste benennt konkrete Ports; gleiche Nummern unterschiedlicher Gruppen bleiben verschieden."
+          },
+          {
+            "action": "Paare, Kompatibilität, Belegung und Reservierungen prüfen; erforderliche Reservierungen bestätigen und einmal speichern.",
+            "expect": "Wird ein Paar ungültig, wird der ganze Stapel abgelehnt; kein Teil wird stillschweigend übernommen."
+          },
+          {
+            "action": "Für CSV den Bereich öffnen, Rack wählen, Datei lesen und Vorschau anfordern; Diagnose und Plan vor Import bestätigen prüfen.",
+            "expect": "Nur 1–128 vorhandene Paare bis 4 MiB sind zulässig. Beleg behalten und Kabel nach Neuladen prüfen."
+          },
+          {
+            "action": "Bei verlorener Antwort Vorgang abfragen; ausdrücklich abbrechen statt andere Datei oder UUID zu verwenden.",
+            "expect": "Eine lokale Referenz zu schließen storniert keine Serverabsicht; automatische POST-Wiederholung darf nicht als sicher angenommen werden."
+          }
+        ]
+      },
+      "results": {
+        "es": [
+          "Pares revisados persistidos con identidad de operación conservada."
+        ],
+        "en": [
+          "Reviewed pairs persisted with their operation identity retained."
+        ],
+        "de": [
+          "Geprüfte Paare gespeichert und Vorgangsidentität erhalten."
+        ]
+      },
+      "limits": {
+        "es": [
+          "CSV de conexiones no es la importación JSON de clientes ni un backup. Los permisos de técnico ordinario no conceden por sí solos importación global."
+        ],
+        "en": [
+          "Connection CSV is neither customer JSON import nor backup. Ordinary technician rights alone do not grant global import."
+        ],
+        "de": [
+          "Verbindungs-CSV ist weder Kunden-JSON-Import noch Sicherung. Gewöhnliche Technikerrechte gewähren keinen globalen Import."
+        ]
+      },
+      "images": [],
+      "sources": [
+        {
+          "path": "development/frontend/src/InventoryPanel.jsx",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        },
+        {
+          "path": "development/frontend/src/connection-batch.ts",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        },
+        {
+          "path": "development/frontend/src/InventoryCsvImport.jsx",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        },
+        {
+          "path": "development/server/src/RackClick.Server/InventoryCsvImport.cs",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        }
+      ],
+      "related": [
+        "tech-click-click",
+        "tech-conflicts-receipts"
+      ]
+    },
+    {
+      "id": "inv-room-objects",
+      "roles": [
+        "admin",
+        "tech"
+      ],
+      "edition": "source51",
+      "title": {
+        "es": "Crear y editar tomas y dispositivos de sala",
+        "en": "Create and edit outlets and room end devices",
+        "de": "Dosen und Endgeräte im Raum anlegen und bearbeiten"
+      },
+      "summary": {
+        "es": "Las Dosen y equipos finales se ubican en una sala, sin ocupar U de rack. Renombrarlos no debe sustituir sus puertos ni romper sus cables.",
+        "en": "Outlets and end devices belong to a room without consuming rack U. Renaming must not replace their ports or break cables.",
+        "de": "Dosen und Endgeräte gehören zu einem Raum und belegen keine Rack-HE. Umbenennen darf Ports nicht ersetzen oder Kabel auflösen."
+      },
+      "where": {
+        "es": "Gestionar infraestructura → sala → tomas/dispositivos finales y sus acciones.",
+        "en": "Manage infrastructure → room → outlets/end devices and their actions.",
+        "de": "Infrastruktur verwalten → Raum → Dosen/Endgeräte und deren Aktionen."
+      },
+      "prerequisites": {
+        "es": [
+          "Sala existente y inventory.edit; distingue un equipo de sala de un dispositivo instalado en rack."
+        ],
+        "en": [
+          "Existing room and inventory.edit; distinguish room equipment from rack-mounted devices."
+        ],
+        "de": [
+          "Vorhandener Raum und inventory.edit; Raumgerät von einem Rackgerät unterscheiden."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "En la sala correcta, añade una toma o equipo final y selecciona sus grupos/puertos reales; guarda.",
+            "expect": "El objeto se vincula a la sala elegida y no suma U al rack."
+          },
+          {
+            "action": "Usa Editar para nombre, notas y metadatos; en Puertos selecciona el grupo y estado concreto.",
+            "expect": "Cambian solo los datos seleccionados; UUID, sala, grupos, puertos y cables restantes se conservan."
+          },
+          {
+            "action": "Para trasladarlo usa Mover, selecciona otra sala y revisa el resultado; recarga y comprueba también los extremos conectados.",
+            "expect": "El traslado mantiene la identidad; un nombre vacío o destino inválido se rechaza sin dar por guardado el borrador."
+          }
+        ],
+        "en": [
+          {
+            "action": "In the correct room, add an outlet or end device and choose its real groups/ports; save.",
+            "expect": "The object belongs to the selected room and consumes no rack U."
+          },
+          {
+            "action": "Use Edit for name, notes and metadata; in Ports select the group and precise status.",
+            "expect": "Only selected data changes; UUID, room, groups, ports and other cables remain."
+          },
+          {
+            "action": "To relocate use Move, choose another room and review the result; reload and check connected endpoints too.",
+            "expect": "The move retains identity; an empty name or invalid destination is rejected without claiming the draft was saved."
+          }
+        ],
+        "de": [
+          {
+            "action": "Im richtigen Raum Dose oder Endgerät mit echten Gruppen/Ports anlegen und speichern.",
+            "expect": "Das Objekt gehört zum gewählten Raum und belegt keine Rack-HE."
+          },
+          {
+            "action": "Bearbeiten für Name, Notizen und Metadaten verwenden; unter Ports Gruppe und konkreten Status wählen.",
+            "expect": "Nur gewählte Daten ändern sich; UUID, Raum, Gruppen, Ports und übrige Kabel bleiben erhalten."
+          },
+          {
+            "action": "Zum Umsetzen Verschieben wählen, anderen Raum bestimmen und Ergebnis prüfen; neu laden und verbundene Enden ansehen.",
+            "expect": "Die Verschiebung erhält die Identität; leerer Name oder ungültiges Ziel wird ohne behauptetes Speichern abgelehnt."
+          }
+        ]
+      },
+      "results": {
+        "es": [
+          "Objetos de sala correctamente ubicados y conectables."
+        ],
+        "en": [
+          "Room objects correctly located and connectable."
+        ],
+        "de": [
+          "Raumobjekte sind richtig zugeordnet und verbindbar."
+        ]
+      },
+      "limits": {
+        "es": [
+          "Una toma necesita terminales/pasos pasivos explícitos para representar continuidad. No presupongas que dos números iguales son el mismo puerto."
+        ],
+        "en": [
+          "An outlet needs explicit terminals/passive paths to represent continuity. Identical numbers do not establish port identity."
+        ],
+        "de": [
+          "Für Durchgängigkeit braucht eine Dose ausdrückliche Anschlüsse/passive Durchgänge. Gleiche Nummern beweisen keine Portidentität."
+        ]
+      },
+      "images": [],
+      "sources": [
+        {
+          "path": "development/frontend/src/InventoryPanel.jsx",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        },
+        {
+          "path": "development/frontend/src/InventoryInternalTopology.jsx",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        }
+      ],
+      "related": [
+        "tech-passive-routes",
+        "client-search"
+      ]
+    },
+    {
+      "id": "tech-passive-routes",
+      "roles": [
+        "admin",
+        "tech"
+      ],
+      "edition": "source51",
+      "title": {
+        "es": "Trazar terminales y pasos internos pasivos",
+        "en": "Trace terminals and internal passive paths",
+        "de": "Anschlüsse und passive interne Durchgänge verfolgen"
+      },
+      "summary": {
+        "es": "Una ruta puede unir switch → patch panel → cable fijo → toma → latiguillo → equipo cuando existen cables y pasos internos documentados.",
+        "en": "A route can connect switch → patch panel → fixed cable → outlet → patch cord → device when its cables and internal paths are documented.",
+        "de": "Ein Pfad kann Switch → Patchpanel → Festkabel → Dose → Patchkabel → Endgerät verbinden, wenn Kabel und interne Durchgänge dokumentiert sind."
+      },
+      "where": {
+        "es": "Equipo → Pasos internos y trazado; terminales frontales/traseros y consulta de trazado.",
+        "en": "Device → Internal paths and tracing; front/rear terminals and trace query.",
+        "de": "Gerät → Interne Durchgänge und Verfolgung; vordere/hintere Anschlüsse und Pfadabfrage."
+      },
+      "prerequisites": {
+        "es": [
+          "inventory.read para trazado; inventory.edit para cambiar topología; terminales reales y conocimiento de su continuidad."
+        ],
+        "en": [
+          "inventory.read for tracing; inventory.edit to change topology; real terminals and known continuity."
+        ],
+        "de": [
+          "inventory.read zur Verfolgung; inventory.edit zum Ändern der Topologie; reale Anschlüsse und bekannte Durchgängigkeit."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "Abre Pasos internos y trazado y comprueba los UUID, caras y tipos de terminal de cada extremo.",
+            "expect": "Los terminales frontal y trasero son distintos; repetir una etiqueta no crea continuidad automática."
+          },
+          {
+            "action": "En un equipo manual añade el paso de datos entre dos terminales distintos y confirma que es pasivo; en perfil de catálogo respeta sus terminales fijados.",
+            "expect": "No se puede reutilizar un terminal ya asignado a otro nodo ni inventar un enlace eléctrico activo."
+          },
+          {
+            "action": "Pulsa Revisar y guardar pasos; confirma por separado retiradas o AC cuando aparezcan y ejecuta el trazado desde el puerto elegido.",
+            "expect": "El trazado sigue cables y pasos explícitos; quitar un paso no borra automáticamente los cables externos."
+          }
+        ],
+        "en": [
+          {
+            "action": "Open Internal paths and tracing and inspect each endpoint's UUID, face and terminal type.",
+            "expect": "Front and rear terminals are distinct; repeated labels do not establish automatic continuity."
+          },
+          {
+            "action": "For a manual device add a data path between two distinct terminals and acknowledge it is passive; respect fixed catalogue terminals.",
+            "expect": "A terminal already assigned to another node cannot be reused, and no active electrical link is invented."
+          },
+          {
+            "action": "Choose Review and save paths; separately acknowledge removals or AC when shown, then trace from the chosen port.",
+            "expect": "Tracing follows explicit cables and paths; removing a path does not automatically delete external cables."
+          }
+        ],
+        "de": [
+          {
+            "action": "Interne Durchgänge und Verfolgung öffnen und UUID, Seite und Anschlusstyp jedes Endes prüfen.",
+            "expect": "Vorderer und hinterer Anschluss sind verschieden; gleiche Beschriftung erzeugt keine automatische Durchgängigkeit."
+          },
+          {
+            "action": "Bei manuellem Gerät zwei verschiedene Anschlüsse passiv verbinden und bestätigen; feste Kataloganschlüsse respektieren.",
+            "expect": "Ein bereits einem anderen Knoten zugeordneter Anschluss darf nicht erneut verwendet werden; kein aktiver elektrischer Link wird erfunden."
+          },
+          {
+            "action": "Durchgänge prüfen und speichern wählen; Entfernen oder AC gegebenenfalls getrennt bestätigen und vom gewählten Port verfolgen.",
+            "expect": "Die Verfolgung nutzt ausdrückliche Kabel und Durchgänge; Entfernen eines Durchgangs löscht externe Kabel nicht automatisch."
+          }
+        ]
+      },
+      "results": {
+        "es": [
+          "Ruta documental comprobable sin confundir terminales físicos."
+        ],
+        "en": [
+          "Documented trace without confusing physical terminals."
+        ],
+        "de": [
+          "Dokumentierter Pfad ohne Verwechslung physischer Anschlüsse."
+        ]
+      },
+      "limits": {
+        "es": [
+          "Sin descubrimiento LLDP/SNMP ni validación de señal. AC conserva estado desconocido; PoE documentado no acredita suministro por una ruta."
+        ],
+        "en": [
+          "No LLDP/SNMP discovery or signal validation. AC retains unknown state; documented PoE does not prove supply along a route."
+        ],
+        "de": [
+          "Keine LLDP/SNMP-Erkennung oder Signalprüfung. AC bleibt unbekannt; dokumentiertes PoE beweist keine Versorgung entlang eines Pfads."
+        ]
+      },
+      "images": [],
+      "sources": [
+        {
+          "path": "development/frontend/src/InventoryInternalTopology.jsx",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        },
+        {
+          "path": "development/server/src/RackClick.Server/InventoryInternalTopology.cs",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        },
+        {
+          "path": "development/server/src/RackClick.Server/InventoryInternalTopologyTrace.cs",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        }
+      ],
+      "related": [
+        "tech-click-click",
+        "tech-power"
+      ]
+    },
+    {
+      "id": "client-search",
+      "roles": [
+        "admin",
+        "tech",
+        "client"
+      ],
+      "edition": "source51",
+      "title": {
+        "es": "Consultar inventario, metadatos y conexiones",
+        "en": "Inspect inventory, metadata and connections",
+        "de": "Inventar, Metadaten und Verbindungen ansehen"
+      },
+      "summary": {
+        "es": "Las vistas de lectura permiten localizar equipos y puertos sin abrir todos los racks ni adquirir permiso de escritura.",
+        "en": "Read views locate devices and ports without expanding every rack or granting write access.",
+        "de": "Leseansichten finden Geräte und Ports, ohne alle Racks aufzuklappen oder Schreibrechte zu gewähren."
+      },
+      "where": {
+        "es": "Cliente → vistas de inventario → pestañas de búsqueda, puertos y conexiones.",
+        "en": "Customer → inventory views → search, ports and connections tabs.",
+        "de": "Kunde → Inventaransichten → Suche, Ports und Verbindungen."
+      },
+      "prerequisites": {
+        "es": [
+          "inventory.read en el cliente. Para exportar se requiere además reports.export según el informe."
+        ],
+        "en": [
+          "inventory.read for the customer. Exports additionally require reports.export according to the report."
+        ],
+        "de": [
+          "inventory.read beim Kunden. Export erfordert je nach Bericht zusätzlich reports.export."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "Despliega las vistas de lectura y escribe un nombre, etiqueta o metadato breve; el campo admite hasta 200 caracteres.",
+            "expect": "La búsqueda consulta datos del cliente permitido; no descubre hardware externo ni expone otro cliente."
+          },
+          {
+            "action": "Cambia entre Puertos y Conexiones y aplica los filtros de tipo, familia o estado que necesites.",
+            "expect": "Cada fila mantiene identificadores, grupo y extremo; un puerto sin nombre sigue identificándose por su UUID."
+          },
+          {
+            "action": "Usa la acción de localizar una fila para abrir su rack/cara y revisa el extremo; limpia filtros si parece faltar información.",
+            "expect": "Se enfoca el objeto real, no otro del mismo nombre. Una respuesta de permisos exige renovar acceso, no ampliar filtros para eludirlo."
+          }
+        ],
+        "en": [
+          {
+            "action": "Expand read views and enter a short name, label or metadata query; the field allows up to 200 characters.",
+            "expect": "Search queries the authorized customer's data; it neither discovers external hardware nor exposes other customers."
+          },
+          {
+            "action": "Switch between Ports and Connections and apply the needed type, family or status filters.",
+            "expect": "Rows retain identifiers, group and endpoint; an unnamed port remains identified by UUID."
+          },
+          {
+            "action": "Use a row's locate action to open its rack/face and inspect the endpoint; clear filters if data seems missing.",
+            "expect": "The actual object is focused, not a namesake. Permission errors require renewed access, not filter tricks."
+          }
+        ],
+        "de": [
+          {
+            "action": "Leseansichten aufklappen und kurzen Namen, Beschriftung oder Metadaten eingeben; maximal 200 Zeichen.",
+            "expect": "Die Suche nutzt Daten des berechtigten Kunden; sie entdeckt keine externe Hardware und zeigt keine anderen Kunden."
+          },
+          {
+            "action": "Zwischen Ports und Verbindungen wechseln und nötige Typ-, Familien- oder Statusfilter setzen.",
+            "expect": "Zeilen behalten Kennung, Gruppe und Endpunkt; auch ein namenloser Port ist per UUID bestimmt."
+          },
+          {
+            "action": "Die Suchaktion einer Zeile zum Rack/Seite öffnen und Anschluss prüfen; bei scheinbar fehlenden Daten Filter entfernen.",
+            "expect": "Das echte Objekt statt eines Namensvetters wird fokussiert. Berechtigungsfehler erfordern Zugriffsklärung statt Filtertricks."
+          }
+        ]
+      },
+      "results": {
+        "es": [
+          "Equipo o conexión localizado en su contexto físico autorizado."
+        ],
+        "en": [
+          "Device or connection located within its authorized physical context."
+        ],
+        "de": [
+          "Gerät oder Verbindung im berechtigten physischen Kontext gefunden."
+        ]
+      },
+      "limits": {
+        "es": [
+          "Los filtros de pantalla no limitan automáticamente todos los informes; cada exportación tiene su propio alcance explícito."
+        ],
+        "en": [
+          "Screen filters do not automatically constrain every report; each export has its own explicit scope."
+        ],
+        "de": [
+          "Bildschirmfilter begrenzen nicht automatisch jeden Bericht; jeder Export besitzt einen eigenen ausdrücklichen Umfang."
+        ]
+      },
+      "images": [],
+      "sources": [
+        {
+          "path": "development/frontend/src/InventoryReadViews.jsx",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        },
+        {
+          "path": "development/server/src/RackClick.Server/InventoryReadViews.cs",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        },
+        {
+          "path": "development/frontend/src/inventory-read-words.ts",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        }
+      ],
+      "related": [
+        "client-table-export",
+        "client-json-export"
+      ]
+    },
+    {
+      "id": "client-graphic-print",
+      "roles": [
+        "admin",
+        "tech",
+        "client"
+      ],
+      "edition": "source51",
+      "title": {
+        "es": "Exportar el rack SVG e imprimir informes HTML",
+        "en": "Export rack SVG and print HTML reports",
+        "de": "Rack-SVG exportieren und HTML-Berichte drucken"
+      },
+      "summary": {
+        "es": "SVG representa un rack y una cara elegidos; HTML produce tablas o etiquetas. Imprimir o guardar PDF depende del navegador, no de un generador PDF del servidor.",
+        "en": "SVG represents a selected rack/face; HTML produces tables or labels. Printing or saving PDF belongs to the browser, not a server PDF generator.",
+        "de": "SVG zeigt gewähltes Rack/Seite; HTML erzeugt Tabellen oder Beschriftungen. Drucken und PDF-Speichern übernimmt der Browser, kein serverseitiger PDF-Generator."
+      },
+      "where": {
+        "es": "Herramientas secundarias → Diagrama del rack · SVG; Informes e impresión.",
+        "en": "Secondary tools → Rack diagram · SVG; Reports and printing.",
+        "de": "Weitere Werkzeuge → Rackdiagramm · SVG; Berichte und Drucken."
+      },
+      "prerequisites": {
+        "es": [
+          "inventory.read y reports.export en el cliente; elige UUID de rack, cara e idioma del informe."
+        ],
+        "en": [
+          "inventory.read and reports.export for the customer; choose rack UUID, face and report language."
+        ],
+        "de": [
+          "inventory.read und reports.export beim Kunden; Rack-UUID, Seite und Berichtssprache wählen."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "En Diagrama del rack · SVG selecciona exactamente un rack y Frontal o Trasera; usa el contexto del rack abierto solo si coincide.",
+            "expect": "La selección del informe es explícita; búsqueda, plegado y cara de pantalla no filtran el artefacto por sí solos."
+          },
+          {
+            "action": "Pulsa Generar SVG y después Descargar SVG; abre el archivo y comprueba nombre, cara, conectores y revisión.",
+            "expect": "Se descarga un SVG confirmado; límites de tamaño/montaje se rechazan en vez de entregar un dibujo recortado."
+          },
+          {
+            "action": "En Informes e impresión elige tabla de rack, cliente completo o etiquetas; genera/descarga HTML y abre Ctrl+P para imprimir o guardar PDF.",
+            "expect": "Cliente completo admite hasta 20 racks; etiquetas 1–64. Localiza el archivo: solicitar descarga no acredita guardado ni impresión física."
+          }
+        ],
+        "en": [
+          {
+            "action": "In Rack diagram · SVG select exactly one rack and Front or Rear; use open-rack context only when correct.",
+            "expect": "Report scope is explicit; screen search, collapsed items and current face do not filter the artifact automatically."
+          },
+          {
+            "action": "Choose Generate SVG, then Download SVG; open the file and check name, face, connectors and revision.",
+            "expect": "A confirmed SVG downloads; size/mount limits reject instead of producing a truncated diagram."
+          },
+          {
+            "action": "In Reports and printing choose rack table, full customer or labels; generate/download HTML and use Ctrl+P to print or save PDF.",
+            "expect": "Full customer allows up to 20 racks; labels 1–64. Locate the file: requesting download proves neither saving nor physical printing."
+          }
+        ],
+        "de": [
+          {
+            "action": "In Rackdiagramm · SVG genau ein Rack und Front/Rückseite wählen; Kontext des geöffneten Racks nur passend übernehmen.",
+            "expect": "Der Berichtsumfang ist ausdrücklich; Bildschirmsuche, eingeklappte Elemente und aktuelle Seite filtern ihn nicht automatisch."
+          },
+          {
+            "action": "SVG erzeugen und SVG herunterladen wählen; Datei öffnen und Name, Seite, Anschlüsse und Revision prüfen.",
+            "expect": "Ein bestätigtes SVG wird geladen; Größen-/Montagegrenzen führen zur Ablehnung statt einer abgeschnittenen Zeichnung."
+          },
+          {
+            "action": "Unter Berichte und Drucken Racktabelle, ganzen Kunden oder Beschriftungen wählen; HTML erzeugen/laden und mit Strg+P drucken oder PDF speichern.",
+            "expect": "Ganzer Kunde bis 20 Racks; Beschriftungen 1–64. Datei auffinden: angeforderter Download belegt weder Speicherung noch physischen Druck."
+          }
+        ]
+      },
+      "results": {
+        "es": [
+          "Artefacto visible y comprobado antes de compartir o imprimir."
+        ],
+        "en": [
+          "Artifact opened and checked before sharing or printing."
+        ],
+        "de": [
+          "Artefakt vor Weitergabe oder Druck geöffnet und geprüft."
+        ]
+      },
+      "limits": {
+        "es": [
+          "Este recorrido no ofrece PNG ni PDF nativo. Las etiquetas contienen identificadores legibles, no QR escaneables; ningún informe sustituye un backup."
+        ],
+        "en": [
+          "This workflow offers no PNG or native PDF. Labels carry readable identifiers, not scannable QR codes; reports do not replace backups."
+        ],
+        "de": [
+          "Dieser Ablauf bietet weder PNG noch natives PDF. Beschriftungen enthalten lesbare Kennungen statt scanbarer QR-Codes; Berichte ersetzen keine Sicherung."
+        ]
+      },
+      "images": [],
+      "sources": [
+        {
+          "path": "development/frontend/src/InventoryRackSvgExport.jsx",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        },
+        {
+          "path": "development/frontend/src/inventory-rack-svg-words.ts",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        },
+        {
+          "path": "development/frontend/src/inventory-print-words.ts",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        }
+      ],
+      "related": [
+        "client-table-export",
+        "client-json-export"
+      ]
+    },
+    {
+      "id": "client-table-export",
+      "roles": [
+        "admin",
+        "tech",
+        "client"
+      ],
+      "edition": "source51",
+      "title": {
+        "es": "Elegir CSV, XLSX o XLS HTML sin confundir formatos",
+        "en": "Choose CSV, XLSX or HTML XLS without confusing formats",
+        "de": "CSV, XLSX oder HTML-XLS korrekt unterscheiden"
+      },
+      "summary": {
+        "es": "Hay exportaciones tabulares distintas. XLSX es una hoja de cálculo; XLS (HTML RC9) es HTML con presentación compatible, no un archivo XLS binario.",
+        "en": "Distinct tabular exports exist. XLSX is a spreadsheet; XLS (HTML RC9) is formatted HTML, not a binary XLS file.",
+        "de": "Es gibt unterschiedliche Tabellenexporte. XLSX ist eine Tabellenkalkulationsdatei; XLS (HTML RC9) ist formatiertes HTML, keine binäre XLS-Datei."
+      },
+      "where": {
+        "es": "Herramientas secundarias → CSV del inventario / XLSX del inventario / XLS (HTML RC9).",
+        "en": "Secondary tools → Inventory CSV / Inventory XLSX / XLS (HTML RC9).",
+        "de": "Weitere Werkzeuge → Inventar-CSV / Inventar-XLSX / XLS (HTML RC9)."
+      },
+      "prerequisites": {
+        "es": [
+          "inventory.read y reports.export en el ámbito solicitado; receptor que entienda el formato elegido."
+        ],
+        "en": [
+          "inventory.read and reports.export in the requested scope; a recipient able to read the chosen format."
+        ],
+        "de": [
+          "inventory.read und reports.export im angeforderten Bereich; Empfänger muss das gewählte Format lesen können."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "Para CSV del inventario selecciona el rack/filtro propio del informe y pulsa Generar CSV; descarga y abre el resultado.",
+            "expect": "Las tablas describen datos confirmados; el filtro de este informe no equivale a todos los filtros de pantalla."
+          },
+          {
+            "action": "Para hojas de cálculo usa XLSX del inventario, revisa el mismo alcance de puertos/cables y pulsa Generar XLSX y Descargar XLSX.",
+            "expect": "Se entrega XLSX; no renombres un CSV o HTML para convertirlo en una hoja real."
+          },
+          {
+            "action": "Si necesitas el formato heredado, selecciona el rack en XLS (HTML RC9) y genera/descarga ese formato explícito.",
+            "expect": "Incluye dispositivos, conexiones y resumen. Si Office advierte por formato, no desactives protecciones; usa HTML o XLSX adecuado."
+          }
+        ],
+        "en": [
+          {
+            "action": "For Inventory CSV select the report's rack/filter, choose Generate CSV, download and open the result.",
+            "expect": "Tables describe confirmed data; this report's filter is not equivalent to every screen filter."
+          },
+          {
+            "action": "For spreadsheets use Inventory XLSX, review the ports/cables scope and choose Generate XLSX then Download XLSX.",
+            "expect": "The result is XLSX; renaming CSV or HTML does not create a real spreadsheet."
+          },
+          {
+            "action": "For the legacy format select the rack in XLS (HTML RC9) and generate/download that explicit format.",
+            "expect": "It includes devices, connections and summary. If Office warns about format, keep protections enabled and choose suitable HTML or XLSX."
+          }
+        ],
+        "de": [
+          {
+            "action": "Für Inventar-CSV dessen Rack/Filter wählen, CSV erzeugen, herunterladen und öffnen.",
+            "expect": "Die Tabellen beschreiben bestätigte Daten; der Berichtsfilter entspricht nicht allen Bildschirmfiltern."
+          },
+          {
+            "action": "Für Tabellenkalkulation Inventar-XLSX mit geprüftem Port-/Kabelumfang wählen; XLSX erzeugen und herunterladen.",
+            "expect": "Das Ergebnis ist XLSX; Umbenennen von CSV oder HTML erzeugt keine echte Tabellenkalkulation."
+          },
+          {
+            "action": "Für das Altformat Rack in XLS (HTML RC9) wählen und dieses Format ausdrücklich erzeugen/laden.",
+            "expect": "Es enthält Geräte, Verbindungen und Übersicht. Bei Office-Formatwarnung Schutz nicht abschalten, sondern passendes HTML oder XLSX nutzen."
+          }
+        ]
+      },
+      "results": {
+        "es": [
+          "Informe en un formato identificado y con alcance revisado."
+        ],
+        "en": [
+          "Report in an identified format with reviewed scope."
+        ],
+        "de": [
+          "Bericht in bekanntem Format mit geprüftem Umfang."
+        ]
+      },
+      "limits": {
+        "es": [
+          "Exportar CSV no garantiza que el importador de conexiones lo acepte: este exige su propio contrato. Estas tablas no incluyen seguridad ni restauran el servidor."
+        ],
+        "en": [
+          "Exporting CSV does not guarantee connection-import compatibility; that importer has its own contract. Tables contain no security and cannot restore a server."
+        ],
+        "de": [
+          "CSV-Export garantiert keine Kompatibilität mit dem Verbindungsimport; dieser hat einen eigenen Vertrag. Tabellen enthalten keine Sicherheit und stellen keinen Server wieder her."
+        ]
+      },
+      "images": [],
+      "sources": [
+        {
+          "path": "development/frontend/src/inventory-report-words.ts",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        },
+        {
+          "path": "development/frontend/src/inventory-spreadsheet-words.ts",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        },
+        {
+          "path": "development/frontend/src/InventoryRc9ExcelExport.jsx",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        }
+      ],
+      "related": [
+        "client-graphic-print",
+        "tech-batches"
+      ]
+    },
+    {
+      "id": "client-json-export",
+      "roles": [
+        "admin",
+        "tech",
+        "client"
+      ],
+      "edition": "source51",
+      "title": {
+        "es": "Descargar JSON del cliente o componente conectado del rack",
+        "en": "Download customer JSON or a rack's connected component",
+        "de": "Kunden-JSON oder zusammenhängende Rack-Komponente herunterladen"
+      },
+      "summary": {
+        "es": "El JSON actual del cliente es inventario confirmado. El JSON del rack incluye su componente conectado y puede abarcar otros racks o terminales de sala.",
+        "en": "Current customer JSON contains confirmed inventory. Rack JSON includes its connected component and may span other racks or room terminals.",
+        "de": "Aktuelles Kunden-JSON enthält bestätigtes Inventar. Rack-JSON umfasst die verbundene Komponente und kann weitere Racks oder Raumanschlüsse einschließen."
+      },
+      "where": {
+        "es": "Herramientas de inventario → JSON de inventario / JSON del rack · componente conectado.",
+        "en": "Inventory tools → Inventory JSON / Rack JSON · connected component.",
+        "de": "Inventarwerkzeuge → Inventar-JSON / Rack-JSON · verbundene Komponente."
+      },
+      "prerequisites": {
+        "es": [
+          "inventory.read y reports.export en el cliente; decide si necesitas el cliente completo o un componente."
+        ],
+        "en": [
+          "inventory.read and reports.export for the customer; decide between the full customer and a component."
+        ],
+        "de": [
+          "inventory.read und reports.export beim Kunden; ganzen Kunden oder Komponente als Umfang wählen."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "Abre JSON de inventario y pulsa Preparar JSON actual; revisa cliente, revisión, bytes y SHA256 del recibo.",
+            "expect": "El servidor prepara el inventario actual del cliente, no los bytes originales de una importación anterior."
+          },
+          {
+            "action": "Pulsa Descargar JSON confirmado, localiza el archivo y consérvalo con su recibo.",
+            "expect": "Una descarga solicitada no acredita guardado local; comprueba el archivo antes de cerrar la referencia."
+          },
+          {
+            "action": "Para un subconjunto usa JSON del rack · componente conectado, selecciona el rack y revisa todos los objetos incluidos antes de descargar.",
+            "expect": "Incluye dispositivos alcanzables, incluso de otro rack; excluye los desconectados de otros racks. Si supera 4 MiB/100.000 registros, se rechaza."
+          }
+        ],
+        "en": [
+          {
+            "action": "Open Inventory JSON and choose Prepare current JSON; review customer, revision, bytes and SHA256 in the receipt.",
+            "expect": "The server prepares current customer inventory, not the original bytes of an earlier import."
+          },
+          {
+            "action": "Choose Download confirmed JSON, locate the file and keep its receipt.",
+            "expect": "A requested download does not prove local saving; check the file before closing its reference."
+          },
+          {
+            "action": "For a subset use Rack JSON · connected component, choose the rack and review all included objects before downloading.",
+            "expect": "Reachable devices may belong to another rack; disconnected devices in other racks are excluded. Above 4 MiB/100,000 records the request is rejected."
+          }
+        ],
+        "de": [
+          {
+            "action": "Inventar-JSON öffnen und aktuelles JSON vorbereiten; Kunde, Revision, Bytezahl und SHA256 im Beleg prüfen.",
+            "expect": "Der Server bereitet aktuelles Kundeninventar vor, nicht Originalbytes eines früheren Imports."
+          },
+          {
+            "action": "Bestätigtes JSON herunterladen, Datei auffinden und Beleg behalten.",
+            "expect": "Angeforderter Download belegt keine lokale Speicherung; Datei vor Schließen der Referenz prüfen."
+          },
+          {
+            "action": "Für einen Teil Rack-JSON · verbundene Komponente nutzen, Rack wählen und enthaltene Objekte vor Download prüfen.",
+            "expect": "Erreichbare Geräte können in anderen Racks liegen; dort unverbundene Geräte fehlen. Über 4 MiB/100.000 Datensätzen wird abgelehnt."
+          }
+        ]
+      },
+      "results": {
+        "es": [
+          "JSON identificado por cliente/componente, revisión y recibo."
+        ],
+        "en": [
+          "JSON identified by customer/component, revision and receipt."
+        ],
+        "de": [
+          "JSON mit Kunde/Komponente, Revision und Beleg eindeutig bestimmt."
+        ]
+      },
+      "limits": {
+        "es": [
+          "No es dump PostgreSQL, copia de usuarios/MFA ni backup del servidor. Exportar un componente no significa aislar físicamente un rack."
+        ],
+        "en": [
+          "This is not a PostgreSQL dump, user/MFA backup or server backup. Component export does not mean physical isolation of a rack."
+        ],
+        "de": [
+          "Dies ist weder PostgreSQL-Dump noch Benutzer-/MFA- oder Serversicherung. Komponentenexport bedeutet keine physische Isolation eines Racks."
+        ]
+      },
+      "images": [],
+      "sources": [
+        {
+          "path": "development/frontend/src/InventoryJsonExport.jsx",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        },
+        {
+          "path": "development/frontend/src/InventoryRackJsonExport.jsx",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        },
+        {
+          "path": "development/server/src/RackClick.Server/InventoryRackJsonExport.cs",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        }
+      ],
+      "related": [
+        "inv-import-new",
+        "inv-import-existing"
+      ]
+    },
+    {
+      "id": "inv-import-new",
+      "roles": [
+        "admin"
+      ],
+      "edition": "source51",
+      "title": {
+        "es": "Importar archivos como clientes nuevos",
+        "en": "Import files as new customers",
+        "de": "Dateien als neue Kunden importieren"
+      },
+      "summary": {
+        "es": "La importación normal inspecciona el formato, prepara identidades nuevas y muestra un plan antes de crear clientes; no fusiona nombres parecidos.",
+        "en": "Normal import inspects the format, allocates new identities and shows a plan before creating customers; similar names are not merged.",
+        "de": "Der normale Import prüft das Format, bereitet neue Identitäten vor und zeigt vor Kundenanlage einen Plan; ähnliche Namen werden nicht zusammengeführt."
+      },
+      "where": {
+        "es": "Administración → importación de inventario → inspección, mapeo y vista previa.",
+        "en": "Administration → inventory import → inspection, mapping and preview.",
+        "de": "Verwaltung → Inventarimport → Prüfung, Zuordnung und Vorschau."
+      },
+      "prerequisites": {
+        "es": [
+          "Cinco capacidades globales: systemhaus.manage, security.manage, customer.create, inventory.edit y reports.export. Conserva el archivo original."
+        ],
+        "en": [
+          "Five global capabilities: systemhaus.manage, security.manage, customer.create, inventory.edit and reports.export. Keep the original file."
+        ],
+        "de": [
+          "Fünf globale Fähigkeiten: systemhaus.manage, security.manage, customer.create, inventory.edit und reports.export. Originaldatei aufbewahren."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "Selecciona el archivo JSON y revisa el perfil detectado, tamaño, SHA256 y diagnósticos; archiva los bytes originales si necesitas trazabilidad.",
+            "expect": "Leer o inspeccionar no crea clientes; un formato inválido no se corrige inventando campos o conectores."
+          },
+          {
+            "action": "Revisa el mapeo y los nombres propuestos para clientes nuevos; solicita la vista previa y compara conteos y objetos descartados/rechazados.",
+            "expect": "El plan declara identidades nuevas; no reemplaza un cliente existente por coincidir su nombre."
+          },
+          {
+            "action": "Confirma únicamente el plan revisado; conserva el recibo y comprueba el cliente creado tras recargar.",
+            "expect": "La escritura queda confirmada por el servidor. Si la respuesta se pierde, consulta esa operación; no envíes una segunda importación."
+          }
+        ],
+        "en": [
+          {
+            "action": "Choose the JSON file and review detected profile, size, SHA256 and diagnostics; archive original bytes for traceability when needed.",
+            "expect": "Reading or inspection creates no customers; invalid formats are not fixed by inventing fields or connectors."
+          },
+          {
+            "action": "Review mapping and proposed new-customer names; request preview and compare counts and rejected/omitted objects.",
+            "expect": "The plan declares new identities; a matching name does not replace an existing customer."
+          },
+          {
+            "action": "Confirm only the reviewed plan; retain its receipt and inspect the created customer after reload.",
+            "expect": "The server confirms the write. If its response is lost, query that operation instead of sending a second import."
+          }
+        ],
+        "de": [
+          {
+            "action": "JSON wählen und erkanntes Profil, Größe, SHA256 und Diagnose prüfen; Originalbytes bei Bedarf nachvollziehbar archivieren.",
+            "expect": "Lesen und Prüfung erstellen keine Kunden; ungültige Formate werden nicht durch erfundene Felder oder Anschlüsse repariert."
+          },
+          {
+            "action": "Zuordnung und vorgeschlagene neue Kundennamen prüfen; Vorschau anfordern und Mengen sowie verworfene/abgelehnte Objekte vergleichen.",
+            "expect": "Der Plan weist neue Identitäten aus; gleicher Name ersetzt keinen bestehenden Kunden."
+          },
+          {
+            "action": "Nur geprüften Plan bestätigen; Beleg behalten und neuen Kunden nach Neuladen prüfen.",
+            "expect": "Der Server bestätigt die Änderung. Bei verlorener Antwort denselben Vorgang abfragen statt erneut zu importieren."
+          }
+        ]
+      },
+      "results": {
+        "es": [
+          "Clientes nuevos y mapeo identificados con resultado confirmado."
+        ],
+        "en": [
+          "New customers and mapping identified with a confirmed result."
+        ],
+        "de": [
+          "Neue Kunden und Zuordnung mit bestätigtem Ergebnis nachvollziehbar."
+        ]
+      },
+      "limits": {
+        "es": [
+          "Los perfiles aceptados dependen del contrato P04, no de la extensión .json solamente. No importa usuarios, sesiones, MFA, plantillas o Windows."
+        ],
+        "en": [
+          "Accepted profiles follow the P04 contract, not merely a .json extension. It does not import users, sessions, MFA, templates or Windows."
+        ],
+        "de": [
+          "Zulässige Profile folgen dem P04-Vertrag, nicht allein der Endung .json. Benutzer, Sitzungen, MFA, Vorlagen und Windows werden nicht importiert."
+        ]
+      },
+      "images": [],
+      "sources": [
+        {
+          "path": "development/frontend/src/AdminInventoryImport.jsx",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        },
+        {
+          "path": "development/frontend/src/AdminInventoryImportInspection.jsx",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        },
+        {
+          "path": "docs/P05-RESTAURACION-GLOBAL-Y-POR-CLIENTE.md",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        }
+      ],
+      "related": [
+        "inv-import-existing",
+        "inv-global-restoration"
+      ]
+    },
+    {
+      "id": "inv-import-existing",
+      "roles": [
+        "admin"
+      ],
+      "edition": "source51",
+      "title": {
+        "es": "Añadir o reemplazar inventario de un cliente concreto",
+        "en": "Append or replace one customer's inventory",
+        "de": "Inventar eines bestimmten Kunden ergänzen oder ersetzen"
+      },
+      "summary": {
+        "es": "Añadir crea objetos con identidades nuevas; reemplazar sustituye inventario del UUID elegido. Ninguna opción es una fusión por nombre ni debe afectar a otros clientes.",
+        "en": "Append creates objects with new identities; replace substitutes inventory of the chosen UUID. Neither is name-based merging or permission to affect other customers.",
+        "de": "Ergänzen erzeugt neue Objektidentitäten; Ersetzen tauscht das Inventar der gewählten UUID aus. Beides ist weder Namensabgleich noch Erlaubnis zur Änderung anderer Kunden."
+      },
+      "where": {
+        "es": "Cliente → Herramientas de inventario → Importar JSON a este cliente.",
+        "en": "Customer → Inventory tools → Import JSON into this customer.",
+        "de": "Kunde → Inventarwerkzeuge → JSON in diesen Kunden importieren."
+      },
+      "prerequisites": {
+        "es": [
+          "Cinco globales de importación y inventory.read/edit en el destino; reemplazar requiere además inventory.delete en ese cliente."
+        ],
+        "en": [
+          "Five global import capabilities and target inventory.read/edit; replace additionally requires inventory.delete for that customer."
+        ],
+        "de": [
+          "Fünf globale Importfähigkeiten und inventory.read/edit im Ziel; Ersetzen erfordert zusätzlich inventory.delete dieses Kunden."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "Verifica el UUID del cliente abierto y elige Añadir inventario o Reemplazar inventario del cliente antes de seleccionar archivos.",
+            "expect": "Añadir admite 1–32 archivos, hasta 32 MiB en total; reemplazar admite uno. No se decide por coincidencia del nombre."
+          },
+          {
+            "action": "Solicita vista previa y compara altas/bajas/cables y revisión; para reemplazar descarga, localiza y conserva primero el rescate confirmado.",
+            "expect": "El rescate protege solo el inventario previo del cliente; no equivale a copia de cuentas, MFA o servidor."
+          },
+          {
+            "action": "Confirma el plan y espera el recibo; recarga el cliente y revisa un segundo cliente como contraste.",
+            "expect": "El destino conserva ficha, UUID y seguridad; los demás clientes permanecen. Si cambia la revisión, crea una vista previa nueva."
+          }
+        ],
+        "en": [
+          {
+            "action": "Verify the open customer's UUID and choose Append inventory or Replace customer inventory before selecting files.",
+            "expect": "Append accepts 1–32 files up to 32 MiB total; replace accepts one. A matching name never determines the target."
+          },
+          {
+            "action": "Request preview and compare additions/removals/cables and revision; before replacement download, locate and retain the confirmed rescue.",
+            "expect": "The rescue protects only previous customer inventory; it is not an account, MFA or server backup."
+          },
+          {
+            "action": "Confirm the plan and await its receipt; reload the target and inspect a second customer for comparison.",
+            "expect": "The target retains its record, UUID and security; other customers remain. A revision change requires a new preview."
+          }
+        ],
+        "de": [
+          {
+            "action": "UUID des geöffneten Kunden prüfen und Inventar ergänzen oder Kundeninventar ersetzen vor Dateiwahl bestimmen.",
+            "expect": "Ergänzen erlaubt 1–32 Dateien bis insgesamt 32 MiB; Ersetzen eine. Namensgleichheit bestimmt nie das Ziel."
+          },
+          {
+            "action": "Vorschau anfordern und neue/entfernte Objekte, Kabel und Revision vergleichen; vor Ersetzen bestätigte Rettung laden, auffinden und behalten.",
+            "expect": "Die Rettung schützt nur bisheriges Kundeninventar; sie ist keine Konto-, MFA- oder Serversicherung."
+          },
+          {
+            "action": "Plan bestätigen und Beleg abwarten; Ziel neu laden und einen zweiten Kunden zum Vergleich prüfen.",
+            "expect": "Ziel behält Datensatz, UUID und Sicherheit; andere Kunden bleiben erhalten. Revisionsänderung erfordert neue Vorschau."
+          }
+        ]
+      },
+      "results": {
+        "es": [
+          "Cambio limitado al cliente autorizado y modo expresamente elegido."
+        ],
+        "en": [
+          "Change restricted to the authorized customer and explicitly chosen mode."
+        ],
+        "de": [
+          "Änderung auf berechtigten Kunden und ausdrücklich gewählten Modus begrenzt."
+        ]
+      },
+      "limits": {
+        "es": [
+          "No es una sincronización automática ni deduplicación. Añadir dos veces puede crear dos conjuntos: ante incertidumbre recupera el recibo, no reinicies la carga."
+        ],
+        "en": [
+          "This is neither automatic synchronization nor deduplication. Appending twice may create two sets: recover an uncertain receipt rather than restarting import."
+        ],
+        "de": [
+          "Keine automatische Synchronisation oder Dublettenbereinigung. Zweimaliges Ergänzen kann zwei Bestände erzeugen: unklaren Beleg abfragen statt Import neu starten."
+        ]
+      },
+      "images": [],
+      "sources": [
+        {
+          "path": "development/frontend/src/InventoryClientImport.jsx",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        },
+        {
+          "path": "development/frontend/src/inventory-client-import-words.ts",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        },
+        {
+          "path": "development/server/src/RackClick.Server/InventoryClientImport.cs",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        },
+        {
+          "path": "docs/P05-RESTAURACION-GLOBAL-Y-POR-CLIENTE.md",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        }
+      ],
+      "related": [
+        "inv-snapshots",
+        "inv-global-restoration"
+      ]
+    },
+    {
+      "id": "tech-undo-redo",
+      "roles": [
+        "admin",
+        "tech"
+      ],
+      "edition": "source51",
+      "title": {
+        "es": "Deshacer y rehacer con revisión del impacto",
+        "en": "Undo and redo after reviewing impact",
+        "de": "Rückgängig und Wiederholen mit Auswirkungsprüfung"
+      },
+      "summary": {
+        "es": "Deshacer es una nueva operación inversa autorizada, no volver toda la base a una revisión antigua. La elegibilidad pertenece al usuario y estado que determine el servidor.",
+        "en": "Undo is a newly authorized inverse operation, not rewinding the whole database. Eligibility belongs to the user/state determined by the server.",
+        "de": "Rückgängig ist ein neuer berechtigter Gegenvorgang, kein Zurücksetzen der gesamten Datenbank. Die Zulässigkeit bestimmt der Server für Benutzer und Zustand."
+      },
+      "where": {
+        "es": "Gestionar infraestructura → Deshacer / Rehacer / Comprobar de nuevo.",
+        "en": "Manage infrastructure → Undo / Redo / Check again.",
+        "de": "Infrastruktur verwalten → Rückgängig / Wiederholen / Erneut prüfen."
+      },
+      "prerequisites": {
+        "es": [
+          "Operación propia elegible; los permisos se verifican según el efecto inverso, incluido eliminar si se revierte una creación."
+        ],
+        "en": [
+          "Eligible own operation; permissions follow the inverse effect, including delete when undoing creation."
+        ],
+        "de": [
+          "Zulässiger eigener Vorgang; Rechte folgen der Gegenwirkung, einschließlich Löschen beim Rückgängigmachen einer Erstellung."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "Después de Guardado por el servidor, pulsa Deshacer y revisa dirección, operación de origen, revisión, caducidad y registros afectados.",
+            "expect": "La vista previa identifica UUID y valores antes/después; Mostrar más registros permite revisar todo el impacto."
+          },
+          {
+            "action": "Marca la confirmación de cambios y, si aparece, la confirmación separada de reservas; pulsa Aplicar acción confirmada.",
+            "expect": "Se confirma el conjunto completo, no solo la página visible. Cancelar cierra sin modificar inventario y borra las confirmaciones locales."
+          },
+          {
+            "action": "Espera el nuevo guardado y recarga; si aparece Rehacer, abre otra vista previa antes de aplicarlo.",
+            "expect": "Un cambio ajeno, caducidad o permiso revocado puede impedir la inversa; no se fuerza sobre trabajo posterior de otra persona."
+          },
+          {
+            "action": "Si falta la respuesta, abre Recuperar operación pendiente y consulta; un reintento explícito conserva exactamente actor, cuerpo, revisión y UUID.",
+            "expect": "Cancelar la espera no deshace un commit previo. Un fallo al preparar consentimiento antes del envío es distinto de una respuesta perdida."
+          }
+        ],
+        "en": [
+          {
+            "action": "After Saved by the server, choose Undo and review direction, source operation, revision, expiry and affected records.",
+            "expect": "The preview identifies UUIDs and before/after values; Show more records exposes the complete impact."
+          },
+          {
+            "action": "Acknowledge changes and any separate reservation confirmation; choose Apply confirmed action.",
+            "expect": "Consent covers the whole scope, not only the visible page. Cancel closes without inventory changes and resets local confirmations."
+          },
+          {
+            "action": "Wait for the new save and reload; if Redo appears, review a new preview before applying it.",
+            "expect": "Later changes, expiry or revoked rights may block the inverse; it is never forced over another person's later work."
+          },
+          {
+            "action": "If the response is missing, open Recover pending operation and query; an explicit retry retains exact actor, body, revision and UUID.",
+            "expect": "Cancelling the wait does not undo a prior commit. Failure preparing consent before dispatch differs from a lost response."
+          }
+        ],
+        "de": [
+          {
+            "action": "Nach Vom Server gespeichert Rückgängig wählen und Richtung, Ausgangsvorgang, Revision, Ablauf und betroffene Datensätze prüfen.",
+            "expect": "Die Vorschau nennt UUIDs und Vorher/Nachher; Weitere Datensätze anzeigen macht den ganzen Umfang prüfbar."
+          },
+          {
+            "action": "Änderungen und gegebenenfalls Reservierungen getrennt bestätigen; Bestätigte Aktion ausführen wählen.",
+            "expect": "Die Zustimmung gilt für alles, nicht nur die sichtbare Seite. Abbrechen ändert kein Inventar und setzt lokale Bestätigungen zurück."
+          },
+          {
+            "action": "Neue Speicherung abwarten und neu laden; bei Wiederholen vor Ausführung eine neue Vorschau prüfen.",
+            "expect": "Spätere Änderungen, Ablauf oder Rechteentzug können die Umkehr verhindern; fremde spätere Arbeit wird nicht erzwungen überschrieben."
+          },
+          {
+            "action": "Bei fehlender Antwort Ausstehenden Vorgang wiederherstellen öffnen und abfragen; ausdrücklicher Wiederholungsversuch behält Akteur, Inhalt, Revision und UUID.",
+            "expect": "Warten abbrechen macht keinen Commit rückgängig. Fehler bei Zustimmungsvorbereitung vor Versand ist etwas anderes als verlorene Antwort."
+          }
+        ]
+      },
+      "results": {
+        "es": [
+          "Inversa o repetición confirmada en una revisión nueva."
+        ],
+        "en": [
+          "Inverse or redo confirmed in a new revision."
+        ],
+        "de": [
+          "Gegenvorgang oder Wiederholung in neuer Revision bestätigt."
+        ]
+      },
+      "limits": {
+        "es": [
+          "No se promete Deshacer de cualquier entrada histórica. Si el servidor dice no elegible, conserva la operación y elige otro procedimiento de recuperación revisado."
+        ],
+        "en": [
+          "Undo is not promised for every historical entry. If the server reports ineligible, retain the record and choose another reviewed recovery process."
+        ],
+        "de": [
+          "Rückgängig ist nicht für jeden historischen Eintrag garantiert. Bei Nichtzulässigkeit Vorgang behalten und anderes geprüftes Wiederherstellungsverfahren wählen."
+        ]
+      },
+      "images": [],
+      "sources": [
+        {
+          "path": "development/frontend/src/InventoryCompensationV2.jsx",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        },
+        {
+          "path": "development/server/src/RackClick.Server/InventoryCompensationV2.cs",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        },
+        {
+          "path": "docs/MANUAL-DESHACER-REHACER-49.md",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        }
+      ],
+      "related": [
+        "tech-conflicts-receipts",
+        "inv-delete-impact"
+      ]
+    },
+    {
+      "id": "tech-conflicts-receipts",
+      "roles": [
+        "admin",
+        "tech"
+      ],
+      "edition": "source51",
+      "title": {
+        "es": "Resolver conflictos y respuestas inciertas sin duplicar cambios",
+        "en": "Resolve conflicts and uncertain responses without duplicate changes",
+        "de": "Konflikte und unklare Antworten ohne doppelte Änderungen klären"
+      },
+      "summary": {
+        "es": "Un conflicto dice que el estado cambió; una respuesta perdida no dice si hubo commit. Conserva la identidad de la intención y consulta el resultado antes de otra escritura.",
+        "en": "A conflict means state changed; a lost response does not reveal whether a commit occurred. Preserve intent identity and query the result before another write.",
+        "de": "Konflikt bedeutet geänderten Zustand; verlorene Antwort verrät keinen Commit-Status. Absichtsidentität behalten und Ergebnis vor weiterer Änderung abfragen."
+      },
+      "where": {
+        "es": "Aviso de cambio del cliente, diálogo de operación y Recuperar operación pendiente / Consultar operación.",
+        "en": "Customer-change notice, operation dialog and Recover pending operation / Query operation.",
+        "de": "Kundenänderungshinweis, Vorgangsdialog und Ausstehenden Vorgang wiederherstellen / Vorgang abfragen."
+      },
+      "prerequisites": {
+        "es": [
+          "Misma cuenta y cliente del intento; conserva el navegador y la referencia de petición/operación."
+        ],
+        "en": [
+          "Same account/customer as the attempt; retain the browser and request/operation reference."
+        ],
+        "de": [
+          "Dasselbe Konto und derselbe Kunde wie beim Versuch; Browser und Anforderungs-/Vorgangsreferenz behalten."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "Si aparece conflicto, conserva el borrador y usa Recargar datos actuales; compara lo que cambió antes de guardar una intención nueva.",
+            "expect": "La revisión del servidor prevalece; no se da por guardado un borrador ni se sobrescribe silenciosamente otro cambio."
+          },
+          {
+            "action": "Si no hubo respuesta, abre la referencia pendiente y pulsa Consultar operación; anota UUID, código, revisión y recibo disponible.",
+            "expect": "Confirmado significa commit. No registrado o desconocido no demuestra cancelación ni autoriza otro POST con UUID nuevo."
+          },
+          {
+            "action": "Para abandonar un flujo con cancelación expresa, confirma la cancelación de esa intención exacta y espera el resultado terminal.",
+            "expect": "Si el commit ocurrió primero prevalece su recibo; cerrar la ventana o borrar una referencia local no revierte datos."
+          }
+        ],
+        "en": [
+          {
+            "action": "On conflict preserve the draft and use Reload current data; compare changes before saving a new intent.",
+            "expect": "The server revision prevails; a draft is not reported saved and another change is not silently overwritten."
+          },
+          {
+            "action": "If no response arrived, open the pending reference and choose Query operation; record UUID, code, revision and any receipt.",
+            "expect": "Confirmed means commit. Not recorded or unknown proves neither cancellation nor authority to send another POST with a new UUID."
+          },
+          {
+            "action": "To abandon a workflow supporting explicit cancellation, confirm cancellation of that exact intent and wait for its terminal result.",
+            "expect": "If commit happened first its receipt prevails; closing a window or clearing a local reference does not revert data."
+          }
+        ],
+        "de": [
+          {
+            "action": "Bei Konflikt Entwurf behalten und aktuelle Daten laden; Änderungen vor neuer Speicherabsicht vergleichen.",
+            "expect": "Die Serverrevision gilt; Entwurf wird nicht als gespeichert bezeichnet und andere Änderung nicht still überschrieben."
+          },
+          {
+            "action": "Bei fehlender Antwort Referenz öffnen und Vorgang abfragen; UUID, Code, Revision und vorhandenen Beleg notieren.",
+            "expect": "Bestätigt bedeutet Commit. Nicht erfasst oder unbekannt beweist weder Stornierung noch Erlaubnis für neuen POST mit neuer UUID."
+          },
+          {
+            "action": "Zum Abbruch eines entsprechend unterstützten Ablaufs genau diese Absicht ausdrücklich stornieren und Endergebnis abwarten.",
+            "expect": "Erfolgte der Commit zuerst, gilt dessen Beleg; Fenster schließen oder lokale Referenz entfernen setzt keine Daten zurück."
+          }
+        ]
+      },
+      "results": {
+        "es": [
+          "Estado distinguido entre confirmado, conflicto, pendiente y cancelado sin fabricar recibos."
+        ],
+        "en": [
+          "Confirmed, conflict, pending and cancelled states distinguished without fabricated receipts."
+        ],
+        "de": [
+          "Bestätigt, Konflikt, ausstehend und storniert ohne erfundene Belege unterschieden."
+        ]
+      },
+      "limits": {
+        "es": [
+          "La recuperación duradera corresponde a los flujos que la implementan. Algunos informes antiguos solo guardan referencia en memoria de página; recargarla puede perderla sin demostrar fallo del servidor."
+        ],
+        "en": [
+          "Durable recovery applies only to workflows implementing it. Some older reports keep references only in page memory; reload can lose them without proving server failure."
+        ],
+        "de": [
+          "Dauerhafte Wiederaufnahme gilt nur für unterstützende Abläufe. Ältere Berichte halten Referenzen teils nur im Seitenspeicher; Neuladen kann sie verlieren, ohne Serverfehler zu beweisen."
+        ]
+      },
+      "images": [],
+      "sources": [
+        {
+          "path": "development/frontend/src/OperationDialog.jsx",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        },
+        {
+          "path": "development/frontend/src/InventoryPanel.jsx",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        },
+        {
+          "path": "development/frontend/src/AdminInventoryGlobalRestore.jsx",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        },
+        {
+          "path": "docs/MANUAL-DESHACER-REHACER-49.md",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        }
+      ],
+      "related": [
+        "tech-undo-redo",
+        "inv-global-restoration"
+      ]
+    },
+    {
+      "id": "inv-snapshots",
+      "roles": [
+        "admin",
+        "tech"
+      ],
+      "edition": "source51",
+      "title": {
+        "es": "Guardar, consultar y retirar metadatos de instantáneas",
+        "en": "Save, inspect and retire snapshot metadata",
+        "de": "Snapshots speichern, prüfen und Metadaten zurückziehen"
+      },
+      "summary": {
+        "es": "Una instantánea guarda inventario confirmado de un cliente en SQL. Retirar sus metadatos del catálogo activo no borra el artefacto histórico ni equivale a borrar claves MFA.",
+        "en": "A snapshot stores confirmed customer inventory in SQL. Retiring active-catalogue metadata deletes neither the historical artifact nor MFA keys.",
+        "de": "Ein Snapshot speichert bestätigtes Kundeninventar in SQL. Metadaten aus dem aktiven Katalog zurückziehen löscht weder historisches Artefakt noch MFA-Schlüssel."
+      },
+      "where": {
+        "es": "Herramientas de inventario → Instantáneas del cliente.",
+        "en": "Inventory tools → Customer snapshots.",
+        "de": "Inventarwerkzeuge → Kunden-Snapshots."
+      },
+      "prerequisites": {
+        "es": [
+          "Capacidades de lectura/exportación y de creación o retirada que exija la acción; reemplazar exige además su autoridad específica."
+        ],
+        "en": [
+          "Read/export and the creation/retirement capabilities required by the action; replacement additionally requires its specific authority."
+        ],
+        "de": [
+          "Lese-/Exportrechte sowie die für Erstellen oder Zurückziehen verlangten Fähigkeiten; Ersetzen benötigt zusätzlich seine besondere Berechtigung."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "Abre Instantáneas del cliente, escribe una etiqueta descriptiva y pulsa Guardar instantánea.",
+            "expect": "Se conserva inventario confirmado con UUID, revisión y huella; escribir una etiqueta sin guardar no crea copia."
+          },
+          {
+            "action": "Consulta la lista y sus páginas; selecciona una instantánea y usa Descargar inventario confirmado.",
+            "expect": "La lista pagina 20 entradas, no limita la retención a 20. Localiza el archivo y conserva su identificación."
+          },
+          {
+            "action": "Para recuperar usa Preparar reemplazo revisado y revisa rescate/impacto antes de confirmar; para ocultar del catálogo usa Retirar metadatos de instantánea.",
+            "expect": "Preparar no restaura. Retirar metadatos deja el artefacto y la historia; no permite afirmar que se borraron todos los bytes."
+          }
+        ],
+        "en": [
+          {
+            "action": "Open Customer snapshots, enter a descriptive label and choose Save snapshot.",
+            "expect": "Confirmed inventory is retained with UUID, revision and digest; entering a label without saving creates no copy."
+          },
+          {
+            "action": "Browse the list and its pages; select a snapshot and choose Download confirmed inventory.",
+            "expect": "The list pages 20 entries; retention is not capped at 20. Locate the file and retain its identity."
+          },
+          {
+            "action": "To recover use Prepare reviewed replacement and review rescue/impact before confirming; use Retire snapshot metadata to remove an active listing.",
+            "expect": "Preparation does not restore. Metadata retirement retains artifact/history and does not prove all bytes were erased."
+          }
+        ],
+        "de": [
+          {
+            "action": "Kunden-Snapshots öffnen, aussagekräftige Bezeichnung eingeben und Snapshot speichern wählen.",
+            "expect": "Bestätigtes Inventar wird mit UUID, Revision und Prüfsumme gespeichert; Bezeichnung allein erstellt keine Kopie."
+          },
+          {
+            "action": "Liste und Seiten prüfen, Snapshot wählen und bestätigtes Inventar herunterladen.",
+            "expect": "Die Liste zeigt 20 Einträge pro Seite, nicht höchstens 20 gespeicherte Snapshots. Datei auffinden und Kennung behalten."
+          },
+          {
+            "action": "Zur Wiederherstellung geprüften Ersatz vorbereiten und Rettung/Auswirkung vor Bestätigung prüfen; für die aktive Liste Snapshot-Metadaten zurückziehen nutzen.",
+            "expect": "Vorbereiten stellt nichts wieder her. Zurückziehen erhält Artefakt/Verlauf und beweist keine vollständige Byte-Löschung."
+          }
+        ]
+      },
+      "results": {
+        "es": [
+          "Instantánea identificada y recuperación o retirada con alcance explícito."
+        ],
+        "en": [
+          "Identified snapshot with explicit recovery or retirement scope."
+        ],
+        "de": [
+          "Snapshot mit ausdrücklichem Wiederherstellungs- oder Rückzugsumfang bestimmt."
+        ]
+      },
+      "limits": {
+        "es": [
+          "No es snapshot de VMware ni backup PostgreSQL/Windows. La conservación SQL no sustituye una copia externa verificada."
+        ],
+        "en": [
+          "This is not a VMware snapshot or PostgreSQL/Windows backup. SQL retention does not replace a verified external copy."
+        ],
+        "de": [
+          "Kein VMware-Snapshot oder PostgreSQL-/Windows-Backup. Aufbewahrung in SQL ersetzt keine geprüfte externe Kopie."
+        ]
+      },
+      "images": [],
+      "sources": [
+        {
+          "path": "development/frontend/src/InventorySnapshots.jsx",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        },
+        {
+          "path": "development/frontend/src/inventory-tools-words.ts",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        },
+        {
+          "path": "development/server/src/RackClick.Server/InventorySnapshots.cs",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        }
+      ],
+      "related": [
+        "inv-import-existing",
+        "inv-inventory-backups"
+      ]
+    },
+    {
+      "id": "inv-inventory-backups",
+      "roles": [
+        "admin"
+      ],
+      "edition": "both",
+      "title": {
+        "es": "Descargar una copia global de inventario y cargar los 50 ejemplos",
+        "en": "Download a global inventory backup and load the 50 examples",
+        "de": "Globale Inventarsicherung herunterladen und 50 Beispiele laden"
+      },
+      "summary": {
+        "es": "El panel administrativo maneja copias nativas de inventario y datos sintéticos. No copia contraseñas, MFA ni la configuración de Windows; la demo solo se carga con inventario vacío.",
+        "en": "The administration panel handles native inventory backups and synthetic data. It copies no passwords, MFA or Windows configuration; demo data loads only into empty inventory.",
+        "de": "Die Verwaltung verarbeitet native Inventarsicherungen und synthetische Daten. Passwörter, MFA und Windows-Konfiguration fehlen; Demo-Daten nur in leeres Inventar laden."
+      },
+      "where": {
+        "es": "Administración → Datos y copias de inventario; botones de copia y carga de datos de ejemplo.",
+        "en": "Administration → Data and inventory copies; backup and sample-data controls.",
+        "de": "Verwaltung → Daten und Inventarkopien; Sicherungs- und Beispieldatenaktionen."
+      },
+      "prerequisites": {
+        "es": [
+          "Backup: cuatro globales systemhaus.manage, security.manage, inventory.read, reports.export.",
+          "Demo50/restauración inicial: cuatro globales systemhaus.manage, security.manage, customer.create, inventory.edit."
+        ],
+        "en": [
+          "Backup: four global capabilities systemhaus.manage, security.manage, inventory.read, reports.export.",
+          "Demo50/initial restoration: four global capabilities systemhaus.manage, security.manage, customer.create, inventory.edit."
+        ],
+        "de": [
+          "Sicherung: vier globale Fähigkeiten systemhaus.manage, security.manage, inventory.read, reports.export.",
+          "Demo50/Erstwiederherstellung: vier globale Fähigkeiten systemhaus.manage, security.manage, customer.create, inventory.edit."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "Abre el panel y revisa la edición del servidor y los conteos de clientes/inventario antes de elegir una acción.",
+            "expect": "Online20 nativo usa esquema48; la demo actual de fuentes usa51. Este manual no actualiza la instalación."
+          },
+          {
+            "action": "Genera/descarga la copia nativa, localiza el JSON y conserva SHA256/recibo y una copia externa antes de cambios destructivos.",
+            "expect": "La copia contiene inventario; la solicitud de descarga no demuestra que el archivo quedó guardado."
+          },
+          {
+            "action": "Solo en una instalación de prueba vacía, revisa la vista previa de los 50 clientes, confirma la carga y espera el recibo; después recarga.",
+            "expect": "Se crean datos ficticios, no usuarios. Con inventario existente se rechaza: no borres datos para sortear el control."
+          }
+        ],
+        "en": [
+          {
+            "action": "Open the panel and inspect server edition and customer/inventory counts before choosing an action.",
+            "expect": "Native Online20 uses schema48; the current source demo uses51. Reading this manual does not upgrade the installation."
+          },
+          {
+            "action": "Generate/download the native backup, locate the JSON and keep its SHA256/receipt and an external copy before destructive changes.",
+            "expect": "The backup contains inventory; requesting download does not prove the file was saved."
+          },
+          {
+            "action": "Only in an empty test installation, review the 50-customer preview, confirm loading and await the receipt; then reload.",
+            "expect": "Fictitious data, not users, is created. Existing inventory causes rejection; do not delete data just to bypass this check."
+          }
+        ],
+        "de": [
+          {
+            "action": "Bereich öffnen und Serverausgabe sowie Kunden-/Inventarmengen vor Aktionswahl prüfen.",
+            "expect": "Natives Online20 nutzt Schema48, die aktuelle Quelldemo51. Dieses Handbuch aktualisiert keine Installation."
+          },
+          {
+            "action": "Native Sicherung erzeugen/laden, JSON auffinden und SHA256/Beleg sowie externe Kopie vor destruktiven Änderungen aufbewahren.",
+            "expect": "Die Sicherung enthält Inventar; Downloadanforderung beweist keine gespeicherte Datei."
+          },
+          {
+            "action": "Nur in leerer Testinstallation Vorschau der 50 Kunden prüfen, Laden bestätigen und Beleg abwarten; dann neu laden.",
+            "expect": "Fiktive Daten, keine Benutzer, entstehen. Vorhandenes Inventar führt zur Ablehnung; Daten nicht zum Umgehen der Prüfung löschen."
+          }
+        ]
+      },
+      "results": {
+        "es": [
+          "Copia de inventario localizable y, cuando se eligió expresamente, laboratorio con 50 clientes ficticios."
+        ],
+        "en": [
+          "Locatable inventory backup and, when explicitly selected, a lab containing 50 fictitious customers."
+        ],
+        "de": [
+          "Auffindbare Inventarsicherung und bei ausdrücklicher Wahl ein Labor mit 50 fiktiven Kunden."
+        ]
+      },
+      "limits": {
+        "es": [
+          "No incluye cuentas, contraseñas, sesiones, factores/claves MFA, certificados, plantillas, preferencias ni historia completa.",
+          "El backup del servidor/PostgreSQL es un procedimiento diferente; source51 HTTP sin MFA no representa la instalación HTTPS48."
+        ],
+        "en": [
+          "Excludes accounts, passwords, sessions, MFA factors/keys, certificates, templates, preferences and complete history.",
+          "Server/PostgreSQL backup is a different procedure; source51 HTTP without MFA does not represent the HTTPS48 installation."
+        ],
+        "de": [
+          "Konten, Passwörter, Sitzungen, MFA-Faktoren/-Schlüssel, Zertifikate, Vorlagen, Einstellungen und vollständiger Verlauf fehlen.",
+          "Server-/PostgreSQL-Sicherung ist ein anderer Ablauf; source51 per HTTP ohne MFA bildet die HTTPS48-Installation nicht ab."
+        ]
+      },
+      "images": [
+        {
+          "paths": {
+            "es": "../images/guide51/05-inventory-backups-es.png",
+            "en": "../images/guide51/05-inventory-backups-en.png",
+            "de": "../images/guide51/05-inventory-backups-de.png"
+          },
+          "caption": {
+            "es": "Captura real de fuentes51 con datos ficticios; no acredita el instalador nativo48.",
+            "en": "Actual source51 screenshot with fictitious data; it does not demonstrate native48.",
+            "de": "Echte Aufnahme von source51 mit fiktiven Daten; kein Nachweis für native48."
+          },
+          "alt": {
+            "es": "Descargar una copia global de inventario y cargar los 50 ejemplos",
+            "en": "Download a global inventory backup and load the 50 examples",
+            "de": "Globale Inventarsicherung herunterladen und 50 Beispiele laden"
+          },
+          "edition": "source51"
+        }
+      ],
+      "sources": [
+        {
+          "path": "development/frontend/src/AdminInventoryData.jsx",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        },
+        {
+          "path": "development/frontend/src/admin-inventory-data-words.ts",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        },
+        {
+          "path": "docs/P05-RESTAURACION-GLOBAL-Y-POR-CLIENTE.md",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        }
+      ],
+      "related": [
+        "inv-global-restoration",
+        "inv-snapshots"
+      ]
+    },
+    {
+      "id": "inv-global-restoration",
+      "roles": [
+        "admin"
+      ],
+      "edition": "both",
+      "title": {
+        "es": "Restauración global: instalación vacía48 o reemplazo con datos51",
+        "en": "Global restore: empty installation48 or populated replacement51",
+        "de": "Globale Wiederherstellung: leere Installation48 oder Ersetzen mit Daten51"
+      },
+      "summary": {
+        "es": "Son dos contratos distintos: el panel de inventario web de Online20/esquema48 solo admite restauración inicial con inventario vacío; fuentes51 añade reemplazo global revisado sobre inventario existente.",
+        "en": "These are separate contracts: the Online20/schema48 web inventory panel permits initial restore into empty inventory only; source51 adds reviewed global replacement of existing inventory.",
+        "de": "Zwei verschiedene Verträge: Das Web-Inventarpanel von Online20/Schema48 erlaubt Erstwiederherstellung nur bei leerem Inventar; source51 ergänzt geprüftes globales Ersetzen vorhandenen Inventars."
+      },
+      "where": {
+        "es": "Administración → Datos y copias de inventario; en51 Reemplazar inventario global desde copia nativa.",
+        "en": "Administration → Data and inventory copies; on51 Replace global inventory from native backup.",
+        "de": "Verwaltung → Daten und Inventarkopien; in51 Globales Inventar aus nativer Sicherung ersetzen."
+      },
+      "prerequisites": {
+        "es": [
+          "Reemplazo51: SIETE globales systemhaus.manage, security.manage, customer.create, inventory.read, inventory.edit, inventory.delete, reports.export.",
+          "Restauración inicial vacía: CUATRO globales systemhaus.manage, security.manage, customer.create, inventory.edit."
+        ],
+        "en": [
+          "Replacement51: SEVEN global capabilities systemhaus.manage, security.manage, customer.create, inventory.read, inventory.edit, inventory.delete, reports.export.",
+          "Initial empty restore: FOUR global capabilities systemhaus.manage, security.manage, customer.create, inventory.edit."
+        ],
+        "de": [
+          "Ersetzen51: SIEBEN globale Fähigkeiten systemhaus.manage, security.manage, customer.create, inventory.read, inventory.edit, inventory.delete, reports.export.",
+          "Leere Erstwiederherstellung: VIER globale Fähigkeiten systemhaus.manage, security.manage, customer.create, inventory.edit."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "Comprueba la edición. En48 usa únicamente restauración inicial con inventario vacío y revisa su confirmación; si ya hay datos, detente.",
+            "expect": "No se promete reemplazo global poblado en48 ni Restore completo de PostgreSQL. Un técnico ordinario no obtiene estas capacidades por su nombre de rol."
+          },
+          {
+            "action": "En51 selecciona JSON nativo v1/v2 y pulsa Crear vista previa global; recorre todas las páginas de impacto.",
+            "expect": "UUID coincidente: reemplazar inventario y nombre de la copia. UUID actual ausente: conservar ficha/nombre/seguridad y vaciar inventario. UUID nuevo: crear sin nuevas asignaciones de seguridad."
+          },
+          {
+            "action": "Usa Verificar y descargar rescate global inmutable; guarda, localiza y conserva el archivo fuera del navegador; marca la confirmación de impacto.",
+            "expect": "El rescate precede al reemplazo y se verifica por bytes/SHA256. Iniciar una descarga no acredita que el operador guardó el archivo."
+          },
+          {
+            "action": "Escribe exactamente REPLACE GLOBAL INVENTORY y pulsa Reemplazar inventario global una vez; espera el recibo y recarga los clientes.",
+            "expect": "El commit es global y atómico. Si cambió una revisión se rechaza todo el plan; ante respuesta incierta consulta la operación o cancélala expresamente, sin otro POST."
+          }
+        ],
+        "en": [
+          {
+            "action": "Check edition. On48 use initial restore only with empty inventory and review its confirmation; stop if data already exists.",
+            "expect": "Populated global replacement and full PostgreSQL Restore are not promised on48. An ordinary technician does not gain these capabilities from a role name."
+          },
+          {
+            "action": "On51 select native v1/v2 JSON and choose Create global preview; inspect every impact page.",
+            "expect": "Matching UUID: replace inventory/name from backup. Missing current UUID: keep record/name/security and empty inventory. New UUID: create without new security assignments."
+          },
+          {
+            "action": "Use Verify and download immutable global rescue; save, locate and retain it outside the browser, then acknowledge impact.",
+            "expect": "Rescue precedes replacement and is verified by bytes/SHA256. Starting a download does not prove the operator saved it."
+          },
+          {
+            "action": "Type exactly REPLACE GLOBAL INVENTORY and choose Replace global inventory once; await its receipt and reload customers.",
+            "expect": "Commit is global and atomic. A changed revision rejects the whole plan; on uncertainty query or explicitly cancel the operation instead of another POST."
+          }
+        ],
+        "de": [
+          {
+            "action": "Ausgabe prüfen. In48 nur Erstwiederherstellung bei leerem Inventar mit geprüfter Bestätigung nutzen; bei vorhandenen Daten stoppen.",
+            "expect": "Globales Ersetzen befüllten Inventars und vollständiger PostgreSQL-Restore werden in48 nicht zugesagt. Techniker erhalten diese Fähigkeiten nicht allein durch den Rollennamen."
+          },
+          {
+            "action": "In51 natives JSON v1/v2 wählen, globale Vorschau erstellen und alle Auswirkungsseiten prüfen.",
+            "expect": "Gleiche UUID: Inventar/Name aus Sicherung ersetzen. Aktuelle UUID fehlt: Datensatz/Name/Sicherheit behalten, Inventar leeren. Neue UUID: ohne neue Sicherheitszuweisung anlegen."
+          },
+          {
+            "action": "Unveränderliche globale Rettung prüfen/laden, speichern, auffinden und außerhalb des Browsers behalten; Auswirkungen bestätigen.",
+            "expect": "Die Rettung erfolgt vor dem Ersetzen und wird nach Bytes/SHA256 geprüft. Downloadbeginn beweist keine Speicherung durch den Bediener."
+          },
+          {
+            "action": "Exakt REPLACE GLOBAL INVENTORY eingeben und Globales Inventar ersetzen einmal wählen; Beleg abwarten und Kunden neu laden.",
+            "expect": "Der Commit ist global und atomar. Geänderte Revision lehnt den ganzen Plan ab; bei Unklarheit Vorgang abfragen oder ausdrücklich stornieren statt erneutem POST."
+          }
+        ]
+      },
+      "results": {
+        "es": [
+          "Restauración identificada por edición, alcance, plan, rescate y recibo; seguridad conservada."
+        ],
+        "en": [
+          "Restore identified by edition, scope, plan, rescue and receipt; security retained."
+        ],
+        "de": [
+          "Wiederherstellung nach Ausgabe, Umfang, Plan, Rettung und Beleg bestimmt; Sicherheit bleibt erhalten."
+        ]
+      },
+      "limits": {
+        "es": [
+          "Reemplazo51: máximo 32 MiB, 100.000 filas y 500 clientes finales. Relación por UUID, nunca por nombre.",
+          "No restaura cuentas, MFA, certificados, plantillas, preferencias ni Windows. Cerrar una vista previa local no cancela el plan histórico del servidor."
+        ],
+        "en": [
+          "Replacement51: at most 32 MiB, 100,000 rows and 500 final customers. Match by UUID, never by name.",
+          "Does not restore accounts, MFA, certificates, templates, preferences or Windows. Closing a local preview does not cancel the historical server plan."
+        ],
+        "de": [
+          "Ersetzen51: höchstens 32 MiB, 100.000 Zeilen und 500 resultierende Kunden. Abgleich per UUID, niemals Name.",
+          "Konten, MFA, Zertifikate, Vorlagen, Einstellungen und Windows werden nicht wiederhergestellt. Lokale Vorschau schließen storniert keinen historischen Serverplan."
+        ]
+      },
+      "images": [
+        {
+          "paths": {
+            "es": "../images/guide51/06-global-preview-es.png",
+            "en": "../images/guide51/06-global-preview-en.png",
+            "de": "../images/guide51/06-global-preview-de.png"
+          },
+          "caption": {
+            "es": "Captura real de fuentes51 con datos ficticios; no acredita el instalador nativo48.",
+            "en": "Actual source51 screenshot with fictitious data; it does not demonstrate native48.",
+            "de": "Echte Aufnahme von source51 mit fiktiven Daten; kein Nachweis für native48."
+          },
+          "alt": {
+            "es": "Restauración global: instalación vacía48 o reemplazo con datos51",
+            "en": "Global restore: empty installation48 or populated replacement51",
+            "de": "Globale Wiederherstellung: leere Installation48 oder Ersetzen mit Daten51"
+          },
+          "edition": "source51"
+        }
+      ],
+      "sources": [
+        {
+          "path": "development/frontend/src/AdminInventoryGlobalRestore.jsx",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        },
+        {
+          "path": "development/frontend/src/admin-inventory-global-restore-words.ts",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        },
+        {
+          "path": "docs/P05-RESTAURACION-GLOBAL-Y-POR-CLIENTE.md",
+          "note": "Código o manual contrastado para este recorrido; la versión indicada en el capítulo limita su disponibilidad."
+        }
+      ],
+      "related": [
+        "inv-import-existing",
+        "inv-inventory-backups",
+        "tech-conflicts-receipts"
+      ]
+    }
+  ]
+}

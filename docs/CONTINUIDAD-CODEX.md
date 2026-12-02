@@ -1,3 +1,7 @@
+## 02.12.2026 · Manual HTML detallado por perfiles EN/DE/ES
+
+La guía inicial se amplía con62capítulos/215pasosporidioma,36imágenescomentadas y anexo302referenciashistóricas. HTMLlocal con búsqueda/perfiles/índice/zoom/Escape/impresión yZIPdocumental01 (noinstalador). InstalaciónOnline20/48 separada de fuentes51; administración,técnico,clienteacotado yMFA según capacidades, gracia45/exención global, copias/restore y límites.9vistasroles nuevas sobrePGsintético conservan50proyectos;9MFAhistóricas sinsecretos;18guide51reutilizadas. NavegadorHTML yZIPextraídoPASS, sin cambiosproducto/VM/D/55018 ni créditos. Revisiónindependiente yescaneo de publicación documentados en `evidence/s1-20261202/manual-html-role/`.
+
 ## 02.12.2026 · Corrección de conservación de bytes en GitHub
 
 Después de publicar5fbe389, el contraste independiente índice/raw detectó normalizaciónCRLF en cuatro archivos raíz sujetos a hashes. Se conserva-text para BASELINE-SOURCES.json, PUBLICATION-TRANSFORMS.json y guíasI04/I05; se regeneraPUBLIC-SELECTION sin reescribir el commit previo.4negativos fallan antes y pasan después, checkoutLF conserva bytes exactos. Fuentes543,build1428,50clientes,18capturas yreleaseWindows intactos;55,07/100sin crédito nuevo. Evidencia separada: `evidence/s1-20261202/github-current-quickstart-eol/`.

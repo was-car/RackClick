@@ -1,0 +1,2163 @@
+{
+  "chapters": [
+    {
+      "id": "setup-editions",
+      "roles": [
+        "operator",
+        "admin",
+        "tech",
+        "client"
+      ],
+      "edition": "both",
+      "title": {
+        "es": "Elegir la edición y separar los dos tipos de administrador",
+        "en": "Choose an edition and distinguish the two administrator roles",
+        "de": "Ausgabe wählen und die beiden Administratorrollen unterscheiden"
+      },
+      "summary": {
+        "es": "Las fuentes actuales usan el esquema 51; Windows Online20 es un instalador histórico del esquema 48. Una cuenta administradora de RackClick no equivale a ser administrador de Windows.",
+        "en": "Current sources use schema 51; Windows Online20 is a historical schema 48 installer. A RackClick administrator account is not the same as a Windows administrator.",
+        "de": "Die aktuellen Quellen verwenden Schema 51; Windows Online20 ist ein historischer Installer für Schema 48. Ein RackClick-Administratorkonto ist nicht gleichbedeutend mit Windows-Administratorrechten."
+      },
+      "where": {
+        "es": "README del repositorio → Primeros pasos o manual de Windows Online20",
+        "en": "Repository README → First steps or the Windows Online20 guide",
+        "de": "README des Repositorys → Erste Schritte oder Windows-Online20-Anleitung"
+      },
+      "prerequisites": {
+        "es": [
+          "Decidir si se quiere explorar el código actual o ensayar un servidor Windows persistente."
+        ],
+        "en": [
+          "Decide whether to explore the current code or trial a persistent Windows server."
+        ],
+        "de": [
+          "Entscheiden, ob der aktuelle Code erkundet oder ein dauerhafter Windows-Server erprobt werden soll."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "Para explorar las funciones recientes y los 50 clientes, elegir la demo de fuentes 51 y seguir setup-source51-clone.",
+            "expect": "Una aplicación HTTP local desechable, sin servicio Windows y con MFA expresamente desactivado."
+          },
+          {
+            "action": "Para ensayar servicio, HTTPS y MFA nativo, elegir el manual específico de Windows Online20 y conservar su ZIP y SHA256.",
+            "expect": "Se prueba la edición 20/esquema 48; no se le atribuyen las funciones posteriores del 51."
+          },
+          {
+            "action": "Identificar quién opera Windows y quién administra usuarios en RackClick. Registrar edición/esquema desde el recibo o verificador, no sólo desde el pie de página.",
+            "expect": "Los permisos del sistema operativo y los de la aplicación quedan separados. Descargar o hacer git pull no modifica un servicio instalado."
+          }
+        ],
+        "en": [
+          {
+            "action": "To explore recent features and all 50 customers, choose the schema 51 source demo and continue with setup-source51-clone.",
+            "expect": "A disposable local HTTP application, without a Windows service and with MFA explicitly disabled."
+          },
+          {
+            "action": "To trial the service, HTTPS and native MFA, choose the separate Windows Online20 guide and retain its ZIP and SHA256.",
+            "expect": "Edition 20/schema 48 is being tested; later schema 51 features are not attributed to it."
+          },
+          {
+            "action": "Identify the Windows operator and the person managing RackClick users. Identify edition/schema from the installation receipt or verifier, not just the page footer.",
+            "expect": "Operating-system privileges and application permissions remain separate. Downloading or running git pull does not update an installed service."
+          }
+        ],
+        "de": [
+          {
+            "action": "Für aktuelle Funktionen und alle 50 Kunden die Quelldemo mit Schema 51 wählen und mit setup-source51-clone fortfahren.",
+            "expect": "Eine wegwerfbare lokale HTTP-Anwendung ohne Windows-Dienst; MFA ist ausdrücklich deaktiviert."
+          },
+          {
+            "action": "Zum Erproben von Dienst, HTTPS und nativem MFA die getrennte Windows-Online20-Anleitung wählen und ZIP sowie SHA256 aufbewahren.",
+            "expect": "Getestet wird Ausgabe 20/Schema 48; spätere Funktionen aus Schema 51 werden ihr nicht zugeschrieben."
+          },
+          {
+            "action": "Windows-Bediener und RackClick-Benutzeradministrator bestimmen. Ausgabe/Schema anhand von Installationsbeleg oder Prüfer feststellen, nicht nur anhand der Fußzeile.",
+            "expect": "Betriebssystemrechte und Anwendungsberechtigungen bleiben getrennt. Download oder git pull aktualisieren keinen installierten Dienst."
+          }
+        ]
+      },
+      "results": {
+        "es": [
+          "Recorrido elegido, edición identificada y responsables separados."
+        ],
+        "en": [
+          "A chosen workflow, identified edition and separate responsibilities."
+        ],
+        "de": [
+          "Gewählter Ablauf, festgestellte Ausgabe und getrennte Zuständigkeiten."
+        ]
+      },
+      "limits": {
+        "es": [
+          "Ambos recorridos son de pruebas; no constituyen aceptación final de producción.",
+          "No usar las capturas de la demo 51 como prueba de instalación o MFA nativo de Online20."
+        ],
+        "en": [
+          "Both workflows are test candidates, not final production acceptance.",
+          "Source-demo51 pictures do not prove an Online20 installation or native MFA."
+        ],
+        "de": [
+          "Beide Abläufe sind Testkandidaten, keine endgültige Produktionsabnahme.",
+          "Bilder der Quelldemo51 belegen weder eine Online20-Installation noch natives MFA."
+        ]
+      },
+      "images": [],
+      "sources": [
+        {
+          "path": "README.md",
+          "note": "Versioned entry points and current source scope."
+        },
+        {
+          "path": "docs/INSTALACION20-PASO-A-PASO.md",
+          "note": "Historical native20/schema48 workflow."
+        },
+        {
+          "path": "tools/start_demo50.py",
+          "note": "Schema51 loopback-only demo contract."
+        }
+      ],
+      "related": [
+        "setup-requirements",
+        "setup-native20-download",
+        "setup-source51-clone"
+      ]
+    },
+    {
+      "id": "setup-requirements",
+      "roles": [
+        "operator",
+        "admin"
+      ],
+      "edition": "both",
+      "title": {
+        "es": "Comprobar sistema, espacio y privilegios",
+        "en": "Check the system, storage and privileges",
+        "de": "System, Speicherplatz und Rechte prüfen"
+      },
+      "summary": {
+        "es": "Preparar una máquina adecuada antes de descargar. No hay un mínimo de RAM o disco certificado que sustituya una prueba con el volumen real de datos.",
+        "en": "Prepare a suitable machine before downloading. There is no certified RAM or disk minimum that replaces testing with the real data volume.",
+        "de": "Vor dem Download einen geeigneten Rechner vorbereiten. Es gibt kein zertifiziertes RAM- oder Speicherplatzminimum, das Tests mit dem tatsächlichen Datenumfang ersetzt."
+      },
+      "where": {
+        "es": "Windows → Configuración/Sistema; Inicio → Windows PowerShell",
+        "en": "Windows → Settings/System; Start → Windows PowerShell",
+        "de": "Windows → Einstellungen/System; Start → Windows PowerShell"
+      },
+      "prerequisites": {
+        "es": [
+          "Una máquina de pruebas y autorización para usarla; conservar otras instalaciones y sus copias."
+        ],
+        "en": [
+          "An authorised test machine; retain other installations and their backups."
+        ],
+        "de": [
+          "Ein freigegebener Testrechner; andere Installationen und ihre Sicherungen aufbewahren."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "Para Online20, comprobar Windows Server 2025 x64 con experiencia de escritorio, Internet y ausencia del rol de controlador de dominio.",
+            "expect": "Existe una sesión gráfica para el asistente y un operador con privilegios de administrador de Windows."
+          },
+          {
+            "action": "Para la demo 51, comprobar Windows x64, Git, Python 3.12 o posterior con lanzador py y Visual C++ x64 oficial. Si instalar Visual C++ pide reinicio, completarlo antes.",
+            "expect": "Después se usa PowerShell normal, sin elevar; no se presupone PostgreSQL, SDK o Node globales."
+          },
+          {
+            "action": "Comprobar el espacio libre del volumen. Reservar capacidad para herramientas descargadas, compilaciones, cada clúster nuevo, copias y crecimiento; no borrar carpetas anteriores para forzar espacio.",
+            "expect": "El operador conoce el espacio disponible. Las ejecuciones nuevas conservan sus archivos, por lo que el consumo se acumula."
+          }
+        ],
+        "en": [
+          {
+            "action": "For Online20, check Windows Server 2025 x64 with Desktop Experience, Internet access and no domain-controller role.",
+            "expect": "A graphical session is available for the wizard and an operator has Windows administrator privileges."
+          },
+          {
+            "action": "For source demo51, check Windows x64, Git, Python 3.12 or later with the py launcher, and official Visual C++ x64. Complete any Visual C++ restart first.",
+            "expect": "Then use normal, non-elevated PowerShell; no pre-existing global PostgreSQL, SDK or Node installation is assumed."
+          },
+          {
+            "action": "Check free space on the volume. Allow for downloaded tools, builds, each new cluster, backups and growth; do not delete previous folders to force the installation.",
+            "expect": "The operator knows the available space. New runs retain their files, so disk usage accumulates."
+          }
+        ],
+        "de": [
+          {
+            "action": "Für Online20 Windows Server 2025 x64 mit Desktopdarstellung, Internet und ohne Domänencontrollerrolle prüfen.",
+            "expect": "Eine grafische Sitzung für den Assistenten und ein Bediener mit Windows-Administratorrechten sind vorhanden."
+          },
+          {
+            "action": "Für Quelldemo51 Windows x64, Git, Python ab 3.12 mit py-Launcher und offizielles Visual C++ x64 prüfen. Einen dafür verlangten Neustart zuerst abschließen.",
+            "expect": "Danach normale, nicht erhöhte PowerShell verwenden; global installiertes PostgreSQL, SDK oder Node werden nicht vorausgesetzt."
+          },
+          {
+            "action": "Freien Speicher des Laufwerks prüfen. Platz für Downloads, Builds, jeden neuen Cluster, Sicherungen und Wachstum berücksichtigen; keine bisherigen Ordner löschen, um die Installation zu erzwingen.",
+            "expect": "Der Bediener kennt den freien Speicher. Neue Läufe behalten ihre Dateien; der Verbrauch summiert sich."
+          }
+        ]
+      },
+      "commands": [
+        {
+          "label": {
+            "es": "Consultar espacio sin modificar archivos",
+            "en": "Read storage availability without modifying files",
+            "de": "Speicherplatz ohne Dateiänderung anzeigen"
+          },
+          "language": "powershell",
+          "text": "Get-PSDrive -PSProvider FileSystem | Select-Object Name, Used, Free, Root"
+        }
+      ],
+      "results": {
+        "es": [
+          "Sistema y privilegios adecuados al recorrido; espacio revisado."
+        ],
+        "en": [
+          "System and privileges match the chosen workflow; storage has been checked."
+        ],
+        "de": [
+          "System und Rechte passen zum gewählten Ablauf; Speicherplatz ist geprüft."
+        ]
+      },
+      "limits": {
+        "es": [
+          "Las versiones de herramientas las fijan los locks; no editarlos para usar otro SDK.",
+          "No eludir el rechazo de un controlador de dominio ni trasladar la demo HTTP a la LAN."
+        ],
+        "en": [
+          "Tool versions are pinned by locks; do not edit them to use a different SDK.",
+          "Do not bypass domain-controller rejection or expose the HTTP demo to the LAN."
+        ],
+        "de": [
+          "Toolversionen sind durch Locks festgelegt; diese nicht für ein anderes SDK ändern.",
+          "Die Ablehnung eines Domänencontrollers nicht umgehen und die HTTP-Demo nicht ins LAN freigeben."
+        ]
+      },
+      "images": [],
+      "sources": [
+        {
+          "path": "docs/INSTALACION20-PASO-A-PASO.md",
+          "note": "Native Windows platform and privileges."
+        },
+        {
+          "path": "docs/PRIMEROS-PASOS.es.md",
+          "note": "Source preview prerequisites."
+        },
+        {
+          "path": "development/toolchain.lock.json",
+          "note": "Pinned official tool versions."
+        }
+      ],
+      "related": [
+        "setup-native20-download",
+        "setup-source51-clone",
+        "ops-diagnostics-handover"
+      ]
+    },
+    {
+      "id": "setup-native20-download",
+      "roles": [
+        "operator"
+      ],
+      "edition": "native48",
+      "title": {
+        "es": "Descargar Online20 y comprobar su SHA256",
+        "en": "Download Online20 and check its SHA256",
+        "de": "Online20 herunterladen und SHA256 prüfen"
+      },
+      "summary": {
+        "es": "El ZIP público no requiere una cuenta de GitHub. Este bloque sólo descarga y verifica la edición histórica 20; no instala ni reemplaza nada.",
+        "en": "The public ZIP needs no GitHub account. This block only downloads and verifies historical edition 20; it does not install or replace anything.",
+        "de": "Für die öffentliche ZIP ist kein GitHub-Konto nötig. Dieser Block lädt nur die historische Ausgabe 20 und prüft sie; er installiert oder ersetzt nichts."
+      },
+      "where": {
+        "es": "Windows Server limpio → Inicio → Windows PowerShell → Ejecutar como administrador",
+        "en": "Clean Windows Server → Start → Windows PowerShell → Run as administrator",
+        "de": "Sauberer Windows Server → Start → Windows PowerShell → Als Administrator ausführen"
+      },
+      "prerequisites": {
+        "es": [
+          "Requisitos nativos comprobados y carpeta nueva C:\\RackClick_Prueba20 disponible.",
+          "Release windows-online20-schema48-admin-data; comparar con el hash publicado para ese ZIP exacto."
+        ],
+        "en": [
+          "Native prerequisites checked and a new C:\\RackClick_Prueba20 folder available.",
+          "Release windows-online20-schema48-admin-data; compare the published hash for that exact ZIP."
+        ],
+        "de": [
+          "Native Voraussetzungen geprüft und neuer Ordner C:\\RackClick_Prueba20 verfügbar.",
+          "Release windows-online20-schema48-admin-data; den veröffentlichten Hash genau dieser ZIP vergleichen."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "Abrir PowerShell como administrador de Windows en el servidor de pruebas, no en el equipo de otro usuario.",
+            "expect": "La consola es la del servidor elegido y tiene elevación para la futura instalación."
+          },
+          {
+            "action": "Ejecutar el bloque de descarga. Si la carpeta ya existe, detenerse y elegir otra nueva; no borrar ni sobrescribir esa carpeta.",
+            "expect": "El ZIP queda en C:\\RackClick_Prueba20 y el SHA256 coincide exactamente con 2644dc115ed03086a5a1d60b5e6418989350ebaf08942e8c07d81a5bdda813fb."
+          },
+          {
+            "action": "Conservar el ZIP y su referencia de hash. Si la comprobación falla o la descarga se interrumpe, no extraer ni ejecutar el contenido.",
+            "expect": "Sólo un ZIP verificado pasa al capítulo de extracción; no se piden tokens o credenciales de GitHub."
+          }
+        ],
+        "en": [
+          {
+            "action": "Open PowerShell as a Windows administrator on the test server, not on another person's machine.",
+            "expect": "The console belongs to the selected server and is elevated for the later installation."
+          },
+          {
+            "action": "Run the download block. If the folder exists, stop and choose another new folder; do not delete or overwrite it.",
+            "expect": "The ZIP is in C:\\RackClick_Prueba20 and its SHA256 exactly matches 2644dc115ed03086a5a1d60b5e6418989350ebaf08942e8c07d81a5bdda813fb."
+          },
+          {
+            "action": "Keep the ZIP and its hash reference. If verification fails or the transfer is interrupted, do not extract or execute the contents.",
+            "expect": "Only a verified ZIP proceeds to extraction; no GitHub token or credentials are requested."
+          }
+        ],
+        "de": [
+          {
+            "action": "PowerShell auf dem Testserver als Windows-Administrator öffnen, nicht auf dem Rechner einer anderen Person.",
+            "expect": "Die Konsole gehört zum gewählten Server und ist für die spätere Installation erhöht."
+          },
+          {
+            "action": "Den Downloadblock ausführen. Existiert der Ordner schon, anhalten und einen anderen neuen Ordner wählen; ihn nicht löschen oder überschreiben.",
+            "expect": "Die ZIP liegt unter C:\\RackClick_Prueba20; SHA256 stimmt exakt mit 2644dc115ed03086a5a1d60b5e6418989350ebaf08942e8c07d81a5bdda813fb überein."
+          },
+          {
+            "action": "ZIP und Hashreferenz aufbewahren. Bei abweichendem Hash oder abgebrochenem Download weder entpacken noch ausführen.",
+            "expect": "Nur eine geprüfte ZIP wird entpackt; GitHub-Token oder -Zugangsdaten werden nicht benötigt."
+          }
+        ]
+      },
+      "commands": [
+        {
+          "label": {
+            "es": "Descargar y verificar; no instalar todavía",
+            "en": "Download and verify; do not install yet",
+            "de": "Herunterladen und prüfen; noch nicht installieren"
+          },
+          "language": "powershell",
+          "text": "& {\n    $ErrorActionPreference = 'Stop'\n    $ProgressPreference = 'SilentlyContinue'\n    [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12\n    $carpetaRackClick = 'C:\\RackClick_Prueba20'\n    if (Test-Path -LiteralPath $carpetaRackClick) { throw 'La carpeta ya existe. Usa una carpeta nueva.' }\n    New-Item -ItemType Directory -Path $carpetaRackClick | Out-Null\n    $zipRackClick = Join-Path $carpetaRackClick 'RackClick-Windows-Online-20.zip'\n    $urlRackClick = 'https://github.com/was-car/RackClick/releases/download/windows-online20-schema48-admin-data/RackClick-Windows-Online-20.zip'\n    Invoke-WebRequest -UseBasicParsing -Uri $urlRackClick -OutFile $zipRackClick\n    $hashRackClick = '2644dc115ed03086a5a1d60b5e6418989350ebaf08942e8c07d81a5bdda813fb'\n    if ((Get-FileHash -LiteralPath $zipRackClick -Algorithm SHA256).Hash -ine $hashRackClick) { throw 'Hash distinto. No extraer ni ejecutar.' }\n    'ZIP verificado. Continuar con la extraccion.'\n}"
+        }
+      ],
+      "results": {
+        "es": [
+          "ZIP histórico20 verificado y conservado en una carpeta nueva."
+        ],
+        "en": [
+          "Historical edition20 ZIP verified and retained in a new folder."
+        ],
+        "de": [
+          "Historische Ausgabe20-ZIP geprüft und in einem neuen Ordner aufbewahrt."
+        ]
+      },
+      "limits": {
+        "es": [
+          "Este hash no sirve para otro archivo, una edición futura o el ZIP de fuentes.",
+          "La Release permanece en esquema48 aunque main se actualice al51."
+        ],
+        "en": [
+          "This hash is not valid for another file, a future edition or a source ZIP.",
+          "The release remains schema48 even when main advances to51."
+        ],
+        "de": [
+          "Dieser Hash gilt nicht für andere Dateien, zukünftige Ausgaben oder eine Quellcode-ZIP.",
+          "Das Release bleibt Schema48, auch wenn main auf51 fortschreitet."
+        ]
+      },
+      "images": [],
+      "sources": [
+        {
+          "path": "docs/INSTALACION20-PASO-A-PASO.md",
+          "note": "Exact public URL and SHA256 of Online20."
+        }
+      ],
+      "related": [
+        "setup-native20-launch",
+        "setup-editions"
+      ]
+    },
+    {
+      "id": "setup-native20-launch",
+      "roles": [
+        "operator"
+      ],
+      "edition": "native48",
+      "title": {
+        "es": "Extraer, abrir el lanzador y adquirir dependencias",
+        "en": "Extract, open the launcher and acquire dependencies",
+        "de": "Entpacken, Starter öffnen und Abhängigkeiten beziehen"
+      },
+      "summary": {
+        "es": "Online20 adquiere dependencias oficiales con sus comprobaciones. No se instala a mano un SDK para usar este paquete nativo.",
+        "en": "Online20 acquires official dependencies with its checks. Using this native package does not require manually installing an SDK.",
+        "de": "Online20 bezieht offizielle Abhängigkeiten mit den vorgesehenen Prüfungen. Für dieses native Paket muss kein SDK manuell installiert werden."
+      },
+      "where": {
+        "es": "PowerShell elevada → carpeta verificada → INICIAR-RACKCLICK.cmd",
+        "en": "Elevated PowerShell → verified folder → INICIAR-RACKCLICK.cmd",
+        "de": "Erhöhte PowerShell → geprüfter Ordner → INICIAR-RACKCLICK.cmd"
+      },
+      "prerequisites": {
+        "es": [
+          "ZIP y hash comprobados; la carpeta Extraido aún no existe.",
+          "Permiso de administrador de Windows e Internet a los proveedores oficiales."
+        ],
+        "en": [
+          "ZIP and hash checked; the Extraido folder does not yet exist.",
+          "Windows administrator permission and Internet access to official providers."
+        ],
+        "de": [
+          "ZIP und Hash geprüft; der Ordner Extraido existiert noch nicht.",
+          "Windows-Administratorrechte und Internetzugang zu offiziellen Anbietern."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "Extraer el ZIP verificado en Extraido y abrir INICIAR-RACKCLICK.cmd mediante el bloque indicado.",
+            "expect": "Se abre el lanzador de Online20 desde la carpeta extraída, sin sustituir una instalación anterior."
+          },
+          {
+            "action": "Leer las condiciones de los proveedores y escribir ADQUIRIR cuando el lanzador lo solicite.",
+            "expect": "Las dependencias se descargan de sus fuentes oficiales y se verifican; un hash distinto detiene el proceso."
+          },
+          {
+            "action": "Elegir Conservar anteriores e instalar y después New. Si Windows exige reinicio por una dependencia, completarlo antes de interpretar el intento como instalado.",
+            "expect": "Aparece el formulario de instalación nueva. No se usa limpieza para eludir un error ni se selecciona Restore completo del48."
+          }
+        ],
+        "en": [
+          {
+            "action": "Extract the verified ZIP into Extraido and open INICIAR-RACKCLICK.cmd using the supplied block.",
+            "expect": "The Online20 launcher opens from the extracted folder without replacing an earlier installation."
+          },
+          {
+            "action": "Read the providers' terms and enter ADQUIRIR when prompted by the launcher.",
+            "expect": "Dependencies download from official sources and are verified; a mismatching hash stops the process."
+          },
+          {
+            "action": "Choose Conservar anteriores e instalar, then New. If Windows requires a dependency restart, complete it before treating the attempt as installed.",
+            "expect": "The new-installation form appears. Cleanup is not used to bypass an error, and complete Restore48 is not selected."
+          }
+        ],
+        "de": [
+          {
+            "action": "Die geprüfte ZIP nach Extraido entpacken und INICIAR-RACKCLICK.cmd mit dem angegebenen Block öffnen.",
+            "expect": "Der Online20-Starter öffnet sich aus dem entpackten Ordner, ohne eine vorherige Installation zu ersetzen."
+          },
+          {
+            "action": "Anbieterbedingungen lesen und bei Aufforderung ADQUIRIR eingeben.",
+            "expect": "Abhängigkeiten werden aus offiziellen Quellen geladen und geprüft; ein abweichender Hash stoppt den Vorgang."
+          },
+          {
+            "action": "Conservar anteriores e instalar und anschließend New wählen. Einen von Windows verlangten Neustart für eine Abhängigkeit abschließen, bevor der Versuch als installiert gilt.",
+            "expect": "Das Formular für eine Neuinstallation erscheint. Keine Bereinigung zum Umgehen eines Fehlers und kein vollständiges Restore48 verwenden."
+          }
+        ]
+      },
+      "commands": [
+        {
+          "label": {
+            "es": "Extraer y abrir el ZIP previamente verificado",
+            "en": "Extract and open the previously verified ZIP",
+            "de": "Zuvor geprüfte ZIP entpacken und öffnen"
+          },
+          "language": "powershell",
+          "text": "& {\n    $ErrorActionPreference = 'Stop'\n    $extraidoRackClick = 'C:\\RackClick_Prueba20\\Extraido'\n    if (Test-Path -LiteralPath $extraidoRackClick) { throw 'Extraido ya existe. No sobrescribir.' }\n    Expand-Archive -LiteralPath 'C:\\RackClick_Prueba20\\RackClick-Windows-Online-20.zip' -DestinationPath $extraidoRackClick\n    Start-Process -FilePath 'C:\\RackClick_Prueba20\\Extraido\\RackClick-Windows-Online-20\\INICIAR-RACKCLICK.cmd'\n}"
+        }
+      ],
+      "results": {
+        "es": [
+          "Lanzador abierto y adquisición verificada antes de configurar New."
+        ],
+        "en": [
+          "Launcher open and acquisition verified before configuring New."
+        ],
+        "de": [
+          "Starter geöffnet und Bezug geprüft, bevor New konfiguriert wird."
+        ]
+      },
+      "limits": {
+        "es": [
+          "No volver a extraer sobre una carpeta existente ni repetir un intento cuyo proceso siga activo.",
+          "No copiar dependencias de otra máquina ni saltarse las comprobaciones del paquete."
+        ],
+        "en": [
+          "Do not extract over an existing folder or repeat an attempt while its process may still be active.",
+          "Do not copy dependencies from another machine or bypass package checks."
+        ],
+        "de": [
+          "Nicht über einen bestehenden Ordner entpacken oder einen Versuch wiederholen, dessen Prozess noch aktiv sein könnte.",
+          "Keine Abhängigkeiten von anderen Rechnern kopieren und keine Paketprüfungen umgehen."
+        ]
+      },
+      "images": [],
+      "sources": [
+        {
+          "path": "docs/INSTALACION20-PASO-A-PASO.md",
+          "note": "Native launch and provider-acquisition sequence."
+        }
+      ],
+      "related": [
+        "setup-native20-network",
+        "setup-native20-identity",
+        "ops-diagnostics-handover"
+      ]
+    },
+    {
+      "id": "setup-native20-network",
+      "roles": [
+        "operator"
+      ],
+      "edition": "native48",
+      "title": {
+        "es": "Rellenar IP, DNS, puertos y red autorizada",
+        "en": "Enter the IP, DNS name, ports and allowed network",
+        "de": "IP, DNS-Namen, Ports und freigegebenes Netz eingeben"
+      },
+      "summary": {
+        "es": "El instalador configura dónde escucha RackClick y quién puede acceder por HTTPS; no cambia la IP ni el DNS de Windows.",
+        "en": "The installer configures where RackClick listens and who may reach HTTPS; it does not change Windows IP or DNS settings.",
+        "de": "Der Installer legt fest, wo RackClick lauscht und wer HTTPS erreichen darf; er ändert weder Windows-IP noch DNS."
+      },
+      "where": {
+        "es": "Formulario New → los cinco campos de red superiores",
+        "en": "New form → the five network fields at the top",
+        "de": "New-Formular → die fünf oberen Netzwerkfelder"
+      },
+      "prerequisites": {
+        "es": [
+          "Conocer la IPv4 actual del servidor y la subred que realmente usarán los clientes.",
+          "Si se usa DNS, el nombre ya debe resolver hacia el servidor. Comprobar que los puertos elegidos no estén ocupados."
+        ],
+        "en": [
+          "Know the server's current IPv4 address and the subnet clients will actually use.",
+          "If using DNS, the name must already resolve to the server. Check that the selected ports are free."
+        ],
+        "de": [
+          "Die aktuelle IPv4-Adresse des Servers und das tatsächlich von Clients verwendete Subnetz kennen.",
+          "Bei DNS muss der Name bereits auf den Server auflösen. Prüfen, dass die gewählten Ports frei sind."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "En IP de escucha del servidor, introducir una IPv4 asignada a la tarjeta del servidor; no 127.0.0.1 ni 0.0.0.0.",
+            "expect": "RackClick queda vinculado a la dirección elegida; el campo no asigna una IP a Windows."
+          },
+          {
+            "action": "En Nombre DNS o IP para el navegador, escribir el nombre resoluble o esa IP, sin https://, puerto ni barra final.",
+            "expect": "La dirección pública y el certificado se preparan para ese nombre o IP."
+          },
+          {
+            "action": "Revisar Puerto HTTPS, normalmente 5443, y Puerto PostgreSQL local, normalmente 55441. Usar valores distintos y libres.",
+            "expect": "Los usuarios acceden al puerto HTTPS; PostgreSQL permanece como servicio de datos local, no como puerto público para usuarios."
+          },
+          {
+            "action": "En Red autorizada, revisar la propuesta y escribir la red CIDR canónica, por ejemplo 192.168.10.0/24 para una red que realmente tenga ese rango.",
+            "expect": "La regla de acceso HTTPS se limita a la red elegida; no se supone que una IP aislada equivalga al rango completo."
+          }
+        ],
+        "en": [
+          {
+            "action": "In IP de escucha del servidor, enter an IPv4 address assigned to the server's adapter, not 127.0.0.1 or 0.0.0.0.",
+            "expect": "RackClick is bound to the selected address; this field does not assign a Windows IP address."
+          },
+          {
+            "action": "In Nombre DNS o IP para el navegador, enter the resolvable host name or that IP, without https://, a port or trailing slash.",
+            "expect": "The public address and certificate are prepared for that host name or IP."
+          },
+          {
+            "action": "Review Puerto HTTPS, normally 5443, and Puerto PostgreSQL local, normally 55441. Use distinct, unoccupied ports.",
+            "expect": "Users access the HTTPS port; PostgreSQL remains the local data service, not a public user-access port."
+          },
+          {
+            "action": "In Red autorizada, review the proposal and enter the canonical CIDR network, for example 192.168.10.0/24 only if that is the actual network range.",
+            "expect": "The HTTPS access rule is restricted to that network; a single host address is not assumed to be the network range."
+          }
+        ],
+        "de": [
+          {
+            "action": "Unter IP de escucha del servidor eine der Server-Netzwerkkarte zugewiesene IPv4-Adresse eintragen, nicht 127.0.0.1 oder 0.0.0.0.",
+            "expect": "RackClick bindet sich an diese Adresse; das Feld weist Windows keine IP-Adresse zu."
+          },
+          {
+            "action": "Unter Nombre DNS o IP para el navegador den auflösbaren Hostnamen oder diese IP ohne https://, Port oder abschließenden Schrägstrich eintragen.",
+            "expect": "Öffentliche Adresse und Zertifikat werden für diesen Namen oder diese IP vorbereitet."
+          },
+          {
+            "action": "Puerto HTTPS, üblicherweise 5443, und Puerto PostgreSQL local, üblicherweise 55441, prüfen. Unterschiedliche, freie Ports verwenden.",
+            "expect": "Benutzer greifen auf HTTPS zu; PostgreSQL bleibt der lokale Datendienst und wird nicht als öffentlicher Benutzerport freigegeben."
+          },
+          {
+            "action": "Unter Red autorizada den Vorschlag prüfen und das kanonische CIDR-Netz angeben, beispielsweise 192.168.10.0/24 nur bei diesem tatsächlichen Netzbereich.",
+            "expect": "Die HTTPS-Regel ist auf dieses Netz begrenzt; eine einzelne Hostadresse wird nicht als Netzbereich interpretiert."
+          }
+        ]
+      },
+      "commands": [
+        {
+          "label": {
+            "es": "Consultar la IPv4 sin cambiar la red",
+            "en": "Read IPv4 addresses without changing the network",
+            "de": "IPv4-Adressen ohne Netzänderung anzeigen"
+          },
+          "language": "powershell",
+          "text": "Get-NetIPAddress -AddressFamily IPv4 | Where-Object { $_.InterfaceAlias -notlike '*Loopback*' } | Select-Object InterfaceAlias, IPAddress, PrefixLength, AddressState"
+        }
+      ],
+      "results": {
+        "es": [
+          "Dirección de escucha, nombre público, dos puertos y red autorizada revisados antes de instalar."
+        ],
+        "en": [
+          "Listening address, public host, two ports and allowed network reviewed before installation."
+        ],
+        "de": [
+          "Lauschadresse, öffentlicher Host, beide Ports und erlaubtes Netz sind vor der Installation geprüft."
+        ]
+      },
+      "limits": {
+        "es": [
+          "RackClick no descubre ni cambia automáticamente su configuración cuando el equipo se mueve entre redes.",
+          "El cambio automático de red del perfil48 sigue bloqueado; no editar certificado, firewall o archivos por separado para eludirlo."
+        ],
+        "en": [
+          "RackClick does not automatically rediscover or change this configuration when the machine moves between networks.",
+          "Automatic network change for profile48 remains blocked; do not bypass it by independently editing certificates, firewall rules or files."
+        ],
+        "de": [
+          "RackClick ermittelt oder ändert diese Konfiguration beim Wechsel zwischen Netzen nicht automatisch.",
+          "Die automatische Netzänderung für Profil48 bleibt gesperrt; sie nicht durch getrennte Änderungen an Zertifikat, Firewall oder Dateien umgehen."
+        ]
+      },
+      "images": [],
+      "sources": [
+        {
+          "path": "tools/windows/server-install/Show-RackClickInstaller.ps1",
+          "note": "Actual network field labels, IPv4 validation and defaults."
+        },
+        {
+          "path": "docs/INSTALACION20-PASO-A-PASO.md",
+          "note": "Online20 network scope and blocked network48 workflow."
+        }
+      ],
+      "related": [
+        "setup-native20-identity",
+        "ops-service-network-upgrade"
+      ]
+    },
+    {
+      "id": "setup-native20-identity",
+      "roles": [
+        "operator",
+        "admin"
+      ],
+      "edition": "native48",
+      "title": {
+        "es": "Configurar organización, cuentas, modo y confianza HTTPS",
+        "en": "Configure the organisation, accounts, mode and HTTPS trust",
+        "de": "Organisation, Konten, Modus und HTTPS-Vertrauen einrichten"
+      },
+      "summary": {
+        "es": "El formulario crea identidades nuevas para esta instalación. El administrador web y la cuenta Windows estándar del servicio cumplen funciones distintas.",
+        "en": "The form creates new identities for this installation. The web administrator and the standard Windows service account have different purposes.",
+        "de": "Das Formular erstellt neue Identitäten für diese Installation. Webadministrator und Windows-Standardkonto des Dienstes haben unterschiedliche Aufgaben."
+      },
+      "where": {
+        "es": "Formulario New → campos de organización/cuentas, Modo y casilla CA",
+        "en": "New form → organisation/account fields, Modo and CA checkbox",
+        "de": "New-Formular → Organisations-/Kontofelder, Modo und CA-Kontrollkästchen"
+      },
+      "prerequisites": {
+        "es": [
+          "Red revisada; nombres propios de organización, administrador web, servicio y cuenta de servicio preparados."
+        ],
+        "en": [
+          "Network reviewed; organisation, web administrator, service and service-account names prepared."
+        ],
+        "de": [
+          "Netz geprüft; Namen für Organisation, Webadministrator, Dienst und Dienstkonto vorbereitet."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "En Nombre de Systemhaus, escribir la organización que gestiona RackClick. En Administrador de RackClick, elegir el nombre del primer administrador de la aplicación.",
+            "expect": "Se crean la organización y el usuario web; ese usuario no obtiene por ello privilegios de Windows."
+          },
+          {
+            "action": "En Nombre del servicio Windows y Cuenta Windows estandar del servicio, revisar los nombres propuestos y posibles conflictos.",
+            "expect": "La cuenta estándar ejecuta el servicio; no es el usuario con el que los técnicos entran al navegador. No reutilizar contraseñas de otra instancia."
+          },
+          {
+            "action": "Mantener Modo en New. Dejar vacíos Carpeta del backup (Restore) y SHA256 del manifiesto del backup; no seleccionar Restore completo en el perfil48.",
+            "expect": "Se prepara una base nueva. La restauración JSON de inventario se realiza después por su recorrido web separado."
+          },
+          {
+            "action": "Leer y marcar la autorización de confianza de la CA local en ESTE servidor. Pulsar Revisar e instalar tras revisar todos los campos.",
+            "expect": "La instalación puede validar su HTTPS local. En otros equipos, el operador distribuye sólo la CA pública por el procedimiento del paquete, comprobando la huella; nunca su clave privada."
+          }
+        ],
+        "en": [
+          {
+            "action": "In Nombre de Systemhaus, enter the organisation operating RackClick. In Administrador de RackClick, choose the first application administrator's name.",
+            "expect": "The organisation and web user are created; this user does not thereby receive Windows privileges."
+          },
+          {
+            "action": "Review Nombre del servicio Windows and Cuenta Windows estandar del servicio, including any naming conflicts.",
+            "expect": "The standard account runs the service; it is not the technician's browser login. Do not reuse another instance's passwords."
+          },
+          {
+            "action": "Keep Modo set to New. Leave Carpeta del backup (Restore) and SHA256 del manifiesto del backup empty; do not select complete Restore for profile48.",
+            "expect": "A new database is prepared. JSON inventory restoration uses its separate web workflow later."
+          },
+          {
+            "action": "Read and select the checkbox authorising the local CA on THIS server. Review all fields, then press Revisar e instalar.",
+            "expect": "The installation can validate local HTTPS. On other machines the operator distributes only the public CA through the package procedure, checking its fingerprint, never its private key."
+          }
+        ],
+        "de": [
+          {
+            "action": "Unter Nombre de Systemhaus die betreibende Organisation angeben. Unter Administrador de RackClick den Namen des ersten Anwendungsadministrators wählen.",
+            "expect": "Organisation und Webbenutzer werden angelegt; dadurch erhält dieser Benutzer keine Windows-Rechte."
+          },
+          {
+            "action": "Nombre del servicio Windows und Cuenta Windows estandar del servicio einschließlich möglicher Namenskonflikte prüfen.",
+            "expect": "Das Standardkonto führt den Dienst aus; es ist nicht die Browseranmeldung des Technikers. Keine Passwörter anderer Instanzen wiederverwenden."
+          },
+          {
+            "action": "Modo auf New lassen. Carpeta del backup (Restore) und SHA256 del manifiesto del backup leer lassen; kein vollständiges Restore für Profil48 wählen.",
+            "expect": "Eine neue Datenbank wird vorbereitet. Die JSON-Inventarwiederherstellung folgt später über einen getrennten Webablauf."
+          },
+          {
+            "action": "Die Zustimmung zum Vertrauen in die lokale CA auf DIESEM Server lesen und markieren. Alle Felder prüfen und Revisar e instalar drücken.",
+            "expect": "Die Installation kann lokales HTTPS prüfen. Auf anderen Rechnern verteilt der Bediener nur die öffentliche CA nach Paketverfahren und prüft deren Fingerabdruck, niemals den privaten Schlüssel."
+          }
+        ]
+      },
+      "results": {
+        "es": [
+          "Identidades y modo New revisados; instalación iniciada desde el asistente correcto."
+        ],
+        "en": [
+          "Identities and New mode reviewed; installation started from the correct wizard."
+        ],
+        "de": [
+          "Identitäten und New-Modus geprüft; Installation mit dem richtigen Assistenten gestartet."
+        ]
+      },
+      "limits": {
+        "es": [
+          "Confiar la CA sólo en el servidor no la instala automáticamente en los navegadores de otros equipos.",
+          "No conceder administrador de Windows a la cuenta estándar del servicio para resolver un error."
+        ],
+        "en": [
+          "Trusting the CA on the server does not automatically install it in browsers on other machines.",
+          "Do not grant Windows administrator privileges to the standard service account to work around an error."
+        ],
+        "de": [
+          "CA-Vertrauen auf dem Server installiert diese nicht automatisch in Browsern anderer Rechner.",
+          "Dem Standard-Dienstkonto keine Windows-Administratorrechte zum Umgehen eines Fehlers geben."
+        ]
+      },
+      "images": [],
+      "sources": [
+        {
+          "path": "tools/windows/server-install/Show-RackClickInstaller.ps1",
+          "note": "Exact identity, mode, backup and CA controls."
+        },
+        {
+          "path": "docs/INSTALACION20-PASO-A-PASO.md",
+          "note": "Native20 account separation and New workflow."
+        }
+      ],
+      "related": [
+        "setup-native20-access",
+        "ops-native20-postboot",
+        "ops-mfa-recovery-material"
+      ]
+    },
+    {
+      "id": "setup-native20-access",
+      "roles": [
+        "operator",
+        "admin"
+      ],
+      "edition": "native48",
+      "title": {
+        "es": "Obtener acceso privado y abrir el navegador",
+        "en": "Retrieve private access and open the browser",
+        "de": "Privaten Zugang abrufen und Browser öffnen"
+      },
+      "summary": {
+        "es": "Cada instalación tiene una URL y credenciales nuevas. No existe una contraseña universal publicada para RackClick.",
+        "en": "Each installation has its own URL and new credentials. There is no published universal RackClick password.",
+        "de": "Jede Installation besitzt eine eigene URL und neue Zugangsdaten. Es gibt kein veröffentlichtes universelles RackClick-Passwort."
+      },
+      "where": {
+        "es": "Asistente o panel de instalación existente → Acceso privado / Abrir RackClick",
+        "en": "Wizard or existing-installation panel → Acceso privado / Abrir RackClick",
+        "de": "Assistent oder Panel der vorhandenen Installation → Acceso privado / Abrir RackClick"
+      },
+      "prerequisites": {
+        "es": [
+          "El asistente confirmó servicio, HTTPS y copia inicial, o muestra awaiting_reboot.",
+          "El operador Windows identifica la instancia elegida y tiene acceso local autorizado."
+        ],
+        "en": [
+          "The wizard confirmed service, HTTPS and initial backup, or reports awaiting_reboot.",
+          "The Windows operator identifies the chosen instance and has authorised local access."
+        ],
+        "de": [
+          "Der Assistent hat Dienst, HTTPS und Erstsicherung bestätigt oder meldet awaiting_reboot.",
+          "Der Windows-Bediener kennt die gewählte Instanz und besitzt berechtigten lokalen Zugang."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "Pulsar Acceso privado en el panel de esa instalación y consultar sus datos localmente.",
+            "expect": "Se ven la URL y el acceso generado para esa instancia; no se usan claves de otra máquina ni del repositorio."
+          },
+          {
+            "action": "Pulsar Abrir RackClick y comprobar que el navegador usa la URL HTTPS configurada, incluido su puerto.",
+            "expect": "Se abre el formulario de acceso de esa instalación. Ante un error de nombre o confianza TLS, revisar la CA pública y el nombre; no desactivar la validación del navegador."
+          },
+          {
+            "action": "Entregar al administrador de RackClick sólo el acceso que deba custodiar y entrar con esa cuenta. Mantener el archivo o panel privado fuera de capturas, tickets y GitHub.",
+            "expect": "El administrador entra en su organización. Contraseña web, cuenta Windows y usuario SQL no se confunden; MFA usa su procedimiento propio."
+          }
+        ],
+        "en": [
+          {
+            "action": "Press Acceso privado in that installation's panel and inspect the generated information locally.",
+            "expect": "The URL and access belong to that instance; no password from another machine or the repository is used."
+          },
+          {
+            "action": "Press Abrir RackClick and check the browser uses the configured HTTPS URL, including its port.",
+            "expect": "That installation's login form opens. For a TLS name or trust error, review the public CA and host name; do not disable browser validation."
+          },
+          {
+            "action": "Give the RackClick administrator only the access they must safeguard, then sign in with that account. Keep the private file or panel out of screenshots, tickets and GitHub.",
+            "expect": "The administrator enters the correct organisation. Web password, Windows account and SQL user remain distinct; MFA follows its own workflow."
+          }
+        ],
+        "de": [
+          {
+            "action": "Acceso privado im Panel dieser Installation drücken und die erzeugten Angaben lokal ansehen.",
+            "expect": "URL und Zugang gehören zu dieser Instanz; kein Passwort eines anderen Rechners oder aus dem Repository wird verwendet."
+          },
+          {
+            "action": "Abrir RackClick drücken und prüfen, dass der Browser die konfigurierte HTTPS-URL einschließlich Port verwendet.",
+            "expect": "Die Anmeldeseite dieser Installation öffnet sich. Bei TLS-Namens- oder Vertrauensfehlern öffentliche CA und Hostnamen prüfen; die Browserprüfung nicht abschalten."
+          },
+          {
+            "action": "Dem RackClick-Administrator nur den von ihm zu verwahrenden Zugang übergeben und damit anmelden. Private Datei und Panel nicht in Screenshots, Tickets oder GitHub übernehmen.",
+            "expect": "Der Administrator gelangt in die richtige Organisation. Webpasswort, Windows-Konto und SQL-Benutzer bleiben getrennt; MFA hat einen eigenen Ablauf."
+          }
+        ]
+      },
+      "results": {
+        "es": [
+          "Primer acceso identificado y privado a la instancia correcta."
+        ],
+        "en": [
+          "The first private login is identified for the correct instance."
+        ],
+        "de": [
+          "Erster privater Zugang zur richtigen Instanz ist zugeordnet."
+        ]
+      },
+      "limits": {
+        "es": [
+          "Abrir la web no completa por sí solo la comprobación de reinicio.",
+          "No abrir el puerto PostgreSQL local a la red ni usarlo como sustituto del acceso web."
+        ],
+        "en": [
+          "Opening the web interface does not itself complete post-reboot verification.",
+          "Do not expose the local PostgreSQL port to the network or use it as a substitute for web access."
+        ],
+        "de": [
+          "Das Öffnen der Weboberfläche schließt die Neustartprüfung nicht ab.",
+          "Den lokalen PostgreSQL-Port nicht ins Netz freigeben oder als Ersatz für den Webzugang verwenden."
+        ]
+      },
+      "images": [],
+      "sources": [
+        {
+          "path": "tools/windows/server-install/Show-RackClickInstalledServer.ps1",
+          "note": "Identified installation panel and private-access controls."
+        },
+        {
+          "path": "tools/windows/server-install/Show-RackClickDatabaseAccess.ps1",
+          "note": "Separated local web/SQL access fields."
+        },
+        {
+          "path": "docs/INSTALACION20-PASO-A-PASO.md",
+          "note": "Online20 access workflow."
+        }
+      ],
+      "related": [
+        "ops-native20-postboot",
+        "ops-demo50-load",
+        "ops-diagnostics-handover"
+      ]
+    },
+    {
+      "id": "ops-native20-postboot",
+      "roles": [
+        "operator",
+        "admin"
+      ],
+      "edition": "native48",
+      "title": {
+        "es": "Verificar reinicio, servicio, HTTPS y datos",
+        "en": "Verify reboot, service, HTTPS and data",
+        "de": "Neustart, Dienst, HTTPS und Daten prüfen"
+      },
+      "summary": {
+        "es": "awaiting_reboot significa preparado, no reinicio verificado. El verificador oficial posterior registra el arranque real y comprueba el estado actual.",
+        "en": "awaiting_reboot means prepared, not reboot verified. The official postboot verifier records the real boot and checks the current state.",
+        "de": "awaiting_reboot bedeutet vorbereitet, nicht Neustart bestätigt. Der offizielle Prüfer nach dem Neustart erfasst den tatsächlichen Start und prüft den aktuellen Zustand."
+      },
+      "where": {
+        "es": "Windows → Inicio → Reiniciar; después Escritorio → RackClick-VERIFICAR-20-…",
+        "en": "Windows → Start → Restart; then Desktop → RackClick-VERIFICAR-20-…",
+        "de": "Windows → Start → Neu starten; danach Desktop → RackClick-VERIFICAR-20-…"
+      },
+      "prerequisites": {
+        "es": [
+          "Instalación preparada y datos de acceso conservados; no hay una operación activa que deba terminar primero."
+        ],
+        "en": [
+          "Installation prepared and access information retained; no active operation still needs to finish."
+        ],
+        "de": [
+          "Installation vorbereitet und Zugangsdaten aufbewahrt; kein noch abzuschließender Vorgang ist aktiv."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "Reiniciar Windows desde Inicio. No revertir snapshots ni volver a ejecutar la instalación New para simular el reinicio.",
+            "expect": "El servidor vuelve a un arranque nuevo y el servicio configurado como automático puede iniciar."
+          },
+          {
+            "action": "Abrir RackClick-VERIFICAR-20-… desde el Escritorio y pulsar Verificar instalacion en el panel de la misma instancia.",
+            "expect": "El resultado esperado es postboot_verified con servicio automático, HTTPS y backup comprobados. Si falta el acceso, detenerse y conservar el informe."
+          },
+          {
+            "action": "Abrir la URL HTTPS, entrar y comprobar que siguen los clientes y cambios anteriores. Conservar cualquier primer fallo automático y el resultado del verificador manual por separado.",
+            "expect": "Se contrasta persistencia real, sin convertir un fallo temprano en un éxito supuesto."
+          }
+        ],
+        "en": [
+          {
+            "action": "Restart Windows from Start. Do not revert snapshots or rerun New installation to simulate the restart.",
+            "expect": "The server reaches a new boot and its configured automatic service can start."
+          },
+          {
+            "action": "Open RackClick-VERIFICAR-20-… on the Desktop and press Verificar instalacion for the same identified instance.",
+            "expect": "The expected result is postboot_verified with automatic service, HTTPS and backup checked. If the shortcut is missing, stop and retain the report."
+          },
+          {
+            "action": "Open the HTTPS URL, sign in and check that previous customers and changes remain. Retain any early automatic failure separately from the manual verifier result.",
+            "expect": "Real persistence is checked without turning an early failure into an assumed success."
+          }
+        ],
+        "de": [
+          {
+            "action": "Windows über Start neu starten. Weder Snapshots zurücksetzen noch die New-Installation erneut ausführen, um einen Neustart nachzubilden.",
+            "expect": "Der Server erreicht einen neuen Start; der konfigurierte automatische Dienst kann anlaufen."
+          },
+          {
+            "action": "RackClick-VERIFICAR-20-… auf dem Desktop öffnen und Verificar instalacion für dieselbe identifizierte Instanz drücken.",
+            "expect": "Erwartet wird postboot_verified mit geprüftem automatischem Dienst, HTTPS und Backup. Fehlt die Verknüpfung, anhalten und Bericht aufbewahren."
+          },
+          {
+            "action": "HTTPS-URL öffnen, anmelden und vorhandene Kunden sowie Änderungen prüfen. Einen frühen automatischen Fehler getrennt vom Ergebnis des manuellen Prüfers aufbewahren.",
+            "expect": "Tatsächliche Persistenz wird geprüft; ein früher Fehler wird nicht als Erfolg umgedeutet."
+          }
+        ]
+      },
+      "results": {
+        "es": [
+          "Resultado actual del verificador y persistencia de datos registrados."
+        ],
+        "en": [
+          "Current verifier result and data persistence recorded."
+        ],
+        "de": [
+          "Aktuelles Prüfergebnis und Datenpersistenz sind dokumentiert."
+        ]
+      },
+      "limits": {
+        "es": [
+          "El ensayo histórico conservado de Online19 no demuestra una instalación limpia de Online20.",
+          "Un servicio en ejecución o una barra al 95 % no sustituyen postboot_verified ni la aceptación final."
+        ],
+        "en": [
+          "The retained historical Online19 trial does not prove a clean Online20 installation.",
+          "A running service or a 95% progress bar does not replace postboot_verified or final acceptance."
+        ],
+        "de": [
+          "Der aufbewahrte historische Online19-Versuch belegt keine saubere Online20-Installation.",
+          "Ein laufender Dienst oder 95 % Fortschritt ersetzen weder postboot_verified noch die endgültige Abnahme."
+        ]
+      },
+      "images": [],
+      "sources": [
+        {
+          "path": "docs/INSTALACION20-PASO-A-PASO.md",
+          "note": "Expected postboot20 user workflow and limits."
+        },
+        {
+          "path": "tools/windows/server-install/Show-RackClickInstalledServer.ps1",
+          "note": "Current verification and status semantics."
+        },
+        {
+          "path": "docs/PUBLICACION-ONLINE19-12-11-2026.md",
+          "note": "Preserved historical trial; not a new Online20 test."
+        }
+      ],
+      "related": [
+        "ops-demo50-load",
+        "ops-service-network-upgrade",
+        "ops-diagnostics-handover"
+      ]
+    },
+    {
+      "id": "setup-source51-clone",
+      "roles": [
+        "operator",
+        "admin",
+        "tech",
+        "client"
+      ],
+      "edition": "source51",
+      "title": {
+        "es": "Preparar una copia de fuentes 51",
+        "en": "Prepare a source 51 checkout",
+        "de": "Eine Arbeitskopie der Quellen 51 vorbereiten"
+      },
+      "summary": {
+        "es": "La demo actual se prepara en un clon nuevo y una consola normal. Descargar el repositorio público no requiere una cuenta de GitHub.",
+        "en": "Prepare the current demo in a new checkout using a normal console. Downloading the public repository requires no GitHub account.",
+        "de": "Die aktuelle Demo wird in einer neuen Arbeitskopie mit einer normalen Konsole vorbereitet. Für das öffentliche Repository ist kein GitHub-Konto erforderlich."
+      },
+      "where": {
+        "es": "Windows x64 → Inicio → Windows PowerShell, abierto con un clic normal, sin elevar.",
+        "en": "Windows x64 → Start → Windows PowerShell, opened normally without elevation.",
+        "de": "Windows x64 → Start → Windows PowerShell, normal und ohne erhöhte Rechte öffnen."
+      },
+      "prerequisites": {
+        "es": [
+          "Git para Windows y Python 3.12 o posterior con el lanzador py.",
+          "Internet y Visual C++ x64 oficial de Microsoft para los binarios PostgreSQL. Su instalación puede necesitar administrador y reinicio; la demo se abre después como usuario normal."
+        ],
+        "en": [
+          "Git for Windows and Python 3.12 or later with the py launcher.",
+          "Internet and Microsoft's official Visual C++ x64 runtime for PostgreSQL binaries. Installing that prerequisite may require an administrator and restart; run the demo afterwards as a normal user."
+        ],
+        "de": [
+          "Git für Windows und Python 3.12 oder neuer mit dem Starter py.",
+          "Internet und die offizielle Visual-C++-x64-Laufzeit von Microsoft für PostgreSQL. Die Installation dieser Voraussetzung kann Administratorrechte und einen Neustart erfordern; die Demo anschließend als normaler Benutzer starten."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "Abrir Windows PowerShell sin Ejecutar como administrador y comprobar git --version y py -3 --version.",
+            "expect": "Ambos comandos muestran una versión. Si falta un requisito, instalarlo desde su proveedor y abrir después otra consola normal."
+          },
+          {
+            "action": "Elegir una carpeta nueva del usuario y ejecutar el bloque de clonación. Si ya existe, conservarla y usar otro nombre.",
+            "expect": "Git descarga las fuentes sin reemplazar archivos anteriores ni pedir una contraseña común de RackClick."
+          },
+          {
+            "action": "Entrar en la raíz del clon y leer la guía de primeros pasos antes de preparar herramientas.",
+            "expect": "Las rutas relativas de los siguientes capítulos se resuelven desde ese clon; no desde una carpeta de un servidor instalado."
+          }
+        ],
+        "en": [
+          {
+            "action": "Open Windows PowerShell without Run as administrator and check git --version and py -3 --version.",
+            "expect": "Both commands show a version. If a prerequisite is missing, install it from its provider, then open a fresh normal console."
+          },
+          {
+            "action": "Choose a new user folder and run the clone block. If it already exists, preserve it and choose a different name.",
+            "expect": "Git downloads the sources without replacing old files or requiring a shared RackClick password."
+          },
+          {
+            "action": "Enter the checkout root and read the first-steps guide before preparing tools.",
+            "expect": "The relative paths in the following chapters resolve from this checkout, not from an installed server's directory."
+          }
+        ],
+        "de": [
+          {
+            "action": "Windows PowerShell ohne Als Administrator ausführen öffnen und git --version sowie py -3 --version prüfen.",
+            "expect": "Beide Befehle zeigen eine Version. Fehlende Voraussetzungen vom jeweiligen Anbieter installieren und danach eine neue normale Konsole öffnen."
+          },
+          {
+            "action": "Einen neuen Benutzerordner auswählen und den Klonblock ausführen. Einen vorhandenen Ordner erhalten und einen anderen Namen wählen.",
+            "expect": "Git lädt die Quellen, ohne alte Dateien zu ersetzen oder ein gemeinsames RackClick-Passwort zu benötigen."
+          },
+          {
+            "action": "In das Stammverzeichnis der Arbeitskopie wechseln und vor der Werkzeugvorbereitung die Anleitung lesen.",
+            "expect": "Relative Pfade der nächsten Kapitel beziehen sich auf diese Arbeitskopie, nicht auf den Ordner eines installierten Servers."
+          }
+        ]
+      },
+      "commands": [
+        {
+          "label": {
+            "es": "Comprobar requisitos y clonar en una carpeta nueva",
+            "en": "Check prerequisites and clone into a new folder",
+            "de": "Voraussetzungen prüfen und in einen neuen Ordner klonen"
+          },
+          "language": "powershell",
+          "text": "git --version\npy -3 --version\n$ErrorActionPreference = 'Stop'\n$carpetaRackClick = Join-Path $env:USERPROFILE 'RackClick_Prueba51'\nif (Test-Path -LiteralPath $carpetaRackClick) {\n    throw 'La carpeta ya existe. Conserva la carpeta y elige otro nombre.'\n}\ngit -c core.longpaths=true clone https://github.com/was-car/RackClick.git $carpetaRackClick\nif ($LASTEXITCODE -ne 0) { throw 'La descarga no termino correctamente.' }\nSet-Location -LiteralPath $carpetaRackClick"
+        }
+      ],
+      "results": {
+        "es": [
+          "Clon nuevo identificado, separado de servidores y de otros laboratorios."
+        ],
+        "en": [
+          "An identified fresh checkout, separate from servers and other labs."
+        ],
+        "de": [
+          "Eine eindeutig bestimmte neue Arbeitskopie, getrennt von Servern und anderen Laboren."
+        ]
+      },
+      "limits": {
+        "es": [
+          "No añadir tokens ni contraseñas a la URL de Git.",
+          "Clonar fuentes no instala servicios ni actualiza una instalación nativa."
+        ],
+        "en": [
+          "Do not put tokens or passwords in the Git URL.",
+          "Cloning sources neither installs services nor updates a native installation."
+        ],
+        "de": [
+          "Keine Tokens oder Passwörter in die Git-URL eintragen.",
+          "Das Klonen installiert keine Dienste und aktualisiert keine native Installation."
+        ]
+      },
+      "images": [],
+      "sources": [
+        {
+          "path": "docs/PRIMEROS-PASOS.es.md",
+          "note": "Public clone, requirements and normal-user console."
+        },
+        {
+          "path": "tools/start_demo50.py",
+          "note": "Windows source demo entry point; no installed-server discovery."
+        }
+      ],
+      "related": [
+        "setup-editions",
+        "setup-requirements",
+        "setup-source51-build"
+      ]
+    },
+    {
+      "id": "setup-source51-build",
+      "roles": [
+        "operator"
+      ],
+      "edition": "source51",
+      "title": {
+        "es": "Preparar herramientas, compilar y comprobar la demo 51",
+        "en": "Prepare tools, build and check demo 51",
+        "de": "Werkzeuge vorbereiten, Demo 51 bauen und prüfen"
+      },
+      "summary": {
+        "es": "El auxiliar usa herramientas fijadas y salidas privadas nuevas. La comprobación smoke levanta y detiene su propio laboratorio con 50 clientes.",
+        "en": "The helper uses pinned tools and fresh private output. The smoke check starts and stops its own 50-customer lab.",
+        "de": "Der Helfer verwendet festgelegte Werkzeuge und neue private Ausgaben. Die Smoke-Prüfung startet und beendet ihr eigenes Labor mit 50 Kunden."
+      },
+      "where": {
+        "es": "PowerShell normal → raíz del clon de fuentes 51.",
+        "en": "Normal PowerShell → root of the source 51 checkout.",
+        "de": "Normale PowerShell → Stammverzeichnis der Quellen-51-Arbeitskopie."
+      },
+      "prerequisites": {
+        "es": [
+          "Clon completo, Internet y requisitos de la demo preparados.",
+          "Permiso de la organización para ejecutar los scripts. El cambio de política indicado afecta sólo a esta consola y no sustituye sus políticas corporativas."
+        ],
+        "en": [
+          "Complete checkout, Internet and demo prerequisites ready.",
+          "Your organisation permits running the scripts. The execution-policy change applies only to this console and does not override corporate policy."
+        ],
+        "de": [
+          "Vollständige Arbeitskopie, Internet und Demo-Voraussetzungen sind bereit.",
+          "Die Organisation erlaubt die Skriptausführung. Die genannte Richtlinienänderung gilt nur für diese Konsole und umgeht keine Unternehmensrichtlinien."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "Ejecutar Initialize-Toolchain para dotnet, postgresql y node con el bloque indicado, desde el clon.",
+            "expect": "Se adquieren las herramientas oficiales con los hashes fijados. No hace falta cambiar global.json ni instalar otro SDK global para forzar el resultado."
+          },
+          {
+            "action": "Ejecutar start_demo50.py --build-only y esperar a que termine antes de lanzar otra compilación.",
+            "expect": "Salida 0 y Build51 ready con una carpeta nueva. Los logs y binlogs quedan privados bajo .local/source-demo50/builds."
+          },
+          {
+            "action": "Ejecutar --smoke y comprobar el JSON de salida, no sólo que apareció una ventana.",
+            "expect": "Se esperan success=true, schema=51, 50 clientes, frontend servido y mfaEnabled=false. Al terminar se detienen los procesos propios del ensayo."
+          }
+        ],
+        "en": [
+          {
+            "action": "Run Initialize-Toolchain for dotnet, postgresql and node using the block below from the checkout.",
+            "expect": "Official tools are acquired against pinned hashes. Do not edit global.json or install another global SDK to force a result."
+          },
+          {
+            "action": "Run start_demo50.py --build-only and wait for completion before starting another build.",
+            "expect": "Exit 0 and Build51 ready identify a new output directory. Logs and binlogs remain private under .local/source-demo50/builds."
+          },
+          {
+            "action": "Run --smoke and inspect its output JSON, not merely whether a window appeared.",
+            "expect": "Expect success=true, schema=51, 50 customers, a served frontend and mfaEnabled=false. The trial's own processes stop when it finishes."
+          }
+        ],
+        "de": [
+          {
+            "action": "Initialize-Toolchain für dotnet, postgresql und node mit dem folgenden Block aus der Arbeitskopie ausführen.",
+            "expect": "Offizielle Werkzeuge werden gegen festgelegte Hashes bezogen. Weder global.json ändern noch ein anderes globales SDK installieren, um ein Ergebnis zu erzwingen."
+          },
+          {
+            "action": "start_demo50.py --build-only ausführen und vor einem weiteren Build das Ende abwarten.",
+            "expect": "Exit 0 und Build51 ready nennen ein neues Ausgabeverzeichnis. Logs und Binlogs bleiben privat unter .local/source-demo50/builds."
+          },
+          {
+            "action": "--smoke ausführen und das ausgegebene JSON prüfen, nicht nur das Erscheinen eines Fensters.",
+            "expect": "Erwartet werden success=true, schema=51, 50 Kunden, ausgeliefertes Frontend und mfaEnabled=false. Die eigenen Testprozesse werden danach beendet."
+          }
+        ]
+      },
+      "commands": [
+        {
+          "label": {
+            "es": "Preparar y compilar",
+            "en": "Prepare and build",
+            "de": "Vorbereiten und bauen"
+          },
+          "language": "powershell",
+          "text": "Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass\n& .\\tools\\windows\\Initialize-Toolchain.ps1 -Component @('dotnet','postgresql','node')\npy -3 -B .\\tools\\start_demo50.py --build-only\nif ($LASTEXITCODE -ne 0) { throw 'La compilacion fallo; conserva el diagnostico privado.' }"
+        },
+        {
+          "label": {
+            "es": "Comprobación aislada con salida automática",
+            "en": "Isolated check with automatic shutdown",
+            "de": "Isolierte Prüfung mit automatischem Beenden"
+          },
+          "language": "powershell",
+          "text": "py -3 -B .\\tools\\start_demo50.py --smoke\nif ($LASTEXITCODE -ne 0) { throw 'La comprobacion fallo. No continuar ni repetir cargas manualmente.' }"
+        }
+      ],
+      "results": {
+        "es": [
+          "Publicación de demo y resultado de smoke identificados por su ejecución; los archivos privados se conservan."
+        ],
+        "en": [
+          "Demo publication and smoke result identified by their run; private files are retained."
+        ],
+        "de": [
+          "Demo-Ausgabe und Smoke-Ergebnis sind ihrer Ausführung zugeordnet; private Dateien bleiben erhalten."
+        ]
+      },
+      "limits": {
+        "es": [
+          "No se promete una duración ni una cantidad de RAM certificada.",
+          "El smoke crea una base nueva; no ensaya instalación Windows, MFA nativo ni actualización de servidores.",
+          "No publicar binlogs o perfiles privados aunque la compilación termine bien."
+        ],
+        "en": [
+          "No duration or certified RAM figure is promised.",
+          "Smoke creates a new database; it does not test Windows installation, native MFA or server upgrades.",
+          "Do not publish binlogs or private profiles even after a successful build."
+        ],
+        "de": [
+          "Weder Laufzeit noch zertifizierter RAM-Bedarf werden zugesagt.",
+          "Smoke erstellt eine neue Datenbank; Windows-Installation, natives MFA und Serveraktualisierungen werden damit nicht geprüft.",
+          "Binlogs und private Profile auch nach erfolgreichem Build nicht veröffentlichen."
+        ]
+      },
+      "images": [],
+      "sources": [
+        {
+          "path": "docs/PRIMEROS-PASOS.es.md",
+          "note": "Literal supported preparation, build and smoke commands."
+        },
+        {
+          "path": "tools/start_demo50.py",
+          "note": "Build manifest, isolated database lifecycle and success contract."
+        },
+        {
+          "path": "tools/windows/Initialize-Toolchain.ps1",
+          "note": "Pinned tool acquisition rather than changing SDK versions manually."
+        }
+      ],
+      "related": [
+        "setup-source51-clone",
+        "ops-source51-run-stop",
+        "ops-diagnostics-handover"
+      ]
+    },
+    {
+      "id": "ops-source51-run-stop",
+      "roles": [
+        "operator",
+        "admin",
+        "tech",
+        "client"
+      ],
+      "edition": "source51",
+      "title": {
+        "es": "Abrir la demo, entrar y detenerla sin perder el contexto",
+        "en": "Open, sign in to and stop the demo",
+        "de": "Demo öffnen, anmelden und geordnet beenden"
+      },
+      "summary": {
+        "es": "Cada invocación inicia una base distinta con acceso nuevo. La consola comunica su propia URL y archivo de acceso privado.",
+        "en": "Each invocation starts a different database with fresh access. The console reports that run's URL and private access file.",
+        "de": "Jeder Aufruf startet eine andere Datenbank mit neuen Zugangsdaten. Die Konsole nennt URL und private Zugangsdatei dieser Ausführung."
+      },
+      "where": {
+        "es": "PowerShell normal del clon → navegador Edge o Chrome del mismo equipo.",
+        "en": "The checkout's normal PowerShell → Edge or Chrome on the same computer.",
+        "de": "Normale PowerShell der Arbeitskopie → Edge oder Chrome auf demselben Rechner."
+      },
+      "prerequisites": {
+        "es": [
+          "Compilación y smoke terminados correctamente.",
+          "Conservar PowerShell abierta mientras se usa la demo. Sólo HTTP loopback; no publicar su puerto en la red."
+        ],
+        "en": [
+          "Build and smoke completed successfully.",
+          "Keep PowerShell open while using the demo. HTTP loopback only; do not expose its port on the network."
+        ],
+        "de": [
+          "Build und Smoke wurden erfolgreich abgeschlossen.",
+          "PowerShell während der Nutzung geöffnet lassen. Nur HTTP über Loopback; den Port nicht im Netzwerk freigeben."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "Ejecutar el comando de inicio y esperar la URL y la ruta de ACCESO-PRIVADO.json que imprime esta ejecución.",
+            "expect": "El laboratorio propio arranca con los 50 clientes. Su URL y credenciales no se toman de una ejecución anterior."
+          },
+          {
+            "action": "Abrir ese archivo localmente con Bloc de notas, sin capturarlo ni enviarlo; abrir la URL de la misma ejecución en el navegador y usar su usuario y contraseña.",
+            "expect": "El listado muestra 50 empresas. El selector de idioma cambia la interfaz, no los nombres de las empresas."
+          },
+          {
+            "action": "Antes de terminar, descargar una copia del inventario si quieres conservar tus cambios. Después volver a la consola, pulsar Ctrl+C una vez y esperar el mensaje de parada.",
+            "expect": "Se detienen sólo los procesos propios y se conservan los archivos del laboratorio. Una nueva invocación crea otra base; no reabre tus cambios anteriores."
+          }
+        ],
+        "en": [
+          {
+            "action": "Run the start command and wait for this run's URL and ACCESO-PRIVADO.json path.",
+            "expect": "The dedicated lab starts with 50 customers. Do not reuse another run's URL or credentials."
+          },
+          {
+            "action": "Open that file locally in Notepad without capturing or sending it; open the same run's URL in the browser and use its username and password.",
+            "expect": "The list shows 50 companies. The language selector changes the interface, not company names."
+          },
+          {
+            "action": "Before finishing, download an inventory copy if you want to keep edits. Return to the console, press Ctrl+C once and wait for the stop message.",
+            "expect": "Only this preview's processes stop; lab files are retained. The next invocation creates another database rather than reopening your earlier edits."
+          }
+        ],
+        "de": [
+          {
+            "action": "Den Startbefehl ausführen und auf URL sowie Pfad von ACCESO-PRIVADO.json dieser Ausführung warten.",
+            "expect": "Das eigene Labor startet mit 50 Kunden. URL und Zugangsdaten einer früheren Ausführung nicht wiederverwenden."
+          },
+          {
+            "action": "Die Datei lokal im Editor öffnen, ohne sie aufzunehmen oder zu versenden. Die URL derselben Ausführung im Browser öffnen und deren Benutzername und Passwort verwenden.",
+            "expect": "Die Liste zeigt 50 Firmen. Die Sprachauswahl ändert die Oberfläche, nicht die Firmennamen."
+          },
+          {
+            "action": "Vor dem Beenden eine Inventarkopie herunterladen, falls Änderungen erhalten bleiben sollen. Zur Konsole zurückkehren, einmal Strg+C drücken und die Stoppmeldung abwarten.",
+            "expect": "Nur Prozesse dieser Vorschau werden beendet; Labordateien bleiben erhalten. Ein neuer Aufruf erstellt eine andere Datenbank und öffnet frühere Änderungen nicht erneut."
+          }
+        ]
+      },
+      "commands": [
+        {
+          "label": {
+            "es": "Abrir una demo nueva con 50 clientes",
+            "en": "Open a fresh 50-customer demo",
+            "de": "Neue Demo mit 50 Kunden öffnen"
+          },
+          "language": "powershell",
+          "text": "py -3 -B .\\tools\\start_demo50.py"
+        }
+      ],
+      "results": {
+        "es": [
+          "Recorrido de la interfaz actual en un laboratorio aislado y detención de sus procesos propios."
+        ],
+        "en": [
+          "Current interface explored in an isolated lab and its own processes stopped."
+        ],
+        "de": [
+          "Aktuelle Oberfläche in einem isolierten Labor erkundet und dessen eigene Prozesse beendet."
+        ]
+      },
+      "limits": {
+        "es": [
+          "MFA está desactivado expresamente en esta demo; no prueba el MFA de Windows ni concede uso productivo.",
+          "No repetir Cargar 50 clientes ni usar además un cargador CMD: los ejemplos ya están cargados.",
+          "Los archivos retenidos no equivalen a una opción soportada de reanudar la misma base."
+        ],
+        "en": [
+          "MFA is explicitly disabled in this demo; this neither tests Windows MFA nor grants production approval.",
+          "Do not load the 50 customers again or additionally use a CMD loader: examples are already loaded.",
+          "Retained files do not mean there is a supported option to resume the same database."
+        ],
+        "de": [
+          "MFA ist in dieser Demo ausdrücklich deaktiviert; sie prüft weder Windows-MFA noch erteilt sie eine Produktionsfreigabe.",
+          "Die 50 Kunden nicht erneut laden und keinen zusätzlichen CMD-Lader verwenden: Beispiele sind bereits vorhanden.",
+          "Erhaltene Dateien bedeuten nicht, dass die gleiche Datenbank unterstützt fortgesetzt werden kann."
+        ]
+      },
+      "images": [],
+      "sources": [
+        {
+          "path": "tools/start_demo50.py",
+          "note": "Fresh database per run, generated access, explicit MFA=false and own-process stop."
+        },
+        {
+          "path": "docs/PRIMEROS-PASOS.es.md",
+          "note": "Local login and export-before-stop workflow."
+        }
+      ],
+      "related": [
+        "setup-source51-build",
+        "ops-demo50-load",
+        "ops-backup-inventory-postgresql"
+      ]
+    },
+    {
+      "id": "ops-demo50-load",
+      "roles": [
+        "admin",
+        "operator"
+      ],
+      "edition": "both",
+      "title": {
+        "es": "Cargar los 50 clientes de ejemplo una sola vez",
+        "en": "Load the 50 sample customers once",
+        "de": "Die 50 Beispielkunden einmal laden"
+      },
+      "summary": {
+        "es": "Online20 empieza con inventario vacío y permite cargar la muestra desde el panel. La demo de fuentes 51 ya la carga al arrancar.",
+        "en": "Online20 starts with empty inventory and can load samples from the panel. The source 51 demo loads them during startup.",
+        "de": "Online20 startet mit leerem Inventar und kann Beispiele über das Panel laden. Die Quellen-51-Demo lädt sie bereits beim Start."
+      },
+      "where": {
+        "es": "Navegador → Usuarios/Administración → Datos y copias de inventario → Cargar los 50 clientes de ejemplo.",
+        "en": "Browser → Users/Administration → Data and inventory copies → Load the 50 sample customers.",
+        "de": "Browser → Benutzer/Administration → Daten und Inventarkopien → 50 Beispielkunden laden."
+      },
+      "prerequisites": {
+        "es": [
+          "Para cargar: capacidades globales systemhaus.manage, security.manage, customer.create e inventory.edit; el servidor comprueba los permisos, no sólo el nombre del rol.",
+          "Inventario realmente vacío en la instalación elegida y ninguna solicitud anterior pendiente."
+        ],
+        "en": [
+          "Loading requires global systemhaus.manage, security.manage, customer.create and inventory.edit capabilities; the server checks permissions, not merely a role name.",
+          "The selected installation really has empty inventory and no earlier pending request."
+        ],
+        "de": [
+          "Zum Laden sind globale Fähigkeiten systemhaus.manage, security.manage, customer.create und inventory.edit nötig; der Server prüft Berechtigungen, nicht nur einen Rollennamen.",
+          "Das Inventar der ausgewählten Installation ist tatsächlich leer und kein früherer Auftrag ist offen."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "Comprobar URL, nombre de Systemhaus, estado vacío y resumen de la muestra. Si la demo51 ya tiene 50 clientes, omitir la carga.",
+            "expect": "El botón sólo permite la carga cuando se cumplen sus controles; estar deshabilitado en una demo ya poblada es correcto."
+          },
+          {
+            "action": "Marcar la confirmación de los ejemplos y pulsar cargar una sola vez. Esperar el recibo del servidor.",
+            "expect": "La muestra sólo se considera cargada después del commit confirmado. Se conservan las cuentas y el MFA propios del destino."
+          },
+          {
+            "action": "Abrir varios clientes y comparar los recuentos del recibo. Si la respuesta fue incierta, consultar la solicitud original desde el panel en vez de enviar otra carga.",
+            "expect": "Se comprueban clientes, ubicaciones, racks y conexiones; una respuesta no registrada por sí sola no prueba cancelación."
+          }
+        ],
+        "en": [
+          {
+            "action": "Check the URL, Systemhaus name, empty state and sample summary. If demo51 already has 50 customers, skip loading.",
+            "expect": "The button permits loading only after its checks; a disabled button in an already populated demo is correct."
+          },
+          {
+            "action": "Tick the sample confirmation and click load once. Wait for the server receipt.",
+            "expect": "Samples count as loaded only after confirmed commit. The destination's own accounts and MFA are retained."
+          },
+          {
+            "action": "Open several customers and compare receipt counts. On an uncertain response, query the original request in the panel instead of submitting another load.",
+            "expect": "Customers, locations, racks and connections are checked; a request reported as unrecorded does not by itself prove cancellation."
+          }
+        ],
+        "de": [
+          {
+            "action": "URL, Systemhaus-Name, Leerzustand und Beispielübersicht prüfen. Hat Demo51 bereits 50 Kunden, das Laden überspringen.",
+            "expect": "Der Knopf erlaubt das Laden nur nach seinen Kontrollen; bei einer gefüllten Demo ist ein deaktivierter Knopf korrekt."
+          },
+          {
+            "action": "Die Bestätigung für Beispieldaten markieren und einmal laden. Den Serverbeleg abwarten.",
+            "expect": "Erst der bestätigte Commit belegt das Laden. Eigene Konten und MFA des Ziels bleiben erhalten."
+          },
+          {
+            "action": "Mehrere Kunden öffnen und die Anzahlen im Beleg vergleichen. Bei unklarer Antwort den ursprünglichen Auftrag im Panel abfragen, statt erneut zu laden.",
+            "expect": "Kunden, Standorte, Racks und Verbindungen werden geprüft; die Meldung nicht erfasst beweist allein keine Stornierung."
+          }
+        ]
+      },
+      "results": {
+        "es": [
+          "Muestra prevista: 50 clientes, 66 sitios, 88 edificios, 226 salas, 180 racks, 1563 equipos, 2869 grupos de puertos, 20665 puertos y 2207 conexiones.",
+          "Empresas ficticias con 17 nombres ingleses, 17 alemanes y 16 españoles; el idioma de la interfaz no renombra las empresas."
+        ],
+        "en": [
+          "Expected sample: 50 customers, 66 sites, 88 buildings, 226 rooms, 180 racks, 1563 devices, 2869 port groups, 20665 ports and 2207 connections.",
+          "Fictional companies have 17 English, 17 German and 16 Spanish names; changing interface language does not rename them."
+        ],
+        "de": [
+          "Erwartete Beispieldaten: 50 Kunden, 66 Standorte, 88 Gebäude, 226 Räume, 180 Racks, 1563 Geräte, 2869 Portgruppen, 20665 Ports und 2207 Verbindungen.",
+          "Fiktive Firmen mit 17 englischen, 17 deutschen und 16 spanischen Namen; die Oberflächensprache benennt Firmen nicht um."
+        ]
+      },
+      "limits": {
+        "es": [
+          "No vaciar un inventario con datos para eludir el control de instalación vacía.",
+          "Los ejemplos no contienen usuarios, contraseñas ni factores MFA procedentes de otro servidor.",
+          "Los recuentos son una comprobación de la muestra, no una certificación de rendimiento productivo."
+        ],
+        "en": [
+          "Do not clear populated inventory to bypass the empty-installation check.",
+          "Samples do not contain users, passwords or MFA factors from another server.",
+          "Counts check the sample; they are not a production performance certification."
+        ],
+        "de": [
+          "Ein gefülltes Inventar nicht leeren, um die Prüfung auf ein leeres Ziel zu umgehen.",
+          "Beispiele enthalten keine Benutzer, Passwörter oder MFA-Faktoren eines anderen Servers.",
+          "Die Anzahlen prüfen den Beispieldatensatz und sind keine Leistungszertifizierung für den Produktivbetrieb."
+        ]
+      },
+      "images": [],
+      "sources": [
+        {
+          "path": "docs/INSTALACION20-PASO-A-PASO.md",
+          "note": "Online20 panel loading and expected complete counts."
+        },
+        {
+          "path": "tools/start_demo50.py",
+          "note": "Sources51 automatically loads the same sample and verifies counts."
+        },
+        {
+          "path": "development/frontend/src/admin-inventory-data.ts",
+          "note": "Global capability checks and request/result contract."
+        },
+        {
+          "path": "development/frontend/src/AdminInventoryData.jsx",
+          "note": "Empty-inventory guard and pending original request controls."
+        }
+      ],
+      "related": [
+        "ops-source51-run-stop",
+        "ops-backup-inventory-postgresql",
+        "ops-diagnostics-handover"
+      ]
+    },
+    {
+      "id": "ops-backup-inventory-postgresql",
+      "roles": [
+        "admin",
+        "operator"
+      ],
+      "edition": "both",
+      "title": {
+        "es": "Separar copia de inventario, backup PostgreSQL y recuperación",
+        "en": "Separate inventory copies, PostgreSQL backups and recovery",
+        "de": "Inventarkopien, PostgreSQL-Sicherung und Wiederherstellung unterscheiden"
+      },
+      "summary": {
+        "es": "Un JSON del panel protege el inventario; un backup PostgreSQL protege otra capa. Ninguno sustituye por sí solo el material portable de MFA ni una restauración ensayada.",
+        "en": "Panel JSON protects inventory; a PostgreSQL backup protects another layer. Neither alone replaces portable MFA recovery material or a tested restore.",
+        "de": "JSON aus dem Panel schützt das Inventar; eine PostgreSQL-Sicherung schützt eine andere Ebene. Beides ersetzt allein weder portables MFA-Wiederherstellungsmaterial noch eine erprobte Wiederherstellung."
+      },
+      "where": {
+        "es": "Navegador → Datos y copias de inventario; para la exportación nativa: panel de la instalación identificada → Exportar backup.",
+        "en": "Browser → Data and inventory copies; for native export: the identified installation panel → Exportar backup.",
+        "de": "Browser → Daten und Inventarkopien; für den nativen Export: Panel der bestimmten Installation → Exportar backup."
+      },
+      "prerequisites": {
+        "es": [
+          "Para el JSON global: systemhaus.manage, security.manage, inventory.read y reports.export globales.",
+          "Destino de almacenamiento seguro separado del servidor. Para backup nativo, acceso del operador Windows y herramientas de la edición correspondiente."
+        ],
+        "en": [
+          "Global JSON requires global systemhaus.manage, security.manage, inventory.read and reports.export capabilities.",
+          "A secure storage destination separate from the server. Native backup requires Windows operator access and the matching edition's tools."
+        ],
+        "de": [
+          "Globales JSON erfordert globale Fähigkeiten systemhaus.manage, security.manage, inventory.read und reports.export.",
+          "Sicheres Speicherziel getrennt vom Server. Native Sicherung erfordert Windows-Bedienerzugriff und die Werkzeuge der passenden Edition."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "En el navegador pulsar Crear copia de inventario, esperar el recibo y después Descargar copia de inventario verificada. Conservar archivo, alcance, tamaño y SHA256 del recibo fuera de la carpeta de la demo.",
+            "expect": "Se descarga inventario confirmado de los clientes y su jerarquía, equipos, puertos, conexiones, notas y metadatos incluidos en ese formato."
+          },
+          {
+            "action": "Para el backup PostgreSQL nativo, abrir el panel de la instalación exacta, elegir Exportar backup y seleccionar una carpeta NTFS local permitida. Usar sus operadores correspondientes; no mezclar scripts de desarrollo de otra edición.",
+            "expect": "El operador de exportación comprueba manifest.json y data.dump, crea una carpeta nueva y un índice SHA256 externo; el resultado esperado es export_complete."
+          },
+          {
+            "action": "Conservar los dos tipos de copia con su referencia y material de recuperación aplicable. Ensayar una restauración mediante un procedimiento compatible en otra instancia, antes de depender de ella.",
+            "expect": "El alcance y la capacidad de recuperación están documentados. Copiar una carpeta PostgreSQL activa no se trata como backup verificado."
+          }
+        ],
+        "en": [
+          {
+            "action": "In the browser click Create inventory copy, wait for the receipt, then Download verified inventory copy. Preserve the file, scope, length and receipt SHA256 outside the demo directory.",
+            "expect": "Confirmed inventory is downloaded with customers and their hierarchy, equipment, ports, connections, notes and metadata covered by that format."
+          },
+          {
+            "action": "For a native PostgreSQL backup, open the exact installation's panel, choose Exportar backup and select an allowed local NTFS folder. Use its matching operators; do not mix development scripts from another edition.",
+            "expect": "The export operator verifies manifest.json and data.dump, creates a new folder and an external SHA256 index; expect export_complete."
+          },
+          {
+            "action": "Keep both types of copy with their reference and applicable recovery material. Test restoration with a compatible procedure in another instance before relying on it.",
+            "expect": "Scope and recovery capability are documented. Copying a live PostgreSQL directory is not treated as a verified backup."
+          }
+        ],
+        "de": [
+          {
+            "action": "Im Browser Inventarkopie erstellen wählen, den Beleg abwarten und dann Verifizierte Inventarkopie herunterladen. Datei, Umfang, Größe und SHA256 des Belegs außerhalb des Demo-Verzeichnisses aufbewahren.",
+            "expect": "Bestätigtes Inventar mit Kundenhierarchie, Geräten, Ports, Verbindungen, Notizen und den vom Format erfassten Metadaten wird heruntergeladen."
+          },
+          {
+            "action": "Für eine native PostgreSQL-Sicherung das Panel der genauen Installation öffnen, Exportar backup wählen und einen erlaubten lokalen NTFS-Ordner auswählen. Passende Operatoren verwenden, keine Entwicklungsskripte anderer Editionen mischen.",
+            "expect": "Der Exportoperator prüft manifest.json und data.dump, erstellt einen neuen Ordner sowie einen externen SHA256-Index; erwartet wird export_complete."
+          },
+          {
+            "action": "Beide Sicherungsarten mit Referenz und benötigtem Wiederherstellungsmaterial aufbewahren. Vor dem Verlassen darauf eine Wiederherstellung mit kompatiblem Verfahren in einer anderen Instanz erproben.",
+            "expect": "Umfang und Wiederherstellbarkeit sind dokumentiert. Das Kopieren eines laufenden PostgreSQL-Verzeichnisses gilt nicht als verifizierte Sicherung."
+          }
+        ]
+      },
+      "results": {
+        "es": [
+          "JSON de inventario descargado y/o backup nativo exportado, cada uno con su alcance y comprobación propia."
+        ],
+        "en": [
+          "Inventory JSON downloaded and/or native backup exported, each with its own scope and verification."
+        ],
+        "de": [
+          "Inventar-JSON heruntergeladen und/oder native Sicherung exportiert, jeweils mit eigenem Umfang und eigener Prüfung."
+        ]
+      },
+      "limits": {
+        "es": [
+          "El JSON no incluye cuentas, contraseñas, permisos, MFA, claves, preferencias, plantillas privadas/compartidas, auditoría completa ni configuración Windows.",
+          "En Online20/esquema48, el JSON se restaura en inventario vacío. FullRestore48 completo y cambio automático de red48 siguen bloqueados; el botón de JSON no los habilita.",
+          "Las funciones globales de reemplazo de fuentes51 y los operadores de desarrollo con inventario MFA no se atribuyen al instalador histórico48.",
+          "Conservar backups no autoriza retirar versiones de claves; las dependencias desconocidas requieren conciliación."
+        ],
+        "en": [
+          "JSON excludes accounts, passwords, permissions, MFA, keys, preferences, private/shared templates, complete audit and Windows configuration.",
+          "Online20/schema48 restores JSON into empty inventory. FullRestore48 and automatic network48 changes remain blocked; the JSON button does not enable them.",
+          "Source51 global replacement functions and development operators with MFA inventories are not attributed to the historical48 installer.",
+          "Keeping backups does not authorise retiring key versions; unknown dependencies need reconciliation."
+        ],
+        "de": [
+          "JSON enthält keine Konten, Passwörter, Berechtigungen, MFA, Schlüssel, Einstellungen, privaten/geteilten Vorlagen, vollständige Auditdaten oder Windowskonfiguration.",
+          "Online20/Schema48 stellt JSON in ein leeres Inventar wieder her. FullRestore48 und automatische Netzänderung48 bleiben gesperrt; der JSON-Knopf aktiviert sie nicht.",
+          "Globale Ersetzungsfunktionen der Quellen51 und Entwicklungsoperatoren mit MFA-Inventaren werden dem historischen Installer48 nicht zugeschrieben.",
+          "Aufbewahrte Sicherungen erlauben keine Stilllegung von Schlüsselversionen; unbekannte Abhängigkeiten müssen abgeglichen werden."
+        ]
+      },
+      "images": [],
+      "sources": [
+        {
+          "path": "docs/INSTALACION20-PASO-A-PASO.md",
+          "note": "Inventory scope and explicit FullRestore48/network48 limits."
+        },
+        {
+          "path": "development/frontend/src/AdminInventoryData.jsx",
+          "note": "Receipt, verified download and pending request controls."
+        },
+        {
+          "path": "development/frontend/src/admin-inventory-data.ts",
+          "note": "Export capability checks and validated archive contract."
+        },
+        {
+          "path": "tools/windows/server-install/Show-RackClickInstalledServer.ps1",
+          "note": "Native installed-instance export button."
+        },
+        {
+          "path": "tools/windows/server-install/Export-RackClickServerBackup.ps1",
+          "note": "Manifest/dump export, local NTFS selection and export_complete."
+        },
+        {
+          "path": "docs/BACKUP-MFA-CON-INVENTARIO-DESARROLLO.md",
+          "note": "Separate development backup inventory; no claim of installed integration."
+        }
+      ],
+      "related": [
+        "ops-mfa-recovery-material",
+        "ops-demo50-load",
+        "ops-service-network-upgrade"
+      ]
+    },
+    {
+      "id": "ops-mfa-recovery-material",
+      "roles": [
+        "operator",
+        "admin"
+      ],
+      "edition": "native",
+      "title": {
+        "es": "Custodiar el material de recuperación MFA por separado",
+        "en": "Keep MFA recovery material under separate custody",
+        "de": "MFA-Wiederherstellungsmaterial getrennt verwahren"
+      },
+      "summary": {
+        "es": "El almacén mfa-keys está fuera de PostgreSQL y su protección DPAPI pertenece a la máquina. El sobre portable RCKEY se conserva fuera del servidor y de sus backups, con su contraseña separada.",
+        "en": "The mfa-keys store is outside PostgreSQL and its DPAPI protection is machine-bound. Keep the portable RCKEY envelope outside both the server and its backups, with its password separately.",
+        "de": "Der Speicher mfa-keys liegt außerhalb von PostgreSQL; sein DPAPI-Schutz ist an den Rechner gebunden. Die portable RCKEY-Hülle außerhalb des Servers und seiner Sicherungen mit getrenntem Passwort aufbewahren."
+      },
+      "where": {
+        "es": "Procedimiento local de custodia y recuperación de la instancia nativa, con su operador validado; no el botón de copia de inventario del navegador.",
+        "en": "The native instance's local custody/recovery procedure with its validated operator, not the browser inventory-copy button.",
+        "de": "Lokales Verwahrungs- und Wiederherstellungsverfahren der nativen Instanz mit geprüftem Operator; nicht der Inventarkopie-Knopf im Browser."
+      },
+      "prerequisites": {
+        "es": [
+          "Identidad de instalación, edición de herramienta y hashes contrastados; custodio y medios externos definidos.",
+          "Procedimiento compatible ya revisado. No deducir que un script presente en fuentes está integrado en una edición instalada."
+        ],
+        "en": [
+          "Installation identity, tool edition and hashes checked; custodian and external media defined.",
+          "An already reviewed compatible procedure. A script being present in source does not establish integration into an installed edition."
+        ],
+        "de": [
+          "Installationsidentität, Werkzeugedition und Hashes geprüft; Verwahrer und externe Medien festgelegt.",
+          "Bereits geprüftes kompatibles Verfahren. Ein Skript in den Quellen belegt keine Integration in eine installierte Edition."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "Identificar la instancia y registrar sólo metadatos no secretos de su material de recuperación: versión, referencia y hash externo. No abrir claves en el chat ni copiar el almacén como si fuera portable.",
+            "expect": "Se sabe a qué instalación corresponde el material sin exponer claves ni confundir DPAPI local con portabilidad."
+          },
+          {
+            "action": "Usar sólo el operador de exportación validado para esa versión y seguir su entrada protegida de contraseña. Entregar el sobre cifrado al custodio fuera del servidor y de sus backups; guardar la contraseña en otro medio.",
+            "expect": "La custodia separa archivo, contraseña y servidor. Una copia SQL o JSON no se presenta como exportación de claves."
+          },
+          {
+            "action": "Comprobar el recibo y la referencia externa; ensayar recuperación en una instancia nueva conforme al procedimiento compatible antes de declarar recuperación disponible.",
+            "expect": "Se distinguen integridad del sobre, disponibilidad de versiones y lectura real por el servicio. No se retiran claves antiguas por el mero éxito de una exportación."
+          }
+        ],
+        "en": [
+          {
+            "action": "Identify the instance and record only non-secret recovery metadata: version, reference and external hash. Do not open keys in chat or treat a copied store as portable.",
+            "expect": "The material is linked to its installation without exposing keys or confusing local DPAPI with portability."
+          },
+          {
+            "action": "Use only the validated export operator for that version and follow its protected password input. Give the encrypted envelope to its custodian outside the server and backups; store its password on another medium.",
+            "expect": "Custody separates file, password and server. An SQL or JSON copy is not presented as key export."
+          },
+          {
+            "action": "Check the receipt and external reference; test recovery into a new instance with a compatible procedure before declaring recovery available.",
+            "expect": "Envelope integrity, key-version availability and actual service reading are distinct checks. A successful export alone does not authorise old-key retirement."
+          }
+        ],
+        "de": [
+          {
+            "action": "Instanz bestimmen und nur nicht geheime Wiederherstellungsmetadaten festhalten: Version, Referenz und externen Hash. Schlüssel nicht im Chat öffnen oder eine Speicherkopie als portabel behandeln.",
+            "expect": "Material und Installation sind zugeordnet, ohne Schlüssel offenzulegen oder lokales DPAPI mit Portabilität zu verwechseln."
+          },
+          {
+            "action": "Nur den für diese Version geprüften Exportoperator und dessen geschützte Passworteingabe verwenden. Die verschlüsselte Hülle dem Verwahrer außerhalb von Server und Sicherungen übergeben; das Passwort auf einem anderen Medium speichern.",
+            "expect": "Datei, Passwort und Server werden getrennt verwahrt. Eine SQL- oder JSON-Kopie gilt nicht als Schlüsselexport."
+          },
+          {
+            "action": "Beleg und externe Referenz prüfen; vor einer Aussage zur Verfügbarkeit die Wiederherstellung mit kompatiblem Verfahren in einer neuen Instanz testen.",
+            "expect": "Integrität der Hülle, Verfügbarkeit der Schlüsselversionen und tatsächliches Lesen durch den Dienst sind getrennte Prüfungen. Ein Export allein erlaubt keine Stilllegung alter Schlüssel."
+          }
+        ]
+      },
+      "results": {
+        "es": [
+          "Custodia y dependencias identificadas sin publicar sobres, contraseñas, claves ni factores."
+        ],
+        "en": [
+          "Custody and dependencies identified without publishing envelopes, passwords, keys or factors."
+        ],
+        "de": [
+          "Verwahrung und Abhängigkeiten sind bestimmt, ohne Hüllen, Passwörter, Schlüssel oder Faktoren zu veröffentlichen."
+        ]
+      },
+      "limits": {
+        "es": [
+          "Copiar archivos DPAPI a otra máquina no recupera por sí solo el almacén.",
+          "El JSON de inventario y los códigos personales de recuperación tienen alcances distintos del sobre RCKEY.",
+          "La demo de fuentes51 desactiva MFA. Este capítulo no lo activa ni atribuye todos los operadores de desarrollo a Online20.",
+          "No se promete borrado físico universal de secretos en memoria ni una rotación por copiar archivos."
+        ],
+        "en": [
+          "Copying DPAPI files to another computer does not by itself recover the store.",
+          "Inventory JSON and personal recovery codes serve different scopes from the RCKEY envelope.",
+          "The source51 demo disables MFA. This chapter does not enable it or attribute all development operators to Online20.",
+          "No universal physical secret erasure from memory or rotation through file copying is promised."
+        ],
+        "de": [
+          "Das Kopieren von DPAPI-Dateien auf einen anderen Rechner stellt den Speicher allein nicht wieder her.",
+          "Inventar-JSON und persönliche Wiederherstellungscodes haben andere Aufgaben als die RCKEY-Hülle.",
+          "Die Quellen51-Demo deaktiviert MFA. Dieses Kapitel aktiviert es nicht und schreibt Online20 nicht alle Entwicklungsoperatoren zu.",
+          "Weder universelles physisches Löschen von Geheimnissen im Speicher noch Rotation durch Dateikopieren wird zugesagt."
+        ]
+      },
+      "images": [],
+      "sources": [
+        {
+          "path": "docs/DECISION-D2-CUSTODIA-CLAVE-TOTP.md",
+          "note": "Custody decision and later clarifications; historical decision-pending text is not current policy."
+        },
+        {
+          "path": "docs/BACKUP-MFA-CON-INVENTARIO-DESARROLLO.md",
+          "note": "External envelope, separate password and backup/version inventory limits."
+        },
+        {
+          "path": "development/server/src/RackClick.Server/WindowsMfaKeyRecoveryFiles.cs",
+          "note": "Explicit portable file API; not a claim of a dashboard export button."
+        }
+      ],
+      "related": [
+        "ops-backup-inventory-postgresql",
+        "ops-service-network-upgrade",
+        "ops-diagnostics-handover"
+      ]
+    },
+    {
+      "id": "ops-service-network-upgrade",
+      "roles": [
+        "operator"
+      ],
+      "edition": "native",
+      "title": {
+        "es": "Operar el servicio y preparar cambios de red o versión",
+        "en": "Operate the service and prepare network or version changes",
+        "de": "Dienst bedienen und Netz- oder Versionsänderungen vorbereiten"
+      },
+      "summary": {
+        "es": "Toda acción se limita a la instancia identificada. Cambiar fuentes, copiar una DLL o editar la IP en un archivo no equivale a actualizar o recuperar un servidor.",
+        "en": "Limit every action to the identified instance. Updating source, copying a DLL or editing an IP in a file is not a server upgrade or recovery.",
+        "de": "Jede Aktion bleibt auf die bestimmte Instanz begrenzt. Quellen aktualisieren, eine DLL kopieren oder eine IP in einer Datei ändern ist keine Serveraktualisierung oder Wiederherstellung."
+      },
+      "where": {
+        "es": "Windows → Servicios y panel de la instalación identificada; después, su URL HTTPS.",
+        "en": "Windows → Services and the identified installation panel; then its HTTPS URL.",
+        "de": "Windows → Dienste und Panel der bestimmten Installation; danach ihre HTTPS-URL."
+      },
+      "prerequisites": {
+        "es": [
+          "Operador de Windows con privilegios para ese servicio; nombre e identidad de instancia registrados.",
+          "Antes de parar o cambiar versión: copia verificada, material de recuperación aplicable y ventana acordada con los usuarios."
+        ],
+        "en": [
+          "Windows operator authorised for that service; recorded service name and instance identity.",
+          "Before stopping or changing version: verified backup, applicable recovery material and a maintenance window agreed with users."
+        ],
+        "de": [
+          "Windows-Bediener mit Rechten für diesen Dienst; Dienstname und Instanzidentität sind dokumentiert.",
+          "Vor Stopp oder Versionswechsel: verifizierte Sicherung, benötigtes Wiederherstellungsmaterial und mit Benutzern vereinbartes Wartungsfenster."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "Abrir Servicios desde Inicio, localizar el nombre exacto configurado y contrastar su instalación. Avisar a los usuarios y esperar las operaciones pendientes antes de detener ese único servicio.",
+            "expect": "Sólo la instancia elegida pasa a Detenido. No se matan todos los procesos dotnet o PostgreSQL ni se detienen otros servicios RackClick."
+          },
+          {
+            "action": "Iniciar el mismo servicio, esperar En ejecución y usar Verificar instalacion del acceso correspondiente. Abrir HTTPS y comprobar login y datos guardados.",
+            "expect": "Se contrasta el estado real. Si vuelve a detenerse, se conservan diagnósticos; no se amplían permisos o cuentas para forzar el arranque."
+          },
+          {
+            "action": "Para mudarse de red, contrastar IP/DNS actuales y consultar el procedimiento válido para esa edición antes de editar. En Online20/esquema48 no ejecutar el cambio automático de red bloqueado.",
+            "expect": "No se dejan desalineados escucha, origen público, certificado y cortafuegos. RackClick no configura automáticamente la dirección de Windows al cambiar de casa a trabajo."
+          },
+          {
+            "action": "Antes de actualizar, exigir un paquete completo revisado y un ensayo separado de actualización y recuperación. Conservar paquete anterior y backups; no usar git pull o una DLL anterior como rollback de una base migrada.",
+            "expect": "Sin procedimiento compatible publicado, detener el cambio y registrar el límite. No se promete una actualización nativa 48→51 por usar la demo de fuentes."
+          }
+        ],
+        "en": [
+          {
+            "action": "Open Services from Start, locate the exact configured service name and check its installation. Inform users and wait for pending operations before stopping that one service.",
+            "expect": "Only the selected instance becomes Stopped. Do not kill every dotnet/PostgreSQL process or stop other RackClick services."
+          },
+          {
+            "action": "Start the same service, wait for Running and use Verificar instalacion from its matching shortcut. Open HTTPS and check login and saved data.",
+            "expect": "Actual state is checked. If it stops again, preserve diagnostics; do not broaden permissions or accounts to force startup."
+          },
+          {
+            "action": "Before moving networks, check current IP/DNS and consult a valid procedure for that edition. Do not run blocked automatic network changes on Online20/schema48.",
+            "expect": "Listener, public origin, certificate and firewall remain aligned. RackClick does not automatically configure Windows addressing when moving between home and work."
+          },
+          {
+            "action": "Before upgrading, require a complete reviewed package and a separate upgrade/recovery trial. Keep the earlier package and backups; neither git pull nor an older DLL is rollback for a migrated database.",
+            "expect": "Without a published compatible procedure, stop the change and record the limit. The source demo does not promise a native 48→51 upgrade."
+          }
+        ],
+        "de": [
+          {
+            "action": "Dienste über Start öffnen, den genauen konfigurierten Dienstnamen suchen und seine Installation prüfen. Benutzer informieren und offene Vorgänge abwarten, bevor nur dieser Dienst gestoppt wird.",
+            "expect": "Nur die gewählte Instanz wird beendet. Nicht alle dotnet-/PostgreSQL-Prozesse oder andere RackClick-Dienste stoppen."
+          },
+          {
+            "action": "Denselben Dienst starten, auf Wird ausgeführt warten und Verificar instalacion über den zugehörigen Zugang ausführen. HTTPS öffnen sowie Anmeldung und gespeicherte Daten prüfen.",
+            "expect": "Der tatsächliche Zustand wird geprüft. Stoppt der Dienst erneut, Diagnosen erhalten und nicht zum Erzwingen des Starts Rechte oder Konten erweitern."
+          },
+          {
+            "action": "Vor einem Netzwechsel aktuelle IP/DNS prüfen und ein für diese Edition gültiges Verfahren heranziehen. Die gesperrte automatische Netzänderung in Online20/Schema48 nicht ausführen.",
+            "expect": "Listener, öffentlicher Ursprung, Zertifikat und Firewall bleiben abgestimmt. RackClick konfiguriert die Windows-Adresse beim Wechsel zwischen Zuhause und Arbeit nicht automatisch."
+          },
+          {
+            "action": "Vor einem Upgrade ein vollständiges geprüftes Paket und einen getrennten Upgrade-/Wiederherstellungsversuch verlangen. Voriges Paket und Sicherungen behalten; weder git pull noch eine ältere DLL setzen eine migrierte Datenbank zurück.",
+            "expect": "Ohne veröffentlichtes kompatibles Verfahren den Wechsel anhalten und die Grenze dokumentieren. Die Quelldemo verspricht kein natives Upgrade von 48 auf 51."
+          }
+        ]
+      },
+      "results": {
+        "es": [
+          "Servicio exacto y resultado de sus comprobaciones identificados; cambios mayores sujetos a procedimiento compatible."
+        ],
+        "en": [
+          "Exact service and its check results identified; larger changes require a compatible procedure."
+        ],
+        "de": [
+          "Genauer Dienst und Prüfergebnisse sind bestimmt; größere Änderungen erfordern ein kompatibles Verfahren."
+        ]
+      },
+      "limits": {
+        "es": [
+          "El nombre mostrado en un ejemplo puede no coincidir con el servicio de tu instalación.",
+          "Reiniciar el servicio no prueba el arranque automático después de reiniciar Windows.",
+          "FullRestore48 y red48 siguen bloqueados; no usar instrucciones de una edición posterior para saltar ese rechazo."
+        ],
+        "en": [
+          "An example service name may differ from your installation's service.",
+          "Restarting a service does not test automatic startup after restarting Windows.",
+          "FullRestore48 and network48 remain blocked; do not use a later edition's instructions to bypass that rejection."
+        ],
+        "de": [
+          "Ein Beispieldienstname kann vom Namen der eigenen Installation abweichen.",
+          "Ein Dienstneustart prüft nicht den automatischen Start nach einem Windows-Neustart.",
+          "FullRestore48 und Netzänderung48 bleiben gesperrt; keine Anleitung einer späteren Edition verwenden, um dies zu umgehen."
+        ]
+      },
+      "images": [],
+      "sources": [
+        {
+          "path": "docs/INSTALACION20-PASO-A-PASO.md",
+          "note": "Native scope, public origin, postboot verification and blocked historical operators."
+        },
+        {
+          "path": "tools/windows/server-install/Show-RackClickInstalledServer.ps1",
+          "note": "Identified installed-instance panel and verification entry point."
+        },
+        {
+          "path": "tools/start_demo50.py",
+          "note": "Source preview does not install or upgrade services."
+        }
+      ],
+      "related": [
+        "ops-native20-postboot",
+        "ops-backup-inventory-postgresql",
+        "ops-mfa-recovery-material",
+        "ops-diagnostics-handover"
+      ]
+    },
+    {
+      "id": "ops-diagnostics-handover",
+      "roles": [
+        "operator",
+        "admin",
+        "tech",
+        "client"
+      ],
+      "edition": "both",
+      "title": {
+        "es": "Resolver una parada y entregar un diagnóstico seguro",
+        "en": "Handle a stop and hand over safe diagnostics",
+        "de": "Bei einem Abbruch sicher diagnostizieren und übergeben"
+      },
+      "summary": {
+        "es": "Registrar el error exacto y la edición permite resolverlo sin repetir cargas, publicar credenciales o cambiar permisos por conjetura.",
+        "en": "Recording the exact error and edition helps resolve it without repeating imports, publishing credentials or guessing permission changes.",
+        "de": "Genauen Fehler und Edition festhalten hilft, ohne erneute Importe, veröffentlichte Zugangsdaten oder vermutete Rechteänderungen weiterzukommen."
+      },
+      "where": {
+        "es": "Consola y recibo de la ejecución afectada; informes del instalador o logs privados del clon correspondiente.",
+        "en": "The affected run's console and receipt; installer reports or private logs of the matching checkout.",
+        "de": "Konsole und Beleg der betroffenen Ausführung; Installationsberichte oder private Logs der zugehörigen Arbeitskopie."
+      },
+      "prerequisites": {
+        "es": [
+          "Distinguir fuente51 de Online20/48 y conservar la salida original.",
+          "No borrar carpetas, reiniciar una instalación o repetir una escritura para esconder el resultado incierto."
+        ],
+        "en": [
+          "Distinguish source51 from Online20/48 and retain original output.",
+          "Do not delete folders, reinstall or repeat a write to hide an uncertain result."
+        ],
+        "de": [
+          "Quellen51 von Online20/48 unterscheiden und die Originalausgabe behalten.",
+          "Keine Ordner löschen, neu installieren oder Schreibvorgänge wiederholen, um ein unklares Ergebnis zu verdecken."
+        ]
+      },
+      "steps": {
+        "es": [
+          {
+            "action": "Anotar edición/esquema, hora, acción, código y resultado esperado/observado. Si PowerShell dice que falta un archivo, comprobar la ruta real; si falla un hash, no extraer ni ejecutar esa copia.",
+            "expect": "Se distingue archivo ausente, integridad fallida y fallo de producto sin sustituir el script por otro de nombre parecido."
+          },
+          {
+            "action": "Revisar localmente el informe del instalador y su recogedor cuando la entrega lo proporcione. En fuentes51, localizar los logs bajo .local/source-demo50/builds y los archivos del laboratorio indicado en consola.",
+            "expect": "Los diagnósticos se ligan a la ejecución correcta. Un servicio activo con URL equivocada exige contrastar IP/DNS/CA; no desactivar la validación TLS."
+          },
+          {
+            "action": "Preparar un extracto sanitizado con códigos y pasos. Excluir ACCESO-PRIVADO.json, contraseñas, cadenas de conexión, tokens, QR, factores, claves, sobres, binlogs y backups; no subir toda .local.",
+            "expect": "El revisor recibe síntomas útiles sin datos secretos. Un usuario con sólo acceso a cliente deriva lo que requiera privilegios al administrador u operador."
+          },
+          {
+            "action": "Si una carga o restauración no confirmó el resultado, conservar su solicitud y consultar el estado original. Separar arreglos de laboratorio, evidencia y aceptación productiva.",
+            "expect": "No se duplican operaciones ni se declara cancelación por ausencia de recibo. La prueba de una demo no se convierte en adopción de un servidor."
+          }
+        ],
+        "en": [
+          {
+            "action": "Record edition/schema, time, action, code and expected/observed result. If PowerShell says a file is missing, check its real path; if a hash fails, do not extract or execute that copy.",
+            "expect": "Missing files, integrity failures and product faults remain distinct; do not replace a script with a similarly named one."
+          },
+          {
+            "action": "Locally review the installer report and its collector when supplied by that delivery. For source51, locate logs under .local/source-demo50/builds and the lab files identified by the console.",
+            "expect": "Diagnostics are tied to the correct run. A running service with the wrong URL requires IP/DNS/CA checks, not disabling TLS verification."
+          },
+          {
+            "action": "Prepare a sanitised excerpt of codes and steps. Exclude ACCESO-PRIVADO.json, passwords, connection strings, tokens, QR codes, factors, keys, envelopes, binlogs and backups; do not upload all of .local.",
+            "expect": "The reviewer gets useful symptoms without secrets. Client-only users refer privileged actions to an administrator or operator."
+          },
+          {
+            "action": "If loading or restoration did not confirm its outcome, retain its request and query the original status. Keep lab fixes, evidence and production acceptance distinct.",
+            "expect": "No duplicate operations or cancellation claims arise from a missing receipt. A demo test is not server adoption."
+          }
+        ],
+        "de": [
+          {
+            "action": "Edition/Schema, Uhrzeit, Aktion, Code sowie erwartetes und beobachtetes Ergebnis notieren. Bei einer fehlenden PowerShell-Datei den tatsächlichen Pfad prüfen; bei falschem Hash diese Kopie weder entpacken noch ausführen.",
+            "expect": "Fehlende Datei, Integritätsfehler und Produktfehler bleiben unterscheidbar; kein ähnlich benanntes Skript als Ersatz nehmen."
+          },
+          {
+            "action": "Installationsbericht und mitgelieferten Sammler lokal prüfen, sofern diese Lieferung sie enthält. Bei Quellen51 Logs unter .local/source-demo50/builds und die von der Konsole genannten Labordateien suchen.",
+            "expect": "Diagnosen sind der richtigen Ausführung zugeordnet. Ein laufender Dienst mit falscher URL erfordert IP-/DNS-/CA-Prüfung, keine Abschaltung der TLS-Prüfung."
+          },
+          {
+            "action": "Einen bereinigten Auszug aus Codes und Schritten vorbereiten. ACCESO-PRIVADO.json, Passwörter, Verbindungszeichenfolgen, Tokens, QR-Codes, Faktoren, Schlüssel, Hüllen, Binlogs und Backups ausschließen; nicht ganz .local hochladen.",
+            "expect": "Der Prüfer erhält nützliche Symptome ohne Geheimnisse. Kundenbenutzer leiten privilegierte Schritte an Administrator oder Bediener weiter."
+          },
+          {
+            "action": "Wurde Laden oder Wiederherstellen nicht bestätigt, den Auftrag erhalten und seinen ursprünglichen Status abfragen. Laborbehebungen, Belege und Produktionsabnahme getrennt halten.",
+            "expect": "Ein fehlender Beleg führt weder zu doppelten Vorgängen noch zu einer behaupteten Stornierung. Ein Demotest ist keine Serverabnahme."
+          }
+        ]
+      },
+      "results": {
+        "es": [
+          "Diagnóstico mínimo ligado a edición y ejecución, con incertidumbres preservadas y sin secretos publicados."
+        ],
+        "en": [
+          "Minimal diagnostics tied to edition and run, preserving uncertainty without publishing secrets."
+        ],
+        "de": [
+          "Minimale Diagnose mit Bezug zu Edition und Ausführung, erhaltener Unsicherheit und ohne veröffentlichte Geheimnisse."
+        ]
+      },
+      "limits": {
+        "es": [
+          "Un informe sanitizado no sustituye una reproducción ni demuestra que un sistema esté sano ahora.",
+          "Este manual describe resultados esperados; no ejecuta instalación, restauración, cambio de permisos ni aceptación final.",
+          "Los binlogs pueden contener datos sensibles y permanecen privados, incluso si se solicitan más detalles del build."
+        ],
+        "en": [
+          "A sanitised report does not replace reproduction or establish current system health.",
+          "This manual describes expected outcomes; it does not perform installation, restoration, permission changes or final acceptance.",
+          "Binlogs may contain sensitive data and remain private even when more build detail is requested."
+        ],
+        "de": [
+          "Ein bereinigter Bericht ersetzt weder eine Reproduktion noch belegt er den aktuellen Systemzustand.",
+          "Dieses Handbuch beschreibt erwartete Ergebnisse; es führt keine Installation, Wiederherstellung, Rechteänderung oder endgültige Abnahme aus.",
+          "Binlogs können sensible Daten enthalten und bleiben auch bei Rückfragen zum Build privat."
+        ]
+      },
+      "images": [],
+      "sources": [
+        {
+          "path": "docs/PRIMEROS-PASOS.es.md",
+          "note": "Private diagnostics, stopped-run behaviour and escalation limits."
+        },
+        {
+          "path": "docs/INSTALACION20-PASO-A-PASO.md",
+          "note": "Original-request recovery and native installation distinction."
+        },
+        {
+          "path": "tools/start_demo50.py",
+          "note": "Private build/run output paths and no automatic retry contract."
+        },
+        {
+          "path": "tools/windows/server-install/Show-RackClickInstaller.ps1",
+          "note": "Installer failure and report guidance; no general repair promise."
+        }
+      ],
+      "related": [
+        "setup-editions",
+        "setup-source51-build",
+        "ops-native20-postboot",
+        "ops-backup-inventory-postgresql"
+      ]
+    }
+  ]
+}
