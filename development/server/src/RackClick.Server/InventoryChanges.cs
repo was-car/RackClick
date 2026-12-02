@@ -25,7 +25,7 @@ public sealed partial class InventoryStore
         "inventory.rack.create", "inventory.rack.createHardware", "inventory.rack.update", "inventory.rack.assignRoom", "inventory.rack.delete", "inventory.rack.duplicate",
         "inventory.device.create", "inventory.device.createHardware", "inventory.device.createFromCatalog", "inventory.device.createFromPrivateTemplate", "inventory.device.createFromSharedTemplate", "inventory.device.update", "inventory.device.move", "inventory.device.reorder",
         "inventory.device.delete", "inventory.devices.delete", "inventory.device.editPortGroups", "inventory.ports.update",
-        "inventory.operations.compensate", "inventory.connections.create", "inventory.connections.createBatch", "inventory.connections.update",
+        "inventory.operations.compensate", "inventory.connections.create", "inventory.connections.createBatch", "inventory.connections.importCsv", "inventory.client.import.commit", "inventory.connections.update",
         "inventory.connections.disconnect", "inventory.connections.reconnect"
     };
     internal static string[] AllowedChangeActions() => ChangeActions.Order(StringComparer.Ordinal).ToArray();
@@ -107,9 +107,9 @@ public sealed partial class InventoryStore
                 jsonb_typeof(a.before_json->'revision'),a.before_json->>'revision',
                 jsonb_typeof(a.after_json->'revision'),a.after_json->>'revision',
                 CASE WHEN a.action IN ('inventory.ports.update','inventory.operations.compensate') THEN {beforePort}
-                    WHEN a.action IN ('inventory.connections.create','inventory.connections.createBatch','inventory.connections.update','inventory.connections.disconnect','inventory.connections.reconnect') THEN {beforeConnection} ELSE NULL END,
+                    WHEN a.action IN ('inventory.connections.create','inventory.connections.createBatch','inventory.connections.importCsv','inventory.connections.update','inventory.connections.disconnect','inventory.connections.reconnect') THEN {beforeConnection} ELSE NULL END,
                 CASE WHEN a.action IN ('inventory.ports.update','inventory.operations.compensate') THEN {afterPort}
-                    WHEN a.action IN ('inventory.connections.create','inventory.connections.createBatch','inventory.connections.update','inventory.connections.disconnect','inventory.connections.reconnect') THEN {afterConnection} ELSE NULL END,
+                    WHEN a.action IN ('inventory.connections.create','inventory.connections.createBatch','inventory.connections.importCsv','inventory.connections.update','inventory.connections.disconnect','inventory.connections.reconnect') THEN {afterConnection} ELSE NULL END,
                 {beforeDetails},{afterDetails}
             FROM audit_event a LEFT JOIN app_user u ON u.systemhaus_id=a.systemhaus_id AND u.id=a.actor_id
             WHERE a.systemhaus_id=@house AND a.action<>'operation.cancel'
@@ -196,7 +196,7 @@ public sealed partial class InventoryStore
                 return items;
             }
             InventoryChangedConnection[] prior, current;
-            if (action is "inventory.connections.create" or "inventory.connections.createBatch")
+            if (action is "inventory.connections.create" or "inventory.connections.createBatch" or "inventory.connections.importCsv")
             {
                 Items(a.RootElement, "null", 0, 0);
                 prior = []; current = Connections(b.RootElement, "array", 1, action == "inventory.connections.create" ? 1 : 128);

@@ -99,6 +99,13 @@ internal static class InventoryJson
     {
         if (input["properties"] is not null && input["properties"] is not JsonObject) throw new DomainError(422, "properties_invalid");
         var result = (JsonObject?)existing?.DeepClone() ?? new JsonObject();
+        // Instance topology is a typed command, never an arbitrary extension patch.
+        // Account its independent budget without reducing the legacy 8KiB budget.
+        const string topologyKey = "rackclickInternalTopologyV1";
+        if (input["properties"] is JsonObject incoming && incoming.ContainsKey(topologyKey))
+            throw new DomainError(422, "internal_topology_command_required");
+        JsonNode? topology = result[topologyKey]?.DeepClone();
+        result.Remove(topologyKey);
         void Merge(JsonObject target, JsonObject patch)
         {
             foreach (var item in patch)
@@ -108,7 +115,8 @@ internal static class InventoryJson
         if (input["properties"] is JsonObject patch) Merge(result, patch);
         var json = result.ToJsonString();
         if (System.Text.Encoding.UTF8.GetByteCount(json) > 8192) throw new DomainError(422, "properties_too_large");
-        return json;
+        if (topology is not null) result[topologyKey] = topology;
+        return result.ToJsonString();
     }
     public static string? Color(JsonObject obj, string key = "color")
     {

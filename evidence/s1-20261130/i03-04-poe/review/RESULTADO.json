@@ -1,0 +1,107 @@
+{
+  "deliveryDate": "2026-11-30",
+  "actualMeasuredUtc": "2026-11-30T22:25:43.545711+00:00",
+  "reviewer": "/root/i03_poe61_20261130/poe_matrix_review",
+  "result": "PASS",
+  "executions": [
+    {
+      "executor": "/root/i03_poe61_20261130/poe_matrix_review",
+      "command": [
+        "C:\\RackClick_SVR\\.local\\node-v24.21.0-win-x64\\node.exe",
+        "--test",
+        "development/frontend/tests/poe-budget.test.mjs"
+      ],
+      "cwd": "R",
+      "exitCode": 0,
+      "seconds": null,
+      "stdout": "units.stdout.log",
+      "stderr": "units.stderr.log",
+      "executedOnceInOriginalAttempt": true,
+      "executedAgainDuringAnalysis": false,
+      "exitCodeProvenance": "Both subprocess return codes were checked before the original attempt failed in the later summary parser; logs retained. Wall seconds were lost with that parser exception."
+    },
+    {
+      "executor": "/root/i03_poe61_20261130/poe_matrix_review",
+      "command": [
+        "C:\\RackClick_SVR\\.local\\node-v24.21.0-win-x64\\node.exe",
+        "C:\\RackClick_SVR\\.local\\github-installable-20261112\\worktree\\.local\\i03-poe61-20261130\\poe-matrix.mjs",
+        "C:\\RackClick_SVR\\.local\\github-installable-20261112\\worktree",
+        "C:\\RackClick_SVR\\.local\\i0301-20261119",
+        "C:\\RackClick_SVR\\.local\\github-installable-20261112\\worktree\\evidence\\s1-20261130\\i03-04-poe\\review\\MATRIZ-CASOS.json"
+      ],
+      "cwd": "R",
+      "exitCode": 0,
+      "seconds": null,
+      "stdout": "matrix.stdout.log",
+      "stderr": "matrix.stderr.log",
+      "executedOnceInOriginalAttempt": true,
+      "executedAgainDuringAnalysis": false,
+      "exitCodeProvenance": "Both subprocess return codes were checked before the original attempt failed in the later summary parser; logs retained. Wall seconds were lost with that parser exception."
+    }
+  ],
+  "nodeVersion": "v24.21.0",
+  "probeSha256": "69e0ecd8e110ef65541660666b18f0f50558aa9f445ed93f78a914dc28807880",
+  "pinsVerifiedUnchanged": true,
+  "pinnedFiles": 38,
+  "tests": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0
+  },
+  "matrixCounts": {
+    "boundaryScenarios": 19,
+    "eligibility": 368,
+    "rc9Eligibility": 160,
+    "modernAdditionalEligibility": 208,
+    "invalidScalars": 6,
+    "presetRows": 99
+  },
+  "normalizedAuthorMatch": true,
+  "ignoredForComparison": [
+    "actualMeasuredUtc"
+  ],
+  "normalizedResultSha256": "22f25c5591adc8ac401fbf12aaa77cabaf75a5ac48c629a1751b941a9c9a765e",
+  "independentSemantics": {
+    "rationalDecimalOracleScenarios": 19,
+    "binaryRc9SumsChecked": 19,
+    "eligibilityRowsChecked": 368,
+    "invalidScalarRowsChecked": 6,
+    "catalogRowsChecked": 99
+  },
+  "preparatoryFinding": {
+    "severity": "P3",
+    "staticOnly": true,
+    "reproducedRuntimeFailure": false,
+    "resolvedByAuthor": true,
+    "resolutionVerifiedByReadAndExecution": "catalog pin plus mandatory 33/452 per language,99/1356 total"
+  },
+  "reviewHarnessAttempt01": {
+    "result": "FAIL_REPORT_PARSER",
+    "productTestCommandsFailed": false,
+    "testsExecutedOnce": true,
+    "failure": "AssertionError while matching Node summary: Unicode information symbol ℹ is a Unicode letter, so \\W did not match it.",
+    "correction": "Match explicit Node reporter prefix ℹ or #; analyze retained logs without repeating Node commands.",
+    "reanalysisOnly": true,
+    "unitReportedDurationMs": 89.5924
+  },
+  "reviewHarnessAttempt02": {
+    "result": "FAIL_CONSOLE_ENCODING_AFTER_JSON",
+    "semanticAssertionsPassed": true,
+    "resultJsonWritten": true,
+    "failure": "Printing the complete Unicode report through Windows cp1252 raised UnicodeEncodeError for information symbol U+2139.",
+    "correction": "Print only ASCII summary; JSON evidence remains UTF-8. Reanalysis does not repeat Node commands."
+  },
+  "productFindings": [],
+  "limits": {
+    "browserExecuted": false,
+    "postgresqlExecuted": false,
+    "httpExecuted": false,
+    "dotnetOrBuildExecuted": false,
+    "installationExecuted": false,
+    "productModified": false,
+    "historicalLogsRecastAsNewExecution": false,
+    "metricsModified": false,
+    "newDevelopmentTestFile": false
+  }
+}

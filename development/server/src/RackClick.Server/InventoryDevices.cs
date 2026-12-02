@@ -32,6 +32,8 @@ public sealed partial class InventoryStore
     private static async Task<Change> Device(NpgsqlConnection db, NpgsqlTransaction tx, Actor actor, Guid customer,
         string type, JsonObject payload, CancellationToken ct)
     {
+        if (type != "device.update" && payload.ContainsKey("internalTopology"))
+            throw new DomainError(422, "internal_topology_command_required");
         if (type == "device.reorder")
         {
             Guid rackId = Id(payload, "rackId");
@@ -51,6 +53,7 @@ public sealed partial class InventoryStore
         if (before?["hardware_profile_key"] is not null)
         {
             if (type == "device.update") return await UpdateHardware(db, tx, actor, customer, payload, before, ct);
+            if (move) return await MoveRoomHardware(db, tx, actor, customer, payload, before, ct);
             RequireLegacyMutableDevice(before);
         }
         if (payload.Any(field => field.Key is "hardwareProfileKey" or "profileKey" or "mountParentId" or "mountSlotKey"))
@@ -68,6 +71,8 @@ public sealed partial class InventoryStore
         string name = create || payload.ContainsKey("name") ? Names.Validate(String(payload, "name")) : String(before!, "name");
         decimal? budget = create || payload.ContainsKey("poeBudget") ? Number(payload, "poeBudget", 999999) : Number(before!, "poe_budget", 999999);
         string properties = Properties(payload, before?["properties"] as JsonObject);
+        if (payload.ContainsKey("internalTopology"))
+            properties = await InternalTopologyProperties(db, tx, actor, customer, before!, payload["internalTopology"], properties, ct);
         int order = create || move ? await NextOrder(db, tx, actor, customer, rack, room, ct) : Integer(before!, "sort_order", 0, int.MaxValue);
         string sql = create ? """
             INSERT INTO inventory_device(id,systemhaus_id,customer_id,kind,rack_id,room_id,name,size_u,sort_order,poe_budget,properties)

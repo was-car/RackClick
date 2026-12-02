@@ -1,0 +1,33 @@
+{
+  "checkpoint": "I-02.06",
+  "date": "2026-11-19",
+  "criterionUnchanged": true,
+  "criterion": "Tabla completa soportado/no soportado y motivo; toda inversa prometida tiene prueba de cambios ajenos y QA; un rechazo422 nunca se cuenta como undo cumplido.",
+  "checks": [
+    {"requirement": "Tabla completa y motivos", "evidence": "COBERTURA-FINAL-33-8.json", "commands": 33, "variants": 8, "scopeReduction": false},
+    {"requirement": "Inversas positivas, no un rechazo contado como implementación", "evidence": "../../s1-20261118/i02-04-cierre/COBERTURA-33-8.json", "exactPassedReferences": 81, "existingExecutionReused": true},
+    {"requirement": "Cambios ajenos para cada inversa/dirección", "evidence": "MATRIZ-CAMBIO-AJENO-82.json", "newPassed": 82, "realOriginalAndOtherActorCommit": true, "unchangedStateAfterRejection": true},
+    {"requirement": "QA de las filas/variantes", "evidence": "../../s1-20261118/i02-05-cierre/GUI.json", "exactProofReferences": 41, "realBrowserReused": true, "manualAcceptanceClaimed": false},
+    {"requirement": "S-14/S-30/contrato6", "evidence": "RESULTADOS.md", "globalSnapshotRestore": false, "typedCausalityAndCurrentAuthority": true},
+    {"requirement": "Revisión distinta", "evidence": "review/DICTAMEN-FINAL.md", "independentReviewer": "/root/i0206_cierre_review_20261119"}
+  ],
+  "milestoneReconciliation": {
+    "definicion": "done",
+    "implementacion_completa": "done",
+    "pruebas_mismo_alcance": "done",
+    "revision_distinta": "done",
+    "integracion_candidata_actual": "pending",
+    "aceptacion_objetivo": "pending"
+  },
+  "manualAcceptance": {
+    "status": "pending",
+    "actor": "Wascar",
+    "reason": "No installed coherent Windows49 candidate; QA187-189 remain planned.",
+    "trackedBy": ["I-02 milestones integracion_candidata_actual/aceptacion_objetivo", "Windows delivery criteria", "E-07"],
+    "technicalCheckpointCanCloseIndependentlyIfReviewed": true,
+    "userAdoptionInferred": false
+  },
+  "dAccessed": false,
+  "vmAccessed": false,
+  "newInstallerCreated": false
+}

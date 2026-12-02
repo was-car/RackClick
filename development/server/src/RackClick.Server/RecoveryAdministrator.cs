@@ -190,13 +190,15 @@ public static class RecoveryAdministrator
         int revokedChallenges;
         await using (var challenges = Command(db, tx, "UPDATE public.app_mfa_challenge SET consumed_at=now() WHERE consumed_at IS NULL"))
             revokedChallenges = await challenges.ExecuteNonQueryAsync(ct);
-        await using (var revision = Command(db, tx, "UPDATE public.systemhaus SET revision=@revision WHERE id=@house",
+        long observedHouse;
+        await using (var revision = Command(db, tx, "UPDATE public.systemhaus SET revision=@revision WHERE id=@house RETURNING revision",
             ("revision", afterRevision), ("house", houseId)))
-            if (await revision.ExecuteNonQueryAsync(ct) != 1) throw new InvalidOperationException("Recovery Systemhaus missing.");
+            observedHouse = (long)(await revision.ExecuteScalarAsync(ct) ?? throw new InvalidOperationException("Recovery Systemhaus missing."));
         string after = JsonSerializer.Serialize(new
         {
             origin = "localRecovery", instanceId, sourceBackupManifestSha256 = backupSha256,
-            revokedSessions, revokedChallenges, createdUserId = userId, createdGroupId = groupId
+            revokedSessions, revokedChallenges, createdUserId = userId, createdGroupId = groupId,
+            revisionScope = "systemhaus", revisionBefore = beforeRevision, revisionAfter = observedHouse
         }, Json);
         await using (var audit = Command(db, tx, """
             INSERT INTO public.audit_event(id,systemhaus_id,actor_id,request_id,action,resource_id,before_json,after_json)

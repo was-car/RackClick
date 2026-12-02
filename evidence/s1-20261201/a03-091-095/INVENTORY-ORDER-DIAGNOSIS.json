@@ -1,0 +1,169 @@
+{
+  "case": "test_06_concurrency_atomic_rollback_and_audit",
+  "allPublicTablesAndRowsIncluded": true,
+  "tables": 73,
+  "pairs": [
+    {
+      "beforeCall": 0,
+      "afterCall": 1,
+      "sameTableNames": true,
+      "identicalFullRows": true,
+      "identicalHashByTable": true,
+      "legacyHashesBefore": [
+        "e8886d20ca57621258da0591dc2c241ff697b02943f2672c09ed29cf0dba2953",
+        "e8886d20ca57621258da0591dc2c241ff697b02943f2672c09ed29cf0dba2953"
+      ],
+      "legacyHashesAfter": [
+        "e8886d20ca57621258da0591dc2c241ff697b02943f2672c09ed29cf0dba2953",
+        "4f8954269d418bce7040c99c4f44de52c3fa748863357ad975dcdbff3d77cecd"
+      ]
+    },
+    {
+      "beforeCall": 0,
+      "afterCall": 2,
+      "sameTableNames": true,
+      "identicalFullRows": true,
+      "identicalHashByTable": true,
+      "legacyHashesBefore": [
+        "e8886d20ca57621258da0591dc2c241ff697b02943f2672c09ed29cf0dba2953",
+        "e8886d20ca57621258da0591dc2c241ff697b02943f2672c09ed29cf0dba2953"
+      ],
+      "legacyHashesAfter": [
+        "e8886d20ca57621258da0591dc2c241ff697b02943f2672c09ed29cf0dba2953",
+        "e8886d20ca57621258da0591dc2c241ff697b02943f2672c09ed29cf0dba2953"
+      ]
+    },
+    {
+      "beforeCall": 0,
+      "afterCall": 3,
+      "sameTableNames": true,
+      "identicalFullRows": true,
+      "identicalHashByTable": true,
+      "legacyHashesBefore": [
+        "e8886d20ca57621258da0591dc2c241ff697b02943f2672c09ed29cf0dba2953",
+        "e8886d20ca57621258da0591dc2c241ff697b02943f2672c09ed29cf0dba2953"
+      ],
+      "legacyHashesAfter": [
+        "e8886d20ca57621258da0591dc2c241ff697b02943f2672c09ed29cf0dba2953",
+        "4f8954269d418bce7040c99c4f44de52c3fa748863357ad975dcdbff3d77cecd"
+      ]
+    },
+    {
+      "beforeCall": 4,
+      "afterCall": 5,
+      "sameTableNames": true,
+      "identicalFullRows": true,
+      "identicalHashByTable": true,
+      "legacyHashesBefore": [
+        "4f8954269d418bce7040c99c4f44de52c3fa748863357ad975dcdbff3d77cecd",
+        "e8886d20ca57621258da0591dc2c241ff697b02943f2672c09ed29cf0dba2953"
+      ],
+      "legacyHashesAfter": [
+        "e8886d20ca57621258da0591dc2c241ff697b02943f2672c09ed29cf0dba2953",
+        "e8886d20ca57621258da0591dc2c241ff697b02943f2672c09ed29cf0dba2953"
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "call": 0,
+      "rowsSha256": "cbfedca7eac18b6e1554617dec1950cfb647986c3af7e7d5eba040a586c09b43",
+      "legacy": [
+        {
+          "hash": "e8886d20ca57621258da0591dc2c241ff697b02943f2672c09ed29cf0dba2953",
+          "samePerTableMultiset": true,
+          "matchesTableNameOrder": false
+        },
+        {
+          "hash": "e8886d20ca57621258da0591dc2c241ff697b02943f2672c09ed29cf0dba2953",
+          "samePerTableMultiset": true,
+          "matchesTableNameOrder": false
+        }
+      ]
+    },
+    {
+      "call": 1,
+      "rowsSha256": "cbfedca7eac18b6e1554617dec1950cfb647986c3af7e7d5eba040a586c09b43",
+      "legacy": [
+        {
+          "hash": "e8886d20ca57621258da0591dc2c241ff697b02943f2672c09ed29cf0dba2953",
+          "samePerTableMultiset": true,
+          "matchesTableNameOrder": false
+        },
+        {
+          "hash": "4f8954269d418bce7040c99c4f44de52c3fa748863357ad975dcdbff3d77cecd",
+          "samePerTableMultiset": true,
+          "matchesTableNameOrder": false
+        }
+      ]
+    },
+    {
+      "call": 2,
+      "rowsSha256": "cbfedca7eac18b6e1554617dec1950cfb647986c3af7e7d5eba040a586c09b43",
+      "legacy": [
+        {
+          "hash": "e8886d20ca57621258da0591dc2c241ff697b02943f2672c09ed29cf0dba2953",
+          "samePerTableMultiset": true,
+          "matchesTableNameOrder": false
+        },
+        {
+          "hash": "e8886d20ca57621258da0591dc2c241ff697b02943f2672c09ed29cf0dba2953",
+          "samePerTableMultiset": true,
+          "matchesTableNameOrder": false
+        }
+      ]
+    },
+    {
+      "call": 3,
+      "rowsSha256": "cbfedca7eac18b6e1554617dec1950cfb647986c3af7e7d5eba040a586c09b43",
+      "legacy": [
+        {
+          "hash": "e8886d20ca57621258da0591dc2c241ff697b02943f2672c09ed29cf0dba2953",
+          "samePerTableMultiset": true,
+          "matchesTableNameOrder": false
+        },
+        {
+          "hash": "4f8954269d418bce7040c99c4f44de52c3fa748863357ad975dcdbff3d77cecd",
+          "samePerTableMultiset": true,
+          "matchesTableNameOrder": false
+        }
+      ]
+    },
+    {
+      "call": 4,
+      "rowsSha256": "cbfedca7eac18b6e1554617dec1950cfb647986c3af7e7d5eba040a586c09b43",
+      "legacy": [
+        {
+          "hash": "4f8954269d418bce7040c99c4f44de52c3fa748863357ad975dcdbff3d77cecd",
+          "samePerTableMultiset": true,
+          "matchesTableNameOrder": false
+        },
+        {
+          "hash": "e8886d20ca57621258da0591dc2c241ff697b02943f2672c09ed29cf0dba2953",
+          "samePerTableMultiset": true,
+          "matchesTableNameOrder": false
+        }
+      ]
+    },
+    {
+      "call": 5,
+      "rowsSha256": "cbfedca7eac18b6e1554617dec1950cfb647986c3af7e7d5eba040a586c09b43",
+      "legacy": [
+        {
+          "hash": "e8886d20ca57621258da0591dc2c241ff697b02943f2672c09ed29cf0dba2953",
+          "samePerTableMultiset": true,
+          "matchesTableNameOrder": false
+        },
+        {
+          "hash": "e8886d20ca57621258da0591dc2c241ff697b02943f2672c09ed29cf0dba2953",
+          "samePerTableMultiset": true,
+          "matchesTableNameOrder": false
+        }
+      ]
+    }
+  ],
+  "distinctLegacyHashesOnIdenticalRows": {
+    "cbfedca7eac18b6e1554617dec1950cfb647986c3af7e7d5eba040a586c09b43": 2
+  },
+  "orderingCauseProven": true
+}

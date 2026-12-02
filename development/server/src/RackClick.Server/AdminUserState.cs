@@ -79,6 +79,8 @@ public sealed partial class PostgresStore
             {
                 await using (var command = Command(db, tx, "DELETE FROM app_session WHERE user_id=@user", ("user", userId)))
                     await command.ExecuteNonQueryAsync(ct);
+                // Reactivation must not revive password-validated challenges issued before deactivation.
+                await MfaStore.RevokePendingChallenges(db, tx, actor.HouseId, userId, ct);
                 await using var guard = Command(db, tx, """
                     SELECT EXISTS(SELECT 1 FROM app_user u
                       JOIN user_group_member m ON m.systemhaus_id=u.systemhaus_id AND m.user_id=u.id

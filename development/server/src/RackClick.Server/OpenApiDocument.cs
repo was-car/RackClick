@@ -127,6 +127,11 @@ public static partial class OpenApiDocument
         AddUserCategoryColors(paths, schemas);
         AddPrivateDeviceTemplates(paths, schemas);
         AddSharedDeviceTemplates(paths, schemas);
+        AddInventoryImports(paths, schemas);
+        AddInventoryClientImports(paths, schemas);
+        AddInventoryGlobalRestore(paths, schemas);
+        AddInventoryCsvImports(paths, schemas);
+        AddInventoryRc9CsvExports(paths, schemas);
         return Obj(("openapi", "3.0.3"),
             ("info", Obj(("title", "RackClick Server Foundation"), ("version", "0.1.0-s1"),
                 ("description", "Internal S1 contract; incomplete inventory and administration are not advertised. Legacy /login and /logout aliases are not provided."))),

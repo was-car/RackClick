@@ -1,0 +1,135 @@
+{
+  "moves": [
+    {
+      "id": "ce624784-67f8-40e3-ae92-cdeecc56f46d",
+      "operationId": "2d1bb900-b304-4aec-b41c-6c6b913f2428",
+      "revisionBefore": 1,
+      "revisionAfter": 2
+    },
+    {
+      "id": "24273f3c-255c-44d8-a770-c330b00da132",
+      "operationId": "c1f22b68-8a18-47ad-bff1-a069d4643414",
+      "revisionBefore": 2,
+      "revisionAfter": 3
+    }
+  ],
+  "reports": [
+    {
+      "kind": "ports",
+      "requestId": "9f44c5cd-59a4-4920-9cdd-ab60621a8e97",
+      "operationId": "9e18cd80-79bd-4f52-81c6-d9e5e1509079",
+      "revision": 3,
+      "filename": "rackclick-ports-9e0f80f3-9d3b-4c29-bf77-8aa8a9f12fa2-r3.csv",
+      "sha256": "2634586a8b92352fb49a250b6c3d5e66d7ebdd1d370fbe28a1596e7d36a1f775",
+      "byteLength": 5879,
+      "rowCount": 10
+    },
+    {
+      "kind": "connections",
+      "requestId": "0869f7eb-92ec-43f2-99e5-8a4a9268877d",
+      "operationId": "d3ba6b9c-1fdf-4328-a582-16f09bd397af",
+      "revision": 3,
+      "filename": "rackclick-connections-9e0f80f3-9d3b-4c29-bf77-8aa8a9f12fa2-r3.csv",
+      "sha256": "0c6d242ad367bc98e02ed5e51e4c62a1c2c1e8abdf44d80c0328223a79fbc172",
+      "byteLength": 3319,
+      "rowCount": 2
+    },
+    {
+      "kind": "client",
+      "requestId": "9b283b33-cdb5-49e8-8a7d-e085d9c4acbb",
+      "operationId": "b99a2f39-3cf6-4e54-a487-14b6e9ab7640",
+      "revision": 3,
+      "filename": "rackclick-client-9e0f80f3-9d3b-4c29-bf77-8aa8a9f12fa2-r3-es.html",
+      "sha256": "8e1a15f078aea207dcebb1c84f51551544aebb829cc0e9266050873335a449fa",
+      "byteLength": 18666,
+      "rowCount": 31
+    }
+  ],
+  "denials": [
+    {
+      "actor": "revoked-reader",
+      "name": "project",
+      "status": 404
+    },
+    {
+      "actor": "revoked-reader",
+      "name": "search",
+      "status": 404
+    },
+    {
+      "actor": "revoked-reader",
+      "name": "ports",
+      "status": 404
+    },
+    {
+      "actor": "revoked-reader",
+      "name": "connections",
+      "status": 404
+    },
+    {
+      "actor": "revoked-reader",
+      "name": "changes",
+      "status": 404
+    },
+    {
+      "actor": "revoked-reader",
+      "name": "changeDetails",
+      "status": 404
+    },
+    {
+      "actor": "revoked-reader",
+      "name": "csvReceipt",
+      "status": 404
+    },
+    {
+      "actor": "revoked-reader",
+      "name": "htmlReceipt",
+      "status": 404
+    },
+    {
+      "actor": "revoked-reader",
+      "name": "csvGenerate",
+      "status": 404
+    },
+    {
+      "actor": "revoked-reader",
+      "name": "printableGenerate",
+      "status": 404
+    },
+    {
+      "actor": "revoked-reader",
+      "name": "device.move",
+      "status": 404
+    },
+    {
+      "actor": "outside-customer",
+      "name": "/project",
+      "status": 404
+    },
+    {
+      "actor": "outside-customer",
+      "name": "/inventory/ports",
+      "status": 404
+    },
+    {
+      "actor": "outside-customer",
+      "name": "/inventory/connections",
+      "status": 404
+    },
+    {
+      "actor": "outside-customer",
+      "name": "/changes?afterRevision=1",
+      "status": 404
+    }
+  ],
+  "noticeChecks": [
+    {
+      "operationId": "5607542b-6130-477a-8faa-b5f1ab9f11b2",
+      "connectionId": "26bb2a98-3358-403c-b7eb-f0c611990050",
+      "fromPortId": "d775c5c2-cd00-45f2-802b-8e3f80da2087",
+      "toPortId": "cfcb16b7-23da-4104-a89d-d9f41c24187e",
+      "loadedEndpointPath": "Sede B literal <img> \u03a9 / Edificio B \u6771\u4eac / Sala hom\u00f3nima \u03a9",
+      "literal": true
+    }
+  ]
+}

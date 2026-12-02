@@ -1,0 +1,20 @@
+--- existing-scenario
++++ visible-navigation-adapter
+@@ -2,7 +2,7 @@
+ import assert from 'node:assert/strict';
+ import {writeFile} from 'node:fs/promises';
+ import path from 'node:path';
+-import {runScenario,infrastructure,snapshot,saved,submit,normalize,fixture as ids} from './browser-quince-support.mjs';
++import {runScenario,infrastructure,snapshot,saved,submit,normalize,fixture as ids} from "file:///C:/RackClick_SVR/.local/github-installable-20261112/worktree/development/frontend/tests/browser-quince-support.mjs";
+ 
+ const location='Ubicación Ω 東京 <img data-rack-variant="literal"> & final';
+ const initialName='Switch catálogo Ω <img data-rack-variant="initial">';
+@@ -13,7 +13,7 @@
+ const writeJson=(out,name,value)=>writeFile(path.join(out,name),JSON.stringify(value,null,2)+'\n');
+ 
+ await runScenario(async({first,session,checks,shot,out,origin,responses})=>{
+- await infrastructure(first);
++ await infrastructure(first);await first.button('Gestionar infraestructura');await first.wait(`document.querySelector('[data-hierarchy-details]')?.open===true&&document.querySelector('[data-hierarchy-details]').getBoundingClientRect().height>0`,'visible hierarchy disclosure');checks.push('Actual Manage infrastructure navigation opens a visible hierarchy disclosure before editing.');
+  const original=await snapshot(first),writes=[];
+  const commandPath='/api/v1/customers/'+ids.customer+'/commands';
+  first.ws.addEventListener('message',event=>{

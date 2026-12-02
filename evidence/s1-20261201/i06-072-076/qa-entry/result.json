@@ -1,0 +1,71 @@
+{
+  "schema": "rackclick-i06-qa-entry-v1",
+  "result": "PASS",
+  "candidateSchema": 50,
+  "completePinnedFiles": 78,
+  "pins": {
+    "manifest": "120919074a8b8591f16e3676d68838808bbc979183426edbcb9a3eff5fc1acb7",
+    "dll": "e66b56d22ee7bec817474ca20a4951b8f3daf099972e63439ed47555737de3f2",
+    "frontend": "5294fd87a263ec700a4901466535070f270b0db943f69997a62985cb128f4c0e",
+    "files": 78
+  },
+  "sourcePins": {
+    "tools/windows/Qa-I06.py": "838d1b45e4814949a0d0486a4145f9ecdedc59259e15322aae45370506335cfc",
+    "tools/tests/test_i06_manual_qa.py": "9cc061aed5345c56d21390437388d86e92af986164cf7e3fbb04f0297e735d4b",
+    "development/frontend/tests/browser-i06-manual-qa.mjs": "a00a929a2975a56fa54198fbad8e25e033605b72e88056ab45443784b036f0b3",
+    "ABRIR-QA-I06.cmd": "a19b774a498942b8bc51e8468ce6bdb5e977fd264b03cf940051e95d7b525ef7",
+    "DETENER-QA-I06.cmd": "ec8507695f3adfcd016399fd217f86c8baf031be9cb9be481da01a71727b658c"
+  },
+  "rootAndRByteIdentical": true,
+  "exactExecutedSourcesUnchanged": true,
+  "guards": "12/12 ROOT + 12/12 R",
+  "lifecycleSeconds": 65.5,
+  "realHeadlessEdgePhases": [
+    "write",
+    "resume"
+  ],
+  "actualRoleLoginsPerPhase": 4,
+  "forbiddenStatusesPerPhase": [
+    403,
+    403,
+    403
+  ],
+  "apHardwareCreatedOnlyByHttp": {
+    "method": "HTTP device.createHardware + connections.create",
+    "profileKey": "selected-nb-bd9d2291941ee640",
+    "profileVersion": "selected506l-20261101-v1",
+    "deviceId": "3beb1754-589b-4c5c-b285-3b4ccc91283b",
+    "portId": "061a89f2-defa-4352-8614-2d264933bc3f",
+    "cableId": "9d7d8432-c5a9-43bd-aa3b-87b09349a782",
+    "hardwareOperationId": "d52f94a7-924f-471b-bffe-84adee916039",
+    "connectionOperationId": "d16f29b7-b3ba-424b-b6e6-ff8c7579bb7d"
+  },
+  "apMoveGuiPreservesCompleteProjectExceptRoomAndOrder": true,
+  "sqlTablesCompared": 14,
+  "sqlSha256": "4c11a9af2f5dff6c68c95ba06304dcb135e9e7228c59f694527cd61d61591562",
+  "pointerAccountsConfigBytesUnchanged": true,
+  "fourDistinctPrivatePasswords": true,
+  "runtime": {
+    "actualRuntimeDdlDenied": true,
+    "roleFlags": "f|f|f|f",
+    "createOrOwnedTables": "f|f",
+    "schemaVersion": 50
+  },
+  "finalRunning": false,
+  "dataPreserved": true,
+  "openNativeWindowsActuallyExecuted": false,
+  "openRealGuideTestedWithMocks": true,
+  "guideSha256": "727beac12b5306ba75b99bfbd0b36b40a0342f24269bd72261c79fc0a6bcb688",
+  "privateACLObserved": {
+    "homeProtected": true,
+    "privateOutputProtected": true,
+    "explicitRulesEach": 2,
+    "inheritedRulesEach": 0
+  },
+  "limits": [
+    "Persistent laboratory AP is currently in roomB after this GUI smoke; Dose and generic final remain roomA.",
+    "Real Edge headless login, GUI and data persistence; native visible window launch only mocked.",
+    "Development loopback HTTP/MFAfalse for this laboratory only, not installer/VM/D/native MFA/HTTPS acceptance.",
+    "No manual Wascar pass claimed."
+  ]
+}

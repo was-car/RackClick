@@ -1,0 +1,52 @@
+{
+  "attempts": [
+    {
+      "attempt": "gui01",
+      "result": "FAIL",
+      "classification": "harness command_unknown before browser; singular connection.create corrected to native connections.create; snapshot label also supplied",
+      "reportSha256": "54f3aacfc8308615e00b0de9116b0e10766dae8a512ecc7d5ce42ad2af046f08",
+      "candidateManifestSha256": "247f1175678a85f37d5186e886aedc404de2e4d0ebc29741abe4c3ae3cb6e5cd",
+      "ownClusterStopped": true
+    },
+    {
+      "attempt": "gui02",
+      "result": "FAIL",
+      "classification": "product: FileList cleared before capture; selection negative reproduced and fixed",
+      "reportSha256": "ad816e9cfe97d0676cc17cce9e7622482dbcc68a1bc7666ba2bb984647c60957",
+      "candidateManifestSha256": "247f1175678a85f37d5186e886aedc404de2e4d0ebc29741abe4c3ae3cb6e5cd",
+      "ownClusterStopped": true,
+      "browserFailureSha256": "06ac1f8569b15766cdd0510ce4256e600e819fd68cd02e1d46767dcb768ca824",
+      "acceptedBrowserPhases": 0
+    },
+    {
+      "attempt": "gui03",
+      "result": "FAIL",
+      "classification": "harness: separate open-check/click raced with automatic recovery expansion; atomic browser check/click fixed without product changes",
+      "reportSha256": "364ef5dd8cd51d14614e0cb991e0177a03585e5238f0c6965e92773748288ef4",
+      "candidateManifestSha256": "1509a3a458187dd770c98672f4327faa0638983ccb9820c89f43fa5ffb909dd9",
+      "ownClusterStopped": true,
+      "browserFailureSha256": "2a64d05bfdba27516a6f3f8825bb07996c52ea4e8180f458f73f5dd4478f5862",
+      "acceptedBrowserPhases": 2
+    },
+    {
+      "attempt": "gui04",
+      "result": "FAIL",
+      "classification": "browser G01-G06 PASS; SQL oracle incorrectly required session set equality despite expected new authenticated browser sessions",
+      "reportSha256": "172b25c6a0b5a66ca3f19d3577962ffb60868c04e78e93bb9792cb16fb2492d2",
+      "candidateManifestSha256": "4685a42cbd0d298d586cb3e50b015fba94cf194c8ef34030306b2e9f3f1afaf3",
+      "ownClusterStopped": true
+    },
+    {
+      "attempt": "gui05",
+      "result": "PASS",
+      "classification": "final full browser/SQL/restart PASS; restricted compensation DML and no DDL/TEMP",
+      "reportSha256": "c25659bd2d0ed2d77a3b429283bfb6a16b93e534572b4f5e04f05666e14efac2",
+      "candidateManifestSha256": "4685a42cbd0d298d586cb3e50b015fba94cf194c8ef34030306b2e9f3f1afaf3",
+      "ownClusterStopped": true
+    }
+  ],
+  "originalsPreservedPrivately": true,
+  "finalFullRun": "gui05",
+  "vmAccessed": false,
+  "dAccessed": false
+}

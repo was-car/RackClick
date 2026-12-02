@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-01",
+  "task": "I-07 / pasos 77–80",
+  "reviewer": "independent network subagent",
+  "status": "ready_for_scope_decision",
+  "reviewKind": "design_only_before_implementation",
+  "implementationReady": false,
+  "productAdoption": false,
+  "scopeDecisionReceived": false,
+  "ownership": "evidence/s1-20261201/i07-077-080/review/",
+  "conclusion": "Modelo UUID de terminal y paso interno separado 1:1 coherente con I06; suficiente para decidir alcance, condicionado a acuerdo de Wascar y precisión técnica antes de código.",
+  "findings": [
+    {
+      "id": "I07-D01",
+      "severity": "P2",
+      "kind": "design_condition_not_reproduced_product_defect",
+      "title": "Concretar E2 como Dose genérica y E4 sin mapa como control negativo",
+      "requiredBeforeImplementation": true,
+      "scopeDecisionBlocker": false,
+      "detail": "Dose comercial no demostrada: declarar dos terminales genéricos RJ45/IDC con UUID/grupos distintos. E4 no tiene SKU/mapa acordado; no afirmar continuidad óptica por tipo/cara ni retirar su alcance por silencio.",
+      "references": ["docs/PROPUESTA-I07-TERMINALES-Y-PASOS-INTERNOS.md:25", "docs/INTEGRACION-506-GRUPO-K.md:20"]
+    },
+    {
+      "id": "I07-D02",
+      "severity": "P2",
+      "kind": "design_condition_not_reproduced_product_defect",
+      "title": "Cerrar compatibilidad interna y autoridad de mapa sin ampliar cables externos",
+      "requiredBeforeImplementation": true,
+      "scopeDecisionBlocker": false,
+      "detail": "Lista interna cerrada y catálogo/revisión o declaración genérica autorizada. RJ45-IDC es terminación interna admitida por SQL040, pero sigue prohibida como cable externo. Ninguna continuidad por properties libres, interfaces activas, AC/DC o óptica ambigua.",
+      "references": ["development/server/database/040-hardware-families.sql:55", "development/server/src/RackClick.Domain/InventoryRules.cs:19", "development/server/src/RackClick.Server/InventoryHardwareCatalog.cs:9"]
+    },
+    {
+      "id": "I07-D03",
+      "severity": "P2",
+      "kind": "design_condition_not_reproduced_product_defect",
+      "title": "Imponer unicidad de terminal entre ambas posiciones del paso bajo concurrencia",
+      "requiredBeforeImplementation": true,
+      "scopeDecisionBlocker": false,
+      "detail": "FK de equipo/cliente/Systemhaus; extremos distintos; unicidad conjunta entre from/to, sin dos UNIQUE independientes insuficientes. Conservar UNIQUE externo. Probar par invertido, terminal compartido, extremos ajenos, rechazo atómico y retirada/compensación sin borrar cables implícitamente.",
+      "references": ["docs/PROPUESTA-I07-TERMINALES-Y-PASOS-INTERNOS.md:44", "docs/CONTRATO-INVENTARIO-S1.md:43"]
+    },
+    {
+      "id": "I07-D04",
+      "severity": "P2",
+      "kind": "design_condition_not_reproduced_product_defect",
+      "title": "Fijar resultado del trazado, estados y límites sin afirmar servicio o suministro",
+      "requiredBeforeImplementation": true,
+      "scopeDecisionBlocker": false,
+      "detail": "DTO tipado y revisión coherente, orden, causas de finalización, ciclos y cotas concretas; no completar por truncado o por tramos ajenos. Conservar estados de terminal y reglas externas reserved/disabled/faulty. PoE documental/no verificado, demanda no multiplicada por salto. AC exige decisión adicional de producto.",
+      "references": ["docs/PROPUESTA-I07-TERMINALES-Y-PASOS-INTERNOS.md:58", "docs/PROPUESTA-I07-TERMINALES-Y-PASOS-INTERNOS.md:64", "development/server/src/RackClick.Server/InventoryConnections.cs:38"]
+    }
+  ],
+  "decisionsReservedToWascar": [
+    "77: ejemplos físicos necesarios de datos, PoE y AC",
+    "79: primera entrega con ruta pasiva o límite expreso",
+    "Tratamiento de E4 mientras falte mapa físico acordado",
+    "Incluir circuitos AC o conservar sólo inventario externo"
+  ],
+  "engineeringDecisions": [
+    "Reutilizar inventory_port.id como terminal real y relación interna separada 1:1",
+    "Schema, constraints, unicidad entre ambas posiciones, locks y pruebas de concurrencia",
+    "Compatibilidad interna cerrada, revisión de catálogo y declaración genérica autorizada",
+    "Comandos, revisión, idempotencia, auditoría, impacto y compensación",
+    "DTO, límites, autorización y semántica documental de estados/PoE"
+  ],
+  "checkpointStateReviewed": {"I-07.01": "pending", "I-07.02": "pending", "I-07.03": "pending", "I-07.04": "pending"},
+  "accounting": {"weightPoints": "0", "scoreDelta": "0", "remainingWorkIndex": "87/2", "remainingWorkIndexDecimal": "43.50/100", "isGlobalDeliveryPercentage": false, "ledgerModified": false, "globalEstimateChanged": false},
+  "checksExecuted": [
+    "Git status y lectura/búsqueda local de propuesta, contratos, ledger y símbolos citados",
+    "check_index_coverage: documentos ausentes; SQL040 parcial; contraste mediante lectura directa",
+    "Contraste manual de criterios I07 y consulta textual de tres fuentes primarias",
+    "Validación documental y hashes registrados en VERIFICACION.json"
+  ],
+  "notExecuted": ["build", "CLR/Node suites", "PostgreSQL", "HTTP", "browser", "installations", "services", "VM", "D", "QA", "migration", "persistence", "concurrency", "functional tracing", "PoE"],
+  "externalSourcesConsulted": [
+    {"url": "https://netboxlabs.com/docs/netbox/models/dcim/frontport/", "purpose": "Concepto de puertos de paso y correspondencias, sin adoptar código/cardinalidad múltiple"},
+    {"url": "https://netboxlabs.com/docs/netbox/models/dcim/rearport/", "purpose": "Identidad de componente y posiciones no derivadas de cara visual"},
+    {"url": "https://www.metz-connect.com/externalfiles/130910-I/935942.PDF", "version": "BT, 2026-08-21", "purpose": "RJ45/IDC y declaraciones PoE; consulta textual, sin inspección visual o atribución de definición RackClick"}
+  ],
+  "limitations": [
+    "No existe aún contrato físico acordado ni candidata pasante cuya funcionalidad pueda aprobarse",
+    "Referencias de modelos recibidas del explorer del coordinador; no se repitió su auditoría comercial",
+    "No se adopta dependencia ni se audita licencia/versionado de una futura reutilización de código externo",
+    "No reindexado ni auditoría completa del repositorio; lecturas parciales identificadas en el Markdown",
+    "Histórico I06/explorer atribuido como reutilización, no ejecución nueva",
+    "Propuesta y fuentes concurrentes fijadas por hashes en VERIFICACION.json"
+  ],
+  "nextGate": "Respuesta trazable de Wascar y resolución de condiciones del alcance elegido antes de código; si se incluye, implementación/pruebas/QA propias antes de cierre."
+}

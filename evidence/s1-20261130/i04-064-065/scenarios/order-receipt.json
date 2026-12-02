@@ -1,0 +1,65 @@
+{
+  "utc": "2026-11-30T22:58:26.600957+00:00",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "result": "PASS",
+  "realQaAccessed": false,
+  "fixtureCreatedBy": "SQL initial inventory/accounts; order/move writes through Edge GUI",
+  "limits": [
+    "Touch emulated in Edge/CDP, not physical touchscreen hardware.",
+    "Documentary sortOrder, not a persisted physical U position.",
+    "No Windows reboot, actual QA/VM or complete inventory parity."
+  ],
+  "browserExitCode": 0,
+  "browserSeconds": 10.922,
+  "exactSqlPlacementAndOrderOnly": true,
+  "sqlTableRowCounts": {
+    "inventory_site": 0,
+    "inventory_building": 0,
+    "inventory_room": 0,
+    "inventory_rack": 2,
+    "inventory_device": 3,
+    "inventory_port_group": 3,
+    "inventory_port": 6,
+    "inventory_connection": 1,
+    "inventory_connection_endpoint": 2
+  },
+  "operationRows": 5,
+  "auditCommits": {
+    "device.reorder": 4,
+    "device.move": 1
+  },
+  "permissionChecks": [
+    {
+      "user": "move-reader",
+      "write": 403,
+      "outsideRead": 404,
+      "atomicStateUnchanged": true
+    },
+    {
+      "user": "move-technician",
+      "write": 403,
+      "outsideRead": 404,
+      "atomicStateUnchanged": true
+    }
+  ],
+  "sqlBeforeSha256": "2a10fc4e1f13d5be8883dbb47d9d2fc07c9975706653deb7c8bf9f2a6c468ca2",
+  "sqlAfterSha256": "b085b46ed10886a17659c904721fc4aa6de93ea8057c661468c9a69454d24f59",
+  "serverRestartPersistence": true,
+  "atomicReadRestartUnchanged": true,
+  "postgresql": "17.11",
+  "seconds": 33.0,
+  "labStopped": true,
+  "serversStopped": true,
+  "inputsUnchanged": true,
+  "originalPrivateReceiptSha256": "f611e6b2a84aea46c314ef27d94031d90c89e45044fe13dccf572b7053c80ffb",
+  "originalHarnessSources": {
+    "development/server/tests/test_order_variants_gui.py": "02c1f15f887d17a54218ea25eb2ae5b82566a34e76027940253df7084d427a45",
+    "development/frontend/tests/browser-order-variants.mjs": "a67b521968a0921cb03fa87c0f800085b2a81b6361f2159947f6a5e61f613488",
+    "development/frontend/tests/browser-quince-support.mjs": "24d230a582c896a75938f038b2c4438235d3bd252963724bbf8a566b8f40c6c4",
+    "development/server/tests/test_inventory_movement_gui.py": "1387fc84769a57addca0bad7da9aa974b659e84cbfc7f9a066386006ddfdae7e",
+    "development/server/tests/test_rack_variants_gui.py": "e209cca50bdcbba55aade674762acba0145e6f24596962ded23d34f0ff1464bb",
+    "development/server/tests/test_inventory_duplicate_gui.py": "5b4496a3bd773afd4bb501b1a65e4e50b4c25e0667bf159db24e6652d7201d76",
+    "development/server/tests/pg_support.py": "fa5da11b657660f5335b6b5aef17387f8d0ceca5a1b0b095d2b4a09c8cdb1de5",
+    "tools/windows/windows_job.py": "8c5d9bce9e394c7b6706b37d350db1b5a8bde9bf5ba1dd6b38e70b5c66d429ee"
+  }
+}

@@ -1,0 +1,229 @@
+{
+  "utc": "2026-11-30T22:58:44.932513+00:00",
+  "checks": [
+    {
+      "name": "Frozen v4 scope, weights, criteria and closure",
+      "pass": true,
+      "detail": "e7a85f3f5f95421bed4b4aecd190a2190910634be52f2208d3d8f59b101ae9ee"
+    },
+    {
+      "name": "Full I04 criteria and explicit final independent review",
+      "pass": true,
+      "detail": {
+        "closure": "Cada operación ofrecida tiene trayectoria positiva/negativos pertinentes por versión; huecos de evidencia cerrados sin declarar funciones inexistentes; QA visible de Wascar.",
+        "steps": [
+          {
+            "id": "I-04.01",
+            "text": "Cerrar lista de controles/comandos existentes y reutilizar prueba; no rehacer lotes ni CRUD por tabla51.",
+            "status": "done",
+            "weight_points": "5/14"
+          },
+          {
+            "id": "I-04.02",
+            "text": "Focos de editar/reasignar rack, reducciónU con ocupación, equipo/metadatos/presets y tooltips por UUID/homónimos.",
+            "status": "done",
+            "weight_points": "5/14"
+          },
+          {
+            "id": "I-04.03",
+            "text": "Duplicado sin/con cables y reserved confirmado válido; conservar negativos existentes.",
+            "status": "done",
+            "weight_points": "5/14"
+          },
+          {
+            "id": "I-04.04",
+            "text": "Flechas/drag/táctil según controles ofrecidos; orden documental y local/cross sin inventar posiciónU.",
+            "status": "done",
+            "weight_points": "5/14"
+          },
+          {
+            "id": "I-04.05",
+            "text": "Borrado individual/conjunto con objetos de sala y cables incidentes: commit único, impacto/cancelación exactos.",
+            "status": "done",
+            "weight_points": "5/14"
+          },
+          {
+            "id": "I-04.06",
+            "text": "Repetir sólo focos afectados en candidata final con segunda cuenta/reinicio; revisión y guiones faltantes.",
+            "status": "pending",
+            "weight_points": "5/14"
+          },
+          {
+            "id": "I-04.07",
+            "text": "Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.",
+            "status": "pending",
+            "weight_points": "5/14"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ROOT original code/tests/tools unchanged",
+      "pass": true,
+      "detail": {
+        "checked": 1693,
+        "mismatches": []
+      }
+    },
+    {
+      "name": "ROOT existing build pins unchanged",
+      "pass": true,
+      "detail": {
+        "checked": 3,
+        "mismatches": []
+      }
+    },
+    {
+      "name": "R original code/tests/tools unchanged",
+      "pass": true,
+      "detail": {
+        "checked": 1722,
+        "mismatches": []
+      }
+    },
+    {
+      "name": "R existing build pins unchanged",
+      "pass": true,
+      "detail": {
+        "checked": 3,
+        "mismatches": []
+      }
+    },
+    {
+      "name": "RC9 adopted reference unchanged",
+      "pass": true,
+      "detail": {
+        "checked": 2,
+        "mismatches": []
+      }
+    },
+    {
+      "name": "I03 and I04 published full candidate manifest identical",
+      "pass": true,
+      "detail": {
+        "files": 77
+      }
+    },
+    {
+      "name": "All 77 candidate files exact: original",
+      "pass": true,
+      "detail": {
+        "checked": 77,
+        "mismatches": []
+      }
+    },
+    {
+      "name": "All 77 candidate files exact: I04 copy",
+      "pass": true,
+      "detail": {
+        "checked": 77,
+        "mismatches": []
+      }
+    },
+    {
+      "name": "19 historical families / 23 unique commands remain dispatched",
+      "pass": false,
+      "detail": {
+        "historicalCommands": [
+          "building.create",
+          "building.delete",
+          "building.update",
+          "device.create",
+          "device.createFromCatalog",
+          "device.createFromPrivateTemplate",
+          "device.createFromSharedTemplate",
+          "device.delete",
+          "device.move",
+          "device.reorder",
+          "device.update",
+          "devices.delete",
+          "rack.assignRoom",
+          "rack.create",
+          "rack.delete",
+          "rack.duplicate",
+          "rack.update",
+          "room.create",
+          "room.delete",
+          "room.update",
+          "site.create",
+          "site.delete",
+          "site.update",
+          "templates.publish"
+        ],
+        "missing": [
+          "templates.publish"
+        ],
+        "laterHardwareCommands": [
+          "device.createHardware",
+          "rack.createHardware"
+        ],
+        "limit": "Historical family list is not the whole later GUI49; hardware/ports/connections/compensation retain their owners."
+      }
+    },
+    {
+      "name": "Original I04.01-05 antecedents exist and retain bytes",
+      "pass": true,
+      "detail": {
+        "checked": 32,
+        "missing": [],
+        "changed": []
+      }
+    },
+    {
+      "name": "Own deletion derivation: exact incident cable / protected neighbour retained",
+      "pass": true,
+      "detail": "Pure original-row derivation; no PG executed."
+    },
+    {
+      "name": "Own order comparator accepts only specified rack/order changes",
+      "pass": true,
+      "detail": "Nine-table synthetic fixture."
+    },
+    {
+      "name": "Own order comparator rejects neighbour metadata",
+      "pass": true,
+      "detail": "Injected in memory; no product mutation."
+    },
+    {
+      "name": "Own order comparator rejects hardware column",
+      "pass": true,
+      "detail": "Injected in memory; no product mutation."
+    },
+    {
+      "name": "Own order comparator rejects protected cable",
+      "pass": true,
+      "detail": "Injected in memory; no product mutation."
+    },
+    {
+      "name": "Own order comparator rejects endpoint identity",
+      "pass": true,
+      "detail": "Injected in memory; no product mutation."
+    },
+    {
+      "name": "Own order comparator rejects foreign UUID",
+      "pass": true,
+      "detail": "Injected in memory; no product mutation."
+    }
+  ],
+  "execution": "Own read-only integrity/contract controls and pure in-memory comparator sensitivity.",
+  "notExecuted": [
+    "PostgreSQL",
+    "GUI/Edge",
+    "build",
+    "Windows reboot",
+    "installer",
+    "QA Wascar"
+  ],
+  "filesConsulted": {
+    "docs\\PLAN-CIERRE-RACKCLICK.json": "b838934faa212009a5f0b3d0b0a0f9033d2282d740f8d67e1224653caa24a22d",
+    "tools\\progress_report.py": "98458cb193d1e11e11e52e602b8a4589e97ba42713398a7d9916e4e968798222",
+    "evidence\\s1-20261130\\i03-05-gui\\CANDIDATA-LAB49.json": "b0135e39cdbbc98d6730f0f1c6e308d49a112fa42915e00df2b0b6d15a875a4e",
+    "evidence\\s1-20261130\\i04-064-065\\CANDIDATA-LAB49.json": "b0135e39cdbbc98d6730f0f1c6e308d49a112fa42915e00df2b0b6d15a875a4e",
+    "evidence\\s1-20261025\\c2-catalogue-codex\\CATALOGO.json": "c664c4221e5ea824f9dadafea253010208277149cc17f62ceb07a3b893d133bc",
+    ".local\\github-installable-20261112\\worktree\\development\\server\\src\\RackClick.Server\\InventoryStore.cs": "0c492463912c16cf78c88ba50d9740c213a3225e8f8c60b9e3a694bbcaea31b5",
+    ".local\\github-installable-20261112\\worktree\\development\\server\\tests\\test_rack_variants_gui.py": "e209cca50bdcbba55aade674762acba0145e6f24596962ded23d34f0ff1464bb",
+    ".local\\github-installable-20261112\\worktree\\development\\server\\tests\\test_order_variants_gui.py": "02c1f15f887d17a54218ea25eb2ae5b82566a34e76027940253df7084d427a45",
+    ".local\\github-installable-20261112\\worktree\\development\\server\\tests\\test_delete_impact_variants_gui.py": "bc516d4da0530a27caf65f5af4ee04f23484bd2f191e8cf9839fc4e7a9cf5e0a"
+  },
+  "pass": false
+}

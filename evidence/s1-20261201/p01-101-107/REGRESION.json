@@ -1,0 +1,317 @@
+{
+  "result": "PASS_SELECTED_FINAL",
+  "nativeInventoryAdministration": 18,
+  "compensationControl": 11,
+  "distinctFinalPassed": 29,
+  "failedAttemptsRetained": true,
+  "attempts": [
+    {
+      "label": "combined without compensation fixture",
+      "exitCode": 1,
+      "counters": {
+        "total": "29",
+        "executed": "29",
+        "passed": "18",
+        "failed": "11",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "cases": [
+        {
+          "name": "RackClick.Quality.Tests.InventoryDataAdministrationTests.NullRequiredArchiveValuesAreRejectedEquallyByPreviewAndRestore",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.CompensationControlIntegrationTests.ImpactListsEveryCreatedNativeIdentityAndItsUndoDirection",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryDataAdministrationTests.Demo50BackupRestorePreservesEveryIdentityAndSecurityAndReplaysBeforeEmptyAndRevision",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryDataAdministrationTests.PhysicalValidationRejectsAlteredHardwareCapacityMountsAndCablesBeforeAnyWrite",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryDataAdministrationTests.ExhaustedSafeHouseRevisionRejectsNewImportsAndKeepsBackupAvailable",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryDataAdministrationTests.EmptyInventoryAdministrationIsAuthorizedAndDoesNotChangeSecurity",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.CompensationControlIntegrationTests.PendingConsentIsInvalidAfterEpochChange",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.CompensationControlIntegrationTests.CancelSameRequestDifferentConsentIsRejected",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryDataAdministrationTests.BackupRejectsAnUnsafePersistedCustomerRevisionWithoutRecordingAnArtifact",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryDataAdministrationTests.SafeRevisionBoundaryAndLegitimateNullableValuesRoundTrip(customerRevision: 1)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.CompensationControlIntegrationTests.EligibilityReconstructsOriginalUndoRedoFromServerWithoutPublishingAnotherPreview",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryDataAdministrationTests.BackupAndRestorePreserveAnExistingCableWhosePortWasMarkedFaultyByTheEditor",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.CompensationControlIntegrationTests.CancelBeforeInverseCreatesTombstoneWithoutInventingCommit",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryDataAdministrationTests.ClosedArchiveRejectsDuplicatesUnknownFieldsForeignReferencesAndInvalidHardwareWithoutMutation",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryDataAdministrationTests.ConcurrentImportsSerializeAndAuthorityRevokedDuringHouseWaitIsRechecked",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.CompensationControlIntegrationTests.CancelReplayDoesNotInsertAnotherAuditOrCancellation",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryDataAdministrationTests.CustomerRevisionsOutsideTheJavaScriptSafeRangeCannotEnterTheInventory",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.CompensationControlIntegrationTests.EligibilityRemainsReadableButUnavailableWhenWriteIsRevoked",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryDataAdministrationTests.ExplicitCancellationFencesUnrecordedIntentButCannotUndoACommit",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryDataAdministrationTests.LastSafeHouseRevisionCanBeCommittedAndItsReplayPrecedesTheExhaustionGuard",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryDataAdministrationTests.AuditFailureRollsBackTheEntireGlobalImportAndReceipt",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.CompensationControlIntegrationTests.EpochChangeInvalidatesPendingButPreservesConfirmedReplay",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.CompensationControlIntegrationTests.CancelAfterCommitReturnsReceiptInsteadOfReversingIt",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryDataAdministrationTests.ArchiveLimitsAndJsonbUnicodeAreCheckedBeforeImportAndRuntimeCannotUseDdl",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.CompensationControlIntegrationTests.ResultQueryKeepsReadButReplayAndCancellationRequireCurrentWrite",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryDataAdministrationTests.SafeRevisionBoundaryAndLegitimateNullableValuesRoundTrip(customerRevision: 9007199254740991)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryDataAdministrationTests.PermissionsCsrfOriginActorAndSelectiveBodyLimitsAreEnforced",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryDataAdministrationTests.ConcurrentSameKeyHasOneCommitAndReceiptsNeverCrossActorsOrGrantScopes",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.CompensationControlIntegrationTests.CancelRequiresInverseEffectCapabilityBeforeWriting",
+          "outcome": "Failed"
+        }
+      ],
+      "qualitySha256": "03af1cf0bba517608144fdb1d6610d64a053c59af4b888da7f830cda65da034c",
+      "serverSha256": "e2ac336b9a02b4b2b01d7b58c586ef6b4b6ed8f8e0bb14906d006f9faed528c2",
+      "candidateManifestSha256": "2b9c00ebd4068e9e3ee0a52d78666f95ea4839966c6798f01fa884041eeea5cf",
+      "inputsUnchanged": true,
+      "ownClusterStopped": true,
+      "fixture": "fresh PG17; restricted WAF where fixture declares; synthetic MFA DI; not TLS/service",
+      "vmAccessed": false,
+      "dAccessed": false
+    },
+    {
+      "label": "compensation fixture missing explicit consent function grant",
+      "exitCode": 1,
+      "counters": {
+        "total": "11",
+        "executed": "11",
+        "passed": "0",
+        "failed": "11",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "cases": [
+        {
+          "name": "RackClick.Quality.Tests.CompensationControlIntegrationTests.CancelRequiresInverseEffectCapabilityBeforeWriting",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.CompensationControlIntegrationTests.EligibilityReconstructsOriginalUndoRedoFromServerWithoutPublishingAnotherPreview",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.CompensationControlIntegrationTests.ResultQueryKeepsReadButReplayAndCancellationRequireCurrentWrite",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.CompensationControlIntegrationTests.EpochChangeInvalidatesPendingButPreservesConfirmedReplay",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.CompensationControlIntegrationTests.PendingConsentIsInvalidAfterEpochChange",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.CompensationControlIntegrationTests.EligibilityRemainsReadableButUnavailableWhenWriteIsRevoked",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.CompensationControlIntegrationTests.CancelSameRequestDifferentConsentIsRejected",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.CompensationControlIntegrationTests.CancelReplayDoesNotInsertAnotherAuditOrCancellation",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.CompensationControlIntegrationTests.ImpactListsEveryCreatedNativeIdentityAndItsUndoDirection",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.CompensationControlIntegrationTests.CancelBeforeInverseCreatesTombstoneWithoutInventingCommit",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.CompensationControlIntegrationTests.CancelAfterCommitReturnsReceiptInsteadOfReversingIt",
+          "outcome": "Failed"
+        }
+      ],
+      "qualitySha256": "03af1cf0bba517608144fdb1d6610d64a053c59af4b888da7f830cda65da034c",
+      "serverSha256": "e2ac336b9a02b4b2b01d7b58c586ef6b4b6ed8f8e0bb14906d006f9faed528c2",
+      "candidateManifestSha256": "2b9c00ebd4068e9e3ee0a52d78666f95ea4839966c6798f01fa884041eeea5cf",
+      "inputsUnchanged": true,
+      "ownClusterStopped": true,
+      "fixture": "fresh PG17; restricted WAF where fixture declares; synthetic MFA DI; not TLS/service",
+      "vmAccessed": false,
+      "dAccessed": false
+    },
+    {
+      "label": "complete schema51 owner/runtime compensation fixture",
+      "exitCode": 0,
+      "counters": {
+        "total": "11",
+        "executed": "11",
+        "passed": "11",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "cases": [
+        {
+          "name": "RackClick.Quality.Tests.CompensationControlIntegrationTests.EpochChangeInvalidatesPendingButPreservesConfirmedReplay",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.CompensationControlIntegrationTests.EligibilityRemainsReadableButUnavailableWhenWriteIsRevoked",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.CompensationControlIntegrationTests.ImpactListsEveryCreatedNativeIdentityAndItsUndoDirection",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.CompensationControlIntegrationTests.EligibilityReconstructsOriginalUndoRedoFromServerWithoutPublishingAnotherPreview",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.CompensationControlIntegrationTests.CancelAfterCommitReturnsReceiptInsteadOfReversingIt",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.CompensationControlIntegrationTests.CancelSameRequestDifferentConsentIsRejected",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.CompensationControlIntegrationTests.CancelBeforeInverseCreatesTombstoneWithoutInventingCommit",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.CompensationControlIntegrationTests.CancelRequiresInverseEffectCapabilityBeforeWriting",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.CompensationControlIntegrationTests.CancelReplayDoesNotInsertAnotherAuditOrCancellation",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.CompensationControlIntegrationTests.ResultQueryKeepsReadButReplayAndCancellationRequireCurrentWrite",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.CompensationControlIntegrationTests.PendingConsentIsInvalidAfterEpochChange",
+          "outcome": "Passed"
+        }
+      ],
+      "qualitySha256": "03af1cf0bba517608144fdb1d6610d64a053c59af4b888da7f830cda65da034c",
+      "serverSha256": "e2ac336b9a02b4b2b01d7b58c586ef6b4b6ed8f8e0bb14906d006f9faed528c2",
+      "candidateManifestSha256": "2b9c00ebd4068e9e3ee0a52d78666f95ea4839966c6798f01fa884041eeea5cf",
+      "inputsUnchanged": true,
+      "ownClusterStopped": true,
+      "fixture": "fresh PG17; restricted WAF where fixture declares; synthetic MFA DI; not TLS/service",
+      "vmAccessed": false,
+      "dAccessed": false
+    }
+  ],
+  "notes": [
+    "The 11 failures in the combined run occurred before functional assertions: Isolated forward-capture fixture required.",
+    "The second run had schema51 and separate owner/runtime but lacked EXECUTE on rc_comp_consent_lock; 11 failures 42501.",
+    "Only the unresolved 11 tests were rerun with the original coordinator function grant; 11 passed. No source, binaries or assertions were changed.",
+    "No InventoryJsonExportTests tests were discovered by that historical name; do not claim a separate JSON export suite."
+  ],
+  "vmAccessed": false,
+  "dAccessed": false
+}

@@ -13,22 +13,28 @@ export function prepareInventoryJsonExport(api:RackClickApi,actorId:string,custo
  return Object.freeze({actorId,customerId,revision,requestId:crypto.randomUUID(),body:JSON.stringify({formatVersion:1,scope:'customer'})});
 }
 const fields:Record<string,string>={sites:'id,name,properties',buildings:'id,name,properties,siteId',rooms:'id,name,properties,buildingId',racks:'id,roomId,name,location,sizeU,properties',devices:'id,kind,rackId,roomId,name,sizeU,sortOrder,poeBudget,hardwareProfileKey,mountParentId,mountSlotKey,properties',portGroups:'id,deviceId,type,name,prefix,sortOrder',ports:'id,deviceId,groupId,type,gn,sortOrder,label,status,poe,watts,color,face,powerRole,properties',connections:'id,fromPortId,toPortId,note,color,patch,createdAt,properties'};
+// Shared closed native inventory profile; rack scope does not rebuild or normalize these bytes.
+export function validateInventoryJsonCollections(inventory:any,customerId:string,revision:number,rowCount:number,topology:boolean){
+ if(!keys(inventory,inventoryJsonCollections.join(',')))invalid();
+ let rows=0;
+ for(const name of inventoryJsonCollections){
+  const items=inventory[name];if(!Array.isArray(items))invalid();rows+=items.length;
+  for(const item of items){if(!item||typeof item!=='object'||Array.isArray(item))invalid();if(item.properties&&Object.hasOwn(item.properties,'rackclickInternalTopologyV1')&&(!topology||name!=='devices'))invalid();const allowed=name==='racks'&&Object.hasOwn(item,'hardwareProfileKey')?fields[name]+',hardwareProfileKey':fields[name];if(!keys(item,allowed)||!uuid(item.id))invalid();}
+ }
+ if(rows!==rowCount||rows>100000||!validProject({customerId,revision,...inventory},customerId))invalid();
+}
 export async function validateInventoryJsonExport(data:any,operation:InventoryJsonExportRequest){
  const a=data?.archive;
- if(!keys(data,'kind,customerId,revision,requestId,operationId,archive')||data.kind!=='inventoryExport'||data.customerId!==operation.customerId||data.revision!==operation.revision||data.requestId!==operation.requestId||!uuid(data.operationId)||!keys(a,'format,scope,filename,contentType,encoding,rowCount,byteLength,sha256,contentBase64')||a.format!==inventoryJsonFormat||a.scope!=='customer'||a.filename!==`rackclick-inventory-${operation.customerId}-r${operation.revision}.json`||a.contentType!=='application/json; charset=utf-8'||a.encoding!=='utf-8'||!Number.isSafeInteger(a.rowCount)||a.rowCount<0||a.rowCount>100000||!Number.isSafeInteger(a.byteLength)||a.byteLength<1||a.byteLength>4194304||typeof a.sha256!=='string'||!/^[a-f0-9]{64}$/.test(a.sha256)||typeof a.contentBase64!=='string'||a.contentBase64.length>5592408||a.contentBase64.length%4!==0||!/^[A-Za-z0-9+/]*={0,2}$/.test(a.contentBase64))invalid();
+ if(!keys(data,'kind,customerId,revision,requestId,operationId,archive')||data.kind!=='inventoryExport'||data.customerId!==operation.customerId||data.revision!==operation.revision||data.requestId!==operation.requestId||!uuid(data.operationId)||!keys(a,'format,scope,filename,contentType,encoding,rowCount,byteLength,sha256,contentBase64')||![inventoryJsonFormat,'RackClickInventory-v2'].includes(a.format)||a.scope!=='customer'||a.filename!==`rackclick-inventory-${operation.customerId}-r${operation.revision}.json`||a.contentType!=='application/json; charset=utf-8'||a.encoding!=='utf-8'||!Number.isSafeInteger(a.rowCount)||a.rowCount<0||a.rowCount>100000||!Number.isSafeInteger(a.byteLength)||a.byteLength<1||a.byteLength>4194304||typeof a.sha256!=='string'||!/^[a-f0-9]{64}$/.test(a.sha256)||typeof a.contentBase64!=='string'||a.contentBase64.length>5592408||a.contentBase64.length%4!==0||!/^[A-Za-z0-9+/]*={0,2}$/.test(a.contentBase64))invalid();
  let bytes:Uint8Array;
  try{const text=atob(a.contentBase64);if(btoa(text)!==a.contentBase64)invalid();bytes=Uint8Array.from(text,c=>c.charCodeAt(0));}catch{invalid();}
  if(bytes!.length!==a.byteLength||bytes![0]===239&&bytes![1]===187&&bytes![2]===191)invalid();
  const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes!)),n=>n.toString(16).padStart(2,'0')).join('');if(digest!==a.sha256)invalid();
  let document:any;
  try{document=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes!));}catch{invalid();}
- if(!keys(document,'formatVersion,kind,scope,customerId,revision,inventory')||document.formatVersion!==1||document.kind!=='RackClickInventory'||document.scope!=='customer'||document.customerId!==operation.customerId||document.revision!==operation.revision||!keys(document.inventory,inventoryJsonCollections.join(',')))invalid();
- let rows=0;
- for(const name of inventoryJsonCollections){
-  const items=document.inventory[name];if(!Array.isArray(items))invalid();rows+=items.length;
-  for(const item of items){if(!item||typeof item!=='object'||Array.isArray(item))invalid();const allowed=name==='racks'&&Object.hasOwn(item,'hardwareProfileKey')?fields[name]+',hardwareProfileKey':fields[name];if(!keys(item,allowed)||!uuid(item.id))invalid();}
- }
- if(rows!==a.rowCount||!validProject({customerId:document.customerId,revision:document.revision,...document.inventory},operation.customerId))invalid();
+ const topology=document?.formatVersion===2;
+ if(!keys(document,topology?'formatVersion,kind,scope,customerId,revision,inventory,features':'formatVersion,kind,scope,customerId,revision,inventory')||(!topology&&document.formatVersion!==1)||a.format!=='RackClickInventory-v'+document.formatVersion||(topology&&(!Array.isArray(document.features)||document.features.length!==1||document.features[0]!=='internalTopologyV1'))||document.kind!=='RackClickInventory'||document.scope!=='customer'||document.customerId!==operation.customerId||document.revision!==operation.revision||!keys(document.inventory,inventoryJsonCollections.join(',')))invalid();
+ validateInventoryJsonCollections(document.inventory,operation.customerId,document.revision,a.rowCount,topology);
  return {result:data,bytes:bytes!,document};
 }
 function current(api:RackClickApi,operation:InventoryJsonExportRequest,signal?:AbortSignal){if(signal?.aborted||api.actorId!==operation.actorId)throw new ApiError(409,'actor_changed')}

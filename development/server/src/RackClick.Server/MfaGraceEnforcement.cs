@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Npgsql;
 using RackClick.Domain;
 
@@ -44,6 +45,10 @@ public sealed partial class PostgresStore
 
         // Login already holds the account row. The enrollment/verify flows use that same lock first.
         // No Systemhaus FOR UPDATE is introduced after this lock.
+        await using var before = Command(db, tx, """
+            SELECT revision FROM app_mfa_user WHERE systemhaus_id=@house AND user_id=@user FOR UPDATE
+            """, ("house", houseId), ("user", userId));
+        long? revisionBefore = await before.ExecuteScalarAsync(ct) as long?;
         await using var enforce = Command(db, tx, """
             INSERT INTO app_mfa_user(systemhaus_id,user_id,mfa_required,enrollment_pending,revision,changed_by)
             VALUES(@house,@user,true,
@@ -53,15 +58,19 @@ public sealed partial class PostgresStore
                 enrollment_pending=app_mfa_user.enrollment_pending OR EXCLUDED.enrollment_pending,
                 revision=app_mfa_user.revision+1,changed_by=@user,changed_at=clock_timestamp()
             WHERE NOT app_mfa_user.mfa_required OR (NOT app_mfa_user.enrollment_pending AND EXCLUDED.enrollment_pending)
+            RETURNING revision
             """, ("house", houseId), ("user", userId));
-        if (await enforce.ExecuteNonQueryAsync(ct) == 0) return;
+        long? revisionAfter = await enforce.ExecuteScalarAsync(ct) as long?;
+        if (revisionAfter is null) return;
         await using var revoke = Command(db, tx, """
             DELETE FROM app_session WHERE user_id=@user;
             UPDATE app_mfa_challenge SET consumed_at=clock_timestamp()
             WHERE systemhaus_id=@house AND user_id=@user AND consumed_at IS NULL;
             INSERT INTO audit_event(id,systemhaus_id,actor_id,request_id,action,resource_id,before_json,after_json)
-            VALUES(@audit,@house,@user,@request,'auth.mfa.grace_expired',@user,NULL,'{"required":true,"graceDays":45}'::jsonb)
-            """, ("house", houseId), ("user", userId), ("audit", Guid.NewGuid()), ("request", Guid.NewGuid()));
+            VALUES(@audit,@house,@user,@request,'auth.mfa.grace_expired',@user,NULL,CAST(@after AS jsonb))
+            """, ("house", houseId), ("user", userId), ("audit", Guid.NewGuid()), ("request", Guid.NewGuid()),
+            ("after", JsonSerializer.Serialize(new { required = true, graceDays = 45,
+                revisionScope = "mfaPolicy", revisionBefore, revisionAfter }, Json)));
         await revoke.ExecuteNonQueryAsync(ct);
     }
 }

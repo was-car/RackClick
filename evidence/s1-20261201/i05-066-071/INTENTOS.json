@@ -1,0 +1,88 @@
+{
+  "attempts": [
+    {
+      "run": "matrix-01",
+      "result": "FAIL",
+      "seconds": 12.718,
+      "reason": "Fixture SQL used sizeU0 for room object; actual contract requires NULL; rejected before browser",
+      "receiptSha256": "f8132b0fc9dbee7dbd2665cf984506dcb5b4244a7ef1a66a0f95877e2a7fa8bd",
+      "candidateUnchanged": true,
+      "labStopped": true,
+      "serversStopped": true,
+      "countedAsFinal": false
+    },
+    {
+      "run": "matrix-02",
+      "result": "FAIL",
+      "seconds": 45.297,
+      "reason": "Observer used customer header Refresh rather than inventory toolbar; output relative to frontend cwd retained under .local",
+      "receiptSha256": "6778580fb2021917882faeaa6857f245e1ebb1a023f2ac7b0f0dda90e66344b2",
+      "candidateUnchanged": true,
+      "labStopped": true,
+      "serversStopped": true,
+      "countedAsFinal": false
+    },
+    {
+      "run": "reconnect-01",
+      "result": "FAIL",
+      "seconds": 32.188,
+      "reason": "Edge CDP listener did not become available in parallel invocation; no GUI verdict",
+      "receiptSha256": "868f8c60df5251d1089bcd3442b995a1903323305db0bae3678611108bd0fe17",
+      "candidateUnchanged": true,
+      "labStopped": true,
+      "serversStopped": true,
+      "countedAsFinal": false
+    },
+    {
+      "run": "race-01",
+      "result": "FAIL",
+      "seconds": 42.516,
+      "reason": "Observer used header Refresh rather than inventory toolbar; output relative to frontend cwd retained under .local",
+      "receiptSha256": "17066f06127418662db994462768219f24adc85a69be221dad0bee1b46fa7316",
+      "candidateUnchanged": true,
+      "labStopped": true,
+      "serversStopped": true,
+      "countedAsFinal": false
+    },
+    {
+      "run": "matrix-03",
+      "result": "PASS",
+      "seconds": 47.547,
+      "reason": "PASS intermediate before adding reserved local/room variants and request-sent observer",
+      "receiptSha256": "a50298f0dac43dc020e34eb0444ddc07d314266b3f9fc0673e6e1d78f2b3937d",
+      "candidateUnchanged": true,
+      "labStopped": true,
+      "serversStopped": true,
+      "countedAsFinal": false
+    },
+    {
+      "run": "reconnect-02",
+      "result": "PASS",
+      "seconds": 42.156,
+      "reason": "PASS intermediate before adding request-sent observer",
+      "receiptSha256": "67fdb9a58000c774087800c9795ff74918ab8ec6df4697c53ab4e135ac57e6ca",
+      "candidateUnchanged": true,
+      "labStopped": true,
+      "serversStopped": true,
+      "countedAsFinal": false
+    }
+  ],
+  "misplacedObserverArtifactsPreserved": true,
+  "productFixRequired": false,
+  "worker69Attempts": "literal69/RESULTADOS.md",
+  "administrativeControls": [
+    {
+      "issue": "Proposed ledger validation required not-yet-written evidence; proposal construction order corrected before any ledger mutation",
+      "productChanged": false
+    },
+    {
+      "issue": "qa_guide has no --write flag; used documented default generation and --check successfully",
+      "productChanged": false
+    },
+    {
+      "issue": "New closure prose edit normalized mixed newlines in prior history; exact prior bytes restored and verified against original baseline SHA for all six documents",
+      "previousHistoryContentChanged": false,
+      "originalHistoryRestoredExactly": true
+    }
+  ]
+}

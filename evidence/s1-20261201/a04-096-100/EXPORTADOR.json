@@ -1,0 +1,27 @@
+{
+  "result": "PASS",
+  "tests": 9,
+  "failed": 0,
+  "skipped": 0,
+  "python": "3.12.3",
+  "newComponentInitialMissingNotProductRegression": true,
+  "initialShapeDefectReproduced": {
+    "testCases": 1,
+    "subcases": 4,
+    "error": "AttributeError before cursor row shape check"
+  },
+  "shapeDefectCorrected": true,
+  "sensitivity": {
+    "change": "Temporarily copying actor name and action/free text into output",
+    "detected": true,
+    "sourceRestoredSha256": "3ce287fd36037cf94b20edd38a0a770bf01770906103a6f21dfc6ee07b720cef"
+  },
+  "sources": {
+    "tools/export_audit_metadata.py": "3ce287fd36037cf94b20edd38a0a770bf01770906103a6f21dfc6ee07b720cef",
+    "tools/tests/test_audit_metadata_export.py": "5f7b65c6c0eb645d58d7606a25fe0d6caf2dfdd3c3dd316c16512a8dd6d41bc8"
+  },
+  "scope": "Offline metadata reduction only; no HTTP/authentication/DB/log deletion or snapshot guarantee",
+  "rawLogsPublished": false,
+  "vmAccessed": false,
+  "dAccessed": false
+}

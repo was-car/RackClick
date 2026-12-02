@@ -1,0 +1,659 @@
+{
+  "schemaVersion": 1,
+  "reviewedUtc": "2026-12-02 09:49:30 UTC",
+  "reviewer": "Codex subagent /root/github_manual_writer",
+  "scope": "Revisión visual suplementaria para publicación: 63 PNG históricas seleccionadas de evidence/s1-20261130, evidence/s1-20261201 y evidence/s1-20261202.",
+  "selectionSource": "staged-paths.private.json",
+  "excludedScope": "18 capturas nuevas de docs/images/guide51 revisadas por otro revisor; archivos privados y credenciales de .local no abiertos.",
+  "method": "Cada una de las 63 imágenes fue abierta individualmente con view_image y observada en su resolución de captura. Se buscaron contraseñas visibles, QR/TOTP, tokens de autenticación, credenciales reales y resultados personales de QA de Wascar.",
+  "inspectedCount": 63,
+  "findingCount": 0,
+  "findings": [],
+  "result": "No se detectaron secretos ni resultados personales de QA en los píxeles visibles de las 63 imágenes inspeccionadas.",
+  "information": [
+    "Aparecen nombres de cuentas de laboratorio, UUID de objetos/eventos/peticiones y hashes de contenidos/planes. Por su contexto visible no son contraseñas, factores ni tokens de autenticación.",
+    "La guía histórica incluye instrucciones dirigidas a Wascar y una ruta de proyecto local, sin resultados personales cumplimentados.",
+    "La frase de confirmación de sustitución global es una constante documentada de la interfaz, no una credencial.",
+    "No se editaron, ocultaron ni regeneraron imágenes. No se realizaron operaciones de producto, instalaciones, servicios, base de datos ni VM."
+  ],
+  "limits": [
+    "La revisión evalúa solamente los píxeles renderizados de estas capturas; no prueba ausencia de metadatos ocultos, esteganografía ni contenido fuera de pantalla.",
+    "La autenticidad, vigencia o procedencia de identificadores arbitrarios no puede acreditarse solo mirando una imagen; la clasificación usa el contexto de laboratorio visible y la selección del coordinador.",
+    "No es una auditoría de seguridad completa ni QA funcional del producto. Complementa el escaneo textual y las revisiones restantes de publicación.",
+    "No se ejecutaron pruebas de la aplicación ni se inspeccionaron archivos privados de credenciales."
+  ],
+  "files": [
+    {
+      "index": 1,
+      "path": "evidence/s1-20261130/i03-05-gui/all23-front-viewport.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "Synthetic inventory/rack/PoE interface; laboratory account labels only; no QR, credential value or token visible.",
+      "sha256": "9d1b94cb4fe13864dd06fe7d6c3d329fd348cd0ef53475fd9542613d053f5a29",
+      "bytes": 132999,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "index": 2,
+      "path": "evidence/s1-20261130/i03-05-gui/all23-rear-viewport.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "Synthetic inventory/rack/PoE interface; laboratory account labels only; no QR, credential value or token visible.",
+      "sha256": "5a5bcce482e7ea6ccb5b57a0cb769a7af202d466e1119a22abcb7379a475089f",
+      "bytes": 111406,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "index": 3,
+      "path": "evidence/s1-20261130/i03-05-gui/poe-off-rear-same-port-windows.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "Synthetic inventory/rack/PoE interface; laboratory account labels only; no QR, credential value or token visible.",
+      "sha256": "b206b04da83054bd3ae46766524e8c8be92a4684ef7be71324e608b654cd2824",
+      "bytes": 80925,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "index": 4,
+      "path": "evidence/s1-20261130/i03-05-gui/poe-off-watts-preserved-windows.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "Synthetic inventory/rack/PoE interface; laboratory account labels only; no QR, credential value or token visible.",
+      "sha256": "87b343e599f8b8351a651faa1bab6c7192c04b2f8ae452b568063435299bd125",
+      "bytes": 75813,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "index": 5,
+      "path": "evidence/s1-20261130/i03-05-gui/poe-summary-desktop.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "Synthetic inventory/rack/PoE interface; laboratory account labels only; no QR, credential value or token visible.",
+      "sha256": "de80961bf6d7de12a81a25c4095080c5723679628bbbb19b19d74200b218b0b6",
+      "bytes": 97419,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "index": 6,
+      "path": "evidence/s1-20261130/i03-05-gui/poe-summary-mobile.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "Synthetic inventory/rack/PoE interface; laboratory account labels only; no QR, credential value or token visible.",
+      "sha256": "03690d7d7fceb532f989e19e3c08c88cfe73948838dc27c898956759e0b55477",
+      "bytes": 48018,
+      "width": 390,
+      "height": 844
+    },
+    {
+      "index": 7,
+      "path": "evidence/s1-20261130/i04-064-065/screens/customer-identity.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "Synthetic rack/customer interface and literal escaping test labels.",
+      "sha256": "87edd60d5a6dea1b9feb01bb77eea811fef1768ece731312317d482c411752fd",
+      "bytes": 109935,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "index": 8,
+      "path": "evidence/s1-20261130/i04-064-065/screens/guide-visible.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "QA instruction guide only; mentions intended operator, no filled personal results or credentials visible.",
+      "sha256": "da8b10ce4e97e1ceb0ce6965a614d5a2ec50d7c388ffa1099e079e38816eac05",
+      "bytes": 66851,
+      "width": 1280,
+      "height": 1000
+    },
+    {
+      "index": 9,
+      "path": "evidence/s1-20261130/i04-064-065/screens/order-final.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "Synthetic rack/customer interface and literal escaping test labels.",
+      "sha256": "d88d1c376881019059cb7362f5ccb3cac51a24abf761126bea87500e82053d26",
+      "bytes": 104512,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "index": 10,
+      "path": "evidence/s1-20261130/i04-064-065/screens/rack-edited.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "Synthetic rack/customer interface and literal escaping test labels.",
+      "sha256": "ab368dc1793fff9bba8d748d91ed87b31ecd2b1f93698f9b0a23159ad1b0006f",
+      "bytes": 191773,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "index": 11,
+      "path": "evidence/s1-20261201/a02-delegado-086/browser/01-user-memberships.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "Synthetic account/group permission UI with object UUIDs and literal test labels, not authentication tokens.",
+      "sha256": "45ac0eb51abc8a06cf14444e914793fb27c4642f07295e885bdfffc3f358e8d3",
+      "bytes": 133481,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "index": 12,
+      "path": "evidence/s1-20261201/a02-delegado-086/browser/02-effective-sources.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "Synthetic account/group permission UI with object UUIDs and literal test labels, not authentication tokens.",
+      "sha256": "45ef463cc5cd45f7576456bab3aa370a9a2c198160ee6d89ba3bac56d9b1074d",
+      "bytes": 166598,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "index": 13,
+      "path": "evidence/s1-20261201/a02-delegado-086/browser/03-user-group-u1-grants.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "Synthetic group relations, membership and grant UUIDs; empty new-group fields; no credential values.",
+      "sha256": "89095ddbcadff01e531f082160978d179cf6f2d390d9d968368aa403a8ac82d2",
+      "bytes": 149076,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "index": 14,
+      "path": "evidence/s1-20261201/a02-delegado-086/browser/04-customer-group-two-sources.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "Synthetic group relations, membership and grant UUIDs; empty new-group fields; no credential values.",
+      "sha256": "fc9d8195b27ea79f5bdb1292251d4c32e5681f8351364fd2b67338157b53a088",
+      "bytes": 151096,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "index": 15,
+      "path": "evidence/s1-20261201/a02-delegado-086/browser/05-user-group-u2.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "Synthetic group relations, membership and grant UUIDs; empty new-group fields; no credential values.",
+      "sha256": "672f210ba7418642e91c1a24cd7c427cec6baa6eb0a5d8452acdc2b38a8660e8",
+      "bytes": 135386,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "index": 16,
+      "path": "evidence/s1-20261201/a02-delegado-086/browser/06-customer-group-no-inheritance.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "Synthetic group relations, membership and grant UUIDs; empty new-group fields; no credential values.",
+      "sha256": "54e04cb1381cd1a1305d3717236cc4cf0dbab9906aa36c72eed6a373ff8405b6",
+      "bytes": 128606,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "index": 17,
+      "path": "evidence/s1-20261201/a03-091-095/gui/a03-authority-cleared-es-1440x1000.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "Synthetic audit interface and event/request/object UUIDs; no session token, factor or credential value.",
+      "sha256": "23a61affd45f66a3aecef26313ec960f904ea964a155705227bf6c646c44e636",
+      "bytes": 84999,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "index": 18,
+      "path": "evidence/s1-20261201/a03-091-095/gui/a03-external-de-1440x1000.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "Synthetic audit interface and event/request/object UUIDs; no session token, factor or credential value.",
+      "sha256": "7dda9c5aad28032734fafffdff725cd3bc3426467919ce7e43bcc4f122ca7c6a",
+      "bytes": 156263,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "index": 19,
+      "path": "evidence/s1-20261201/a03-091-095/gui/a03-external-en-1440x1000.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "Synthetic audit details, fixture date 2099 and event/request/object UUIDs; no visible credentials, factors or personal QA results.",
+      "sha256": "347ca6d54d056b68642af0bb87a7274252a40f1138ffd7f858cc1d7fe9a66ed3",
+      "bytes": 144224,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "index": 20,
+      "path": "evidence/s1-20261201/a03-091-095/gui/a03-external-es-1440x1000.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "Spanish synthetic audit details with the same fixture action and UUID context; no visible credentials, factors or personal QA results.",
+      "sha256": "08b2974db1edaa527d99c1433ac349710fb63c2b4dacc58ea83bcaa53188218d",
+      "bytes": 152300,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "index": 21,
+      "path": "evidence/s1-20261201/i05-066-071/literal69/literal-client-de.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "German connection-table excerpt with synthetic names, connection/port UUIDs and literal escaping test strings; no visible credentials or personal QA results.",
+      "sha256": "f1b2e8a8cf6e0e0fd12090d29f60d6c8056f0102cd4caaa6c4855d1747c4ad5a",
+      "bytes": 39590,
+      "width": 750,
+      "height": 485
+    },
+    {
+      "index": 22,
+      "path": "evidence/s1-20261201/i05-066-071/literal69/literal-client-en.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "English synthetic connection table with literal escaping-test labels, port and connection UUIDs; no visible credentials or personal QA results.",
+      "sha256": "472ecb128039e4539937ce08b220e39b475916ada5fe9472bd34d98e96b52631",
+      "bytes": 40986,
+      "width": 750,
+      "height": 485
+    },
+    {
+      "index": 23,
+      "path": "evidence/s1-20261201/i05-066-071/literal69/literal-client-es.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "Spanish synthetic connection table with literal escaping-test labels, port and connection UUIDs; no visible credentials or personal QA results.",
+      "sha256": "1a3578aa786e664cdf46e8638d3a0a97b3b4340eb8a4c7a0871eb1764b7a868e",
+      "bytes": 40997,
+      "width": 750,
+      "height": 485
+    },
+    {
+      "index": 24,
+      "path": "evidence/s1-20261201/i05-066-071/literal69/literal-colors.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "Synthetic rack with three colored cables, PoE documented values and laboratory account label; no visible credentials, factors or personal QA results.",
+      "sha256": "6f86085bc6cca95b23ed3ba66cd25abaa5f33c948ba6c4c19c57bb45d73d99f9",
+      "bytes": 165614,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "index": 25,
+      "path": "evidence/s1-20261201/i05-066-071/literal69/literal-ui-es.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "Synthetic connection inspector with literal escaping-test labels and report controls; no visible credentials, factors or personal QA results.",
+      "sha256": "548e358f67a92aaaa5f741680028c991e8d5b397cae2834e7f024f6b19f92d03",
+      "bytes": 90183,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "index": 26,
+      "path": "evidence/s1-20261201/i05-066-071/screens/i05-matrix.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "Synthetic laboratory customer, two racks and room objects, MFA-unavailable notice and account label; no visible credentials or personal QA results.",
+      "sha256": "d68f7b56b7d3fd2ca863f01ffe8599022bfd59cb9f448a8fe3053eff9cc69010",
+      "bytes": 98999,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "index": 27,
+      "path": "evidence/s1-20261201/i05-066-071/screens/i05-race.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "Synthetic movement-race laboratory customer and rack listing with scope-status text; no visible credentials, factors or personal QA results.",
+      "sha256": "87a0aa20286c769e9725482f31de581f91c9568446d4f867a93271686c7a584b",
+      "bytes": 97816,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "index": 28,
+      "path": "evidence/s1-20261201/i05-066-071/screens/i05-reconnect.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "Synthetic reconnection laboratory customer/rack list and account label; no visible credentials, factors or personal QA results.",
+      "sha256": "4d45b591ad3e89d161f7da2f03b589617b7028ce9bb30815eac45118faf0a344",
+      "bytes": 97810,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "index": 29,
+      "path": "evidence/s1-20261201/i06-072-076/qa-entry/i06-resume.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "Synthetic room-object and site/building hierarchy with literal escaping-test labels; no visible credentials or personal QA results.",
+      "sha256": "7e0298335952cd963502f965ba680e75cb8a274e6458af2c5851c68095b4ee79",
+      "bytes": 121233,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "index": 30,
+      "path": "evidence/s1-20261201/i06-072-076/qa-entry/i06-write.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "Synthetic room-object write state with laboratory account and literal escaping-test labels; no visible credentials, factors or personal QA results.",
+      "sha256": "8a4d1c7ea009fed49fef8e0ca09127f5e7e0e7d01986af95492c624eaf65d28d",
+      "bytes": 121134,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "index": 31,
+      "path": "evidence/s1-20261201/i07-077-080-implementacion/images/panel-ac.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "Synthetic AC continuity trace and terminal names only; no visible credentials, factors or personal QA results.",
+      "sha256": "2ecc58fd91fec3d1579c372e99385af6945c49d11260e164f24eba27c9e61f06",
+      "bytes": 114515,
+      "width": 1213,
+      "height": 1091
+    },
+    {
+      "index": 32,
+      "path": "evidence/s1-20261201/p01-101-107/gui/p01-assignment-en.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "Synthetic import customer-group assignment with escaped test label and laboratory account; no visible credentials or personal QA results.",
+      "sha256": "b308411eb59ff318105d067d1abfcdf3cc78749cb20f7b6d9cbe87469fc2a375",
+      "bytes": 99836,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "index": 33,
+      "path": "evidence/s1-20261201/p01-101-107/gui/p01-file-en.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "Synthetic inventory-import file name/hash, unselected user field and empty username/password creation fields; no password value or factor visible.",
+      "sha256": "af3dcef0af4a85fb7ff60bb4ece8bf32635a9b3b588bc471e330d9f359badd64",
+      "bytes": 120148,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "index": 34,
+      "path": "evidence/s1-20261201/p01-101-107/gui/p01-plan-de.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "German synthetic import plan with content hashes, job/customer UUIDs and escaped test label; no credential values or factors visible.",
+      "sha256": "8ef60689298dc846a378c93747b7baf382ba4dcab661428760c60af5d601a47c",
+      "bytes": 121845,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "index": 35,
+      "path": "evidence/s1-20261201/p01-101-107/gui/p01-ten-clients-es.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "Ten synthetic imported customer cards and laboratory account label; no visible credentials, factors or personal QA results.",
+      "sha256": "e8036b4237381a71b949436d27b9c64df176c63fd1cb6d510638c4d00b2e61a5",
+      "bytes": 117479,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "index": 36,
+      "path": "evidence/s1-20261201/p02-108-113/gui/p02-connections-de.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "German synthetic source-connection inspector with pagination, counts and JSON occurrence path; no visible credentials or personal QA results.",
+      "sha256": "54bf0b195b253ac07942e4594b175a407e38b4062f77e2864de04c1b996fc47e",
+      "bytes": 113525,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "index": 37,
+      "path": "evidence/s1-20261201/p02-108-113/gui/p02-connections-en.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "English synthetic source-connection inspector with pagination and JSON occurrence path; no visible credentials or personal QA results.",
+      "sha256": "bfcbfdd70f2cce0aea66c96483851f234ccb7428210967b316b1347a906a1cce",
+      "bytes": 104823,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "index": 38,
+      "path": "evidence/s1-20261201/p02-108-113/gui/p02-connections-es.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "Spanish synthetic source-connection inspector with pagination and JSON occurrence path; no visible credentials or personal QA results.",
+      "sha256": "8980c9284da96b9931683314d4af2036886d94603d047811336f4a25cc992dda",
+      "bytes": 116228,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "index": 39,
+      "path": "evidence/s1-20261201/p02-108-113/gui/p02-malformed-original-es.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "Synthetic malformed JSON source inspector with sanitized error code, byte/character counts and empty result set; no visible credentials or personal QA results.",
+      "sha256": "8bb483c58f5520a174f9eb4e82d8c3d2910abb215b65271cd966d01d1f324574",
+      "bytes": 119851,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "index": 40,
+      "path": "evidence/s1-20261201/p02-108-113/gui/p02-original-hex-es.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "Synthetic invalid-UTF8 inspector and five-byte count; no visible secret values, factors or personal QA results.",
+      "sha256": "fbbe85de63d47553decd5690f7ab6f7d2477aaa74876460fd7631f17639c4b10",
+      "bytes": 118353,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "index": 41,
+      "path": "evidence/s1-20261201/p02-108-113/gui/p02-original-text-es.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "Synthetic source inspector with reference-group hash (filter key) and occurrence path, not an authentication token; no visible credentials or personal QA results.",
+      "sha256": "cfecce248ab98afcdbc75a5dee9c01bfeec47ee7d37a2692c20fafdd5ba51437",
+      "bytes": 122314,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "index": 42,
+      "path": "evidence/s1-20261201/p02-108-113/gui/p02-stale-plan-es.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "Synthetic stale import plan with content hashes, job/customer UUIDs and confirmation unchecked; no visible credentials or personal QA results.",
+      "sha256": "230bc81c5057197c45090f619074869f220c86a8fecead8499ca9382139681b3",
+      "bytes": 127009,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "index": 43,
+      "path": "evidence/s1-20261201/p02-108-113/gui/p02-three-cables-es.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "Synthetic source inspector filtered by reference-group hash with connection occurrence path; no visible credentials or personal QA results.",
+      "sha256": "c06df24579bf19a54c7d01f3d7b4a5053fc0ec15f711c091ac79add284293607",
+      "bytes": 122323,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "index": 44,
+      "path": "evidence/s1-20261201/p02-108-113/gui/p02-two-owners-es.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "Synthetic source inspector filtered by reference-group hash with port occurrence path; no visible credentials or personal QA results.",
+      "sha256": "b63521238c8c3ef2150f8d3747c3e9fc1c7cc34df19fd6e3cf2b2802e4b8a37a",
+      "bytes": 123027,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "index": 45,
+      "path": "evidence/s1-20261201/p03-114-119/gui/p03-current-after-write-es.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "Synthetic rack connected-component JSON export, counts and literal escaping-test labels; no visible credentials, factors or personal QA results.",
+      "sha256": "a33f1ba660185bc6fda461b31cd6417dd96939a1e765042c7d7eeec449f80a30",
+      "bytes": 114314,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "index": 46,
+      "path": "evidence/s1-20261201/p03-114-119/gui/p03-customer-current-es.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "Synthetic customer and connected-rack JSON export counters, literal test labels and laboratory account; no visible credentials or personal QA results.",
+      "sha256": "96779f3ea3143aed181b70ca19dd44d764a90eeef3516d63b8c1bf4b35f19628",
+      "bytes": 134801,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "index": 47,
+      "path": "evidence/s1-20261201/p03-114-119/gui/p03-deleted-rack-historical-es.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "Synthetic deleted-rack historical export with rack UUID and revision notices; no visible credentials or personal QA results.",
+      "sha256": "d9fd57bbf3352f264ee81f99cfd2af3cf86c3680e2adf07a194a71fa8986bc09",
+      "bytes": 119997,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "index": 48,
+      "path": "evidence/s1-20261201/p03-114-119/gui/p03-global-inventory-backup-es.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "Synthetic global inventory-backup receipt with operation/request UUIDs, content hash and download controls; no visible credentials, factors or personal QA results.",
+      "sha256": "521909f4e537f4882c2ea7486dcfade1fc95135fbcf0a541d0151cd5d4ffbf6a",
+      "bytes": 137691,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "index": 49,
+      "path": "evidence/s1-20261201/p03-114-119/gui/p03-old-receipt-after-write-es.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "Synthetic historical rack-export receipt and revision counters, with literal test labels; no visible credentials or personal QA results.",
+      "sha256": "8a9b045e51bb94bf4a612a99ec094a829c9af68144fc4841544035c97bcccc8f",
+      "bytes": 118915,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "index": 50,
+      "path": "evidence/s1-20261201/p03-114-119/gui/p03-original-exact-es.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "Synthetic exact-original import preview with content hash and synthetic customer UUID; no visible credentials, factors or personal QA results.",
+      "sha256": "72404040c7994084979656bd0d0fcea7db4c24311fa909e45137141120c1f49d",
+      "bytes": 149858,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "index": 51,
+      "path": "evidence/s1-20261201/p03-114-119/gui/p03-rack-current-de.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "German synthetic connected-rack JSON export counters and account label; no visible credentials or personal QA results.",
+      "sha256": "9056b0784dfbd35a299084f27ab905cb49e01d3f105637d4f627a5c520baef43",
+      "bytes": 126128,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "index": 52,
+      "path": "evidence/s1-20261201/p03-114-119/gui/p03-rack-current-en.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "English synthetic connected-rack JSON export counters and account label; no visible credentials or personal QA results.",
+      "sha256": "7817802b7e85fc0b55e55c2990d78c432377bad30b974fbcac23629bdee896df",
+      "bytes": 112247,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "index": 53,
+      "path": "evidence/s1-20261201/p03-114-119/gui/p03-rack-current-es.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "Spanish synthetic connected-rack JSON export counters and account label; no visible credentials or personal QA results.",
+      "sha256": "7667a014eda4455555f26fa0a20b07e3dfcc290a6e0b00fd8416d2fc0be83ec9",
+      "bytes": 120108,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "index": 54,
+      "path": "evidence/s1-20261201/p03-114-119/gui/p03-read-only-controls-absent-es.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "Synthetic read-only rack screen with escaped test names, disabled edit controls and laboratory account; no visible credentials, factors or personal QA results.",
+      "sha256": "e95a6dff8f3b8498215c0cc827f74b86460fdfd75c2ddb065eb1473dba1dfed5",
+      "bytes": 197727,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "index": 55,
+      "path": "evidence/s1-20261201/p05-126-131/images/1-p05-csv-uuid-preview-literal-spaces-es.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "Synthetic CSV preview and customer-snapshot receipt with inventory UUIDs/content hash and unchecked confirmations; no visible credentials or personal QA results.",
+      "sha256": "bbd83fda7e86730ad4e6a63061a948cd6e781444b2529667e18e2b39a26488ae",
+      "bytes": 161842,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "index": 56,
+      "path": "evidence/s1-20261201/p05-126-131/images/2-p05-csv-scoped-customers-en.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "Synthetic scoped connection CSV receipt with content hash and laboratory account; no visible credentials, factors or personal QA results.",
+      "sha256": "d4b16425596d15554b74b37c6cf5d76073c5576cec187f54296382c244bede80",
+      "bytes": 105662,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "index": 57,
+      "path": "evidence/s1-20261201/p05-126-131/images/3-o202-final-own-cancelled-reference.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "Synthetic cancelled import reference with empty file selection and server-cancellation status; no visible credentials or personal QA results.",
+      "sha256": "3ee0287d28ca8238d80dbb388e293c76511b6a7d0a5b0d0e8ecf9ef0d8f664de",
+      "bytes": 92374,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "index": 58,
+      "path": "evidence/s1-20261201/p05-126-131/images/4-p05-recovery-global-inventory.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "Synthetic global inventory recovery receipt with artifact hash, UUID and download controls; no visible credentials, factors or personal QA results.",
+      "sha256": "42d9e5fb98169f47c5c457f804e2be18bf842e97be4f55532b820c93d0a13022",
+      "bytes": 93565,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "index": 59,
+      "path": "evidence/s1-20261202/p05-global-129-131/p05-global-de.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "German synthetic global-replacement UI with file input empty and unselected account/empty creation form; no credential values or factors visible.",
+      "sha256": "02402ae5bca53f385ba528e193f0a62019be173128ceae2a0a210ef03b56ab58",
+      "bytes": 149332,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "index": 60,
+      "path": "evidence/s1-20261202/p05-global-129-131/p05-global-en.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "English synthetic global-replacement UI with file input empty and unselected account/empty creation form; no credential values or factors visible.",
+      "sha256": "c71f486d0d6349cdafaf23eee136ce83841a08585b34d6e1b881e029d269e31c",
+      "bytes": 137620,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "index": 61,
+      "path": "evidence/s1-20261202/p05-global-129-131/p05-global-es.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "Spanish synthetic global-replacement UI with file input empty and unselected account/empty creation form; no credential values or factors visible.",
+      "sha256": "50e748208781fe891fc6e2fc22caa80ae3ea22e27623b54f1fc1cf2c654ba76e",
+      "bytes": 145408,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "index": 62,
+      "path": "evidence/s1-20261202/p05-global-129-131/p05-global-recovered-commit-es.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "Synthetic global-restoration commit receipt with operation/request UUIDs and empty account-creation fields; no visible credentials, factors or personal QA results.",
+      "sha256": "e5f2f4fd0ea3036c563109d87bb92ad1038fd4398592dadb07b55397464ede60",
+      "bytes": 120564,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "index": 63,
+      "path": "evidence/s1-20261202/p05-global-129-131/p05-global-reviewed-rescue-es.png",
+      "result": "no_visible_secret_or_personal_qa_detected",
+      "visibleContent": "Synthetic global-restoration preview/rescue hashes and the documented static confirmation phrase; no password, factor, authentication token or personal QA result visible.",
+      "sha256": "db9df0bb7e23eb392520a990bd0aa34195b80d5e77a9c26bb346dcd1e54f207d",
+      "bytes": 149661,
+      "width": 1440,
+      "height": 1000
+    }
+  ],
+  "selectionValidated": true,
+  "hashAlgorithm": "SHA256"
+}

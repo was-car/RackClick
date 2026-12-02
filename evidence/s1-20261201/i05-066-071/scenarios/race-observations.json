@@ -1,0 +1,34 @@
+{
+  "scenario": "race",
+  "commits": 2,
+  "steps": [
+    {
+      "label": "two real scoped GUI drafts same port; one success, one explained conflict",
+      "loserDraftIntact": true,
+      "submissionBlockedUntilReload": true
+    },
+    {
+      "label": "explicit new target after review commits once",
+      "oldWinnerPreserved": true
+    }
+  ],
+  "guiActors": [
+    "i05-technician-a",
+    "i05-technician-b"
+  ],
+  "raceOrdering": "Two GUI drafts on same revision; first committed before second submission; actual concurrent API race reused separately",
+  "sentCommandTypes": [
+    {
+      "actor": "technician-b",
+      "type": "connections.createBatch"
+    },
+    {
+      "actor": "technician-a",
+      "type": "connections.createBatch"
+    },
+    {
+      "actor": "technician-a",
+      "type": "connections.createBatch"
+    }
+  ]
+}

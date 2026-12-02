@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-01",
+  "sources": [
+    "https://www.postgresql.org/docs/17/functions-datetime.html",
+    "https://www.postgresql.org/docs/17/tutorial-transactions.html",
+    "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/logging/?view=aspnetcore-10.0"
+  ],
+  "reuse": [
+    "Current schema51 and complete candidate51-A03-01",
+    "operation / operation_cancellation / audit_event and v2 evidence",
+    "Current finite audit projection and ILogger"
+  ],
+  "decision": "30d is minimum conservation, not automatic TTL; no automatic purge of operations, fences, evidence or audit. Add focused proof and bounded offline export of existing public metadata, without raw logs, new endpoint, dependencies or product build.",
+  "ruling": "a04_scope_review: conservative retention within current scope; lost total history is not anti-replay protected; trace correlation is only observed not universal.",
+  "dAccessed": false,
+  "vmAccessed": false,
+  "newDependencies": false
+}

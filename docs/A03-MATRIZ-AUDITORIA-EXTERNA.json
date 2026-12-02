@@ -1,0 +1,2928 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-01",
+  "purpose": "A03 static coverage and honest limits outside21; not75newfeatures/tests/points",
+  "uniqueActionCount": 75,
+  "typedAdministrativeFormsUnchanged": 21,
+  "sqlSchema": 51,
+  "sourcePins": {
+    "development/server/src/RackClick.Server/InventoryStore.cs": "0c492463912c16cf78c88ba50d9740c213a3225e8f8c60b9e3a694bbcaea31b5",
+    "development/server/src/RackClick.Server/InventoryCompensationV2.cs": "0955e3db6cd74812e07e308d144796d3633b2d6966ba531ff246b094ad5fba46",
+    "development/server/src/RackClick.Server/OperationCancellation.cs": "99097e95d6e0c1ce576308a61ee484200cccc5f9b4da6f8811ff0aa526f5daff",
+    "development/server/src/RackClick.Server/InventoryReports.cs": "478ee8d7a4d01395b4a028985826e57078ed90786bcb22dee5354c6852ccd439",
+    "development/server/src/RackClick.Server/InventorySpreadsheetReports.cs": "9fe12235bdb4e994d807b7698432a0632410e0a7f67645ce5f7e816746689caa",
+    "development/server/src/RackClick.Server/InventoryPrintableReports.cs": "4f8cebc0340c661af3b06c756f1cb38164c48bf7c3b164c480312b0338a26346",
+    "development/server/src/RackClick.Server/InventoryRackSvgReports.cs": "6c7b2d25a0ada37cc8f5d5b6491ea25f145c94da79424a04907038bca38a8e73",
+    "development/server/src/RackClick.Server/InventoryRc9ExcelReports.cs": "6ec34257ef9e77582ea43c01bba2fa9d51a408b80a36d7f1bbc43b45c8a8498d",
+    "development/server/src/RackClick.Server/InventoryJsonExport.cs": "c69d7385d2e6ba65dcf3046a274a019b88e0fc28ee7b48e4e6554f073d4feb38",
+    "development/server/src/RackClick.Server/InventoryDataAdministration.cs": "46c6c2e5635efb0d36a0d29fc51c3fec9262be9b99b267c450f0e3a221319481",
+    "development/server/src/RackClick.Server/InventoryDataAdministrationCancellation.cs": "642e545569dea9b801d3147cbc58cf7f58c5161e99552c545d69f333916a619e",
+    "development/server/src/RackClick.Server/UserCatalogFavorites.cs": "3bcabeced65fb275b649123e783d707335b22cc9f6868832f1f5abb7120135ef",
+    "development/server/src/RackClick.Server/UserPreferences.cs": "3ce7de385d5983b1b415830aaadc5df74b86a5f3dc8406f5a2dd8ff215556c77",
+    "development/server/src/RackClick.Server/UserPortColors.cs": "4fd76fa529493db8b9fde3c1600acb054f0a6747d082f165ca7b2a8a9a11237e",
+    "development/server/src/RackClick.Server/UserCategoryColors.cs": "34ad600d30b17cedb5d7ad0f4252f4f43fd1fa87c22160823cff2b3ef635fd23",
+    "development/server/src/RackClick.Server/PrivateDeviceTemplates.cs": "227202cbd650276101e84a3bbf5f89520f823701e88d751e28e44f57269c2a19",
+    "development/server/src/RackClick.Server/PrivateTemplateConfigurations.cs": "5f73acb14c11a2b7f6b6612e53f5f611576bd39e12380fa37a0918785506aada",
+    "development/server/src/RackClick.Server/SharedDeviceTemplates.cs": "d36c1ed6d2733a4d5a78efc03ee55b11e7f2fa759601fb68d56d043eaa44a6b0",
+    "development/server/src/RackClick.Server/MfaStore.Enrollment.cs": "81a91f73f79d225704f3c4a4a7e77707ebe33c433f0f0c9d4e46e54ac926d710",
+    "development/server/src/RackClick.Server/MfaAccountManagement.cs": "03008ddfc1d4002fd7ed481d7dd5da2cd6253b85e43846ceeac03466561559ca",
+    "development/server/src/RackClick.Server/MfaAccountRecoveryCodes.cs": "64a02c6ddb58f717f84d1941dce68ff2d819a99f408513056e55ef3f7827c32d",
+    "development/server/src/RackClick.Server/MfaStore.Recovery.cs": "f41dc09ec146884333dbf4a27bffe5b54554eee65c73d6af5aa52be79612171b",
+    "development/server/src/RackClick.Server/MfaGraceEnforcement.cs": "e40534d51f5ebe224310a88928836c0ae0552010f5ca6f148ba939bdbdf8a60d",
+    "development/server/src/RackClick.Server/MfaPolicyAdministration.cs": "22d7221cd20a44163bf9cf293d06860a1e825a96d524c80060e3464526bfbdb6",
+    "development/server/src/RackClick.Server/RecoveryAdministrator.cs": "1276e1631dc2eff329f1ea81e8f15ef0f9539e26a62e5fcc4f83f31873238288",
+    "development/server/src/RackClick.Server/InventoryCompensationCancellationV2.cs": "2a238bc0a84f672d757df52aecda378a2023744b414645baefb8f3db978493a8"
+  },
+  "actions": [
+    {
+      "action": "inventory.site.create",
+      "family": "inventory",
+      "producer": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "customer",
+        "directObjects": "recurso directo; cliente y changeDetails cuando esa forma los captura",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "cliente r→r+1",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "captured by producer; resourceId alone does not publish an inferred hierarchy",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C2: la descripción tipada propia no incluye todas las familias; máximo512entidades/lado y límites explícitos. No sustituye contexto21.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "inventory.site.update",
+      "family": "inventory",
+      "producer": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "customer",
+        "directObjects": "recurso directo; cliente y changeDetails cuando esa forma los captura",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "cliente r→r+1",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "captured by producer; resourceId alone does not publish an inferred hierarchy",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C2: la descripción tipada propia no incluye todas las familias; máximo512entidades/lado y límites explícitos. No sustituye contexto21.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "inventory.site.delete",
+      "family": "inventory",
+      "producer": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "customer",
+        "directObjects": "recurso directo; cliente y changeDetails cuando esa forma los captura",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "cliente r→r+1",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "captured by producer; resourceId alone does not publish an inferred hierarchy",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C2: la descripción tipada propia no incluye todas las familias; máximo512entidades/lado y límites explícitos. No sustituye contexto21.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "inventory.building.create",
+      "family": "inventory",
+      "producer": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "customer",
+        "directObjects": "recurso directo; cliente y changeDetails cuando esa forma los captura",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "cliente r→r+1",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "captured by producer; resourceId alone does not publish an inferred hierarchy",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C2: la descripción tipada propia no incluye todas las familias; máximo512entidades/lado y límites explícitos. No sustituye contexto21.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "inventory.building.update",
+      "family": "inventory",
+      "producer": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "customer",
+        "directObjects": "recurso directo; cliente y changeDetails cuando esa forma los captura",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "cliente r→r+1",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "captured by producer; resourceId alone does not publish an inferred hierarchy",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C2: la descripción tipada propia no incluye todas las familias; máximo512entidades/lado y límites explícitos. No sustituye contexto21.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "inventory.building.delete",
+      "family": "inventory",
+      "producer": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "customer",
+        "directObjects": "recurso directo; cliente y changeDetails cuando esa forma los captura",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "cliente r→r+1",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "captured by producer; resourceId alone does not publish an inferred hierarchy",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C2: la descripción tipada propia no incluye todas las familias; máximo512entidades/lado y límites explícitos. No sustituye contexto21.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "inventory.room.create",
+      "family": "inventory",
+      "producer": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "customer",
+        "directObjects": "recurso directo; cliente y changeDetails cuando esa forma los captura",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "cliente r→r+1",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "captured by producer; resourceId alone does not publish an inferred hierarchy",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C2: la descripción tipada propia no incluye todas las familias; máximo512entidades/lado y límites explícitos. No sustituye contexto21.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "inventory.room.update",
+      "family": "inventory",
+      "producer": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "customer",
+        "directObjects": "recurso directo; cliente y changeDetails cuando esa forma los captura",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "cliente r→r+1",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "captured by producer; resourceId alone does not publish an inferred hierarchy",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C2: la descripción tipada propia no incluye todas las familias; máximo512entidades/lado y límites explícitos. No sustituye contexto21.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "inventory.room.delete",
+      "family": "inventory",
+      "producer": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "customer",
+        "directObjects": "recurso directo; cliente y changeDetails cuando esa forma los captura",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "cliente r→r+1",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "captured by producer; resourceId alone does not publish an inferred hierarchy",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C2: la descripción tipada propia no incluye todas las familias; máximo512entidades/lado y límites explícitos. No sustituye contexto21.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "inventory.rack.create",
+      "family": "inventory",
+      "producer": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "customer",
+        "directObjects": "recurso directo; cliente y changeDetails cuando esa forma los captura",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "cliente r→r+1",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "captured by producer; resourceId alone does not publish an inferred hierarchy",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C2: la descripción tipada propia no incluye todas las familias; máximo512entidades/lado y límites explícitos. No sustituye contexto21.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "inventory.rack.update",
+      "family": "inventory",
+      "producer": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "customer",
+        "directObjects": "recurso directo; cliente y changeDetails cuando esa forma los captura",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "cliente r→r+1",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "captured by producer; resourceId alone does not publish an inferred hierarchy",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C2: la descripción tipada propia no incluye todas las familias; máximo512entidades/lado y límites explícitos. No sustituye contexto21.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "inventory.rack.assignRoom",
+      "family": "inventory",
+      "producer": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "customer",
+        "directObjects": "recurso directo; cliente y changeDetails cuando esa forma los captura",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "cliente r→r+1",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "captured by producer; resourceId alone does not publish an inferred hierarchy",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C2: la descripción tipada propia no incluye todas las familias; máximo512entidades/lado y límites explícitos. No sustituye contexto21.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "inventory.device.create",
+      "family": "inventory",
+      "producer": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "customer",
+        "directObjects": "recurso directo; cliente y changeDetails cuando esa forma los captura",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "cliente r→r+1",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "captured by producer; resourceId alone does not publish an inferred hierarchy",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C2: la descripción tipada propia no incluye todas las familias; máximo512entidades/lado y límites explícitos. No sustituye contexto21.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "inventory.device.update",
+      "family": "inventory",
+      "producer": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "customer",
+        "directObjects": "recurso directo; cliente y changeDetails cuando esa forma los captura",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "cliente r→r+1",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "captured by producer; resourceId alone does not publish an inferred hierarchy",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C2: la descripción tipada propia no incluye todas las familias; máximo512entidades/lado y límites explícitos. No sustituye contexto21.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "inventory.device.move",
+      "family": "inventory",
+      "producer": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "customer",
+        "directObjects": "recurso directo; cliente y changeDetails cuando esa forma los captura",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "cliente r→r+1",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "captured by producer; resourceId alone does not publish an inferred hierarchy",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C2: la descripción tipada propia no incluye todas las familias; máximo512entidades/lado y límites explícitos. No sustituye contexto21.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "inventory.device.reorder",
+      "family": "inventory",
+      "producer": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "customer",
+        "directObjects": "recurso directo; cliente y changeDetails cuando esa forma los captura",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "cliente r→r+1",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "captured by producer; resourceId alone does not publish an inferred hierarchy",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C2: la descripción tipada propia no incluye todas las familias; máximo512entidades/lado y límites explícitos. No sustituye contexto21.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "inventory.rack.createHardware",
+      "family": "inventory",
+      "producer": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "customer",
+        "directObjects": "recurso directo; cliente y changeDetails cuando esa forma los captura",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "cliente r→r+1",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "captured by producer; resourceId alone does not publish an inferred hierarchy",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C2: la descripción tipada propia no incluye todas las familias; máximo512entidades/lado y límites explícitos. No sustituye contexto21.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "inventory.device.createHardware",
+      "family": "inventory",
+      "producer": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "customer",
+        "directObjects": "recurso directo; cliente y changeDetails cuando esa forma los captura",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "cliente r→r+1",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "captured by producer; resourceId alone does not publish an inferred hierarchy",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C2: la descripción tipada propia no incluye todas las familias; máximo512entidades/lado y límites explícitos. No sustituye contexto21.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "inventory.device.createFromCatalog",
+      "family": "inventory",
+      "producer": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "customer",
+        "directObjects": "recurso directo; cliente y changeDetails cuando esa forma los captura",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "cliente r→r+1",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "captured by producer; resourceId alone does not publish an inferred hierarchy",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C2: la descripción tipada propia no incluye todas las familias; máximo512entidades/lado y límites explícitos. No sustituye contexto21.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "inventory.device.createFromPrivateTemplate",
+      "family": "inventory",
+      "producer": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "customer",
+        "directObjects": "recurso directo; cliente y changeDetails cuando esa forma los captura",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "cliente r→r+1",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "captured by producer; resourceId alone does not publish an inferred hierarchy",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C2: la descripción tipada propia no incluye todas las familias; máximo512entidades/lado y límites explícitos. No sustituye contexto21.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "inventory.device.createFromSharedTemplate",
+      "family": "inventory",
+      "producer": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "customer",
+        "directObjects": "recurso directo; cliente y changeDetails cuando esa forma los captura",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "cliente r→r+1",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "captured by producer; resourceId alone does not publish an inferred hierarchy",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C2: la descripción tipada propia no incluye todas las familias; máximo512entidades/lado y límites explícitos. No sustituye contexto21.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "inventory.ports.update",
+      "family": "inventory",
+      "producer": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "customer",
+        "directObjects": "recurso directo; cliente y changeDetails cuando esa forma los captura",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "cliente r→r+1",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "captured by producer; resourceId alone does not publish an inferred hierarchy",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C2: la descripción tipada propia no incluye todas las familias; máximo512entidades/lado y límites explícitos. No sustituye contexto21.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "inventory.operations.compensate",
+      "family": "inventory",
+      "producer": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "additionalProducers": [
+        "development/server/src/RackClick.Server/InventoryCompensationV2.cs"
+      ],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "customer",
+        "directObjects": "recurso directo; cliente y changeDetails cuando esa forma los captura",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "cliente r→r+1",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "captured by producer; resourceId alone does not publish an inferred hierarchy",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C2: la descripción tipada propia no incluye todas las familias; máximo512entidades/lado y límites explícitos. No sustituye contexto21.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "inventory.connections.create",
+      "family": "inventory",
+      "producer": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "customer",
+        "directObjects": "recurso directo; cliente y changeDetails cuando esa forma los captura",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "cliente r→r+1",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "captured by producer; resourceId alone does not publish an inferred hierarchy",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C2: la descripción tipada propia no incluye todas las familias; máximo512entidades/lado y límites explícitos. No sustituye contexto21.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "inventory.connections.createBatch",
+      "family": "inventory",
+      "producer": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "customer",
+        "directObjects": "recurso directo; cliente y changeDetails cuando esa forma los captura",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "cliente r→r+1",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "captured by producer; resourceId alone does not publish an inferred hierarchy",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C2: la descripción tipada propia no incluye todas las familias; máximo512entidades/lado y límites explícitos. No sustituye contexto21.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "inventory.connections.update",
+      "family": "inventory",
+      "producer": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "customer",
+        "directObjects": "recurso directo; cliente y changeDetails cuando esa forma los captura",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "cliente r→r+1",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "captured by producer; resourceId alone does not publish an inferred hierarchy",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C2: la descripción tipada propia no incluye todas las familias; máximo512entidades/lado y límites explícitos. No sustituye contexto21.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "inventory.connections.disconnect",
+      "family": "inventory",
+      "producer": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "customer",
+        "directObjects": "recurso directo; cliente y changeDetails cuando esa forma los captura",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "cliente r→r+1",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "captured by producer; resourceId alone does not publish an inferred hierarchy",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C2: la descripción tipada propia no incluye todas las familias; máximo512entidades/lado y límites explícitos. No sustituye contexto21.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "inventory.connections.reconnect",
+      "family": "inventory",
+      "producer": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "customer",
+        "directObjects": "recurso directo; cliente y changeDetails cuando esa forma los captura",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "cliente r→r+1",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "captured by producer; resourceId alone does not publish an inferred hierarchy",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C2: la descripción tipada propia no incluye todas las familias; máximo512entidades/lado y límites explícitos. No sustituye contexto21.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "inventory.rack.delete",
+      "family": "inventory",
+      "producer": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "customer",
+        "directObjects": "recurso directo; cliente y changeDetails cuando esa forma los captura",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "cliente r→r+1",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "captured by producer; resourceId alone does not publish an inferred hierarchy",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C2: la descripción tipada propia no incluye todas las familias; máximo512entidades/lado y límites explícitos. No sustituye contexto21.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "inventory.device.delete",
+      "family": "inventory",
+      "producer": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "customer",
+        "directObjects": "recurso directo; cliente y changeDetails cuando esa forma los captura",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "cliente r→r+1",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "captured by producer; resourceId alone does not publish an inferred hierarchy",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C2: la descripción tipada propia no incluye todas las familias; máximo512entidades/lado y límites explícitos. No sustituye contexto21.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "inventory.devices.delete",
+      "family": "inventory",
+      "producer": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "customer",
+        "directObjects": "recurso directo; cliente y changeDetails cuando esa forma los captura",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "cliente r→r+1",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "captured by producer; resourceId alone does not publish an inferred hierarchy",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C2: la descripción tipada propia no incluye todas las familias; máximo512entidades/lado y límites explícitos. No sustituye contexto21.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "inventory.device.editPortGroups",
+      "family": "inventory",
+      "producer": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "customer",
+        "directObjects": "recurso directo; cliente y changeDetails cuando esa forma los captura",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "cliente r→r+1",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "captured by producer; resourceId alone does not publish an inferred hierarchy",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C2: la descripción tipada propia no incluye todas las familias; máximo512entidades/lado y límites explícitos. No sustituye contexto21.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "inventory.rack.duplicate",
+      "family": "inventory",
+      "producer": "development/server/src/RackClick.Server/InventoryStore.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "customer",
+        "directObjects": "recurso directo; cliente y changeDetails cuando esa forma los captura",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "cliente r→r+1",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "captured by producer; resourceId alone does not publish an inferred hierarchy",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C2: la descripción tipada propia no incluye todas las familias; máximo512entidades/lado y límites explícitos. No sustituye contexto21.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "inventory.operations.redo",
+      "family": "compensation",
+      "producer": "development/server/src/RackClick.Server/InventoryCompensationV2.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "customer",
+        "directObjects": "operación original/causal, dirección y evidencia",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "cliente r→r+1",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "captured by producer; resourceId alone does not publish an inferred hierarchy",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C2: original/redo conservan sus IDs capturados; no reconstruir desde el estado actual.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "operation.cancel",
+      "family": "cancellation",
+      "producer": "development/server/src/RackClick.Server/OperationCancellation.cs",
+      "additionalProducers": [
+        "development/server/src/RackClick.Server/InventoryCompensationCancellationV2.cs"
+      ],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "customer",
+        "directObjects": "cliente; IDs finitos de intención y causalv2 cuando están presentes",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "cliente estable r→r",
+        "outcome": "cancelled",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "captured by producer; resourceId alone does not publish an inferred hierarchy",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C2: intención no acredita existencia/ejecución. Mapa cerrado;256UUID agregados máximo, truncado explícito. Tipo no reconocido/malformado no recibe objetivos inventados.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "reports.csv.generate",
+      "family": "report",
+      "producer": "development/server/src/RackClick.Server/InventoryReports.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "customer",
+        "directObjects": "cliente; rack/filtros y recuentos según formato",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "sourceRevision estable; no cambia inventario",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "captured by producer; resourceId alone does not publish an inferred hierarchy",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C3: informe/exportJSON no es backupPostgreSQL. Commit de artefacto/recibo no demuestra entrega al navegador.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "reports.xlsx.generate",
+      "family": "report",
+      "producer": "development/server/src/RackClick.Server/InventorySpreadsheetReports.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "customer",
+        "directObjects": "cliente; rack/filtros y recuentos según formato",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "sourceRevision estable; no cambia inventario",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "captured by producer; resourceId alone does not publish an inferred hierarchy",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C3: informe/exportJSON no es backupPostgreSQL. Commit de artefacto/recibo no demuestra entrega al navegador.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "reports.printable.generate",
+      "family": "report",
+      "producer": "development/server/src/RackClick.Server/InventoryPrintableReports.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "customer",
+        "directObjects": "cliente; rack/filtros y recuentos según formato",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "sourceRevision estable; no cambia inventario",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "captured by producer; resourceId alone does not publish an inferred hierarchy",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C3: informe/exportJSON no es backupPostgreSQL. Commit de artefacto/recibo no demuestra entrega al navegador.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "reports.rackSvg.generate",
+      "family": "report",
+      "producer": "development/server/src/RackClick.Server/InventoryRackSvgReports.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "customer",
+        "directObjects": "cliente; rack/filtros y recuentos según formato",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "sourceRevision estable; no cambia inventario",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "captured by producer; resourceId alone does not publish an inferred hierarchy",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C3: informe/exportJSON no es backupPostgreSQL. Commit de artefacto/recibo no demuestra entrega al navegador.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "reports.xlsHtml.generate",
+      "family": "report",
+      "producer": "development/server/src/RackClick.Server/InventoryRc9ExcelReports.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "customer",
+        "directObjects": "cliente; rack/filtros y recuentos según formato",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "sourceRevision estable; no cambia inventario",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "captured by producer; resourceId alone does not publish an inferred hierarchy",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C3: informe/exportJSON no es backupPostgreSQL. Commit de artefacto/recibo no demuestra entrega al navegador.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "inventory.json.export",
+      "family": "report",
+      "producer": "development/server/src/RackClick.Server/InventoryJsonExport.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "customer",
+        "directObjects": "cliente; rack/filtros y recuentos según formato",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "sourceRevision estable; no cambia inventario",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "captured by producer; resourceId alone does not publish an inferred hierarchy",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C3: informe/exportJSON no es backupPostgreSQL. Commit de artefacto/recibo no demuestra entrega al navegador.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "inventory.data.backup",
+      "family": "data",
+      "producer": "development/server/src/RackClick.Server/InventoryDataAdministration.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "systemhaus",
+        "directObjects": "House; formato/conteos/bytes/hash agregados",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "backup r→r; restore/demo r→r+1",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "notApplicable",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C5: alcance global y metadatos agregados, sin UUID de cada objeto importado ni datos de seguridad/preferencias. No dump físico.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "inventory.data.restore",
+      "family": "data",
+      "producer": "development/server/src/RackClick.Server/InventoryDataAdministration.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "systemhaus",
+        "directObjects": "House; formato/conteos/bytes/hash agregados",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "backup r→r; restore/demo r→r+1",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "notApplicable",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C5: alcance global y metadatos agregados, sin UUID de cada objeto importado ni datos de seguridad/preferencias. No dump físico.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "inventory.data.demo50",
+      "family": "data",
+      "producer": "development/server/src/RackClick.Server/InventoryDataAdministration.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "systemhaus",
+        "directObjects": "House; formato/conteos/bytes/hash agregados",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "backup r→r; restore/demo r→r+1",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "notApplicable",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C5: alcance global y metadatos agregados, sin UUID de cada objeto importado ni datos de seguridad/preferencias. No dump físico.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "inventory.data.cancel",
+      "family": "dataCancel",
+      "producer": "development/server/src/RackClick.Server/InventoryDataAdministrationCancellation.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "systemhaus",
+        "directObjects": "House/acción pretendida/estado esperado",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "House estable r→r",
+        "outcome": "cancelled",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "notApplicable",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C5: fence de intención, no deshacer un restore previamente confirmado.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "user.catalogFavorite.set",
+      "family": "personal",
+      "producer": "development/server/src/RackClick.Server/UserCatalogFavorites.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "actor",
+        "directObjects": "dueño y clave/configuración finita según escritor",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "revisión personal; no-op/cancel r→r",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "notApplicable",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C2/C3: no inventar cliente/House como agregado de revisión. UserCategoryColors usa literalcancel distinto.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "user.catalogFavorite.set.cancel",
+      "family": "personal",
+      "producer": "development/server/src/RackClick.Server/UserCatalogFavorites.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "actor",
+        "directObjects": "dueño y clave/configuración finita según escritor",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "revisión personal; no-op/cancel r→r",
+        "outcome": "cancelled",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "notApplicable",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C2/C3: no inventar cliente/House como agregado de revisión. UserCategoryColors usa literalcancel distinto.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "user.preference.set",
+      "family": "personal",
+      "producer": "development/server/src/RackClick.Server/UserPreferences.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "actor",
+        "directObjects": "dueño y clave/configuración finita según escritor",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "revisión personal; no-op/cancel r→r",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "notApplicable",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C2/C3: no inventar cliente/House como agregado de revisión. UserCategoryColors usa literalcancel distinto.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "user.preference.set.cancel",
+      "family": "personal",
+      "producer": "development/server/src/RackClick.Server/UserPreferences.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "actor",
+        "directObjects": "dueño y clave/configuración finita según escritor",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "revisión personal; no-op/cancel r→r",
+        "outcome": "cancelled",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "notApplicable",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C2/C3: no inventar cliente/House como agregado de revisión. UserCategoryColors usa literalcancel distinto.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "user.portColors.set",
+      "family": "personal",
+      "producer": "development/server/src/RackClick.Server/UserPortColors.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "actor",
+        "directObjects": "dueño y clave/configuración finita según escritor",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "revisión personal; no-op/cancel r→r",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "notApplicable",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C2/C3: no inventar cliente/House como agregado de revisión. UserCategoryColors usa literalcancel distinto.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "user.portColors.set.cancel",
+      "family": "personal",
+      "producer": "development/server/src/RackClick.Server/UserPortColors.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "actor",
+        "directObjects": "dueño y clave/configuración finita según escritor",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "revisión personal; no-op/cancel r→r",
+        "outcome": "cancelled",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "notApplicable",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C2/C3: no inventar cliente/House como agregado de revisión. UserCategoryColors usa literalcancel distinto.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "user.categoryColors.set",
+      "family": "personal",
+      "producer": "development/server/src/RackClick.Server/UserCategoryColors.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "actor",
+        "directObjects": "dueño y clave/configuración finita según escritor",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "revisión personal; no-op/cancel r→r",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "notApplicable",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C2/C3: no inventar cliente/House como agregado de revisión. UserCategoryColors usa literalcancel distinto.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "user.categoryColors.cancel",
+      "family": "personal",
+      "producer": "development/server/src/RackClick.Server/UserCategoryColors.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "actor",
+        "directObjects": "dueño y clave/configuración finita según escritor",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "revisión personal; no-op/cancel r→r",
+        "outcome": "cancelled",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "notApplicable",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C2/C3: no inventar cliente/House como agregado de revisión. UserCategoryColors usa literalcancel distinto.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "user.deviceTemplate.capture",
+      "family": "private",
+      "producer": "development/server/src/RackClick.Server/PrivateDeviceTemplates.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "actor",
+        "directObjects": "plantilla normal; IDs de plantilla/dispositivo recibidos como intención cuando existen",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "revisión personal; no-op/cancel r→r",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "notApplicable",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C2: cancelar alta no crea UUID de plantilla. Sólo escalaresUUID conocidos; no definición/arbitrario ni existencia inferida.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "user.deviceTemplate.capture.cancel",
+      "family": "private",
+      "producer": "development/server/src/RackClick.Server/PrivateDeviceTemplates.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "actor",
+        "directObjects": "plantilla normal; IDs de plantilla/dispositivo recibidos como intención cuando existen",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "revisión personal; no-op/cancel r→r",
+        "outcome": "cancelled",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "notApplicable",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C2: cancelar alta no crea UUID de plantilla. Sólo escalaresUUID conocidos; no definición/arbitrario ni existencia inferida.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "user.deviceTemplate.deactivate",
+      "family": "private",
+      "producer": "development/server/src/RackClick.Server/PrivateDeviceTemplates.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "actor",
+        "directObjects": "plantilla normal; IDs de plantilla/dispositivo recibidos como intención cuando existen",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "revisión personal; no-op/cancel r→r",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "notApplicable",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C2: cancelar alta no crea UUID de plantilla. Sólo escalaresUUID conocidos; no definición/arbitrario ni existencia inferida.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "user.deviceTemplate.deactivate.cancel",
+      "family": "private",
+      "producer": "development/server/src/RackClick.Server/PrivateDeviceTemplates.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "actor",
+        "directObjects": "plantilla normal; IDs de plantilla/dispositivo recibidos como intención cuando existen",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "revisión personal; no-op/cancel r→r",
+        "outcome": "cancelled",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "notApplicable",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C2: cancelar alta no crea UUID de plantilla. Sólo escalaresUUID conocidos; no definición/arbitrario ni existencia inferida.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "user.deviceTemplate.rename",
+      "family": "private",
+      "producer": "development/server/src/RackClick.Server/PrivateDeviceTemplates.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "actor",
+        "directObjects": "plantilla normal; IDs de plantilla/dispositivo recibidos como intención cuando existen",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "revisión personal; no-op/cancel r→r",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "notApplicable",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C2: cancelar alta no crea UUID de plantilla. Sólo escalaresUUID conocidos; no definición/arbitrario ni existencia inferida.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "user.deviceTemplate.rename.cancel",
+      "family": "private",
+      "producer": "development/server/src/RackClick.Server/PrivateDeviceTemplates.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "actor",
+        "directObjects": "plantilla normal; IDs de plantilla/dispositivo recibidos como intención cuando existen",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "revisión personal; no-op/cancel r→r",
+        "outcome": "cancelled",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "notApplicable",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C2: cancelar alta no crea UUID de plantilla. Sólo escalaresUUID conocidos; no definición/arbitrario ni existencia inferida.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "user.deviceTemplate.create",
+      "family": "privateConfig",
+      "producer": "development/server/src/RackClick.Server/PrivateTemplateConfigurations.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "actor",
+        "directObjects": "plantilla creada o dueño como intención sin UUID creado",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "revisión personal; cancel estable",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "notApplicable",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C2: configuración nueva no tiene dispositivo fuente. No inventar objeto inexistente al cancelar.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "user.deviceTemplate.create.cancel",
+      "family": "privateConfig",
+      "producer": "development/server/src/RackClick.Server/PrivateTemplateConfigurations.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "actor",
+        "directObjects": "plantilla creada o dueño como intención sin UUID creado",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "revisión personal; cancel estable",
+        "outcome": "cancelled",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "notApplicable",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C2: configuración nueva no tiene dispositivo fuente. No inventar objeto inexistente al cancelar.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "customer.deviceTemplate.publish",
+      "family": "shared",
+      "producer": "development/server/src/RackClick.Server/SharedDeviceTemplates.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "customer",
+        "directObjects": "plantilla compartida creada; metadatos de esa copia, sin UUID histórico de la fuente privada",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "revisión compartida; no-op/cancel estable",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "captured by producer; resourceId alone does not publish an inferred hierarchy",
+        "typedAdministrativeRevisionPair": "notRecorded",
+        "privateTemplateSourceUuid": "notRecorded in committed publish; no reconstruction from a live source"
+      },
+      "limitation": "C2: definición/UUID privado fuente siguen fuera del contrato público. No completar desde recursos vivos.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "customer.deviceTemplate.publish.cancel",
+      "family": "shared",
+      "producer": "development/server/src/RackClick.Server/SharedDeviceTemplates.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "customer",
+        "directObjects": "fuente privada recibida como privateTemplateId de intención sólo interna; no se crea UUID de plantilla compartida",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "revisión compartida; no-op/cancel estable",
+        "outcome": "cancelled",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "captured by producer; resourceId alone does not publish an inferred hierarchy",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C2: definición/UUID privado fuente siguen fuera del contrato público. No completar desde recursos vivos.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "customer.deviceTemplate.deactivate",
+      "family": "shared",
+      "producer": "development/server/src/RackClick.Server/SharedDeviceTemplates.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "customer",
+        "directObjects": "plantilla compartida y objetivo recibido en cancelación; fuente privada interna cuando existe",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "revisión compartida; no-op/cancel estable",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "captured by producer; resourceId alone does not publish an inferred hierarchy",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C2: definición/UUID privado fuente siguen fuera del contrato público. No completar desde recursos vivos.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "customer.deviceTemplate.deactivate.cancel",
+      "family": "shared",
+      "producer": "development/server/src/RackClick.Server/SharedDeviceTemplates.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "customer",
+        "directObjects": "plantilla compartida y objetivo recibido en cancelación; fuente privada interna cuando existe",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "revisión compartida; no-op/cancel estable",
+        "outcome": "cancelled",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "captured by producer; resourceId alone does not publish an inferred hierarchy",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C2: definición/UUID privado fuente siguen fuera del contrato público. No completar desde recursos vivos.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "auth.mfa.enrollment_started",
+      "family": "mfaPolicy",
+      "producer": "development/server/src/RackClick.Server/MfaStore.Enrollment.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "actor",
+        "directObjects": "usuario del desafío bloqueado; conteos, sin secreto",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "políticaMFA; start estable, confirm/redeem cambio observado",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "notApplicable",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "F: requestUUID interno no es requestHTTP capturado; no incluir factor/código/secreto/CSRF. Perfilv1 de contexto no aplica.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "auth.mfa.enrollment_confirmed",
+      "family": "mfaPolicy",
+      "producer": "development/server/src/RackClick.Server/MfaStore.Enrollment.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "actor",
+        "directObjects": "usuario del desafío bloqueado; conteos, sin secreto",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "políticaMFA; start estable, confirm/redeem cambio observado",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "notApplicable",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "F: requestUUID interno no es requestHTTP capturado; no incluir factor/código/secreto/CSRF. Perfilv1 de contexto no aplica.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "auth.mfa.user.enable",
+      "family": "mfaHouse",
+      "producer": "development/server/src/RackClick.Server/MfaAccountManagement.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "systemhaus",
+        "directObjects": "usuario autenticado o destino explícito; conteos finitos",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "House antes/después observados",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "notApplicable",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "F: pares sólo en JSONinterno, no proyecciónadministrativa nueva. No cambia gracia45/exención/política/recibos.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "auth.mfa.user.disable",
+      "family": "mfaHouse",
+      "producer": "development/server/src/RackClick.Server/MfaAccountManagement.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "systemhaus",
+        "directObjects": "usuario autenticado o destino explícito; conteos finitos",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "House antes/después observados",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "notApplicable",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "F: pares sólo en JSONinterno, no proyecciónadministrativa nueva. No cambia gracia45/exención/política/recibos.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "auth.mfa.user.reset",
+      "family": "mfaHouse",
+      "producer": "development/server/src/RackClick.Server/MfaAccountManagement.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "systemhaus",
+        "directObjects": "usuario autenticado o destino explícito; conteos finitos",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "House antes/después observados",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "notApplicable",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "F: pares sólo en JSONinterno, no proyecciónadministrativa nueva. No cambia gracia45/exención/política/recibos.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "auth.mfa.recovery_codes.generated",
+      "family": "mfaHouse",
+      "producer": "development/server/src/RackClick.Server/MfaAccountRecoveryCodes.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "systemhaus",
+        "directObjects": "usuario autenticado o destino explícito; conteos finitos",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "House antes/después observados",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "notApplicable",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "F: pares sólo en JSONinterno, no proyecciónadministrativa nueva. No cambia gracia45/exención/política/recibos.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "auth.mfa.recovery_code_redeemed",
+      "family": "mfaPolicy",
+      "producer": "development/server/src/RackClick.Server/MfaStore.Recovery.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "actor",
+        "directObjects": "usuario del desafío bloqueado; conteos, sin secreto",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "políticaMFA; start estable, confirm/redeem cambio observado",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "notApplicable",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "F: requestUUID interno no es requestHTTP capturado; no incluir factor/código/secreto/CSRF. Perfilv1 de contexto no aplica.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "auth.mfa.grace_expired",
+      "family": "mfaAutomatic",
+      "producer": "development/server/src/RackClick.Server/MfaGraceEnforcement.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "actor",
+        "directObjects": "usuario afectado durante login válido",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "políticaMFA antes/después observados",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "notApplicable",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "F: no es un administrador iniciador; requestUUID interno. No-op no genera evento artificial. Primera inserción admite revisionBefore=null; la aserción nueva específica cubre fila existente/no-op, no esa rama ausente.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "auth.mfa.policy.require_all",
+      "family": "localPolicy",
+      "producer": "development/server/src/RackClick.Server/MfaPolicyAdministration.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "systemhaus",
+        "directObjects": "House; actorUUID seleccionado/validado por mantenimiento local",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "House antes/después observados",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "notApplicable",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "F: etiqueta require_all no demuestra política efectiva distinta de gracia45. RequestUUID interno; operadorSO no registrado aquí.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    },
+    {
+      "action": "deployment.recover",
+      "family": "localRecovery",
+      "producer": "development/server/src/RackClick.Server/RecoveryAdministrator.cs",
+      "additionalProducers": [],
+      "captured": {
+        "actorUuid": "audit_event.actor_id",
+        "systemhausUuid": "audit_event.systemhaus_id",
+        "scope": "systemhaus",
+        "directObjects": "House, cuenta/grupo creados y conteos revocados",
+        "occurredAt": "audit_event.occurred_at timestamptz; transaction clock, not exact commit acknowledgement",
+        "revision": "House antes/después observados",
+        "outcome": "event/receipt according to producer; not a universal inventory mutation",
+        "requestId": "audit_event.request_id; internally generated for enrollment/redeem/grace/local flows, external idempotent key where the command accepts one"
+      },
+      "published": {
+        "administrativeMetadata": [
+          "id",
+          "occurredAt",
+          "actor.id",
+          "actor.userName (current JOIN, not historical name)",
+          "requestId",
+          "action",
+          "resourceId"
+        ],
+        "typedDetail": "unavailable",
+        "typedContext": "notRecorded; empty nullable fields and objects for these external actions",
+        "privateJson": false
+      },
+      "unknownOrNotApplicable": {
+        "historicalActorName": "notRecorded",
+        "humanOsOperator": "notRecorded",
+        "clientScope": "notApplicable",
+        "typedAdministrativeRevisionPair": "notRecorded"
+      },
+      "limitation": "C5/F: actor es la cuenta creada, no identidad del operadorWindows. RequestUUID interno; no secreto/materialportable.",
+      "executionCoverage": "Static producer census; do not read this row as an executed test for each literal action. Focuses and reusable historical attribution are identified separately."
+    }
+  ],
+  "otherChannels": [
+    {
+      "channel": "MFA rotation/loss witnesses",
+      "source": [
+        "MfaRotationDatabase.cs",
+        "MfaLossResetDatabase.cs"
+      ],
+      "note": "Dedicated operation/SID/version/hash/count/committedAt witnesses; no audit_event actorUUID/requestUUID inferred."
+    },
+    {
+      "channel": "Physical PostgreSQL backup",
+      "source": [
+        "tools/windows/New-RackClickDatabaseBackup.ps1",
+        "tools/windows/New-RackClickMfaDatabaseBackup.ps1"
+      ],
+      "note": "External manifest/hash/timestamp, not a fictional backup.* backend event. MFA census is explicitly read-only."
+    },
+    {
+      "channel": "Authentication diagnostics",
+      "source": [
+        "PostgresStore.cs",
+        "MfaStore"
+      ],
+      "note": "No universal login/logout/failure audit_event coverage. ILogger, counters and challenge/session rows are separate channels; no overall monitoring claim."
+    }
+  ],
+  "frozenWeightChanged": false,
+  "backfillPerformed": false,
+  "sourceRoot": ".local/github-installable-20261112/worktree",
+  "publishedSourceSnapshot": {
+    "path": ".local/a03-9195-20261201/product-source-pins.json",
+    "sha256": "f1e7b4bd6f7eccf98e5235549fd3c2c7bf80e8d13e2c620107272347e01cf1ee",
+    "files": 493
+  },
+  "sourceRootLimitation": "Census and candidate refer to the isolated worktree and frozen build snapshot, not to equivalence/completeness of the outer working tree. InventoryDataAdministrationCancellation.cs was already absent from outer ROOT before A03; it is not an A03 omission or newly copied source."
+}

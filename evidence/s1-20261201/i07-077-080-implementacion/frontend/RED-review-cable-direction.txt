@@ -1,0 +1,84 @@
+TAP version 13
+# (node:32900) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/RackClick_SVR/.local/github-installable-20261112/worktree/development/frontend/src/inventory-internal-topology.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\C:\\RackClick_SVR\\.local\\github-installable-20261112\\worktree\\development\\frontend\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: review: valid upstream external AC cable travels inlet to outlet
+ok 1 - review: valid upstream external AC cable travels inlet to outlet
+  ---
+  duration_ms: 1.376
+  type: 'test'
+  ...
+# Subtest: review: a reversed external AC cable cannot be represented as upstream
+not ok 2 - review: a reversed external AC cable cannot be represented as upstream
+  ---
+  duration_ms: 0.8515
+  type: 'test'
+  location: 'C:\\RackClick_SVR\\evidence\\s1-20261201\\i07-077-080-implementacion\\review-frontend\\probes.mjs:14:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    outlet→inlet is downstream, not upstream
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/RackClick_SVR/evidence/s1-20261201/i07-077-080-implementacion/review-frontend/probes.mjs:14:156)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: review: a data envelope cannot traverse an AC external cable
+not ok 3 - review: a data envelope cannot traverse an AC external cable
+  ---
+  duration_ms: 0.2703
+  type: 'test'
+  location: 'C:\\RackClick_SVR\\evidence\\s1-20261201\\i07-077-080-implementacion\\review-frontend\\probes.mjs:15:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    power cable is incompatible with a data trace
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/RackClick_SVR/evidence/s1-20261201/i07-077-080-implementacion/review-frontend/probes.mjs:15:139)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: review: typed removal requires acknowledgement and does not mutate live snapshot
+ok 4 - review: typed removal requires acknowledgement and does not mutate live snapshot
+  ---
+  duration_ms: 1.3255
+  type: 'test'
+  ...
+# Subtest: review: literal user labels survive all locale descriptors unchanged
+ok 5 - review: literal user labels survive all locale descriptors unchanged
+  ---
+  duration_ms: 0.2349
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 3
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 258.8831

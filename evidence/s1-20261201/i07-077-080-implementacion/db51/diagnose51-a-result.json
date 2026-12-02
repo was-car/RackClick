@@ -1,0 +1,39 @@
+{
+  "result": "FAIL",
+  "productionChanged": false,
+  "candidate50Changed": false,
+  "buildExecuted": false,
+  "dVmQaAccessed": false,
+  "oldSqlSha256": "7bd9ef0e8f83599ef7695be94e53ad69229ff0c15af269485db57ec540774905",
+  "checks": [
+    {
+      "name": "minimal-red",
+      "result": "EXPECTED_42601",
+      "error": "ERROR:  42601: syntax error at end of input"
+    },
+    {
+      "name": "minimal-parentheses",
+      "result": "PASS"
+    },
+    {
+      "name": "exact051-red",
+      "result": "EXPECTED_42601",
+      "error": "ERROR:  42601: syntax error at end of input"
+    },
+    {
+      "name": "red-transaction-rollback",
+      "result": "PASS"
+    },
+    {
+      "name": "exact051-memory-correction",
+      "result": "PASS",
+      "sqlSha256": "e41d766a7243e65d0e5b617c03cb61964e0e014a8fd1292f8abc4ad02b19e1ff"
+    }
+  ],
+  "postgresql": "17.11",
+  "failureType": "RuntimeError",
+  "labStopped": true,
+  "seconds": 14.062,
+  "sourceUnchanged": true,
+  "candidate50DllUnchanged": true
+}

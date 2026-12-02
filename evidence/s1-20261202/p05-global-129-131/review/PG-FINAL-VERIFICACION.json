@@ -1,0 +1,86 @@
+{
+  "result": "PASS",
+  "reviewerAction": "Independent TRX, source and binary pin verification; PG execution by coordinator in two fresh clusters",
+  "candidateManifestSha256": "4685a42cbd0d298d586cb3e50b015fba94cf194c8ef34030306b2e9f3f1afaf3",
+  "serverSha256": "8e85c3845d02fd470bf6bd8b711869e1627e69d14b19705f1787ffc78912824d",
+  "qualitySha256": "067f075307f90979782c98ff685bd0aeaea553e82ceb6a853d7544b4ddcac782",
+  "uniqueTests": 313,
+  "passed": 313,
+  "failed": 0,
+  "notExecuted": 0,
+  "runs": [
+    {
+      "testCount": 136,
+      "passed": 136,
+      "failed": 0,
+      "notExecuted": 0,
+      "qualitySha256": "067f075307f90979782c98ff685bd0aeaea553e82ceb6a853d7544b4ddcac782",
+      "trxSha256": "05ea8e63f02981cdaf539b32dd253f29063a186bc8449d9b2cff083961e8591a",
+      "runReceiptSha256": "54f869715045f67a401f864fb9f73361b24c3c87e3a589879273c8384eef9e54",
+      "inputPinsVerified": 105,
+      "ownClusterStopped": true
+    },
+    {
+      "testCount": 177,
+      "passed": 177,
+      "failed": 0,
+      "notExecuted": 0,
+      "qualitySha256": "067f075307f90979782c98ff685bd0aeaea553e82ceb6a853d7544b4ddcac782",
+      "trxSha256": "c611cbdadb670fec52587a851e37cfdd8cf82b8fcbf152495a45c57fcd18c976",
+      "runReceiptSha256": "29105149e1658d37447583b690862b0d2f1354d20f27ca2ffa0215c4a0815935",
+      "inputPinsVerified": 105,
+      "ownClusterStopped": true
+    }
+  ],
+  "independentReviewFocusSourceSha256": "ade1621bea3d7e338fdb0cd0221627d6d513739cf1867be46de43ecf75ac1ea5",
+  "independentReviewFocusCount": 11,
+  "independentReviewCases": [
+    {
+      "name": "RackClick.Quality.Tests.InventoryGlobalRestoreReviewTests.SuccessfulGlobalCommitInvalidatesActualPendingUndoOrRedoAndKeepsThePersistentCausalFence(redo: True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "RackClick.Quality.Tests.InventoryGlobalRestoreReviewTests.AForeignHouseClaimIsRejectedByTheForeignKeyAndTheClosedNativeInput",
+      "outcome": "Passed"
+    },
+    {
+      "name": "RackClick.Quality.Tests.InventoryGlobalRestoreReviewTests.SuccessfulGlobalCommitInvalidatesActualPendingUndoOrRedoAndKeepsThePersistentCausalFence(redo: False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "RackClick.Quality.Tests.InventoryGlobalRestoreReviewTests.CurrentAuthorityAndExpiryAreRecheckedAfterAnObservedHouseLockWait(step: \"commit\", expireSession: False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "RackClick.Quality.Tests.InventoryGlobalRestoreReviewTests.IncomingInventoryIdentityCannotReuseAnAbsentRetainedCustomerIdentity",
+      "outcome": "Passed"
+    },
+    {
+      "name": "RackClick.Quality.Tests.InventoryGlobalRestoreReviewTests.InstalledSchemaRejectsASecondHouseWithoutRelaxingItsBoundaryForTheFixture",
+      "outcome": "Passed"
+    },
+    {
+      "name": "RackClick.Quality.Tests.InventoryGlobalRestoreReviewTests.FailedGlobalCommitLeavesAnActualPreviouslyIssuedUndoConsentUsable",
+      "outcome": "Passed"
+    },
+    {
+      "name": "RackClick.Quality.Tests.InventoryGlobalRestoreReviewTests.CurrentAuthorityAndExpiryAreRecheckedAfterAnObservedHouseLockWait(step: \"commit\", expireSession: True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "RackClick.Quality.Tests.InventoryGlobalRestoreReviewTests.FinalUnionOfFiveHundredAndOneCustomersIsRejectedBeforePublishingThePlanOrChangingData",
+      "outcome": "Passed"
+    },
+    {
+      "name": "RackClick.Quality.Tests.InventoryGlobalRestoreReviewTests.CurrentAuthorityAndExpiryAreRecheckedAfterAnObservedHouseLockWait(step: \"preview\", expireSession: False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "RackClick.Quality.Tests.InventoryGlobalRestoreReviewTests.CurrentAuthorityAndExpiryAreRecheckedAfterAnObservedHouseLockWait(step: \"preview\", expireSession: True)",
+      "outcome": "Passed"
+    }
+  ],
+  "vmAccessedByReviewer": false,
+  "dAccessedByReviewer": false,
+  "databaseRunExecutedByReviewer": false
+}

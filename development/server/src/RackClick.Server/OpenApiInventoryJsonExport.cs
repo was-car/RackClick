@@ -4,13 +4,14 @@ public static partial class OpenApiDocument
 {
     private static void AddInventoryJsonExports(Dictionary<string, object?> paths, Dictionary<string, object?> schemas)
     {
+        AddInventoryRackJsonExports(paths, schemas);
         object text = Text(), uuid = Text("uuid"), revision = Obj(("type", "integer"), ("format", "int64"), ("minimum", 1));
         schemas["InventoryJsonExportRequest"] = Shape(["formatVersion", "scope"],
             ("formatVersion", Obj(("type", "integer"), ("enum", new[] { 1 }))),
             ("scope", Obj(("type", "string"), ("enum", new[] { "customer" }))));
         ((Dictionary<string, object?>)schemas["InventoryJsonExportRequest"]!)["additionalProperties"] = false;
         schemas["InventoryJsonArchive"] = Shape(["format", "scope", "filename", "contentType", "encoding", "rowCount", "byteLength", "sha256", "contentBase64"],
-            ("format", Obj(("type", "string"), ("enum", new[] { "RackClickInventory-v1" }))),
+            ("format", Obj(("type", "string"), ("enum", new[] { "RackClickInventory-v1", "RackClickInventory-v2" }))),
             ("scope", Obj(("type", "string"), ("enum", new[] { "customer" }))), ("filename", text),
             ("contentType", Obj(("type", "string"), ("enum", new[] { "application/json; charset=utf-8" }))),
             ("encoding", Obj(("type", "string"), ("enum", new[] { "utf-8" }))),

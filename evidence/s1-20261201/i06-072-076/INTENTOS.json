@@ -1,0 +1,45 @@
+{
+  "attempts": [
+    {
+      "run": "hardware-red-01",
+      "result": "FAIL",
+      "receiptSha256": "0a60e2abdc906097383f957ae01486b34d5048fed9dee02a231b1c777dd5950f",
+      "tests": 1,
+      "failures": 1,
+      "errors": 0,
+      "reason": "Product defect reproduced on original49 before edits",
+      "observedCode": "hardware_operation_unsupported",
+      "labStopped": true,
+      "serversStopped": true,
+      "candidateUnchanged": true
+    },
+    {
+      "run": "support-green-01",
+      "result": "FAIL",
+      "receiptSha256": "912bacdffa77c2efdd975bbc99ebd0433be1d18fdc545699204d711c407b0e83",
+      "tests": 7,
+      "failures": 1,
+      "errors": 0,
+      "reason": "Intermediate C# fix rejected by SQL049; transaction rolled back",
+      "observedCode": "compensation_journal_evidence_invalid",
+      "labStopped": true,
+      "serversStopped": true,
+      "candidateUnchanged": true
+    },
+    {
+      "run": "admin50-01",
+      "result": "FAIL",
+      "reason": "Harness configure aliases pg.Lab to MatrixLab; attempted native grant on source48 before explicit upgrade; no tests/build executed",
+      "receiptSha256": "5e409506acab90ae173cf69311b24c0090905365d3e2446f6e4c0b7b1cbdb70b",
+      "labStopped": true
+    }
+  ],
+  "publicationRejectedBeforeCandidate": "PUBLICACION-INTENTO01.json",
+  "first49FixNotAccepted": true,
+  "sourceCommentOnlyAfterRun": {
+    "executedSha256": "54a22346036b019c398b8b27e6ef1d681671318908fd8b5683dc06e64df297fe",
+    "finalSha256": "1f602088eeda8e99d91241d49d9f91df6a96c9210e16da887c554067ef20ffad",
+    "exactExecutedSource": "sources/test_i06_room_support.executed.py"
+  },
+  "inverseAttempts": "inverse/"
+}

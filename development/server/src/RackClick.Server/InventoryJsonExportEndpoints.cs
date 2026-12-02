@@ -7,6 +7,7 @@ public static class InventoryJsonExportEndpoints
 {
     public static void MapInventoryJsonExports(this WebApplication app, InventoryStore inventory)
     {
+        app.MapInventoryRackJsonExports(inventory);
         app.MapPost("/api/v1/customers/{id:guid}/exports/inventory-json", async Task<IResult> (Guid id, JsonElement input, HttpContext context) =>
         {
             var actor = ExportActor(context, mutation: true);

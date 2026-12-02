@@ -1,0 +1,61 @@
+{
+  "result": "PASS",
+  "schemaVersion": 51,
+  "startedUtcMeasured": "2026-12-01T08:35:48.639406+00:00",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "externalManifestSha256": "643e7e53e911de5d32c0bae651e652322f471b5aded45e77fb6bb15d26ce322e",
+  "serverSha256": "43ab34fdd85af155fe4e3d6304596a87362e7de88bf2471ecd8d38059bdaef73",
+  "candidateFileCount": 79,
+  "selectedCases": [
+    "concurrency"
+  ],
+  "sourcePins": {
+    "development/server/tests/test_i07_topology_backup_pg.py": "ab31f5b670e7b8d25147b9ed276c9793675f91bdfd1dadfaee1073081a7a8e4f",
+    "development/server/tests/test_i07_topology_api.py": "d221701f4599d1ff172169e3ef1a276bea93b463e9d3b5ceb156e1f5d938a032",
+    "development/server/tests/test_i03_faces_gui.py": "ee3d20a9de241d2d86f740de2df3253bf2bc152945ef83cdf2f7a0a2b82c8943",
+    "development/server/tests/test_i03_group_role_matrix.py": "125e84ad480c50ebadb9bd2c0a57edb12352a662d4f6b8d87a85e8eaadf3c92e",
+    "development/server/tests/test_inventory_postgres.py": "44cba628bed789f6c8a3581199d99308ccd29fbf4cf904f0cbb3ce4c32148394",
+    "development/server/tests/pg_support.py": "fa5da11b657660f5335b6b5aef17387f8d0ceca5a1b0b095d2b4a09c8cdb1de5",
+    "development/server/tests/test_postgres.py": "7d996c1dbea61f249fd2313fbeb9ebe4b76b40d19fc8ce4aed12dd0329127f3d"
+  },
+  "freshCluster": true,
+  "restrictedRuntime": true,
+  "separateOwner": true,
+  "buildExecuted": false,
+  "productModified": false,
+  "installed": false,
+  "edgeStarted": false,
+  "dAccessed": false,
+  "vmAccessed": false,
+  "realQaAccessed": false,
+  "testsRun": 1,
+  "failures": 0,
+  "errors": 0,
+  "cases": [
+    {
+      "test": "__main__.TopologyBackupPg.test_runtime_rc_owner_lock_and_rr_rejection_preserve_committed_state",
+      "status": "passed",
+      "elapsedSeconds": 11.062
+    }
+  ],
+  "observations": [
+    {
+      "case": "concurrency",
+      "twoRestrictedRuntimeSessions": true,
+      "rcWaitObservedInPgStatActivity": true,
+      "rejectedRetypeSqlState": "23514",
+      "rrDeviceSqlState": "25001",
+      "rrChildSqlState": "25001",
+      "committedInventoryJournalExact": true,
+      "ownerXminUnchangedByChild": true,
+      "successfulChildUpdateNoArtificialOwnerUpdate": true,
+      "stateSha256": "e299a6f26dfbbebbd0f2ca1e289e1db9d26a183585bdf2a26ae0b019ab1b6a17"
+    }
+  ],
+  "postgresql": "17.11",
+  "candidateUnchanged": true,
+  "labStopped": true,
+  "serversStopped": true,
+  "seconds": 20.89,
+  "testSourceSha256": "ab31f5b670e7b8d25147b9ed276c9793675f91bdfd1dadfaee1073081a7a8e4f"
+}

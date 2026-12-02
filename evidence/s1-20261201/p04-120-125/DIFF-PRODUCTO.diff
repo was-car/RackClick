@@ -1,0 +1,25 @@
+--- before/InventoryImportSource.cs
++++ after/InventoryImportSource.cs
+@@ -355,7 +355,12 @@
+     {
+         var properties = new JsonObject();
+         foreach (var item in original) if (!excluded.Contains(item.Key, StringComparer.Ordinal)) properties[item.Key] = item.Value?.DeepClone();
+-        if (original.ContainsKey("id")) properties["rc9OriginalId"] = original["id"]?.DeepClone();
++        if (original.ContainsKey("id"))
++        {
++            // Preserve all source extensions before a generated compatibility alias can replace one of them.
++            if (properties.ContainsKey("rc9OriginalId")) properties["rc9PreservedSourceFields"] = properties.DeepClone();
++            properties["rc9OriginalId"] = original["id"]?.DeepClone();
++        }
+         if (Encoding.UTF8.GetByteCount(properties.ToJsonString()) > 8192) throw new DomainError(422, "properties_too_large");
+         return properties;
+     }
+@@ -436,7 +441,7 @@
+             string rackId = build.Identity("racks", sourceKey, rackOriginal);
+             build.Add(destination, "racks", new JsonObject { ["id"] = rackId, ["roomId"] = room, ["name"] = String(assignment, "rackName"),
+                 ["location"] = ImportRc9String(rack, "location", ""), ["sizeU"] = Integer(rack, "size", 1, 1000), ["hardwareProfileKey"] = null,
+-                ["properties"] = ImportRc9Properties(rack, ["id", "name", "location", "size", "devs", "conns", "rackclickLocation"]) });
++                ["properties"] = ImportRc9Properties(rack, ["id", "name", "location", "size", "devs", "conns"]) });
+             var devices = Array(rack, "devs", InventoryDataMaximumRows);
+             for (int order = 0; order < devices.Count; order++)
+             {

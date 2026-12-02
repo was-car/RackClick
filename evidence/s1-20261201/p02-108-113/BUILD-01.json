@@ -1,0 +1,59 @@
+{
+  "result": "PASS",
+  "configuration": "Release",
+  "sdk": "10.0.401",
+  "node": "24.21.0",
+  "schema": 51,
+  "candidateFiles": 79,
+  "serverFiles": 61,
+  "frontendFiles": 18,
+  "commands": [
+    {
+      "mode": "frontend-build",
+      "exitCode": 0,
+      "privateLogSha256": "de3d812f4e0a8f655c63bc92eae3cc2aefe444b08a6a7ec32a2b9dcc926d7b2a"
+    },
+    {
+      "mode": "server-restore",
+      "exitCode": 0,
+      "privateLogSha256": "d9278aa08e6afe10ba50e46adceb26ff96f9f5260d3311603150cf59c4df888f"
+    },
+    {
+      "mode": "server-publish",
+      "exitCode": 0,
+      "privateLogSha256": "14df01eca4de7a0d3925945bec968d14d64b271bc6f453e64775d5e8babad3c8"
+    }
+  ],
+  "candidateManifestSha256": "a9fae7c24c37fd2cd0d31c08332c5ddddaff13f8ee0afb4e750eda8de511557e",
+  "serverSha256": "48f6db4f88df5f980263428207106f27aa2bb7cbb4c330a90df7939c87d16ba2",
+  "frontendSha256": "053219318a194307eb061b687b819169a39c9774ccdb2150e5ace96fbaae53b4",
+  "cssSha256": "e6a3c8747c5ed9f3928a46cfa36c6c421b6676a8a1f963a4088ab316515bbbd4",
+  "changedProductFiles": [
+    "development/frontend/src/AdminInventoryImport.jsx",
+    "development/server/src/RackClick.Server/InventoryImportEndpoints.cs",
+    "development/server/src/RackClick.Server/InventoryImportSource.cs",
+    "development/server/src/RackClick.Server/OpenApiInventoryImport.cs"
+  ],
+  "newProductSources": [
+    "development/server/src/RackClick.Server/InventoryImportInspection.cs",
+    "development/frontend/src/admin-inventory-import-inspection-words.ts",
+    "development/frontend/src/admin-inventory-import-inspection.ts",
+    "development/frontend/src/AdminInventoryImportInspection.jsx"
+  ],
+  "sql001to051Unchanged": true,
+  "dependenciesChanged": false,
+  "privateBinlogs": [
+    {
+      "name": "publish-20261201-194254--39604--K_hIEI.binlog",
+      "sha256": "653abd84c1f1a08d583eb2cd40abea4749ff260d592ba6239f5ed389ca0cfc64"
+    },
+    {
+      "name": "restore-20261201-194252--42160--vx3cSr.binlog",
+      "sha256": "b52331f44c274c19d3fbefd26fb095d9862bdbc8e74743e2a1bc160140fb3646"
+    }
+  ],
+  "defaultDistAndServerBinsNotUsedOrOverwritten": true,
+  "vmAccessed": false,
+  "dAccessed": false,
+  "installed": false
+}

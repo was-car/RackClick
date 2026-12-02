@@ -1,0 +1,46 @@
+{
+  "result": "PASS",
+  "configuration": "Release",
+  "sdk": "10.0.401",
+  "schema": 51,
+  "candidateFiles": 79,
+  "serverFiles": 61,
+  "frontendFiles": 18,
+  "commands": [
+    {
+      "mode": "server-restore",
+      "exitCode": 0,
+      "privateLogSha256": "ef7545417b0b7804209a39bd425ba597966a7f0cffb604d6a890afe87312a1d7"
+    },
+    {
+      "mode": "server-publish",
+      "exitCode": 0,
+      "privateLogSha256": "79ba4dae52965df6cd4e6c80548adfdc460241e775393fb35c77e83592aeba90"
+    }
+  ],
+  "candidateManifestSha256": "5a88ef6ecec8692d97177e0c271291bd2a98165aa8b50243a16bbb61bf1ff82f",
+  "serverSha256": "9df91cb5b4bc7273046604cb53b199468565324cfe61cf62d530b19057c3d7cd",
+  "frontendSha256": "a15db10b797f5fd3a00dfe511a3c32c458859431ad3b4cfb9d23162999e0e47a",
+  "cssSha256": "e6a3c8747c5ed9f3928a46cfa36c6c421b6676a8a1f963a4088ab316515bbbd4",
+  "changedProductFiles": [
+    "development/server/src/RackClick.Server/InventoryImportSource.cs"
+  ],
+  "newProductSources": [],
+  "frontendReusedByteExactlyFromP03": true,
+  "sql001to051Unchanged": true,
+  "dependenciesChanged": false,
+  "privateBinlogs": [
+    {
+      "name": "publish-20261201-210423--45516--BDW1ka.binlog",
+      "sha256": "3b8c77b90ea0620e5aba4084cfb566a0dbd15a8b03f72da39eab748d6aa45d6d"
+    },
+    {
+      "name": "restore-20261201-210422--22796--+nNOPH.binlog",
+      "sha256": "b42c3be0f121fb0ba72d2f47da4b91b29b92704a84e2fb192f5fc8db9f76b419"
+    }
+  ],
+  "defaultDistAndServerBinsNotUsedOrOverwritten": true,
+  "vmAccessed": false,
+  "dAccessed": false,
+  "installed": false
+}

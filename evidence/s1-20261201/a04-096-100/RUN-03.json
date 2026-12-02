@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "result": "PASS",
+  "startedUtc": "2026-12-01T14:24:30.488271+00:00",
+  "schema": 51,
+  "candidateManifestSha256": "c878d27c0e5f1814e1ea5c67615b34fa17431c85d1deab86767cc74292c7cf00",
+  "candidateFiles": 79,
+  "serverSha256": "1b00ac5f887cad91e63a2dbe62e713814d186f6227e819b9178046f696b159f9",
+  "frontendSha256": "92c305bed921b749a3183391bd5c8471cb51c9fd0dad02e59e7ca72939a1333a",
+  "sourcePins": {
+    "development/server/tests/pg_support.py": "fa5da11b657660f5335b6b5aef17387f8d0ceca5a1b0b095d2b4a09c8cdb1de5",
+    "development/server/tests/test_a04_operation_retention.py": "3bed099e322ebdd20cdf5308d72098dbdafcd8c9505978f6770716cf7d2735fa",
+    "development/server/tests/test_i03_faces_gui.py": "ee3d20a9de241d2d86f740de2df3253bf2bc152945ef83cdf2f7a0a2b82c8943",
+    "development/server/tests/test_i03_group_role_matrix.py": "125e84ad480c50ebadb9bd2c0a57edb12352a662d4f6b8d87a85e8eaadf3c92e",
+    "development/server/tests/test_i07_topology_api.py": "d221701f4599d1ff172169e3ef1a276bea93b463e9d3b5ceb156e1f5d938a032",
+    "development/server/tests/test_inventory_postgres.py": "44cba628bed789f6c8a3581199d99308ccd29fbf4cf904f0cbb3ce4c32148394",
+    "development/server/tests/test_postgres.py": "7d996c1dbea61f249fd2313fbeb9ebe4b76b40d19fc8ce4aed12dd0329127f3d"
+  },
+  "platform": "Windows-11-10.0.26300-SP0",
+  "selectedCases": [
+    "test_missing_original_journal_manifest_rejects_without_reconstruction_or_execution",
+    "test_old_transactional_audit_paginates_correlates_scope_and_keeps_actor_identity"
+  ],
+  "fixture": "fresh isolated PG17; real TCP HTTP; synthetic only",
+  "retentionPolicy": "Minimum30d; conservative indefinite retention while the database remains intact; no purge/TTL added",
+  "boundaryPrecision": "PG UTC anchor exactness, with HTTP elapsed; no OS clock changes",
+  "researchedSources": [
+    "https://www.postgresql.org/docs/17/functions-datetime.html",
+    "https://www.postgresql.org/docs/17/functions-aggregate.html"
+  ],
+  "reuseDecision": "Reuse A03/ApiLab/MatrixLab/configure and native v2 TopologyApi.inverse; no new dependencies",
+  "buildExecuted": false,
+  "productModified": false,
+  "installed": false,
+  "mfaProvider": false,
+  "vmAccessed": false,
+  "dAccessed": false,
+  "realQaAccessed": false,
+  "sourceResultsReused": false,
+  "historicalTestsCounted": 0,
+  "postgresql": "17.11",
+  "testsRun": 2,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "observations": [
+    {
+      "case": "test_missing_original_journal_manifest_rejects_without_reconstruction_or_execution",
+      "fixture": "Manual partial corruption, unsupported as TTL/purge",
+      "preview409": "compensation_evidence_missing",
+      "direct409": "compensation_evidence_missing",
+      "legacy409": "compensation_consent_required",
+      "priorNativeConsent": true,
+      "receiptAndStatusStillConfirmed": true,
+      "noReconstruction": true,
+      "noExecution": true,
+      "stableOrderedDurableSnapshotSha256": "31772720d4683b34c2e1f2a75c15fbb16434c67a64ff42d206262ec49a434ef2",
+      "privateSnapshotsExact": true
+    },
+    {
+      "case": "test_old_transactional_audit_paginates_correlates_scope_and_keeps_actor_identity",
+      "oldRealHttpAuditRows": 3,
+      "pageSize": 1,
+      "pages": 5,
+      "noDuplicateIds": true,
+      "requestOperationResourceActorScopeCorrelated": true,
+      "secondIdentityDoesNotInheritReceipt": true,
+      "wrongCustomer404": true,
+      "noWrites": true
+    }
+  ],
+  "fixturesReady": 2,
+  "restrictedRuntime": true,
+  "runtimePreparations": 2,
+  "candidateUnchanged": true,
+  "sourcesUnchanged": true,
+  "labStopped": true,
+  "serversStarted": 2,
+  "serversStopped": true,
+  "seconds": 25.375,
+  "testSourceSha256": "3bed099e322ebdd20cdf5308d72098dbdafcd8c9505978f6770716cf7d2735fa",
+  "cases": [
+    {
+      "case": "__main__.OperationRetention.test_missing_original_journal_manifest_rejects_without_reconstruction_or_execution",
+      "outcome": "passed"
+    },
+    {
+      "case": "__main__.OperationRetention.test_old_transactional_audit_paginates_correlates_scope_and_keeps_actor_identity",
+      "outcome": "passed"
+    }
+  ]
+}

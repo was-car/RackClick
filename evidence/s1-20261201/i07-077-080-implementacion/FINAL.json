@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-01",
+  "result": "technical_complete",
+  "scopeDecisionReceived": "1 y 2",
+  "checkpoints": {
+    "77/I-07.01": "done",
+    "78/I-07.02": "done",
+    "79/I-07.03": "done",
+    "80/I-07.04": "done"
+  },
+  "candidate": {
+    "schema": 51,
+    "files": 79,
+    "manifestSha256": "f8a21c0c47342543f2f86d3d32ef155ca33f8b771dc6a0799644eb4b37cfad97",
+    "serverSha256": "43ab34fdd85af155fe4e3d6304596a87362e7de88bf2471ecd8d38059bdaef73",
+    "frontendSha256": "edbf01df528315d56f91a9318d90f60c71e46124f6ea58aa81952fa939c3191f",
+    "windowsInstaller": false,
+    "adopted": false
+  },
+  "evidence": {
+    "apiFinal": 14,
+    "frontendFinal": 1478,
+    "clrMeasured51_02": 23,
+    "nativeChecks51_02": 37,
+    "postgresql": "17.11",
+    "backupMeasured51_03SameServerAsFinal": true,
+    "backupTablesExact": 70,
+    "backupJournalParts": 132,
+    "edgeReal": true,
+    "qaLifecycleTablesExact": 14,
+    "manualWascarAcceptance": false
+  },
+  "review": {
+    "verdict": "PASS_TECHNICAL_I07",
+    "path": "review-final/DICTAMEN.md",
+    "productTestsByFinalReviewer": 0
+  },
+  "qa": {
+    "entry": "ABRIR-QA-I07.cmd",
+    "stop": "DETENER-QA-I07.cmd",
+    "guide": "GUIA-QA-I07.html",
+    "localCases": 5,
+    "globalCases": 205,
+    "previousCasesExactlyPreserved": 200,
+    "newPlanned": [
+      "QA-201",
+      "QA-202",
+      "QA-203",
+      "QA-204",
+      "QA-205"
+    ],
+    "finalLocalLabStopped": true,
+    "dataPreserved": true,
+    "personalResultsWritten": false
+  },
+  "accounting": {
+    "before": "87/2",
+    "delta": "0",
+    "after": "87/2",
+    "closureIndex": "43.50/100",
+    "done": 103,
+    "pending": 177,
+    "inProgress": 0,
+    "scoredResults": 17,
+    "other52TasksExact": true,
+    "criteriaWeightsAndFingerprintPreserved": true,
+    "acceptanceMilestonePending": true,
+    "globalProductPercentage": null
+  },
+  "preservation": {
+    "dAccessed": false,
+    "vmAccessed": false,
+    "oldQaEntriesTouched": false,
+    "sql001to050Changed": false,
+    "dependenciesChanged": false,
+    "historicalPreparationChanged": false,
+    "commits": false,
+    "push": false,
+    "deployed": false
+  },
+  "secretScan": {
+    "unresolved": 0,
+    "scope": "Selected I07 changed/new product, tests, docs, QA guide and implementation evidence; not the full repository or Git history",
+    "rulesSuppressed": false
+  },
+  "limits": [
+    "Documentary paths/dependencies; not network service, PoE supply, energization or circuit verification",
+    "Optical paths without an adopted mapping stop as continuity_not_documented",
+    "Logical templatesV1 do not clone instance UUID or physical maps",
+    "CSV/Excel/SVG direct reports retain prior scope; no all-format trace coverage claimed",
+    "Native PG restore measured in another database/owner on same host/cluster, not another machine",
+    "No complete Windows51 installer/installed HTTPS/MFA/Windows reboot or D update",
+    "Acceptance by Wascar remains pending"
+  ],
+  "nextNumberedStep": "81/A-01.01"
+}

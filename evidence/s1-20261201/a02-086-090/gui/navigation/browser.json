@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "browser": "Edg/158.0.4370.45",
+  "platform": "win32",
+  "checks": [
+    "Lector limitado no recibe navegación administrativa ni nombre de cliente ajeno; API de grupos real403.",
+    "Navegación y nombres de destinos EN/DE/ES; nombres de datos sin traducción.",
+    "14 destinos activados con Enter y foco; grupos reales; botón anterior cierra/reabre sin desmontar formularios ni perder nombres/contraseñas/borrador.",
+    "Navegar/cambiar idioma/abrir grupos/móvil: cero escrituras administrativas; cambios personales de idioma separados y contrastados con SQL, después de crear sesiones.",
+    "Alta real mediante formulario existente: un POST, confirmación, lectura tras recarga y desde segunda sesión independiente."
+  ],
+  "errors": [],
+  "preferenceWrites": [
+    {
+      "method": "POST",
+      "path": "/api/v1/me/preferences"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/me/preferences"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/me/preferences"
+    }
+  ],
+  "readOnly": {
+    "unchanged": true
+  },
+  "ownProfile": ".local\\browser-test\\navigation52-08aa9401-c6d2-4bb0-a76c-54959bb347a4",
+  "limitations": [
+    "Un único escenario acotado; no suite completa50 ni aceptación visual de Wascar.",
+    "Etapa1 de navegación entre paneles existentes; no selección de usuario compartida ni rediseño completo."
+  ]
+}

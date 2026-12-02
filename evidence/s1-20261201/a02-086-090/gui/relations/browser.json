@@ -1,0 +1,99 @@
+{
+  "status": "PASS",
+  "browser": "Edg/158.0.4370.45",
+  "checks": [
+    "Real GET snapshot: shared member, shared customer, homonymous groups by full UUID, explicit reverse grants only; escaped literal names.",
+    "EN/DE/ES at390px, Tab between labeled selectors; zero writes, group draft and selected-user unchanged.",
+    "Actual security.manage revocation returns403; Refresh hides previously selected relationships.",
+    "Persistent compact polite/atomic status verified in the full application by exact AX node, real UUIDs, type changes, languages and403."
+  ],
+  "selectionAccessibility": [
+    {
+      "label": "Before first group selection",
+      "text": "Elegir grupo",
+      "role": "status",
+      "live": "polite",
+      "atomic": true,
+      "ignored": false
+    },
+    {
+      "label": "First real group",
+      "text": "Grupo seleccionado: Técnicos <img> 東京 · afa79c9e-0ab9-4adb-9820-1fc165f8622b",
+      "role": "status",
+      "live": "polite",
+      "atomic": true,
+      "ignored": false
+    },
+    {
+      "label": "Homonymous group with a different UUID",
+      "text": "Grupo seleccionado: Técnicos <img> 東京 · 7fda9113-e9db-4167-be8f-8d2de15275fe",
+      "role": "status",
+      "live": "polite",
+      "atomic": true,
+      "ignored": false
+    },
+    {
+      "label": "Changing type clears selection",
+      "text": "Elegir grupo",
+      "role": "status",
+      "live": "polite",
+      "atomic": true,
+      "ignored": false
+    },
+    {
+      "label": "First customer group",
+      "text": "Grupo seleccionado: Clientes homónimos · 7fb74e96-28a1-43ee-842e-df420ecd549b",
+      "role": "status",
+      "live": "polite",
+      "atomic": true,
+      "ignored": false
+    },
+    {
+      "label": "Second customer group",
+      "text": "Grupo seleccionado: Clientes homónimos · cfa265fc-24b5-4446-b18f-b2d22e3624e9",
+      "role": "status",
+      "live": "polite",
+      "atomic": true,
+      "ignored": false
+    },
+    {
+      "label": "Localized en",
+      "text": "Selected group: Técnicos <img> 東京 · afa79c9e-0ab9-4adb-9820-1fc165f8622b",
+      "role": "status",
+      "live": "polite",
+      "atomic": true,
+      "ignored": false
+    },
+    {
+      "label": "Localized de",
+      "text": "Ausgewählte Gruppe: Técnicos <img> 東京 · afa79c9e-0ab9-4adb-9820-1fc165f8622b",
+      "role": "status",
+      "live": "polite",
+      "atomic": true,
+      "ignored": false
+    },
+    {
+      "label": "Localized es",
+      "text": "Grupo seleccionado: Técnicos <img> 東京 · afa79c9e-0ab9-4adb-9820-1fc165f8622b",
+      "role": "status",
+      "live": "polite",
+      "atomic": true,
+      "ignored": false
+    },
+    {
+      "label": "Real403 removes stale selection and preserves status node",
+      "text": "Actualiza los grupos para cargar las relaciones vigentes.",
+      "role": "status",
+      "live": "polite",
+      "atomic": true,
+      "ignored": false
+    }
+  ],
+  "errors": [],
+  "screenReaderSpeechTested": false,
+  "limits": [
+    "One isolated fixture; no AD, effective permission inference or Wascar QA.",
+    "Revocation simulated by fixture SQL, never by the read-only view.",
+    "DOM/AX verification does not test screen-reader speech. Read-only comparison covers eight group-related tables, not all35."
+  ]
+}

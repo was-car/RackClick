@@ -1,0 +1,18 @@
+{
+  "scope": "A02-86",
+  "reviewer": "Codex implementer; independent review remains separate",
+  "manualWascarAcceptance": false,
+  "screenshotsActuallyInspected": [
+    {"file": "01-user-memberships.png", "observation": "Membresías de usuarios is highlighted; synthetic target UUID and group UUID prefix are visible; disabled shared user selector and focused group selector remain legible."},
+    {"file": "02-effective-sources.png", "observation": "Effective permissions show one literal client, global read, and four grant-source rows with two distinct homonymous user-group UUIDs."},
+    {"file": "03-user-group-u1-grants.png", "observation": "Full u1 UUID, shared member, three assigned grants and Ver grupo de clientes are visible; literal markup remains text."},
+    {"file": "04-customer-group-two-sources.png", "observation": "Customer group cg1 displays its shared client and two explicit homonymous user-group sources, each with a separate UUID and Ver grupo de usuarios button."},
+    {"file": "05-user-group-u2.png", "observation": "Full u2 UUID, same synthetic member and its one customer-group read grant remain distinct from u1."},
+    {"file": "06-customer-group-no-inheritance.png", "observation": "Customer group cg2 has the same literal client and Sin relaciones in its source section; no inheritance is presented."}
+  ],
+  "limits": [
+    "One Spanish desktop viewport in isolated headless Edge. This focal execution does not repeat the prior language/accessibility regressions.",
+    "Login was completed by the existing isolated harness with DOM field setters; four relationship-link clicks and route selections use documented CDP native input. No claim is made about the interrupted user-window automation attempt.",
+    "No final adoption, manual Wascar result or frozen-metric update is performed here."
+  ]
+}

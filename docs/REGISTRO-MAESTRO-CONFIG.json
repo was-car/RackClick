@@ -735,10 +735,12 @@
       "ledgerAlignmentRequired": []
     },
     "P-01": {
-      "text": "El Full Backup original ya se cargó en C conservando seguridad/MFA. El auxiliar fijado al original no equivale a importación JSON normal desde dashboard, que sigue pendiente.",
+      "text": "01.12.2026: importación aditiva normal autenticada stage/preview/commit desde Administración. RC9 proyecto0.8 (full/cliente indistinguibles), rack0.8-rack/legacy y nativosv1/v2 clasificados; originales exactos durables y descargables antes del inventario. Plan inmutable y UUID por plan, sin fusión por nombres ni aplanamiento nativo. Commit atómico, permisos actuales y fences en los tres pasos. Candidata completa51-P01-02,79archivos;30pruebasnuevas+29regresiónseleccionadasPASS,Node40 y GUIEdgePG17real10clientes. D/VM/instalaciones conservados. Disponible además un laboratorio local P01/Demo50 persistente con50clientes para Wascar;sin instalación enD o aceptación automática.",
       "evidence": [
-        "evidence/s1-20261029/rc9-demo-original-codex/RESULTADOS.md",
-        "docs/QA-DATOS-ORIGINALES-MFA10-WASCAR.md"
+        "docs/P01-IMPORTACION-NORMAL-101-107.md",
+        "evidence/s1-20261201/p01-101-107/review/DICTAMEN.md",
+        "LEEME-RACKCLICK-ACTUAL.md",
+        "evidence/s1-20261201/p01-demo50-manual/RESULTADOS.md"
       ]
     },
     "P-07": {
@@ -816,10 +818,10 @@
       ]
     },
     "P-03": {
-      "text": "Exportación JSON actual por cliente con recibo, permisos vigentes, SHA256 y descarga probada en desarrollo43. La intención incierta no persiste al desmontar; importación/merge/originalRC9/backupPG quedan pendientes. No cierre íntegro de P-03.",
+      "text": "01.12.2026: contrato cliente/rack/copia global/original conciliado. Nuevo rack y componente conectado desde snapshot SQL autorizado, UUID estables y cierre por cables/montajes/jerarquía, sin truncación. Cliente/copia global/original P01/P02 reutilizados. Recibos propios, autorización actual, auditoría atómica y descarga verificada; referencia GUI persistente, recuperación GET-only y rack borrado/históricoN-M. Candidata completa51-P03-02,79archivos;32nuevas,97regresión,54Node y GUI Edge/PG17 PASS con7transferencias/6rutas. Ensayo cliente existente repetido sobre51 con reinicio host. No instalada; D/VM/laboratorio manualP01/Demo50 conservados.",
       "evidence": [
-        "docs/PUNTO3-FUNCIONES-PENDIENTES.md",
-        "evidence/s1-20261102/punto3/RESULTADOS.md"
+        "docs/P03-EXPORTACION-ACTUAL-Y-ORIGINAL-114-119.md",
+        "evidence/s1-20261201/p03-114-119/review/DICTAMEN.md"
       ]
     },
     "F-04": {
@@ -1254,10 +1256,102 @@
       ]
     },
     "I-02": {
-      "text": "55 integrado y revisado: catálogo33/8 sin recorte, evidencia/autoridad/consentimiento/inversas/Redo/API/migración49. Regresión R966/966, ROOT155/155, migración26/26 y frontera ROOT49 7/7; roundtrips reales y revisiones distintas. D/VM/QA/paquetes48 conservados.56 sigue en progreso,57 pendiente; sin nueva candidata49 Windows/adopción. Sólo55 obtiene5/12: cierre restante2929/84=34.87;78done201pending1in_progress.",
+      "text": "57 cerrado con tabla33/8 y82negativos reales Undo/Redo de cambio ajeno; pruebas55/56 reutilizadas por hashes, sin recorte ni cambio de producto. Sólo57 +5/12:2999/84=35.702381;80done200pending0in_progress. D/VM/Windows48 conservados; GUI49QAplanned, candidataWindows49 y aceptación manual/E07 pendientes. Continuar58/I03.01.",
       "evidence": [
-        "docs/PASO-055-IMPLEMENTACION-REHACER.md",
-        "evidence/s1-20261118/i02-04-cierre/RESULTADOS.md"
+        "docs/PASO-057-CIERRE-COMPENSACION-COLABORATIVA.md",
+        "evidence/s1-20261119/i02-06-cierre/RESULTADOS.md",
+        "evidence/s1-20261119/i02-06-cierre/COBERTURA-FINAL-33-8.json",
+        "evidence/s1-20261119/i02-06-cierre/MATRIZ-CAMBIO-AJENO-82.json"
+      ]
+    },
+    "I-03": {
+      "text": "59–63 revisados:23 tipos (10RC9+13extensiones),529/729/225 filas de política por definición;21CLR+14Node y focos puros;60 seis casos distintos PG17.11/33controlesHTTP/33tablas;61 8tests+19escenarios+368elegibilidades+6inválidos+99filas y revisión propia.62 tres recorridosGUI/PG sobre pareja49 pinada,92guardadosGUI/23tipos,33presets/452puertos,9tablas,errores atómicos,otra cuenta/recarga/reinicio. L59-02plantillaDC parcial conservado. Sin producto/D/VM/QA/build/instalación/publicación. Sólo59–63+25/12:3209/84=38.202381;86done194pending0in_progress.",
+      "evidence": [
+        "docs/PASOS-059-063-MATRIZ-CONECTORES-CARAS-POE.md",
+        "evidence/s1-20261130/i03-059-063-cierre/COBERTURA.json",
+        "evidence/s1-20261130/i03-059-063-cierre/review/DICTAMEN-FINAL.md"
+      ]
+    },
+    "I-04": {
+      "text": "64/65: nueve focos Edge/PG17.11 PASS sobre misma candidata49 de77archivos: jerarquía, rack/equipo, duplicado, orden/drag/touchcancel, impacto, permisos, lote/replay, homónimosclientes/rename/cambioconselección y trasladoDose/final. Nueve reinicios propios, otra cuenta/recarga, comparaciónSQL y negativos atómicos. Catálogo19familias/23comandos conservado;33actuales separados por ámbito. Entrada QA I04 real start→cuatro roles→marcadorGUI→stop/start→SQL idéntico→stop, datos conservados.8guardasROOT/R,guía8recorridos,4casosgeneralesactualizadossigueplanned+QA190planned. Revisiónindependiente favorable;sinproducto/SQL/deps/build/VM/D/QAanterior/commits/push. Sólo64–65+5/7:3209/84→467/12=38.916667;88done192pending0in_progress.",
+      "evidence": [
+        "docs/PASOS-064-065-CIERRE-VARIANTES-INVENTARIO.md",
+        "evidence/s1-20261130/i04-064-065/COBERTURA.json",
+        "evidence/s1-20261130/i04-064-065/review/DICTAMEN-FINAL.md"
+      ]
+    },
+    "I-05": {
+      "text": "66–71: seis focosGUI Edge/PG17.11 sobre los mismos77archivos49 y una carreraAPI1/1PASS. Local/cross/sala/frente/trasera; reservas canceladas/confirmadas y origenfree→disabled revalidado. Reconexión cancelada/ocupado/disabled/faulty/reserved/ajeno preserva cable completo/vecino. Dos técnicos scopedGUI, ganador/conflicto412/borrador/revisión explícita. Precedencia colores y literales UIENDEES, unCSVconexiones/tresHTMLcliente,4recibos persistidos. Lote57yeditor58 actuales con replay/parches/cancelación. Revisión distinta y guía5casos en laboratorioI04existente49;195casosgenerales,191–195planned,estadospreviosconservados. Sin producto/SQL/deps/build/VM/D/commits/push; sólo66–71 +5/2,497/12=41.416667,94done186pending.",
+      "evidence": [
+        "docs/PASOS-066-071-CIERRE-CONEXIONES.md",
+        "evidence/s1-20261201/i05-066-071/COBERTURA.json",
+        "evidence/s1-20261201/i05-066-071/review/DICTAMEN-FINAL.md"
+      ]
+    },
+    "I-06": {
+      "text": "72–76: matriz genérico/BASE AP/plantilla privada-compartida/perfil físico; ocho API PG17.11 PASS, rutas Edge con dosCSV/HTML español y15negativos14tablas exactas tras revocación. Una ocupación por UUID/UNIQUE; face no crea terminal. AP comercial standalone Mover corregido tras rojo49, migración050 aditiva y publicación50 completa78archivos; ocho CLR migración/grants y dos inversos nativos Undo/Redo PASS. Regresión ediciónGUI16commits/siete negativos; QAentrada50 propia reanudable, cinco casos planned,195anteriores exactos. No aplazamiento externo; I07 conserva decisión/peso0. .02 intacto. Sin D/VM/instalación/commits/push; empaquetado/backup50 y aceptación pendientes.",
+      "evidence": [
+        "docs/PASOS-072-076-CIERRE-OBJETOS-SALA.md",
+        "evidence/s1-20261201/i06-072-076/COBERTURA.json",
+        "evidence/s1-20261201/i06-072-076/review/DICTAMEN-FINAL.md"
+      ]
+    },
+    "I-07": {
+      "text": "01.12.2026: Wascar confirmó1+2. Ruta pasiva de datos y ACdocumental, sin circuitos/fuente activa inferidos. Contrato previo, propiedad reservada y SQL051 aditiva, candidate51-04 completa79archivos. API14/14, CLR23/23, native37+ACL/preflight, Node1478/1478, EdgeENDEES/390px, backupPG70tablas/132partes exactas+UndoRedo y concurrenciaRC/RR. QAentrada propia reanudable14tablas exactas trasstop/start, finaldetenida. Sin D/VM/QAprevia/commits/push; empaquetado51 y aceptación final no acreditados.",
+      "evidence": [
+        "docs/DECISION-I07-DATOS-Y-AC-01-12-2026.md",
+        "docs/PASOS-077-080-CIERRE-TRAZADO.md",
+        "evidence/s1-20261201/i07-077-080-implementacion/review-final/DICTAMEN.md"
+      ]
+    },
+    "A-01": {
+      "text": "C1 S38..42 atribuidos a candidata completa51-A01-01. Evidencia histórica reutilizada como referencia; nuevas ejecuciones C1 TCP15/15 y MFA/HTTP59/59 con PG17.11, código/SQL/GUI identificados y revisión distinta. Defecto desafío al desactivar/reactivar reproducido y corregido en la TX; D y aceptación visual A02 conservadas.",
+      "evidence": [
+        "docs/PASOS-081-085-C1-ADMINISTRACION.md",
+        "evidence/s1-20261201/a01-081-085/review/DICTAMEN.md"
+      ]
+    },
+    "A-02": {
+      "text": "01.12:86 ejecutado por Codex por delegación expresa de Wascar, en Edge/PG17.11 aislados sobre51-A01-01. Cuatro enlaces reales, ambos tipos/homónimos, UUID y foco, efectivos y noherencia contrastados. Revisión distinta y conciliaciónv5 limitadas al actor;87–89 conservan su prueba anterior sin crédito adicional.90 y aceptación objetivo pendientes; no es Pass de Wascar. D/VM/QA previa conservados. Wascar aplaza expresamente90 para cuando disponga de tiempo, sin fecha fija; no bloquea91 ni modifica crédito.",
+      "evidence": [
+        "docs/CONCILIACION-A02-DELEGACION-V5.md",
+        "evidence/s1-20261201/a02-delegado-086/review/DICTAMEN.md",
+        "docs/DECISION-A02-90-APLAZAMIENTO-20261201.md"
+      ]
+    },
+    "A-03": {
+      "text": "01.12:75etiquetas externas enumeradas por productor; metadatos publicados separados de campos privados/desconocidos/noaplicables. IDs finitos de intención y pares de revisión observados MFA/recuperación corregidos tras rojos. Perfil21v1/notRecorded y SQL001–051 intactos. Candidata completa51-A03-01, regresión165/Node185,12focosinventario distintos yGUI EN/DE/ES revisados. No contexto universal, backfill, rawJSONpúblico ni operadorSO inferido; QA instalada/aceptaciónWascar pendientes. D/VM/paso90aplazado conservados.",
+      "evidence": [
+        "docs/PASOS-091-095-AUDITORIA-EXTERNA.md",
+        "evidence/s1-20261201/a03-091-095/review/DICTAMEN.md"
+      ]
+    },
+    "A-04": {
+      "text": "01.12.2026: 30d como mínimo, sin TTL/purga automática de recibos, fences, auditoría o evidencia. Consulta/replay antiguos sujetos a autorización actual; evidencia parcial ausente rechaza sin reconstrucción. Correlación request/event donde consta y trace sólo observado en503/log. Manual y exportador offline de UUID/UTC con contrato cerrado, sin nombres/cuerpos, probados con páginasHTTP reales. Se reutiliza candidata completa51-A03-01 sin modificar producto, SQL, dependencias, D o VM.",
+      "evidence": [
+        "docs/PASOS-096-100-RETENCION-OPERATIVA.md",
+        "evidence/s1-20261201/a04-096-100/review/DICTAMEN.md"
+      ]
+    },
+    "P-02": {
+      "text": "01.12.2026: visor por aparición, registros/enlaces/referencias paginados, todos los propietarios y usos, texto UTF-8 estricto o bytes hex completos y descarga exacta. Incompatibles pendientes: corregir origen y subir etapa nueva, sin editor de reparación ni elección de cable. Revisión distinta retira confirmación; revalidación servidor P01 conservada. Tres defectos reproducidos y corregidos (null antes de stage, alias Unicode y fuentes nativas duplicadas/recibos históricos). Candidata completa 51-P02-02, 79 archivos; 38 pruebas nuevas, 59 regresión pertinente, Node54 y GUI Edge/PG17 reales PASS. No instalada ni incorporada al laboratorio manual P01/Demo50. D y VM conservados.",
+      "evidence": [
+        "docs/P02-PREVISUALIZACION-108-113.md",
+        "evidence/s1-20261201/p02-108-113/review/DICTAMEN.md"
+      ]
+    },
+    "P-04": {
+      "text": "01.12.2026: matriz de9perfiles de entrada de inventario conciliada con export actual/original exacto; roundtrip real en bases PostgreSQL17 nuevas por HTTP de6nativos,2restores globales y9conversionesRC9/alcance. Comparador independiente con mapeo sólo tipado, homónimos/gn/legacyIDs/extensiones/nodos; restore conservaUUID. Protocolo JSONactual+Noriginales archivados preserva raíz global bajo permisos globales, sin copiarla a cada cliente; vínculo explícito por recibos/hashes, no asociaciónSQL automática. Corregidas colisiónrc9OriginalId y conservación del hint local; edición conocida/merge/extensiones y rollback probados. 48nuevas+118regresiónPASS; revisor ejecutó27puras+13sondas del oráculo. Candidata completa51-P04-01; no instalada, D/VM/laboratorio manual conservados.",
+      "evidence": [
+        "docs/P04-ROUNDTRIP-JSON-120-125.md",
+        "evidence/s1-20261201/p04-120-125/review/DICTAMEN.md"
+      ]
+    },
+    "P-05": {
+      "text": "02.12.2026: Wascar confirmó incluir reemplazo global de instalaciones con datos. Implementado con plan, impacto coincidente/nuevo/ausente, rescate completo previo y confirmación; conserva identidades/seguridad/MFA/historia y aumenta revisiones actuales. Se mantiene restauración por cliente y autorización técnica por ámbito. Candidata completa51-P05-global-04 no instalada;136focales+177regresión+181Node PASS, GUI05 completa Edge/PG17 con runtimecompensaciónSELECTINSERT/noDDL/TEMP, pérdida200/GET-only, montaje/pasivos/cables y persistenciaASP.NET. Revisión independiente registrada.129–131done técnicamente;D/VM/manual conservados y aceptación final pendiente.",
+      "evidence": [
+        "docs/P05-RESTAURACION-GLOBAL-Y-POR-CLIENTE.md",
+        "evidence/s1-20261202/p05-global-129-131/review/DICTAMEN.md"
       ]
     }
   },
@@ -1644,9 +1738,14 @@
         "F-10",
         "E-05",
         "I-01",
-        "I-02"
+        "I-02",
+        "I-03",
+        "I-04",
+        "I-05",
+        "I-06",
+        "I-07"
       ],
-      "output": "55 completado técnicamente en fuentes49 y laboratorio, sin recorte33/8. Continuar56 con GUI/manual EN/DE/ES, nuevas guardas/recorridos por familia y revisión;57 cierra I02. Reutilizar regresión966, ROOT155, fronteras7 y roundtrips reales sin repetir por inercia. D/VM/QA y paquetes48 intactos. Cierre restante34,87/100, no porcentaje global nuevo."
+      "output": "P05/126–131cerrados técnicamente: Wascar eligió restoreglobalpoblado, probado con rescate/atomicidad/seguridad; candidata51-P05-global-04 noinstalada.136+177servidor/181Node yGUI05completaPASS. D/VM/manual y paso90conservados. Índice55,07/100delcierre restante, no nuevo porcentaje global; continuar siguiente paso del plan y reservaradopciónWascar."
     },
     {
       "id": "SIG-RECUPERACION-02",

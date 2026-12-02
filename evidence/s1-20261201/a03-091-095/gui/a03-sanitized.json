@@ -1,0 +1,113 @@
+{
+  "result": "PASS",
+  "readerFixturesAreWriterEvidence": false,
+  "reads": [
+    {
+      "provenance": "synthetic SQL reader fixture",
+      "action": "user.preference.set.cancel",
+      "list": 200,
+      "detail": 200,
+      "detailStatus": "unavailable",
+      "context": 200,
+      "contextStatus": "notRecorded"
+    },
+    {
+      "provenance": "synthetic SQL reader fixture",
+      "action": "inventory.rack.update",
+      "list": 200,
+      "detail": 200,
+      "detailStatus": "unavailable",
+      "context": 200,
+      "contextStatus": "notRecorded"
+    },
+    {
+      "provenance": "synthetic SQL reader fixture",
+      "action": "user.deviceTemplate.capture",
+      "list": 200,
+      "detail": 200,
+      "detailStatus": "unavailable",
+      "context": 200,
+      "contextStatus": "notRecorded"
+    },
+    {
+      "provenance": "synthetic SQL reader fixture",
+      "action": "auth.mfa.policy.require_all",
+      "list": 200,
+      "detail": 200,
+      "detailStatus": "unavailable",
+      "context": 200,
+      "contextStatus": "notRecorded"
+    },
+    {
+      "provenance": "synthetic SQL reader fixture",
+      "action": "future.a03.<img>",
+      "list": 200,
+      "detail": 200,
+      "detailStatus": "unavailable",
+      "context": 200,
+      "contextStatus": "notRecorded"
+    },
+    {
+      "provenance": "real HTTP self theme preference",
+      "action": "user.preference.set",
+      "detail": 200,
+      "detailStatus": "unavailable",
+      "context": 200,
+      "contextStatus": "notRecorded"
+    },
+    {
+      "provenance": "pre-context SQL name fixture; no backfill",
+      "action": "customer.rename",
+      "detailStatus": "available",
+      "contextStatus": "notRecorded"
+    }
+  ],
+  "languages": [
+    {
+      "language": "en",
+      "metadata": true,
+      "detailUnavailable": true,
+      "contextNotRecorded": true,
+      "accountNamePreserved": true
+    },
+    {
+      "language": "de",
+      "metadata": true,
+      "detailUnavailable": true,
+      "contextNotRecorded": true,
+      "accountNamePreserved": true
+    },
+    {
+      "language": "es",
+      "metadata": true,
+      "detailUnavailable": true,
+      "contextNotRecorded": true,
+      "accountNamePreserved": true
+    }
+  ],
+  "errorsInjected": [
+    {
+      "target": "event detail",
+      "status": 401,
+      "via": "CDP Fetch.fulfillRequest",
+      "pageDetailAndContextCleared": true
+    }
+  ],
+  "realRevocation": {
+    "via": "POST user-group members assigned=false from independent live account",
+    "mutation": 200,
+    "contextRefresh": 403,
+    "list": 403,
+    "detail": 403,
+    "context": 403,
+    "session": 200,
+    "pageDetailAndContextCleared": true
+  },
+  "readOnlyTablesUnchanged": true,
+  "limits": [
+    "Five SQL external rows, including unknown action, test publication and rendering only.",
+    "One real HTTP self theme preference and one real HTTP v1 rename; no external producer family coverage inferred.",
+    "Authority401 is CDP-injected; final context403 and direct403 reads follow real membership removal.",
+    "Developer Edge/PG evidence, not Wascar acceptance, installation or all21-form regression."
+  ]
+}

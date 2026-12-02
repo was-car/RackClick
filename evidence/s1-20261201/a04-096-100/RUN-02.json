@@ -1,0 +1,271 @@
+{
+  "schemaVersion": 1,
+  "result": "FAIL",
+  "startedUtc": "2026-12-01T14:22:27.762887+00:00",
+  "schema": 51,
+  "candidateManifestSha256": "c878d27c0e5f1814e1ea5c67615b34fa17431c85d1deab86767cc74292c7cf00",
+  "candidateFiles": 79,
+  "serverSha256": "1b00ac5f887cad91e63a2dbe62e713814d186f6227e819b9178046f696b159f9",
+  "frontendSha256": "92c305bed921b749a3183391bd5c8471cb51c9fd0dad02e59e7ca72939a1333a",
+  "sourcePins": {
+    "development/server/tests/pg_support.py": "fa5da11b657660f5335b6b5aef17387f8d0ceca5a1b0b095d2b4a09c8cdb1de5",
+    "development/server/tests/test_a04_operation_retention.py": "cd51f93e5eb3b33a1802a4c48f3950513f208a7680a50b8f9ab481cc30118e3f",
+    "development/server/tests/test_i03_faces_gui.py": "ee3d20a9de241d2d86f740de2df3253bf2bc152945ef83cdf2f7a0a2b82c8943",
+    "development/server/tests/test_i03_group_role_matrix.py": "125e84ad480c50ebadb9bd2c0a57edb12352a662d4f6b8d87a85e8eaadf3c92e",
+    "development/server/tests/test_i07_topology_api.py": "d221701f4599d1ff172169e3ef1a276bea93b463e9d3b5ceb156e1f5d938a032",
+    "development/server/tests/test_inventory_postgres.py": "44cba628bed789f6c8a3581199d99308ccd29fbf4cf904f0cbb3ce4c32148394",
+    "development/server/tests/test_postgres.py": "7d996c1dbea61f249fd2313fbeb9ebe4b76b40d19fc8ce4aed12dd0329127f3d"
+  },
+  "platform": "Windows-11-10.0.26300-SP0",
+  "selectedCases": [
+    "test_committed_receipts_and_status_survive_30d_boundaries_and_365d",
+    "test_cancelled_tombstones_survive_boundaries_and_reject_late_or_changed_body",
+    "test_not_recorded_is_unknown_and_old_cancel_fence_blocks_delayed_write",
+    "test_old_intact_journal_compensation_and_redo_use_native_v2_consent",
+    "test_missing_original_journal_manifest_rejects_without_reconstruction_or_execution",
+    "test_old_transactional_audit_paginates_correlates_scope_and_keeps_actor_identity",
+    "test_forced_audit_503_rolls_back_trace_correlates_privately_then_cancel_fences"
+  ],
+  "fixture": "fresh isolated PG17; real TCP HTTP; synthetic only",
+  "retentionPolicy": "Minimum30d; conservative indefinite retention while the database remains intact; no purge/TTL added",
+  "boundaryPrecision": "PG UTC anchor exactness, with HTTP elapsed; no OS clock changes",
+  "researchedSources": [
+    "https://www.postgresql.org/docs/17/functions-datetime.html",
+    "https://www.postgresql.org/docs/17/functions-aggregate.html"
+  ],
+  "reuseDecision": "Reuse A03/ApiLab/MatrixLab/configure and native v2 TopologyApi.inverse; no new dependencies",
+  "buildExecuted": false,
+  "productModified": false,
+  "installed": false,
+  "mfaProvider": false,
+  "vmAccessed": false,
+  "dAccessed": false,
+  "realQaAccessed": false,
+  "sourceResultsReused": false,
+  "historicalTestsCounted": 0,
+  "postgresql": "17.11",
+  "testsRun": 7,
+  "failures": 1,
+  "errors": 0,
+  "skipped": 0,
+  "observations": [
+    {
+      "case": "test_committed_receipts_and_status_survive_30d_boundaries_and_365d",
+      "ages": [
+        {
+          "age": "before30d",
+          "anchorUtc": "2026-12-01T14:22:39.00768+00:00",
+          "storedUtc": "2026-11-01T14:23:39.00768+00:00",
+          "auditSameInstant": true,
+          "ageAtAnchorSeconds": 2591940.0,
+          "httpElapsedSeconds": 0.047,
+          "anchorToPostHttpPgSeconds": 0.373816,
+          "replayBytesStable": true,
+          "statusBytesStable": true,
+          "exactReceipt": true,
+          "noWrites": true,
+          "initialResponseBytesEqualReplay": false
+        },
+        {
+          "age": "exact30d",
+          "anchorUtc": "2026-12-01T14:22:40.04249+00:00",
+          "storedUtc": "2026-11-01T14:22:40.04249+00:00",
+          "auditSameInstant": true,
+          "ageAtAnchorSeconds": 2592000.0,
+          "httpElapsedSeconds": 0.047,
+          "anchorToPostHttpPgSeconds": 0.426934,
+          "replayBytesStable": true,
+          "statusBytesStable": true,
+          "exactReceipt": true,
+          "noWrites": true,
+          "initialResponseBytesEqualReplay": false
+        },
+        {
+          "age": "after30d",
+          "anchorUtc": "2026-12-01T14:22:41.118496+00:00",
+          "storedUtc": "2026-11-01T14:21:41.118496+00:00",
+          "auditSameInstant": true,
+          "ageAtAnchorSeconds": 2592060.0,
+          "httpElapsedSeconds": 0.031,
+          "anchorToPostHttpPgSeconds": 0.411913,
+          "replayBytesStable": true,
+          "statusBytesStable": true,
+          "exactReceipt": true,
+          "noWrites": true,
+          "initialResponseBytesEqualReplay": false
+        },
+        {
+          "age": "365d",
+          "anchorUtc": "2026-12-01T14:22:42.201948+00:00",
+          "storedUtc": "2025-12-01T14:22:42.201948+00:00",
+          "auditSameInstant": true,
+          "ageAtAnchorSeconds": 31536000.0,
+          "httpElapsedSeconds": 0.031,
+          "anchorToPostHttpPgSeconds": 0.39939,
+          "replayBytesStable": true,
+          "statusBytesStable": true,
+          "exactReceipt": true,
+          "noWrites": true,
+          "initialResponseBytesEqualReplay": false
+        }
+      ],
+      "boundaryPrecision": "Exact at fixture PG UTC anchor; HTTP occurs later by the measured elapsed interval"
+    },
+    {
+      "case": "test_cancelled_tombstones_survive_boundaries_and_reject_late_or_changed_body",
+      "ages": [
+        {
+          "age": "before30d",
+          "anchorUtc": "2026-12-01T14:22:48.115756+00:00",
+          "storedUtc": "2026-11-01T14:23:48.115756+00:00",
+          "auditSameInstant": true,
+          "ageAtAnchorSeconds": 2591940.0,
+          "httpElapsedSeconds": 0.016,
+          "anchorToPostHttpPgSeconds": 0.34727,
+          "replayAndStatusBytesStable": true,
+          "receiptExact": true,
+          "late409": "operation_cancelled",
+          "changed409": "request_id_reused",
+          "noWrites": true,
+          "initialResponseBytesEqualReplay": false
+        },
+        {
+          "age": "exact30d",
+          "anchorUtc": "2026-12-01T14:22:49.004146+00:00",
+          "storedUtc": "2026-11-01T14:22:49.004146+00:00",
+          "auditSameInstant": true,
+          "ageAtAnchorSeconds": 2592000.0,
+          "httpElapsedSeconds": 0.031,
+          "anchorToPostHttpPgSeconds": 0.360194,
+          "replayAndStatusBytesStable": true,
+          "receiptExact": true,
+          "late409": "operation_cancelled",
+          "changed409": "request_id_reused",
+          "noWrites": true,
+          "initialResponseBytesEqualReplay": false
+        },
+        {
+          "age": "after30d",
+          "anchorUtc": "2026-12-01T14:22:49.896978+00:00",
+          "storedUtc": "2026-11-01T14:21:49.896978+00:00",
+          "auditSameInstant": true,
+          "ageAtAnchorSeconds": 2592060.0,
+          "httpElapsedSeconds": 0.016,
+          "anchorToPostHttpPgSeconds": 0.334233,
+          "replayAndStatusBytesStable": true,
+          "receiptExact": true,
+          "late409": "operation_cancelled",
+          "changed409": "request_id_reused",
+          "noWrites": true,
+          "initialResponseBytesEqualReplay": false
+        },
+        {
+          "age": "365d",
+          "anchorUtc": "2026-12-01T14:22:50.732715+00:00",
+          "storedUtc": "2025-12-01T14:22:50.732715+00:00",
+          "auditSameInstant": true,
+          "ageAtAnchorSeconds": 31536000.0,
+          "httpElapsedSeconds": 0.016,
+          "anchorToPostHttpPgSeconds": 0.351155,
+          "replayAndStatusBytesStable": true,
+          "receiptExact": true,
+          "late409": "operation_cancelled",
+          "changed409": "request_id_reused",
+          "noWrites": true,
+          "initialResponseBytesEqualReplay": false
+        }
+      ]
+    },
+    {
+      "case": "test_not_recorded_is_unknown_and_old_cancel_fence_blocks_delayed_write",
+      "anchorUtc": "2026-12-01T14:22:57.248335+00:00",
+      "storedUtc": "2025-12-01T14:22:57.248335+00:00",
+      "auditSameInstant": true,
+      "ageAtAnchorSeconds": 31536000.0,
+      "notRecordedIsNotSuccess": true,
+      "fenceBeforeLateWrite": true,
+      "oldFenceBlocks": true,
+      "noWrites": true
+    },
+    {
+      "case": "test_old_intact_journal_compensation_and_redo_use_native_v2_consent",
+      "originalAge": {
+        "anchorUtc": "2026-12-01T14:23:05.03722+00:00",
+        "storedUtc": "2025-12-01T14:23:05.03722+00:00",
+        "auditSameInstant": true,
+        "ageAtAnchorSeconds": 31536000.0
+      },
+      "undoAge": {
+        "anchorUtc": "2026-12-01T14:23:06.151554+00:00",
+        "storedUtc": "2025-12-01T14:23:06.151554+00:00",
+        "auditSameInstant": true,
+        "ageAtAnchorSeconds": 31536000.0
+      },
+      "nativePreviewReservedImpactAck": true,
+      "intactEvidenceUndo": true,
+      "agedCausalRedo": true,
+      "sameResource": true
+    },
+    {
+      "case": "test_old_transactional_audit_paginates_correlates_scope_and_keeps_actor_identity",
+      "oldRealHttpAuditRows": 3,
+      "pageSize": 1,
+      "pages": 5,
+      "noDuplicateIds": true,
+      "requestOperationResourceActorScopeCorrelated": true,
+      "secondIdentityDoesNotInheritReceipt": true,
+      "wrongCustomer404": true,
+      "noWrites": true
+    },
+    {
+      "case": "test_forced_audit_503_rolls_back_trace_correlates_privately_then_cancel_fences",
+      "http503": true,
+      "afterAuditWitness": true,
+      "fullTransactionalRollback": true,
+      "traceIdCorrelatedInPrivateServerLog": true,
+      "canaryAndCredentialsAbsentFromResponseAndServerLog": true,
+      "notRecordedAfterRollback": true,
+      "laterCancelFenceBlocksDelayedWrite": true
+    }
+  ],
+  "fixturesReady": 7,
+  "restrictedRuntime": true,
+  "runtimePreparations": 7,
+  "candidateUnchanged": true,
+  "sourcesUnchanged": true,
+  "labStopped": true,
+  "serversStarted": 7,
+  "serversStopped": true,
+  "seconds": 66.0,
+  "testSourceSha256": "cd51f93e5eb3b33a1802a4c48f3950513f208a7680a50b8f9ab481cc30118e3f",
+  "cases": [
+    {
+      "case": "__main__.OperationRetention.test_committed_receipts_and_status_survive_30d_boundaries_and_365d",
+      "outcome": "passed"
+    },
+    {
+      "case": "__main__.OperationRetention.test_cancelled_tombstones_survive_boundaries_and_reject_late_or_changed_body",
+      "outcome": "passed"
+    },
+    {
+      "case": "__main__.OperationRetention.test_not_recorded_is_unknown_and_old_cancel_fence_blocks_delayed_write",
+      "outcome": "passed"
+    },
+    {
+      "case": "__main__.OperationRetention.test_old_intact_journal_compensation_and_redo_use_native_v2_consent",
+      "outcome": "passed"
+    },
+    {
+      "case": "__main__.OperationRetention.test_missing_original_journal_manifest_rejects_without_reconstruction_or_execution",
+      "outcome": "failed"
+    },
+    {
+      "case": "__main__.OperationRetention.test_old_transactional_audit_paginates_correlates_scope_and_keeps_actor_identity",
+      "outcome": "passed"
+    },
+    {
+      "case": "__main__.OperationRetention.test_forced_audit_503_rolls_back_trace_correlates_privately_then_cancel_fences",
+      "outcome": "passed"
+    }
+  ]
+}

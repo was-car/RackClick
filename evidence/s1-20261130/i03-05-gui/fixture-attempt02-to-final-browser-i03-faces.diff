@@ -1,0 +1,13 @@
+--- attempt02
++++ final
+@@ -13,7 +13,9 @@
+  await infrastructure(first);
+  let expected=await snapshot(first);const original=structuredClone(expected);
+  assert.equal(stock.length,452);assert.equal(ids.i03.types.length,23);
+- assert.equal(new Set(stock.map(p=>p.deviceId)).size,33);
++ assert.equal(ids.i03.presetDevices.length,33);
++ assert.equal(new Set(stock.map(p=>p.deviceId)).size,27); // Six reference presets declare no ports.
++ assert.ok(ids.i03.presetDevices.every(d=>expected.devices.some(p=>p.id===d.id)));
+  assert.equal(expected.connections.length,24); // One seed cable plus23 accepted same-family connections.
+  async function openRack(tab,rack){
+   await tab.button('Gestionar infraestructura');

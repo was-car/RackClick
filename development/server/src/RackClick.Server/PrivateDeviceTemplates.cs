@@ -356,7 +356,8 @@ public sealed partial class PrivateDeviceTemplates(NpgsqlDataSource source)
             if (cancel)
             {
                 before = JsonSerializer.Serialize(new { ownerId = actor.Id, customerId = customer, revision }, Json);
-                after = JsonSerializer.Serialize(new { ownerId = actor.Id, customerId = customer, revision, state = "cancelled", type = intent.Type, expectedPersonalRevision = expected }, Json);
+                after = JsonSerializer.Serialize(new { ownerId = actor.Id, customerId = customer, revision, state = "cancelled", type = intent.Type,
+                    templateId = intent.TemplateId, sourceDeviceId = intent.DeviceId, expectedPersonalRevision = expected }, Json);
                 stored = JsonSerializer.Serialize(new { kind = Kind, state = "cancelled", customerId = customer, ownerId = actor.Id, requestId, operationId, revision }, Json);
             }
             else
@@ -412,7 +413,8 @@ public sealed partial class PrivateDeviceTemplates(NpgsqlDataSource source)
                 committed = new(Kind, customer, actor.Id, revision, requestId, operationId,
                     new(intent.Type, m.Id, m.Name, m.Active, changed, m.DefinitionVersion, m.DefinitionSha256));
                 stored = JsonSerializer.Serialize(committed, Json);
-                after = JsonSerializer.Serialize(new { ownerId = actor.Id, customerId = customer, revision, template = m, changed }, Json);
+                after = JsonSerializer.Serialize(new { ownerId = actor.Id, customerId = customer, revision, template = m, changed,
+                    sourceDeviceId = intent.DeviceId }, Json);
             }
             string state = cancel ? "cancelled" : "committed";
             await Exec(db, tx, "INSERT INTO audit_event(id,systemhaus_id,actor_id,request_id,action,resource_id,before_json,after_json) VALUES(@id,@house,@owner,@request,@action,@resource,CAST(@before AS jsonb),CAST(@after AS jsonb))", ct,

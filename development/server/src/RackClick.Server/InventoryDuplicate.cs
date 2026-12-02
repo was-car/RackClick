@@ -23,10 +23,10 @@ public sealed partial class InventoryStore
             """, ct, ("new", rack), ("name", name), ("house", actor.HouseId), ("customer", customer), ("old", original));
         var devices = await QueryIds(db, tx, "SELECT id FROM inventory_device WHERE systemhaus_id=@house AND customer_id=@customer AND rack_id=@rack ORDER BY sort_order,id", ct,
             ("house", actor.HouseId), ("customer", customer), ("rack", original));
-        var created = new List<Guid> { rack }; var portMap = new Dictionary<Guid, Guid>();
+        var created = new List<Guid> { rack }; var portMap = new Dictionary<Guid, Guid>(); var deviceMap = new Dictionary<Guid, Guid>();
         foreach (Guid oldDevice in devices)
         {
-            Guid device = Guid.NewGuid(); created.Add(device);
+            Guid device = Guid.NewGuid(); created.Add(device); deviceMap.Add(oldDevice, device);
             await Exec(db, tx, """
                 INSERT INTO inventory_device(id,systemhaus_id,customer_id,kind,rack_id,room_id,name,size_u,sort_order,poe_budget,properties)
                 SELECT @new,systemhaus_id,customer_id,kind,@rack,room_id,name,size_u,sort_order,poe_budget,properties FROM inventory_device
@@ -53,6 +53,18 @@ public sealed partial class InventoryStore
                         WHERE systemhaus_id=@house AND customer_id=@customer AND id=@old
                         """, ct, ("new", port), ("device", device), ("group", group), ("house", actor.HouseId), ("customer", customer), ("old", oldPort));
                 }
+            }
+        }
+        // Deferred native topology validation sees only the final remapped rows.
+        // A cloned node/terminal must never alias the original apparatus.
+        foreach (var pair in deviceMap)
+        {
+            var duplicate = await Row(db, tx, actor, customer, "inventory_device", pair.Value, ct);
+            if (duplicate["properties"] is JsonObject properties && properties.ContainsKey(InternalTopologyKey))
+            {
+                var remapped = RemapInternalTopologyForDuplicate(properties, portMap);
+                await Exec(db, tx, "UPDATE inventory_device SET properties=CAST(@properties AS jsonb) WHERE systemhaus_id=@house AND customer_id=@customer AND id=@device", ct,
+                    ("properties", remapped.ToJsonString()), ("house", actor.HouseId), ("customer", customer), ("device", pair.Value));
             }
         }
         if (Boolean(payload, "includeConnections"))

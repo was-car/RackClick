@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-01",
+  "readOnlyMapping": true,
+  "newExecutionClaimed": false,
+  "existingSourcePins": [
+    {
+      "path": "development/server/src/RackClick.Server/InventoryJsonExport.cs",
+      "sha256": "c69d7385d2e6ba65dcf3046a274a019b88e0fc28ee7b48e4e6554f073d4feb38"
+    },
+    {
+      "path": "development/server/src/RackClick.Server/InventoryJsonExportEndpoints.cs",
+      "sha256": "f8022c70b038d9269d6050ad6ab9a10e742ee62c09d89b0000a66334d0ab9d76"
+    },
+    {
+      "path": "development/server/src/RackClick.Server/InventoryDataAdministration.cs",
+      "sha256": "46c6c2e5635efb0d36a0d29fc51c3fec9262be9b99b267c450f0e3a221319481"
+    },
+    {
+      "path": "development/server/src/RackClick.Server/InventoryImport.cs",
+      "sha256": "d19292dba73f33f048ddea6eb554a7eef5b9651cfb19f7fc1af8006357312316"
+    },
+    {
+      "path": "development/frontend/src/InventoryJsonExport.jsx",
+      "sha256": "8b56e0839eb1c26783e648794d9251fdd241a983a94d1b408f1d37ecd21e67d2"
+    },
+    {
+      "path": "development/frontend/src/admin-inventory-import.ts",
+      "sha256": "f703d87e5a0e1077c93b1be423f744728de5bb699556f78c2515dc8a1aaa1bd4"
+    },
+    {
+      "path": "development/server/tests/test_inventory_json_export.py",
+      "sha256": "0c0c4aae504223ba788f6c2b2a15442b75bc64a14aa374d81d94231bcb9ae40e"
+    },
+    {
+      "path": "development/frontend/tests/inventory-json-export.test.mjs",
+      "sha256": "ee45b1e63e1d8ae9f8041bdae98308a6fb91804bfc645733db864637e5309780"
+    }
+  ],
+  "historicalCurrentExportReceipt": "evidence/s1-20261102/punto3/JSON-RESULTADOS.json",
+  "baselineOriginalInspectionEvidence": "evidence/s1-20261201/p02-108-113/SHA256SUMS",
+  "decision": "Reuse current customer export, global inventory backup and exact original storage; implement explicit rack connected-component export and durable GUI receipt reference without new dependencies."
+}

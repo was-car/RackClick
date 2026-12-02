@@ -1,0 +1,23 @@
+--- existing-room-scenario
++++ visible-translated-room-entry
+@@ -1,13 +1,18 @@
+ import assert from 'node:assert/strict';
+ import {writeFile} from 'node:fs/promises';
+ import path from 'node:path';
+-import {runScenario,infrastructure,snapshot,poll,delay,submit,normalize} from './browser-client-changes-support.mjs';
++import {runScenario,infrastructure,snapshot,poll,delay,submit,normalize} from "file:///C:/RackClick_SVR/.local/github-installable-20261112/worktree/development/frontend/tests/browser-client-changes-support.mjs";
+ 
+ await runScenario(async({first,session,checks,fixture:f,out,shot,responses})=>{
+  const second=await session(f.secondName),writes=[],secondWrites=[];
+  second.ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.method==='Network.requestWillBeSent'&&m.params.request.method==='POST'&&m.params.request.url.endsWith('/commands'))secondWrites.push(m.params.request)});
+  first.ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.method==='Network.requestWillBeSent'&&m.params.request.method==='POST'&&m.params.request.url.endsWith('/commands'))writes.push(m.params.request)});
+- async function open(tab,id,move='Mover'){await tab.evaluate(`(()=>{const a=document.querySelector('[data-room-device-id="${id}"]');[...a.querySelectorAll('button')].find(b=>b.textContent===${JSON.stringify(move)}).click()})()`);await tab.wait(`!!document.querySelector('[data-room-move]')`,'room move modal')}
++ async function open(tab,id,move='Mover'){
++ const observed=await tab.evaluate(`(()=>{const a=document.querySelector('[data-room-device-id="${id}"]');return{lang:document.querySelector('.rc-settings select')?.value,open:!!document.querySelector('[data-hierarchy-details]')?.open,buttons:[...a.querySelectorAll('button')].map(b=>b.textContent)}})()`);
++ await writeFile(path.join(out,'room-entry-'+move+'.json'),JSON.stringify(observed,null,2));
++ await tab.evaluate(`(()=>{const labels=['Gestionar infraestructura','Manage infrastructure','Infrastruktur verwalten'];const b=[...document.querySelectorAll('.rc-inventory-toolbar button')].find(e=>labels.includes(e.textContent.trim()));if(!b)throw Error('Manage control missing');if(!document.querySelector('[data-hierarchy-details]')?.open)b.click()})()`);
++ await tab.wait(`document.querySelector('[data-hierarchy-details]')?.open===true&&[...document.querySelector('[data-room-device-id="${id}"]').querySelectorAll('button')].some(b=>b.textContent===${JSON.stringify(move)}&&b.getBoundingClientRect().height>0)`,'visible translated move');
++ await tab.evaluate(`(()=>{const a=document.querySelector('[data-room-device-id="${id}"]');[...a.querySelectorAll('button')].find(b=>b.textContent===${JSON.stringify(move)}).click()})()`);await tab.wait(`!!document.querySelector('[data-room-move]')`,'room move modal')}
+  async function close(tab){await tab.evaluate(`document.querySelector('dialog footer button[type=button]').click()`);await tab.wait(`!document.querySelector('dialog[open]')`,'dialog closed')}
+  for(const [lang,move,current,destination]of[['en','Move','Current room','Destination room'],['de','Verschieben','Aktueller Raum','Zielraum'],['es','Mover','Sala actual','Sala de destino']]){
+   await first.field('.rc-settings select',lang);await infrastructure(first);await open(first,f.dose,move);

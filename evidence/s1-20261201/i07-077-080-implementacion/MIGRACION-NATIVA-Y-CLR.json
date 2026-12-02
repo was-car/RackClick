@@ -1,0 +1,144 @@
+{
+  "result": "PASS",
+  "dAccessed": false,
+  "vmAccessed": false,
+  "checks": {
+    "nativeFixture": {
+      "passed": true,
+      "notices": [
+        "NOTICE:  I07 native constraints: 37 checks passed; fixture rolls back"
+      ]
+    },
+    "runtimeAcl": {
+      "passed": true,
+      "notices": [
+        "NOTICE:  I07 runtime: nonowner, no DDL/TEMP/TRUNCATE, 5 invoker functions, 3 locks/3 deferred guards"
+      ]
+    },
+    "collisionPreflight": {
+      "passed": true,
+      "notices": [
+        "NOTICE:  I07 preflight: null/object/apparently-valid collisions rolled back; clean upgrade retained 50 receipts"
+      ],
+      "source50Preserved": true
+    },
+    "qualityExit": 0
+  },
+  "qualityCounters": {
+    "total": 23,
+    "executed": 23,
+    "passed": 23,
+    "failed": 0,
+    "error": 0,
+    "timeout": 0,
+    "aborted": 0,
+    "inconclusive": 0,
+    "passedButRunAborted": 0,
+    "notRunnable": 0,
+    "notExecuted": 0,
+    "disconnected": 0,
+    "warning": 0,
+    "completed": 0,
+    "inProgress": 0,
+    "pending": 0
+  },
+  "qualityCases": [
+    {
+      "name": "RackClick.Quality.Tests.CompensationMigration49Tests.CallerRollbackRemoves49And50ObjectsAndTheirReceiptsTogether",
+      "outcome": "Passed"
+    },
+    {
+      "name": "RackClick.Quality.Tests.CompensationSchemaBackupVersionTests.BackupVersionReaderAcceptsOnlyTheClosedContiguousFortyFiveToFiftyOneMatrix(last: 49, accepted: True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "RackClick.Quality.Tests.CompensationMigration49Tests.RuntimeCannotInvokeTheOwnerGrantHelper",
+      "outcome": "Passed"
+    },
+    {
+      "name": "RackClick.Quality.Tests.InventoryInternalTopologyTraceBoundaryTests.InclusiveHopBudgetDoesNotClaimTruncationAtARealTerminal(count: 255, reverse: False, status: \"documented_path\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "RackClick.Quality.Tests.InventoryInternalTopologyTraceBoundaryTests.InclusiveHopBudgetDoesNotClaimTruncationAtARealTerminal(count: 256, reverse: True, status: \"documented_path\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "RackClick.Quality.Tests.CompensationMigration49Tests.Migrations49And50AreAdditiveAndDoNotFabricateEvidenceForAnOldOperation",
+      "outcome": "Passed"
+    },
+    {
+      "name": "RackClick.Quality.Tests.CompensationMigration49Tests.AChangedHistorical48DigestIsRejectedBeforeAny49ObjectIsCreated",
+      "outcome": "Passed"
+    },
+    {
+      "name": "RackClick.Quality.Tests.CompensationSchemaBackupVersionTests.BackupVersionReaderAcceptsOnlyTheClosedContiguousFortyFiveToFiftyOneMatrix(last: 50, accepted: True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "RackClick.Quality.Tests.CompensationSchemaBackupVersionTests.BackupVersionReaderAcceptsOnlyTheClosedContiguousFortyFiveToFiftyOneMatrix(last: 44, accepted: False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "RackClick.Quality.Tests.CompensationMigration49Tests.AnUntrustedRoleIdentifierIsRejectedWithoutCreatingAnything",
+      "outcome": "Passed"
+    },
+    {
+      "name": "RackClick.Quality.Tests.CompensationSchemaBackupVersionTests.BackupVersionReaderAcceptsOnlyTheClosedContiguousFortyFiveToFiftyOneMatrix(last: 47, accepted: True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "RackClick.Quality.Tests.InventoryInternalTopologyTraceBoundaryTests.InclusiveHopBudgetDoesNotClaimTruncationAtARealTerminal(count: 257, reverse: False, status: \"limit_reached\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "RackClick.Quality.Tests.CompensationSchemaBackupVersionTests.BackupVersionReaderAcceptsOnlyTheClosedContiguousFortyFiveToFiftyOneMatrix(last: 52, accepted: False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "RackClick.Quality.Tests.CompensationMigration49Tests.ApplyingTheRegistered49And50AgainIsIdempotentInTheCallerTransaction",
+      "outcome": "Passed"
+    },
+    {
+      "name": "RackClick.Quality.Tests.InventoryInternalTopologyTransportTests.DuplicationRemapsDataAndAcTerminalsAndNodeIdentitiesWithoutChangingSource",
+      "outcome": "Passed"
+    },
+    {
+      "name": "RackClick.Quality.Tests.CompensationSchemaBackupVersionTests.BackupVersionReaderAcceptsOnlyTheClosedContiguousFortyFiveToFiftyOneMatrix(last: 45, accepted: True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "RackClick.Quality.Tests.CompensationSchemaBackupVersionTests.BackupVersionReaderAcceptsOnlyTheClosedContiguousFortyFiveToFiftyOneMatrix(last: 51, accepted: True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "RackClick.Quality.Tests.CompensationMigration49Tests.Registered49And50IncludeEveryComponentAndPreserveHistorical48And49Bytes",
+      "outcome": "Passed"
+    },
+    {
+      "name": "RackClick.Quality.Tests.CompensationSchemaBackupVersionTests.BackupVersionReaderAcceptsOnlyTheClosedContiguousFortyFiveToFiftyOneMatrix(last: 46, accepted: True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "RackClick.Quality.Tests.CompensationMigration49Tests.RuntimeGrantsRemoveBroadAndColumnWritesButKeepInventoryAndTheNarrowLock",
+      "outcome": "Passed"
+    },
+    {
+      "name": "RackClick.Quality.Tests.CompensationSchemaBackupVersionTests.BackupVersionReaderAcceptsOnlyTheClosedContiguousFortyFiveToFiftyOneMatrix(last: 48, accepted: True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "RackClick.Quality.Tests.InventoryInternalTopologyTransportTests.MissingTerminalMappingRejectsAndPreservesOriginalInsteadOfCopyingAnAlias",
+      "outcome": "Passed"
+    },
+    {
+      "name": "RackClick.Quality.Tests.InventoryInternalTopologyTraceBoundaryTests.InclusiveHopBudgetDoesNotClaimTruncationAtARealTerminal(count: 256, reverse: False, status: \"open_end\")",
+      "outcome": "Passed"
+    }
+  ],
+  "postgresql": "17.11",
+  "qualitySource48Preserved": true,
+  "labStopped": true,
+  "serversStopped": true,
+  "seconds": 36.016
+}

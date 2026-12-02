@@ -1,0 +1,62 @@
+{
+  "result": "PASS",
+  "configuration": "Release",
+  "sdk": "10.0.401",
+  "node": "24.21.0",
+  "schema": 51,
+  "candidateFiles": 79,
+  "serverFiles": 61,
+  "frontendFiles": 18,
+  "commands": [
+    {
+      "mode": "frontend-build",
+      "exitCode": 0,
+      "privateLogSha256": "3329fe2181cf151209bdd182ac6efbfc91910245a5aabdbb6a25bfd1e882981c"
+    },
+    {
+      "mode": "server-restore",
+      "exitCode": 0,
+      "privateLogSha256": "d6f25c17b54e7f4373a04556382280b886adae87dbcc4cce782ba9dfa25bbcc0"
+    },
+    {
+      "mode": "server-publish",
+      "exitCode": 0,
+      "privateLogSha256": "2b34586b8e68561eeeb31e7ecac3c7c5630d79e62fe683465b4b1993f4d16ee8"
+    }
+  ],
+  "candidateManifestSha256": "2b9c00ebd4068e9e3ee0a52d78666f95ea4839966c6798f01fa884041eeea5cf",
+  "serverSha256": "e2ac336b9a02b4b2b01d7b58c586ef6b4b6ed8f8e0bb14906d006f9faed528c2",
+  "frontendSha256": "b02b312b47b936131dbe451ef7880117b4031676c9d88779426d55f0efb9253d",
+  "cssSha256": "e6a3c8747c5ed9f3928a46cfa36c6c421b6676a8a1f963a4088ab316515bbbd4",
+  "changedProductFiles": [
+    "development/frontend/src/AdminInventoryData.jsx",
+    "development/server/src/RackClick.Server/OpenApiDocument.cs",
+    "development/server/src/RackClick.Server/PostgresStore.cs",
+    "development/server/src/RackClick.Server/Program.cs"
+  ],
+  "newProductSources": [
+    "development/server/src/RackClick.Server/InventoryImport.cs",
+    "development/server/src/RackClick.Server/InventoryImportEndpoints.cs",
+    "development/server/src/RackClick.Server/InventoryImportSource.cs",
+    "development/server/src/RackClick.Server/OpenApiInventoryImport.cs",
+    "development/frontend/src/admin-inventory-import-words.ts",
+    "development/frontend/src/admin-inventory-import.ts",
+    "development/frontend/src/AdminInventoryImport.jsx"
+  ],
+  "sql001to051Unchanged": true,
+  "dependenciesChanged": false,
+  "privateBinlogs": [
+    {
+      "name": "publish-20261201-151223--45308--PQCbbJ.binlog",
+      "sha256": "46c234d9fdab8054fa541a43485573ea36b30532597cda1c91a7e5bf3609fa28"
+    },
+    {
+      "name": "restore-20261201-151222--42728--6tou5L.binlog",
+      "sha256": "c013a1f79157d34fa7d5245a9727c96d9d76a5fcef8919db6d7312d8af1c40a1"
+    }
+  ],
+  "defaultDistAndServerBinsNotUsedOrOverwritten": true,
+  "vmAccessed": false,
+  "dAccessed": false,
+  "installed": false
+}

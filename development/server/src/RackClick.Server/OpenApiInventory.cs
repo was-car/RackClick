@@ -5,6 +5,7 @@ public static partial class OpenApiDocument
     private static void AddInventory(Dictionary<string, object?> paths, Dictionary<string, object?> schemas)
     {
         AddInventoryReadViews(paths, schemas);
+        AddInventoryTrace(paths, schemas);
         AddInventoryReports(paths, schemas);
         AddInventoryPrintableReports(paths, schemas);
         AddInventoryCatalog(paths, schemas);
@@ -69,7 +70,7 @@ public static partial class OpenApiDocument
             ["device.createFromCatalog"] = Ref("CreateDeviceFromCatalog"),
             ["device.createFromPrivateTemplate"] = Ref("CreateDeviceFromPrivateTemplate"),
             ["device.createFromSharedTemplate"] = Ref("CreateDeviceFromSharedTemplate"),
-            ["device.update"] = Shape(["id"], ("id", uuid), ("name", text), ("sizeU", integer), ("poeBudget", number), ("properties", props)),
+            ["device.update"] = Shape(["id"], ("id", uuid), ("name", text), ("sizeU", integer), ("poeBudget", number), ("properties", props), ("internalTopology", Ref("InventoryInternalTopologyInput"))),
             ["device.move"] = Shape(["id"], ("id", uuid), ("rackId", uuid), ("roomId", uuid)),
             ["devices.delete"] = DevicesDelete,
             ["device.reorder"] = Shape(["rackId", "deviceIds"], ("rackId", uuid), ("deviceIds", ids)), ["device.delete"] = Delete,

@@ -1,0 +1,24 @@
+# Dictamen final independiente · I07 pasos77–80
+
+01.12.2026 · **PASS_TECHNICAL_I07. Recomiendo cerrar técnicamente los cuatro criterios77–80.** Revisor distinto de los implementadores; no se aprueba aceptación de Wascar, instalador51, despliegue o adopción deD.
+
+| Paso | Criterio congelado | Dictamen y evidencia |
+|---|---|---|
+|77 / I-07.01|Acordar ejemplos físicos requeridos, separando datos/PoE/AC.|**recommendDone:true.** Decisión expresa1+2 y contrato previo: datos1:1, PoE documental y dependenciaAC1:N/ATS con alternativas, sin inferir continuidad por cara ni fuente activa.|
+|78 / I-07.02|Definir identidades de terminal/paso, ocupación y Click-Click antes de código.|**recommendDone:true.** UUID de puerto como terminal, mapa interno tipado distinto de cable, autoridad sellada/manual, ocupación y Click-Click definidos; decisión de persistencia revisada y SQL051 aditiva, sin alterar001–050.|
+|79 / I-07.03|Decidir si la primera entrega promete ruta pasante o límite expreso; separado de Dose/final ya requerido.|**recommendDone:true.** Wascar incluye datos+AC. Límites expresos: ruta documental, óptica sin mapa desconocida, servicio/suministro sin verificar; no se retira el alcance externo de Dose/final.|
+|80 / I-07.04|Sólo si incluido: diseño/migración y pruebas dos enlaces externos+paso interno sin doble ocupación ambigua; revisión network/arquitectura.|**recommendDone:true.** Candidata51-04 completa y pinada; datos2cables+1paso y3cables+2IDC/24pares sellados, AC dirigida, negativos/ámbitos/compensación/remapeo/importación, backupPG y GUI/QA local con revisión independiente.|
+
+**Candidata:**79archivos; manifest`f8a21c0c47342543f2f86d3d32ef155ca33f8b771dc6a0799644eb4b37cfad97`; DLL`43ab34fdd85af155fe4e3d6304596a87362e7de88bf2471ecd8d38059bdaef73`. ROOT/R coinciden íntegros.
+
+Ejecuté **7controles propios de sólo lectura**, reproducibles en `control_final.py` y detallados en `CONTROL-PROPIO.json`:158hashes de archivos, dos manifests internos/externo,50pins SQL históricos frente a candidata50, SQL051,41fuentes×ROOT/R, identidad de servidor03/04, condiciones de fuente para autoridad/trazado/remapeo/auth, coherencia de evidencia y contabilidad. Inspeccioné visualmente la captura real `images/panel-ac.png`: panel AC con entradas alternativas separadas y avisos explícitos de servicio/suministro no verificados. No abrí un navegador ni ejecuté producto.
+
+Los resultados funcionales siguientes son **lectura contrastada y atribuida**, no ejecuciones de este revisor: API14/14sobre51-04;23CLR y37nativos+ACL/preflight sobre51-02; backup/concurrencia sobre51-03 —70tablas/5010filas/132partes/51recibos exactos, replay/UndoRedo/trazado y RC/RR—; Node1478/1478 y Edge5controles/dos commitsGUI, segunda cuenta/recarga/idiomas/panel390px, más stop/start con14tablas exactas. SQL051 de02/04 es idéntica; servidor completo03/04 es idéntico y sólo cambiaapp.js. La corrección posterior de representaciónUUIDdel catálogo tiene fuente pinada y dos focos verdes en la API final. No se presenta toda prueba como ejecutada sobre una única DLL.
+
+Los hallazgos previos quedan cerrados en este alcance técnico: firma de transporte/build, límite inclusivo256/cuatro focosCLR255–257, formato de auditoría/API final, guardreorder/API final, dirección de cable/frontend+Edge, y materializador UUID/24pares+compensación de catálogo. Los rojos, fallos de fixture/parser y adendas anteriores se conservan; no se convierten en éxitos retroactivos. Sin P0/P1/P2 bloqueante abierto identificado para estos cuatro criterios.
+
+La propuesta de ledger se comparó sin editarla: **sólo I07 difiere**, otras52tareas idénticas; fingerprint recalculado`e7a85f3f5f95421bed4b4aecd190a2190910634be52f2208d3d8f59b101ae9ee`;53tareas/280criterios/100pesos conservados. Cuatropending→done,99→103done y181→177pending, **peso0/delta0;87/2=43,50/100 sin cambio**. Recomiendo cinco hitos técnicosdone y **aceptacion_objetivo:pending**. No porcentaje global nuevo. El control es una fotografía PREconciliación; no presupone que el coordinador ya aplicó el ledger.
+
+Límites: cero build/PG/API/Node/Edge, VM/D/QA, Git o instalaciones por el revisor final. Backup en otra base/owner del mismo host/clúster, no otro host ni MFA portable/Windows51. Cinco nuevos casos de Wascarplanned,200previos y resultados personales conservados; no aceptación manual. No cobertura exhaustiva de64rutas/4096expansiones, de todos los modelos ópticos o formatosCSV/Excel/SVG, ni verificación de servicio, PoE, energización, fase/protección/conmutación. Esos límites están declarados y no retiran el criterio técnico acordado.
+
+`DICTAMEN.json` contiene las cuatro recomendaciones individualizadas, atribución, versiones y límites. `REFERENCIAS.json` fija la evidencia leída; `SHA256SUMS` cubre únicamente esta carpeta. No se modificó producto, SQL, ledger ni trabajo ajeno.

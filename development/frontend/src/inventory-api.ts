@@ -1,5 +1,5 @@
 import { compensationUuid, compensationIdsEqual, type CompensationCandidate } from './inventory-compensation.ts';
-import { ApiError, type Mutation, type RackClickApi } from './api.ts';
+import { ApiError, validCompensationBinding, type Mutation, type RackClickApi } from './api.ts';
 import { validProject, type Project } from './inventory-model.ts';
 export type InventoryMutation = Mutation & { customerId: string };
 // Ephemeral response expectations only. The journal and request body stay unchanged.
@@ -17,6 +17,16 @@ export function prepareCommand(api: RackClickApi, customerId: string, type: stri
 }
 function validateCompensationResult(operation:InventoryMutation,data:any) {
  let command;try {command=JSON.parse(operation.body)} catch {throw new ApiError(200,'response_invalid',true)}
+ if(operation.compensationV2!==undefined||operation.consentId!==undefined||command.type==='operations.redo'){
+  const r=data?.result,m=operation.compensationV2;
+  if(!validCompensationBinding(operation)||!m||Object.keys(data||{}).sort().join()!=='customerId,operationId,requestId,result,revision'
+   ||data.customerId!==operation.customerId||data.requestId!==operation.requestId||data.revision!==Number(operation.etag.slice(1,-1))+1
+   ||!Number.isSafeInteger(data.revision)||!compensationUuid(data.operationId)||data.operationId===m.causalOperationId||data.operationId===m.originalOperationId
+   ||!r||Object.keys(r).sort().join()!=='causalOperationId,consentId,direction,evidenceId,evidenceRootSha256,formatVersion,originalOperationId,resourceId'
+   ||r.formatVersion!==2||r.direction!==m.direction||r.originalOperationId!==m.originalOperationId||r.causalOperationId!==m.causalOperationId
+   ||r.evidenceRootSha256!==m.evidenceRootSha256||r.consentId!==operation.consentId||!compensationUuid(r.evidenceId)||!compensationUuid(r.resourceId))throw new ApiError(200,'response_invalid',true);
+  return;
+ }
  if(command.type!=='operations.compensate')return;
  const r=data?.result,source=command.payload?.operationId,expected=expectedCompensation(operation,source);
  if(r?.compensationKind==='groupReduction'){
@@ -70,8 +80,17 @@ export async function readPendingCommand(api:RackClickApi,operation:InventoryMut
 }
 export async function cancelPendingCommand(api: RackClickApi, operation: InventoryMutation) {
  const data = await api.sendMutation({ ...operation, path: '/customers/' + encodeURIComponent(operation.customerId) + '/operations/' + encodeURIComponent(operation.requestId) + '/cancel' });
- if (data?.customerId !== operation.customerId || data?.requestId !== operation.requestId) throw new ApiError(200, 'response_invalid', true);
- if (data.state === 'cancelled') return data as { state: 'cancelled'; customerId: string; requestId: string };
- if (data.state === 'committed' && data.operation?.customerId === operation.customerId && data.operation?.requestId === operation.requestId && Number.isSafeInteger(data.operation?.revision) && typeof data.operation?.operationId === 'string' && data.operation?.result) { validateCompensationResult(operation,data.operation); validateCatalogResult(operation,data.operation); return data; }
+ const keys=data&&typeof data==='object'?Object.keys(data).sort().join():'';
+ const expectedKeys=data?.state==='cancelled'?'customerId,operation,operationId,requestId,revision,state':'customerId,operation,requestId,revision,state';
+ if(keys!==expectedKeys||data?.customerId!==operation.customerId||data?.requestId!==operation.requestId||!Number.isSafeInteger(data.revision)||data.revision<1)throw new ApiError(200,'response_invalid',true);
+ if(data.state==='cancelled'){
+  if(data.operation!==null||!compensationUuid(data.operationId))throw new ApiError(200,'response_invalid',true);
+  return data as {state:'cancelled';customerId:string;requestId:string;revision:number;operationId:string;operation:null};
+ }
+ if(data.state==='committed'){
+  const result=confirmedCommand(operation,data.operation);
+  if(data.revision<result.revision||!compensationUuid(result.operationId))throw new ApiError(200,'response_invalid',true);
+  return data;
+ }
  throw new ApiError(200, 'response_invalid', true);
 }

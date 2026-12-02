@@ -222,7 +222,9 @@ public sealed class SharedDeviceTemplates(NpgsqlDataSource source)
             if (cancel)
             {
                 before = JsonSerializer.Serialize(new { customerId = customer, revision }, Json);
-                after = JsonSerializer.Serialize(new { customerId = customer, revision, state = "cancelled", type = intent.Type, expectedSharedRevision = expected }, Json);
+                // Private source identity is internal audit intent only, never a shared receipt or public template field.
+                after = JsonSerializer.Serialize(new { customerId = customer, revision, state = "cancelled", type = intent.Type,
+                    templateId = intent.TemplateId, privateTemplateId = intent.PrivateTemplateId, expectedSharedRevision = expected }, Json);
                 stored = JsonSerializer.Serialize(new { kind = Kind, state = "cancelled", customerId = customer, actorId = actor.Id, requestId, operationId, revision }, Json);
             }
             else

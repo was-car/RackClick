@@ -7,6 +7,10 @@ export function inventoryWriteCapability(draft, recovery) {
   try {
    const type = JSON.parse(recovery.operation.body)?.type;
    if (typeof type !== 'string' || !type) return null;
+   if (['operations.compensate','operations.redo'].includes(type) && recovery.operation.compensationV2) {
+    const capability = recovery.operation.compensationV2.requiredCapability;
+    return capability === 'inventory.edit' || capability === 'inventory.delete' ? capability : null;
+   }
    return deleteTypes.has(type) ? 'inventory.delete' : type.endsWith('.delete') ? null : 'inventory.edit';
   } catch { return null; }
  }

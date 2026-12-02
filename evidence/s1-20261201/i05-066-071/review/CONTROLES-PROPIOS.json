@@ -1,0 +1,162 @@
+{
+  "result": "PASS",
+  "utc": "2026-11-30T23:50:51.636450+00:00",
+  "checks": 34,
+  "executedBy": "independent reviewer i05_review_20261201",
+  "postgresExecuted": false,
+  "browserExecuted": false,
+  "buildExecuted": false,
+  "installedQaAccessed": false,
+  "vmAccessed": false,
+  "checksDetail": [
+    {
+      "label": "Frozen I04 manifest is byte-exact",
+      "result": "PASS"
+    },
+    {
+      "label": "Baseline manifest identity preserved",
+      "result": "PASS"
+    },
+    {
+      "label": "original49 manifest equality",
+      "result": "PASS"
+    },
+    {
+      "label": "original49 exactly 77 unique manifest files",
+      "result": "PASS"
+    },
+    {
+      "label": "original49 all file hashes exact",
+      "result": "PASS",
+      "fileCount": 77
+    },
+    {
+      "label": "original49 closed inventory",
+      "result": "PASS"
+    },
+    {
+      "label": "original49 explicit server/frontend/schema pins",
+      "result": "PASS"
+    },
+    {
+      "label": "copy49 manifest equality",
+      "result": "PASS"
+    },
+    {
+      "label": "copy49 exactly 77 unique manifest files",
+      "result": "PASS"
+    },
+    {
+      "label": "copy49 all file hashes exact",
+      "result": "PASS",
+      "fileCount": 77
+    },
+    {
+      "label": "copy49 closed inventory",
+      "result": "PASS"
+    },
+    {
+      "label": "copy49 explicit server/frontend/schema pins",
+      "result": "PASS"
+    },
+    {
+      "label": "ROOT development product unchanged from private baseline",
+      "result": "PASS",
+      "filesCompared": 475,
+      "mismatches": []
+    },
+    {
+      "label": "R development product unchanged from private baseline",
+      "result": "PASS",
+      "filesCompared": 482,
+      "mismatches": []
+    },
+    {
+      "label": "Six fixed I05 credits pending at baseline",
+      "result": "PASS"
+    },
+    {
+      "label": "Real project comparator ignores only transport collection ordering",
+      "result": "PASS"
+    },
+    {
+      "label": "Real project comparator leaves inputs intact",
+      "result": "PASS"
+    },
+    {
+      "label": "Real project comparator detects connections.id",
+      "result": "PASS"
+    },
+    {
+      "label": "Real project comparator detects connections.fromPortId",
+      "result": "PASS"
+    },
+    {
+      "label": "Real project comparator detects connections.toPortId",
+      "result": "PASS"
+    },
+    {
+      "label": "Real project comparator detects connections.note",
+      "result": "PASS"
+    },
+    {
+      "label": "Real project comparator detects connections.color",
+      "result": "PASS"
+    },
+    {
+      "label": "Real project comparator detects connections.patch",
+      "result": "PASS"
+    },
+    {
+      "label": "Real project comparator detects connections.properties",
+      "result": "PASS"
+    },
+    {
+      "label": "Real project comparator detects ports.status",
+      "result": "PASS"
+    },
+    {
+      "label": "Real project comparator detects ports.face",
+      "result": "PASS"
+    },
+    {
+      "label": "Real project comparator detects ports.groupId",
+      "result": "PASS"
+    },
+    {
+      "label": "Real project comparator detects ports.gn",
+      "result": "PASS"
+    },
+    {
+      "label": "Real project comparator detects devices.sortOrder",
+      "result": "PASS"
+    },
+    {
+      "label": "Real project comparator detects revision mutation",
+      "result": "PASS"
+    },
+    {
+      "label": "Real SQL comparator permits row transport order only",
+      "result": "PASS"
+    },
+    {
+      "label": "Real SQL comparator detects id",
+      "result": "PASS"
+    },
+    {
+      "label": "Real SQL comparator detects note",
+      "result": "PASS"
+    },
+    {
+      "label": "Real SQL comparator detects color",
+      "result": "PASS"
+    }
+  ],
+  "sourcePins": {
+    "development/server/tests/test_inventory_movement_gui.py": "1387fc84769a57addca0bad7da9aa974b659e84cbfc7f9a066386006ddfdae7e",
+    "development/server/tests/test_i05_cable_literal_gui.py": "0a39ccab35b972ce5371e071b6df3bef4aea49f5aeace7e1374fe7aa7fbfa6e5",
+    "development/server/tests/test_i05_connections_gui.py": "c58ee6682b6ffdd707a1ca976d0f4513f0a3fd627b4a0734c12857175ed6101b",
+    "development/frontend/tests/browser-i05-connections.mjs": "46b6636eccfc021cf0cb2d8cf211dad778693071d19c71d3aa80e22d213c3e40",
+    "development/frontend/tests/browser-i05-cable-literal.mjs": "b96eeff131d431a4d67a07b27a27739021ed1796e5b12c8a8749707c5327b220"
+  }
+}

@@ -1,0 +1,224 @@
+--- before/development/frontend/src/AdminInventoryImport.jsx
++++ after/development/frontend/src/AdminInventoryImport.jsx
+@@ -1,4 +1,6 @@
+ import {inventoryImportWords} from './admin-inventory-import-words.ts';
++import {AdminInventoryImportInspection} from './AdminInventoryImportInspection.jsx';
++import {inventoryImportInspectionWords} from './admin-inventory-import-inspection-words.ts';
+ import {ApiError} from './api.ts';
+ import {inventoryDataWords} from './admin-inventory-data-words.ts';
+ import {inventoryDataCountKeys, readInventoryDataFile, INVENTORY_ARCHIVE_MAX_BYTES} from './admin-inventory-data.ts';
+@@ -13,7 +15,7 @@
+  const w=inventoryImportWords[lang]||inventoryImportWords.en,labels=(inventoryDataWords[lang]||inventoryDataWords.en).labels;
+  const actor=session.user.id,house=session.user.houseId,origin=window.location.origin,allowed=inventoryImportAllowed(session);
+  const securityKey=JSON.stringify([actor,house,api.csrf,session.csrf,[...session.permissions.systemhausCapabilities].sort()]);
+- const scopeRef=useRef(null),lock=useRef(false),fileRef=useRef(null),notified=useRef(new Set());
++ const scopeRef=useRef(null),lock=useRef(false),fileRef=useRef(null),notified=useRef(new Set()),revisionRef=useRef(revision);revisionRef.current=revision;
+  if(!scopeRef.current||scopeRef.current.api!==api||scopeRef.current.securityKey!==securityKey||scopeRef.current.origin!==origin)scopeRef.current={api,securityKey,origin,csrf:api.csrf,live:false,invalid:false};
+  const scope=scopeRef.current,context={actorId:actor,houseId:house,origin};
+  const current=()=>scopeRef.current===scope&&scope.live&&!scope.invalid&&api.actorId===actor&&api.csrf===scope.csrf&&allowed;
+@@ -47,13 +49,15 @@
+   }catch(e){failed(e);}finally{settled();}})();
+   return()=>{scope.live=false;};
+  },[scope]);
++ const stalePlan=!!plan&&!receipt&&plan.systemhausRevision!==revision;
++ useLayoutEffect(()=>{if(stalePlan)setConfirm(false);},[stalePlan,plan,revision]);
+  useEffect(()=>{if(!pending)return;const warn=e=>{e.preventDefault();e.returnValue='';};window.addEventListener('beforeunload',warn);return()=>window.removeEventListener('beforeunload',warn);},[pending]);
+  async function selectFile(e){
+   if(lock.current||checkpoint||pending||blocked||!current())return;const file=e.target.files?.[0];setSelected(null);setFileName(file?.name||'');setError(null);setReceipt(null);setCancelled(false);if(!file)return;
+   lock.current=true;setBusy(true);try{const input=await readInventoryDataFile(file,INVENTORY_ARCHIVE_MAX_BYTES);if(current())setSelected(input);}catch(e){failed(e);}finally{settled();}
+  }
+  async function run(step){
+-  if(lock.current||!current()||!authorized||!ready||pending||blocked||!Number.isSafeInteger(revision)||step==='stage'&&!selected||step==='preview'&&(!stage||!validateInventoryImportMapping(stage,mapping))||step==='commit'&&(!plan||!confirm))return;
++  if(lock.current||!current()||!authorized||!ready||pending||blocked||!Number.isSafeInteger(revision)||step==='stage'&&!selected||step==='preview'&&(!stage||!validateInventoryImportMapping(stage,mapping))||step==='commit'&&(!plan||!confirm||plan.systemhausRevision!==revisionRef.current))return;
+   lock.current=true;setBusy(true);setError(null);setUnknown(false);setCancelled(false);
+   try{
+    let source=step==='stage'?selected:step==='preview'?stage:plan,input=step==='stage'?selected:undefined;const rev=step==='commit'?plan.systemhausRevision:revision;
+@@ -78,7 +82,7 @@
+  const visible=authorized&&current(),disabled=!ready||!visible||busy||!!pending||blocked;
+  const message=error&&(error.status===401||['actor_changed','authentication_changed'].includes(error.code)?w.expired:error.status===403?w.denied:[409,412].includes(error.status)?w.conflict:error.code==='inventory_import_storage'?w.storage:error.code==='import_mapping_too_large'?w.mappingTooLarge:['response_invalid','inventory_import_integrity'].includes(error.code)?w.integrity:w.error);
+  return <details data-admin-inventory-import className="rc-admin-section"><summary>{w.title}</summary><section aria-label={w.title} aria-busy={busy}>
+-  <p>{w.help}</p><p className="ir-warning">{w.additive}</p>
++  <p>{w.help}</p><p className="ir-warning">{w.additive}</p><p>{(inventoryImportInspectionWords[lang]||inventoryImportInspectionWords.en).metadataSummary}</p>
+   {busy&&<p role="status"><progress aria-label={w.working}/> {w.working}</p>}{message&&<p role="alert" className="rc-error" data-import-error>{message}</p>}{blocked&&!pending&&<p role="status">{w.blocked}</p>}
+   {pending&&<div className="ir-warning" data-import-pending><p>{w.pending}</p><p>{w.request}: <strong>{pending.requestId}</strong></p><button type="button" data-import-check onClick={check} disabled={busy||!current()}>{w.check}</button>{unknown&&<p role="status" data-import-unknown>{w.unknown}</p>}{<><p>{w.cancelHelp}</p><label><input name="importCancelConfirm" type="checkbox" checked={cancelAck} onChange={e=>setCancelAck(e.target.checked)} disabled={busy||!current()}/>{w.cancelConfirm}</label><button type="button" data-import-cancel disabled={busy||!cancelAck||!current()} onClick={cancel}>{w.cancel}</button></>}</div>}
+   {cancelled&&visible&&<p role="status" data-import-cancelled>{w.cancelled}</p>}
+@@ -92,9 +96,10 @@
+    <details data-import-assignments open><summary>{w.assignments}</summary>{mapping.assignments.map((assignment,index)=>{const source=stage.sources[index];return <article className="rc-detail" key={assignment.sourceKey} data-import-assignment={assignment.sourceKey}><p>{w.source}: {displayMetadata(source.name)} · {displayMetadata(source.customerName)} · {source.sourceKey}</p><div className="rc-form"><label>{w.customer}<select name={'importDestination-'+assignment.sourceKey} value={assignment.customerKey} onChange={e=>changeAssignment(index,'customerKey',e.target.value)} disabled={disabled||!inventoryImportIsRc9(stage.format)}>{mapping.customers.map(customer=><option key={customer.key} value={customer.key}>{customer.name||w.customer} · {customer.key}</option>)}</select></label>{inventoryImportIsRc9(stage.format)&&['site','building','room','rackName'].map(field=><label key={field}>{w[field]}<input name={'import-'+field+'-'+assignment.sourceKey} maxLength={200} value={assignment[field]} disabled={disabled} onChange={e=>changeAssignment(index,field,e.target.value)}/></label>)}</div></article>;})}</details>
+    {!validateInventoryImportMapping(stage,mapping)&&<p role="status">{w.mappingInvalid}</p>}<button type="button" data-import-preview disabled={disabled||!validateInventoryImportMapping(stage,mapping)||!revision} onClick={()=>run('preview')}>{w.preview}</button>
+   </div>}
+-  {plan&&visible&&<article className="rc-detail" data-import-plan><h4>{w.plan}</h4><dl className="rc-session"><dt>{w.request}</dt><dd>{plan.planId}</dd><dt>{w.hash}</dt><dd>{plan.originalSha256}</dd><dt>{w.planHash}</dt><dd>{plan.planSha256}</dd><dt>{w.revision}</dt><dd>{plan.systemhausRevision}</dd></dl><ImportCustomers customers={plan.customers} w={w}/><ImportCounts counts={plan.counts} w={w} labels={labels}/><details data-import-identities><summary>{w.identity}</summary>{plan.identityMap.map((item,index)=><dl className="rc-session" key={index}><dt>{w.kind}</dt><dd>{item.kind}</dd><dt>{w.source}</dt><dd>{item.sourceKey}</dd><dt>{w.sourceId}</dt><dd>{displayMetadata(item.sourceId)}</dd><dt>{w.newId}</dt><dd>{item.targetId}</dd></dl>)}</details><div className="rc-form"><label><input type="checkbox" name="inventoryImportConfirm" checked={confirm} disabled={disabled} onChange={e=>setConfirm(e.target.checked)}/>{w.confirm}</label><button type="button" data-import-commit disabled={disabled||!confirm} onClick={()=>run('commit')}>{w.commit}</button><button type="button" data-import-edit disabled={disabled} onClick={edit}>{w.edit}</button></div></article>}
++  {plan&&visible&&<article className="rc-detail" data-import-plan><h4>{w.plan}</h4><dl className="rc-session"><dt>{w.request}</dt><dd>{plan.planId}</dd><dt>{w.hash}</dt><dd>{plan.originalSha256}</dd><dt>{w.planHash}</dt><dd>{plan.planSha256}</dd><dt>{w.revision}</dt><dd>{plan.systemhausRevision}</dd></dl><ImportCustomers customers={plan.customers} w={w}/><ImportCounts counts={plan.counts} w={w} labels={labels}/><details data-import-identities><summary>{w.identity}</summary>{plan.identityMap.map((item,index)=><dl className="rc-session" key={index}><dt>{w.kind}</dt><dd>{item.kind}</dd><dt>{w.source}</dt><dd>{item.sourceKey}</dd><dt>{w.sourceId}</dt><dd>{displayMetadata(item.sourceId)}</dd><dt>{w.newId}</dt><dd>{item.targetId}</dd></dl>)}</details>{stalePlan&&<p role="alert" className="ir-warning" data-import-revision-changed>{(inventoryImportInspectionWords[lang]||inventoryImportInspectionWords.en).revisionChanged}</p>}<div className="rc-form"><label><input type="checkbox" name="inventoryImportConfirm" checked={confirm&&!stalePlan} disabled={disabled||stalePlan} onChange={e=>{if(plan.systemhausRevision===revisionRef.current)setConfirm(e.target.checked);}}/>{w.confirm}</label><button type="button" data-import-commit disabled={disabled||!confirm||stalePlan} onClick={()=>run('commit')}>{w.commit}</button><button type="button" data-import-edit disabled={disabled} onClick={edit}>{w.edit}</button></div></article>}
+   {receipt&&visible&&<article className="rc-detail" data-import-receipt><h4>{w.receipt}</h4><p role="status">{w.committed}</p><p>{w.request}: {receipt.requestId}</p><p>{w.operation}: {receipt.operationId}</p><p>{w.revision}: {receipt.systemhausRevision}</p><p>{w.hash}: {receipt.originalSha256}</p><p>{w.planHash}: {receipt.planSha256}</p><ImportCustomers customers={receipt.customers} w={w}/><ImportCounts counts={receipt.counts} w={w} labels={labels}/></article>}
+   {(stage||plan||receipt)&&visible&&<button type="button" data-import-original onClick={download} disabled={busy}>{w.original}</button>}
++  {(stage||plan||receipt)&&visible&&<AdminInventoryImportInspection api={api} context={context} source={stage||plan||receipt} securityKey={securityKey} current={current} lang={lang} blocked={busy||blocked} onAuthorityError={failed}/>}
+   {checkpoint&&!pending&&checkpoint.step!=='commit'&&visible&&<button type="button" data-import-reset onClick={reset} disabled={busy}>{w.reset}</button>}
+  </section></details>;
+ }
+--- before/development/server/src/RackClick.Server/InventoryImport.cs
++++ after/development/server/src/RackClick.Server/InventoryImport.cs
+@@ -55,7 +55,16 @@
+             _=>throw new DomainError(404,"not_found")
+         };
+         if(String(receipt,"kind")!=kind||fields.Any(f=>!receipt.ContainsKey(f)))throw new DomainError(404,"not_found");
+-        return new JsonObject(fields.Select(f=>KeyValuePair.Create(f,receipt[f]?.DeepClone())));
++        var projected=new JsonObject(fields.Select(f=>KeyValuePair.Create(f,receipt[f]?.DeepClone())));
++        // Historical P01 stages may contain repeated native source keys. Repair only this public clone;
++        // its original bytes, stored receipt, request hash and idempotent operation remain unchanged.
++        if(kind=="inventoryImportStage"&&projected["sources"] is JsonArray sources&&ImportDistinctNativeSourceKeys(sources))
++        {
++            var codes=projected["blockingCodes"] as JsonArray??throw new DomainError(404,"not_found");
++            projected["blockingCodes"]=new JsonArray(codes.Select(code=>code!.GetValue<string>()).Append("import_original_id_duplicate")
++                .Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal).Select(code=>(JsonNode)JsonValue.Create(code)!).ToArray());
++        }
++        return projected;
+     }
+     private static async Task SaveImport(NpgsqlConnection db,NpgsqlTransaction tx,Actor actor,Guid request,string digest,Guid operation,string action,JsonObject envelope,JsonObject metadata,CancellationToken ct)
+     {
+--- before/development/server/src/RackClick.Server/InventoryImportEndpoints.cs
++++ after/development/server/src/RackClick.Server/InventoryImportEndpoints.cs
+@@ -1,3 +1,4 @@
++using System.Globalization;
+ using System.Text.Json;
+ using RackClick.Domain;
+ namespace RackClick.Server;
+@@ -32,6 +33,20 @@
+             c.Response.Headers.XContentTypeOptions="nosniff";
+             return Results.File(bytes,"application/octet-stream",$"rackclick-original-{stageId:D}.json");
+         });
++        app.MapGet("/api/v1/imports/{stageId:guid}/inspection",async Task<IResult>(Guid stageId,HttpContext c)=>
++        {
++            var query=c.Request.Query;
++            foreach(var pair in query)
++                if(pair.Key is not ("view" or "offset" or "limit" or "reference")||pair.Value.Count!=1)throw new DomainError(422,"request_invalid");
++            string view=query.TryGetValue("view",out var v)?v.ToString():"records";
++            int Parse(string key,int fallback)=>!query.TryGetValue(key,out var raw)?fallback:
++                int.TryParse(raw.ToString(),NumberStyles.None,CultureInfo.InvariantCulture,out int number)?number:throw new DomainError(422,"request_invalid");
++            int offset=Parse("offset",0),limit=Parse("limit",25);
++            string? reference=query.TryGetValue("reference",out var r)?r.ToString():null;
++            var result=await inventory.ReadInventoryImportInspection(Actor(c,false),stageId,view,offset,limit,reference,c.RequestAborted);
++            c.Response.Headers.CacheControl="no-store";c.Response.Headers.XContentTypeOptions="nosniff";
++            return Results.Ok(result);
++        });
+     }
+     private static long Revision(HttpContext c)=>Revisions.Parse(c.Request.Headers.IfMatch.ToString());
+     private static Guid Request(HttpContext c)=>Guid.TryParse(c.Request.Headers["Idempotency-Key"],out var id)&&id!=Guid.Empty?id:throw new DomainError(422,"request_id_invalid");
+--- before/development/server/src/RackClick.Server/InventoryImportSource.cs
++++ after/development/server/src/RackClick.Server/InventoryImportSource.cs
+@@ -97,6 +97,26 @@
+         ["building"] = building, ["room"] = room, ["findings"] = new JsonArray()
+     };
+ 
++    // Diagnostic source keys must address occurrences even for old, blocked native documents.
++    // Mutates only the caller's own source projection; never an uploaded original or durable envelope.
++    private static bool ImportDistinctNativeSourceKeys(JsonArray sources)
++    {
++        static string? Key(JsonNode? item) => item is JsonObject row && row["sourceKey"] is JsonValue scalar && scalar.TryGetValue<string>(out string? key) ? key : null;
++        var reserved = sources.Select(Key).OfType<string>().ToHashSet(StringComparer.Ordinal);
++        var seen = new HashSet<string>(StringComparer.Ordinal); bool duplicates = false;
++        const string prefix = "nativecustomer:";
++        for (int index = 0; index < sources.Count; index++)
++        {
++            string? key = Key(sources[index]);
++            if (key is null || seen.Add(key) || !key.StartsWith(prefix, StringComparison.Ordinal) ||
++                !Guid.TryParseExact(key[prefix.Length..], "D", out var id) || key[prefix.Length..] != id.ToString("D")) continue;
++            string basis = key + ":duplicate:" + index.ToString(System.Globalization.CultureInfo.InvariantCulture), candidate = basis; int suffix = 0;
++            while (reserved.Contains(candidate) || !seen.Add(candidate)) candidate = basis + ":" + (++suffix).ToString(System.Globalization.CultureInfo.InvariantCulture);
++            sources[index]!["sourceKey"] = candidate; duplicates = true;
++        }
++        return duplicates;
++    }
++
+     private static ImportSource InspectImportSource(byte[] bytes)
+     {
+         var units = new JsonArray(); string format = "unsupported"; var codes = new HashSet<string>(StringComparer.Ordinal);
+@@ -118,7 +138,7 @@
+                         var occupancy = new Dictionary<string, List<string>>(StringComparer.Ordinal);
+                         foreach (var connection in Array(inventory, "connections", InventoryDataMaximumRows))
+                         {
+-                            var row = connection!.AsObject(); string id = Id(row, "id").ToString("D");
++                            var row = connection as JsonObject ?? throw new DomainError(422, "inventory_archive_invalid"); string id = Id(row, "id").ToString("D");
+                             foreach (string field in new[] { "fromPortId", "toPortId" })
+                             {
+                                 string port = Id(row, field).ToString("D");
+@@ -160,6 +180,7 @@
+         catch (DomainError error) { codes.Add(error.Code); }
+         catch (Exception error) when (error is JsonException or InvalidOperationException or ArgumentException or FormatException or OverflowException or KeyNotFoundException)
+         { codes.Add("import_source_invalid"); }
++        if (ImportDistinctNativeSourceKeys(units)) codes.Add("import_original_id_duplicate");
+         return new(format, units, codes.Order(StringComparer.Ordinal).ToArray());
+     }
+ 
+@@ -339,8 +360,14 @@
+         var owners = new Dictionary<string, int>(StringComparer.Ordinal);
+         for (int index = 0; index < racks.Count; index++)
+             foreach (var device in Array(racks[index]!.AsObject(), "devs", InventoryDataMaximumRows))
+-                foreach (var port in Array(device!.AsObject(), "ports", InventoryDataMaximumRows))
+-                    owners.TryAdd(ImportRc9Id(port!.AsObject()), index);
++            {
++                var deviceRow = device as JsonObject ?? throw new DomainError(422, "import_source_shape_invalid");
++                foreach (var port in Array(deviceRow, "ports", InventoryDataMaximumRows))
++                {
++                    var portRow = port as JsonObject ?? throw new DomainError(422, "import_source_shape_invalid");
++                    owners.TryAdd(ImportRc9Id(portRow), index);
++                }
++            }
+         var occupancy = new Dictionary<string, List<string>>(StringComparer.Ordinal);
+         foreach (var (connection, _) in ImportRc9Connections(root, racks))
+             foreach (string field in new[] { "fp", "tp" })
+--- before/development/server/src/RackClick.Server/OpenApiInventoryImport.cs
++++ after/development/server/src/RackClick.Server/OpenApiInventoryImport.cs
+@@ -27,6 +27,34 @@
+         var common=new(string,object?)[]{("kind",Text()),("requestId",identifier),("operationId",identifier),("stageId",identifier),("planId",identifier),("systemhausRevision",Obj(("type","integer"),("format","int64"))),("originalSha256",Text()),("planSha256",Text()),("byteLength",count),("format",Text()),("sources",ArrayOf(Ref("InventoryImportSource"))),("blockingCodes",ArrayOf(Text())),("counts",Ref("InventoryImportCounts")),("customers",ArrayOf(Ref("InventoryImportCustomerPlan"))),("identityMap",ArrayOf(Ref("InventoryImportIdentity")))};
+         schemas["InventoryImportReceipt"]=Shape(["kind","requestId","operationId","systemhausRevision","originalSha256"],common);
+         schemas["InventoryImportStatus"]=Closed(["state","requestId","operation"],("state",Obj(("type","string"),("enum",new[]{"committed","cancelled","notRecorded"}))),("requestId",identifier),("operation",Obj(("nullable",true),("allOf",new[]{Ref("InventoryImportReceipt")}))));
++        object inspectionFlag=Obj(("type","boolean"));
++        object inspectionHash=Obj(("type","string"),("minLength",64),("maxLength",64),("pattern","^[a-f0-9]{64}$"));
++        object inspectionRaw=Obj(("type","string"),("maxLength",8192),("description","Literal original JSON text. A truncated prefix is explicitly flagged and may not itself be valid JSON. The full original remains available separately."));
++        object nullableCount=Obj(("type","integer"),("minimum",0),("nullable",true));
++        schemas["InventoryImportInspectionId"]=Closed(["field","ordinal","rawJson","rawLength","rawTruncated"],
++            ("field",Text()),("ordinal",count),("rawJson",inspectionRaw),("rawLength",count),("rawTruncated",inspectionFlag));
++        schemas["InventoryImportInspectionEndpoint"]=Closed(["field","ordinal","referenceKey","rawReference","referenceTruncated","uses","owners"],
++            ("field",Obj(("type","string"),("enum",new[]{"fromPortId","toPortId","fp","tp"}))),("ordinal",count),("referenceKey",inspectionHash),
++            ("rawReference",inspectionRaw),("referenceTruncated",inspectionFlag),("uses",count),("owners",count));
++        schemas["InventoryImportInspectionOccupation"]=Closed(["referenceKey","sourceKey","rawReference","referenceTruncated","uses","owners"],
++            ("referenceKey",inspectionHash),("sourceKey",Text()),("rawReference",inspectionRaw),("referenceTruncated",inspectionFlag),("uses",count),("owners",count));
++        var inspectionRecordFields=new(string,object?)[]{("index",count),("sourceKey",Text()),("path",Text()),("collection",Text()),
++            ("valueKind",Obj(("type","string"),("enum",new[]{"object","array","string","number","true","false","null"}))),
++            ("rawJson",inspectionRaw),("rawLength",count),("rawTruncated",inspectionFlag),("ids",ArrayOf(Ref("InventoryImportInspectionId")))};
++        string[] inspectionRecordRequired=["index","sourceKey","path","collection","valueKind","rawJson","rawLength","rawTruncated","ids"];
++        schemas["InventoryImportInspectionRecord"]=Closed(inspectionRecordRequired,inspectionRecordFields);
++        schemas["InventoryImportInspectionConnection"]=Closed([..inspectionRecordRequired,"endpoints"],[..inspectionRecordFields,("endpoints",ArrayOf(Ref("InventoryImportInspectionEndpoint")))]);
++        schemas["InventoryImportInspectionParse"]=Closed(["validJson","code","lineNumber","bytePositionInLine"],("validJson",inspectionFlag),
++            ("code",Obj(("type","string"),("nullable",true),("enum",new object?[]{null,"import_inspection_json_invalid","import_inspection_record_limit"}))),
++            ("lineNumber",nullableCount),("bytePositionInLine",nullableCount));
++        schemas["InventoryImportInspectionCounts"]=Closed(["records","connections","occupations"],("records",count),("connections",count),("occupations",count));
++        schemas["InventoryImportInspection"]=Closed(["kind","inspectionVersion","stageId","originalSha256","byteLength","normalization","view","offset","limit","total","nextOffset","parse","recordsComplete","rawTextLimit","counts","items"],
++            ("kind",Obj(("type","string"),("enum",new[]{"inventoryImportInspection"}))),("inspectionVersion",Obj(("type","integer"),("enum",new[]{1}))),
++            ("stageId",identifier),("originalSha256",inspectionHash),("byteLength",count),("normalization",Obj(("type","string"),("enum",new[]{"notApplied"}))),
++            ("view",Obj(("type","string"),("enum",new[]{"records","connections","occupations"}))),("offset",count),
++            ("limit",Obj(("type","integer"),("minimum",1),("maximum",50))),("total",count),("nextOffset",nullableCount),
++            ("parse",Ref("InventoryImportInspectionParse")),("recordsComplete",inspectionFlag),("rawTextLimit",Obj(("type","integer"),("enum",new[]{8192}))),
++            ("counts",Ref("InventoryImportInspectionCounts")),("items",ArrayOf(Obj(("oneOf",new[]{Ref("InventoryImportInspectionRecord"),Ref("InventoryImportInspectionConnection"),Ref("InventoryImportInspectionOccupation")})))));
+         const string authority="Requires current global systemhaus.manage,security.manage,customer.create,inventory.edit,reports.export. Sources and plans belong to the same actor/House. No existing customer is replaced or merged by name.";
+         Dictionary<string,object?> Post(string name,string schema,string description,bool large=false)
+         {
+@@ -51,5 +79,19 @@
+         var original=(Dictionary<string,object?>)Operation("downloadInventoryImportOriginal",authority+" Exact staged bytes, attachment only; no reconstructed JSON.","200",null);PathParameter(original,"stageId");
+         ((Dictionary<string,object?>)original["responses"]!)["200"]=Obj(("description","Authorized original attachment."),("content",Obj(("application/octet-stream",Obj(("schema",Obj(("type","string"),("format","binary"))))))));
+         paths["/api/v1/imports/{stageId}/original"]=Obj(("get",original));
++        var inspection=(Dictionary<string,object?>)Operation("readInventoryImportInspection",authority+" Read-only occurrence projection over exact immutable staged bytes; never normalizes, writes, merges or chooses a first owner. Native scopes are customer occurrences. RC9 references preserve case/whitespace and all project owners. An incomplete projection or invalid syntax leaves the full original available.","200",Ref("InventoryImportInspection"));
++        PathParameter(inspection,"stageId");
++        var inspectionResponses=(Dictionary<string,object?>)inspection["responses"]!;
++        inspectionResponses["200"]=Response("Read-only inspection; syntax validity never asserts successful normalization or import.",Ref("InventoryImportInspection"));
++        inspectionResponses["404"]=Response("Staged original absent or not owned by this actor/House.",Ref("Error"));
++        inspectionResponses["409"]=Response("Staged original hash does not match its saved receipt.",Ref("Error"));
++        inspectionResponses["422"]=Response("Unknown/repeated query parameter, unsupported view, invalid page bounds or reference key, or nonempty reference with occupations.",Ref("Error"));
++        var inspectionParameters=(List<object>)inspection["parameters"]!;
++        inspectionParameters.Add(Obj(("in","query"),("name","view"),("required",false),("schema",Obj(("type","string"),("enum",new[]{"records","connections","occupations"}),("default","records")))));
++        inspectionParameters.Add(Obj(("in","query"),("name","offset"),("required",false),("schema",Obj(("type","integer"),("minimum",0),("maximum",int.MaxValue),("default",0)))));
++        inspectionParameters.Add(Obj(("in","query"),("name","limit"),("required",false),("schema",Obj(("type","integer"),("minimum",1),("maximum",50),("default",25)))));
++        inspectionParameters.Add(Obj(("in","query"),("name","reference"),("required",false),("description","Optional empty or lowercase SHA256 reference key. Filters records to every matching port owner, and connections to every using link. Nonempty reference is rejected for occupations. Unknown or repeated query parameters are rejected."),
++            ("schema",Obj(("type","string"),("maxLength",64),("pattern","^([a-f0-9]{64})?$")))));
++        paths["/api/v1/imports/{stageId}/inspection"]=Obj(("get",inspection));
+     }
+ }

@@ -1,0 +1,19 @@
+{
+  "kind": "source-only inspection, no PostgreSQL/build/HTTP execution",
+  "checks": {
+    "registry50_exact_order": true,
+    "all_registered_sql_exist": true,
+    "registry_diff_only_version_and_append": true,
+    "command_diff_only_diagnostic": true,
+    "sql049_exact_before_hash": true,
+    "effect49_component_exact_before_hash": true,
+    "edited_files_no_trailing_whitespace": true
+  },
+  "files": {
+    "development/server/database/050-room-hardware-move-journal.sql": "70d3d4eccb3d45b31c474f85f6863e6c5ee2c7d1a3a910b4b8f2924828a8638c",
+    "development/server/src/RackClick.Server/SchemaMigrations.cs": "a101fc64ae4876828bc61098ca6be8590275cdb87197cefa3fa5cdd7e48fca46",
+    "development/server/src/RackClick.Server/CompensationSchemaAdministration.cs": "3d3adafc596f6e078473f24431033627256f6888f374d6846ef5d23ee45b55c0",
+    "development/server/src/RackClick.Server/CompensationSchemaCommand.cs": "1450af1a744dd63f8ae830bed3630eae09c83178d1250b831b38267b393bbfa7"
+  },
+  "successful": true
+}

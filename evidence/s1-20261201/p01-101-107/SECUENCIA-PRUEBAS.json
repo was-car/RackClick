@@ -1,0 +1,415 @@
+{
+  "result": "HONEST_RED_AND_CORRECTIONS_RECORD",
+  "attempts": [
+    {
+      "label": "quality-reference02",
+      "exitCode": 1,
+      "counters": {
+        "total": "7",
+        "executed": "7",
+        "passed": "0",
+        "failed": "7",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "cases": [
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportSourceTests.AmbiguousGroupNumbersOwnersAndCrossCustomerLinksAreRejected",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportSourceTests.NativeTopologyReferencesAreRemappedButUnknownPropertiesRemainLiteral",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportSourceTests.ExplicitGroupsNeverUseGnAsIdentity",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportSourceTests.Rc9ConversionPreservesDataDefaultsAndDeterministicPlanScopedIds",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportSourceTests.ClassificationDistinguishesProjectRackLegacyAndNeverThrowsForBadSources",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportSourceTests.CollisionDiagnosticsCoverEveryOccupiedPortWithoutDroppingLinks",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportSourceTests.ExplicitCustomerKeysKeepHomonymsSeparateAndAssignmentsMustCoverExactlyOnce",
+          "outcome": "Failed"
+        }
+      ],
+      "qualitySha256": "a65ff4c798c59d652a878a03f41fac3d6dc09c8ffe71b17b331a5628fb175be9",
+      "serverSha256": "1b00ac5f887cad91e63a2dbe62e713814d186f6227e819b9178046f696b159f9",
+      "candidateManifestSha256": "c878d27c0e5f1814e1ea5c67615b34fa17431c85d1deab86767cc74292c7cf00",
+      "inputsUnchanged": true,
+      "ownClusterStopped": true,
+      "fixture": "fresh PG17; restricted WAF where fixture declares; synthetic MFA DI; not TLS/service",
+      "vmAccessed": false,
+      "dAccessed": false
+    },
+    {
+      "label": "quality-reference03",
+      "exitCode": 1,
+      "counters": {
+        "total": "23",
+        "executed": "23",
+        "passed": "0",
+        "failed": "23",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "cases": [
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportSourceTests.NativeCustomerExportsRequireClosedScopeAndRemapOriginalCustomerIdentity(version: 1)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportFlowTests.HomonymousCustomerKeysCreateSeparateCustomersAndLeaveExistingInventoryUnchanged",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportSourceTests.Rc9ConversionPreservesDataDefaultsAndDeterministicPlanScopedIds",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportSourceTests.NativeCollisionDiagnosticsListEveryOriginalPortAndEveryConnection",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportFlowTests.CommitRechecksRevokedCapabilityAndCurrentSessionAfterWaitingForHouseLock",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportSourceTests.ExplicitCustomerKeysKeepHomonymsSeparateAndAssignmentsMustCoverExactlyOnce",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportSourceTests.CrossRackReferencesFollowChosenCustomerKeysAndNeverNames",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportFlowTests.StagePersistsExactBomAndWhitespaceOriginalBeforeAnyInventoryCommit",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportSourceTests.ClassificationDistinguishesProjectRackLegacyAndNeverThrowsForBadSources",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportSourceTests.NativeCustomerExportsRequireClosedScopeAndRemapOriginalCustomerIdentity(version: 2)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportSourceTests.AmbiguousGroupNumbersOwnersAndCrossCustomerLinksAreRejected",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportSourceTests.NativeTopologyReferencesAreRemappedButUnknownPropertiesRemainLiteral",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportSourceTests.SuppliedNullAttributesAndUnrecognizedGroupDefinitionsAreBlocked",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportFlowTests.BlockedVersionsMalformedGroupsCollisionsAndSqlRetainOriginalWithoutInventoryWrites",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportFlowTests.TenCustomerRc9PlanCommitsEveryHierarchyIdentityPortAndCableWithoutChangingSecurity",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportFlowTests.StagePreviewCommitEnforceHeadersAndAllFiveCapabilitiesMustBeGlobal",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportFlowTests.ReplayUsesSameUuidLostResponseCanBeQueriedAndCancellationFencesUnrecordedCommit",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportSourceTests.OpaqueSourceIdentifiersAreNeverTrimmedOrCaseFolded",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportFlowTests.NativeBackupCustomerAndStandaloneRackShapesKeepStructureAndRemapOnlyIdentityReferences",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportSourceTests.CollisionDiagnosticsCoverEveryOccupiedPortWithoutDroppingLinks",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportFlowTests.AuditAfterInsertAndMidDeviceFailureRollbackEverythingButPreviouslyStagedOriginalAndPlan",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportSourceTests.ExplicitGroupsNeverUseGnAsIdentity",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportFlowTests.MappingMustCoverEachStagedSourceOnceAndSqlNamesRemainLiteral",
+          "outcome": "Failed"
+        }
+      ],
+      "qualitySha256": "f7a6ca775e695ae6a3d24090096ba600f96cf12acf5bd1bf42937e9d75b4974b",
+      "serverSha256": "1b00ac5f887cad91e63a2dbe62e713814d186f6227e819b9178046f696b159f9",
+      "candidateManifestSha256": "c878d27c0e5f1814e1ea5c67615b34fa17431c85d1deab86767cc74292c7cf00",
+      "inputsUnchanged": true,
+      "ownClusterStopped": true,
+      "fixture": "fresh PG17; restricted WAF where fixture declares; synthetic MFA DI; not TLS/service",
+      "vmAccessed": false,
+      "dAccessed": false
+    },
+    {
+      "label": "quality-first",
+      "exitCode": 1,
+      "counters": {
+        "total": "24",
+        "executed": "24",
+        "passed": "12",
+        "failed": "12",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "cases": [
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportSourceTests.NativeCustomerExportsRequireClosedScopeAndRemapOriginalCustomerIdentity(version: 1)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportSourceTests.ExplicitCustomerKeysKeepHomonymsSeparateAndAssignmentsMustCoverExactlyOnce",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportSourceTests.ExplicitGroupsNeverUseGnAsIdentity",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportFlowTests.StagePersistsExactBomAndWhitespaceOriginalBeforeAnyInventoryCommit",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportFlowTests.HomonymousCustomerKeysCreateSeparateCustomersAndLeaveExistingInventoryUnchanged",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportSourceTests.NativeCollisionDiagnosticsListEveryOriginalPortAndEveryConnection",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportFlowTests.StagePreviewCommitEnforceHeadersAndAllFiveCapabilitiesMustBeGlobal",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportSourceTests.ClassificationDistinguishesProjectRackLegacyAndNeverThrowsForBadSources",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportFlowTests.ReplayUsesSameUuidLostResponseCanBeQueriedAndCancellationFencesUnrecordedCommit",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportSourceTests.AmbiguousGroupNumbersOwnersAndCrossCustomerLinksAreRejected",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportFlowTests.CommitRechecksRevokedCapabilityAndCurrentSessionAfterWaitingForHouseLock",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportFlowTests.AuditAfterInsertAndMidDeviceFailureRollbackEverythingButPreviouslyStagedOriginalAndPlan",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportFlowTests.NativeBackupCustomerAndStandaloneRackShapesKeepStructureAndRemapOnlyIdentityReferences",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportSourceTests.CrossRackReferencesFollowChosenCustomerKeysAndNeverNames",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportFlowTests.MappingMustCoverEachStagedSourceOnceAndSqlNamesRemainLiteral",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportSourceTests.SuppliedNullAttributesAndUnrecognizedGroupDefinitionsAreBlocked",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportFlowTests.BlockedVersionsMalformedGroupsCollisionsAndSqlRetainOriginalWithoutInventoryWrites",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportSourceTests.NativeTopologyReferencesAreRemappedButUnknownPropertiesRemainLiteral",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportSourceTests.NativeCustomerExportsRequireClosedScopeAndRemapOriginalCustomerIdentity(version: 2)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportFlowTests.StagePreservesOriginalWhenUnsupportedMetadataContainsNul",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportFlowTests.TenCustomerRc9PlanCommitsEveryHierarchyIdentityPortAndCableWithoutChangingSecurity",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportSourceTests.CollisionDiagnosticsCoverEveryOccupiedPortWithoutDroppingLinks",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportSourceTests.OpaqueSourceIdentifiersAreNeverTrimmedOrCaseFolded",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportSourceTests.Rc9ConversionPreservesDataDefaultsAndDeterministicPlanScopedIds",
+          "outcome": "Passed"
+        }
+      ],
+      "qualitySha256": "cb824d1b82f1a06fa1792c1801837d18c259aa7f4861840c4f17ccdaa327c137",
+      "serverSha256": "e4d94b05129102a60a35ba41d70a224ba4926b7238db3ac9dca0f468fcb64d39",
+      "candidateManifestSha256": "6d6a31b0de8ef9ba469ff2e6f5456e0273638b97e233d58d2f3c2772d5469ea8",
+      "inputsUnchanged": true,
+      "ownClusterStopped": true,
+      "fixture": "fresh PG17; restricted WAF where fixture declares; synthetic MFA DI; not TLS/service",
+      "vmAccessed": false,
+      "dAccessed": false
+    },
+    {
+      "label": "quality-review-pure",
+      "exitCode": 1,
+      "counters": {
+        "total": "2",
+        "executed": "2",
+        "passed": "0",
+        "failed": "2",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "cases": [
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportSourceTests.IdentityMapRejectsOverflowBeforeAddingAndExistingIdentityStillReplaysAtLimit",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportSourceTests.NativeCustomersCannotBeMergedEvenWithExplicitMatchingDestinationKey",
+          "outcome": "Failed"
+        }
+      ],
+      "qualitySha256": "afec1de0b3ad985d0a399e916d892bdf4d788ccb4e2b6797a09371540cd31ed3",
+      "serverSha256": "e4d94b05129102a60a35ba41d70a224ba4926b7238db3ac9dca0f468fcb64d39",
+      "candidateManifestSha256": "6d6a31b0de8ef9ba469ff2e6f5456e0273638b97e233d58d2f3c2772d5469ea8",
+      "inputsUnchanged": true,
+      "ownClusterStopped": true,
+      "fixture": "fresh PG17; restricted WAF where fixture declares; synthetic MFA DI; not TLS/service",
+      "vmAccessed": false,
+      "dAccessed": false
+    },
+    {
+      "label": "quality-review-http",
+      "exitCode": 1,
+      "counters": {
+        "total": "3",
+        "executed": "3",
+        "passed": "0",
+        "failed": "3",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "cases": [
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportFlowTests.UnrecordedPreviewCancellationFencesTheExactMappingFragmentAndKeepsOnlyThePriorOriginal",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportFlowTests.UnrecordedStageCancellationFencesDelayedOriginalWithoutKeepingAnImportArtifact",
+          "outcome": "Failed"
+        },
+        {
+          "name": "RackClick.Quality.Tests.InventoryImportFlowTests.DistinctNativeCustomerSourcesCannotBeFlattenedIntoOneDestinationCustomerKey",
+          "outcome": "Failed"
+        }
+      ],
+      "qualitySha256": "8d4d6b3b01857f8870e7e39bee72052c97e2a64710c89c539d7817980bfd17b7",
+      "serverSha256": "e4d94b05129102a60a35ba41d70a224ba4926b7238db3ac9dca0f468fcb64d39",
+      "candidateManifestSha256": "6d6a31b0de8ef9ba469ff2e6f5456e0273638b97e233d58d2f3c2772d5469ea8",
+      "inputsUnchanged": true,
+      "ownClusterStopped": true,
+      "fixture": "fresh PG17; restricted WAF where fixture declares; synthetic MFA DI; not TLS/service",
+      "vmAccessed": false,
+      "dAccessed": false
+    }
+  ],
+  "notes": [
+    "Initial quality-reference test build failed xUnit2013; fixture Assert.Single corrected, not a red product test.",
+    "Reference02 and03 bind the old A03 binary: missing parser methods/routes is initial absence, not a regression.",
+    "First implementation:24 executions,12passes/12failures. Real defects: plan uppercase hash rejected by own lowercase contract; NUL diagnostic blocked jsonb staging. Other failures included fixture native namespace coincidence, JSON property order and anonymous Origin setup.",
+    "Review red: two pure (native N:1 flattening and identity-map cap) and three HTTP (stage/preview cancellation and native N:1). Final corrected tests included in QUALITY-FOCAL30.",
+    "BOM was supported initially; no BOM defect is claimed.",
+    "Candidate01 is preserved and superseded by candidate02, never installed.",
+    "Frontend CSRF rotation, permission-loss filename clearing and late actor change were reproduced by the frontend worker before corrections; original logs stay private.",
+    "GUI attempts01to05 were harness synchronization/comparator failures, not six successful product tests; final06 is the only full GUI PASS. Details in gui/attempts-sanitized.json.",
+    "Legacy fixture failures and corrected final are preserved separately in REGRESION.json."
+  ],
+  "rawLogsAndBinlogsPrivate": true,
+  "vmAccessed": false,
+  "dAccessed": false
+}

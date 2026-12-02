@@ -144,16 +144,18 @@ public sealed partial class PostgresStore
             """, ("house", actor.HouseId), ("user", userId)))
             revokedChallenges = await challenges.ExecuteNonQueryAsync(ct);
         long next = checked(revision + 1);
-        await using (var update = Command(db, tx, "UPDATE systemhaus SET revision=@next WHERE id=@house",
+        long observedHouse;
+        await using (var update = Command(db, tx, "UPDATE systemhaus SET revision=@next WHERE id=@house RETURNING revision",
             ("next", next), ("house", actor.HouseId)))
-            await update.ExecuteNonQueryAsync(ct);
+            observedHouse = (long)(await update.ExecuteScalarAsync(ct) ?? throw new InvalidOperationException("MFA Systemhaus missing."));
 
         var after = await MfaAccountState(db, tx, actor, userId, admin, available, next, ct);
         string result = JsonSerializer.Serialize(new { userId, action, requestId, systemhausRevision = next,
             signInRequired = userId == actor.Id, resource = after }, Json);
         // Passwords, seeds, ciphertext and URI are absent from public intent, receipt and audit.
         var auditBefore = new { before.Required, before.EnrollmentPending, before.FactorState };
-        var auditAfter = new { after.Required, after.EnrollmentPending, after.FactorState, revokedSessions, revokedChallenges };
+        var auditAfter = new { after.Required, after.EnrollmentPending, after.FactorState, revokedSessions, revokedChallenges,
+            revisionScope = "systemhaus", revisionBefore = revision, revisionAfter = observedHouse };
         await using (var audit = Command(db, tx, """
             INSERT INTO audit_event(id,systemhaus_id,actor_id,request_id,action,resource_id,before_json,after_json)
             VALUES(@id,@house,@actor,@request,@action,@user,CAST(@before AS jsonb),CAST(@after AS jsonb))

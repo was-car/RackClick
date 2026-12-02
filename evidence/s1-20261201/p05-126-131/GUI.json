@@ -1,0 +1,1202 @@
+{
+  "result": "PASS",
+  "runs": [
+    "gui04",
+    "gui05-tail",
+    "gui06-recovery"
+  ],
+  "separateFreshClusters": true,
+  "clusterCount": 3,
+  "notOneSingleEndToEndRun": true,
+  "completeDefaultHarnessRunAccepted": false,
+  "selectedPhaseCoverageGreen": true,
+  "earlierOverallRunFailuresPreserved": true,
+  "phases": [
+    {
+      "name": "core",
+      "result": "PASS",
+      "sourceSha256": "4f36d857b9aa254715c3e9d96a6847b24b7dc128e33cedbbc4b3b7d792ba13e7",
+      "privateLogSha256": "0188eb06a415bf883fbcda9432366ef59389a8c39fe614782ae56b7810693436",
+      "browserResult": {
+        "result": "PASS",
+        "browser": "Edg/158.0.4370.45",
+        "platform": "win32",
+        "checks": [
+          "Actual P05 sections are folded by default; client, CSV and snapshot labels render EN/DE/ES with escaped synthetic literals.",
+          "Bounded search/navigation check in EN/DE/ES: the literal empty query <img> P05 missing is displayed as text without markup; persisted P05-META-NEEDLE returns exactly the fixture NAS UUID. Opening its auto-face port result focuses the exact visible port UUID on the adopted irPortFace rear view, then returns to the customer without inventory changes. This is not a full O202 search matrix.",
+          "GUI stages all exact append files, reviews mapping, commits one atomic plan into the unchanged customer UUID, and preserves every old row. A real lost200 append response recovers its same receipt via GET after reload without another commit POST.",
+          "Named snapshot stores immutable SQL-confirmed native inventory and actual downloaded bytes/SHA match its receipt. Preparing restore changes nothing; explicit stage/review creates same-customer replacement plan with actual preserve-UUID strategy and complete impact. Before-replace rescue downloads exact old inventory; no blind restore or replace commit occurs.",
+          "Exact archived CSV resolves all pairs locally by server UUID/group/type. Significant leading/trailing spaces in names and notes remain visible and persist. One commit creates the complete batch; canonical connections.createBatch supports real GUI Undo, reload and GUI Redo with identical UUIDs and increasing revisions.",
+          "A real unsent stage remains pending after GET notRecorded and blocks normal writes. Actual rescue download contains closed own operation references only, explicitly non-restorable and without files, inventory, bodies or credentials. Explicit cancellation receives its persistent fence receipt without changing inventory.",
+          "GUI retirement changes only snapshot metadata. The named receipt remains in its own SQL list after reload, the full original archive remains byte-identical and current inventory is unchanged.",
+          "Separate same-actor session reads the identical final UUID inventory; reader without five global capabilities has no JSON/CSV import controls and both operation/CSV APIs deny403 without changes."
+        ],
+        "jsExceptions": [],
+        "limits": [
+          "Synthetic isolated SQL fixtures and real HTTP/Edge only. No Wascar QA, Windows reboot or full RC9 parity."
+        ]
+      }
+    },
+    {
+      "name": "csv-admin",
+      "result": "PASS",
+      "sourceSha256": "ebbe1f0b1eb8e95ef71a3140b360728fec1ecc219d9ae0f208ff483f30e105c1",
+      "privateLogSha256": "bcc8a5c80e3a0bc4364019bb63f171f38c5d6e69708f6fa50d942914440f9048",
+      "csvResult": {
+        "result": "PASS",
+        "phase": "admin",
+        "locales": [
+          "en",
+          "de",
+          "es"
+        ],
+        "exports": [
+          {
+            "scope": "customer",
+            "language": "en",
+            "requestId": "f67dac81-f4a1-413c-a878-4e22d998fbe3",
+            "intentSha256": "bc6fbd9065a1d35b7b9e2317af21ba9d269031fe86d7fd5c30f713747d61c5af",
+            "customers": [
+              {
+                "customerId": "7f63dc49-5d9f-47a7-814a-cac15b72302d",
+                "revision": 6
+              }
+            ],
+            "headers": [
+              "Rack",
+              "From Device",
+              "From Port#",
+              "From Type",
+              "To Device",
+              "To Port#",
+              "To Type",
+              "Cable/Note",
+              "Cross-Rack",
+              "Patch Status",
+              "Created"
+            ],
+            "rowCount": 1,
+            "byteLength": 277,
+            "sha256": "52e725ce92a5e2f64a04ef7499861b4e898d0839b6c995a20d2268aa8d0bae21",
+            "downloadGuid": "33100a5d-66ce-44b7-8ff6-5e7cdb1355b2",
+            "lost200RecoveredByGetOnly": true
+          },
+          {
+            "scope": "customers",
+            "language": "en",
+            "requestId": "85cfce27-64b6-4106-912b-4d4211e55c2b",
+            "intentSha256": "e0a91b1e9b7eaafd1b64fd11c9fb1f54445ab52de25c7eafbd7bdb738366d06e",
+            "customers": [
+              {
+                "customerId": "7f63dc49-5d9f-47a7-814a-cac15b72302d",
+                "revision": 6
+              },
+              {
+                "customerId": "9ffe5f66-b301-49af-85ca-c36773efdc82",
+                "revision": 1
+              }
+            ],
+            "headers": [
+              "Client",
+              "Rack",
+              "From Device",
+              "From Port#",
+              "From Type",
+              "To Device",
+              "To Port#",
+              "To Type",
+              "Cable/Note",
+              "Cross-Rack",
+              "Patch Status",
+              "Created"
+            ],
+            "rowCount": 1,
+            "byteLength": 310,
+            "sha256": "8e7c49fb14e8c1105f05c636dc31da80bef1e24c9eeecbbd39d8e57930bd9f8c",
+            "downloadGuid": "9041b390-4626-42e1-9af3-7837b9f4dc1c",
+            "lost200RecoveredByGetOnly": false
+          },
+          {
+            "scope": "customer",
+            "language": "de",
+            "requestId": "7f35a351-8e7b-4de3-a6d1-1e068f049b82",
+            "intentSha256": "18f38081faefd91d72063873b9d2ab691720346f1fb1dbbfc5d879fb7236b07d",
+            "customers": [
+              {
+                "customerId": "7f63dc49-5d9f-47a7-814a-cac15b72302d",
+                "revision": 6
+              }
+            ],
+            "headers": [
+              "Rack",
+              "From Device",
+              "From Port#",
+              "From Type",
+              "To Device",
+              "To Port#",
+              "To Type",
+              "Cable/Note",
+              "Cross-Rack",
+              "Patch Status",
+              "Created"
+            ],
+            "rowCount": 1,
+            "byteLength": 277,
+            "sha256": "22326b4b26583587cbbf8e7eb972203710eb9dfc04be338dbeaf879beb63df58",
+            "downloadGuid": "99fa8892-cee5-49c1-b935-101f449f72c2",
+            "lost200RecoveredByGetOnly": false
+          },
+          {
+            "scope": "customers",
+            "language": "de",
+            "requestId": "a70996a6-ba9d-4b79-a2ba-4ebb543b114f",
+            "intentSha256": "e909a14e92b1c86284ba82a3eb9e9ae41c7fb4a40b18cbfbe1cd9122da9580db",
+            "customers": [
+              {
+                "customerId": "7f63dc49-5d9f-47a7-814a-cac15b72302d",
+                "revision": 6
+              },
+              {
+                "customerId": "9ffe5f66-b301-49af-85ca-c36773efdc82",
+                "revision": 1
+              }
+            ],
+            "headers": [
+              "Kunde",
+              "Rack",
+              "From Device",
+              "From Port#",
+              "From Type",
+              "To Device",
+              "To Port#",
+              "To Type",
+              "Cable/Note",
+              "Cross-Rack",
+              "Patch Status",
+              "Created"
+            ],
+            "rowCount": 1,
+            "byteLength": 309,
+            "sha256": "850ede39ae93e047b3880184f6b0e2165c24e584b9ddcd73f7e01ed1a1fd84b2",
+            "downloadGuid": "a8ff5fd8-ba07-4176-923c-9a51d201062e",
+            "lost200RecoveredByGetOnly": false
+          },
+          {
+            "scope": "customer",
+            "language": "es",
+            "requestId": "56eaf919-70f6-4610-b496-b4f213209379",
+            "intentSha256": "8b37297721852e57e8941b71dce45f497f6ff7192894f326d2b25d5cf25931ad",
+            "customers": [
+              {
+                "customerId": "7f63dc49-5d9f-47a7-814a-cac15b72302d",
+                "revision": 6
+              }
+            ],
+            "headers": [
+              "Rack",
+              "From Device",
+              "From Port#",
+              "From Type",
+              "To Device",
+              "To Port#",
+              "To Type",
+              "Cable/Note",
+              "Cross-Rack",
+              "Patch Status",
+              "Created"
+            ],
+            "rowCount": 1,
+            "byteLength": 281,
+            "sha256": "75cff77d07aab0d843f6991df231e06326052ca01f53530936748493fc91be11",
+            "downloadGuid": "0999d8ff-7cda-4fa6-b1ab-ba37ad58d28e",
+            "lost200RecoveredByGetOnly": false
+          },
+          {
+            "scope": "customers",
+            "language": "es",
+            "requestId": "80f1fd53-3a6e-45b8-b809-c5de15f941be",
+            "intentSha256": "41b8cf8f877437eced43a697f4352f09cc51256475502b39a058f41e156b3bcc",
+            "customers": [
+              {
+                "customerId": "7f63dc49-5d9f-47a7-814a-cac15b72302d",
+                "revision": 6
+              },
+              {
+                "customerId": "9ffe5f66-b301-49af-85ca-c36773efdc82",
+                "revision": 1
+              }
+            ],
+            "headers": [
+              "Cliente",
+              "Rack",
+              "From Device",
+              "From Port#",
+              "From Type",
+              "To Device",
+              "To Port#",
+              "To Type",
+              "Cable/Note",
+              "Cross-Rack",
+              "Patch Status",
+              "Created"
+            ],
+            "rowCount": 1,
+            "byteLength": 315,
+            "sha256": "4b3a33ef5c7ea5dbcab4589551391dc163b8911e4d3db02ae5b746f51c8fd887",
+            "downloadGuid": "c19b2140-cebb-4d3f-9fc7-1aa8de8ba227",
+            "lost200RecoveredByGetOnly": false
+          }
+        ],
+        "downloadsCompleted": 6,
+        "posts": [
+          {
+            "requestId": "f67dac81-f4a1-413c-a878-4e22d998fbe3",
+            "intent": {
+              "formatVersion": 1,
+              "scope": "customer",
+              "language": "en",
+              "customers": [
+                {
+                  "customerId": "7f63dc49-5d9f-47a7-814a-cac15b72302d",
+                  "revision": 6
+                }
+              ]
+            }
+          },
+          {
+            "requestId": "85cfce27-64b6-4106-912b-4d4211e55c2b",
+            "intent": {
+              "formatVersion": 1,
+              "scope": "customers",
+              "language": "en",
+              "customers": [
+                {
+                  "customerId": "7f63dc49-5d9f-47a7-814a-cac15b72302d",
+                  "revision": 6
+                },
+                {
+                  "customerId": "9ffe5f66-b301-49af-85ca-c36773efdc82",
+                  "revision": 1
+                }
+              ]
+            }
+          },
+          {
+            "requestId": "7f35a351-8e7b-4de3-a6d1-1e068f049b82",
+            "intent": {
+              "formatVersion": 1,
+              "scope": "customer",
+              "language": "de",
+              "customers": [
+                {
+                  "customerId": "7f63dc49-5d9f-47a7-814a-cac15b72302d",
+                  "revision": 6
+                }
+              ]
+            }
+          },
+          {
+            "requestId": "a70996a6-ba9d-4b79-a2ba-4ebb543b114f",
+            "intent": {
+              "formatVersion": 1,
+              "scope": "customers",
+              "language": "de",
+              "customers": [
+                {
+                  "customerId": "7f63dc49-5d9f-47a7-814a-cac15b72302d",
+                  "revision": 6
+                },
+                {
+                  "customerId": "9ffe5f66-b301-49af-85ca-c36773efdc82",
+                  "revision": 1
+                }
+              ]
+            }
+          },
+          {
+            "requestId": "56eaf919-70f6-4610-b496-b4f213209379",
+            "intent": {
+              "formatVersion": 1,
+              "scope": "customer",
+              "language": "es",
+              "customers": [
+                {
+                  "customerId": "7f63dc49-5d9f-47a7-814a-cac15b72302d",
+                  "revision": 6
+                }
+              ]
+            }
+          },
+          {
+            "requestId": "80f1fd53-3a6e-45b8-b809-c5de15f941be",
+            "intent": {
+              "formatVersion": 1,
+              "scope": "customers",
+              "language": "es",
+              "customers": [
+                {
+                  "customerId": "7f63dc49-5d9f-47a7-814a-cac15b72302d",
+                  "revision": 6
+                },
+                {
+                  "customerId": "9ffe5f66-b301-49af-85ca-c36773efdc82",
+                  "revision": 1
+                }
+              ]
+            }
+          }
+        ],
+        "gets": [
+          {
+            "path": "/api/v1/exports/rc9-connections-csv/operations/f67dac81-f4a1-413c-a878-4e22d998fbe3",
+            "query": "?intentSha256=bc6fbd9065a1d35b7b9e2317af21ba9d269031fe86d7fd5c30f713747d61c5af"
+          },
+          {
+            "path": "/api/v1/exports/rc9-connections-csv/operations/f67dac81-f4a1-413c-a878-4e22d998fbe3",
+            "query": "?intentSha256=bc6fbd9065a1d35b7b9e2317af21ba9d269031fe86d7fd5c30f713747d61c5af"
+          },
+          {
+            "path": "/api/v1/exports/rc9-connections-csv/operations/85cfce27-64b6-4106-912b-4d4211e55c2b",
+            "query": "?intentSha256=e0a91b1e9b7eaafd1b64fd11c9fb1f54445ab52de25c7eafbd7bdb738366d06e"
+          },
+          {
+            "path": "/api/v1/exports/rc9-connections-csv/operations/7f35a351-8e7b-4de3-a6d1-1e068f049b82",
+            "query": "?intentSha256=18f38081faefd91d72063873b9d2ab691720346f1fb1dbbfc5d879fb7236b07d"
+          },
+          {
+            "path": "/api/v1/exports/rc9-connections-csv/operations/a70996a6-ba9d-4b79-a2ba-4ebb543b114f",
+            "query": "?intentSha256=e909a14e92b1c86284ba82a3eb9e9ae41c7fb4a40b18cbfbe1cd9122da9580db"
+          },
+          {
+            "path": "/api/v1/exports/rc9-connections-csv/operations/56eaf919-70f6-4610-b496-b4f213209379",
+            "query": "?intentSha256=8b37297721852e57e8941b71dce45f497f6ff7192894f326d2b25d5cf25931ad"
+          },
+          {
+            "path": "/api/v1/exports/rc9-connections-csv/operations/80f1fd53-3a6e-45b8-b809-c5de15f941be",
+            "query": "?intentSha256=41b8cf8f877437eced43a697f4352f09cc51256475502b39a058f41e156b3bcc"
+          }
+        ],
+        "snapshotsBefore": {
+          "7f63dc49-5d9f-47a7-814a-cac15b72302d": {
+            "customerId": "7f63dc49-5d9f-47a7-814a-cac15b72302d",
+            "revision": 6,
+            "sha256": "cd656a7ea6b92efa3003e67f7af557341c58a0c61010a7927408a1ca55fc7cc8",
+            "counts": {
+              "sites": 1,
+              "buildings": 1,
+              "rooms": 1,
+              "racks": 3,
+              "devices": 2,
+              "portGroups": 2,
+              "ports": 3,
+              "connections": 1
+            }
+          },
+          "9ffe5f66-b301-49af-85ca-c36773efdc82": {
+            "customerId": "9ffe5f66-b301-49af-85ca-c36773efdc82",
+            "revision": 1,
+            "sha256": "dcfedff35da62b31fb005fcea0d232aec1c7befe8c7822ee5c7953f96001d55a",
+            "counts": {
+              "sites": 0,
+              "buildings": 0,
+              "rooms": 0,
+              "racks": 0,
+              "devices": 0,
+              "portGroups": 0,
+              "ports": 0,
+              "connections": 0
+            }
+          }
+        },
+        "snapshotsAfter": {
+          "7f63dc49-5d9f-47a7-814a-cac15b72302d": {
+            "customerId": "7f63dc49-5d9f-47a7-814a-cac15b72302d",
+            "revision": 6,
+            "sha256": "cd656a7ea6b92efa3003e67f7af557341c58a0c61010a7927408a1ca55fc7cc8",
+            "counts": {
+              "sites": 1,
+              "buildings": 1,
+              "rooms": 1,
+              "racks": 3,
+              "devices": 2,
+              "portGroups": 2,
+              "ports": 3,
+              "connections": 1
+            }
+          },
+          "9ffe5f66-b301-49af-85ca-c36773efdc82": {
+            "customerId": "9ffe5f66-b301-49af-85ca-c36773efdc82",
+            "revision": 1,
+            "sha256": "dcfedff35da62b31fb005fcea0d232aec1c7befe8c7822ee5c7953f96001d55a",
+            "counts": {
+              "sites": 0,
+              "buildings": 0,
+              "rooms": 0,
+              "racks": 0,
+              "devices": 0,
+              "portGroups": 0,
+              "ports": 0,
+              "connections": 0
+            }
+          }
+        },
+        "screenshots": [
+          {
+            "name": "p05-csv-admin-customer-en.png",
+            "left": 212,
+            "top": 27.234375,
+            "right": 1425,
+            "width": 1213,
+            "height": 374.3125,
+            "viewportWidth": 1440,
+            "viewportHeight": 1000,
+            "visible": true
+          },
+          {
+            "name": "p05-csv-admin-customers-en.png",
+            "left": 212,
+            "top": 27.234375,
+            "right": 1425,
+            "width": 1213,
+            "height": 374.3125,
+            "viewportWidth": 1440,
+            "viewportHeight": 1000,
+            "visible": true
+          },
+          {
+            "name": "p05-csv-admin-customer-de.png",
+            "left": 212,
+            "top": 26.890625,
+            "right": 1425,
+            "width": 1213,
+            "height": 374.3125,
+            "viewportWidth": 1440,
+            "viewportHeight": 1000,
+            "visible": true
+          },
+          {
+            "name": "p05-csv-admin-customers-de.png",
+            "left": 212,
+            "top": 26.890625,
+            "right": 1425,
+            "width": 1213,
+            "height": 374.3125,
+            "viewportWidth": 1440,
+            "viewportHeight": 1000,
+            "visible": true
+          },
+          {
+            "name": "p05-csv-admin-customer-es.png",
+            "left": 212,
+            "top": 26.890625,
+            "right": 1425,
+            "width": 1213,
+            "height": 374.3125,
+            "viewportWidth": 1440,
+            "viewportHeight": 1000,
+            "visible": true
+          },
+          {
+            "name": "p05-csv-admin-customers-es.png",
+            "left": 212,
+            "top": 26.890625,
+            "right": 1425,
+            "width": 1213,
+            "height": 374.3125,
+            "viewportWidth": 1440,
+            "viewportHeight": 1000,
+            "visible": true
+          }
+        ],
+        "inventoryAndRevisionsUnchanged": true,
+        "noAutomaticPostReplay": true,
+        "scopedHasOnlyGlobalShellRead": false,
+        "readerDeniedBothScopes": false,
+        "manualWascarAcceptance": false
+      },
+      "browserResult": {
+        "result": "PASS",
+        "browser": "Edg/158.0.4370.45",
+        "platform": "win32",
+        "checks": [
+          "Six actual GUI exports: customer11/union12 headers in EN/DE/ES; completed download GUID, exact bytes/BOM/quoting, PT, localized patch, Created and SHA verified. One real committed200 response was discarded; reload issued GET recovery without POST replay.",
+          "Every accessible fixture customer snapshot is identical before and after, including all UUIDs, properties and exact inventory revisions; summaries retain only hashes, counts and revisions. Inaccessible reader customer B remains403."
+        ],
+        "jsExceptions": [],
+        "limits": [
+          "Synthetic isolated SQL fixtures and real HTTP/Edge only. No Wascar QA, Windows reboot or full RC9 parity."
+        ]
+      }
+    },
+    {
+      "name": "csv-scoped",
+      "result": "PASS",
+      "sourceSha256": "ebbe1f0b1eb8e95ef71a3140b360728fec1ecc219d9ae0f208ff483f30e105c1",
+      "privateLogSha256": "2c38b7316dd0c81e21e2f85c4a2b190bba3d7992bfb9344af42e0fac589b96c8",
+      "csvResult": {
+        "result": "PASS",
+        "phase": "scoped",
+        "locales": [
+          "en"
+        ],
+        "exports": [
+          {
+            "scope": "customer",
+            "language": "en",
+            "requestId": "9e9e015b-31f1-4c1a-b97f-3400398fcc8c",
+            "intentSha256": "9ab702e3abe806a4db3c7ee61e5d03358072a24953b52ad91d7b888704c30d0d",
+            "customers": [
+              {
+                "customerId": "7f63dc49-5d9f-47a7-814a-cac15b72302d",
+                "revision": 6
+              }
+            ],
+            "headers": [
+              "Rack",
+              "From Device",
+              "From Port#",
+              "From Type",
+              "To Device",
+              "To Port#",
+              "To Type",
+              "Cable/Note",
+              "Cross-Rack",
+              "Patch Status",
+              "Created"
+            ],
+            "rowCount": 1,
+            "byteLength": 277,
+            "sha256": "52e725ce92a5e2f64a04ef7499861b4e898d0839b6c995a20d2268aa8d0bae21",
+            "downloadGuid": "75f530cc-617a-4312-8c41-64a5fa69b9dd",
+            "lost200RecoveredByGetOnly": false
+          },
+          {
+            "scope": "customers",
+            "language": "en",
+            "requestId": "ad801d40-e0c5-4544-a054-6f170555614a",
+            "intentSha256": "57e346d85a87503ad81d7088761a9f461140f43bd7aa6ea2ec6fd36194e0c801",
+            "customers": [
+              {
+                "customerId": "7f63dc49-5d9f-47a7-814a-cac15b72302d",
+                "revision": 6
+              },
+              {
+                "customerId": "9ffe5f66-b301-49af-85ca-c36773efdc82",
+                "revision": 1
+              }
+            ],
+            "headers": [
+              "Client",
+              "Rack",
+              "From Device",
+              "From Port#",
+              "From Type",
+              "To Device",
+              "To Port#",
+              "To Type",
+              "Cable/Note",
+              "Cross-Rack",
+              "Patch Status",
+              "Created"
+            ],
+            "rowCount": 1,
+            "byteLength": 310,
+            "sha256": "8e7c49fb14e8c1105f05c636dc31da80bef1e24c9eeecbbd39d8e57930bd9f8c",
+            "downloadGuid": "86bd0414-d0f8-48b9-8456-f73b6ae92130",
+            "lost200RecoveredByGetOnly": false
+          }
+        ],
+        "downloadsCompleted": 2,
+        "posts": [
+          {
+            "requestId": "9e9e015b-31f1-4c1a-b97f-3400398fcc8c",
+            "intent": {
+              "formatVersion": 1,
+              "scope": "customer",
+              "language": "en",
+              "customers": [
+                {
+                  "customerId": "7f63dc49-5d9f-47a7-814a-cac15b72302d",
+                  "revision": 6
+                }
+              ]
+            }
+          },
+          {
+            "requestId": "ad801d40-e0c5-4544-a054-6f170555614a",
+            "intent": {
+              "formatVersion": 1,
+              "scope": "customers",
+              "language": "en",
+              "customers": [
+                {
+                  "customerId": "7f63dc49-5d9f-47a7-814a-cac15b72302d",
+                  "revision": 6
+                },
+                {
+                  "customerId": "9ffe5f66-b301-49af-85ca-c36773efdc82",
+                  "revision": 1
+                }
+              ]
+            }
+          }
+        ],
+        "gets": [
+          {
+            "path": "/api/v1/exports/rc9-connections-csv/operations/9e9e015b-31f1-4c1a-b97f-3400398fcc8c",
+            "query": "?intentSha256=9ab702e3abe806a4db3c7ee61e5d03358072a24953b52ad91d7b888704c30d0d"
+          },
+          {
+            "path": "/api/v1/exports/rc9-connections-csv/operations/ad801d40-e0c5-4544-a054-6f170555614a",
+            "query": "?intentSha256=57e346d85a87503ad81d7088761a9f461140f43bd7aa6ea2ec6fd36194e0c801"
+          }
+        ],
+        "snapshotsBefore": {
+          "7f63dc49-5d9f-47a7-814a-cac15b72302d": {
+            "customerId": "7f63dc49-5d9f-47a7-814a-cac15b72302d",
+            "revision": 6,
+            "sha256": "cd656a7ea6b92efa3003e67f7af557341c58a0c61010a7927408a1ca55fc7cc8",
+            "counts": {
+              "sites": 1,
+              "buildings": 1,
+              "rooms": 1,
+              "racks": 3,
+              "devices": 2,
+              "portGroups": 2,
+              "ports": 3,
+              "connections": 1
+            }
+          },
+          "9ffe5f66-b301-49af-85ca-c36773efdc82": {
+            "customerId": "9ffe5f66-b301-49af-85ca-c36773efdc82",
+            "revision": 1,
+            "sha256": "dcfedff35da62b31fb005fcea0d232aec1c7befe8c7822ee5c7953f96001d55a",
+            "counts": {
+              "sites": 0,
+              "buildings": 0,
+              "rooms": 0,
+              "racks": 0,
+              "devices": 0,
+              "portGroups": 0,
+              "ports": 0,
+              "connections": 0
+            }
+          }
+        },
+        "snapshotsAfter": {
+          "7f63dc49-5d9f-47a7-814a-cac15b72302d": {
+            "customerId": "7f63dc49-5d9f-47a7-814a-cac15b72302d",
+            "revision": 6,
+            "sha256": "cd656a7ea6b92efa3003e67f7af557341c58a0c61010a7927408a1ca55fc7cc8",
+            "counts": {
+              "sites": 1,
+              "buildings": 1,
+              "rooms": 1,
+              "racks": 3,
+              "devices": 2,
+              "portGroups": 2,
+              "ports": 3,
+              "connections": 1
+            }
+          },
+          "9ffe5f66-b301-49af-85ca-c36773efdc82": {
+            "customerId": "9ffe5f66-b301-49af-85ca-c36773efdc82",
+            "revision": 1,
+            "sha256": "dcfedff35da62b31fb005fcea0d232aec1c7befe8c7822ee5c7953f96001d55a",
+            "counts": {
+              "sites": 0,
+              "buildings": 0,
+              "rooms": 0,
+              "racks": 0,
+              "devices": 0,
+              "portGroups": 0,
+              "ports": 0,
+              "connections": 0
+            }
+          }
+        },
+        "screenshots": [
+          {
+            "name": "p05-csv-scoped-customer-en.png",
+            "left": 212,
+            "top": 67.8125,
+            "right": 1425,
+            "width": 1213,
+            "height": 374.3125,
+            "viewportWidth": 1440,
+            "viewportHeight": 1000,
+            "visible": true
+          },
+          {
+            "name": "p05-csv-scoped-customers-en.png",
+            "left": 212,
+            "top": 67.8125,
+            "right": 1425,
+            "width": 1213,
+            "height": 374.3125,
+            "viewportWidth": 1440,
+            "viewportHeight": 1000,
+            "visible": true
+          }
+        ],
+        "inventoryAndRevisionsUnchanged": true,
+        "noAutomaticPostReplay": true,
+        "scopedHasOnlyGlobalShellRead": true,
+        "readerDeniedBothScopes": false,
+        "manualWascarAcceptance": false
+      },
+      "browserResult": {
+        "result": "PASS",
+        "browser": "Edg/158.0.4370.45",
+        "platform": "win32",
+        "checks": [
+          "A scoped user with exactly systemhaus.read for the GUI shell, inventory.read and reports.export on A/B, and no global administration or import capabilities generates and downloads current-customer and explicit-union CSVs.",
+          "Every accessible fixture customer snapshot is identical before and after, including all UUIDs, properties and exact inventory revisions; summaries retain only hashes, counts and revisions. Inaccessible reader customer B remains403."
+        ],
+        "jsExceptions": [],
+        "limits": [
+          "Synthetic isolated SQL fixtures and real HTTP/Edge only. No Wascar QA, Windows reboot or full RC9 parity."
+        ]
+      }
+    },
+    {
+      "name": "csv-reader",
+      "result": "PASS",
+      "sourceSha256": "ebbe1f0b1eb8e95ef71a3140b360728fec1ecc219d9ae0f208ff483f30e105c1",
+      "privateLogSha256": "e949b7fab5a37a850b4716cb7768299bf19ac8c8cc1118caa91516da81ae4293",
+      "csvResult": {
+        "result": "PASS",
+        "phase": "reader",
+        "locales": [],
+        "exports": [],
+        "downloadsCompleted": 0,
+        "posts": [
+          {
+            "requestId": "9732c6de-072b-40d9-9c4a-729c22241e5e",
+            "intent": {
+              "formatVersion": 1,
+              "scope": "customer",
+              "language": "en",
+              "customers": [
+                {
+                  "customerId": "7f63dc49-5d9f-47a7-814a-cac15b72302d",
+                  "revision": 6
+                }
+              ]
+            }
+          },
+          {
+            "requestId": "1d723229-1367-49fa-a785-1ea515aa24db",
+            "intent": {
+              "formatVersion": 1,
+              "scope": "customers",
+              "language": "en",
+              "customers": [
+                {
+                  "customerId": "7f63dc49-5d9f-47a7-814a-cac15b72302d",
+                  "revision": 6
+                }
+              ]
+            }
+          }
+        ],
+        "gets": [],
+        "snapshotsBefore": {
+          "7f63dc49-5d9f-47a7-814a-cac15b72302d": {
+            "customerId": "7f63dc49-5d9f-47a7-814a-cac15b72302d",
+            "revision": 6,
+            "sha256": "cd656a7ea6b92efa3003e67f7af557341c58a0c61010a7927408a1ca55fc7cc8",
+            "counts": {
+              "sites": 1,
+              "buildings": 1,
+              "rooms": 1,
+              "racks": 3,
+              "devices": 2,
+              "portGroups": 2,
+              "ports": 3,
+              "connections": 1
+            }
+          },
+          "9ffe5f66-b301-49af-85ca-c36773efdc82": {
+            "customerId": "9ffe5f66-b301-49af-85ca-c36773efdc82",
+            "revision": 1,
+            "sha256": "dcfedff35da62b31fb005fcea0d232aec1c7befe8c7822ee5c7953f96001d55a",
+            "counts": {
+              "sites": 0,
+              "buildings": 0,
+              "rooms": 0,
+              "racks": 0,
+              "devices": 0,
+              "portGroups": 0,
+              "ports": 0,
+              "connections": 0
+            }
+          }
+        },
+        "snapshotsAfter": {
+          "7f63dc49-5d9f-47a7-814a-cac15b72302d": {
+            "customerId": "7f63dc49-5d9f-47a7-814a-cac15b72302d",
+            "revision": 6,
+            "sha256": "cd656a7ea6b92efa3003e67f7af557341c58a0c61010a7927408a1ca55fc7cc8",
+            "counts": {
+              "sites": 1,
+              "buildings": 1,
+              "rooms": 1,
+              "racks": 3,
+              "devices": 2,
+              "portGroups": 2,
+              "ports": 3,
+              "connections": 1
+            }
+          },
+          "9ffe5f66-b301-49af-85ca-c36773efdc82": {
+            "customerId": "9ffe5f66-b301-49af-85ca-c36773efdc82",
+            "revision": 1,
+            "sha256": "dcfedff35da62b31fb005fcea0d232aec1c7befe8c7822ee5c7953f96001d55a",
+            "counts": {
+              "sites": 0,
+              "buildings": 0,
+              "rooms": 0,
+              "racks": 0,
+              "devices": 0,
+              "portGroups": 0,
+              "ports": 0,
+              "connections": 0
+            }
+          }
+        },
+        "screenshots": [
+          {
+            "name": "p05-csv-reader-no-controls.png",
+            "left": 212,
+            "top": 0,
+            "right": 1425,
+            "width": 1213,
+            "height": 69.5,
+            "viewportWidth": 1440,
+            "viewportHeight": 1000,
+            "visible": true
+          }
+        ],
+        "inventoryAndRevisionsUnchanged": true,
+        "noAutomaticPostReplay": false,
+        "scopedHasOnlyGlobalShellRead": false,
+        "readerDeniedBothScopes": true,
+        "manualWascarAcceptance": false
+      },
+      "browserResult": {
+        "result": "PASS",
+        "browser": "Edg/158.0.4370.45",
+        "platform": "win32",
+        "checks": [
+          "Reader lacks reports.export: no CSV UI and real server POST403 for customer and customers scopes; no inventory mutation.",
+          "Every accessible fixture customer snapshot is identical before and after, including all UUIDs, properties and exact inventory revisions; summaries retain only hashes, counts and revisions. Inaccessible reader customer B remains403."
+        ],
+        "jsExceptions": [],
+        "limits": [
+          "Synthetic isolated SQL fixtures and real HTTP/Edge only. No Wascar QA, Windows reboot or full RC9 parity."
+        ]
+      }
+    },
+    {
+      "name": "navigation",
+      "result": "PASS",
+      "sourceSha256": "07ddba8a24078181d16b9d72e56ecbaa863b48f4df22681a98e1d5b83e6c563e",
+      "privateLogSha256": "ab363e59a3f9252fccd5baf68a4c9a658bdbf39329704743a3f2c126dcc4cd45",
+      "browserResult": {
+        "result": "PASS",
+        "browser": "Edg/158.0.4370.45",
+        "platform": "win32",
+        "checks": [
+          "O202 case1: Home/A and direct B/A reset local and customer-wide query plus a single free rear NAS Click-Click selection; both full projects/revisions are unchanged.",
+          "O202 case2: selecting the existing CSV cable and preparing reconnect without a destination remains local; Home/A and B/A clear reconnect, cable selection and both queries without inventory DML.",
+          "O202 case3: one Request-stage-intercepted CSV upload leaves an opaque reference only. B and a distinct authorized actor in the SAME browser/IndexedDB profile do not inherit it; returning A/original actor queries GET without POST retry, then explicit cancellation stores a server fence. A/B projects and revisions remain byte-semantic equal.",
+          "Scope: Spanish mouse/DOM event path, Home/A and B/A; no reload-during-POST test, no all-language or all-object navigation claim, no VM/Wascar QA."
+        ],
+        "jsExceptions": [],
+        "limits": [
+          "Synthetic isolated SQL fixtures and real HTTP/Edge only. No Wascar QA, Windows reboot or full RC9 parity."
+        ]
+      }
+    },
+    {
+      "name": "recovery",
+      "result": "PASS",
+      "sourceSha256": "32c57df8d85cdd30dc4bb800a3a7cc550aa0db0a8c1a2671dfef20fd86b9ee46",
+      "privateLogSha256": "c335793a3db65122f911bce1e2f9431ee5dd1179f6aecc9f22fb66a94a12ce0f",
+      "compositionResult": {
+        "result": "PASS",
+        "classification": "test composition with synthetic render faults; not a real vanilla-app failure",
+        "sourcePins": {
+          "ServerRecoveryBoundary.jsx": "d76554cd1f7797b0f8ca8e2b1aa47e2459963297b0495faf91768692f67e8774",
+          "server-recovery.ts": "349b2f84308c19a46c9c9ef0ddff659159dfb569b5d519ce13bf1b3c314660e2",
+          "server-recovery-words.ts": "aac745b85035f838a303c4cb4caefdaf577ef2442219ec586ac76f35ddb8f2f4"
+        },
+        "bundleSha256": "deefe6f357cb6c2a500aa86ae017c78f9024e2e1aa41d0eecaabe3409abeab3d",
+        "bundledInputs": [
+          {
+            "path": "src/server-recovery-words.ts",
+            "sha256": "aac745b85035f838a303c4cb4caefdaf577ef2442219ec586ac76f35ddb8f2f4"
+          },
+          {
+            "path": "src/api.ts",
+            "sha256": "f9b4f573988f61871ff15b3f0c0f58bc16dc28af7ef219078490cf5015108b5f"
+          },
+          {
+            "path": "src/inventory-compensation.ts",
+            "sha256": "6778e215c3a14fd07cf31b69bbd0067f6e48beb7b4fb75d45e611793cd49f54a"
+          },
+          {
+            "path": "src/hardware-catalog.generated.json",
+            "sha256": "80e0ceaac239438918459a859c955a373f5c82f7d52601cde72b573eea884891"
+          },
+          {
+            "path": "src/hardware-commercial.generated.json",
+            "sha256": "70e7ba5f9f8cc14b7909464be43375a2a79439a10714bd1d511ea90d8fa193f1"
+          },
+          {
+            "path": "src/hardware-aruba.generated.json",
+            "sha256": "84d87b3b42332d11c4d0b085170295016ce516b217fd24756fcbe20785ec2a5b"
+          },
+          {
+            "path": "src/hardware-fortinet.generated.json",
+            "sha256": "f61bc0a792c1bea8815e7aae24297c30be0557d4dd90af053eb3fc92b5c28611"
+          },
+          {
+            "path": "src/hardware-synology.generated.json",
+            "sha256": "36d4f8f51682d7983d2edebb584df28c533d94b052bf6804d0bf73db68dff831"
+          },
+          {
+            "path": "src/hardware-diskstation.generated.json",
+            "sha256": "bf8260838f852540189bfe0a8653614d91a039c7ee78ffd2a7f784ba47c229d7"
+          },
+          {
+            "path": "src/hardware-qnap.generated.json",
+            "sha256": "8d51b2d66c8f1fd4fc2c6df7530dd2fcbd502bb54bbe669c4d98cc6a13e04b50"
+          },
+          {
+            "path": "src/hardware-batch50.generated.json",
+            "sha256": "77adbb26f5ba09fc6d91813ac387f2ad49b1ce7ba65d609a0190f6eeee02c305"
+          },
+          {
+            "path": "src/hardware-batch50b.generated.json",
+            "sha256": "bf36286f3e37ebc543f96fd01482b02cd59130bc5a60e992a8e6245c8ee39517"
+          },
+          {
+            "path": "src/hardware-batch100.generated.json",
+            "sha256": "bcb0075f51c5867e6ce1b3c65032954b8141acdc27188f066a8640ad379c3d2e"
+          },
+          {
+            "path": "src/hardware-batch100b.generated.json",
+            "sha256": "e208015deae7934573acd17a073373eda2f6a99f5ae651cb48b90462e986cf02"
+          },
+          {
+            "path": "src/hardware-batch100c.generated.json",
+            "sha256": "6255db5b8e6b771ddd1fd06e5e2d22ad96532da9cc4de273963472f8204b0fec"
+          },
+          {
+            "path": "src/hardware-selected506a.generated.json",
+            "sha256": "d056b4b5afbedd4f1a7c113555b8cd2486d6d79766e2c12632f7dbfc53688fcd"
+          },
+          {
+            "path": "src/hardware-selected506b.generated.json",
+            "sha256": "e7193bc9f9536de69a801ee0536a08d2e2bd5b2410d2236217f962a268ced322"
+          },
+          {
+            "path": "src/hardware-selected506c.generated.json",
+            "sha256": "140c78b7c9666f5f1eb0f025377e6a61633baa43953cac1da3df21235ea7b2a9"
+          },
+          {
+            "path": "src/hardware-selected506d.generated.json",
+            "sha256": "1141ce7272b8e1086b7fa63e0b41e34f55e0083847c429165fc3c9f018cc8eba"
+          },
+          {
+            "path": "src/hardware-selected506e.generated.json",
+            "sha256": "fc3c97327abc62ee5f65a03a4d3d315dd66d4147b6185e251bd28dd1663666e6"
+          },
+          {
+            "path": "src/hardware-selected506f.generated.json",
+            "sha256": "929114d4b413752502750ebda988625928feb8e8fb5c2e2ba5348d35bc9af159"
+          },
+          {
+            "path": "src/hardware-selected506g.generated.json",
+            "sha256": "eb0e86abf0972a37e5923e7cc025aaaf1e689ab2013ff5e978ee9174a5838759"
+          },
+          {
+            "path": "src/hardware-selected506h.generated.json",
+            "sha256": "a02305c64b9d74287410017c09f017ced97c7018f084957c245063e315879797"
+          },
+          {
+            "path": "src/hardware-selected506i.generated.json",
+            "sha256": "6a7801f7f479f9e48c507581e14b8a8e47325f6e1a9f98a6708ebdfbcc21afa9"
+          },
+          {
+            "path": "src/hardware-selected506j.generated.json",
+            "sha256": "5378fa6cbb122d0fd9243840fbce7024d4deb5645d5ea061963a75169baf93a8"
+          },
+          {
+            "path": "src/hardware-selected506k.generated.json",
+            "sha256": "29007b7241b72de3fbf5af4f92c58397fdc9828ac87ca55c3569990fafa27757"
+          },
+          {
+            "path": "src/hardware-selected506l.generated.json",
+            "sha256": "281a6488b9cfbd23c22d1f5d045962a2c09cf28546a4a24c01fff42d6786e36a"
+          },
+          {
+            "path": "src/hardware-german-cpe.generated.json",
+            "sha256": "68c20d92e0b8588219ec65dfdba44c4abf6d27e6afea55cce88b3542f61fe9bb"
+          },
+          {
+            "path": "src/hardware-german-repeaters.generated.json",
+            "sha256": "6eb2ef2b4945276a10a023a05f33b2aaa1d1d18ecdfdd5cff39867f6dc6cd86d"
+          },
+          {
+            "path": "src/hardware-registry.ts",
+            "sha256": "bfeeb84b0f18a8d36bc41ccac503e2ee1d616c33692ff593ced087c8eaa2f558"
+          },
+          {
+            "path": "src/hardware-mounting-l.ts",
+            "sha256": "0f7eec7ac3701b5d021c22b695beab7df63b6a6492f292a4e932815f66628441"
+          },
+          {
+            "path": "src/hardware-mounting.ts",
+            "sha256": "b71a2f1af3d33da1935eaa6768166fa1f46e7e3eb52efc760d52809d9fb9aabc"
+          },
+          {
+            "path": "src/hardware-connector-family-l.mjs",
+            "sha256": "5ad1f8340d8352f881fc41444a62ba85dabb66601f4703ffd7130e10e111dc99"
+          },
+          {
+            "path": "src/hardware-connector-classification.mjs",
+            "sha256": "92a94afcc53744ebeb4f94dbaf2d52d143a2ad795c7b5db7d81ee2dd0c69799c"
+          },
+          {
+            "path": "src/inventory-model.ts",
+            "sha256": "2d06226bede49d6b102ee34c69928006c70e7bcc251e95ff6ffda0ece9d16f7e"
+          },
+          {
+            "path": "src/inventory-api.ts",
+            "sha256": "a21990f5e9b87c090c168472798cb516357bd172d53a9370bebd2c26065fdcba"
+          },
+          {
+            "path": "src/inventory-json-export.ts",
+            "sha256": "7f91feed50fb2f2b8ae5cd528d6887b713d6333db760af2de93a420bf821d3a4"
+          },
+          {
+            "path": "src/inventory-json-export-journal.ts",
+            "sha256": "d7759e0d81f0524993fd4b8158897b4ca0b8a3a2802f943026802726cf825e99"
+          },
+          {
+            "path": "src/admin-inventory-data.ts",
+            "sha256": "f34e9cd81501cafc6b47e40a50ae8c06bd834e6f2f23d664ef97ca01b760330d"
+          },
+          {
+            "path": "src/inventory-tools-journal.ts",
+            "sha256": "2fe28ccbda7c15d01e1de7fd9af571a63396ed4b66c500080c47459627c5c3ff"
+          },
+          {
+            "path": "src/server-recovery.ts",
+            "sha256": "349b2f84308c19a46c9c9ef0ddff659159dfb569b5d519ce13bf1b3c314660e2"
+          },
+          {
+            "path": "src/ServerRecoveryBoundary.jsx",
+            "sha256": "d76554cd1f7797b0f8ca8e2b1aa47e2459963297b0495faf91768692f67e8774"
+          }
+        ],
+        "syntheticFaultEventsClassified": 0,
+        "customerExportPosts": 1,
+        "globalBackupPosts": 1,
+        "frames": [
+          {
+            "name": "p05-recovery-fallback-en.png",
+            "anchor": "[data-server-recovery] h1",
+            "left": 519,
+            "top": 143.75,
+            "width": 402,
+            "height": 42,
+            "visible": true
+          },
+          {
+            "name": "p05-recovery-fallback-de.png",
+            "anchor": "[data-server-recovery] h1",
+            "left": 519,
+            "top": 143.75,
+            "width": 402,
+            "height": 42,
+            "visible": true
+          },
+          {
+            "name": "p05-recovery-fallback-es.png",
+            "anchor": "[data-server-recovery] h1",
+            "left": 519,
+            "top": 143.75,
+            "width": 402,
+            "height": 42,
+            "visible": true
+          },
+          {
+            "name": "p05-recovery-customer-download.png",
+            "anchor": "[data-server-recovery-customer-view]",
+            "left": 511.5,
+            "top": -0.5,
+            "width": 387,
+            "height": 602,
+            "visible": true
+          },
+          {
+            "name": "p05-recovery-global-inventory.png",
+            "anchor": "[data-server-recovery-backup]",
+            "left": 511.5,
+            "top": 300.5,
+            "width": 387,
+            "height": 539,
+            "visible": true
+          },
+          {
+            "name": "p05-recovery-reader-denied.png",
+            "anchor": "[data-server-recovery]",
+            "left": 490,
+            "top": 96,
+            "width": 460,
+            "height": 577.5,
+            "visible": true
+          }
+        ],
+        "limitations": [
+          "Vanilla candidate wrapper is checked separately. No production global or candidate file was modified.",
+          "This covers caught render failures, not global window errors, async event-handler exceptions or JavaScript bundle load failures."
+        ]
+      },
+      "browserResult": {
+        "result": "PASS",
+        "browser": "Edg/158.0.4370.45",
+        "platform": "win32",
+        "checks": [
+          "Synthetic composition: the actual frozen boundary catches the mounted child render fault and its cleanup clears the old API authority. EN/DE/ES show only the constant recovery code, never the deliberately thrown payload. No candidate file or product global is changed.",
+          "A real customer export POST commits once, its200 response is lost, and GET recovers the same receipt. Retry/key remount preserves IDB and blocks a protected late download. A second synthetic fault recovers the original P03 reference by GET only; the actual native download has exact GUID/bytes/SHA and closed customer scope. Explicit close clears only its local reference.",
+          "Independent fallback creates one global inventory-only backup using the existing administrative read/export route, rechecks its GET receipt and current authority, and downloads exact32MiB-bounded native bytes/SHA. Restore/demo/delete controls are absent. Four-capability behavior is additionally covered by Node tests.",
+          "The real references download is closed to the selected origin/Systemhaus/actor/customer and is explicitly non-restorable. Confirmed SQL inventory remains identical; the fallback never claims unsaved drafts or security data as a backup.",
+          "An independent real reader session without report export has no customer recovery choices and no global backup/export actions."
+        ],
+        "jsExceptions": [],
+        "limits": [
+          "Synthetic isolated SQL fixtures and real HTTP/Edge only. No Wascar QA, Windows reboot or full RC9 parity."
+        ]
+      }
+    }
+  ],
+  "sameCandidateManifestSha256": "f89cc4872a2a080aa6926133ee799bc834998a9be85023a679704a6dc0a6b463",
+  "sameServerSha256": "04f3347e0c2ff265c77364e5679a40ac2d6042b2bfdf0cddf6b56330318f34fb",
+  "sameFrontendSha256": "8eed1ef5bcf2b85ad29e12e19a0d0b0069b613c33a80f5293bc4bc3744d7f16e",
+  "ownClusterStopped": true,
+  "ownServersStopped": true,
+  "vmAccessed": false,
+  "dAccessed": false,
+  "manualDemo50Accessed": false,
+  "manualWascarAcceptance": false,
+  "renderRecovery": "Explicit synthetic child fault in composition of actual frozen boundary modules; normal candidate is not rewritten.",
+  "nativeWindowsRestart": false,
+  "tls": false,
+  "productionMfa": false,
+  "sequencedResults": "SECUENCIA-GUI.json"
+}

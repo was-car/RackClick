@@ -1,3 +1,7 @@
+## Adenda vigente · 18.11.2026
+
+55 y56 están completados técnicamente en fuentes49 y laboratorios. El texto siguiente describe la primera tanda y conserva sus límites históricos; no es el estado actual. Ver [cierre56](PASO-056-GUI-Y-PRUEBAS.md), [manual EN/DE/ES](MANUAL-DESHACER-REHACER-49.md) y evidencia i02-05-cierre. D/VM/instalador48 se conservan;57/aceptación y Windows49 pendientes.
+
 # Paso56 · Deshacer: manual y límites de cobertura
 
 18.11.2026. Este suplemento documenta el recorrido v1 existente y la cobertura del componente55. No instala nuevas funciones. Las inversas v2 y Rehacer siguen pendientes de55; no usar este manual para afirmar que están disponibles en D.

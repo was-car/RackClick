@@ -1,0 +1,60 @@
+{
+  "attempts": [
+    {
+      "label": "gui-final01",
+      "receiptSha256": "c4f37be0fbd8f3fda21b6ce005a494cfaf2252ab2ce3ecfbd11bf2d9a8faf496",
+      "candidateManifestSha256": "98622d91deb232255184b4b04c0f6c7561c119446bf283734c553628a08fd880",
+      "sourcePins": {
+        "development/server/tests/test_p03_export_gui.py": "a9341ff9e4715b7cc90c9d40392b024c2de8e3085ddb5f38946d0b064143cf5a",
+        "development/frontend/tests/browser-p03-export.mjs": "8ed0f6fe2f46195e78666a83fe6d86da0b92cec6604690a9d40f741e2fef2980",
+        "development/frontend/tests/browser-client-changes-support.mjs": "116d706090677ca384ad8a89a5213077e0b4deff48567d558dcf1983bd0f5327",
+        "development/server/tests/pg_support.py": "fa5da11b657660f5335b6b5aef17387f8d0ceca5a1b0b095d2b4a09c8cdb1de5",
+        "development/server/tests/test_i03_faces_gui.py": "ee3d20a9de241d2d86f740de2df3253bf2bc152945ef83cdf2f7a0a2b82c8943",
+        "development/server/tests/test_i03_group_role_matrix.py": "125e84ad480c50ebadb9bd2c0a57edb12352a662d4f6b8d87a85e8eaadf3c92e",
+        "development/server/tests/test_i07_topology_api.py": "d221701f4599d1ff172169e3ef1a276bea93b463e9d3b5ceb156e1f5d938a032",
+        "development/server/tests/test_inventory_postgres.py": "44cba628bed789f6c8a3581199d99308ccd29fbf4cf904f0cbb3ce4c32148394",
+        "development/server/tests/test_postgres.py": "7d996c1dbea61f249fd2313fbeb9ebe4b76b40d19fc8ce4aed12dd0329127f3d",
+        "development/server/tests/test_p01_import_gui.py": "61b7bcbe980fbd38b450f00168b1289d9c3df4ed2bf4b22e02aecc2ab6715149",
+        "tools/windows/windows_job.py": "8c5d9bce9e394c7b6706b37d350db1b5a8bde9bf5ba1dd6b38e70b5c66d429ee"
+      },
+      "result": "FAIL",
+      "labStopped": true,
+      "serversStopped": true,
+      "candidateUnchanged": true,
+      "sourcesUnchanged": true
+    },
+    {
+      "label": "gui-final02",
+      "receiptSha256": "a060de2a3cae67b171cdae8c4aa4b416c39c06808b7a5c5cbf82817272059d19",
+      "candidateManifestSha256": "98622d91deb232255184b4b04c0f6c7561c119446bf283734c553628a08fd880",
+      "sourcePins": {
+        "development/server/tests/test_p03_export_gui.py": "a9341ff9e4715b7cc90c9d40392b024c2de8e3085ddb5f38946d0b064143cf5a",
+        "development/frontend/tests/browser-p03-export.mjs": "45f35fbbcee66e3daa8fd27ba9e682468a52e5bab804f6ca7b7685d31ca7f53e",
+        "development/frontend/tests/browser-client-changes-support.mjs": "116d706090677ca384ad8a89a5213077e0b4deff48567d558dcf1983bd0f5327",
+        "development/server/tests/pg_support.py": "fa5da11b657660f5335b6b5aef17387f8d0ceca5a1b0b095d2b4a09c8cdb1de5",
+        "development/server/tests/test_i03_faces_gui.py": "ee3d20a9de241d2d86f740de2df3253bf2bc152945ef83cdf2f7a0a2b82c8943",
+        "development/server/tests/test_i03_group_role_matrix.py": "125e84ad480c50ebadb9bd2c0a57edb12352a662d4f6b8d87a85e8eaadf3c92e",
+        "development/server/tests/test_i07_topology_api.py": "d221701f4599d1ff172169e3ef1a276bea93b463e9d3b5ceb156e1f5d938a032",
+        "development/server/tests/test_inventory_postgres.py": "44cba628bed789f6c8a3581199d99308ccd29fbf4cf904f0cbb3ce4c32148394",
+        "development/server/tests/test_postgres.py": "7d996c1dbea61f249fd2313fbeb9ebe4b76b40d19fc8ce4aed12dd0329127f3d",
+        "development/server/tests/test_p01_import_gui.py": "61b7bcbe980fbd38b450f00168b1289d9c3df4ed2bf4b22e02aecc2ab6715149",
+        "tools/windows/windows_job.py": "8c5d9bce9e394c7b6706b37d350db1b5a8bde9bf5ba1dd6b38e70b5c66d429ee"
+      },
+      "result": "FAIL",
+      "labStopped": true,
+      "serversStopped": true,
+      "candidateUnchanged": true,
+      "sourcesUnchanged": true
+    }
+  ],
+  "diagnoses": [
+    "Attempt01 selected an input before panel/diary hydration enabled it; the handler correctly ignored the disabled selection. No stage POST. Test waits for enabled input afterwards.",
+    "Attempt02 expected a new path for the second download of the same N filename. A private loaded-page Edge158/CDPallow canary measured8 completedGUIDs but2 paths: same filenames overwrite under this harness setting.",
+    "Final03 identifies each transfer by its distinct CDP GUID/completed event, then measures filesystem bytes/length/SHA before a later overwrite. Seven transfers, six paths. No product fix for these two harness errors.",
+    "Earlier private download canaries had no loaded page and are not accepted as measurements; only canary05 supports the oracle diagnosis."
+  ],
+  "rawLogsAndDownloadsPrivate": true,
+  "installed": false,
+  "vmAccessed": false,
+  "dAccessed": false
+}

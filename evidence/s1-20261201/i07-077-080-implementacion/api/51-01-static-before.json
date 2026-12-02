@@ -1,0 +1,29 @@
+{
+  "findings": [
+    {
+      "kind": "static_before_not_executed",
+      "file": "development/server/src/RackClick.Server/InventoryDevices.cs",
+      "sha256": "8a1b0e5f3a183c789df6e66cc1ed68efe62355dbd95360c8440c2e080da70f9a",
+      "finding": "typed_field_reorder_guard_after_return",
+      "snippets": [
+        {
+          "line": 33,
+          "text": "        string type, JsonObject payload, CancellationToken ct)\n    {\n        if (type == \"device.reorder\")\n        {\n            Guid rackId = Id(payload, \"rackId\");\n            await Row(db, tx, actor, customer, \"inventory_rack\", rackId, ct);\n            Guid[] ids = Ids(payload, \"deviceIds\"), actual = await QueryIds(db, tx,\n                \"SELECT id FROM inventory_device WHERE systemhaus_id=@house AND customer_id=@customer AND rack_id=@rack ORDER BY sort_order,id\", ct,\n                (\"house\", actor.HouseId), (\"customer\", customer), (\"rack\", rackId));\n            if (!ids.ToHashSet().SetEquals(actual)) throw new DomainError(422, \"device_order_invalid\");\n            for (int i = 0; i < ids.Length; i++)\n                await Exec(db, tx, \"UPDATE inventory_device SET sort_order=@order WHERE systemhaus_id=@house AND customer_id=@customer AND id=@id\", ct,\n                    (\"order\", i), (\"house\", actor.HouseId), (\"customer\", customer), (\"id\", ids[i]));\n            return new(rackId, new { deviceIds = actual }, new { deviceIds = ids }, new { resourceId = rackId });\n        }\n        bool create = type == \"device.create\", move = type == \"device.move\";\n        if (type != \"device.update\" && payload.ContainsKey(\"internalTopology\"))\n            throw new DomainError(422, \"internal_topology_command_required\");\n        Guid id = create ? Guid.NewGuid() : Id(payload, \"id\");"
+        }
+      ]
+    },
+    {
+      "kind": "static_before_not_executed",
+      "file": "development/server/src/RackClick.Server/InventoryDataAdministration.cs",
+      "sha256": "8db64a589480839c6afc24c60946ef0102440ef8d7733dc83bcc891a3e5cf8a7",
+      "finding": "archive_audit_format_always_v1",
+      "snippets": [
+        {
+          "line": 171,
+          "text": "            }\n            var result=new InventoryDataResult(\"inventoryData\",action,requestId,operation,next,counts,artifact);\n            var metadata=JsonSerializer.Serialize(new { action,sourceRevision=revision,systemhausRevision=next,counts,format=InventoryDataFormat,byteLength=artifact?.ByteLength ?? imported?.Bytes.Length,sha256=artifact?.Sha256 ?? imported?.Sha256 },Json);\n            await Exec(db,tx,\"INSERT INTO audit_event(id,systemhaus_id,actor_id,request_id,action,resource_id,before_json,after_json) VALUES(@operation,@house,@actor,@request,@action,@house,NULL,CAST(@metadata AS jsonb))\",ct,\n                (\"operation\",operation),(\"house\",actor.HouseId),(\"actor\",actor.Id),(\"request\",requestId),(\"action\",\"inventory.data.\"+action),(\"metadata\",metadata));"
+        }
+      ]
+    }
+  ],
+  "httpReproduction": "Blocked by candidate51-01 bootstrap migration syntax error; no feature execution claimed"
+}

@@ -1,0 +1,13 @@
+# I07 · datos y dependenciasAC · evidencia de implementación
+
+01.12.2026. Alcance1+2 confirmado; implementación de pasos77–80 cerrada técnicamente tras dictamen independiente final. La preparación anterior permanece congelada como historia, sin reutilizar su frase «decisión pendiente» como estado vigente.
+
+Ver docs/PASOS-077-080-CIERRE-TRAZADO.md y COBERTURA.json. Candidata51-04 final completa79archivos; manifestf8a21c0c47342543f2f86d3d32ef155ca33f8b771dc6a0799644eb4b37cfad97. Datos completos con3cables+2pasosIDC y24pares sellados; AC1:N/ATS alternativas dirigidas, sin inferir servicio/PoE/circuito. Actualizaciones tipadas, protección de propiedad reservada, migración51, scopes/revisión/replay, edición/retiro explícitos, duplicación e import/exportv2. Registros y claves ordinarias conservan su límite separado.
+
+API14/14final, Node1478/1478final, Edge5controles reales+dos commitsGUI y QAstop/start14tablasexactas.37comprobaciones nativas/ACL/preflight y23pruebas CLR fueron medidas sobre51-02, antes del cambio localizado de representaciónUUIDdel materializador de catálogo; los dos focos de catálogo pasan después en51-03 y toda laAPI en51-04. No se atribuye toda prueba a un mismo binario por omisión. BackupPG y concurrencia se midieron en51-03: su DLL/SQL son idénticas a51-04; sólo cambió frontend.70tablas/5010filas/132partes exactas,51recibos, nueva base/owner; no otrohost ni installerWindows.
+
+Revisiones independientes de DB/network/frontend están en review-db/,review-network/,review-frontend/. Conservan rojos, hallazgos, adendas y límites propios. No convertir revisión estática en ejecución dePG. El coordinador corrigió firma de helper, guard de comando, límite inclusivo256, formato de auditoría y representaciónUUID del catálogo; el implementadorDB corrigió parserCASE y campos de trigger por tabla; frontend corrigió validación de modo/dirección. INTENTOS-COORDINADOR.json y subdirectorios conservan los intentos fallidos y sus causas.
+
+La captura images/panel-ac.png corresponde al panel real y fue inspeccionada visualmente. Las primeras capturas de viewport mostraban la cabecera; no se usan como prueba visual del panel. Guía EN/DE/ES y cinco casos generales201–205planned;200previos y resultados personales conservados. Entrada propia fijada a51-04 y laboratorio detenido con datos. MFAfalse sólo en proceso loopback de laboratorio. No implica updateD, HTTPS/serviceWindows, aceptación deWascar, publicación, commits o push.
+
+Contabilidad conciliada: cuatro checkpointsI07pending→done, peso0. Índice87/2=43,50/100, sin porcentaje global nuevo.103done/177pending tras revisión final; aceptación_objetivo siguepending. No modificar otras52tareas ni pesos/textos congelados.

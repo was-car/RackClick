@@ -1,5 +1,5 @@
 {
-  "revision": "2026-11-17-i0106-candidata-186",
+  "revision": "2026-12-02-p05-global-233",
   "groupsBundle": "c457e5860274dcf87ec68dbdb1f7fef60b2589adaba20a00f2410157dc05487c",
   "cases": [
     {
@@ -2081,7 +2081,7 @@
       "title": "Borrar con permiso de borrado sin conceder edición",
       "feature": "planned",
       "steps": [
-        "Caso planificado: NO DISPONIBLE en la candidata QA actual. Espera la versión identificada y las cuentas ficticias preparadas: A con lectura+borrado sin edición, y B con lectura+edición sin borrado, ambas para el mismo cliente. Usa perfiles o navegadores distintos. No cambies permisos ni borres datos de otros clientes para preparar el caso.",
+        "QA general conservada: este caso sigue planned. Para probarlo ahora usa el laboratorio I04 fuente49 separado: en C:\\RackClick_SVR abre ABRIR-QA-I04.cmd y sigue GUIA-QA-I04.html. La guía identifica preparación, cuentas privadas y controles actuales; no uses D ni una VM para este recorrido. La disponibilidad local depende del ensayo de la entrada, no de esta nota.",
         "En el perfil A inicia sesión con la cuenta de borrado indicada en Acceso privado. En la columna izquierda abre el cliente ficticio del caso. En la barra superior central del inventario pulsa Gestionar infraestructura. Deben aparecer los controles Eliminar, sin ofrecer los botones Editar de las tarjetas de sede, edificio, sala, rack u objetos de sala.",
         "En el centro baja hasta Objetos de sala. Elige únicamente el objeto ficticio prescindible preparado para QA-118 y pulsa Eliminar debajo de su tarjeta. En el cuadro central pulsa Revisar objetos afectados, abajo a la derecha. Revisa los IDs/listas de equipo, grupos, puertos y conexiones; no confirmes si incluyen datos ajenos al escenario.",
         "En la parte inferior del cuadro pulsa Cancelar. Comprueba que el objeto y sus puertos/conexiones permanecen. Repite Eliminar y Revisar objetos afectados; después pulsa Confirmar eliminación, abajo a la derecha. Espera Guardado por el servidor en la barra del inventario. Con F5 vuelve al mismo cliente y comprueba que sólo desapareció el objeto confirmado y sus conexiones incidentes.",
@@ -2091,7 +2091,9 @@
         "La revocación con cuadro abierto, el rechazo HTTP y la respuesta perdida/reintento exacto se prueban automáticamente en laboratorio. No apagues la VM ni fuerces cortes de red para este caso. Si aparece naturalmente un pendiente, pulsa Recuperar operación pendiente debajo de la barra superior y sigue QA-114; la cuenta necesita el permiso original de borrado para reintentar, y la consulta no equivale a cancelar ni a deshacer.",
         "Anota versión, cuentas ficticias sin contraseñas, cliente e IDs de objetos de prueba, Pass/Not Pass/Bloqueado y observaciones. Guarda una copia de tus resultados. La disponibilidad sigue pendiente de integrar y seleccionar la candidata compatible."
       ],
-      "expected": "Lectura+borrado permite el flujo de borrado confirmado sin otorgar edición. Lectura+edición no concede borrado. Cancelar una vista previa conserva datos; sólo la confirmación del servidor acredita el borrado. Recarga y otra sesión muestran el mismo resultado. La recuperación usa el comando, actor, cliente, cuerpo, clave y revisión originales; los permisos actuales se comprueban en el servidor."
+      "expected": "Lectura+borrado permite el flujo de borrado confirmado sin otorgar edición. Lectura+edición no concede borrado. Cancelar una vista previa conserva datos; sólo la confirmación del servidor acredita el borrado. Recarga y otra sesión muestran el mismo resultado. La recuperación usa el comando, actor, cliente, cuerpo, clave y revisión originales; los permisos actuales se comprueban en el servidor. En el laboratorio I04 usa Gestionar infraestructura y comprueba que la jerarquía está desplegada antes de actuar; su disponibilidad no se traslada a otras candidatas.",
+      "localGuide": "GUIA-QA-I04.html",
+      "localGuideScope": "Laboratorio I04 separado; no habilita la QA general ni cambia resultados personales."
     },
     {
       "id": "QA-119",
@@ -2128,7 +2130,7 @@
       "title": "Nombres literales, UUID de destinos y reducción de U ocupadas",
       "feature": "planned",
       "steps": [
-        "NO DISPONIBLE todavía en el QA actual: requiere seleccionar una candidata revisada con esta corrección. El técnico preparará un cliente ficticio, dos racks llamados room, salas homónimas y dos equipos de 1 U en el primer rack; te dará los UUID de las salas de destino. No uses datos reales para esta prueba.",
+        "QA general conservada: este caso sigue planned. Para probarlo ahora usa el laboratorio I04 fuente49 separado: en C:\\RackClick_SVR abre ABRIR-QA-I04.cmd y sigue GUIA-QA-I04.html. La guía identifica preparación, cuentas privadas y controles actuales; no uses D ni una VM para este recorrido. La disponibilidad local depende del ensayo de la entrada, no de esta nota.",
         "En el menú lateral izquierdo, entra en Infraestructura y elige el cliente ficticio indicado. En la fila superior de botones del cliente, pulsa Gestionar infraestructura. Baja hasta Todos los racks.",
         "En la primera tarjeta de rack de la izquierda, pulsa Editar, debajo del nombre. En el cuadro del centro, abre el desplegable Sala. Aunque las rutas se llamen igual, cada opción debe mostrar el nombre seguido de un UUID completo diferente. Elige el UUID que indicó el técnico; al pasar el puntero sobre el selector, su ayuda debe identificar el mismo destino. El nombre escrito room se conserva literalmente.",
         "En ese mismo cuadro, escribe 2 en Altura (U), mantén el nombre y escribe una Nota de ubicación de prueba. Pulsa Guardar, abajo a la derecha, y espera a que se cierre el cuadro y aparezca Guardado por el servidor. Dos equipos de 1 U deben seguir presentes en el rack.",
@@ -2138,7 +2140,9 @@
         "Abre el rack de destino. En el dibujo físico, pulsa el nombre del equipo recién creado. En Editar cambia el nombre, Altura (U) a 2, Presupuesto PoE a 0 y los cinco campos de notas. Guarda y espera la confirmación. Deben permanecer sus 8 puertos RJ45 PoE y 2 SFP, sin cables nuevos ni cambio de tipo o color del preset.",
         "Deja el puntero sobre el nombre del equipo para revisar la ayuda: los datos escritos deben aparecer literalmente. Recarga el navegador y comprueba el rack y el equipo. Si tienes una segunda sesión autorizada, abre el mismo cliente y verifica los mismos datos. Marca Pass o Not Pass y anota el paso y el texto exacto de cualquier fallo."
       ],
-      "expected": "Destinos homónimos diferenciados por UUID y ayuda; nombres del usuario sin traducción. El rack acepta la capacidad exactamente ocupada y rechaza una reducción adicional sin cambiar datos. Editar un equipo real de catálogo conserva su identidad, preset, grupos, puertos y cables, con presupuesto cero y notas persistentes tras recarga y otra sesión."
+      "expected": "Destinos homónimos diferenciados por UUID y ayuda; nombres del usuario sin traducción. El rack acepta la capacidad exactamente ocupada y rechaza una reducción adicional sin cambiar datos. Editar un equipo real de catálogo conserva su identidad, preset, grupos, puertos y cables, con presupuesto cero y notas persistentes tras recarga y otra sesión. En el laboratorio I04 usa Gestionar infraestructura y comprueba que la jerarquía está desplegada antes de actuar; su disponibilidad no se traslada a otras candidatas.",
+      "localGuide": "GUIA-QA-I04.html",
+      "localGuideScope": "Laboratorio I04 separado; no habilita la QA general ni cambia resultados personales."
     },
     {
       "id": "QA-122",
@@ -2146,7 +2150,7 @@
       "title": "Copiar sin cables y confirmar sólo la reserva del cable interno",
       "feature": "planned",
       "steps": [
-        "NO DISPONIBLE todavía como recorrido de la candidata QA seleccionada. Este caso complementa QA-26 y conserva sus resultados anteriores. Usa únicamente el cliente ficticio preparado por el técnico; no cambies puertos de producción para fabricar la prueba.",
+        "QA general conservada: este caso sigue planned. Para probarlo ahora usa el laboratorio I04 fuente49 separado: en C:\\RackClick_SVR abre ABRIR-QA-I04.cmd y sigue GUIA-QA-I04.html. La guía identifica preparación, cuentas privadas y controles actuales; no uses D ni una VM para este recorrido. La disponibilidad local depende del ensayo de la entrada, no de esta nota.",
         "Preparación del técnico: rack fuente con dos equipos y un cable interno; otro rack con un cable desde un puerto distinto del rack fuente. Un extremo del cable interno está reservado y hay otro puerto reservado sin cable en un grupo diferente, que puede repetir el mismo número. Anota grupos/prefijos, nombres de equipos, extremos y notas/colores de ambos cables.",
         "En el menú izquierdo entra en Infraestructura y elige el cliente preparado. En la fila superior pulsa Gestionar infraestructura. Bajo Todos los racks, en la tarjeta del rack ORIGINAL pulsa Duplicar, junto a Editar. Se abre el cuadro central Duplicar.",
         "En Nombre escribe Copia sin cables. Debajo, en Incluir cables internos, elige No. No debe exigirse una casilla de reserva. Pulsa Guardar, abajo a la derecha, y espera la confirmación del servidor y el cierre del cuadro.",
@@ -2156,7 +2160,9 @@
         "Abre el rack original y el externo para confirmar que su cable sigue en los extremos originales. La segunda copia no debe tener un enlace nuevo al rack externo; el puerto copiado correspondiente queda sin cable. Los originales no se cambian por duplicarlos.",
         "Recarga el navegador con Ctrl+R y, si tienes una segunda sesión autorizada en otro perfil, revisa ambas copias desde ella. Los nombres, atributos, reservas y cables deben coincidir. Marca Pass o Not Pass y anota el paso exacto del fallo; no borres las copias para ocultar un resultado anterior."
       ],
-      "expected": "Sin cables se copian objetos y atributos, con identidades nuevas y sin conexiones. Con cables sólo se duplica el enlace interno; su reserva requiere confirmación y no incluye el puerto reservado suelto ni extremos externos. Intentar guardar sin confirmar no crea copia ni commit. Los originales, la recarga y la segunda sesión conservan los datos."
+      "expected": "Sin cables se copian objetos y atributos, con identidades nuevas y sin conexiones. Con cables sólo se duplica el enlace interno; su reserva requiere confirmación y no incluye el puerto reservado suelto ni extremos externos. Intentar guardar sin confirmar no crea copia ni commit. Los originales, la recarga y la segunda sesión conservan los datos. En el laboratorio I04 usa Gestionar infraestructura y comprueba que la jerarquía está desplegada antes de actuar; su disponibilidad no se traslada a otras candidatas.",
+      "localGuide": "GUIA-QA-I04.html",
+      "localGuideScope": "Laboratorio I04 separado; no habilita la QA general ni cambia resultados personales."
     },
     {
       "id": "QA-123",
@@ -2164,7 +2170,7 @@
       "title": "Ordenar por flechas/arrastre y cancelar un gesto sin cambios inesperados",
       "feature": "planned",
       "steps": [
-        "NO DISPONIBLE todavía en la candidata QA seleccionada. Este caso es para una candidata que incorpore la corrección C2. La prueba Restore de la VM C ya está cerrada; este caso no exige encenderla ni repetirla. Usa únicamente el cliente ficticio preparado por el técnico.",
+        "QA general conservada: este caso sigue planned. Para probarlo ahora usa el laboratorio I04 fuente49 separado: en C:\\RackClick_SVR abre ABRIR-QA-I04.cmd y sigue GUIA-QA-I04.html. La guía identifica preparación, cuentas privadas y controles actuales; no uses D ni una VM para este recorrido. La disponibilidad local depende del ensayo de la entrada, no de esta nota.",
         "Preparación: dos racks. El primero tiene dos equipos A y B, con un cable entre ellos; el segundo tiene un equipo C. Anota el orden, nombres, grupos/puertos y extremos/nota/color del cable. El orden es documental: no se está asignando una posición U física.",
         "En el menú izquierdo entra en Infraestructura y pulsa el cliente preparado. Arriba, pulsa Gestionar infraestructura; en Todos los racks abre el rack que contiene A y B. En la cabecera del equipo A localiza las flechas Subir y Bajar. Con A arriba, Subir debe estar deshabilitada. Pulsa Bajar y espera Guardado por el servidor: ahora B queda arriba de A.",
         "En la misma vista, arrastra la cabecera de A hasta la de B y suelta. Espera Guardado por el servidor: A queda arriba de B. No arrastres un puerto para mover el equipo; los puertos conservan Click-Click para conexiones. Comprueba que grupos, puertos y cable mantienen sus datos.",
@@ -2173,7 +2179,9 @@
         "Abre el rack destino desde Gestionar infraestructura. Junto al equipo B pulsa Subir; espera confirmación y comprueba el orden B,C. El cable hacia A aparece como enlace entre racks, con la misma nota/color y los mismos puertos. No debe crearse otro cable ni asignarse una posición U elegida por el usuario.",
         "Recarga con Ctrl+R. Revisa ambos racks; si tienes una segunda sesión autorizada, abre el mismo cliente desde otro perfil del navegador y comprueba orden, nombres, puertos y cable. Registra Pass/Not Pass y el paso exacto, distinguiendo el subcaso táctil si no se probó."
       ],
-      "expected": "Las flechas, el arrastre y el movimiento cambian únicamente el orden documental o el rack elegido tras confirmación del servidor. Cancelar un gesto táctil no deja un movimiento pendiente para el siguiente toque. UUID, atributos, puertos y extremos del cable se conservan; la recarga y otra sesión muestran el mismo resultado. No se inventan posiciones U ni se confunde arrastre de equipo con Click-Click de puertos."
+      "expected": "Las flechas, el arrastre y el movimiento cambian únicamente el orden documental o el rack elegido tras confirmación del servidor. Cancelar un gesto táctil no deja un movimiento pendiente para el siguiente toque. UUID, atributos, puertos y extremos del cable se conservan; la recarga y otra sesión muestran el mismo resultado. No se inventan posiciones U ni se confunde arrastre de equipo con Click-Click de puertos. En el laboratorio I04 usa Gestionar infraestructura y comprueba que la jerarquía está desplegada antes de actuar; su disponibilidad no se traslada a otras candidatas.",
+      "localGuide": "GUIA-QA-I04.html",
+      "localGuideScope": "Laboratorio I04 separado; no habilita la QA general ni cambia resultados personales."
     },
     {
       "id": "QA-124",
@@ -3199,6 +3207,756 @@
         "Para ensayar un archivo inválido usar únicamente una copia de datos sintéticos en un perfil de pruebas, nunca editar el original de Wascar. Un rechazo debe conservar todas las notas actuales. Volver a exportar y comprobar la copia."
       ],
       "expected": "No se sobrescriben resultados/observaciones por regenerar HTML o cambiar el texto de un caso. Exportación/importación explícitas; casos no integrados siguen no disponibles y las notas de versiones anteriores se conservan."
+    },
+    {
+      "id": "QA-187",
+      "module": "Inventario · Deshacer/Rehacer49",
+      "title": "Previsualización, confirmación y persistencia de Deshacer/Rehacer",
+      "feature": "planned",
+      "steps": [
+        "Requiere candidata49 coherente de esta tanda; no disponible automáticamente en D/Online20. Iniciar sesión con cuenta sintética edit/delete y abrir Clientes → cliente → Gestionar infraestructura.",
+        "Guardar un cambio sintético. Esperar guardado por servidor. Pulsar Deshacer; revisar revisión, dirección, UUID, registros y reservas. Abrir Antes/Después y Mostrar más registros si aparece.",
+        "Intentar Aplicar acción confirmada sin marcar la confirmación: no debe escribir. Marcar impacto y, si aparece, reservas. Cancelar, reabrir y verificar casillas desmarcadas.",
+        "Confirmar explícitamente y aplicar. Verificar identidades/cables y revisión nueva. Recargar; pulsar Rehacer, revisar otra previsualización y confirmar. Entrar en otra sesión del mismo usuario y contrastar estado.",
+        "Repetir el recorrido en English, Deutsch y Español. Verificar foco del diálogo con Tab/Escape y anchura estrecha sin perder alcance. Consultar docs/MANUAL-DESHACER-REHACER-49.md."
+      ],
+      "expected": "Sólo un commit por intención confirmada, reconstrucción desde servidor tras recarga, estado/UUID/cables exactos, idiomas y teclado; no historia inventada ni inversión automática."
+    },
+    {
+      "id": "QA-188",
+      "module": "Inventario · Deshacer/Rehacer49",
+      "title": "Operación inversa incierta y recuperación exacta",
+      "feature": "planned",
+      "steps": [
+        "Sólo en laboratorio sintético con harness de red de esta tanda; no provocar cortes en D. Completar QA-187 y capturar una respuesta perdida después de commit.",
+        "No repetir con otra identidad. Recargar, abrir Recuperar operación pendiente y Consultar operación pendiente. Si está confirmado, debe mostrarse el resultado existente sin nueva escritura.",
+        "Probar la intención no confirmada mediante Reintentar: mismo UUID, cuerpo, revisión y consentimiento. No se solicita ACK nuevo para el mismo intento.",
+        "Cancelar una intención pendiente exacta. Si ya estaba confirmada, debe conservar su commit; un sobre incoherente no puede borrar la espera ni presentarla como cancelada."
+      ],
+      "expected": "El journal conserva consentimiento e intención exactos, sin CSRF/contraseñas ni snapshots. Consultar no exige nuevamente escritura; retry/cancel revalidan permisos. Respuesta incompleta conserva incertidumbre."
+    },
+    {
+      "id": "QA-189",
+      "module": "Inventario · Deshacer/Rehacer49",
+      "title": "Cambios ajenos y permisos por efecto",
+      "feature": "planned",
+      "steps": [
+        "Usar cuentas sintéticas separadas: editor, sólo eliminación cuando proceda, lector y actor ajeno. No cambiar la cuenta personal de Wascar.",
+        "Deshacer creación requiere eliminar; deshacer borrado requiere editar. Verificar además las denegaciones reales del servidor con el harness autorizado, sin concluir sólo por botones.",
+        "Mantener una previsualización abierta mientras otro actor cambia el cliente. Intentar confirmar: debe rechazar la revisión antigua sin afectar el cambio ajeno.",
+        "Revocar permisos o sesión de prueba y consultar/reenviar la intención desde el laboratorio. No aceptar respuestas tardías de otro actor/cliente.",
+        "Comprobar que tras recarga el actor ajeno y el lector no heredan controles utilizables sobre la operación del editor."
+      ],
+      "expected": "Ámbito, sesión, revisión y capacidades se revalidan en el servidor; no se sobrescriben cambios ajenos, no se adopta otra operación y las denegaciones no producen datos/auditoría de éxito."
+    },
+    {
+      "id": "QA-190",
+      "module": "2 · Inventario · Identidad y contexto",
+      "title": "Clientes homónimos, renombrado y selección al cambiar cliente",
+      "feature": "planned",
+      "steps": [
+        "QA general conservada: planned. Recorrido local I04 independiente en GUIA-QA-I04.html, caso I04-QA-02, mediante ABRIR-QA-I04.cmd. No iniciar otra VM ni modificar D.",
+        "Entra con move-admin. En Todos los clientes verás dos clientes sintéticos del mismo nombre. Abre cada tarjeta: son clientes distintos. El principal contiene Rack origen y Rack destino; el otro conserva su infraestructura propia. No se deben fusionar por compartir nombre.",
+        "En el principal pulsa Gestionar infraestructura y comprueba que la jerarquía queda desplegada. En la tarjeta Rack origen pulsa su nombre. Marca la casilla de un equipo; Eliminar seleccionados debe mostrar 1/64. Pulsa una boca libre para iniciar Click-Click, sin seleccionar una segunda boca.",
+        "Pulsa Todos los clientes y abre la otra tarjeta homónima. No debe permanecer el lote seleccionado ni el aviso del puerto anterior; tampoco deben aparecer los racks/puertos del principal. Vuelve al principal: su selección anterior también debe estar limpia y no debe haberse creado ningún cable.",
+        "Con la selección limpia pulsa Renombrar cliente en la cabecera central. En Nombre escribe Acme I04 renamed, confirma Guardar y espera confirmación. Sólo ese cliente cambia de nombre; el otro conserva el nombre anterior.",
+        "Pulsa F5 y abre el cliente renombrado. Comprueba los mismos racks, equipos y cables. En otra sesión move-second debe leer el nuevo nombre y los datos. move-reader sigue viendo sólo su cliente permitido; no adquiere Renombrar cliente ni acceso al otro por el cambio de nombre."
+      ],
+      "expected": "Dos UUID e inventarios separados; rename conserva las entidades y los permisos. Cambiar cliente limpia selección de equipo/puerto y no envía conexiones antiguas.",
+      "localGuide": "GUIA-QA-I04.html",
+      "localGuideScope": "Sólo laboratorio I04 identificado y ensayado; sin Pass manual atribuido."
+    },
+    {
+      "id": "QA-191",
+      "module": "2 · Inventario · I05 conexiones",
+      "title": "Click-Click local, entre racks y con sala",
+      "feature": "planned",
+      "steps": [
+        "QA general planned; laboratorio49 local independiente disponible mediante GUIA-QA-I05.html. Conserva D.",
+        "Abre ABRIR-QA-I04.cmd desde C:\\RackClick_SVR. Es el laboratorio49 independiente ya ensayado; conserva D. Abre GUIA-QA-I05.html. La aplicación y la guía I04 también pueden abrirse; usa esta guía para conexiones. Las claves están sólo en el ACCESO-PRIVADO.txt indicado por la entrada.",
+        "Entra con move-admin y selecciona el cliente A que contiene Rack origen y Rack destino; el otro cliente homónimo es independiente. En la tarjeta Rack origen pulsa su nombre. Localiza dos bocas RJ45 libres del mismo cliente, anotando equipo, grupo y etiqueta. No desconectes cables que no reconozcas.",
+        "Pulsa la primera boca: aparece el aviso Click-Click. Pulsa Quitar selección: no se añade cable. Repite con dos bocas libres del mismo rack y espera Guardado por el servidor. En Conexiones debe aparecer exactamente un cable con ambas rutas.",
+        "Con otros puertos libres, elige el primero en Rack origen. Pulsa Gestionar infraestructura y el nombre de Rack destino; pulsa la segunda boca. Sólo se crea un cable entre esos racks del cliente A.",
+        "Para sala, selecciona una boca libre del rack y pulsa Gestionar infraestructura. En Objetos en salas, pulsa una boca compatible libre de Dose o final. Para sala→sala elige las dos bocas en sendas tarjetas. Deben conservarse los objetos y UUID; no hay una U física nueva.",
+        "En una boca de prueba usa botón derecho para abrir Puertos. En Estado elige Reservado y guarda. Conecta hacia ella: Cancela la confirmación y comprueba ausencia de cable nuevo; repite y acepta, se guarda uno. Repite la confirmación por las rutas local/cross-rack/sala que tengan puertos libres.",
+        "F5 y otra sesión move-second deben mostrar los mismos extremos. Si no quedan bocas libres, usa un nuevo objeto genérico propio: Añadir equipo → Plantilla Switch 8P PoE → Guardar, o registra Bloqueado si falta espacio; no borres datos anteriores para repetir."
+      ],
+      "expected": "Un commit por cable; reserva requiere confirmación; cancelar no envía la creación. Puertos reales del mismo cliente y caras frontales/traseras correctas.",
+      "localGuide": "GUIA-QA-I05.html",
+      "localGuideScope": "Existing separate I04 laboratory, candidate49; no manual Pass attributed"
+    },
+    {
+      "id": "QA-192",
+      "module": "2 · Inventario · I05 conexiones",
+      "title": "Reconexión sin perder el cable",
+      "feature": "planned",
+      "steps": [
+        "QA general planned; laboratorio49 local independiente disponible mediante GUIA-QA-I05.html. Conserva D.",
+        "En Conexiones pulsa una tarjeta de cable sintético. En Cable seleccionado anota ambas rutas, color, nota y estado de patch. Pulsa Reconectar junto a la ruta del extremo que quieres conservar.",
+        "Pulsa Quitar selección. El cable y sus dos extremos deben quedar como antes. Repite y pulsa una boca ocupada de otro cable propio: debe rechazarse, conservando ambos cables.",
+        "En bocas propias sin cable usa botón derecho → Puertos → Estado para preparar Deshabilitado, Defectuoso y Reservado, guardando cada cambio. No cambies las propiedades de los cables existentes.",
+        "Reconectar hacia deshabilitado/defectuoso muestra rechazo sin mover el cable. Hacia reservado: Cancela, conserva el extremo previo; repite y acepta, se conserva el extremo cuya ruta elegiste en Reconectar y se sustituye el otro extremo. UUID, nota, color y patch se conservan; el cable vecino también.",
+        "Si el extremo conservado está reservado, también exige confirmación aunque la nueva boca sea libre. Ningún puerto del otro cliente debe estar disponible en esta vista.",
+        "F5 y move-second deben leer la misma conexión. Los negativos API de otro cliente y la igualdad de operaciones/auditoría están en la evidencia técnica, no se pide introducir UUID ajenos manualmente."
+      ],
+      "expected": "Cancelación/rechazo conserva el cable completo. El positivo conserva el extremo elegido y sustituye sólo el otro de forma atómica y conserva identidad/atributos.",
+      "localGuide": "GUIA-QA-I05.html",
+      "localGuideScope": "Existing separate I04 laboratory, candidate49; no manual Pass attributed"
+    },
+    {
+      "id": "QA-193",
+      "module": "2 · Inventario · I05 conexiones",
+      "title": "Dos técnicos y conflicto con borrador conservado",
+      "feature": "planned",
+      "steps": [
+        "QA general planned; laboratorio49 local independiente disponible mediante GUIA-QA-I05.html. Conserva D.",
+        "Abre una ventana InPrivate independiente y entra con move-second; mantén move-admin en la primera. Ambos tienen edición en el cliente A. No uses move-technician para esta prueba: ese perfil tiene borrado, no edición.",
+        "En cada sesión, en Conexiones pulsa Conectar pares explícitos. Usa dos orígenes libres distintos y el mismo destino libre. Elige por equipo/grupo/tipo/UUID, no por número suelto. Mantén ambos formularios abiertos.",
+        "En la segunda sesión guarda y espera Guardado por el servidor. En la primera pulsa Guardar: aparece Otra sesión ha cambiado este cliente, conserva los campos y bloquea guardar hasta Cargar datos actuales.",
+        "Comprueba que sólo hay un cable hacia el destino disputado. Pulsa Cargar datos actuales en el formulario rechazado. El destino ya ocupado no debe poder guardarse ni sustituir al ganador.",
+        "Elige explícitamente otro destino libre, revisa y guarda. Sólo se añade la intención revisada. F5 y Actualizar del inventario en la otra sesión confirman ambos cables. No confundas Actualizar de la cabecera del cliente con el del toolbar del inventario."
+      ],
+      "expected": "Dos formularios GUI reales; un ganador, conflicto explicado, borrador intacto y revisión explícita. Carrera API simultánea acreditada aparte.",
+      "localGuide": "GUIA-QA-I05.html",
+      "localGuideScope": "Existing separate I04 laboratory, candidate49; no manual Pass attributed"
+    },
+    {
+      "id": "QA-194",
+      "module": "2 · Inventario · I05 conexiones",
+      "title": "Colores, notas y etiquetas literales en tres idiomas",
+      "feature": "planned",
+      "steps": [
+        "QA general planned; laboratorio49 local independiente disponible mediante GUIA-QA-I05.html. Conserva D.",
+        "En la cuenta editora y una boca propia usa botón derecho → Puertos. Escribe una etiqueta literal I05 <img data-i05=label> Ω 東京. Guarda; no debe crear una imagen o ejecutar código.",
+        "En Conexiones selecciona ese cable → Editar. Nota del cable: I05 <img data-i05=note> Ω, una segunda línea y un carácter Unicode. Color: #12ab34. Estado de patch: Probado. Guarda y reabre: valores exactos y mismos extremos.",
+        "Comprueba el puerto con color explícito; ese color tiene prioridad visual. Quita sólo ese color explícito: debe verse el color del cable. En un puerto libre sin color propio ni cable se usa la paleta por tipo; no confundir color del puerto con el color documental del cable.",
+        "Cambia idioma en las preferencias a English y Deutsch, y vuelve a Español. La interfaz se traduce y los nombres/notas/etiquetas escritos por ti permanecen literales.",
+        "Usa move-admin, que dispone de reports.export. En Información e informes → Consultar inventario → Conexiones pulsa Generar CSV y después Descargar CSV. Para HTML abre Informes e impresión, selecciona el tipo de informe completo del cliente y el idioma English/Deutsch/Español, pulsa Generar HTML y después Descargar HTML. Repite el HTML para los tres idiomas. En los archivos comprueba datos literales y rutas; el HTML no debe convertir <img> en una imagen. El CSV protege fórmulas según su contrato.",
+        "F5 y move-second deben conservar los datos. El ensayo técnico cubre un CSV conexiones y tres HTML cliente; otros formatos tienen sus evidencias propias y no se marcan aprobados por esta prueba."
+      ],
+      "expected": "Color manual prevalece; datos propios sin traducción ni HTML activo, en UI e informes ejecutados. Misma conexión tras recarga y otra cuenta.",
+      "localGuide": "GUIA-QA-I05.html",
+      "localGuideScope": "Existing separate I04 laboratory, candidate49; no manual Pass attributed"
+    },
+    {
+      "id": "QA-195",
+      "module": "2 · Inventario · I05 conexiones",
+      "title": "Lote reservado, confirmación y recuperación",
+      "feature": "planned",
+      "steps": [
+        "QA general planned; laboratorio49 local independiente disponible mediante GUIA-QA-I05.html. Conserva D.",
+        "En Conexiones → Conectar pares explícitos prepara dos parejas compatibles libres. En cada Desde/Hasta elige primero Grupo/tipo y después Puerto, revisando UUID y ruta en Parejas seleccionadas.",
+        "Si incluye reservado, intenta Guardar sin confirmarlo: no se guarda ningún par. Marca Confirmo conexiones a los puertos reservados seleccionados. Cambiar un extremo debe limpiar esta confirmación.",
+        "Guarda y espera Guardado por el servidor: ambos cables aparecen juntos y sin duplicados. Cancela otro formulario preparado: no debe guardarse.",
+        "Si aparece de forma real Operación pendiente de confirmación, no crees otro lote. Usa Recuperar operación pendiente → Reintentar confirmación conservando la misma intención. Si no aparece, no provoques un fallo de red manualmente: la respuesta perdida y replay exacto están en el foco automatizado57.",
+        "Para terminar usa DETENER-QA-I04.cmd. Volver a abrir conserva los datos; no regenera ni reinstala el laboratorio. Anota cualquier observación sin marcar automáticamente Pass."
+      ],
+      "expected": "Lote único atómico; reservado confirmado por IDs exactos; recuperación no duplica el commit y cancelar no deshace datos confirmados.",
+      "localGuide": "GUIA-QA-I05.html",
+      "localGuideScope": "Existing separate I04 laboratory, candidate49; no manual Pass attributed"
+    },
+    {
+      "id": "QA-196",
+      "module": "2 · Inventario · I06 objetos de sala",
+      "title": "Dose y final como objetos de sala",
+      "feature": "planned",
+      "steps": [
+        "QA general planned; laboratorio50 independiente en GUIA-QA-I06.html. Conserva D.",
+        "Abre ABRIR-QA-I06.cmd desde C:\\RackClick_SVR y esta guía. Usa el archivo ACCESO-PRIVADO.txt indicado por la entrada; no uses claves de D ni de otra QA. Es un laboratorio nuevo independiente, no una instalación en la VM.",
+        "Entra con move-admin. Selecciona Cliente homónimo I06 Ω que contiene Rack origen y Rack destino; el otro cliente homónimo es independiente. En Gestionar infraestructura localiza Objetos en salas, Sala homónima Ω de Sede A literal <img> Ω / Edificio A 東京.",
+        "En Objeto dose literal <img> Ω pulsa Editar. Cambia sólo un nombre o notas y guarda. Haz lo mismo con Objeto end literal <img> Ω. Espera Guardado por el servidor, F5 y abre otra sesión InPrivate con move-second.",
+        "Los objetos permanecen en sala, sin ocupar U de rack. Para alta usa Añadir equipo, elige tipo Dose o Dispositivo final y sala. En plantilla AP el tipo debe ser Dispositivo final. No conviertas una plantilla lógica en un perfil físico por su nombre."
+      ],
+      "expected": "Guardado persistente, sin cambios de cable o puerto por editar metadatos; otra cuenta autorizada ve lo mismo.",
+      "localGuide": "GUIA-QA-I06.html",
+      "localGuideScope": "New independent I06 candidate50 lab; no installed/manual acceptance"
+    },
+    {
+      "id": "QA-197",
+      "module": "2 · Inventario · I06 objetos de sala",
+      "title": "Trasladar el AP comercial conectado",
+      "feature": "planned",
+      "steps": [
+        "QA general planned; laboratorio50 independiente en GUIA-QA-I06.html. Conserva D.",
+        "En el mismo cliente abre Objetos en salas y localiza AP U7 Outdoor QA I06 Ω. El ensayo automatizado lo dejó en Sala homónima Ω de Sede B / Edificio B. Si ya lo moviste, parte de su ubicación actual. Anota su único RJ45 y la conexión a Equipo origen B / Rack origen.",
+        "Pulsa Mover en la tarjeta del AP. Elige la Sala homónima Ω de la otra sede del mismo cliente (Sede A / Edificio A si parte de B, o viceversa) y guarda. No elijas la sala homónima del otro cliente.",
+        "Comprueba el AP en la sala destino y su mismo puerto/cable en Conexiones. Reabre el editor: perfil, revisión y forma física permanecen. F5 y move-second deben mostrarlo en la misma sala.",
+        "Esta excepción es para objetos independientes de sala. No arrastres un equipo de rack o sobre soporte esperando convertirlo en AP de sala."
+      ],
+      "expected": "Sólo cambia la sala y el orden. Se conservan UUID, revisión física, grupo, puerto y cable; ningún radio se representa como boca.",
+      "localGuide": "GUIA-QA-I06.html",
+      "localGuideScope": "New independent I06 candidate50 lab; no installed/manual acceptance"
+    },
+    {
+      "id": "QA-198",
+      "module": "2 · Inventario · I06 objetos de sala",
+      "title": "Rutas actuales en consultas e informes",
+      "feature": "planned",
+      "steps": [
+        "QA general planned; laboratorio50 independiente en GUIA-QA-I06.html. Conserva D.",
+        "Tras mover la Dose o el final mediante Mover a la sala de Sede B, abre Información e informes → Consultar inventario. Busca el objeto por su nombre y revisa Puertos y Conexiones.",
+        "Las rutas deben indicar el sitio, edificio y sala actuales. Los nombres literales <img> Ω 東京 se muestran como texto y no se ejecutan.",
+        "Con move-admin genera y descarga CSV de Puertos y de Conexiones. En Informes e impresión genera HTML completo de cliente en Español y descárgalo. Revisa los extremos y las rutas de los objetos trasladados.",
+        "En otra sesión move-second usa Actualizar del toolbar del inventario o F5. Los avisos de cambio son accesibles sólo en su ámbito; los detalles históricos de un evento conservan el contexto capturado y no son una consulta de ruta actual."
+      ],
+      "expected": "Consultas y nuevos informes reflejan ubicación actual y los mismos extremos; los avisos no conceden acceso a otro cliente.",
+      "localGuide": "GUIA-QA-I06.html",
+      "localGuideScope": "New independent I06 candidate50 lab; no installed/manual acceptance"
+    },
+    {
+      "id": "QA-199",
+      "module": "2 · Inventario · I06 objetos de sala",
+      "title": "Lectura y límites de permisos",
+      "feature": "planned",
+      "steps": [
+        "QA general planned; laboratorio50 independiente en GUIA-QA-I06.html. Conserva D.",
+        "En una ventana InPrivate entra con move-reader. Puede leer el cliente de prueba, pero no editar ni mover objetos. No uses move-technician para edición: dispone de borrado, no de edición.",
+        "Comprueba que no hay acción de edición habilitada para el lector. El cliente homónimo ajeno no debe aparecer como dato legible.",
+        "Los negativos de revocación, avisos e informes se ejecutaron con cuentas sintéticas en un laboratorio desechable y filas SQL exactas; esta guía no revoca los permisos del laboratorio persistente ni pide cambiar grupos reales.",
+        "Una revocación bloquea las siguientes solicitudes protegidas. No elimina retroactivamente una página ya leída ni un archivo descargado; no marques un fallo por conservarlo localmente."
+      ],
+      "expected": "Permisos de servidor en lectura/escritura y ámbito; ninguna afirmación de borrado retroactivo de datos ya entregados.",
+      "localGuide": "GUIA-QA-I06.html",
+      "localGuideScope": "New independent I06 candidate50 lab; no installed/manual acceptance"
+    },
+    {
+      "id": "QA-200",
+      "module": "2 · Inventario · I06 objetos de sala",
+      "title": "Una ocupación por puerto y conservación al reabrir",
+      "feature": "planned",
+      "steps": [
+        "QA general planned; laboratorio50 independiente en GUIA-QA-I06.html. Conserva D.",
+        "En Conexiones identifica el puerto ocupado de la Dose. Intenta conectarlo por Click-Click a otro puerto compatible libre del mismo cliente: debe rechazarse sin perder el cable existente.",
+        "Si necesitas dos cables externos, crea una Dose propia con dos puertos explícitos y conecta cada UUID una sola vez. No interpretes ambos puertos como un paso interno automático.",
+        "En un puerto genérico propio abre Puertos con botón derecho y cambia Cara. El UUID y la ocupación siguen siendo los mismos; en hardware físico la cara sellada puede no ser editable.",
+        "Para terminar usa DETENER-QA-I06.cmd. Abre otra vez con ABRIR-QA-I06.cmd: conserva tus datos, no vuelve a crear el fixture. Anota observaciones sin marcar automáticamente Pass."
+      ],
+      "expected": "Puerto lógico único, rechazo atómico de doble ocupación y datos persistentes al detener/reabrir. I-07 sigue pendiente.",
+      "localGuide": "GUIA-QA-I06.html",
+      "localGuideScope": "New independent I06 candidate50 lab; no installed/manual acceptance"
+    },
+    {
+      "id": "QA-201",
+      "module": "2 · Inventario · I07 pasos internos y trazado",
+      "title": "Documentar un paso pasivo de datos",
+      "feature": "planned",
+      "steps": [
+        "Caso general planned: laboratorio51 propio en GUIA-QA-I07.html; no actualización de D ni aceptación manual.",
+        "Este laboratorio conserva lo ya probado. Si los pasos de datos/AC ya existen, revísalos o edítalos en lugar de duplicar sus terminales. Reabrir no reinicia datos.",
+        "Sólo cuando el coordinador fije y compruebe la candidata51: abre ABRIR-QA-I07.cmd desde C:\\RackClick_SVR. Usa ACCESO-PRIVADO.txt que abre esta entrada; son claves sintéticas independientes, nunca las de D o una VM.",
+        "Entra como i07-writer. Abre I07 synthetic paths Ω → herramientas secundarias → Pasos internos y trazado. Elige I07 Dose — explicit passive terminals. Parte de dos terminales RJ45 reales, dos cables externos y ningún mapa interno.",
+        "Pulsa Configurar pasos internos → Añadir paso pasivo de datos. Escribe un nombre literal, elige A y B por grupo/prefijo/número y marca la declaración pasiva expresa. Guarda una vez y espera la confirmación del servidor.",
+        "Elige un terminal inicial, dirección Paso pasivo de datos y Trazar ruta. Comprueba Cable externo y Paso interno pasivo por separado; las caras o números por sí solos no deben crear un paso."
+      ],
+      "expected": "Mismos UUID de puertos/cables, un paso explícito y ruta documental sin afirmar servicio de red o PoE verificado.",
+      "localGuide": "GUIA-QA-I07.html",
+      "localGuideScope": "Candidate51 native loopback lab; EN/DE/ES guide, developer Edge test recorded separately"
+    },
+    {
+      "id": "QA-202",
+      "module": "2 · Inventario · I07 pasos internos y trazado",
+      "title": "Alternativas AC sin unir fuentes",
+      "feature": "planned",
+      "steps": [
+        "Caso general planned: laboratorio51 propio en GUIA-QA-I07.html; no actualización de D ni aceptación manual.",
+        "Este laboratorio conserva lo ya probado. Si los pasos de datos/AC ya existen, revísalos o edítalos en lugar de duplicar sus terminales. Reabrir no reinicia datos.",
+        "En el mismo panel elige I07 ATS — alternatives unknown → Configurar pasos internos → Añadir dependencia AC.",
+        "Nombra la dependencia, selecciona las dos entradas reales y las dos salidas y confirma el límite documental AC. Los cables externos hacia suministros y cargas ya existen. Guarda una vez.",
+        "Selecciona una salida inicial y AC hacia arriba — alternativas de suministro; pulsa Trazar ruta. Revisa ambas entradas alternativas y sus extremos externos de suministro. No selecciones ni presupongas una fuente activa.",
+        "Selecciona una entrada y AC hacia abajo — salidas dependientes. Nunca debe presentarse un salto entrada-entrada, voltaje, fase o estado de batería UPS como medición."
+      ],
+      "expected": "Dependencias alternativas, fuente no determinada y energización no verificada; cables externos separados.",
+      "localGuide": "GUIA-QA-I07.html",
+      "localGuideScope": "Candidate51 native loopback lab; EN/DE/ES guide, developer Edge test recorded separately"
+    },
+    {
+      "id": "QA-203",
+      "module": "2 · Inventario · I07 pasos internos y trazado",
+      "title": "Retirada explícita y conservación",
+      "feature": "planned",
+      "steps": [
+        "Caso general planned: laboratorio51 propio en GUIA-QA-I07.html; no actualización de D ni aceptación manual.",
+        "Este laboratorio conserva lo ya probado. Si los pasos de datos/AC ya existen, revísalos o edítalos en lugar de duplicar sus terminales. Reabrir no reinicia datos.",
+        "Elige la Dose del caso1 y abre Configurar pasos internos. Pulsa Retirar todos los pasos. No marques todavía la confirmación de retirada.",
+        "Intenta guardar: la confirmación requerida sin marcar debe impedir el envío. Se conservan cables externos y último mapa guardado.",
+        "Cancela el diálogo para conservar el mapa. Si posteriormente decides retirarlo, marca la confirmación expresa y guarda; la ruta debe declarar continuidad no documentada y mantener los dos cables externos.",
+        "No reduzcas ni retipes un terminal usado por un paso guardado. Retira expresamente el nodo primero; un rechazo no debe vaciar el mapa silenciosamente."
+      ],
+      "expected": "Sin retirada no confirmada, cascada oculta ni pérdida de conexiones externas.",
+      "localGuide": "GUIA-QA-I07.html",
+      "localGuideScope": "Candidate51 native loopback lab; EN/DE/ES guide, developer Edge test recorded separately"
+    },
+    {
+      "id": "QA-204",
+      "module": "2 · Inventario · I07 pasos internos y trazado",
+      "title": "Cuentas independientes e idiomas",
+      "feature": "planned",
+      "steps": [
+        "Caso general planned: laboratorio51 propio en GUIA-QA-I07.html; no actualización de D ni aceptación manual.",
+        "Este laboratorio conserva lo ya probado. Si los pasos de datos/AC ya existen, revísalos o edítalos en lugar de duplicar sus terminales. Reabrir no reinicia datos.",
+        "Cierra sesión antes de cambiar de cuenta o usa otra sesión aislada de navegador. Entra con i07-reader y su propia contraseña local. Abre el mismo cliente/panel.",
+        "El lector puede consultar mapas y rutas; Configurar pasos internos no debe ofrecer edición. i07-peer puede editar este cliente pero carece de permiso de borrado.",
+        "En el selector de idioma recorre English, Deutsch y Español. Revisa etiquetas, acciones, estados y límites; los nombres literales de equipos/nodos no cambian.",
+        "Estrecha la ventana. Los selectores de aparato y terminal deben mantenerse dentro del panel; rack, frontal/trasera y Click-Click conservan sus controles."
+      ],
+      "expected": "Cuentas por ámbito, controles de sólo lectura y tres idiomas sin traducir datos del usuario.",
+      "localGuide": "GUIA-QA-I07.html",
+      "localGuideScope": "Candidate51 native loopback lab; EN/DE/ES guide, developer Edge test recorded separately"
+    },
+    {
+      "id": "QA-205",
+      "module": "2 · Inventario · I07 pasos internos y trazado",
+      "title": "Recargar y reabrir el mismo laboratorio",
+      "feature": "planned",
+      "steps": [
+        "Caso general planned: laboratorio51 propio en GUIA-QA-I07.html; no actualización de D ni aceptación manual.",
+        "Este laboratorio conserva lo ya probado. Si los pasos de datos/AC ya existen, revísalos o edítalos en lugar de duplicar sus terminales. Reabrir no reinicia datos.",
+        "Con i07-writer o i07-peer anota un nombre de paso guardado y las etiquetas de sus terminales. Recarga la página y revisa el mismo equipo.",
+        "Usa DETENER-QA-I07.cmd. Sólo solicita detener el worker/job propio de I07. No detengas un servicio Windows o una VM ni reviertas snapshots.",
+        "Abre ABRIR-QA-I07.cmd otra vez. Debe reutilizar su puntero/base propios validados y la candidata congelada, conservando cuentas y cambios en vez de sembrar otra copia.",
+        "Comprueba otra vez el paso y las mismas conexiones externas. Anota tus observaciones aparte; esta guía no marca Pass ni altera resultados personales de QA."
+      ],
+      "expected": "Datos e identidades propios sobreviven a detener/reabrir ASP.NET/PostgreSQL; no acredita instalación ni reinicio Windows.",
+      "localGuide": "GUIA-QA-I07.html",
+      "localGuideScope": "Candidate51 native loopback lab; EN/DE/ES guide, developer Edge test recorded separately"
+    },
+    {
+      "id": "QA-206",
+      "module": "3 · Administración · A01 revocación MFA",
+      "title": "Desactivar y reactivar no revive un desafío MFA anterior",
+      "feature": "planned",
+      "steps": [
+        "Caso planned: candidata51-A01-01 sólo de laboratorio; no se ha actualizado D ni se habilita esta prueba sobre cuentas reales. Preparar después un entorno QA separado con dos cuentas sintéticas y dos perfiles de navegador.",
+        "En el perfil del usuario sintético con MFA enrolado, abre RackClick e introduce usuario y contraseña hasta llegar a la pantalla de segundo factor. No envíes todavía el código.",
+        "En el perfil del administrador sintético, entra con MFA completado → Administración → Usuarios. Selecciona únicamente ese usuario de prueba, desactívalo y espera la confirmación de guardado.",
+        "Reactiva el mismo usuario de prueba y espera otra confirmación. No cambies contraseña, grupos, factor ni fecha de gracia.",
+        "Vuelve a la pantalla de segundo factor pendiente del primer perfil y envía un código válido. Debe rechazarse el desafío anterior y no abrir el dashboard.",
+        "Inicia un login nuevo del mismo usuario con su contraseña y un código TOTP válido no reutilizado. Debe abrir la API/dashboard. Anota el resultado aparte; nunca uses el último administrador real ni copies códigos al informe."
+      ],
+      "expected": "El desafío previo a desactivación queda revocado aunque se reactive la cuenta; un login nuevo completo funciona. El factor y el plazo de gracia no se reinician.",
+      "availabilityNote": "Pendiente de laboratorio/manualQA de esta candidata. El ensayo automatizado y su revisión se registran aparte en PASOS-081-085-C1-ADMINISTRACION.md."
+    },
+    {
+      "id": "QA-207",
+      "module": "3 · Administración · A02 aceptación visual",
+      "title": "Usuario → membresías → efectivos; grupo → relaciones",
+      "feature": "planned",
+      "steps": [
+        "Guion propio disponible en GUIA-QA-A02.html mediante ABRIR-QA-A02.cmd; esta candidata no actualiza D ni la QA anterior.",
+        "Abre ABRIR-QA-A02.cmd sólo cuando esta guía identifique una instancia preparada. Usa su ACCESO-PRIVADO.txt local; no copies contraseñas a resultados. Entra como relations-admin en un perfil de navegador separado. Abre Usuarios → Usuario seleccionado y elige a02-technician por UUID.",
+        "En Secciones de administración elige Membresías de usuarios. Anota los dos grupos de usuarios Técnicos <img> 東京 y sus UUID completos distintos. Revisa ambas pertenencias; el nombre homónimo no debe unir identidades. En este caso no cambies asignaciones.",
+        "Elige Permisos efectivos → Consultar permisos para el mismo usuario. Anota Cliente <b>literal</b>, ámbito/capacidad y cada UUID de grupo en Procedencia de los permisos. Los textos <img>/<b> deben verse literalmente; los nombres no cambian de idioma.",
+        "Abre Grupos y permisos → Relaciones de grupos · solo lectura. Selecciona Tipo de grupo: Grupos de usuarios; revisa cada Técnicos <img> 東京 por UUID, Miembros y Permisos asignados. Pulsa Ver grupo de clientes sobre una concesión y revisa Clientes de este grupo.",
+        "Selecciona por UUID cada uno de los dos grupos de clientes Clientes homónimos. Deben verse el cliente compartido y los varios grupos de usuarios que conceden permisos. Vuelve con Ver grupo de usuarios; comprueba UUID elegido y foco. Las asignaciones no representan herencia de Active Directory.",
+        "Guarda expresamente abajo tu resultado pending/pass/fail/blocked y observaciones con tu nombre. Wascar debe recorrer esta GUI; la automatización del desarrollador no la acepta.",
+        "El primer grupo de clientes (cg1) tiene dos grupos de usuarios como origen explícito de concesiones. El otro grupo homónimo (cg2) contiene el mismo cliente, pero no concede acceso por sí solo: pertenecer a él no crea herencia."
+      ],
+      "expected": "Ambos tipos de grupo, homónimos y varios orígenes explícitos se recorren por UUID; datos literales y consulta separada de permisos efectivos. Sigue siendo necesaria la decisión visual de Wascar.",
+      "localGuide": "GUIA-QA-A02.html",
+      "localGuideScope": "Own pinned schema51-A01-01 lab; human results stored separately by scope/build/instance; planned in the general QA snapshot."
+    },
+    {
+      "id": "QA-208",
+      "module": "3 · Administración · A02 aceptación visual",
+      "title": "Retirar acceso en la misma sesión abierta",
+      "feature": "planned",
+      "steps": [
+        "Guion propio disponible en GUIA-QA-A02.html mediante ABRIR-QA-A02.cmd; esta candidata no actualiza D ni la QA anterior.",
+        "Deja relations-admin abierto en A. En el perfil aislado B entra como a02-technician. Abre Cliente <b>literal</b> → Gestionar infraestructura → sede/edificio/sala sintéticos → rack A02 Rack → Editar. Cambia sólo Nombre a A02 Rack manual, guarda y espera confirmación del servidor. Vuelve a Editar, escribe Nombre A02 Rack y deja ese diálogo sin guardar y la misma sesión abiertos durante la retirada.",
+        "En A selecciona a02-technician → Membresías de usuarios. Con los UUID y orígenes del caso86 identifica el grupo que concede inventory.edit y el otro que concede inventory.read. Elige sólo el grupo de edición → Acción Retirar → Guardar asignación; espera confirmación del servidor.",
+        "En B, sin cerrar ni iniciar otra sesión, pulsa Guardar en el diálogo de nombre del rack ya abierto. La escritura nueva debe rechazarse, sin anunciar guardado confirmado. La lectura se conserva por el otro grupo. Anota la denegación, conserva cualquier solicitud recuperable en su panel original y vuelve a solicitar inventario; si la GUI impide un paso, marca blocked y describe el control exacto.",
+        "En A retira la pertenencia lectora restante de este usuario y espera confirmación. En B vuelve a solicitar cliente/inventario e intenta otra escritura: ambas operaciones nuevas deben rechazarse. No se exige borrar remotamente datos ya renderizados.",
+        "En A vuelve a consultar Permisos efectivos y restaura ambas pertenencias por UUID completo del grupo con Añadir → Guardar asignación. Confirma cada operación. En B solicita de nuevo el cliente; revisa cualquier solicitud de rack pendiente antes de completarla/cancelarla expresamente y devuelve Nombre a A02 Rack si hace falta. No retires grupos ni pertenencias de relations-admin, a02-admin-alt o relations-reader.",
+        "Anota navegador, UUID originales/retirados, orden, mensajes y si conservaste la misma sesión. Un botón oculto por sí solo no demuestra autorización del servidor; conserva la evidencia técnica del desarrollador separada de tus observaciones."
+      ],
+      "expected": "La misma sesión observa la retirada de edición y luego lectura en solicitudes nuevas; la restauración expresa se confirma. Sin prometer borrado de datos ya vistos.",
+      "localGuide": "GUIA-QA-A02.html",
+      "localGuideScope": "Own pinned schema51-A01-01 lab; human results stored separately by scope/build/instance; planned in the general QA snapshot."
+    },
+    {
+      "id": "QA-209",
+      "module": "3 · Administración · A02 aceptación visual",
+      "title": "Reset, estado, sesiones, auditoría, altas y navegación",
+      "feature": "planned",
+      "steps": [
+        "Guion propio disponible en GUIA-QA-A02.html mediante ABRIR-QA-A02.cmd; esta candidata no actualiza D ni la QA anterior.",
+        "Como relations-admin abre Usuarios y selecciona sólo a02-technician. Conserva a02-admin-alt como segundo administrador sintético. No fuerces el límite del último administrador ni pruebes con cuentas reales.",
+        "Secciones de administración → Restablecer contraseña: introduce una nueva clave privada local de prueba de al menos16 caracteres, guarda una vez y espera Restablecimiento de contraseña confirmado por el servidor. Conserva la nueva clave en privado; el archivo inicial de acceso puede quedar antiguo después del reset. Comprueba que B necesita login nuevo y las sesiones antiguas siguen revocadas.",
+        "Activación de cuentas → Desactivar → Guardar estado de la cuenta; espera confirmación. Comprueba que un login nuevo del destino se rechaza. Activa el mismo UUID y guarda; comprueba login nuevo con su clave actual y que la sesión anterior no revive.",
+        "Sesiones → actualiza las sesiones del destino seleccionado, identifica la sesión desechable del perfil B, selecciónala y revócala expresamente. Comprueba en B que otra petición exige login. No revoques la sesión del coordinador/administrador.",
+        "Abre Auditoría desde la navegación administrativa. Filtra/lee los eventos recientes de reset, estado y sesión; abre su contexto. Contrasta actor, UUID destino, acción y hora con tus pasos. No escribas contraseñas, tokens ni material de recuperación en notas.",
+        "Vuelve a Usuarios → Crear cuenta. Crea un nombre sintético nuevo a02-manual-<tu sufijo único> y una clave privada. Espera confirmación y usa las acciones de membresías/efectivos del recibo del alta. Comprueba el mismo UUID nuevo seleccionado y ausencia de acceso implícito a clientes; no concedas administración global.",
+        "Usa Secciones de administración para volver a cuenta, membresías y efectivos. Revisa destino y borradores antes de cada acción; vacía contraseñas o descarta borradores de estado/membresía antes de cambiar usuario. Navegar no debe guardar ni conceder acceso. Anota panel, botón, resultado real y defectos.",
+        "Tras cambiar el estado, pulsa Actualizar cuentas en el panel de contraseña antes de iniciar otro reset. Si una intención anterior muestra conflicto, Comprueba resultado, impide esa petición con Cancelar, actualiza cuentas e introduce una intención nueva; no repitas a ciegas una petición incierta."
+      ],
+      "expected": "Operaciones confirmadas sobre el UUID sintético elegido, sesiones revocadas, contexto de auditoría coherente y altas/navegación por ámbito. Solicitudes inciertas se consultan; no se dan por guardadas.",
+      "localGuide": "GUIA-QA-A02.html",
+      "localGuideScope": "Own pinned schema51-A01-01 lab; human results stored separately by scope/build/instance; planned in the general QA snapshot."
+    },
+    {
+      "id": "QA-210",
+      "module": "3 · Administración · A02 aceptación visual",
+      "title": "Ratón, teclado, tres idiomas y resultados conservados",
+      "feature": "planned",
+      "steps": [
+        "Guion propio disponible en GUIA-QA-A02.html mediante ABRIR-QA-A02.cmd; esta candidata no actualiza D ni la QA anterior.",
+        "Recorre con ratón el caso86 usuario → membresías → efectivos y ambos enlaces de relaciones. Repite con Tab/Mayús+Tab, flechas en selectores y Enter/Espacio en botones. El foco debe verse y seguir sección/grupo elegido sin atrapar el teclado.",
+        "En el selector de idioma de la aplicación repite con English, Deutsch y Español. Revisa etiquetas, confirmaciones/errores y UUID destino; Técnicos <img> 東京, Clientes homónimos y Cliente <b>literal</b> conservan sus nombres literales.",
+        "En otra sesión aislada entra como relations-reader e inspecciona el cliente permitido. Navegar no debe conceder acciones administrativas ni escritura. Estrecha y ensancha la ventana de escritorio y revisa nombres/UUID largos sin perder controles ni foco legible.",
+        "En esta guía escribe tu nombre, elige resultado de un caso y observaciones; pulsa Guardar este caso expresamente. Recarga la guía y comprueba que persiste. Exporta una copia JSON; impórtala en un almacenamiento vacío de la misma instancia o de nuevo como copia idéntica. Un conflicto debe rechazar toda la copia y conservar los resultados actuales. No alteres tu única copia para probar conflictos.",
+        "Conserva resultados de candidatas/build anteriores y archivos de QA. Esta guía usa clave propia scope + manifiesto + ID de instancia y no lee las claves antiguas. Wascar confirmó ratón y teclado; voz no aplica a este ensayo y no se afirma compatibilidad de voz. Anota navegador/versión, idioma, entrada y fallos reproducibles."
+      ],
+      "expected": "Recorridos ratón/teclado, foco, EN/DE/ES y nombres literales utilizables; resultados humanos guardados sobreviven a recarga/exportación sin pisar QA previa. Voz: N/A en este ensayo.",
+      "localGuide": "GUIA-QA-A02.html",
+      "localGuideScope": "Own pinned schema51-A01-01 lab; human results stored separately by scope/build/instance; planned in the general QA snapshot."
+    },
+    {
+      "id": "QA-211",
+      "module": "3 · Administración · A02 aceptación visual",
+      "title": "Revisión independiente y decisión expresa de Wascar",
+      "feature": "planned",
+      "steps": [
+        "Guion propio disponible en GUIA-QA-A02.html mediante ABRIR-QA-A02.cmd; esta candidata no actualiza D ni la QA anterior.",
+        "Contrasta manifiesto, ID/origen de instancia y navegador de esta guía con el entorno realmente usado. Resume casos86–89, observaciones abiertas y referencia de revisión independiente; identifica qué ejecutó realmente el revisor.",
+        "Sólo Wascar decide la aceptación de este recorrido administrativo visual. Un PASS automatizado, disponibilidad o los otros cuatro resultados no deben marcar este caso ni cerrar A-02 automáticamente. Sin decisión de Wascar o revisión requerida, conserva pending/blocked y explica.",
+        "Sólo si eres Wascar y aceptas expresamente: elige pass, describe la decisión y referencia de revisión en observaciones, marca la casilla de aceptación y pulsa Guardar este caso. En otro caso registra fail/blocked/pending y razones sin marcar aceptación.",
+        "Exporta el JSON de tus resultados humanos identificados y conserva las copias anteriores. DETENER-QA-A02.cmd sólo detiene este laboratorio propio; reabrir conserva datos y resultados. Envía las observaciones exportadas por el chat acordado; esta guía no las envía automáticamente."
+      ],
+      "expected": "Revisión independiente trazable y aceptación manual expresa de Wascar o resultado honesto pending/fail/blocked. Sin adopción automática ni cambio de métrica congelada.",
+      "localGuide": "GUIA-QA-A02.html",
+      "localGuideScope": "Own pinned schema51-A01-01 lab; human results stored separately by scope/build/instance; planned in the general QA snapshot."
+    },
+    {
+      "id": "QA-212",
+      "module": "3 · Administración · auditoría",
+      "title": "Eventos externos: metadatos publicados y contexto no registrado",
+      "feature": "planned",
+      "steps": [
+        "Sólo cuando la candidata51-A03-01 esté integrada en tu entorno deQA, inicia sesión con una cuenta global security.manage; esta tanda no actualizaD ni la QA instalada.",
+        "Barra lateral → Auditoría → Actualizar / más recientes. Selecciona un evento externo, por ejemplo operation.cancel, user.preference.set o un informe; anota su UUID y versión.",
+        "Pulsa Ver detalle. Contrasta fechaUTC, cuentaUUID/nombreactual, request y recurso principal. La cancelación no debe anunciarse como cambio de inventario confirmado.",
+        "Vuelve a leer el contexto: fuera de las21formas debe indicar no registrado, sin nombres/revisiones heredados de otro evento, JSONprivado, claves ni IDs reconstruidos. El nombre actual no identifica por sí mismo al operadorWindows.",
+        "Cambia Español/English/Deutsch y revisa mensajes coherentes. Usa una segunda cuenta sin permiso global: una solicitud nueva debe rechazarse y la vista retirar valores anteriores. No modificar cuentas, factores ni permisos deD para este caso."
+      ],
+      "expected": "Metadatos entendibles y literales; límites detalle/contexto explícitos, sin presentar JSONinterno nuevo como campos públicos. Revocación o error de autoridad retiran valores de la vista. Registra observaciones reales; no marcar disponible niPass por haber ejecutado pruebas de desarrollo.",
+      "candidate": "51-A03-01",
+      "candidateManifestSha256": "c878d27c0e5f1814e1ea5c67615b34fa17431c85d1deab86767cc74292c7cf00"
+    },
+    {
+      "id": "QA-213",
+      "module": "3 · Administración · auditoría",
+      "title": "Consulta y exportación mínima de metadatos de auditoría",
+      "feature": "planned",
+      "steps": [
+        "En un entorno de QA autorizado y sólo cuando estas fuentes/herramienta estén disponibles, iniciar sesión con security.manage global → Auditoría. D no se modifica en este guion.",
+        "Consultar una página y anotar UTC/filtros/cursores en incidencia privada. Copiar sólo el cuerpo de respuesta GET audit según el manual A04; nunca HAR, encabezados, cookies o login.",
+        "En el equipo técnico con Python3.12 y las fuentes, ejecutar tools/export_audit_metadata.py con esos cuerpos y un destino privado nuevo; seguir el ejemplo del manual.",
+        "Comprobar status exported/hash y UUID/UTC; no nombres, acciones libres ni JSONprivado. Declara captured_pages_only/consistentSnapshot=false; no usar como backup o entrada de restauración.",
+        "Intentar el mismo destino una segunda vez: debe rechazar sin sobrescribir. Registrar observaciones reales y disponibilidad; no fabricar Pass ni probar pérdida de evidencia modificando tablas de producción."
+      ],
+      "expected": "Exportación mínima sin secretos/cuerpos, destino preservado y límites honestos. Consulta de operación antigua sólo con registros conservados y autoridad actual; no se genera purga, caducidad automática, correlación universal o aceptación instalada.",
+      "candidate": "51-A03-01 plus source-only A04 operator tool",
+      "candidateManifestSha256": "c878d27c0e5f1814e1ea5c67615b34fa17431c85d1deab86767cc74292c7cf00"
+    },
+    {
+      "id": "QA-214",
+      "module": "4 · Importación normal",
+      "title": "Archivo original, clasificación y plan explícito sin fusión",
+      "steps": [
+        "Sólo cuando la candidata51-P01-02 esté disponible en un entorno QA autorizado: entrar con cuenta global habilitada para transferencia → Administración → Datos e inventario → Importación normal. No usar D ni un backup real en este guion.",
+        "Elegir un JSON sintético conocido RC9proyecto0.8/rack0.8-rack o backupnativov1/v2; pulsar el botón de preparar/subir original. Contrastar bytes,SHA256,formato y bloqueos. Descargar original y compararGet-FileHash con la fuente.",
+        "Desplegar asignaciones. Elegir claves/nombres de nuevos clientes y,paraRC9,sitio/edificio/sala/rack. Mantener clientes homónimos con claves distintas si corresponden; nativos no admiten fusionar dos fuentes.",
+        "Generar plan; comprobar advertencia inventario todavía no importado,UUIDnuevos,conteos,mapeo y hash de plan. Cambiar EN/DE/ES sin traducir nombres escritos. No confirmar si no es el destino esperado."
+      ],
+      "expected": "Original exacto disponible antes del inventario,diagnóstico y plan inmutable explícitos. Versiones/tipos incompatibles bloquean conservando original; no buscar ni sobrescribir por nombre.",
+      "feature": "planned",
+      "candidate": "51-P01-02 technical candidate, not installed",
+      "candidateManifestSha256": "2b9c00ebd4068e9e3ee0a52d78666f95ea4839966c6798f01fa884041eeea5cf"
+    },
+    {
+      "id": "QA-215",
+      "module": "4 · Importación normal",
+      "title": "Confirmación y recarga de diez clientes sintéticos",
+      "steps": [
+        "En laboratorio autorizado con el plan sintético de10clientes preparado segúnQA214 y con backup del laboratorio,desplegar conteos/mapeo y comprobar10clientes y sus destinos antes de confirmar.",
+        "Marcar la confirmación de creación de clientes nuevos y pulsar Importar/confirmar una sola vez. Esperar recibo confirmado; si hay error de comunicación seguirQA216,no repetir el guardado.",
+        "Ir a Infraestructura → Clientes y comprobar los10clientes. Abrir sus sitios/edificios/salas/racks/equipos y extremos de cables contra la fuente y el plan; clientes previos deben conservar sus UUID/datos.",
+        "Recargar y abrir otra sesión autorizada para comprobar persistencia. Registrar observación propia; estas fuentes no se han instalado automáticamente en D."
+      ],
+      "expected": "Commit todo o nada y recibo posterior a persistencia; jerarquía,puertos/conexiones y nombres correctos,identidadesnuevassegúnplan,seguridad/cuentas/MFA/preferencias/House/clientesprevios conservados.",
+      "feature": "planned",
+      "candidate": "51-P01-02 technical candidate, not installed",
+      "candidateManifestSha256": "2b9c00ebd4068e9e3ee0a52d78666f95ea4839966c6798f01fa884041eeea5cf"
+    },
+    {
+      "id": "QA-216",
+      "module": "4 · Importación normal",
+      "title": "Recuperar consulta y cancelar intención sin repetir escritura",
+      "steps": [
+        "Sólo en laboratorio autorizado y con simulación de red preparada por el técnico: interrumpir una respuesta de stage/preview/commit,conservar la consola/diario y recargar la misma cuenta/origen. No editar tablas o IndexedDB manualmente.",
+        "Pulsar Consultar resultado. Si consta committed,verificar el recibo y recargar inventario sin otro POST de commit. Si dice notRecorded,no inferir éxito ni descartar el diario.",
+        "Para abandonar una intención no registrada,marcar su confirmación y pulsar Cancelar. Sólo una respuesta de cancelación confirmada permite cerrar la intención; una llegada tardía debe ser rechazada por el servidor. Un commit confirmado no se deshace al cancelar.",
+        "Con otra cuenta sin la capacidad global de transferencia,comprobar que la sección no está disponible y que la petición autorizada de prueba recibe403. Registrar hallazgos sin pegar cookies,archivos,claves ni tokens en los informes."
+      ],
+      "expected": "Consulta por UUID y fence persistente,archivo/mapeo completo fuera del diario local,desbloqueo sólo tras resultado confirmado. Sin segundoPOST automático y sin acceso por actor/House/capacidad ajenos.",
+      "feature": "planned",
+      "candidate": "51-P01-02 technical candidate, not installed",
+      "candidateManifestSha256": "2b9c00ebd4068e9e3ee0a52d78666f95ea4839966c6798f01fa884041eeea5cf"
+    },
+    {
+      "id": "QA-217",
+      "module": "4 · Importación normal",
+      "title": "Inspeccionar todas las apariciones y el original exacto",
+      "steps": [
+        "Sólo cuando la candidata51-P02-02 esté instalada en un laboratorio QA autorizado: entrar con cuenta global habilitada para transferencia → Administración → Datos y copias de inventario → Importar en clientes nuevos. Estos casos no están habilitados en D ni en el laboratorio manual P01/Demo50 por existir fuentes nuevas.",
+        "Elegir un JSON sintético conocido con dos propietarios del mismo ID y tres conexiones que lo usan; pulsar Guardar original y comprobar formato. Abrir Inspeccionar fuente → Todos los registros / Todas las conexiones / Grupos de referencias.",
+        "Abrir Ver todos los propietarios de puerto y Ver todos los usos en conexiones. Recorrer Página siguiente y anterior; comprobar cada ID/extremo y total frente a la fuente, sin seleccionar automáticamente un cable.",
+        "Abrir Ver texto / bytes originales completos y recorrer sus páginas; probar por separado un original UTF-8 con BOM y bytes UTF-8 inválidos. Descargar original exacto y comparar Get-FileHash con la fuente. Cambiar EN/DE/ES sin traducir datos propios."
+      ],
+      "expected": "Cada aparición permanece accesible. Avisos de recorte/presupuesto son explícitos y el original completo sigue disponible en texto/hex o descarga. Sintaxis válida no afirma normalización válida; ningún commit de inventario al inspeccionar.",
+      "feature": "planned",
+      "candidate": "51-P02-02 technical candidate, not installed",
+      "candidateManifestSha256": "8759547a33a0f60928c2ddc9b02cfccd75c7c7c51a51fe28d865bad78be31a6a"
+    },
+    {
+      "id": "QA-218",
+      "module": "4 · Importación normal",
+      "title": "Incompatibilidad pendiente y corrección explícita en una etapa nueva",
+      "steps": [
+        "En el laboratorio autorizado del caso217, guardar un original sintético con filas null, IDs duplicados, referencias sin puerto o doble ocupación. Anotar UUID y SHA-256 sin publicar el contenido.",
+        "Revisar todos los enlaces y códigos bloqueantes. Comprobar que no se ofrece confirmar una importación parcial ni se elige el primer cable. El recibo de stage/plan no debe presentarse como inventario importado.",
+        "Descargar el original y corregir el archivo fuente expresamente. Resolver primero cualquier intención incierta mediante Consultar resultado original o cancelación de P01; después Cerrar este flujo guardado y subir la corrección como otra etapa.",
+        "Comparar el UUID/hash nuevo y comprobar mediante el recorrido técnico autorizado que el original anterior sigue conservado. Sólo el plan compatible confirmado puede crear inventario; no editar DB, recibos o IndexedDB para salvar bloqueos."
+      ],
+      "expected": "La fuente incompatible sigue pendiente y exacta; no se repara o fusiona automáticamente. Una corrección crea otra etapa y deja intacta la anterior; fallos no dejan una importación parcial.",
+      "feature": "planned",
+      "candidate": "51-P02-02 technical candidate, not installed",
+      "candidateManifestSha256": "8759547a33a0f60928c2ddc9b02cfccd75c7c7c51a51fe28d865bad78be31a6a"
+    },
+    {
+      "id": "QA-219",
+      "module": "4 · Importación normal",
+      "title": "Retirada de confirmación por revisión y autoridad cambiadas",
+      "steps": [
+        "En laboratorio autorizado con fuente sintética compatible, generar un plan P01 y marcar la confirmación, sin ejecutar el commit todavía. Conservar su UUID.",
+        "En otra sesión autorizada realizar una modificación sintética que cambie la revisión del Systemhaus. Recargar/actualizar el contexto del primer panel: comprobar aviso de revisión distinta, checkbox desmarcado y confirmación/commit desactivados.",
+        "Usar Editar asignaciones y crear otro plan y volver a revisar los campos antes de confirmar. Una petición técnica deliberada contra el plan viejo debe ser rechazada por revisión; no repetir una escritura incierta.",
+        "Cerrar sesión/cambiar de actor o revocar una capacidad global de transferencia en el laboratorio preparado por el técnico. El inspector no debe mostrar respuestas tardías del contexto anterior; el servidor rechaza la lectura/commit sin permisos. Conservar la intención para consulta autorizada sin transferirla a otra cuenta."
+      ],
+      "expected": "La confirmación anterior queda retirada al recibirse una revisión distinta. El servidor revalida revisión, sesión, actor y permisos; no basta con ocultar controles. Un cambio de cuenta no transfiere originales ni intenciones.",
+      "feature": "planned",
+      "candidate": "51-P02-02 technical candidate, not installed",
+      "candidateManifestSha256": "8759547a33a0f60928c2ddc9b02cfccd75c7c7c51a51fe28d865bad78be31a6a"
+    },
+    {
+      "id": "QA-220",
+      "module": "4 · Exportación JSON",
+      "title": "JSON actual de cliente/rack y original exacto como acciones distintas",
+      "steps": [
+        "Sólo cuando candidata51-P03-02 esté instalada en un laboratorio QA autorizado: entrar con cuenta que tenga inventory.read y reports.export sobre el cliente sintético. No usar D ni el laboratorio manualP01 existente como destino de esta prueba por existir código nuevo.",
+        "Infraestructura → cliente → rack sintético con un cable a otro rack o una Dose. Desplegar JSON del rack · componente conectado. Leer aviso de otros racks/salas/montajes y marcar Entiendo el contenido de esta exportación → Preparar JSON actual una sola vez.",
+        "Tras recibo confirmado, revisar Racks incluidos, Equipos incluidos, Cables incluidos, revisión y datos de integridad; pulsar Descargar JSON confirmado. Comparar SHA-256/longitud del fichero con el recibo y ambos extremos de cables con la fuente. El equipo desconectado de otro rack debe quedar fuera.",
+        "Desplegar JSON de inventario del mismo cliente y comprobar su alcance completo. Para el original de la etapa autorizada: Administración → Datos y copias de inventario → Importar en clientes nuevos → Descargar original exacto. Comparar bytes/hash con la fuente subida, sin confundir los dos JSON actuales con ese original."
+      ],
+      "expected": "Tres alcances de inventario y original rotulados; rack incluye su componente declarado sin recortar cables. Archivo y hash correctos, UUID/extensiones conservados; cuentas/MFA fuera de los exports actuales.",
+      "feature": "planned",
+      "candidate": "51-P03-02 technical candidate, not installed",
+      "candidateManifestSha256": "98622d91deb232255184b4b04c0f6c7561c119446bf283734c553628a08fd880"
+    },
+    {
+      "id": "QA-221",
+      "module": "4 · Exportación JSON",
+      "title": "Respuesta perdida, recarga y revisión histórica frente al estado actual",
+      "steps": [
+        "En laboratorio autorizado con técnico y un archivo sintético, preparar una exportación con simulación acotada de pérdida de respuesta después del commit. No bloquear red ni cerrar servicios en D. Conservar su UUID.",
+        "Recargar la misma página/cuenta y desplegar JSON del rack o JSON de inventario. Usar Consultar resultado de esta exportación si hace falta. Confirmar con el técnico que sólo se consulta GET y no se genera otro POST automáticamente.",
+        "Con otra sesión autorizada, cambiar el nombre del rack sintético y guardar. Actualizar/recargar la primera: junto a la descarga debe aparecer Exportación histórica con revisiones N/M. Descargar devuelve exactamente bytesN.",
+        "Pulsar Cerrar exportación confirmada y preparar otra, revisar alcance y confirmar una nueva generación. Ahora debe reflejar M y cambiar el campo editado/hash. El original de importación sigue byteidéntico. No llamar cancelado a notRecorded ni repetir escritura incierta automáticamente."
+      ],
+      "expected": "Referencia recuperable sin inventario/credenciales en el diario. Recibo histórico y estado actual distintos, con hash exacto y nuevo UUID sólo para nueva generación explícita.",
+      "feature": "planned",
+      "candidate": "51-P03-02 technical candidate, not installed",
+      "candidateManifestSha256": "98622d91deb232255184b4b04c0f6c7561c119446bf283734c553628a08fd880"
+    },
+    {
+      "id": "QA-222",
+      "module": "4 · Exportación JSON",
+      "title": "Recuperar exportación de rack borrado y comprobar permisos",
+      "steps": [
+        "En laboratorio QA autorizado, crear un rack sintético VACÍO, sin equipos o cables, y exportarlo. Conservar el recibo confirmado. No borrar un rack real ni el rack principal de D.",
+        "Eliminar sólo ese rack vacío mediante el preview/confirmación de impacto del producto; comprobar que no se incluyen equipos/cables. Recargar el cliente.",
+        "Abrir Referencias guardadas de exportaciones de racks → Actualizar referencias guardadas; elegir su UUID/revisión/solicitud → Consultar exportación guardada seleccionada. Debe decir Este rack ya no existe, mostrar aviso histórico y permitir descargar los bytes confirmados, sin preparar un nuevo export.",
+        "Entrar con otra cuenta sin reports.export: no debe tener controles de exportación. Con un técnico ejecutar la consulta autorizada de prueba y comprobar403/404 según ámbito, sin revelar el recibo ajeno. Reiniciar sólo el host de laboratorio identificado y comprobar consulta/archivo original con la cuenta autorizada; no atribuirlo a reinicio Windows."
+      ],
+      "expected": "Historial local limitado a origen/House/actor/cliente; ningún GET ajeno o POST para el rack borrado. Archivo histórico exacto, permisos actuales y recibos/originales persistentes.",
+      "feature": "planned",
+      "candidate": "51-P03-02 technical candidate, not installed",
+      "candidateManifestSha256": "98622d91deb232255184b4b04c0f6c7561c119446bf283734c553628a08fd880"
+    },
+    {
+      "id": "QA-223",
+      "module": "4 · Importación y exportación JSON",
+      "title": "Ida/vuelta de inventario y originales de procedencia completos",
+      "steps": [
+        "Sólo con candidata51-P04-01 instalada en laboratorio QA autorizado: Administración → Datos y copias de inventario. Preparar cliente/rack/copia global sintéticos; no usar D ni vaciar el laboratorio manual de50clientes.",
+        "Exportar JSON actual y conservar su recibo/hash. En la etapa/plan/recibo de cada importación pertinente todavía mostrado: Importar en clientes nuevos → Descargar original exacto antes de cerrar esa referencia. Para una etapa anterior no visible, consulta técnica autorizada por su UUID con el actor propietario; no existe selector global de originales en esta GUI. Si no se recupera, parar y no declarar contexto completo. Registrar UUID de etapa/plan y SHA256/longitud; no emparejar por nombres.",
+        "En otra instalación de laboratorio vacía, importar el JSON actual con preview/mapeo y un solo commit. Para los originales de procedencia, hacer sólo staging y volver a descargarlos; NO confirmar otra importación de inventario. Contrastar bytes/hashes y registrar nuevos UUID de etapas/mapas.",
+        "Exportar el inventario destino y comparar campos/identidades mapeadas/extensiones. Homónimos y grupos con gnrepetido continúan distintos. El original descargado conserva sus metadatos globales; éstos no aparecen en el export cliente/rack de una cuenta restringida. Si falta un original, no declarar contexto completo."
+      ],
+      "expected": "Inventario actual conservado semánticamente y todos los originales exactos por separado, con vínculo verificable de recibos/hashes; sin duplicar clientes ni filtrar metadatos globales. La importación normal usa UUID nuevos; restoreglobal vacío los conserva.",
+      "feature": "planned",
+      "candidate": "51-P04-01 technical candidate, not installed",
+      "candidateManifestSha256": "5a88ef6ecec8692d97177e0c271291bd2a98165aa8b50243a16bbb61bf1ff82f"
+    },
+    {
+      "id": "QA-224",
+      "module": "4 · Importación y exportación JSON",
+      "title": "Editar conocidos conserva extensiones y rechaza exceso sin pérdida",
+      "steps": [
+        "En laboratorio autorizado con JSON sintético de extensiones: importar en clientes nuevos y guardar el original exacto. Incluir un campo de origen llamado rc9OriginalId y un hintlocal rackclickLocation; leer su destino explícito en preview.",
+        "Editar y guardar nombre de sitio, nombre de equipo, etiqueta de puerto y nota de cable usando sus paneles. Recargar y exportar el JSON actual; comparar con el anterior. Sólo cambian campos solicitados/revisión, no UUID, cables, grupos o extensiones no editadas.",
+        "Con ayuda técnica enviar un patch de propiedades pequeño cuyo resultado combinado exceda8KiB: el servidor debe rechazar sin cambiar filas/revisión/auditoría/recibo. No escribir sobre datos reales para forzar el límite.",
+        "Comprobar que rc9OriginalId sigue como alias legacy y el valor aportado previamente se conserva en rc9PreservedSourceFields. El hintlocal se conserva como dato y no cambia la jerarquía elegida. El original exacto sigue byteidéntico."
+      ],
+      "expected": "Edición conocida no destruye propiedades desconocidas o topología. Límite final explícito sin truncación ni cambios parciales; valores colisionados conservados y ninguna autoridad derivada de hints.",
+      "feature": "planned",
+      "candidate": "51-P04-01 technical candidate, not installed",
+      "candidateManifestSha256": "5a88ef6ecec8692d97177e0c271291bd2a98165aa8b50243a16bbb61bf1ff82f"
+    },
+    {
+      "id": "QA-225",
+      "module": "4 · Herramientas de inventario",
+      "title": "Búsqueda del cliente, foco por UUID y navegación limpia",
+      "steps": [
+        "Sólo en laboratorio autorizado con candidata51-P05-05: abrir un cliente con dos racks y nombres repetidos. Usar Búsqueda del cliente para serie, modelo, IP, firmware, preset o notas conocidas de un equipo; no cambiar el nombre escrito por su propietario.",
+        "Abrir un resultado de puerto: debe seleccionar su UUID real, rack y cara frontal/trasera efectiva. Contrastar el filtro local del rack y el de cables: sus ayudas explican ámbitos distintos.",
+        "Dejar una consulta sin resultados y repetir en English, Deutsch y Español. El texto se muestra literalmente, sin ejecutar etiquetas HTML.",
+        "Preparar selección de puerto/reconexión sin confirmar; ir a Inicio, otro cliente y volver. Selección y búsqueda del componente desmontado no se aplican al nuevo cliente. Una operación enviada sin respuesta mantiene su referencia para consulta GET y exige cancelación explícita cuando corresponda."
+      ],
+      "expected": "Búsquedas por campos conocidos, resultados inequívocos y selección/cara correctas; navegación no copia borradores ni autoridad entre clientes o cuentas. Ninguna consulta o selección por sí sola modifica inventario.",
+      "feature": "planned",
+      "candidate": "51-P05-05 technical candidate, not installed",
+      "candidateManifestSha256": "f89cc4872a2a080aa6926133ee799bc834998a9be85023a679704a6dc0a6b463"
+    },
+    {
+      "id": "QA-226",
+      "module": "4 · Herramientas de inventario",
+      "title": "Añadir y reemplazar inventario del cliente con plan y rescate",
+      "steps": [
+        "Con administrador de importación autorizado, abrir el cliente destino → Añadir/reemplazar inventario. El panel empieza plegado. Elegir explícitamente Añadir o Reemplazar y seleccionar JSON; esta acción no equivale a importar clientes nuevos.",
+        "Archivar la fuente, comprobar su hash y completar el mapeo de ubicación. Solicitar vista previa y contrastar UUID destino, revisiones del Systemhaus/cliente, fuentes y conteos de impacto.",
+        "Para reemplazo: descargar y conservar el rescate anterior verificado, marcar el reconocimiento y escribir la confirmación literal que muestra el panel. Confirmar una sola vez. Para append se generan identidades nuevas; no se fusiona por nombres.",
+        "Recargar y comprobar datos y otros clientes. Si se perdió la respuesta, Consultar operación: no repetir POST automáticamente. Una revisión o permiso cambiado debe impedir el commit; las referencias se conservan hasta consulta/cancelación explícita."
+      ],
+      "expected": "Sólo el inventario del UUID autorizado cambia de forma atómica; cliente, usuarios/MFA y otros clientes se conservan. Rescate anterior disponible; recibos idempotentes, revisiones monótonas y rechazo de Undo preparado antes de reemplazar.",
+      "feature": "planned",
+      "candidate": "51-P05-05 technical candidate, not installed",
+      "candidateManifestSha256": "f89cc4872a2a080aa6926133ee799bc834998a9be85023a679704a6dc0a6b463"
+    },
+    {
+      "id": "QA-227",
+      "module": "4 · Herramientas de inventario",
+      "title": "Instantánea SQL con nombre, paginación y preparación de restauración",
+      "steps": [
+        "Cliente → Instantáneas de inventario: indicar etiqueta y crear una instantánea del estado SQL confirmado. No es un backup PostgreSQL ni incluye usuarios o MFA.",
+        "Listar las instantáneas de la propia cuenta; las páginas son de20 y no eliminan automáticamente las anteriores. Seleccionar una y descargar el JSON de revisión/hash indicados.",
+        "Preparar reemplazo desde esa instantánea: sólo debe rellenar una nueva importación del cliente; requiere otra vista previa, revisión actual, rescate y confirmación. No restaura al pulsar una fila.",
+        "Retirar una instantánea con su confirmación. Debe quedar marcada como retirada y conservar artefacto/auditoría, sin borrar archivos o datos compartidos por nombre."
+      ],
+      "expected": "Lista por actor/cliente con total y páginas coherentes; descargas autorizadas y reproducibles. Restaurar siempre es una operación nueva con autoridad/revisión actual; retirada lógica sin borrado de historia.",
+      "feature": "planned",
+      "candidate": "51-P05-05 technical candidate, not installed",
+      "candidateManifestSha256": "f89cc4872a2a080aa6926133ee799bc834998a9be85023a679704a6dc0a6b463"
+    },
+    {
+      "id": "QA-228",
+      "module": "4 · Herramientas de inventario",
+      "title": "CSV de conexiones: resolución exacta, commit e inversión",
+      "steps": [
+        "Cliente → rack elegido → Importar conexiones CSV. Seleccionar CSV RC9 local al rack y archivar el original; comprobar hash antes de solicitar vista previa.",
+        "Comprobar para cada fila los nombres literales, grupos, gn, tipos y UUID de los extremos. Nombres repetidos o gn ambiguos deben rechazarse, igual que enlaces cross-rack, ocupación incompatible o energía inválida.",
+        "Reconocer explícitamente los puertos reservados mostrados y confirmar una sola vez. Recargar y contrastar todos los cables, notas, UUID y revisión.",
+        "En el historial de cambios autorizado, deshacer y rehacer el lote mediante los controles existentes. Se invierte el lote canónico completo; no repetir la importación para simular Redo. Usuario sin permisos recibe rechazo sin cambios parciales."
+      ],
+      "expected": "De1a128pares, todos o ninguno. Se preservan espacios y notas; resolución inequívoca y reglas físicas del servidor. Undo/Redo conserva identidades y pérdida de respuesta se consulta sin reenvío automático.",
+      "feature": "planned",
+      "candidate": "51-P05-05 technical candidate, not installed",
+      "candidateManifestSha256": "f89cc4872a2a080aa6926133ee799bc834998a9be85023a679704a6dc0a6b463"
+    },
+    {
+      "id": "QA-229",
+      "module": "4 · Herramientas de inventario",
+      "title": "CSV integrado del cliente y unión autorizada de clientes",
+      "steps": [
+        "Cliente → Exportar conexiones CSV integrado. Elegir cliente actual o selección de clientes; cargar sólo los clientes con lectura y exportación vigentes y seleccionar explícitamente los UUID deseados.",
+        "Elegir English, Deutsch o Español. Reconocer alcance/revisiones y generar una vez. Descargar el recibo confirmado: cabecera Client/Kunde/Cliente sólo para unión, UTF8-BOM y celdas protegidas para hojas de cálculo.",
+        "Perder o recargar tras la respuesta: consultar la operación por su referencia. No reenviar la generación automáticamente. La descarga histórica conserva sus revisiones y vuelve a comprobar permisos de todos los clientes seleccionados.",
+        "Contrastar cuenta restringida con lectura+exportación de ambos clientes pero sin administración/importación; debe exportar sólo ese ámbito. Cuenta de sólo lectura no puede exportar. No usar este informe multicliente/cross-rack como backup o entrada general de importación CSV."
+      ],
+      "expected": "Exportación por cliente o unión explícita autorizada, hasta500clientes/10000filas/4MiB, sin truncación. Revisiones y bytes verificados, permisos actuales y sin alterar inventario; formato de informe no anunciado como roundtrip general.",
+      "feature": "planned",
+      "candidate": "51-P05-05 technical candidate, not installed",
+      "candidateManifestSha256": "f89cc4872a2a080aa6926133ee799bc834998a9be85023a679704a6dc0a6b463"
+    },
+    {
+      "id": "QA-230",
+      "module": "4 · Herramientas de inventario",
+      "title": "Recuperación ante fallo de render sin volcado de secretos",
+      "steps": [
+        "Esta pantalla sólo aparece si React captura un fallo de render; no provocar errores sobre datos reales. Para QA técnica usar el harness sintético documentado en el lote. La prueba no cambia la candidata instalada ni simula una corrupción SQL real.",
+        "En Recuperación, elegir idioma y cargar identidad/permisos actuales. Seleccionar un cliente explícito, reconocer el alcance y exportar su inventario SQL confirmado; descargar sólo tras recibo/hash verificados.",
+        "Un administrador con las cuatro capacidades de copia global puede solicitar una copia de inventario global; la pantalla no restaura, no carga demos y no borra datos. Ante respuesta perdida, Consultar operación mediante GET.",
+        "Descargar referencias acotadas sólo si corresponde; no son un backup restaurable. Reintentar aplicación remonta la interfaz y conserva otros almacenes locales. Ningún mensaje debe mostrar excepción arbitraria, pila, cookies, CSRF, contraseña o claves."
+      ],
+      "expected": "Recuperación de render con identidad nueva, permisos actuales, exportación SQL autorizada y consultas GET-only. Referencias y diagnóstico constantes separados del inventario y del backup PostgreSQL; sin borrado de almacenamiento ajeno ni descargas tardías tras salir.",
+      "feature": "planned",
+      "candidate": "51-P05-05 technical candidate, not installed",
+      "candidateManifestSha256": "f89cc4872a2a080aa6926133ee799bc834998a9be85023a679704a6dc0a6b463"
+    },
+    {
+      "id": "QA-231",
+      "module": "4 · Herramientas de inventario",
+      "title": "Vista previa y rescate global con datos existentes",
+      "steps": [
+        "Usar un laboratorio desechable de la candidata, con al menos dos clientes con datos y un administrador con las siete capacidades globales. Conservar D. Abrir Usuarios/Administración → Datos y copias de inventario → Reemplazar inventario global desde copia nativa.",
+        "Seleccionar una copia JSON nativa compatible que tenga un cliente coincidente, otro nuevo y deje fuera un cliente actual. Pulsar Crear vista previa. Abrir Impacto por cliente y revisar nombres, UUID, revisiones y conteos; el ausente debe anunciarse como ficha conservada e inventario vaciado.",
+        "Comprobar que Aplicar sigue deshabilitado. Descargar el rescate global y conservarlo fuera del servidor; comparar tamaño/SHA con los mostrados. Antes de confirmar, verificar en otra sesión que los datos actuales no cambiaron.",
+        "Cerrar la vista previa sin aplicar. Comprobar que no cambió ningún inventario; el plan histórico y el rescate no se eliminan. Repetir la lectura de textos en EN/DE/ES sin traducir nombres escritos por el usuario."
+      ],
+      "expected": "Plan explícito, paginado y sin mutaciones de inventario. Rescate global verificable antes de cualquier reemplazo. El cierre local de un plan no borra historia ni ejecuta una restauración.",
+      "feature": "planned",
+      "candidate": "51-P05-global-04 technical candidate, not installed",
+      "candidateManifestSha256": "4685a42cbd0d298d586cb3e50b015fba94cf194c8ef34030306b2e9f3f1afaf3"
+    },
+    {
+      "id": "QA-232",
+      "module": "4 · Herramientas de inventario",
+      "title": "Reemplazo global atómico conserva seguridad e identidades",
+      "steps": [
+        "Sólo en el laboratorio desechable anterior, crear otra vista previa y descargar su rescate. Marcar el reconocimiento e introducir exactamente REPLACE GLOBAL INVENTORY. Confirmar una sola vez.",
+        "Esperar el recibo del servidor. Comprobar que el cliente coincidente recuperó su nombre e inventario, el cliente nuevo se creó y el ausente conserva su ficha y accesos con inventario vacío.",
+        "Abrir racks frontal/trasero y verificar conexiones, UUID de puertos, bandeja/dispositivo montado y pasos pasivos que existan en la copia. Recargar y comparar con otra sesión autorizada.",
+        "Verificar que usuarios y MFA no cambiaron. Con un técnico limitado a un cliente, realizar una edición autorizada y comprobar que los otros clientes no cambian. La restauración por cliente conserva sus propios permisos; ser técnico no otorga por sí solo restauración global."
+      ],
+      "expected": "Un único commit para el inventario completo. Revisiones actuales crecientes; sin restaurar contadores antiguos, perder seguridad o permitir que un Undo/Redo anterior resucite datos. Otra sesión lee el resultado confirmado.",
+      "feature": "planned",
+      "candidate": "51-P05-global-04 technical candidate, not installed",
+      "candidateManifestSha256": "4685a42cbd0d298d586cb3e50b015fba94cf194c8ef34030306b2e9f3f1afaf3"
+    },
+    {
+      "id": "QA-233",
+      "module": "4 · Herramientas de inventario",
+      "title": "Conflictos y recuperación global sin reenviar la operación",
+      "steps": [
+        "En laboratorio, obtener un plan y editar cualquier cliente desde otra sesión antes de confirmar. La confirmación del plan obsoleto debe rechazarse completa, sin borrar ese cambio ni conservar reconocimientos como si siguiera vigente.",
+        "Para simular una respuesta perdida usar exclusivamente el harness técnico documentado, nunca desconectar D o repetir un POST de forma manual sobre datos reales. Recargar: Consultar operación recupera por GET el plan o recibo sin reenviar el archivo ni descargar otro rescate automáticamente.",
+        "Si la intención aún no tiene recibo, reconocer y Cancelar explícitamente. notRecorded por sí solo no confirma una cancelación. Si el commit ya existe, se recupera su recibo y no se presenta como cancelado.",
+        "Entrar con una cuenta sin las siete capacidades globales: no debe aparecer la acción global ni poder consultarse/descargarse por API. Las operaciones de edición autorizadas del cliente siguen funcionando."
+      ],
+      "expected": "Conflicto completo y revisiones protegidas; journal opaco durable, consulta GET-only y cancelación persistente. Sin éxito falso, repetición automática, ampliación de permisos ni filtración de originales/rescates.",
+      "feature": "planned",
+      "candidate": "51-P05-global-04 technical candidate, not installed",
+      "candidateManifestSha256": "4685a42cbd0d298d586cb3e50b015fba94cf194c8ef34030306b2e9f3f1afaf3"
     }
   ],
   "membersBundle": "efc8bda2405174feced0792048f7c65a2bfdba6665d7220b440589dcdea8ecd7",

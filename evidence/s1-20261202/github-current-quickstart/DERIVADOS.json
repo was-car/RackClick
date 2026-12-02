@@ -1,0 +1,31 @@
+{
+  "result": "PASS",
+  "commands": [
+    {
+      "command": "python -B tools/build_master_roadmap.py --write",
+      "exitCode": 0
+    },
+    {
+      "command": "python -B tools/build_remaining_work_plan.py --write",
+      "exitCode": 0
+    },
+    {
+      "command": "python -B tools/build_master_roadmap.py --check",
+      "exitCode": 0
+    },
+    {
+      "command": "python -B tools/build_remaining_work_plan.py --check",
+      "exitCode": 0
+    },
+    {
+      "command": "python -B tools/progress_report.py --check",
+      "exitCode": 0
+    },
+    {
+      "command": "python -B tools/windows/qa_guide.py --check",
+      "exitCode": 0
+    }
+  ],
+  "ledgerSha256Unchanged": "973dae109f443b2df32cb3e76974c1e45484c958af516d2ee329ed3764d633ee",
+  "changes": "Master registry refreshes the new guide hash only. Historical P01 contextual README restored with clear current-guide notice. No ledger scores or personal QA results changed."
+}

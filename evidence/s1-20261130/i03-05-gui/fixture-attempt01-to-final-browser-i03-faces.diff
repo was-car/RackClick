@@ -1,0 +1,22 @@
+--- attempt01
++++ final
+@@ -13,8 +13,10 @@
+  await infrastructure(first);
+  let expected=await snapshot(first);const original=structuredClone(expected);
+  assert.equal(stock.length,452);assert.equal(ids.i03.types.length,23);
+- assert.equal(new Set(stock.map(p=>p.deviceId)).size,33);
+- assert.equal(expected.connections.length,23); // One seed cable plus22 accepted same-family connections.
++ assert.equal(ids.i03.presetDevices.length,33);
++ assert.equal(new Set(stock.map(p=>p.deviceId)).size,27); // Six reference presets declare no ports.
++ assert.ok(ids.i03.presetDevices.every(d=>expected.devices.some(p=>p.id===d.id)));
++ assert.equal(expected.connections.length,24); // One seed cable plus23 accepted same-family connections.
+  async function openRack(tab,rack){
+   await tab.button('Gestionar infraestructura');
+   await tab.wait(`!!document.querySelector('[data-rack-id="${rack}"] .rc-rack-open')`,'rack card');
+@@ -74,5 +76,5 @@
+  checks.push('Second authorized account has independent cookies and exact persisted project/all33preset faces; full browser reload preserves final23type faces and every cable.');
+  assert.deepEqual(responses.filter(r=>r.path.startsWith('/api/')&&r.status>=400&&!(r.path==='/api/v1/me'&&r.status===401)),[]);
+  await writeFile(path.join(out,'expected-project.json'),JSON.stringify(expected,null,2)+'\n');
+- await writeFile(path.join(out,'matrix-checks.json'),JSON.stringify({result:'PASS',presets:33,stockPorts:452,types:23,genericPorts:46,guiCommits:commits,faceObservations:'initial both faces and second session for every fixture rack; both faces after each edit',physicalCompatibilityClaimed:false,limits:['Orthogonal coverage, not all connector/role/preset cross-products over HTTP.','Generic power_dc has no documented powerSystem and its connection is rejected409; face editing alone does not invent a DC circuit.','No complete manufacturer-layout, touch or real Windows/service restart test.']},null,2)+'\n');
++ await writeFile(path.join(out,'matrix-checks.json'),JSON.stringify({result:'PASS',presets:33,stockPorts:452,types:23,genericPorts:46,guiCommits:commits,faceObservations:'initial both faces and second session for every fixture rack; both faces after each edit',physicalCompatibilityClaimed:false,limits:['Orthogonal coverage, not all connector/role/preset cross-products over HTTP.','Generic power_dc missing classification defaults to dc at the HTTP boundary; no physical DC supply/circuit certification.','No complete manufacturer-layout, touch or real Windows/service restart test.']},null,2)+'\n');
+ });

@@ -1,0 +1,22 @@
+{
+  "result": "PASS",
+  "browser": "Edg/158.0.4370.45",
+  "platform": "win32",
+  "checks": [
+    "Actual Manage infrastructure navigation opens a visible hierarchy disclosure before editing.",
+    "Repeated site/building/room paths expose literal room and full UUID/title; rackA moves to selected roomB and shrinks to occupied2U;1U returns409 with draft retained and entire snapshot/revision unchanged",
+    "Opciones del equipo→Mover distinguishes two racks literally named room by complete UUID/title without translating the name; cancel preserves all data",
+    "Añadir equipo creates genuine server sw8p with fresh device/group/portUUIDs; RC9 name editor persists name,2U,zero budget,five literal notes while all catalogue/preset/icon/colour,nonnote properties,kind/rack,groups/ports/cables remain exact",
+    "Full reload and second authorized session retain exact project, catalogue equipment and literal tooltip; native runner separately checks SQL and server restart"
+  ],
+  "jsExceptions": [],
+  "limits": [
+    "Synthetic isolated SQL fixtures and real HTTP/Edge only. No Wascar QA, Windows reboot or full RC9 parity."
+  ],
+  "originalPrivateBrowserReceiptSha256": "2170e8ef23b14c78389166c608d8c6b238f3da005de4f2f71765505ba7af54be",
+  "apiStatusCounts": {
+    "401": 2,
+    "200": 56,
+    "409": 1
+  }
+}

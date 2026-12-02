@@ -1,0 +1,801 @@
+{
+  "schema": "rackclick-i03.03-groups-roles-v1",
+  "userDate": "2026-11-30",
+  "startedUtcMeasured": "2026-11-30T22:20:28.428628+00:00",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.3",
+  "serverSha256": "92b5a962fddbf4dcf2c4e146e81d0d7f5dee6adcd76aa0902239160e490e735d",
+  "sourcePins": {
+    "development/server/tests/test_i03_group_role_matrix.py": "23af208ac7b114398a9bab3dd12fbb14a83bf6e746417f79512113c5f02d970f",
+    "development/server/tests/pg_support.py": "fa5da11b657660f5335b6b5aef17387f8d0ceca5a1b0b095d2b4a09c8cdb1de5",
+    "development/server/tests/test_inventory_postgres.py": "44cba628bed789f6c8a3581199d99308ccd29fbf4cf904f0cbb3ce4c32148394",
+    "development/server/tests/test_hardware_fixed_power_role.py": "15061ac0cbf2c3c9d8d1af5b3be63400f6554ba5269331c836f024602a7afa6d",
+    "development/server/src/RackClick.Server/InventoryImpact.cs": "db7ce87c71978901e8ed70227c72b65474f59f0f610760236f14f120174802b7",
+    "development/server/src/RackClick.Server/InventoryDevices.cs": "c1ffee953f32087ebbcb62e9851b2f9344cc0017de08093a62457413dfd4977c",
+    "development/server/src/RackClick.Server/InventoryConnections.cs": "84f041a0db9791d3050b8bd2aa8fe5cc0ecad94e6d19319e31bbcf3596415786",
+    "development/server/src/RackClick.Server/InventoryInversePhysicalValidation.cs": "75611cc05d12d8326f8d484d345083b10c6cb58234c4b976a83354ed288d48c7",
+    "development/server/src/RackClick.Server/InventoryStore.cs": "0c492463912c16cf78c88ba50d9740c213a3225e8f8c60b9e3a694bbcaea31b5",
+    "development/server/src/RackClick.Domain/InventoryRules.cs": "14e34ce9bca5b414ebeb096855413a12e3d07df11e522aef2573860418bc0c71",
+    "development/server/src/RackClick.Domain/FamilyLRules.cs": "9a612906077dfbcc51d2d235693ad1cb879cd00dff5747b344381b30b24aa534"
+  },
+  "binaryPins": {
+    "RackClick.Domain.dll": "ad819ab7de06617e5b9c92a5713aa814efea6705ce9bcba304b1fff2c4cc03a2",
+    "RackClick.Server.dll": "92b5a962fddbf4dcf2c4e146e81d0d7f5dee6adcd76aa0902239160e490e735d"
+  },
+  "configurationPins": {},
+  "toolchainLockSha256": "8c4942bd9078c59692915481774955ff033ab9497f03238e5fa3ce7dc7340865",
+  "globalJsonSha256": "4aac93707b8c388e75e091fbc60da769735b508884e77fc405fff8f1c43b9a26",
+  "historicalResultsReusedAsNew": false,
+  "buildExecuted": false,
+  "transport": "Development loopback HTTP; no production HTTPS claim",
+  "mfa": "MfaKeyStore__Enabled=false only for each new laboratory process",
+  "fixture": "InventoryPostgres helpers plus original pg_support; new cluster/database/roles per run/case",
+  "excluded": [
+    "GUI",
+    "Windows installer/QA",
+    "VM",
+    "D",
+    "existing databases",
+    "MFA acceptance"
+  ],
+  "postgresVersion": "17.11",
+  "sdkVersion": "10.0.401",
+  "testsRun": 6,
+  "failures": 1,
+  "errors": 0,
+  "successful": false,
+  "cases": [
+    {
+      "test": "__main__.GroupRoleMatrix.test_i03_repeated_gn_id_ranges_and_invalid_batches",
+      "status": "passed",
+      "elapsedSeconds": 11.094
+    },
+    {
+      "test": "__main__.GroupRoleMatrix.test_i03_growth_reorder_preserves_identity_attributes_and_cables",
+      "status": "passed",
+      "elapsedSeconds": 12.063
+    },
+    {
+      "test": "__main__.GroupRoleMatrix.test_i03_compatible_roles_persist_and_incompatible_batch_rolls_back",
+      "status": "passed",
+      "elapsedSeconds": 11.671
+    },
+    {
+      "test": "__main__.GroupRoleMatrix.test_i03_group_type_edit_revalidates_existing_power_link",
+      "status": "passed",
+      "elapsedSeconds": 8.36
+    },
+    {
+      "test": "__main__.GroupRoleMatrix.test_i03_fixed_hardware_roles_and_structure_remain_bound",
+      "status": "passed",
+      "elapsedSeconds": 10.656
+    },
+    {
+      "test": "__main__.GroupRoleMatrix.test_i03_customer_scope_and_read_only_capability",
+      "status": "failed",
+      "elapsedSeconds": 9.656
+    }
+  ],
+  "observations": [
+    {
+      "case": "test_i03_repeated_gn_id_ranges_and_invalid_batches",
+      "database": "rc_db_f2d498a4c5444bd09d0c175e449237e7",
+      "checks": [
+        {
+          "check": "runtime_restricted",
+          "roleFlags": "f|f|f|f|f",
+          "ddlRights": "f|f|f",
+          "actualRuntimeDdlDenied": true,
+          "schemaVersion": 49,
+          "schema49EvidencePrivileges": {
+            "tables": 21,
+            "selectInsertOnly": true
+          },
+          "prepareRuntime": {
+            "schemaVersion": 1,
+            "status": "prepared",
+            "code": "compensation_runtime_prepared",
+            "validation": {
+              "groups": 0,
+              "journals": 0,
+              "operations": 0,
+              "sources": 0,
+              "historicalConsents": 0
+            }
+          }
+        },
+        {
+          "check": "UUID range A/2..3 with B/2..3 untouched",
+          "httpStatus": 200,
+          "error": null,
+          "revisionBefore": 6,
+          "revisionAfter": 7,
+          "requestId": "dadd8930-ad0a-4401-83bc-526dc51ea77e",
+          "operationId": "e0de8ce6-1dca-4e9a-ab8a-6672585196b8",
+          "auditId": "e0de8ce6-1dca-4e9a-ab8a-6672585196b8",
+          "operationDelta": 1,
+          "auditDelta": 1,
+          "rowSha256Before": "9eeb774bba7679c63f5fec70950099ce8630d66dc187c1cad3a3ae2269b16caa",
+          "rowSha256After": "c86767f65d0c902b10dfb470c2d10d2621e37787d788234350e48468f13e2e51"
+        },
+        {
+          "check": "mixed-same-type-groups",
+          "httpStatus": 422,
+          "error": "port_scope_invalid",
+          "unchangedRows": true,
+          "rowSha256": "c86767f65d0c902b10dfb470c2d10d2621e37787d788234350e48468f13e2e51"
+        },
+        {
+          "check": "duplicate-UUID",
+          "httpStatus": 422,
+          "error": "duplicate_ids",
+          "unchangedRows": true,
+          "rowSha256": "c86767f65d0c902b10dfb470c2d10d2621e37787d788234350e48468f13e2e51"
+        },
+        {
+          "check": "empty-UUID-range",
+          "httpStatus": 422,
+          "error": "port_ids_required",
+          "unchangedRows": true,
+          "rowSha256": "c86767f65d0c902b10dfb470c2d10d2621e37787d788234350e48468f13e2e51"
+        },
+        {
+          "check": "explicit-wrong-type",
+          "httpStatus": 422,
+          "error": "port_scope_invalid",
+          "unchangedRows": true,
+          "rowSha256": "c86767f65d0c902b10dfb470c2d10d2621e37787d788234350e48468f13e2e51"
+        },
+        {
+          "check": "group-B-with-A-UUID",
+          "httpStatus": 422,
+          "error": "port_scope_invalid",
+          "unchangedRows": true,
+          "rowSha256": "c86767f65d0c902b10dfb470c2d10d2621e37787d788234350e48468f13e2e51"
+        },
+        {
+          "check": "missing-UUID-second",
+          "httpStatus": 404,
+          "error": "not_found",
+          "unchangedRows": true,
+          "rowSha256": "c86767f65d0c902b10dfb470c2d10d2621e37787d788234350e48468f13e2e51"
+        },
+        {
+          "check": "gn-range-without-UUID",
+          "httpStatus": 422,
+          "error": "array_invalid",
+          "unchangedRows": true,
+          "rowSha256": "c86767f65d0c902b10dfb470c2d10d2621e37787d788234350e48468f13e2e51"
+        },
+        {
+          "check": "final_rows",
+          "sha256": "c86767f65d0c902b10dfb470c2d10d2621e37787d788234350e48468f13e2e51",
+          "counts": {
+            "customer": 1,
+            "operation": 7,
+            "audit_event": 7,
+            "inventory_port": 8,
+            "inventory_rack": 1,
+            "inventory_room": 1,
+            "inventory_site": 1,
+            "inventory_device": 1,
+            "inventory_building": 1,
+            "inventory_connection": 0,
+            "inventory_port_group": 2,
+            "inventory_connection_endpoint": 0,
+            "inventory_compensation_consent": 0,
+            "inventory_compensation_preview": 0,
+            "inventory_compensation_group_row": 0,
+            "inventory_compensation_native_ack": 0,
+            "inventory_compensation_consent_use": 0,
+            "inventory_compensation_evidence_part": 216,
+            "inventory_compensation_journal_event": 17,
+            "inventory_compensation_group_document": 0,
+            "inventory_compensation_group_row_part": 0,
+            "inventory_compensation_native_preview": 0,
+            "inventory_compensation_native_reserved": 0,
+            "inventory_compensation_group_validation": 0,
+            "inventory_compensation_journal_document": 6,
+            "inventory_compensation_journal_rows_row": 65,
+            "inventory_compensation_operation_source": 0,
+            "inventory_compensation_evidence_manifest": 216,
+            "inventory_compensation_journal_rows_part": 65,
+            "inventory_compensation_journal_validation": 6,
+            "inventory_compensation_operation_metadata": 6,
+            "inventory_compensation_journal_rows_document": 6,
+            "inventory_compensation_journal_rows_validation": 6
+          },
+          "customerRevision": 7
+        }
+      ]
+    },
+    {
+      "case": "test_i03_growth_reorder_preserves_identity_attributes_and_cables",
+      "database": "rc_db_d396d80fc19b4f88983f9a599cbc4dc2",
+      "checks": [
+        {
+          "check": "runtime_restricted",
+          "roleFlags": "f|f|f|f|f",
+          "ddlRights": "f|f|f",
+          "actualRuntimeDdlDenied": true,
+          "schemaVersion": 49,
+          "schema49EvidencePrivileges": {
+            "tables": 21,
+            "selectInsertOnly": true
+          },
+          "prepareRuntime": {
+            "schemaVersion": 1,
+            "status": "prepared",
+            "code": "compensation_runtime_prepared",
+            "validation": {
+              "groups": 0,
+              "journals": 0,
+              "operations": 0,
+              "sources": 0,
+              "historicalConsents": 0
+            }
+          }
+        },
+        {
+          "check": "PoE off keeps watts, face and identity before group edit",
+          "httpStatus": 200,
+          "error": null,
+          "revisionBefore": 9,
+          "revisionAfter": 10,
+          "requestId": "7bedd112-b379-4764-8cad-375eefb5ab43",
+          "operationId": "92ee9ed4-5839-4384-bd6d-0dbc724689c0",
+          "auditId": "92ee9ed4-5839-4384-bd6d-0dbc724689c0",
+          "operationDelta": 1,
+          "auditDelta": 1,
+          "rowSha256Before": "fe9c07355a5401c3726fc80b6dacf19e95887bce1edef69074202ed8a94728c0",
+          "rowSha256After": "2498ae4805ca44b71122f1e4274a4ff1e8457561b1a4e3ac9adea7665142a42b"
+        },
+        {
+          "check": "grow both and reverse group/port order",
+          "httpStatus": 200,
+          "error": null,
+          "revisionBefore": 12,
+          "revisionAfter": 13,
+          "requestId": "0df3fcff-19ee-4744-a7e1-511282398706",
+          "operationId": "bb472832-6718-48f3-9939-ca1f67bb46fb",
+          "auditId": "bb472832-6718-48f3-9939-ca1f67bb46fb",
+          "operationDelta": 1,
+          "auditDelta": 1,
+          "rowSha256Before": "75df0bf44e0dc3f5ea5c036c39298016185127dee3ab6776b32e929b7b6b2e0a",
+          "rowSha256After": "6d3c15589ccfc17551d2485bd13b87729ab1d49d5347960932d4be1b9003af76"
+        },
+        {
+          "check": "restart_and_second_scoped_reader",
+          "exactRows": true,
+          "retainedPortIds": [
+            "23ae9cde-e1cd-4ef8-b395-a5c0ac41048e",
+            "2903fae6-2c0d-4817-9817-8c73521720d3",
+            "2e76d80f-12ac-4bc8-a029-9a371c9aa14c",
+            "333c3d87-adf7-4604-8bd7-cccf4a8196a9",
+            "4fa9768d-43c3-48db-a85b-9a60618f1397",
+            "72cb5da9-3f77-4113-84ba-f8d17e798705",
+            "9a30f6af-e1d6-447c-9d9c-1caaa9fd54c1",
+            "f1c81bdc-ff13-4691-9663-41e9564ed318"
+          ],
+          "newPorts": 3,
+          "groupIds": [
+            "63fda682-fb0d-41f8-9502-47214a686b69",
+            "87d2109e-62fa-4336-b689-3f892924b696"
+          ],
+          "cableIds": [
+            "14246ed3-1af9-4672-956e-d2b2d00d8fee",
+            "f75cfc93-86b2-4307-8292-b70ff3a92739"
+          ]
+        },
+        {
+          "check": "final_rows",
+          "sha256": "6d3c15589ccfc17551d2485bd13b87729ab1d49d5347960932d4be1b9003af76",
+          "counts": {
+            "customer": 1,
+            "operation": 13,
+            "audit_event": 13,
+            "inventory_port": 15,
+            "inventory_rack": 1,
+            "inventory_room": 1,
+            "inventory_site": 1,
+            "inventory_device": 2,
+            "inventory_building": 1,
+            "inventory_connection": 2,
+            "inventory_port_group": 3,
+            "inventory_connection_endpoint": 4,
+            "inventory_compensation_consent": 0,
+            "inventory_compensation_preview": 0,
+            "inventory_compensation_group_row": 40,
+            "inventory_compensation_native_ack": 0,
+            "inventory_compensation_consent_use": 0,
+            "inventory_compensation_evidence_part": 408,
+            "inventory_compensation_journal_event": 30,
+            "inventory_compensation_group_document": 1,
+            "inventory_compensation_group_row_part": 40,
+            "inventory_compensation_native_preview": 0,
+            "inventory_compensation_native_reserved": 0,
+            "inventory_compensation_group_validation": 1,
+            "inventory_compensation_journal_document": 11,
+            "inventory_compensation_journal_rows_row": 193,
+            "inventory_compensation_operation_source": 0,
+            "inventory_compensation_evidence_manifest": 408,
+            "inventory_compensation_journal_rows_part": 193,
+            "inventory_compensation_journal_validation": 11,
+            "inventory_compensation_operation_metadata": 12,
+            "inventory_compensation_journal_rows_document": 11,
+            "inventory_compensation_journal_rows_validation": 11
+          },
+          "customerRevision": 13
+        }
+      ]
+    },
+    {
+      "case": "test_i03_compatible_roles_persist_and_incompatible_batch_rolls_back",
+      "database": "rc_db_7147f2800d01447fbf82c0771439740d",
+      "checks": [
+        {
+          "check": "runtime_restricted",
+          "roleFlags": "f|f|f|f|f",
+          "ddlRights": "f|f|f",
+          "actualRuntimeDdlDenied": true,
+          "schemaVersion": 49,
+          "schema49EvidencePrivileges": {
+            "tables": 21,
+            "selectInsertOnly": true
+          },
+          "prepareRuntime": {
+            "schemaVersion": 1,
+            "status": "prepared",
+            "code": "compensation_runtime_prepared",
+            "validation": {
+              "groups": 0,
+              "journals": 0,
+              "operations": 0,
+              "sources": 0,
+              "historicalConsents": 0
+            }
+          }
+        },
+        {
+          "check": "set-peer-outlet",
+          "httpStatus": 200,
+          "error": null,
+          "revisionBefore": 7,
+          "revisionAfter": 8,
+          "requestId": "4bb478f1-4c3f-483a-b9f1-96d258db4a48",
+          "operationId": "755a6d67-ef46-4734-ac35-5d16abe3843c",
+          "auditId": "755a6d67-ef46-4734-ac35-5d16abe3843c",
+          "operationDelta": 1,
+          "auditDelta": 1,
+          "rowSha256Before": "2621abd41480e73165ee00d553f1980b18682a6a33b500f3e407594b59c947f6",
+          "rowSha256After": "c019315ee2bccbdc758e1340255a3d3a31fbc98effdf1159d9c729d57864a9be"
+        },
+        {
+          "check": "compatible-inlet-batch",
+          "httpStatus": 200,
+          "error": null,
+          "revisionBefore": 8,
+          "revisionAfter": 9,
+          "requestId": "f07f1c97-a3cd-4232-97fa-5d8e3efe5f16",
+          "operationId": "cdae10eb-4d25-4590-b786-3c0cd5c3f816",
+          "auditId": "cdae10eb-4d25-4590-b786-3c0cd5c3f816",
+          "operationDelta": 1,
+          "auditDelta": 1,
+          "rowSha256Before": "c019315ee2bccbdc758e1340255a3d3a31fbc98effdf1159d9c729d57864a9be",
+          "rowSha256After": "ec078b938a843d1523370169d110d53fbc649770aeeb6bb4da5e3ea0989b904e"
+        },
+        {
+          "check": "compatible-unspecified-batch",
+          "httpStatus": 200,
+          "error": null,
+          "revisionBefore": 9,
+          "revisionAfter": 10,
+          "requestId": "061aa69f-4d93-4977-a15e-0935aedbb1eb",
+          "operationId": "146ce1d7-21c9-4e9c-b046-79b174455ea4",
+          "auditId": "146ce1d7-21c9-4e9c-b046-79b174455ea4",
+          "operationDelta": 1,
+          "auditDelta": 1,
+          "rowSha256Before": "ec078b938a843d1523370169d110d53fbc649770aeeb6bb4da5e3ea0989b904e",
+          "rowSha256After": "1f969b6b18e21a0eb9a8cb054625adf6b8795e00ce1756b54e72edc436ecbb6b"
+        },
+        {
+          "check": "compatible-inlet-again",
+          "httpStatus": 200,
+          "error": null,
+          "revisionBefore": 10,
+          "revisionAfter": 11,
+          "requestId": "6ebfa5ff-e325-4112-a5ca-c193d5df29c9",
+          "operationId": "96c8d098-7afc-4f1d-b7b0-9dbd6c65629b",
+          "auditId": "96c8d098-7afc-4f1d-b7b0-9dbd6c65629b",
+          "operationDelta": 1,
+          "auditDelta": 1,
+          "rowSha256Before": "1f969b6b18e21a0eb9a8cb054625adf6b8795e00ce1756b54e72edc436ecbb6b",
+          "rowSha256After": "e81f4ee15d50fdfe8a2f4c5eb5ca15feb7f111b942c5ed2d80d3b8e9d8bb744d"
+        },
+        {
+          "check": "incompatible second UUID rolls back full role/label batch",
+          "httpStatus": 409,
+          "error": "connection_incompatible",
+          "unchangedRows": true,
+          "rowSha256": "e81f4ee15d50fdfe8a2f4c5eb5ca15feb7f111b942c5ed2d80d3b8e9d8bb744d"
+        },
+        {
+          "check": "invalid role enum",
+          "httpStatus": 422,
+          "error": "power_role_invalid",
+          "unchangedRows": true,
+          "rowSha256": "e81f4ee15d50fdfe8a2f4c5eb5ca15feb7f111b942c5ed2d80d3b8e9d8bb744d"
+        },
+        {
+          "check": "AC is not PoE",
+          "httpStatus": 422,
+          "error": "poe_not_supported",
+          "unchangedRows": true,
+          "rowSha256": "e81f4ee15d50fdfe8a2f4c5eb5ca15feb7f111b942c5ed2d80d3b8e9d8bb744d"
+        },
+        {
+          "check": "compatible_roles_after_server_restart",
+          "exactProject": true,
+          "exactRows": true
+        },
+        {
+          "check": "final_rows",
+          "sha256": "e81f4ee15d50fdfe8a2f4c5eb5ca15feb7f111b942c5ed2d80d3b8e9d8bb744d",
+          "counts": {
+            "customer": 1,
+            "operation": 11,
+            "audit_event": 11,
+            "inventory_port": 4,
+            "inventory_rack": 1,
+            "inventory_room": 1,
+            "inventory_site": 1,
+            "inventory_device": 1,
+            "inventory_building": 1,
+            "inventory_connection": 1,
+            "inventory_port_group": 1,
+            "inventory_connection_endpoint": 2,
+            "inventory_compensation_consent": 0,
+            "inventory_compensation_preview": 0,
+            "inventory_compensation_group_row": 0,
+            "inventory_compensation_native_ack": 0,
+            "inventory_compensation_consent_use": 0,
+            "inventory_compensation_evidence_part": 360,
+            "inventory_compensation_journal_event": 20,
+            "inventory_compensation_group_document": 0,
+            "inventory_compensation_group_row_part": 0,
+            "inventory_compensation_native_preview": 0,
+            "inventory_compensation_native_reserved": 0,
+            "inventory_compensation_group_validation": 0,
+            "inventory_compensation_journal_document": 10,
+            "inventory_compensation_journal_rows_row": 153,
+            "inventory_compensation_operation_source": 0,
+            "inventory_compensation_evidence_manifest": 360,
+            "inventory_compensation_journal_rows_part": 153,
+            "inventory_compensation_journal_validation": 10,
+            "inventory_compensation_operation_metadata": 10,
+            "inventory_compensation_journal_rows_document": 10,
+            "inventory_compensation_journal_rows_validation": 10
+          },
+          "customerRevision": 11
+        }
+      ]
+    },
+    {
+      "case": "test_i03_group_type_edit_revalidates_existing_power_link",
+      "database": "rc_db_dd45714d547a4715b79704168f269d00",
+      "checks": [
+        {
+          "check": "runtime_restricted",
+          "roleFlags": "f|f|f|f|f",
+          "ddlRights": "f|f|f",
+          "actualRuntimeDdlDenied": true,
+          "schemaVersion": 49,
+          "schema49EvidencePrivileges": {
+            "tables": 21,
+            "selectInsertOnly": true
+          },
+          "prepareRuntime": {
+            "schemaVersion": 1,
+            "status": "prepared",
+            "code": "compensation_runtime_prepared",
+            "validation": {
+              "groups": 0,
+              "journals": 0,
+              "operations": 0,
+              "sources": 0,
+              "historicalConsents": 0
+            }
+          }
+        },
+        {
+          "check": "group type change revalidates existing external AC link atomically",
+          "httpStatus": 409,
+          "error": "connection_incompatible",
+          "unchangedRows": true,
+          "rowSha256": "fdd906de3be7b7719278563dff7190b32b7e53b42541c448700257dabe3c99cf"
+        },
+        {
+          "check": "same type group edit keeps compatible link",
+          "httpStatus": 200,
+          "error": null,
+          "revisionBefore": 8,
+          "revisionAfter": 9,
+          "requestId": "69bc28e9-476a-4372-9efe-d6575bad7340",
+          "operationId": "44406022-e547-486b-8893-50112f45ea83",
+          "auditId": "44406022-e547-486b-8893-50112f45ea83",
+          "operationDelta": 1,
+          "auditDelta": 1,
+          "rowSha256Before": "fdd906de3be7b7719278563dff7190b32b7e53b42541c448700257dabe3c99cf",
+          "rowSha256After": "b0eadf165309ccd8d274c23128157b83e5ce691521923ad62353ccdc518ed820"
+        },
+        {
+          "check": "final_rows",
+          "sha256": "b0eadf165309ccd8d274c23128157b83e5ce691521923ad62353ccdc518ed820",
+          "counts": {
+            "customer": 1,
+            "operation": 9,
+            "audit_event": 9,
+            "inventory_port": 5,
+            "inventory_rack": 1,
+            "inventory_room": 1,
+            "inventory_site": 1,
+            "inventory_device": 2,
+            "inventory_building": 1,
+            "inventory_connection": 1,
+            "inventory_port_group": 3,
+            "inventory_connection_endpoint": 2,
+            "inventory_compensation_consent": 0,
+            "inventory_compensation_preview": 0,
+            "inventory_compensation_group_row": 22,
+            "inventory_compensation_native_ack": 0,
+            "inventory_compensation_consent_use": 0,
+            "inventory_compensation_evidence_part": 264,
+            "inventory_compensation_journal_event": 17,
+            "inventory_compensation_group_document": 1,
+            "inventory_compensation_group_row_part": 22,
+            "inventory_compensation_native_preview": 0,
+            "inventory_compensation_native_reserved": 0,
+            "inventory_compensation_group_validation": 1,
+            "inventory_compensation_journal_document": 7,
+            "inventory_compensation_journal_rows_row": 67,
+            "inventory_compensation_operation_source": 0,
+            "inventory_compensation_evidence_manifest": 264,
+            "inventory_compensation_journal_rows_part": 67,
+            "inventory_compensation_journal_validation": 7,
+            "inventory_compensation_operation_metadata": 8,
+            "inventory_compensation_journal_rows_document": 7,
+            "inventory_compensation_journal_rows_validation": 7
+          },
+          "customerRevision": 9
+        }
+      ]
+    },
+    {
+      "case": "test_i03_fixed_hardware_roles_and_structure_remain_bound",
+      "database": "rc_db_8ce8e1cb203845dc8746e91452e41991",
+      "checks": [
+        {
+          "check": "runtime_restricted",
+          "roleFlags": "f|f|f|f|f",
+          "ddlRights": "f|f|f",
+          "actualRuntimeDdlDenied": true,
+          "schemaVersion": 49,
+          "schema49EvidencePrivileges": {
+            "tables": 21,
+            "selectInsertOnly": true
+          },
+          "prepareRuntime": {
+            "schemaVersion": 1,
+            "status": "prepared",
+            "code": "compensation_runtime_prepared",
+            "validation": {
+              "groups": 0,
+              "journals": 0,
+              "operations": 0,
+              "sources": 0,
+              "historicalConsents": 0
+            }
+          }
+        },
+        {
+          "check": "device.createHardware",
+          "httpStatus": 200,
+          "error": null,
+          "revisionBefore": 5,
+          "revisionAfter": 6,
+          "requestId": "fd5f9e31-9c65-4bb7-a167-cec5ffe20c29",
+          "operationId": "347304d1-1704-4386-9d4f-08aeae0faceb",
+          "auditId": "347304d1-1704-4386-9d4f-08aeae0faceb",
+          "operationDelta": 1,
+          "auditDelta": 1,
+          "rowSha256Before": "6739335d45d8f98f3ca2445034256c5f851b21b44ab96252ebc06cc9e2e0a54d",
+          "rowSha256After": "ec0ab6d27ccdfe72ff331cf711e4a8e717089e3f1425b359dee3b2b79c420a20"
+        },
+        {
+          "check": "fixed inlet role is sealed",
+          "httpStatus": 422,
+          "error": "hardware_metadata_immutable",
+          "unchangedRows": true,
+          "rowSha256": "ec0ab6d27ccdfe72ff331cf711e4a8e717089e3f1425b359dee3b2b79c420a20"
+        },
+        {
+          "check": "same sealed role permits descriptive metadata",
+          "httpStatus": 200,
+          "error": null,
+          "revisionBefore": 6,
+          "revisionAfter": 7,
+          "requestId": "f60309db-f593-4eaf-98b4-96af4743d3e2",
+          "operationId": "9669f091-9e45-453f-9d66-6c221748d47a",
+          "auditId": "9669f091-9e45-453f-9d66-6c221748d47a",
+          "operationDelta": 1,
+          "auditDelta": 1,
+          "rowSha256Before": "ec0ab6d27ccdfe72ff331cf711e4a8e717089e3f1425b359dee3b2b79c420a20",
+          "rowSha256After": "40bf032c2cc212367f93229165b66e9f85d2683470e5127e9e80e8a7524aa32b"
+        },
+        {
+          "check": "fixed group structure is sealed",
+          "httpStatus": 422,
+          "error": "hardware_operation_unsupported",
+          "unchangedRows": true,
+          "rowSha256": "40bf032c2cc212367f93229165b66e9f85d2683470e5127e9e80e8a7524aa32b"
+        },
+        {
+          "check": "generic role remains editable",
+          "httpStatus": 200,
+          "error": null,
+          "revisionBefore": 8,
+          "revisionAfter": 9,
+          "requestId": "7d685c5a-d3ed-49bd-8395-84cef31729e4",
+          "operationId": "4748b009-def6-4589-aeac-405bbe5afddd",
+          "auditId": "4748b009-def6-4589-aeac-405bbe5afddd",
+          "operationDelta": 1,
+          "auditDelta": 1,
+          "rowSha256Before": "43206e01c68447ffa324c77dcc0923fd1e8f6e3887ca8a5b3200d7f566809955",
+          "rowSha256After": "599cd40558b3bd8e7acb4e14acaa18ad61f59505264ef19dc514267c5fcb937b"
+        },
+        {
+          "check": "generic change respects fixed peer",
+          "httpStatus": 409,
+          "error": "connection_incompatible",
+          "unchangedRows": true,
+          "rowSha256": "c41ae9eb512f9adc8caadef75e2405469018a21845f7723acd6bf3ce1e9a2e3e"
+        },
+        {
+          "check": "final_rows",
+          "sha256": "c41ae9eb512f9adc8caadef75e2405469018a21845f7723acd6bf3ce1e9a2e3e",
+          "counts": {
+            "customer": 1,
+            "operation": 10,
+            "audit_event": 10,
+            "inventory_port": 30,
+            "inventory_rack": 1,
+            "inventory_room": 1,
+            "inventory_site": 1,
+            "inventory_device": 2,
+            "inventory_building": 1,
+            "inventory_connection": 1,
+            "inventory_port_group": 4,
+            "inventory_connection_endpoint": 2,
+            "inventory_compensation_consent": 0,
+            "inventory_compensation_preview": 0,
+            "inventory_compensation_group_row": 0,
+            "inventory_compensation_native_ack": 0,
+            "inventory_compensation_consent_use": 0,
+            "inventory_compensation_evidence_part": 324,
+            "inventory_compensation_journal_event": 74,
+            "inventory_compensation_group_document": 0,
+            "inventory_compensation_group_row_part": 0,
+            "inventory_compensation_native_preview": 0,
+            "inventory_compensation_native_reserved": 0,
+            "inventory_compensation_group_validation": 0,
+            "inventory_compensation_journal_document": 9,
+            "inventory_compensation_journal_rows_row": 183,
+            "inventory_compensation_operation_source": 1,
+            "inventory_compensation_evidence_manifest": 324,
+            "inventory_compensation_journal_rows_part": 183,
+            "inventory_compensation_journal_validation": 9,
+            "inventory_compensation_operation_metadata": 9,
+            "inventory_compensation_journal_rows_document": 9,
+            "inventory_compensation_journal_rows_validation": 9
+          },
+          "customerRevision": 10
+        }
+      ]
+    },
+    {
+      "case": "test_i03_customer_scope_and_read_only_capability",
+      "database": "rc_db_07e1da16bb8a48c2ba792833448d1765",
+      "checks": [
+        {
+          "check": "runtime_restricted",
+          "roleFlags": "f|f|f|f|f",
+          "ddlRights": "f|f|f",
+          "actualRuntimeDdlDenied": true,
+          "schemaVersion": 49,
+          "schema49EvidencePrivileges": {
+            "tables": 21,
+            "selectInsertOnly": true
+          },
+          "prepareRuntime": {
+            "schemaVersion": 1,
+            "status": "prepared",
+            "code": "compensation_runtime_prepared",
+            "validation": {
+              "groups": 0,
+              "journals": 0,
+              "operations": 0,
+              "sources": 0,
+              "historicalConsents": 0
+            }
+          }
+        },
+        {
+          "check": "scoped editor own customer",
+          "httpStatus": 200,
+          "error": null,
+          "revisionBefore": 6,
+          "revisionAfter": 7,
+          "requestId": "1b5c4a75-79fc-4252-bade-7a3bfd727a22",
+          "operationId": "0a7c70f5-7730-4cf2-a91f-08135be5ba9f",
+          "auditId": "0a7c70f5-7730-4cf2-a91f-08135be5ba9f",
+          "operationDelta": 1,
+          "auditDelta": 1,
+          "rowSha256Before": "1403e293cb90653869abec2640c02139bafb2818cbe96c08abd4ae232e5b4e8f",
+          "rowSha256After": "b1e1cae71ac36fb85efef6a6f8a55817a7e171b0d1ae581ca9ddd88d75e85d66"
+        },
+        {
+          "check": "reader lacks edit capability",
+          "httpStatus": 403,
+          "error": "forbidden",
+          "unchangedRows": true,
+          "rowSha256": "b1e1cae71ac36fb85efef6a6f8a55817a7e171b0d1ae581ca9ddd88d75e85d66"
+        },
+        {
+          "check": "final_rows",
+          "sha256": "b1e1cae71ac36fb85efef6a6f8a55817a7e171b0d1ae581ca9ddd88d75e85d66",
+          "counts": {
+            "customer": 2,
+            "operation": 13,
+            "audit_event": 13,
+            "inventory_port": 12,
+            "inventory_rack": 2,
+            "inventory_room": 2,
+            "inventory_site": 2,
+            "inventory_device": 2,
+            "inventory_building": 2,
+            "inventory_connection": 0,
+            "inventory_port_group": 3,
+            "inventory_connection_endpoint": 0,
+            "inventory_compensation_consent": 0,
+            "inventory_compensation_preview": 0,
+            "inventory_compensation_group_row": 0,
+            "inventory_compensation_native_ack": 0,
+            "inventory_compensation_consent_use": 0,
+            "inventory_compensation_evidence_part": 396,
+            "inventory_compensation_journal_event": 26,
+            "inventory_compensation_group_document": 0,
+            "inventory_compensation_group_row_part": 0,
+            "inventory_compensation_native_preview": 0,
+            "inventory_compensation_native_reserved": 0,
+            "inventory_compensation_group_validation": 0,
+            "inventory_compensation_journal_document": 11,
+            "inventory_compensation_journal_rows_row": 95,
+            "inventory_compensation_operation_source": 0,
+            "inventory_compensation_evidence_manifest": 396,
+            "inventory_compensation_journal_rows_part": 95,
+            "inventory_compensation_journal_validation": 11,
+            "inventory_compensation_operation_metadata": 11,
+            "inventory_compensation_journal_rows_document": 11,
+            "inventory_compensation_journal_rows_validation": 11
+          },
+          "customerRevision": 7
+        }
+      ]
+    }
+  ],
+  "databaseCount": 6,
+  "finishedUtcMeasured": "2026-11-30T22:21:46.327738+00:00",
+  "labStopped": true,
+  "serversStopped": true,
+  "serverPinUnchanged": true
+}

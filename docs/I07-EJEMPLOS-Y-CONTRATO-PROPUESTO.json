@@ -1,0 +1,196 @@
+{
+  "date": "2026-12-01",
+  "status": "proposal_awaiting_Wascar_scope_decision",
+  "schemaVersion": 1,
+  "productSchemaUnchanged": 50,
+  "firstDeliveryChoiceConfirmed": false,
+  "examples": [
+    {
+      "id": "E1",
+      "description": "Two external patch cords plus a declared passive RJ45 coupler",
+      "existingReference": "StarTech C6PANELUTP241UFT, one of its24 declared pairs",
+      "terminals": [
+        {
+          "key": "SW",
+          "device": "switch",
+          "physicalConnector": "RJ45",
+          "identity": "UUID of an explicit instance port; schematic key is not a real UUID"
+        },
+        {
+          "key": "PF",
+          "device": "panel",
+          "physicalConnector": "RJ45",
+          "identity": "UUID of an explicit instance port; schematic key is not a real UUID"
+        },
+        {
+          "key": "PR",
+          "device": "panel",
+          "physicalConnector": "RJ45",
+          "identity": "UUID of an explicit instance port; schematic key is not a real UUID"
+        },
+        {
+          "key": "END",
+          "device": "endDevice",
+          "physicalConnector": "RJ45",
+          "identity": "UUID of an explicit instance port; schematic key is not a real UUID"
+        }
+      ],
+      "externalCables": [
+        [
+          "SW",
+          "PF"
+        ],
+        [
+          "PR",
+          "END"
+        ]
+      ],
+      "internalSteps": [
+        [
+          "PF",
+          "PR"
+        ]
+      ],
+      "expectedRoute": [
+        "SW",
+        "PF",
+        "PR",
+        "END"
+      ],
+      "medium": "data-copper",
+      "productExecution": false
+    },
+    {
+      "id": "E2",
+      "description": "Fixed copper panel-to-Dose path with two passive terminations",
+      "existingReference": "Panduit DP24688TGY for panel; synthetic explicit Dose mapping, no adopted Dose SKU",
+      "terminals": [
+        {
+          "key": "SW",
+          "device": "switch",
+          "physicalConnector": "RJ45",
+          "identity": "UUID of an explicit instance port; schematic key is not a real UUID"
+        },
+        {
+          "key": "PF",
+          "device": "panel",
+          "physicalConnector": "RJ45",
+          "identity": "UUID of an explicit instance port; schematic key is not a real UUID"
+        },
+        {
+          "key": "PI",
+          "device": "panel",
+          "physicalConnector": "IDC",
+          "identity": "UUID of an explicit instance port; schematic key is not a real UUID"
+        },
+        {
+          "key": "DI",
+          "device": "dose",
+          "physicalConnector": "IDC",
+          "identity": "UUID of an explicit instance port; schematic key is not a real UUID"
+        },
+        {
+          "key": "DF",
+          "device": "dose",
+          "physicalConnector": "RJ45",
+          "identity": "UUID of an explicit instance port; schematic key is not a real UUID"
+        },
+        {
+          "key": "END",
+          "device": "endDevice",
+          "physicalConnector": "RJ45",
+          "identity": "UUID of an explicit instance port; schematic key is not a real UUID"
+        }
+      ],
+      "externalCables": [
+        [
+          "SW",
+          "PF"
+        ],
+        [
+          "PI",
+          "DI"
+        ],
+        [
+          "DF",
+          "END"
+        ]
+      ],
+      "internalSteps": [
+        [
+          "PF",
+          "PI"
+        ],
+        [
+          "DI",
+          "DF"
+        ]
+      ],
+      "expectedRoute": [
+        "SW",
+        "PF",
+        "PI",
+        "DI",
+        "DF",
+        "END"
+      ],
+      "medium": "data-copper",
+      "productExecution": false
+    },
+    {
+      "id": "E3",
+      "description": "Same copper path ending at a PoE-capable AP; documentary only",
+      "inherits": "E2",
+      "existingReference": "Ubiquiti U7 Outdoor, one actual RJ45 and no radio socket",
+      "poe": {
+        "availability": "not_verified",
+        "watts": "not_inferred",
+        "psePdRoles": "only explicit supported declarations; not inferred from port color or rj45_poe name",
+        "electricalCircuit": false
+      },
+      "productExecution": false
+    },
+    {
+      "id": "E4",
+      "description": "Optical1:1 control: only an explicit physical mapping permits continuation",
+      "physicalSkuSelected": false,
+      "whenMappingMissing": "stop: continuity_not_documented",
+      "breakoutOrMpoImplemented": false,
+      "polaritiesStrandsTransceiversInferred": false,
+      "productExecution": false
+    },
+    {
+      "id": "E5",
+      "description": "AC stays distinct: no internal route inferred from a PDU/ATS/UPS appearance",
+      "existingReference": "APC AP4421A; twelve outlets do not prove an adopted circuit model",
+      "newInternalSteps": [],
+      "existingExternalPowerModelPreserved": true,
+      "electricalSupplyProtectionOrSwitchingInferred": false,
+      "productExecution": false
+    }
+  ],
+  "identityProposal": {
+    "terminal": "existing inventory_port UUID",
+    "internalStep": "separate scoped UUID relation, two distinct terminals of one device",
+    "externalOccupancyPerTerminal": 1,
+    "internalDegreePerTerminal": 1,
+    "faceCreatesTerminal": false,
+    "namesOrGnAreIdentity": false,
+    "legacyPortsAutomaticallySplit": false,
+    "sourceOfAuthority": "sealed exact hardware mapping or explicit validated generic declaration, never arbitrary browser properties"
+  },
+  "checkpoints": {
+    "I-07.01": "pending",
+    "I-07.02": "pending",
+    "I-07.03": "pending",
+    "I-07.04": "pending"
+  },
+  "accounting": {
+    "weight": 0,
+    "creditAdded": 0,
+    "remainingClosure": "43.50/100",
+    "globalProductPercentage": null
+  },
+  "dAccessed": false,
+  "vmAccessed": false
+}

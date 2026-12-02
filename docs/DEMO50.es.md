@@ -1,3 +1,5 @@
+> **Vista previa actual del esquema51:** seguir la [guía ilustrada](PRIMEROS-PASOS.es.md) y el nuevo lanzador Demo50. El cargador independiente fechado que se describe debajo es histórico y no se amplía al51. Los archivos y nombres originales se conservan.
+
 # Inventario opcional de 50 clientes sintéticos
 
 El repositorio incluye [DEMO-50-CLIENTES-01](../DEMO-50-CLIENTES-01/), con50 clientes ficticios, sitios, salas, racks, equipos, puertos y conexiones físicas. Descarga o clona el repositorio y abre `DEMO-50-CLIENTES-01/VER-50-CLIENTES.html` en el navegador. La búsqueda y los detalles permiten revisar cada cliente y descargar su JSON. El visor funciona localmente, sin acceso a una base de datos.

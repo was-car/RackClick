@@ -1,10 +1,10 @@
 # RackClick · inventario completo y plan de cierre medible
 
-Base **RC-CIERRE-20261112-v4**, 2026-11-12. El inventario inicial se creó mediante conciliación documental. Los avances posteriores y sus pruebas se acreditan en los subpasos, con evidencias propias; no se convierten en aceptación de QA.
+Base **RC-CIERRE-20261201-v5**, 2026-12-01. El inventario inicial se creó mediante conciliación documental. Los avances posteriores y sus pruebas se acreditan en los subpasos, con evidencias propias; no se convierten en aceptación de QA.
 
 **El 78 % anterior queda retirado como indicador vigente.** Sus 7 puntos pendientes funcionales eran 2 de fundamento, 3 de inventario, 1 de administración y 1 de paridad: no eran 7 tareas. El inventario actual distingue 7 bloques, con trabajo concreto y evidencia.
 
-**Cierre de este trabajo restante: 34,87/100 puntos.** No significa que el producto esté al 0 %. Lo ya construido se reconoce abajo. No se conoce aquí un nuevo porcentaje global del producto y no se utiliza 78+22×cierre.
+**Cierre de este trabajo restante: 55,07/100 puntos.** No significa que el producto esté al 0 %. Lo ya construido se reconoce abajo. No se conoce aquí un nuevo porcentaje global del producto y no se utiliza 78+22×cierre.
 
 El inventario tiene **53 entradas: 50 resultados ponderados y 3 decisiones/controles sin doble puntuación; 280 subpasos**. No son jornadas, pruebas nuevas ni nuevas funciones. Los 55 criterios S1–S4 están trazados; S-50/retorno de campo pertenece a S5.
 
@@ -21,9 +21,9 @@ El denominador inicial es 100. No aumenta por bugs, ZIPs, pruebas repetidas o su
 | Bloque | Peso del cierre | Cerrado | Resultados con peso |
 |---|---:|---:|---:|
 | F · Fundamento, seguridad y MFA | 25 | 25,00 | 10 |
-| I · Jerarquía, inventario y colaboración | 15 | 6,37 | 6 |
-| A · Usuarios, grupos y administración | 5 | 0,00 | 4 |
-| P · Paridad funcional y visual RC9 | 15 | 0,00 | 11 |
+| I · Jerarquía, inventario y colaboración | 15 | 15,00 | 6 |
+| A · Usuarios, grupos y administración | 5 | 4,75 | 4 |
+| P · Paridad funcional y visual RC9 | 15 | 6,82 | 11 |
 | W · Instalación y operación Windows | 15 | 3,50 | 6 |
 | R · Backup, recuperación y actualización | 15 | 0,00 | 6 |
 | E · Paquete, manual, rendimiento y aceptación | 10 | 0,00 | 7 |
@@ -47,21 +47,21 @@ El denominador inicial es 100. No aumenta por bugs, ZIPs, pruebas repetidas o su
 | F-11 | Integrar segundo paso y todos los formularios de reautenticación | Implementado y revisado técnicamente; integración en candidata completa y aceptación instalada pendientes | 2,50 |
 | F-12 | Acreditar MFA y fundamento sobre la candidata completa por HTTP/HTTPS | Cinco controles técnicos F12 revisados sobre candidata interna; integración Windows/QA/adopción pendientes | 0,00 |
 | I-01 | Ofrecer e integrar Deshacer de crecimiento/reducción pura de grupos | Cierre técnico de I01 completo y revisado; aceptación manual/objetivo pendiente | 2,50 |
-| I-02 | Cerrar alcance restante de compensación colaborativa y Rehacer | Implementación backend I-02.04 completada; I-02.05 GUI/manual y ampliación de pruebas en progreso; cierre I02 pendiente | 2,50 |
-| I-03 | Cerrar matriz RC9 de conector, cara, rol eléctrico y presupuesto PoE | cobertura y corrección sólo de defectos reproducidos | 2,50 |
-| I-04 | Cerrar variantes de jerarquía, racks, equipos y orden ya implementados | parcial; catálogo, variantes de rack y duplicado revisados en laboratorio | 2,50 |
-| I-05 | Cerrar variantes de Click-Click, lotes, reconexión y cables | cobertura y aceptación | 2,50 |
-| I-06 | Completar verificación de Dosen y finales ya soportados en sala | edición, puertos, roles y borrado GUI verificados técnicamente; matriz restante pendiente | 2,50 |
-| I-07 | Decidir modelo de terminales y pasos internos de Dose/panel | decisión física y diseño condicional | 0,00 |
-| A-01 | Cerrar atribución técnica C1 S-38 a S-42 en la candidata vigente | probado_acotado | 1,25 |
-| A-02 | Completar aceptación visual del recorrido administrativo existente | aceptación | 1,25 |
-| A-03 | Conciliar y cerrar atribución de auditoría fuera de las21formas administrativas | integración | 1,25 |
-| A-04 | Cerrar retención operativa, correlación y recuperación de operaciones antiguas | implementación | 1,25 |
-| P-01 | Convertir restauración RC9 de laboratorio en importación normal | implementación API/GUI | 1,36 |
-| P-02 | Previsualizar inválidos y doble ocupación sin perder enlaces | staging y pruebas | 1,36 |
-| P-03 | Exportar JSON actual y original exacto como funciones distintas | implementación API/GUI | 1,36 |
-| P-04 | Demostrar round-trip JSON y preservar extensiones | integración y compatibilidad | 1,36 |
-| P-05 | Cerrar lista de herramientas RC9 restantes y sus equivalentes | definición finita e implementación condicional | 1,36 |
+| I-02 | Cerrar alcance restante de compensación colaborativa y Rehacer | Cierre técnico I02 completo y revisado en fuentes49; instalación49 y aceptación de Wascar pendientes | 2,50 |
+| I-03 | Cerrar matriz RC9 de conector, cara, rol eléctrico y presupuesto PoE | I-03.01 a .06 cerrados técnicamente; límites por ruta registrados y aceptación/instalación pendientes | 2,50 |
+| I-04 | Cerrar variantes de jerarquía, racks, equipos y orden ya implementados | I-04.01–07 cerrados técnicamente; QA local49 reanudable disponible, aceptación final pendiente | 2,50 |
+| I-05 | Cerrar variantes de Click-Click, lotes, reconexión y cables | I-05.01–06 cerrados técnicamente; QA local49 disponible por entrada I04 conservada; aceptación final pendiente | 2,50 |
+| I-06 | Completar verificación de Dosen y finales ya soportados en sala | I-06 completo técnicamente; candidata50 y QA local separada; instalación/aceptación final pendientes | 2,50 |
+| I-07 | Decidir modelo de terminales y pasos internos de Dose/panel | 77–80 completos técnicamente en candidata51; aceptación de Wascar e instalación pendientes | 0,00 |
+| A-01 | Cerrar atribución técnica C1 S-38 a S-42 en la candidata vigente | cerrado_tecnico | 1,25 |
+| A-02 | Completar aceptación visual del recorrido administrativo existente | recorrido delegado verificado; aceptación final pendiente | 1,25 |
+| A-03 | Conciliar y cerrar atribución de auditoría fuera de las21formas administrativas | atribución mínima conciliada y corregida; aceptación final pendiente | 1,25 |
+| A-04 | Cerrar retención operativa, correlación y recuperación de operaciones antiguas | política conservadora y operación técnica verificadas; aceptación final pendiente | 1,25 |
+| P-01 | Convertir restauración RC9 de laboratorio en importación normal | importación normal API/GUI cerrada técnicamente; aceptación final pendiente | 1,36 |
+| P-02 | Previsualizar inválidos y doble ocupación sin perder enlaces | inspección de fuentes incompatibles cerrada técnicamente; aceptación final pendiente | 1,36 |
+| P-03 | Exportar JSON actual y original exacto como funciones distintas | exportación actual y original diferenciados, cerrada técnicamente; aceptación final pendiente | 1,36 |
+| P-04 | Demostrar round-trip JSON y preservar extensiones | ida/vuelta JSON cerrada técnicamente; aceptación final pendiente | 1,36 |
+| P-05 | Cerrar lista de herramientas RC9 restantes y sus equivalentes | completado técnicamente con restauración global poblada; aceptación final pendiente | 1,36 |
 | P-06 | Persistir identidad documental del cliente y branding RC9 | modelo/API/GUI | 1,36 |
 | P-07 | Cerrar formatos existentes y resolver obligación PDF | cobertura y decisión | 1,36 |
 | P-08 | Concluir aceptación de plantillas/favoritos/preferencias existentes | integración final y aceptación | 1,36 |
@@ -401,7 +401,7 @@ Las referencias acreditan sus builds/entornos originales y límites; no se convi
 
 ### I-02 · Cerrar alcance restante de compensación colaborativa y Rehacer
 
-**Situación:** 55 integrado y revisado: catálogo33/8 sin recorte, evidencia/autoridad/consentimiento/inversas/Redo/API/migración49. Regresión R966/966, ROOT155/155, migración26/26 y frontera ROOT49 7/7; roundtrips reales y revisiones distintas. D/VM/QA/paquetes48 conservados.56 sigue en progreso,57 pendiente; sin nueva candidata49 Windows/adopción. Sólo55 obtiene5/12: cierre restante2929/84=34.87;78done201pending1in_progress.
+**Situación:** 57 cerrado con tabla33/8 y82negativos reales Undo/Redo de cambio ajeno; pruebas55/56 reutilizadas por hashes, sin recorte ni cambio de producto. Sólo57 +5/12:2999/84=35.702381;80done200pending0in_progress. D/VM/Windows48 conservados; GUI49QAplanned, candidataWindows49 y aceptación manual/E07 pendientes. Continuar58/I03.01.
 
 **Qué falta:**
 
@@ -409,14 +409,14 @@ Las referencias acreditan sus builds/entornos originales y límites; no se convi
 - [x] I-02.02 · Definir evidencia/consentimiento nuevo para grupos mixtos/reordenados y extremos reservados hoy rechazados.
 - [x] I-02.03 · Por cada inversa incluida: comparar after completo/estado actual, identidad, revisión, autorización y locks; no UPSERT ni desplazar cables actuales.
 - [x] I-02.04 · Implementar alcance contractual pendiente. Un recorte requiere decisión expresa de Wascar.
-- [ ] I-02.05 · Probar cambios ajenos, reutilización UUID, evidencia corrupta, concurrencia/replay/rollback; integrar GUI/manual y revisión distinta.
-- [ ] I-02.06 · Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.
+- [x] I-02.05 · Probar cambios ajenos, reutilización UUID, evidencia corrupta, concurrencia/replay/rollback; integrar GUI/manual y revisión distinta.
+- [x] I-02.06 · Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.
 
 **Se cierra cuando:** Tabla completa soportado/no soportado y motivo; toda inversa prometida tiene prueba de cambios ajenos y QA; un rechazo422 nunca se cuenta como undo cumplido.
 
 **Responsable:** Responsables: Producto/arquitectura; Backend/frontend; Revisor independiente; Wascar para recortes y aceptación. **Dependencias:** I-01; Decisión expresa si se propone limitar Undo/Redo
 
-**Tipo de pendiente:** Implementación backend I-02.04 completada; I-02.05 GUI/manual y ampliación de pruebas en progreso; cierre I02 pendiente. **Peso:** 2,50 puntos. Resultado único de cierre; no sumar sus referencias cruzadas como otras tareas.
+**Tipo de pendiente:** Cierre técnico I02 completo y revisado en fuentes49; instalación49 y aceptación de Wascar pendientes. **Peso:** 2,50 puntos. Resultado único de cierre; no sumar sus referencias cruzadas como otras tareas.
 
 **Criterios:** S-14; S-30; CONTRATO §6 Undo/redo.
 
@@ -424,22 +424,22 @@ Las referencias acreditan sus builds/entornos originales y límites; no se convi
 
 ### I-03 · Cerrar matriz RC9 de conector, cara, rol eléctrico y presupuesto PoE
 
-**Situación:** implementacion: UUID/grupo/tipo, PoE OFF/null≠0, cara única, roles AC y resumen agregado ya existen. Pair no exige igualdad universal de familias de datos ni presupuesto agregado.; integracion: Integradas históricamente QA13; combinación14 final sin acreditar.; prueba: 54-C/23.10 casos concretos;63–68 resumen. Sin matriz completa de presets/conectores/caras/roles.; revision: Favorable acotada; no matriz integral.; qa: QA27/35/59; S-23 visual parcial.
+**Situación:** 59–63 revisados:23 tipos (10RC9+13extensiones),529/729/225 filas de política por definición;21CLR+14Node y focos puros;60 seis casos distintos PG17.11/33controlesHTTP/33tablas;61 8tests+19escenarios+368elegibilidades+6inválidos+99filas y revisión propia.62 tres recorridosGUI/PG sobre pareja49 pinada,92guardadosGUI/23tipos,33presets/452puertos,9tablas,errores atómicos,otra cuenta/recarga/reinicio. L59-02plantillaDC parcial conservado. Sin producto/D/VM/QA/build/instalación/publicación. Sólo59–63+25/12:3209/84=38.202381;86done194pending0in_progress.
 
 **Qué falta:**
 
-- [ ] I-03.01 · Enumerar combinaciones realmente soportadas por RC9adoptada: tipo/grupo, auto/front/rear, inlet/outlet/unspecified y presets.
-- [ ] I-03.02 · Marcar soporte/rechazo/límite; no imponer compatibilidad física nueva por intuición.
-- [ ] I-03.03 · Cubrir grupos gn repetidos, conservación al editar y revalidación de enlaces al cambiar rol.
-- [ ] I-03.04 · Presupuesto nulo/cero/límite/excedido y watts heterogéneos/desconocidos, OFF/AC excluidos. No nueva restricción de suministro sin contrato.
-- [ ] I-03.05 · Recorrido frontal/trasera persistente sobre candidata final, errores atómicos y revisión distinta.
-- [ ] I-03.06 · Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.
+- [x] I-03.01 · Enumerar combinaciones realmente soportadas por RC9adoptada: tipo/grupo, auto/front/rear, inlet/outlet/unspecified y presets.
+- [x] I-03.02 · Marcar soporte/rechazo/límite; no imponer compatibilidad física nueva por intuición.
+- [x] I-03.03 · Cubrir grupos gn repetidos, conservación al editar y revalidación de enlaces al cambiar rol.
+- [x] I-03.04 · Presupuesto nulo/cero/límite/excedido y watts heterogéneos/desconocidos, OFF/AC excluidos. No nueva restricción de suministro sin contrato.
+- [x] I-03.05 · Recorrido frontal/trasera persistente sobre candidata final, errores atómicos y revisión distinta.
+- [x] I-03.06 · Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.
 
 **Se cierra cuando:** Matriz finita sin huecos para combinaciones prometidas, ligada a evidencia o límite explícito; identidad/cables persisten. No certificación de circuito/medio/transceptor/suministro.
 
 **Responsable:** Responsables: Network/producto; Backend/frontend si hay defectos; Revisor distinto y Wascar. **Dependencias:** Referencia RC9 inmutable; Candidata integrada
 
-**Tipo de pendiente:** cobertura y corrección sólo de defectos reproducidos. **Peso:** 2,50 puntos. Resultado único de cierre; no sumar sus referencias cruzadas como otras tareas.
+**Tipo de pendiente:** I-03.01 a .06 cerrados técnicamente; límites por ruta registrados y aceptación/instalación pendientes. **Peso:** 2,50 puntos. Resultado único de cierre; no sumar sus referencias cruzadas como otras tareas.
 
 **Criterios:** S-13; S-22; S-23; CRev4 C.0/C.10.
 
@@ -447,7 +447,7 @@ Las referencias acreditan sus builds/entornos originales y límites; no se convi
 
 ### I-04 · Cerrar variantes de jerarquía, racks, equipos y orden ya implementados
 
-**Situación:** I-04.01–05 completos técnicamente en laboratorio. Borrado individual de final conectado y lote Dose+equipo: cinco conjuntos de impacto exactos, cancelaciones SQL/operaciones/auditoría intactas, dos commits y cable ajeno conservado. Regresión de lote, permisos/replay/conflicto y persistencia comprobados. I-04.06/07 pendientes: candidata final integrada, revisión y aceptación.
+**Situación:** 64/65: nueve focos Edge/PG17.11 PASS sobre misma candidata49 de77archivos: jerarquía, rack/equipo, duplicado, orden/drag/touchcancel, impacto, permisos, lote/replay, homónimosclientes/rename/cambioconselección y trasladoDose/final. Nueve reinicios propios, otra cuenta/recarga, comparaciónSQL y negativos atómicos. Catálogo19familias/23comandos conservado;33actuales separados por ámbito. Entrada QA I04 real start→cuatro roles→marcadorGUI→stop/start→SQL idéntico→stop, datos conservados.8guardasROOT/R,guía8recorridos,4casosgeneralesactualizadossigueplanned+QA190planned. Revisiónindependiente favorable;sinproducto/SQL/deps/build/VM/D/QAanterior/commits/push. Sólo64–65+5/7:3209/84→467/12=38.916667;88done192pending0in_progress.
 
 **Qué falta:**
 
@@ -456,14 +456,14 @@ Las referencias acreditan sus builds/entornos originales y límites; no se convi
 - [x] I-04.03 · Duplicado sin/con cables y reserved confirmado válido; conservar negativos existentes.
 - [x] I-04.04 · Flechas/drag/táctil según controles ofrecidos; orden documental y local/cross sin inventar posiciónU.
 - [x] I-04.05 · Borrado individual/conjunto con objetos de sala y cables incidentes: commit único, impacto/cancelación exactos.
-- [ ] I-04.06 · Repetir sólo focos afectados en candidata final con segunda cuenta/reinicio; revisión y guiones faltantes.
-- [ ] I-04.07 · Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.
+- [x] I-04.06 · Repetir sólo focos afectados en candidata final con segunda cuenta/reinicio; revisión y guiones faltantes.
+- [x] I-04.07 · Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.
 
 **Se cierra cuando:** Cada operación ofrecida tiene trayectoria positiva/negativos pertinentes por versión; huecos de evidencia cerrados sin declarar funciones inexistentes; QA visible de Wascar.
 
 **Responsable:** Responsables: Inventario/frontend y QA; Revisor independiente; Wascar. **Dependencias:** I-06; Candidata estable
 
-**Tipo de pendiente:** parcial; catálogo, variantes de rack y duplicado revisados en laboratorio. **Peso:** 2,50 puntos. Resultado único de cierre; no sumar sus referencias cruzadas como otras tareas.
+**Tipo de pendiente:** I-04.01–07 cerrados técnicamente; QA local49 reanudable disponible, aceptación final pendiente. **Peso:** 2,50 puntos. Resultado único de cierre; no sumar sus referencias cruzadas como otras tareas.
 
 **Criterios:** S-08; S-09; S-10; S-11; S-12; S-24; S-25; S-27; S-28; S-29.
 
@@ -471,22 +471,22 @@ Las referencias acreditan sus builds/entornos originales y límites; no se convi
 
 ### I-05 · Cerrar variantes de Click-Click, lotes, reconexión y cables
 
-**Situación:** implementacion: Todas las familias existen, incluida GUI57 de pares atómicos y cinco patch/nota/color/desconexión58.; integracion: Históricamente QA29/30; combinación14 no probada por esas ejecuciones.; prueba: PG competencia/uncommit/ámbitos; GUI incertidumbre/reserved/412 y edición. No matriz visual completa cross/roles/carreras/reconexión reservada/cancelar.; revision: Acotada y con atribución de recorridos realmente repetidos.; qa: Casos disponibles históricos no equivalen a aprobación.
+**Situación:** 66–71: seis focosGUI Edge/PG17.11 sobre los mismos77archivos49 y una carreraAPI1/1PASS. Local/cross/sala/frente/trasera; reservas canceladas/confirmadas y origenfree→disabled revalidado. Reconexión cancelada/ocupado/disabled/faulty/reserved/ajeno preserva cable completo/vecino. Dos técnicos scopedGUI, ganador/conflicto412/borrador/revisión explícita. Precedencia colores y literales UIENDEES, unCSVconexiones/tresHTMLcliente,4recibos persistidos. Lote57yeditor58 actuales con replay/parches/cancelación. Revisión distinta y guía5casos en laboratorioI04existente49;195casosgenerales,191–195planned,estadospreviosconservados. Sin producto/SQL/deps/build/VM/D/commits/push; sólo66–71 +5/2,497/12=41.416667,94done186pending.
 
 **Qué falta:**
 
-- [ ] I-05.01 · Matriz local/cross/sala y reserved positivo/negativo con origen revalidado.
-- [ ] I-05.02 · Reconexión cancelada y a ocupado/disabled/faulty/reserved/ajeno conserva UUID/atributos/extremo previo.
-- [ ] I-05.03 · Dos técnicos en GUI: un éxito y conflicto explicado sin borrador perdido; aprovechar prueba API existente.
-- [ ] I-05.04 · Precedencia color manual y literalidad de notas/labels en UI e informes EN/DE/ES.
-- [ ] I-05.05 · Corregir sólo fallos reproducidos y registrar build/pruebas/revisión/QA.
-- [ ] I-05.06 · Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.
+- [x] I-05.01 · Matriz local/cross/sala y reserved positivo/negativo con origen revalidado.
+- [x] I-05.02 · Reconexión cancelada y a ocupado/disabled/faulty/reserved/ajeno conserva UUID/atributos/extremo previo.
+- [x] I-05.03 · Dos técnicos en GUI: un éxito y conflicto explicado sin borrador perdido; aprovechar prueba API existente.
+- [x] I-05.04 · Precedencia color manual y literalidad de notas/labels en UI e informes EN/DE/ES.
+- [x] I-05.05 · Corregir sólo fallos reproducidos y registrar build/pruebas/revisión/QA.
+- [x] I-05.06 · Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.
 
 **Se cierra cuando:** Todas las variantes prometidas conservan extremos/identidad/atributos, atomicidad y Click-Click; pruebas/revisión y QA visibles vinculados a versión.
 
 **Responsable:** Responsables: Backend/frontend/network; Revisor QA distinto; Wascar. **Dependencias:** I-03; P-10; Candidata final
 
-**Tipo de pendiente:** cobertura y aceptación. **Peso:** 2,50 puntos. Resultado único de cierre; no sumar sus referencias cruzadas como otras tareas.
+**Tipo de pendiente:** I-05.01–06 cerrados técnicamente; QA local49 disponible por entrada I04 conservada; aceptación final pendiente. **Peso:** 2,50 puntos. Resultado único de cierre; no sumar sus referencias cruzadas como otras tareas.
 
 **Criterios:** S-15; S-16; S-17; S-18; S-19; S-20; S-21; S-23; CRev4 C.0.
 
@@ -494,22 +494,22 @@ Las referencias acreditan sus builds/entornos originales y límites; no se convi
 
 ### I-06 · Completar verificación de Dosen y finales ya soportados en sala
 
-**Situación:** I-06.02 cerrado técnicamente: Edge/PG17.11 PASS32,719s,16 commits para todos los campos ofrecidos en Dose/final, roles power en puertos sin cable, gn repetido por grupo/ID, metadatos/cables exactos,7 rechazos atómicos y persistencia. Regresión edición nueva PASS27,562s. Revisión distinta3focos/13mutaciones. Borrado individual/conjunto con impacto aceptado en I-04.05, evidencia anterior identificada. No completa soporte/plantillas/AP, rutas/informes/revocación, ocupación lógica, integración o QA de I-06.
+**Situación:** 72–76: matriz genérico/BASE AP/plantilla privada-compartida/perfil físico; ocho API PG17.11 PASS, rutas Edge con dosCSV/HTML español y15negativos14tablas exactas tras revocación. Una ocupación por UUID/UNIQUE; face no crea terminal. AP comercial standalone Mover corregido tras rojo49, migración050 aditiva y publicación50 completa78archivos; ocho CLR migración/grants y dos inversos nativos Undo/Redo PASS. Regresión ediciónGUI16commits/siete negativos; QAentrada50 propia reanudable, cinco casos planned,195anteriores exactos. No aplazamiento externo; I07 conserva decisión/peso0. .02 intacto. Sin D/VM/instalación/commits/push; empaquetado/backup50 y aceptación pendientes.
 
 **Qué falta:**
 
-- [ ] I-06.01 · Relacionar soporte real por operación/plantilla/AP y conservarlo.
+- [x] I-06.01 · Relacionar soporte real por operación/plantilla/AP y conservarlo.
 - [x] I-06.02 · Cerrar edición/renombrado/puertos/roles/borrado con impacto de objetos de sala ofrecidos por GUI.
-- [ ] I-06.03 · Verificar extremos/rutas en consultas, informes y avisos tras mover y revocar permisos.
-- [ ] I-06.04 · Documentar una ocupación por puerto lógico y separar I-07.
-- [ ] I-06.05 · Si se propone aplazar, decisión expresa de Wascar; no inferirla del PLAN contradictorio.
-- [ ] I-06.06 · Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.
+- [x] I-06.03 · Verificar extremos/rutas en consultas, informes y avisos tras mover y revocar permisos.
+- [x] I-06.04 · Documentar una ocupación por puerto lógico y separar I-07.
+- [x] I-06.05 · Si se propone aplazar, decisión expresa de Wascar; no inferirla del PLAN contradictorio.
+- [x] I-06.06 · Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.
 
 **Se cierra cuando:** Operaciones externas de Dose/final probadas como objetos de sala con topología/ámbitos exactos y QA; cualquier aplazamiento tiene decisión expresa.
 
 **Responsable:** Responsables: Network/producto; Backend/frontend; Revisor independiente; Wascar. **Dependencias:** I-03; I-04; I-05; P-06/P-07
 
-**Tipo de pendiente:** edición, puertos, roles y borrado GUI verificados técnicamente; matriz restante pendiente. **Peso:** 2,50 puntos. Resultado único de cierre; no sumar sus referencias cruzadas como otras tareas.
+**Tipo de pendiente:** I-06 completo técnicamente; candidata50 y QA local separada; instalación/aceptación final pendientes. **Peso:** 2,50 puntos. Resultado único de cierre; no sumar sus referencias cruzadas como otras tareas.
 
 **Criterios:** S-07; S-21; S-23; S-24; CONTRATO Dose/final.
 
@@ -517,20 +517,20 @@ Las referencias acreditan sus builds/entornos originales y límites; no se convi
 
 ### I-07 · Decidir modelo de terminales y pasos internos de Dose/panel
 
-**Situación:** implementacion: No modelo acordado/implementado de entrada fija+salida latiguillo simultáneas; face no crea terminal.; integracion: No integrado por falta de contrato físico explícito.; prueba: Conexiones externas no demuestran continuidad interna.; revision: Sin diseño pasante adoptado.; qa: No anunciado/disponible como ruta completa.
+**Situación:** 01.12.2026: Wascar confirmó1+2. Ruta pasiva de datos y ACdocumental, sin circuitos/fuente activa inferidos. Contrato previo, propiedad reservada y SQL051 aditiva, candidate51-04 completa79archivos. API14/14, CLR23/23, native37+ACL/preflight, Node1478/1478, EdgeENDEES/390px, backupPG70tablas/132partes exactas+UndoRedo y concurrenciaRC/RR. QAentrada propia reanudable14tablas exactas trasstop/start, finaldetenida. Sin D/VM/QAprevia/commits/push; empaquetado51 y aceptación final no acreditados.
 
 **Qué falta:**
 
-- [ ] I-07.01 · Acordar ejemplos físicos requeridos, separando datos/PoE/AC.
-- [ ] I-07.02 · Definir identidades de terminal/paso, ocupación y Click-Click antes de código.
-- [ ] I-07.03 · Decidir si la primera entrega promete ruta pasante o límite expreso; separado de Dose/final ya requerido.
-- [ ] I-07.04 · Sólo si incluido: diseño/migración y pruebas dos enlaces externos+paso interno sin doble ocupación ambigua; revisión network/arquitectura.
+- [x] I-07.01 · Acordar ejemplos físicos requeridos, separando datos/PoE/AC.
+- [x] I-07.02 · Definir identidades de terminal/paso, ocupación y Click-Click antes de código.
+- [x] I-07.03 · Decidir si la primera entrega promete ruta pasante o límite expreso; separado de Dose/final ya requerido.
+- [x] I-07.04 · Sólo si incluido: diseño/migración y pruebas dos enlaces externos+paso interno sin doble ocupación ambigua; revisión network/arquitectura.
 
 **Se cierra cuando:** Decisión trazable soporte/límite revisada. Si incluida, implementación/pruebas/QA propias. No deducir continuidad por una cara ni bloquear automáticamente CRUD externo.
 
 **Responsable:** Responsables: Wascar para necesidad/límite; Network/arquitectura; Equipo sólo para alcance acordado. **Dependencias:** Decisión física de Wascar
 
-**Tipo de pendiente:** decisión física y diseño condicional. **Peso:** 0,00 puntos. Modelo físico interno no confirmado paraS1–S4; investigación/decisión registrada fuera de los100puntos.
+**Tipo de pendiente:** 77–80 completos técnicamente en candidata51; aceptación de Wascar e instalación pendientes. **Peso:** 0,00 puntos. Modelo físico interno no confirmado paraS1–S4; investigación/decisión registrada fuera de los100puntos.
 
 **Criterios:** CONTRATO §4; CONTRATO-INVENTARIO incertidumbre Dose; S-23 si se promete ruta pasante.
 
@@ -541,21 +541,21 @@ Las referencias acreditan sus builds/entornos originales y límites; no se convi
 
 ### A-01 · Cerrar atribución técnica C1 S-38 a S-42 en la candidata vigente
 
-**Situación:** API y panel ya existen, con pruebas históricas y regresión C1 10/10 M3 db5aa9. No está demostrado un defecto nuevo de esos mecanismos; tampoco se transfieren a app03/VM por defecto.
+**Situación:** C1 S38..42 atribuidos a candidata completa51-A01-01. Evidencia histórica reutilizada como referencia; nuevas ejecuciones C1 TCP15/15 y MFA/HTTP59/59 con PG17.11, código/SQL/GUI identificados y revisión distinta. Defecto desafío al desactivar/reactivar reproducido y corregido en la TX; D y aceptación visual A02 conservadas.
 
 **Qué falta:**
 
-- [ ] A-01.01 · Registrar candidata/DDL/GUI/instancia y relación de fuentes con pruebas C1 existentes.
-- [ ] A-01.02 · Después de cambios MFA ejecutar sólo focos afectados: misma sesión tras retirar última vía, unión de concesiones, último admin y suplente activo/global, password/reset/desactivación/reactivación, revocación de tokens/desafíos y replay que conserva sesión nueva.
-- [ ] A-01.03 · Mantener commit conjunto/revisión/operation/audit y negativos de fallo; comprobar logs capturados con marcadores sintéticos tras añadir factor/recuperación.
-- [ ] A-01.04 · Revisión distinta y matriz criterio→ejecución/build/resultado/límite; no forzar fallos de último admin en cuentas reales.
-- [ ] A-01.05 · Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.
+- [x] A-01.01 · Registrar candidata/DDL/GUI/instancia y relación de fuentes con pruebas C1 existentes.
+- [x] A-01.02 · Después de cambios MFA ejecutar sólo focos afectados: misma sesión tras retirar última vía, unión de concesiones, último admin y suplente activo/global, password/reset/desactivación/reactivación, revocación de tokens/desafíos y replay que conserva sesión nueva.
+- [x] A-01.03 · Mantener commit conjunto/revisión/operation/audit y negativos de fallo; comprobar logs capturados con marcadores sintéticos tras añadir factor/recuperación.
+- [x] A-01.04 · Revisión distinta y matriz criterio→ejecución/build/resultado/límite; no forzar fallos de último admin en cuentas reales.
+- [x] A-01.05 · Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.
 
 **Se cierra cuando:** S-38..42 tienen atribución actual y regresión pertinente posterior a cambios, conservando límites. Logs stdout/stderr ya ensayados no se declaran universalmente ausentes de secretos.
 
 **Responsable:** Desarrollo: Identidad de fuentes y validación focal/revisión; Wascar: No sustituye aceptación visual A-02; Entorno: Laboratorio nuevo con cuentas sintéticas; no credenciales reales. **Dependencias:** F-10; F-11; F-12
 
-**Tipo de pendiente:** probado_acotado. **Peso:** 1,25 puntos. Resultado único de cierre; no sumar sus referencias cruzadas como otras tareas.
+**Tipo de pendiente:** cerrado_tecnico. **Peso:** 1,25 puntos. Resultado único de cierre; no sumar sus referencias cruzadas como otras tareas.
 
 **Criterios:** S-38; S-39; S-40; S-41; S-42.
 
@@ -563,21 +563,21 @@ Las referencias acreditan sus builds/entornos originales y límites; no se convi
 
 ### A-02 · Completar aceptación visual del recorrido administrativo existente
 
-**Situación:** Alta guiada, grupos de personas/clientes separados, relaciones UUID, efectivos con origen, sesiones y auditoría ya implementados/integrados históricamente. Preview administración-arbol no certifica producto ni sustituye estos recorridos.
+**Situación:** 01.12:86 ejecutado por Codex por delegación expresa de Wascar, en Edge/PG17.11 aislados sobre51-A01-01. Cuatro enlaces reales, ambos tipos/homónimos, UUID y foco, efectivos y noherencia contrastados. Revisión distinta y conciliaciónv5 limitadas al actor;87–89 conservan su prueba anterior sin crédito adicional.90 y aceptación objetivo pendientes; no es Pass de Wascar. D/VM/QA previa conservados.
 
 **Qué falta:**
 
-- [ ] A-02.01 · Wascar recorre usuario→pertenencias→efectivos y grupo→miembros/concesiones; ambas clases de grupo, homónimos y varios padres explícitos sin herencia AD.
-- [ ] A-02.02 · Comprobar retiro con sesión abierta y actualización de lectura/escritura sin logout; S-38 no exige push universal que borre todo dato ya renderizado.
-- [ ] A-02.03 · Recorrer reset/estado/sesiones/auditoría y altas/navegación; registrar lugar exacto donde haya pérdida de contexto, legibilidad o accesibilidad, versión y navegador.
-- [ ] A-02.04 · Conservar resultados previos y marcar cambios de versión; corregir sólo observaciones concretas y repetir focos. Probar teclado/voz habitual en su ámbito sin rediseñar RC9.
+- [x] A-02.01 · Wascar o Codex por delegación expresa de Wascar recorre usuario→pertenencias→efectivos y grupo→miembros/concesiones; ambas clases de grupo, homónimos y varios padres explícitos sin herencia AD.
+- [x] A-02.02 · Comprobar retiro con sesión abierta y actualización de lectura/escritura sin logout; S-38 no exige push universal que borre todo dato ya renderizado.
+- [x] A-02.03 · Recorrer reset/estado/sesiones/auditoría y altas/navegación; registrar lugar exacto donde haya pérdida de contexto, legibilidad o accesibilidad, versión y navegador.
+- [x] A-02.04 · Conservar resultados previos y marcar cambios de versión; corregir sólo observaciones concretas y repetir focos. Probar teclado/voz habitual en su ámbito sin rediseñar RC9.
 - [ ] A-02.05 · Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.
 
 **Se cierra cuando:** Resultados por caso/build conservados y observaciones administrativas resueltas/aceptadas expresamente por Wascar. Disponible no equivale a Pass; relación/árbol no se reinventa como AD.
 
 **Responsable:** Desarrollo: Preparar guiones/cuentas, corregir defectos y documentar disponibilidad; Wascar: Ejecutar/aceptar recorrido visual y observaciones; Entorno: Instancia/browsers concretos; no trasladar cuentas preparadas de LEAO a VM. **Dependencias:** A-01; F-11; C4: candidata/instancia QA seleccionada y guiones disponibles
 
-**Tipo de pendiente:** aceptación. **Peso:** 1,25 puntos. Resultado único de cierre; no sumar sus referencias cruzadas como otras tareas.
+**Tipo de pendiente:** recorrido delegado verificado; aceptación final pendiente. **Peso:** 1,25 puntos. Resultado único de cierre; no sumar sus referencias cruzadas como otras tareas.
 
 **Criterios:** S-38; S-39; S-41; S-42; S-47; rev4 C.19.
 
@@ -585,21 +585,21 @@ Las referencias acreditan sus builds/entornos originales y límites; no se convi
 
 ### A-03 · Conciliar y cerrar atribución de auditoría fuera de las21formas administrativas
 
-**Situación:** 21formas ya capturan contexto mínimo y tienen GUI tipada. El mapa mantiene parcial cobertura/atribución de otras acciones, especialmente inventario/intercambio/operación; no hay autorización para rellenar histórico ausente.
+**Situación:** 01.12:75etiquetas externas enumeradas por productor; metadatos publicados separados de campos privados/desconocidos/noaplicables. IDs finitos de intención y pares de revisión observados MFA/recuperación corregidos tras rojos. Perfil21v1/notRecorded y SQL001–051 intactos. Candidata completa51-A03-01, regresión165/Node185,12focosinventario distintos yGUI EN/DE/ES revisados. No contexto universal, backfill, rawJSONpúblico ni operadorSO inferido; QA instalada/aceptaciónWascar pendientes. D/VM/paso90aplazado conservados.
 
 **Qué falta:**
 
-- [ ] A-03.01 · Enumerar acciones actuales fuera21 y contrastar actorUUID, cliente/ámbito cuando aplica, objetos directos, horaUTC, revisiones, outcome y request contra lo realmente capturado/publicado.
-- [ ] A-03.02 · Registrar diferencia concreta por acción; implementar sólo atribución mínima faltante con fallo que revierta mutation/operation/audit, sin JSON arbitrario/secretos.
-- [ ] A-03.03 · Verificar lectura honesta y aislamiento/rollback/replay de familias afectadas; contexto antiguo ausente permanece notRecorded.
-- [ ] A-03.04 · Coordinar con C2/C3/C5 para que cada familia conserve su evidencia y sólo se contabilice una vez.
-- [ ] A-03.05 · Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.
+- [x] A-03.01 · Enumerar acciones actuales fuera21 y contrastar actorUUID, cliente/ámbito cuando aplica, objetos directos, horaUTC, revisiones, outcome y request contra lo realmente capturado/publicado.
+- [x] A-03.02 · Registrar diferencia concreta por acción; implementar sólo atribución mínima faltante con fallo que revierta mutation/operation/audit, sin JSON arbitrario/secretos.
+- [x] A-03.03 · Verificar lectura honesta y aislamiento/rollback/replay de familias afectadas; contexto antiguo ausente permanece notRecorded.
+- [x] A-03.04 · Coordinar con C2/C3/C5 para que cada familia conserve su evidencia y sólo se contabilice una vez.
+- [x] A-03.05 · Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.
 
 **Se cierra cuando:** Cada acción contratada actual tiene cobertura mínima o limitación explícita sin inventar histórico; cambios y registro atómicos probados y lectura administrativa entendible.
 
 **Responsable:** Desarrollo: Matriz de cobertura, correcciones demostradas y revisión; Wascar: QA de lectura administrativa cuando se integre; Entorno: PG real y candidata identificada. **Dependencias:** C2/C3/C5: inventario/import-export/backup que producen esos eventos; A-01
 
-**Tipo de pendiente:** integración. **Peso:** 1,25 puntos. Resultado único de cierre; no sumar sus referencias cruzadas como otras tareas.
+**Tipo de pendiente:** atribución mínima conciliada y corregida; aceptación final pendiente. **Peso:** 1,25 puntos. Resultado único de cierre; no sumar sus referencias cruzadas como otras tareas.
 
 **Criterios:** S-42; CONTRATO §4 operación/auditoría/revisión; rev4 C.14.
 
@@ -607,21 +607,21 @@ Las referencias acreditan sus builds/entornos originales y límites; no se convi
 
 ### A-04 · Cerrar retención operativa, correlación y recuperación de operaciones antiguas
 
-**Situación:** Operaciones y auditoría durables existentes; consulta administrativa paginada y contexto ya implementados. No hay política completa de purga/caducidad; marcas canceladas no se purgan para evitar reejecución antigua.
+**Situación:** 01.12.2026: 30d como mínimo, sin TTL/purga automática de recibos, fences, auditoría o evidencia. Consulta/replay antiguos sujetos a autorización actual; evidencia parcial ausente rechaza sin reconstrucción. Correlación request/event donde consta y trace sólo observado en503/log. Manual y exportador offline de UUID/UTC con contrato cerrado, sin nombres/cuerpos, probados con páginasHTTP reales. Se reutiliza candidata completa51-A03-01 sin modificar producto, SQL, dependencias, D o VM.
 
 **Qué falta:**
 
-- [ ] A-04.01 · Concretar retención30d de resultados y tratamiento de peticiones/replays después de caducidad; proteger cancelaciones/tombstones y compensaciones que dependan de evidencia.
-- [ ] A-04.02 · Definir retención/correlación de auditoría/logs y procedimiento operativo de consulta/exportación saneada; no suponer que debe añadirse Serilog o un endpoint nuevo si lo existente cubre el uso.
-- [ ] A-04.03 · Ensayar frontera temporal, petición antigua/cancelada y evidencia ausente: no reejecutar silenciosamente ni reconstruir desde el navegador.
-- [ ] A-04.04 · Documentar qué se conserva/borra y qué recuperación/compensación deja de estar disponible; vincular request/event/trace sin secretos.
-- [ ] A-04.05 · Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.
+- [x] A-04.01 · Concretar retención30d de resultados y tratamiento de peticiones/replays después de caducidad; proteger cancelaciones/tombstones y compensaciones que dependan de evidencia.
+- [x] A-04.02 · Definir retención/correlación de auditoría/logs y procedimiento operativo de consulta/exportación saneada; no suponer que debe añadirse Serilog o un endpoint nuevo si lo existente cubre el uso.
+- [x] A-04.03 · Ensayar frontera temporal, petición antigua/cancelada y evidencia ausente: no reejecutar silenciosamente ni reconstruir desde el navegador.
+- [x] A-04.04 · Documentar qué se conserva/borra y qué recuperación/compensación deja de estar disponible; vincular request/event/trace sin secretos.
+- [x] A-04.05 · Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.
 
 **Se cierra cuando:** Política explícita y comprobada en frontera30d, sin resucitar operaciones canceladas ni afirmar éxito incierto; auditoría/logs consultables/correlacionables sin secretos y manual fiel.
 
 **Responsable:** Desarrollo: Política técnica, implementación y prueba; Wascar: Validar necesidades operativas si afectan conservación acordada; Entorno: Laboratorio con reloj/fechas de fixture y destinos privados. **Dependencias:** A-03; C5: retención y respaldo operativo
 
-**Tipo de pendiente:** implementación. **Peso:** 1,25 puntos. Resultado único de cierre; no sumar sus referencias cruzadas como otras tareas.
+**Tipo de pendiente:** política conservadora y operación técnica verificadas; aceptación final pendiente. **Peso:** 1,25 puntos. Resultado único de cierre; no sumar sus referencias cruzadas como otras tareas.
 
 **Criterios:** CONTRATO §6: retención inicial30d/idempotencia; S-27; S-28; S-42; rev4 C.14.
 
@@ -632,23 +632,23 @@ Las referencias acreditan sus builds/entornos originales y límites; no se convi
 
 ### P-01 · Convertir restauración RC9 de laboratorio en importación normal
 
-**Situación:** implementacion: rc9_restore.py analiza/importa v0.8 a lab nuevo, conserva propiedades/original y mapea UUID. No rutas imports/preview/commit ni GUI upload localizadas.; integracion: Conversión/Restore de datos existente no es flujo normal de producto.; prueba: 04.10 y20.10:10clientes/68racks/311equipos/5408puertos/623cables; comparación10tablas y restorePGnuevo. Sin import normal autenticado.; revision: Conversión/restauración revisadas; flujo nuevo aún no.; qa: QA11 inspecciona copia, no preview/commit de usuario.
+**Situación:** 01.12.2026: importación aditiva normal autenticada stage/preview/commit desde Administración. RC9 proyecto0.8 (full/cliente indistinguibles), rack0.8-rack/legacy y nativosv1/v2 clasificados; originales exactos durables y descargables antes del inventario. Plan inmutable y UUID por plan, sin fusión por nombres ni aplanamiento nativo. Commit atómico, permisos actuales y fences en los tres pasos. Candidata completa51-P01-02,79archivos;30pruebasnuevas+29regresiónseleccionadasPASS,Node40 y GUIEdgePG17real10clientes. D/VM/instalaciones conservados.
 
 **Qué falta:**
 
-- [ ] P-01.01 · Clasificar backup multicliente frente JSON cliente/rack por formato/versión, sin aplanar ni fusionar nombres.
-- [ ] P-01.02 · Plan explícito destino/creación/mapeo por identidad y permisos; original exacto antes de confirmar.
-- [ ] P-01.03 · API staging/preview/commit con revisión/actor/CSRF/idempotencia/auditoría y capacidad de transferencia vigente.
-- [ ] P-01.04 · Reutilizar análisis validado; no convertir SQL generado por herramienta lab en entrada externa. Contrastar grupos/campos no soportados.
-- [ ] P-01.05 · GUI archivo→compatibilidad/plan→confirmación→commit→recarga y recuperación de incertidumbre.
-- [ ] P-01.06 · E2E10clientes, revocación/fallo mitad y revisión distinta.
-- [ ] P-01.07 · Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.
+- [x] P-01.01 · Clasificar backup multicliente frente JSON cliente/rack por formato/versión, sin aplanar ni fusionar nombres.
+- [x] P-01.02 · Plan explícito destino/creación/mapeo por identidad y permisos; original exacto antes de confirmar.
+- [x] P-01.03 · API staging/preview/commit con revisión/actor/CSRF/idempotencia/auditoría y capacidad de transferencia vigente.
+- [x] P-01.04 · Reutilizar análisis validado; no convertir SQL generado por herramienta lab en entrada externa. Contrastar grupos/campos no soportados.
+- [x] P-01.05 · GUI archivo→compatibilidad/plan→confirmación→commit→recarga y recuperación de incertidumbre.
+- [x] P-01.06 · E2E10clientes, revocación/fallo mitad y revisión distinta.
+- [x] P-01.07 · Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.
 
 **Se cierra cuando:** Usuario capacitado importa archivo desde GUI/API con diez clientes/jerarquía/topología correctos, sin aplanamiento ni restos; evidencia/version/revisión/QA.
 
 **Responsable:** Responsables: Backend/database/frontend; Revisor independiente; Wascar. **Dependencias:** P-02; P-03 para original; Autenticación MFA estable
 
-**Tipo de pendiente:** implementación API/GUI. **Peso:** 1,36 puntos. Resultado único de cierre; no sumar sus referencias cruzadas como otras tareas.
+**Tipo de pendiente:** importación normal API/GUI cerrada técnicamente; aceptación final pendiente. **Peso:** 1,36 puntos. Resultado único de cierre; no sumar sus referencias cruzadas como otras tareas.
 
 **Criterios:** S-31; S-32; S-07; CRev4 C.0.
 
@@ -656,22 +656,22 @@ Las referencias acreditan sus builds/entornos originales y límites; no se convi
 
 ### P-02 · Previsualizar inválidos y doble ocupación sin perder enlaces
 
-**Situación:** implementacion: Conversor lab rechaza connection_occupied; no UI staging que conserve y muestre ambos enlaces incompatibles completos.; integracion: Sin preview de colisiones de producto localizado.; prueba: Golden RC9 justifica requisito; rechazo no es preview íntegro.; revision: No revisión de staging/resolución completo.; qa: No habilitado.
+**Situación:** 01.12.2026: visor por aparición, registros/enlaces/referencias paginados, todos los propietarios y usos, texto UTF-8 estricto o bytes hex completos y descarga exacta. Incompatibles pendientes: corregir origen y subir etapa nueva, sin editor de reparación ni elección de cable. Revisión distinta retira confirmación; revalidación servidor P01 conservada. Tres defectos reproducidos y corregidos (null antes de stage, alias Unicode y fuentes nativas duplicadas/recibos históricos). Candidata completa 51-P02-02, 79 archivos; 38 pruebas nuevas, 59 regresión pertinente, Node54 y GUI Edge/PG17 reales PASS. No instalada ni incorporada al laboratorio manual P01/Demo50. D y VM conservados.
 
 **Qué falta:**
 
-- [ ] P-02.01 · Preservar original/hash íntegros también si no se normaliza; límites de tamaño/tipo.
-- [ ] P-02.02 · Mostrar todos los objetos/enlaces/ocupaciones e IDs/extremos; nunca elegir cable arbitrario.
-- [ ] P-02.03 · Resolver explícitamente o dejar pendiente; nunca falso committed de import incompatible/parcial.
-- [ ] P-02.04 · Revisión/actor/permiso cambiados invalidan plan; revalidar al commit.
-- [ ] P-02.05 · JSON inválido, duplicados/dangling/grupos ambiguos/doble ocupación y fallo mitad/auditoría: cero efectos y original intacto.
-- [ ] P-02.06 · Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.
+- [x] P-02.01 · Preservar original/hash íntegros también si no se normaliza; límites de tamaño/tipo.
+- [x] P-02.02 · Mostrar todos los objetos/enlaces/ocupaciones e IDs/extremos; nunca elegir cable arbitrario.
+- [x] P-02.03 · Resolver explícitamente o dejar pendiente; nunca falso committed de import incompatible/parcial.
+- [x] P-02.04 · Revisión/actor/permiso cambiados invalidan plan; revalidar al commit.
+- [x] P-02.05 · JSON inválido, duplicados/dangling/grupos ambiguos/doble ocupación y fallo mitad/auditoría: cero efectos y original intacto.
+- [x] P-02.06 · Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.
 
 **Se cierra cuando:** Se ven ambos enlaces y el original se conserva; ningún commit normal sin resolver, fallos sin restos, revisión distinta y QA.
 
 **Responsable:** Responsables: Backend/frontend; QA/revisor distinto; Wascar. **Dependencias:** P-01
 
-**Tipo de pendiente:** staging y pruebas. **Peso:** 1,36 puntos. Resultado único de cierre; no sumar sus referencias cruzadas como otras tareas.
+**Tipo de pendiente:** inspección de fuentes incompatibles cerrada técnicamente; aceptación final pendiente. **Peso:** 1,36 puntos. Resultado único de cierre; no sumar sus referencias cruzadas como otras tareas.
 
 **Criterios:** S-32; S-33; CRev4 C.0.
 
@@ -679,22 +679,22 @@ Las referencias acreditan sus builds/entornos originales y límites; no se convi
 
 ### P-03 · Exportar JSON actual y original exacto como funciones distintas
 
-**Situación:** implementacion: GETproject es consultaSQL, no exportRC9. Original/mapeos archivados por herramienta lab; no rutas/UI exportJSON/original localizadas en producto. R3 histórico es distinto.; integracion: Sin flujo producto actual/original identificado.; prueba: Preservación original y reportes exactos no prueban exportJSONnormal.; revision: Sin revisión de ese flujo.; qa: No disponible como exportJSONnormal.
+**Situación:** 01.12.2026: contrato cliente/rack/copia global/original conciliado. Nuevo rack y componente conectado desde snapshot SQL autorizado, UUID estables y cierre por cables/montajes/jerarquía, sin truncación. Cliente/copia global/original P01/P02 reutilizados. Recibos propios, autorización actual, auditoría atómica y descarga verificada; referencia GUI persistente, recuperación GET-only y rack borrado/históricoN-M. Candidata completa51-P03-02,79archivos;32nuevas,97regresión,54Node y GUI Edge/PG17 PASS con7transferencias/6rutas. Ensayo cliente existente repetido sobre51 con reinicio host. No instalada; D/VM/laboratorio manualP01/Demo50 conservados.
 
 **Qué falta:**
 
-- [ ] P-03.01 · Contrato export cliente/rack/backup acordado con revisión fuente y mapeo serverUUID↔IDexportable estable.
-- [ ] P-03.02 · Exportar estado actual desde snapshot autorizado, no archivo importado/localStorage.
-- [ ] P-03.03 · Descargar original byteidéntico desde procedencia persistida segura, rotulado distinto.
-- [ ] P-03.04 · Permiso transferencia/ámbito/actor/CSRF/revisión/recibo/auditoría y recuperación sin filtrar ajenos.
-- [ ] P-03.05 · Validación/tamaño/hash/descarga segura; escritura→actual cambiado→originalSHAigual; revocación/replay/reinicio/revisión/QA.
-- [ ] P-03.06 · Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.
+- [x] P-03.01 · Contrato export cliente/rack/backup acordado con revisión fuente y mapeo serverUUID↔IDexportable estable.
+- [x] P-03.02 · Exportar estado actual desde snapshot autorizado, no archivo importado/localStorage.
+- [x] P-03.03 · Descargar original byteidéntico desde procedencia persistida segura, rotulado distinto.
+- [x] P-03.04 · Permiso transferencia/ámbito/actor/CSRF/revisión/recibo/auditoría y recuperación sin filtrar ajenos.
+- [x] P-03.05 · Validación/tamaño/hash/descarga segura; escritura→actual cambiado→originalSHAigual; revocación/replay/reinicio/revisión/QA.
+- [x] P-03.06 · Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.
 
 **Se cierra cuando:** Actual refleja commits vigentes y original conserva hash; funciones separadas respetan permisos, prueba/revisión/QA por versión.
 
 **Responsable:** Responsables: Backend/frontend; Revisor independiente; Wascar. **Dependencias:** P-01; P-04
 
-**Tipo de pendiente:** implementación API/GUI. **Peso:** 1,36 puntos. Resultado único de cierre; no sumar sus referencias cruzadas como otras tareas.
+**Tipo de pendiente:** exportación actual y original diferenciados, cerrada técnicamente; aceptación final pendiente. **Peso:** 1,36 puntos. Resultado único de cierre; no sumar sus referencias cruzadas como otras tareas.
 
 **Criterios:** S-34; S-35; S-37; CRev4 C.0.
 
@@ -702,22 +702,22 @@ Las referencias acreditan sus builds/entornos originales y límites; no se convi
 
 ### P-04 · Demostrar round-trip JSON y preservar extensiones
 
-**Situación:** implementacion: properties/rc9OriginalId conservan parte de datos; metadata global no modelada sólo archivada. Sin exportactual→reimport completo.; integracion: Depende de P-01/P-03.; prueba: Comparación conversión10tablas no es round-trip sin cambios.; revision: Conversión sí; round-trip completo no.; qa: No caso producto completo aceptado.
+**Situación:** 01.12.2026: matriz de9perfiles de entrada de inventario conciliada con export actual/original exacto; roundtrip real en bases PostgreSQL17 nuevas por HTTP de6nativos,2restores globales y9conversionesRC9/alcance. Comparador independiente con mapeo sólo tipado, homónimos/gn/legacyIDs/extensiones/nodos; restore conservaUUID. Protocolo JSONactual+Noriginales archivados preserva raíz global bajo permisos globales, sin copiarla a cada cliente; vínculo explícito por recibos/hashes, no asociaciónSQL automática. Corregidas colisiónrc9OriginalId y conservación del hint local; edición conocida/merge/extensiones y rollback probados. 48nuevas+118regresiónPASS; revisor ejecutó27puras+13sondas del oráculo. Candidata completa51-P04-01; no instalada, D/VM/laboratorio manual conservados.
 
 **Qué falta:**
 
-- [ ] P-04.01 · Matriz formato/versión JSON soportado; CSV/XLS de informes no son backups.
-- [ ] P-04.02 · Fixtures homónimos, grupos gn repetido, legacyIDs, extensiones anidadas y metadata global.
-- [ ] P-04.03 · Export sin cambios→lab nuevo→import→export y comparación de conocidos/IDs/extensiones/semántica; no exigir igualdad byte si no contractual.
-- [ ] P-04.04 · Precisar metadatos hoy sólo archivados y conservarlos en ida/vuelta; ninguna pérdida silenciosa.
-- [ ] P-04.05 · Editar conocidos sin borrar desconocidos; límites/atomicidad y revisión independiente del comparador/resultados.
-- [ ] P-04.06 · Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.
+- [x] P-04.01 · Matriz formato/versión JSON soportado; CSV/XLS de informes no son backups.
+- [x] P-04.02 · Fixtures homónimos, grupos gn repetido, legacyIDs, extensiones anidadas y metadata global.
+- [x] P-04.03 · Export sin cambios→lab nuevo→import→export y comparación de conocidos/IDs/extensiones/semántica; no exigir igualdad byte si no contractual.
+- [x] P-04.04 · Precisar metadatos hoy sólo archivados y conservarlos en ida/vuelta; ninguna pérdida silenciosa.
+- [x] P-04.05 · Editar conocidos sin borrar desconocidos; límites/atomicidad y revisión independiente del comparador/resultados.
+- [x] P-04.06 · Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.
 
 **Se cierra cuando:** Cada formato prometido tiene ida/vuelta reproducible, diferencias permitidas documentadas y sin pérdida de campos/IDs/extensiones, con revisión.
 
 **Responsable:** Responsables: Backend/database y QA compatibilidad; Revisor distinto; Wascar para límites. **Dependencias:** P-01; P-03; P-06
 
-**Tipo de pendiente:** integración y compatibilidad. **Peso:** 1,36 puntos. Resultado único de cierre; no sumar sus referencias cruzadas como otras tareas.
+**Tipo de pendiente:** ida/vuelta JSON cerrada técnicamente; aceptación final pendiente. **Peso:** 1,36 puntos. Resultado único de cierre; no sumar sus referencias cruzadas como otras tareas.
 
 **Criterios:** S-35; S-31; S-32; CRev4 C.0.
 
@@ -725,22 +725,22 @@ Las referencias acreditan sus builds/entornos originales y límites; no se convi
 
 ### P-05 · Cerrar lista de herramientas RC9 restantes y sus equivalentes
 
-**Situación:** implementacion: Referencias loadJSON/importRackJSON/mergeProject/importCSV/irAppendProject y saveSnapshot/restoreSnapshot/irDownloadCurrentRescue; equivalentes completos de producto no localizados. No afirmar ausencia sólo por un nombre histórico.; integracion: BackupPG operativo es C5, no estas herramientas de inventario.; prueba: No ejecución servidor actual de esas familias acreditada.; revision: Lista de equivalencias/restantes por revisar.; qa: Sin guiones de equivalencia identificados.
+**Situación:** 02.12.2026: Wascar confirmó incluir reemplazo global de instalaciones con datos. Implementado con plan, impacto coincidente/nuevo/ausente, rescate completo previo y confirmación; conserva identidades/seguridad/MFA/historia y aumenta revisiones actuales. Se mantiene restauración por cliente y autorización técnica por ámbito. Candidata completa51-P05-global-04 no instalada;136focales+177regresión+181Node PASS, GUI05 completa Edge/PG17 con runtimecompensaciónSELECTINSERT/noDDL/TEMP, pérdida200/GET-only, montaje/pasivos/cables y persistenciaASP.NET. Revisión independiente registrada.129–131done técnicamente;D/VM/manual conservados y aceptación final pendiente.
 
 **Qué falta:**
 
-- [ ] P-05.01 · Contrastar artefacto RC9 transformado y definir exactamente cada operación y pertenencia S1–S4.
-- [ ] P-05.02 · Separar import cliente/rack/append/merge/CSV de P-01; por cada una equivalente/reutilización/límite explícito.
-- [ ] P-05.03 · Separar snapshot/rescate por ámbito de backup/restorePG. Restaurar inventario requiere plan/revisión/permiso, nunca snapshot ciego sobre otro técnico.
-- [ ] P-05.04 · Implementar faltantes contractuales con identidad/atomicidad/recuperación; pruebas/guiones por operación y revisión.
-- [ ] P-05.05 · Decisión expresa para aplazamientos; S-50return permanece S5.
-- [ ] P-05.06 · Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.
+- [x] P-05.01 · Contrastar artefacto RC9 transformado y definir exactamente cada operación y pertenencia S1–S4.
+- [x] P-05.02 · Separar import cliente/rack/append/merge/CSV de P-01; por cada una equivalente/reutilización/límite explícito.
+- [x] P-05.03 · Separar snapshot/rescate por ámbito de backup/restorePG. Restaurar inventario requiere plan/revisión/permiso, nunca snapshot ciego sobre otro técnico.
+- [x] P-05.04 · Implementar faltantes contractuales con identidad/atomicidad/recuperación; pruebas/guiones por operación y revisión.
+- [x] P-05.05 · Decisión expresa para aplazamientos; S-50return permanece S5.
+- [x] P-05.06 · Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.
 
 **Se cierra cuando:** Desaparece rótulo genérico herramientasrestantes: lista cerrada, equivalentes/diferencias aceptadas y pruebas/revisión/QA de incluidas; S5/backup separados.
 
 **Responsable:** Responsables: Producto/arquitectura; Backend/frontend; Revisor distinto; Wascar para alcance. **Dependencias:** P-01–P-04; I-02 si restaura estado
 
-**Tipo de pendiente:** definición finita e implementación condicional. **Peso:** 1,36 puntos. Resultado único de cierre; no sumar sus referencias cruzadas como otras tareas.
+**Tipo de pendiente:** completado técnicamente con restauración global poblada; aceptación final pendiente. **Peso:** 1,36 puntos. Resultado único de cierre; no sumar sus referencias cruzadas como otras tareas.
 
 **Criterios:** S-31; S-32; S-34; S-35; S-30 si restaura estado; MAPA-RC9.
 

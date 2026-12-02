@@ -1,0 +1,15 @@
+# I-06.03 /73 · repetición fijada en candidata50
+
+**PASS técnico focal**, ejecución nueva del coordinador, Windows11/PostgreSQL17.11/Edge158.0.4370.45,48,672s. Candidata50 completa78archivos verificados por SHAexterno de manifiesto120919074a8b8591f16e3676d68838808bbc979183426edbcb9a3eff5fc1acb7; DLLe66b56d22ee7bec817474ca20a4951b8f3daf099972e63439ed47555737de3f2; frontend5294fd87a263ec700a4901466535070f270b0db943f69997a62985cb128f4c0e. Fuentes/artefactos/manifiesto exactos antes/después, procesos yclusterdetenidos. La salida49 previa conserva su significado y no se reutiliza como prueba50.
+
+Se conservan las mismas aserciones de rutas/UUIDs/SQL/revocación: dos movimientosGUI Dose/finalgenéricos salaA→B con salas homónimas;9tablas sólo cambian ubicaciones/órdenes y nota explícita posterior de cable; mismosUUIDs, grupos, puertos y ambos cables, tercerpuertoDose libre. Consultassearch/ports/connections HTTP yDOM indican rutas actualesB yextremos correctos; peer de rackpermaneceA.
+
+Tres informes descargados reales por lector scoped/exportador: CSVpuertos, CSVconexiones yHTMLclienteES, bytes/longitud/SHA exactos, UUIDs/rutas/peers correctos yHTML pasivo abierto enEdge sin peticiones remotas. Avisos postcommit de ambos movimientos con padre inmediato antesA/despuésB en segunda cuenta; después de actualización explícita, ediciónHTTP de cable muestra dospuertosoriginales y etiquetasB de lavista cargada.
+
+RetiradaHTTP de inventory.read actual: próximo pollterminal, filas deconsulta/avisos/paneles de informe y accionesdescarga suprimidos.15negativos404 para consultas, avisos/detalles, generaciónCSV/HTML, recuperación de recibos anteriores, movimiento y4lecturasajenas.14tablas exactas antes/después de negativos, incluyendo operation/audit_event/contextos. Recarga denegada excluye cliente; recarga autorizada y reinicio propioASP.NET conservan snapshot completo/rutas y denegación actual al lector.
+
+Límites: trescontextosEdge (dosactoresautorizados yunoajeno), ordencontrolado, no carrerasimultánea delkernel; no borrado de páginas ya leídas o archivos descargados. La captura privada current-route-notice.png no sitúa el aviso dentro delviewport: presencia/texto/IDs delaviso se comprobaron por DOMreal, sin afirmar revisión visual de su disposición en esa imagen. No todos losformatos×idiomas, APcomercial queda en prueba separada; noQAWascar, instalador, VM/D, reinicioWindows niMFA/HTTPSinstalado.
+
+Entrada: test_i06_room_routes_gui.py --workspaceC:/RackClick_SVR --candidateR/.local/i06-7276-20261201/candidate50-i06 --expected-manifest-sha256120919074a8b8591f16e3676d68838808bbc979183426edbcb9a3eff5fc1acb7 --outputR/.local/i06-7276-20261201/routes50-01 (cadaflag yvalor como argumentos separados).12fuentes/auxiliares importados idénticosROOT/R. Historial de adaptación y8guardas del selector en../routes73/adaptation50.md y../routes73/selector50-guards.json.
+
+Esta carpeta sólo conserva resultado saneado, recibos sintéticos seleccionados yhashes; ninguna contraseña, CSRF/header, logcrudo o base. Revisiónindependiente yacreditación delgrupo corresponden alcoordinador.

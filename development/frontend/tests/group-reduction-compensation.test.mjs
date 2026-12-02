@@ -21,6 +21,8 @@ test('lost response replay and committed cancellation validate the restored vari
  const f=fixture();let attempts=0;f.api.sendMutation=async()=>{if(++attempts===1)throw {uncertain:true};return f.data};
  await assert.rejects(executeCommand(f.api,f.operation));assert.deepEqual(await executeCommand(f.api,f.operation),f.data);
  f.api.sendMutation=async()=>({state:'committed',customerId:id(102),requestId:f.operation.requestId,operation:f.data});
+ await assert.rejects(cancelPendingCommand(f.api,f.operation),e=>e.code==='response_invalid'&&e.uncertain);
+ f.api.sendMutation=async()=>({state:'committed',customerId:id(102),requestId:f.operation.requestId,revision:f.data.revision,operation:f.data});
  assert.equal((await cancelPendingCommand(f.api,f.operation)).state,'committed');
  f.data.result.restoredConnectionIds=[id(106)];await assert.rejects(cancelPendingCommand(f.api,f.operation),e=>e.uncertain);
 });

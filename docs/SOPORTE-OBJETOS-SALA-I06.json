@@ -1,0 +1,131 @@
+{
+  "date": "2026-12-01",
+  "scope": "I-06 external room objects; I-07 unchanged",
+  "candidateSchema": 50,
+  "status": "technical_reviewed_favorable",
+  "rows": [
+    {
+      "path": "generic",
+      "objects": [
+        "dose",
+        "endDevice"
+      ],
+      "placement": "room only; rackId/sizeU null",
+      "operations": [
+        "create",
+        "rename/metadata",
+        "ports.update",
+        "move room",
+        "delete with impact",
+        "external connections"
+      ],
+      "identity": "Stable device/group/port/cable UUID on edit or move; new IDs on create",
+      "limits": [
+        "Power roles only on power/power_dc; no implicit internal path"
+      ]
+    },
+    {
+      "path": "BASE ap",
+      "objects": [
+        "endDevice"
+      ],
+      "placement": "room only",
+      "operations": [
+        "catalog create in EN/DE/ES",
+        "generic edit/move/external connections"
+      ],
+      "identity": "New device/group/port IDs from declared BASE projection",
+      "limits": [
+        "Not dose or rackEquipment",
+        "No invented radio socket",
+        "BASE AP is not every commercial AP"
+      ]
+    },
+    {
+      "path": "private template v1",
+      "objects": [
+        "dose",
+        "endDevice",
+        "rackEquipment"
+      ],
+      "placement": "Logical kind retained; matching room or rack required",
+      "operations": [
+        "capture",
+        "configure whitelist",
+        "instantiate with new IDs"
+      ],
+      "identity": "New IDs; runtime status/occupancy reset; no cables copied",
+      "limits": [
+        "Logical template projection; does not clone commercial profile or full sealed physical metadata",
+        "L59-02: no directional power_dc role in template path; I-03 limitation retained"
+      ]
+    },
+    {
+      "path": "customer shared template v1",
+      "objects": [
+        "dose",
+        "endDevice",
+        "rackEquipment"
+      ],
+      "placement": "Kind and scope validated; matching room/rack required",
+      "operations": [
+        "share visible configured projection",
+        "second actor instantiate",
+        "retire rejection"
+      ],
+      "identity": "New IDs; reset runtime fields; no cable copied",
+      "limits": [
+        "Customer scope checked in server",
+        "Does not promise cloning physical commercial profile"
+      ]
+    },
+    {
+      "path": "commercial standalone room hardware",
+      "objects": [
+        "endDevice"
+      ],
+      "placement": "FamilyL room placement; no rack, U, mount parent or slot",
+      "operations": [
+        "createHardware sealed revision",
+        "name/notes/color update",
+        "permitted port labels/status",
+        "external connections",
+        "move to room in same customer"
+      ],
+      "identity": "Profile/revision, dimensions, groups, port UUID and cable attributes unchanged by room move",
+      "testedProfile": "selected-nb-bd9d2291941ee640@selected506l-20261101-v1 (Ubiquiti U7 Outdoor)",
+      "limits": [
+        "Fixed physical port layout is immutable",
+        "No generic group reconstruction or arbitrary metadata update",
+        "Move exception does not cover rack assemblies or shelf-mounted equipment"
+      ]
+    }
+  ],
+  "occupancy": {
+    "unit": "port UUID scoped by Systemhaus/customer",
+    "maximumExternalConnections": 1,
+    "faceCreatesNewTerminal": false,
+    "gnIsUniqueIdentity": false,
+    "twoExplicitPortsMayHaveTwoExternalCables": true,
+    "automaticInternalEdge": false
+  },
+  "deferral": {
+    "proposed": false,
+    "wascarDecisionRequiredIfProposed": true,
+    "historicalPlanIsNotAuthorization": true
+  },
+  "i07": {
+    "status": "pending",
+    "weight": 0,
+    "terminalAndPassThroughDecision": "not inferred",
+    "excludedFromFirstDelivery": false
+  },
+  "evidence": [
+    "docs/CONTRATO-INVENTARIO-S1.md",
+    "docs/API-CATALOGO-BASE-S1.md",
+    "docs/API-EDITOR-PLANTILLA-PRIVADA-S1.md",
+    "docs/CONTRATO-HARDWARE-MONTAJE-v1.md",
+    "docs/PASOS-059-063-MATRIZ-CONECTORES-CARAS-POE.md",
+    "evidence/s1-20261201/i06-072-076/"
+  ]
+}

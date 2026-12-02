@@ -1,0 +1,22 @@
+{
+  "result": "PASS",
+  "browser": "Edg/158.0.4370.45",
+  "platform": "win32",
+  "checks": [
+    "Native touchCancel discards the drag: no POST immediately or on a later ordinary tap inside the rack",
+    "Boundary arrows are disabled; activation writes no POST and leaves complete snapshot/revision unchanged",
+    "Product draggable row writes UUID to DataTransfer; HTML5 dragstart/enter/over/drop/end reorders; same-row drop is no-op",
+    "Trusted CDP touch gesture on offered drag handle reorders by UUID; original attributes, ports and cable remain exact",
+    "Mover exposes destination rack only: appends after existing C; local Subir yields B,C. Cancel writes nothing; cable UUID/endpoints preserved with cross-rack stubs",
+    "Five committed GUI commands and ETags exact; full reload and separate authorized actor preserve complete snapshot, documentary order and cross-rack cable"
+  ],
+  "jsExceptions": [],
+  "limits": [
+    "Synthetic isolated SQL fixtures and real HTTP/Edge only. No Wascar QA, Windows reboot or full RC9 parity."
+  ],
+  "originalPrivateBrowserReceiptSha256": "27fd9656bd8c150770cc7f6878a6c5f2fffcd0bf7a2848a69bb7ea2f3a52df0e",
+  "apiStatusCounts": {
+    "401": 2,
+    "200": 85
+  }
+}

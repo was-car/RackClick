@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-01",
+  "candidateSchema": 49,
+  "entry": "ABRIR-QA-I04.cmd",
+  "entryReuse": "Unchanged verified I04 persistent laboratory; no reset, new seed or installed QA",
+  "availability": "prepared_on_existing_verified_lab",
+  "manualWascarAcceptance": false,
+  "cases": [
+    {
+      "id": "I05-QA-01",
+      "title": "Click-Click local, entre racks y con sala",
+      "steps": [
+        "Abre ABRIR-QA-I04.cmd desde C:\\RackClick_SVR. Es el laboratorio49 independiente ya ensayado; conserva D. Abre GUIA-QA-I05.html. La aplicación y la guía I04 también pueden abrirse; usa esta guía para conexiones. Las claves están sólo en el ACCESO-PRIVADO.txt indicado por la entrada.",
+        "Entra con move-admin y selecciona el cliente A que contiene Rack origen y Rack destino; el otro cliente homónimo es independiente. En la tarjeta Rack origen pulsa su nombre. Localiza dos bocas RJ45 libres del mismo cliente, anotando equipo, grupo y etiqueta. No desconectes cables que no reconozcas.",
+        "Pulsa la primera boca: aparece el aviso Click-Click. Pulsa Quitar selección: no se añade cable. Repite con dos bocas libres del mismo rack y espera Guardado por el servidor. En Conexiones debe aparecer exactamente un cable con ambas rutas.",
+        "Con otros puertos libres, elige el primero en Rack origen. Pulsa Gestionar infraestructura y el nombre de Rack destino; pulsa la segunda boca. Sólo se crea un cable entre esos racks del cliente A.",
+        "Para sala, selecciona una boca libre del rack y pulsa Gestionar infraestructura. En Objetos en salas, pulsa una boca compatible libre de Dose o final. Para sala→sala elige las dos bocas en sendas tarjetas. Deben conservarse los objetos y UUID; no hay una U física nueva.",
+        "En una boca de prueba usa botón derecho para abrir Puertos. En Estado elige Reservado y guarda. Conecta hacia ella: Cancela la confirmación y comprueba ausencia de cable nuevo; repite y acepta, se guarda uno. Repite la confirmación por las rutas local/cross-rack/sala que tengan puertos libres.",
+        "F5 y otra sesión move-second deben mostrar los mismos extremos. Si no quedan bocas libres, usa un nuevo objeto genérico propio: Añadir equipo → Plantilla Switch 8P PoE → Guardar, o registra Bloqueado si falta espacio; no borres datos anteriores para repetir."
+      ],
+      "expected": "Un commit por cable; reserva requiere confirmación; cancelar no envía la creación. Puertos reales del mismo cliente y caras frontales/traseras correctas."
+    },
+    {
+      "id": "I05-QA-02",
+      "title": "Reconexión sin perder el cable",
+      "steps": [
+        "En Conexiones pulsa una tarjeta de cable sintético. En Cable seleccionado anota ambas rutas, color, nota y estado de patch. Pulsa Reconectar junto a la ruta del extremo que quieres conservar.",
+        "Pulsa Quitar selección. El cable y sus dos extremos deben quedar como antes. Repite y pulsa una boca ocupada de otro cable propio: debe rechazarse, conservando ambos cables.",
+        "En bocas propias sin cable usa botón derecho → Puertos → Estado para preparar Deshabilitado, Defectuoso y Reservado, guardando cada cambio. No cambies las propiedades de los cables existentes.",
+        "Reconectar hacia deshabilitado/defectuoso muestra rechazo sin mover el cable. Hacia reservado: Cancela, conserva el extremo previo; repite y acepta, se conserva el extremo cuya ruta elegiste en Reconectar y se sustituye el otro extremo. UUID, nota, color y patch se conservan; el cable vecino también.",
+        "Si el extremo conservado está reservado, también exige confirmación aunque la nueva boca sea libre. Ningún puerto del otro cliente debe estar disponible en esta vista.",
+        "F5 y move-second deben leer la misma conexión. Los negativos API de otro cliente y la igualdad de operaciones/auditoría están en la evidencia técnica, no se pide introducir UUID ajenos manualmente."
+      ],
+      "expected": "Cancelación/rechazo conserva el cable completo. El positivo conserva el extremo elegido y sustituye sólo el otro de forma atómica y conserva identidad/atributos."
+    },
+    {
+      "id": "I05-QA-03",
+      "title": "Dos técnicos y conflicto con borrador conservado",
+      "steps": [
+        "Abre una ventana InPrivate independiente y entra con move-second; mantén move-admin en la primera. Ambos tienen edición en el cliente A. No uses move-technician para esta prueba: ese perfil tiene borrado, no edición.",
+        "En cada sesión, en Conexiones pulsa Conectar pares explícitos. Usa dos orígenes libres distintos y el mismo destino libre. Elige por equipo/grupo/tipo/UUID, no por número suelto. Mantén ambos formularios abiertos.",
+        "En la segunda sesión guarda y espera Guardado por el servidor. En la primera pulsa Guardar: aparece Otra sesión ha cambiado este cliente, conserva los campos y bloquea guardar hasta Cargar datos actuales.",
+        "Comprueba que sólo hay un cable hacia el destino disputado. Pulsa Cargar datos actuales en el formulario rechazado. El destino ya ocupado no debe poder guardarse ni sustituir al ganador.",
+        "Elige explícitamente otro destino libre, revisa y guarda. Sólo se añade la intención revisada. F5 y Actualizar del inventario en la otra sesión confirman ambos cables. No confundas Actualizar de la cabecera del cliente con el del toolbar del inventario."
+      ],
+      "expected": "Dos formularios GUI reales; un ganador, conflicto explicado, borrador intacto y revisión explícita. Carrera API simultánea acreditada aparte."
+    },
+    {
+      "id": "I05-QA-04",
+      "title": "Colores, notas y etiquetas literales en tres idiomas",
+      "steps": [
+        "En la cuenta editora y una boca propia usa botón derecho → Puertos. Escribe una etiqueta literal I05 <img data-i05=label> Ω 東京. Guarda; no debe crear una imagen o ejecutar código.",
+        "En Conexiones selecciona ese cable → Editar. Nota del cable: I05 <img data-i05=note> Ω, una segunda línea y un carácter Unicode. Color: #12ab34. Estado de patch: Probado. Guarda y reabre: valores exactos y mismos extremos.",
+        "Comprueba el puerto con color explícito; ese color tiene prioridad visual. Quita sólo ese color explícito: debe verse el color del cable. En un puerto libre sin color propio ni cable se usa la paleta por tipo; no confundir color del puerto con el color documental del cable.",
+        "Cambia idioma en las preferencias a English y Deutsch, y vuelve a Español. La interfaz se traduce y los nombres/notas/etiquetas escritos por ti permanecen literales.",
+        "Usa move-admin, que dispone de reports.export. En Información e informes → Consultar inventario → Conexiones pulsa Generar CSV y después Descargar CSV. Para HTML abre Informes e impresión, selecciona el tipo de informe completo del cliente y el idioma English/Deutsch/Español, pulsa Generar HTML y después Descargar HTML. Repite el HTML para los tres idiomas. En los archivos comprueba datos literales y rutas; el HTML no debe convertir <img> en una imagen. El CSV protege fórmulas según su contrato.",
+        "F5 y move-second deben conservar los datos. El ensayo técnico cubre un CSV conexiones y tres HTML cliente; otros formatos tienen sus evidencias propias y no se marcan aprobados por esta prueba."
+      ],
+      "expected": "Color manual prevalece; datos propios sin traducción ni HTML activo, en UI e informes ejecutados. Misma conexión tras recarga y otra cuenta."
+    },
+    {
+      "id": "I05-QA-05",
+      "title": "Lote reservado, confirmación y recuperación",
+      "steps": [
+        "En Conexiones → Conectar pares explícitos prepara dos parejas compatibles libres. En cada Desde/Hasta elige primero Grupo/tipo y después Puerto, revisando UUID y ruta en Parejas seleccionadas.",
+        "Si incluye reservado, intenta Guardar sin confirmarlo: no se guarda ningún par. Marca Confirmo conexiones a los puertos reservados seleccionados. Cambiar un extremo debe limpiar esta confirmación.",
+        "Guarda y espera Guardado por el servidor: ambos cables aparecen juntos y sin duplicados. Cancela otro formulario preparado: no debe guardarse.",
+        "Si aparece de forma real Operación pendiente de confirmación, no crees otro lote. Usa Recuperar operación pendiente → Reintentar confirmación conservando la misma intención. Si no aparece, no provoques un fallo de red manualmente: la respuesta perdida y replay exacto están en el foco automatizado57.",
+        "Para terminar usa DETENER-QA-I04.cmd. Volver a abrir conserva los datos; no regenera ni reinstala el laboratorio. Anota cualquier observación sin marcar automáticamente Pass."
+      ],
+      "expected": "Lote único atómico; reservado confirmado por IDs exactos; recuperación no duplica el commit y cancelar no deshace datos confirmados."
+    }
+  ]
+}

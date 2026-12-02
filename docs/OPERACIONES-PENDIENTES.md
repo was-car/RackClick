@@ -1,3 +1,7 @@
+## Continuación A-04 · 01.12.2026
+
+La conservación sin purga queda concretada y probada en [la política operativa](POLITICA-A04-RETENCION-Y-CORRELACION.md): mínimo30d, sin vencimiento temporal automático de recibos/fences. `notRecorded` conserva incertidumbre y diario; no crea éxito ni permite inferir el pasado tras pérdida total de registros. La frontera temporal del laboratorio usa un anclaPGUTC, no cambios de relojWindows. El texto y las evidencias históricos siguientes mantienen su atribución original.
+
 # Operaciones pendientes de confirmación
 
 Implementación S1 en desarrollo, 28.09.2026. Este documento describe el protocolo del bloque de inventario; su validación nativa se registra aparte y no se presupone por haber escrito código.

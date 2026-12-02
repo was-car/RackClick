@@ -1,0 +1,89 @@
+{
+  "result": "PASS",
+  "schemaVersion": 50,
+  "startedUtcMeasured": "2026-12-01T00:23:01.252928+00:00",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "serverSha256": "e66b56d22ee7bec817474ca20a4951b8f3daf099972e63439ed47555737de3f2",
+  "frontendSha256": "5294fd87a263ec700a4901466535070f270b0db943f69997a62985cb128f4c0e",
+  "externalManifestSha256": "120919074a8b8591f16e3676d68838808bbc979183426edbcb9a3eff5fc1acb7",
+  "candidateFileCount": 78,
+  "sourcePins": {
+    "development/server/tests/test_i06_hardware_move_compensation.py": "4f60c56de5fc532d18a41047e506e80210873b5760be7ec2f355b1573ee2fb8a",
+    "development/server/tests/test_i03_faces_gui.py": "ee3d20a9de241d2d86f740de2df3253bf2bc152945ef83cdf2f7a0a2b82c8943",
+    "development/server/tests/test_i03_group_role_matrix.py": "125e84ad480c50ebadb9bd2c0a57edb12352a662d4f6b8d87a85e8eaadf3c92e",
+    "development/server/tests/pg_support.py": "fa5da11b657660f5335b6b5aef17387f8d0ceca5a1b0b095d2b4a09c8cdb1de5",
+    "development/server/tests/test_inventory_postgres.py": "44cba628bed789f6c8a3581199d99308ccd29fbf4cf904f0cbb3ce4c32148394",
+    "development/server/tests/test_inventory_read_views.py": "5aff66e7609cd1b57194ca109361ef76901d6fa97264e072c72c128773ccb721",
+    "development/server/tests/test_i06_room_support.py": "54a22346036b019c398b8b27e6ef1d681671318908fd8b5683dc06e64df297fe",
+    "development/server/tests/test_compensation_v2_gui.py": "e5f2e3fa28c3e4654fcd44d4e1f15af1199dffb5e2d5fd50a86882cd9b788d4e"
+  },
+  "selectedCases": [
+    "test_native_hardware_room_move_undo_redo_preserves_physical_identity_and_routes",
+    "test_hardware_room_move_rejects_structural_payload_atomically"
+  ],
+  "fixture": "New synthetic bootstrap; original move, inverse preview/ACK/execute and route reads use HTTP",
+  "freshCluster": true,
+  "buildExecuted": false,
+  "productModified": false,
+  "edgeStarted": false,
+  "dAccessed": false,
+  "vmAccessed": false,
+  "realQaAccessed": false,
+  "limits": [
+    "One fixed U7 Outdoor profile, not all room hardware or rack assemblies.",
+    "Loopback HTTP with lab MFA disabled; no installed HTTPS/MFA or Wascar acceptance.",
+    "Focal sequential Undo/Redo, not a concurrency/reservation/legacy matrix.",
+    "Structural negatives exercise the closed HTTP payload; SQL signature mutations belong to migration50 component tests."
+  ],
+  "testsRun": 2,
+  "failures": 0,
+  "errors": 0,
+  "cases": [
+    {
+      "test": "__main__.HardwareMoveCompensation.test_native_hardware_room_move_undo_redo_preserves_physical_identity_and_routes",
+      "status": "passed",
+      "elapsedSeconds": 24.813
+    },
+    {
+      "test": "__main__.HardwareMoveCompensation.test_hardware_room_move_rejects_structural_payload_atomically",
+      "status": "passed",
+      "elapsedSeconds": 15.266
+    }
+  ],
+  "observations": [
+    {
+      "case": "test_native_hardware_room_move_undo_redo_preserves_physical_identity_and_routes",
+      "forwardRoomMoves": 1,
+      "nativeV2Undo": 1,
+      "nativeV2Redo": 1,
+      "nativeTablesExact": 9,
+      "sameProfileAndVersion": true,
+      "physicalRj45Ports": 1,
+      "sameCableEndpointsAndAttributes": true,
+      "currentPathsCheckedAt": [
+        "source",
+        "forward",
+        "undo",
+        "redo",
+        "processRestart"
+      ],
+      "previewAndAckLeaveNativeRowsUnchanged": true,
+      "runtimeDdlDenied": true,
+      "finalRevision": 16
+    },
+    {
+      "case": "test_hardware_room_move_rejects_structural_payload_atomically",
+      "structuralPayloadRejections": 9,
+      "error": "hardware_operation_unsupported",
+      "nativeAndCompensationAndAuditRowsUnchanged": true,
+      "runtimeDdlDenied": true,
+      "sqlJournalStructuralGuard": "Covered separately by migration50 component tests; not claimed here"
+    }
+  ],
+  "postgresql": "17.11",
+  "candidateUnchanged": true,
+  "labStopped": true,
+  "serversStopped": true,
+  "seconds": 50.984,
+  "testSourceSha256": "4f60c56de5fc532d18a41047e506e80210873b5760be7ec2f355b1573ee2fb8a"
+}

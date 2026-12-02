@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "result": "PASS",
+  "startedUtc": "2026-12-01T10:09:22.577257+00:00",
+  "schema": 51,
+  "candidateManifestSha256": "cb7ba29a212a77fed45b4a8c6a74cd07f446e3f5e9ec15bacf30474796c6f618",
+  "serverSha256": "7e5fab714915a74a972dfd94bb938706e8f18e074aea07a6da902abc1a0d1b80",
+  "frontendSha256": "edbf01df528315d56f91a9318d90f60c71e46124f6ea58aa81952fa939c3191f",
+  "candidateFiles": 79,
+  "sourcePins": {
+    "development/server/tests/pg_support.py": "fa5da11b657660f5335b6b5aef17387f8d0ceca5a1b0b095d2b4a09c8cdb1de5",
+    "development/server/tests/test_a01_c1_attribution.py": "0ba182fdb276ae274dd6a5b6630678524c2ac393e7d41608ba381c25bd4cfae0",
+    "development/server/tests/test_admin_customer_members.py": "2103db47e63a4af3719f80ad5ff1b0dde5f5276104b3fa97999d8e1dcaf4f635",
+    "development/server/tests/test_admin_effective_permissions.py": "733a0dce0e976241996c2aa5772bfcaaa90d21b10b6c68307f2c03524e530680",
+    "development/server/tests/test_admin_grants.py": "4a877d3bfe0e178dcd103fde6b5aceea4b27050444262c48ae90efd71ada4c14",
+    "development/server/tests/test_admin_members.py": "b973fb16cd6b8b0383291130a10676615aea4d84859c0cd4297badfbfad53892",
+    "development/server/tests/test_admin_permission_races.py": "dad5b1e243ab09ea0aa5363302c2ecb7ca5611be177ee58bd892f1a21bbcaa52",
+    "development/server/tests/test_admin_session_revoke.py": "a685b71bdd6803686908f6cfd40dfa2a1049087939fbc414c9b47af8e0425ac1",
+    "development/server/tests/test_admin_user_password.py": "7129e9f851df42dd9cd4e874a2016e7b50cb6e870fbc6dab3776e836726b3ece",
+    "development/server/tests/test_admin_user_state.py": "d32d9b28e16627da1fc721aee8c854eecce4482702224f6359245a5f40f4323a",
+    "development/server/tests/test_c1_log_secrets.py": "7591737e2fac566751cb7cb6eb553b6325a31e642092a1295df49dcba87e6114",
+    "development/server/tests/test_i03_faces_gui.py": "ee3d20a9de241d2d86f740de2df3253bf2bc152945ef83cdf2f7a0a2b82c8943",
+    "development/server/tests/test_i03_group_role_matrix.py": "125e84ad480c50ebadb9bd2c0a57edb12352a662d4f6b8d87a85e8eaadf3c92e",
+    "development/server/tests/test_i07_topology_api.py": "d221701f4599d1ff172169e3ef1a276bea93b463e9d3b5ceb156e1f5d938a032",
+    "development/server/tests/test_postgres.py": "7d996c1dbea61f249fd2313fbeb9ebe4b76b40d19fc8ce4aed12dd0329127f3d",
+    "development/server/tests/test_session_wait_expiry.py": "4142aba00ced0020a3e094faacd721c0928f5e2afe30dbb2890599dec3c93d1c"
+  },
+  "platform": "Windows-11-10.0.26300-SP0",
+  "fixture": "fresh PG17; real TCP HTTP; synthetic only",
+  "mfaProvider": false,
+  "dAccessed": false,
+  "vmAccessed": false,
+  "installed": false,
+  "sourceResultsReused": false,
+  "postgresql": "17.11",
+  "testsRun": 15,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "cases": [
+    {
+      "test": "test_admin_members.MemberPostgres.test_members_commit_immediate_replay_and_noop",
+      "status": "passed",
+      "elapsedSeconds": 6.281
+    },
+    {
+      "test": "test_admin_members.MemberPostgres.test_members_last_active_global_admin_and_self_removal",
+      "status": "passed",
+      "elapsedSeconds": 6.344
+    },
+    {
+      "test": "test_admin_grants.GrantPostgres.test_grants_persistence_union_read_write_revocation",
+      "status": "passed",
+      "elapsedSeconds": 7.531
+    },
+    {
+      "test": "test_admin_grants.GrantPostgres.test_grants_last_active_global_admin_and_historical_duplicates",
+      "status": "passed",
+      "elapsedSeconds": 6.797
+    },
+    {
+      "test": "test_admin_effective_permissions.EffectivePermissionsPostgres.test_effective_composition_matches_me",
+      "status": "passed",
+      "elapsedSeconds": 8.766
+    },
+    {
+      "test": "test_admin_permission_races.PermissionRacePostgres.test_permission_union_inventory_edit_two_customer_groups",
+      "status": "passed",
+      "elapsedSeconds": 7.922
+    },
+    {
+      "test": "test_admin_user_state.UserStatePostgres.test_state_last_active_global_admin_and_self_disable",
+      "status": "passed",
+      "elapsedSeconds": 9.078
+    },
+    {
+      "test": "test_admin_user_state.UserStatePostgres.test_state_sessions_reactivation_noop_and_replay",
+      "status": "passed",
+      "elapsedSeconds": 6.484
+    },
+    {
+      "test": "test_admin_user_state.UserStatePostgres.test_state_audit_rollback_exact_concurrency_and_cancel",
+      "status": "passed",
+      "elapsedSeconds": 6.672
+    },
+    {
+      "test": "test_admin_user_password.UserPasswordPostgres.test_password_sessions_persistence_lockout_inactive_and_replay",
+      "status": "passed",
+      "elapsedSeconds": 9.36
+    },
+    {
+      "test": "test_admin_user_password.UserPasswordPostgres.test_password_audit_rollback_exact_concurrency_login_and_cancel",
+      "status": "passed",
+      "elapsedSeconds": 7.421
+    },
+    {
+      "test": "test_admin_session_revoke.SessionRevocationPostgres.test_revoke_rollback_audit_and_operation_zero_partial_changes",
+      "status": "passed",
+      "elapsedSeconds": 7.079
+    },
+    {
+      "test": "__main__.main.<locals>.LogSecretPostgres.test_logs_login_reset_revoked_session",
+      "status": "passed",
+      "elapsedSeconds": 5.984
+    },
+    {
+      "test": "__main__.main.<locals>.LogSecretPostgres.test_logs_failed_audit_rollback",
+      "status": "passed",
+      "elapsedSeconds": 6.047
+    },
+    {
+      "test": "__main__.main.<locals>.LogSecretPostgres.test_logs_rejected_database_password",
+      "status": "passed",
+      "elapsedSeconds": 6.39
+    }
+  ],
+  "logObservations": [
+    {
+      "case": "test_logs_login_reset_revoked_session",
+      "bytes": 5802,
+      "rawCaptureSha256": "56ebe8393b43026089ceb644836d66b7cf43bf64f2773057fb688bf0a9fe0713",
+      "syntheticMarkers": 35,
+      "stoppedAndFlushed": true,
+      "negativeControlDetected": true,
+      "errorPath": false
+    },
+    {
+      "case": "test_logs_failed_audit_rollback",
+      "bytes": 4871,
+      "rawCaptureSha256": "36053a7c134657cdf7744460b48be1b45efde45542ec653fae58b497ecea833c",
+      "syntheticMarkers": 19,
+      "stoppedAndFlushed": true,
+      "negativeControlDetected": true,
+      "errorPath": true
+    },
+    {
+      "case": "test_logs_rejected_database_password",
+      "bytes": 1698,
+      "rawCaptureSha256": "a0d20587b171437affbe3c7d9083d25b78e27f7ed6743d7815bfaea1e8ecf542",
+      "syntheticMarkers": 3,
+      "stoppedAndFlushed": true,
+      "negativeControlDetected": true,
+      "errorPath": true
+    }
+  ],
+  "runtimePreparations": 15,
+  "candidateUnchanged": true,
+  "sourcesUnchanged": true,
+  "labStopped": true,
+  "serversStopped": true,
+  "seconds": 133.016
+}

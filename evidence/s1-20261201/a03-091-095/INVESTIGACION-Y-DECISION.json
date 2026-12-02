@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-01",
+  "plan": "docs/PLAN-A03-PASOS-091-095.md",
+  "sources": [
+    "https://www.postgresql.org/docs/17/dml-returning.html",
+    "https://www.postgresql.org/docs/17/tutorial-transactions.html",
+    "https://learn.microsoft.com/en-us/dotnet/standard/serialization/system-text-json/overview"
+  ],
+  "decision": "Reuse current transactions and controlled internal audit metadata; preserve v1/21 and explicit external limitations. No SQL52, new endpoint, dependency or backfill.",
+  "architectureReview": "a03_scope_review read-only ruling before implementation",
+  "dAccessed": false,
+  "vmAccessed": false,
+  "newDependencies": false
+}

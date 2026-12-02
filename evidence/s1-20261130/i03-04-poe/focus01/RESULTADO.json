@@ -1,0 +1,48 @@
+{
+  "deliveryDate": "2026-11-30",
+  "actualStartedUtc": "2026-11-30T22:23:19.926285+00:00",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "result": "PASS",
+  "executor": "i03_poe61_20261130",
+  "nodeSha256": "ba4e6d110e8c1592a1ecd390f6b05f3da124b13871a5be62b341a07a853c6c32",
+  "commands": [
+    {
+      "name": "units",
+      "argv": [
+        "C:\\RackClick_SVR\\.local\\node-v24.21.0-win-x64\\node.exe",
+        "--test",
+        "development/frontend/tests/poe-budget.test.mjs"
+      ],
+      "exitCode": 0,
+      "seconds": 0.141,
+      "stdoutSha256": "80cf1192f31ce3530009ef48bb7777a4dd189e59900d91fb899ce5714714f8cd",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "matrix",
+      "argv": [
+        "C:\\RackClick_SVR\\.local\\node-v24.21.0-win-x64\\node.exe",
+        "C:\\RackClick_SVR\\.local\\github-installable-20261112\\worktree\\.local\\i03-poe61-20261130\\poe-matrix.mjs",
+        "C:\\RackClick_SVR\\.local\\github-installable-20261112\\worktree",
+        "C:\\RackClick_SVR\\.local\\i0301-20261119",
+        "C:\\RackClick_SVR\\.local\\github-installable-20261112\\worktree\\evidence\\s1-20261130\\i03-04-poe\\focus01\\MATRIZ-CASOS.json"
+      ],
+      "exitCode": 0,
+      "seconds": 0.094,
+      "stdoutSha256": "bd816abe960c4f042efda45fdc1185e1385a78c0c48ba749eebfa3edb52ce9f1",
+      "stderrSha256": "751e3f5e6e59e116f18e5122ffa03b9663af04450707ceb46befd211a7861874"
+    }
+  ],
+  "claims": {
+    "pureNodeOnly": true,
+    "newTestExecution": true,
+    "existingDevelopmentTestFile": true,
+    "browserExecuted": false,
+    "postgresqlExecuted": false,
+    "buildExecuted": false,
+    "installationExecuted": false,
+    "productModified": false,
+    "realQaAccessed": false
+  },
+  "actualFinishedUtc": "2026-11-30T22:23:20.370213+00:00"
+}

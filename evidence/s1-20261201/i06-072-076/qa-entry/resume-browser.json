@@ -1,0 +1,68 @@
+{
+  "phase": "resume",
+  "roles": [
+    {
+      "account": "move-admin",
+      "capabilities": [
+        "inventory.delete",
+        "inventory.edit",
+        "inventory.read"
+      ],
+      "otherCustomerVisible": true,
+      "editButton": true,
+      "deleteButton": true
+    },
+    {
+      "account": "move-second",
+      "capabilities": [
+        "inventory.edit",
+        "inventory.read"
+      ],
+      "otherCustomerVisible": true,
+      "editButton": true,
+      "deleteButton": false
+    },
+    {
+      "account": "move-reader",
+      "capabilities": [
+        "inventory.read"
+      ],
+      "otherCustomerVisible": false,
+      "editButton": false,
+      "deleteButton": false
+    },
+    {
+      "account": "move-technician",
+      "capabilities": [
+        "inventory.delete",
+        "inventory.read"
+      ],
+      "otherCustomerVisible": false,
+      "editButton": false,
+      "deleteButton": true
+    }
+  ],
+  "forbiddenStatuses": [
+    403,
+    403,
+    403
+  ],
+  "revision": 4,
+  "ap": {
+    "deviceId": "3beb1754-589b-4c5c-b285-3b4ccc91283b",
+    "portId": "061a89f2-defa-4352-8614-2d264933bc3f",
+    "groupId": "80aa7945-c75a-4beb-90ed-c813830d62f9",
+    "cableId": "9d7d8432-c5a9-43bd-aa3b-87b09349a782",
+    "peerPortId": "687af3ea-fc42-4275-b775-4a3b0536164c",
+    "profileKey": "selected-nb-bd9d2291941ee640",
+    "profileVersion": "selected506l-20261101-v1",
+    "roomId": "dc9087b7-32f9-4a42-910d-e4a310476b7d"
+  },
+  "checks": [
+    "Four independent UI logins and /me confirm full, edit-only, read-only and delete-only roles; two homonymous customers visible only to first two accounts.",
+    "Scoped editor delete403 and read/delete-only AP moves403; correct actor/CSRF/revision requests preserve project/revision.",
+    "Same four accounts and exact AP/Dose/final project including UUIDs/cable/metadata/revision survive PostgreSQL and server stop/start."
+  ],
+  "browser": "Edg/158.0.4370.45",
+  "result": "PASS"
+}

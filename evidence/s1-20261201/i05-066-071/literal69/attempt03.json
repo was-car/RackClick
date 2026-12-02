@@ -1,0 +1,191 @@
+{
+  "result": "PASS",
+  "step": 69,
+  "criterion": "I-05.04",
+  "utc": "2026-11-30T23:43:00.739555+00:00",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "candidateServer": "92b5a962fddbf4dcf2c4e146e81d0d7f5dee6adcd76aa0902239160e490e735d",
+  "candidateFrontend": "5294fd87a263ec700a4901466535070f270b0db943f69997a62985cb128f4c0e",
+  "candidateFileCount": 77,
+  "schema": 49,
+  "tests": 1,
+  "buildExecuted": false,
+  "productModified": false,
+  "dAccessed": false,
+  "vmAccessed": false,
+  "realQaAccessed": false,
+  "fixtureCreatedBy": "SQL synthetic; not GUI creation",
+  "reportScope": [
+    "connections CSV (technical English columns)",
+    "client HTML en",
+    "client HTML de",
+    "client HTML es"
+  ],
+  "limits": [
+    "No PDF/SVG/Excel or all report families/languages.",
+    "Process restart is ASP.NET only; no Windows reboot.",
+    "No Wascar manual QA, adoption or physical hardware certification.",
+    "MFA explicitly disabled only in this source lab."
+  ],
+  "browserExitCode": 0,
+  "sqlNineTablesExact": true,
+  "sqlRowCounts": {
+    "inventory_site": 0,
+    "inventory_building": 0,
+    "inventory_room": 0,
+    "inventory_rack": 2,
+    "inventory_device": 3,
+    "inventory_port_group": 3,
+    "inventory_port": 8,
+    "inventory_connection": 3,
+    "inventory_connection_endpoint": 6
+  },
+  "sqlBeforeSha256": "372d4304766f35682520b7ed5cd153f40a096f351510f920a40cff96097b8f11",
+  "sqlAfterSha256": "e64a5d2122938abdb394fb51bad11cd4e084444690da5d2236d3a59d07283322",
+  "invalidColorNegative": {
+    "http": 422,
+    "error": "color_invalid",
+    "inventoryRevisionOperationAuditUnchanged": true
+  },
+  "postgres": "17.11",
+  "browser": "Edg/158.0.4370.45",
+  "guiCommands": 5,
+  "inventoryCommits": 5,
+  "browserChecks": 5,
+  "checks": [
+    "Five actual GUI commits: two literal port labels, one cable note/manual color edit, automatic creation from category palette and explicit creation overriding it. Exact entire snapshots/revisions after every commit.",
+    "Explicit port > cable > personal type palette; both stored cable colors survive changed category/type palettes, with original UUIDs, endpoint order and properties intact.",
+    "Notes and labels remain exact literal HTML/Unicode in UI/tooltips EN/DE/ES, after reload and for a distinct account with empty own palettes; no injected image, handler, script or executed sentinel.",
+    "One connections CSV generated/downloaded through real GUI; exact server byteLength/SHA256 retained. Technical English CSV columns are language-neutral, not three translated CSV formats.",
+    "Three client HTML reports EN/DE/ES generated/downloaded and parsed in separate Edge file tabs. Notes/labels remain exact text; UUIDs/endpoints/colors preserved, translated headings verified, no active payload or remote requests."
+  ],
+  "reportCount": 4,
+  "reportReceipts": [
+    {
+      "filename": "rackclick-connections-66bfdad1-6a72-48fc-a2dc-48a72ffb9c1e-r6.csv",
+      "sha256": "3ffce6c48860c16210f45bab1dd22740867c7528980c2fbc751d82bf28423bfa",
+      "byteLength": 3794,
+      "rowCount": 3,
+      "reportKind": "connections",
+      "language": null,
+      "requestId": "c8f5813f-1884-4d4a-9db5-94382a98fc62",
+      "operationId": "268515d0-7fb9-4100-9afc-60c2754b9b2c",
+      "revision": 6
+    },
+    {
+      "filename": "rackclick-client-66bfdad1-6a72-48fc-a2dc-48a72ffb9c1e-r6-en.html",
+      "sha256": "5256426d7a6fc6320011085a77a8f9f6bab55fc8c9c8c405378055cc4c4cc682",
+      "byteLength": 14377,
+      "rowCount": 19,
+      "reportKind": "client",
+      "language": "en",
+      "requestId": "062b0e13-405b-4a2b-973d-95a2f5168a19",
+      "operationId": "b8e747e3-a045-4c96-9ea8-9d25831d968f",
+      "revision": 6
+    },
+    {
+      "filename": "rackclick-client-66bfdad1-6a72-48fc-a2dc-48a72ffb9c1e-r6-de.html",
+      "sha256": "08d202df818367544717d1d0bec04b31ea5a58d61a58ffdaf311bfa8725f21d2",
+      "byteLength": 14695,
+      "rowCount": 19,
+      "reportKind": "client",
+      "language": "de",
+      "requestId": "99cbae96-ee36-4ddb-a89c-5109443e6072",
+      "operationId": "1899c682-39a3-4344-9ae4-7413144968f6",
+      "revision": 6
+    },
+    {
+      "filename": "rackclick-client-66bfdad1-6a72-48fc-a2dc-48a72ffb9c1e-r6-es.html",
+      "sha256": "074083816c9b256e766c887b2e01a5f5196945605667b8cf3b84f48c7c3cf8ad",
+      "byteLength": 14709,
+      "rowCount": 19,
+      "reportKind": "client",
+      "language": "es",
+      "requestId": "153ca256-d315-4ad4-92c6-452903f05a50",
+      "operationId": "a45f9974-bcf8-4333-941b-9e2206393045",
+      "revision": 6
+    }
+  ],
+  "measurements": {
+    "portPrecedence": [
+      {
+        "phase": "before-edit",
+        "explicitPort": "#654321",
+        "cable": "#abcdef",
+        "personalPalette": "#aabbcc"
+      },
+      {
+        "phase": "after-palette-change",
+        "explicitPort": "#654321",
+        "editedCable": "#12ab34",
+        "automaticCable": "#10b981",
+        "manualCable": "#60a5fa"
+      }
+    ],
+    "uiLanguages": [
+      "en",
+      "de",
+      "es",
+      "es-after-reload",
+      "es-second-account"
+    ],
+    "htmlLanguages": [
+      {
+        "language": "en",
+        "rowCount": 19,
+        "connectionIds": [
+          "2d1753f4-7ed4-46dc-8aaf-3a1f0ee0c56e",
+          "3f43a4b7-2db8-4e1f-be22-a66a25e982da",
+          "df68d52e-c2cb-4785-8417-cd5e1c26feaa"
+        ],
+        "literalNoteAndLabels": true,
+        "activeElements": 0,
+        "remoteRequests": 0
+      },
+      {
+        "language": "de",
+        "rowCount": 19,
+        "connectionIds": [
+          "2d1753f4-7ed4-46dc-8aaf-3a1f0ee0c56e",
+          "3f43a4b7-2db8-4e1f-be22-a66a25e982da",
+          "df68d52e-c2cb-4785-8417-cd5e1c26feaa"
+        ],
+        "literalNoteAndLabels": true,
+        "activeElements": 0,
+        "remoteRequests": 0
+      },
+      {
+        "language": "es",
+        "rowCount": 19,
+        "connectionIds": [
+          "2d1753f4-7ed4-46dc-8aaf-3a1f0ee0c56e",
+          "3f43a4b7-2db8-4e1f-be22-a66a25e982da",
+          "df68d52e-c2cb-4785-8417-cd5e1c26feaa"
+        ],
+        "literalNoteAndLabels": true,
+        "activeElements": 0,
+        "remoteRequests": 0
+      }
+    ]
+  },
+  "processRestartPersistence": true,
+  "restartReaders": 2,
+  "committedReportRecoveryAfterRestart": 4,
+  "candidateUnchanged": true,
+  "restrictedRuntime": true,
+  "seconds": 44.328,
+  "labStopped": true,
+  "serversStopped": true,
+  "testInputsUnchanged": true,
+  "inputs": {
+    "development/server/tests/test_i05_cable_literal_gui.py": "0a39ccab35b972ce5371e071b6df3bef4aea49f5aeace7e1374fe7aa7fbfa6e5",
+    "development/frontend/tests/browser-i05-cable-literal.mjs": "bdb03be5965cd435a9996f3107bf6523208b19b0da150f98a779056d001addf5",
+    "development/frontend/tests/browser-quince-support.mjs": "24d230a582c896a75938f038b2c4438235d3bd252963724bbf8a566b8f40c6c4",
+    "development/server/tests/pg_support.py": "fa5da11b657660f5335b6b5aef17387f8d0ceca5a1b0b095d2b4a09c8cdb1de5",
+    "development/server/tests/test_i03_faces_gui.py": "ee3d20a9de241d2d86f740de2df3253bf2bc152945ef83cdf2f7a0a2b82c8943",
+    "development/server/tests/test_i03_group_role_matrix.py": "125e84ad480c50ebadb9bd2c0a57edb12352a662d4f6b8d87a85e8eaadf3c92e",
+    "development/server/tests/test_inventory_movement_gui.py": "1387fc84769a57addca0bad7da9aa974b659e84cbfc7f9a066386006ddfdae7e",
+    "development/server/tests/test_inventory_printable_reports_gui.py": "6f46247ba528fcf7e4fa24aceb3ba5ff4223a7d43dc5b9daa465a0dbbf1e4398",
+    "tools/windows/windows_job.py": "8c5d9bce9e394c7b6706b37d350db1b5a8bde9bf5ba1dd6b38e70b5c66d429ee"
+  }
+}

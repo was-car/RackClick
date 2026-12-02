@@ -1,0 +1,55 @@
+# Dictamen independiente de diseño I07 · pasos 77–80
+
+Fecha: 01.12.2026. Revisor: agente especializado network, distinto del autor de la propuesta. Encargo: revisión acotada previa a código; sólo evidencia en este directorio.
+
+**Estado: `ready_for_scope_decision`.** La propuesta permite a Wascar decidir el alcance. No es todavía un contrato ejecutable, implementación, revisión de una candidata ni adopción. Los cuatro checkpoints I07 permanecen pendientes; no se atribuye una respuesta a la consulta de alcance que sigue abierta.
+
+El núcleo es coherente con I06: cada `inventory_port.id` identifica un terminal real, `face` presenta esa identidad y una relación interna separada une dos terminales distintos del mismo equipo. Cada terminal conserva como máximo un cable externo. Dos cables más un paso requieren dos UUID de puerto; E2 completo requiere tres cables y dos pasos. Un switch/router/AP termina la ruta de cable en su interfaz: pertenecer al mismo aparato no conecta sus interfaces.
+
+## Hallazgos y condiciones antes de implementar
+
+Los cuatro son condiciones de precisión del diseño, gravedad **P2/media**. No son fallos de producto reproducidos. Ninguno impide presentar las alternativas a Wascar; sí deben resolverse antes del código que corresponda al alcance elegido.
+
+1. **I07-D01 — Ejemplos E2/E4 sin mapa de instancia completamente fijado.** La tabla E2 describe correctamente RJ45↔IDC, pero aún no identifica una Dose comercial respaldada por su definición RackClick. Usar una Dose **genérica**, declarando un terminal RJ45 y otro IDC con UUID/grupo propios y su correspondencia explícita, sin atribuirla a un SKU. Para E4 no se ha acordado un SKU/mapa óptico: mantenerlo como control negativo de «continuidad no documentada» hasta aportar definición concreta y acordar su inclusión. Un `fiber` genérico o la existencia de una cara no bastan para afirmar una ruta óptica. E1/E3/E5 pueden reutilizar los modelos existentes identificados por el explorer del coordinador —StarTech C6PANELUTP241UFT, U7 Outdoor y APC AP4421A—; no se repitió aquí la auditoría de sus fichas. Para el panel E2 se reutiliza Panduit DP24688TGY, cuya separación RJ45/IDC consta en grupo K. Referencias: propuesta, líneas 25–29; grupo K, líneas 20 y 69.
+
+2. **I07-D02 — Falta cerrar la matriz de compatibilidad interna y su autoridad.** El tipo «paso pasivo de datos» debe traducirse a una lista cerrada de correspondencias respaldadas por la revisión de catálogo o por declaración genérica autorizada. No reutilizar sin distinción el validador de cables: `InventoryRules.RequireConnectorPair` rechaza RJ45↔IDC externamente, mientras `hardware_validate_component` de SQL040 sí admite esa terminación interna. El cable fijo E2 es IDC↔IDC; nunca habilitar RJ45↔IDC como cable externo para conseguir el recorrido. Rechazar AC/DC, radios, supuestos pasos entre interfaces activas y óptica ambigua. Definir qué puede declarar/retirar un comando genérico y qué permanece fijado a la revisión sellada; cambiar propiedades libres o un ordinal no puede modificar la autoridad del mapa. Referencias: propuesta, líneas 43–48 y 74; `InventoryHardwareCatalog.ReadHardwareDefinition`; SQL040, líneas 55–59.
+
+3. **I07-D03 — La unicidad 1:1 debe abarcar ambas posiciones del paso.** No bastarían dos UNIQUE independientes sobre `fromPortId` y `toPortId`: un terminal podría aparecer como origen de un paso y destino de otro. Fijar FK con Systemhaus/cliente/equipo coherentes, dos terminales distintos y unicidad de terminal entre ambas posiciones, también con peticiones concurrentes e invertidas. La elección de tabla de extremos o restricción equivalente pertenece a ingeniería. Probar dos cables externos más un paso sin alterar el UNIQUE externo, el segundo paso que intenta compartir terminal, el par invertido, otro equipo/cliente y rechazo atómico. Retirar el paso debe mostrar su impacto y conservar cables si el comando no autoriza eliminarlos; compensación e importación deben conservar esas mismas invariantes. Referencias: propuesta, líneas 43–45, 54, 60 y 73–76; contrato inventario, restricciones de extremos.
+
+4. **I07-D04 — Falta fijar el resultado preciso del trazado y los estados.** La propuesta anuncia ciclos, ambigüedad y límites, pero todavía no define un resultado tipado ni límites concretos. Antes de implementar, fijar orden de saltos, revisión coherente, final de interfaz activa, continuidad ausente, ciclo y límite alcanzado; no presentar una respuesta truncada como ruta completa. Conservar y exponer los estados actuales de los terminales y distinguir continuidad documental de disponibilidad: `disabled`/`faulty` bloquean nuevas conexiones y `reserved` exige confirmación; ninguno acredita servicio o suministro. Un recorrido autorizado no revela tramos ajenos; la respuesta de límite por permisos tampoco debe filtrar su existencia, IDs o longitudes. PoE sigue documental/no verificado donde el cálculo actual no cubra el paso, sin sumar la demanda del AP por cada salto. Los códigos, límites y DTO son decisiones técnicas; incluir circuitos AC o prometer suministro requiere otra decisión de alcance. Referencias: propuesta, líneas 58 y 64–66; `InventoryStore.Pair` y `ConfirmReserved`.
+
+## Decisiones de Wascar y decisiones técnicas
+
+**Reservado a Wascar (77 y 79):** ejemplos físicos necesarios; primera entrega con rutas pasivas de datos o límite expreso; tratamiento de E4 mientras falte mapa; inclusión adicional de circuitos AC frente a conservar sólo su inventario externo. La recomendación del coordinador sigue siendo propuesta. Ni silencio, ni este dictamen, ni el soporte externo ya cerrado de Dose/final resuelven esas decisiones.
+
+**Ingeniería, una vez acordado el alcance:** reutilización de UUID, relación interna separada 1:1, constraints y locks, compatibilidad cerrada, autoridad de revisión sellada/declaración genérica, comandos con revisión/idempotencia/auditoría, DTO/límites y controles de ámbito. La elección de un fixture genérico explícito no autoriza atribuir un producto comercial. No hace falta pedir a Wascar que elija tablas, índices o códigos HTTP.
+
+**Condición del paso 80:** si se incluye el trazado, requiere contrato afinado, migración aditiva posterior a050, implementación completa en sus consumidores y pruebas propias PG/GUI/compensación/export-import/backup-restore; revisión de la misma candidata y QA real. Si se aplaza, registrar el límite decidido sin retirar el CRUD externo de I06. La integración instalada pendiente de50 no queda resuelta por este diseño.
+
+## Archivos, símbolos y fuentes consultados
+
+- Lectura completa: `docs/PROPUESTA-I07-TERMINALES-Y-PASOS-INTERNOS.md`, `AGENTS.md` y `docs/BRIEFING-MAESTRO.md`.
+- Secciones pertinentes: `docs/PLAN-CIERRE-RACKCLICK.json` (I07 y checkpoints), su vista Markdown (I06/I07), `docs/CONTRATO-INVENTARIO-S1.md` (entidades/extremos/Dosen), `docs/CONTRATO-SERVIDOR-v0.1.md` (cara/ocupación/importación), `docs/CONTRATO-HARDWARE-MONTAJE-v1.md`, `docs/CONTRATO-CATALOGO-SQL17.md`, `docs/INTEGRACION-506-GRUPO-K.md`, `docs/PASOS-072-076-CIERRE-OBJETOS-SALA.md`, `docs/HOJA-DE-RUTA-MAESTRA.md`, `docs/CONTINUIDAD-CODEX.md`, `docs/PROGRESO-GLOBAL.md`, `docs/EQUIPO-Y-SKILLS.md` y `docs/INVESTIGAR-ANTES-DE-IMPLEMENTAR.md`.
+- Lecturas parciales de contexto, sin atribuir auditoría completa: `docs/INICIO-IMPLEMENTACION-S1.md`, `docs/MAPA-RC9-R3.md`, `docs/ACEPTACION.md`, `docs/S1-FUNDAMENTO.md` y `development/server/README.md`.
+- `development/server/src/RackClick.Server/InventoryFamilyLMounting.cs`: `InventoryStore.HardwareProperties`, `CreateProfileGroups` (inicio). Se observa `declaredPassthrough.tracingImplemented=false` y la copia de `hardwareContinuities`; esos metadatos no implementan un recorrido.
+- `development/server/src/RackClick.Server/InventoryHardwareCatalog.cs`: `InventoryStore.ReadHardwareDefinition`. Compara definición/revisión sellada, grupos y correspondencia, y comprueba permisos de sólo lectura del catálogo.
+- `development/server/database/040-hardware-families.sql`: `hardware_validate_component`, líneas 45–64, leídas directamente.
+- `development/server/src/RackClick.Domain/InventoryRules.cs`: `PortTypes`, `Family`, `Status`, `Face`, `RequireConnectorPair`, `RequirePowerPair`.
+- `development/server/src/RackClick.Server/InventoryConnections.cs`: `PowerSystem`, `ValidateExistingPower`, `Pair`, `ConfirmReserved` y comienzo de `ConnectionRow`.
+
+Consulta oficial propia 01.12.2026: NetBox describe identidades/correspondencias de paso y permite posiciones múltiples; aquí sólo sirve de contraste conceptual, sin importar esa cardinalidad ni código. Fuentes: [Front Ports](https://netboxlabs.com/docs/netbox/models/dcim/frontport/) y [Rear Ports](https://netboxlabs.com/docs/netbox/models/dcim/rearport/). La ficha [METZ 130910-I, versión BT del 21.08.2026](https://www.metz-connect.com/externalfiles/130910-I/935942.PDF), páginas 1–3, documenta RJ45 e IDC y declaraciones PoE: respalda la distinción física, no demuestra una definición RackClick instalada ni certifica esta ruta. Lectura textual; no se inspeccionaron dibujos de la ficha ni se copiaron recursos.
+
+## Comprobaciones ejecutadas y límites
+
+- Inspección Git y lecturas/búsquedas locales de los documentos/símbolos anteriores. El árbol ya tenía numerosos cambios ajenos; no se revirtió ni editó ninguno.
+- Descubrimiento del proyecto `rackclick-desarrollo` y `check_index_coverage` sobre seis documentos y cinco fuentes. Los documentos no están registrados; SQL040 tiene análisis parcial. Se usó lectura directa para las afirmaciones de esos archivos, sin reindexar ni presentar el grafo como completo.
+- Contraste manual de los cuatro criterios I07 contra propuesta y contratos. Consulta textual propia de las tres fuentes primarias enlazadas.
+- Validación documental posterior registrada en `VERIFICACION.json`: parseo del JSON, estado/peso/checkpoints I07 y hashes de la propuesta y archivos revisados. Es comprobación documental, no una suite de producto.
+
+**No ejecutado:** compilaciones, tests CLR/Node, PostgreSQL, HTTP, navegador, instalaciones, servicios, VM, D, QA, ensayos de migración, persistencia, concurrencia, PoE o trazado. Los resultados históricos de I06/explorer se reutilizan con atribución y no se convierten en ejecuciones del revisor. No se demostró todavía una ruta funcional pasante.
+
+Se escriben únicamente `DICTAMEN-DISENO.md`, `DICTAMEN-DISENO.json` y `VERIFICACION.json` en este directorio. Sin commits/push, dependencias, cambios funcionales, SQL, ledger, catálogo ni resultados de Wascar.
+
+## Contabilidad y siguiente condición
+
+I07 conserva su resultado único, texto de criterios y peso **0**. Este dictamen no cambia ningún checkpoint/milestone ni acredita revisión de una implementación inexistente. Índice del cierre restante **87/2 = 43,50/100**, sin variación; no es porcentaje global de la entrega. No hay evidencia nueva para actualizar la estimación global. Siguiente condición: respuesta trazable de Wascar sobre necesidad/límite y resolución de las condiciones técnicas del alcance elegido, antes de código.

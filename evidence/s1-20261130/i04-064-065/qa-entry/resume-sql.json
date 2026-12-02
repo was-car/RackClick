@@ -1,0 +1,65 @@
+{
+  "phase": "resume",
+  "sqlSha256": "4270d38307dd7a564e33de6890d64a9ab2b6062aec7183bc86e6a75daadbb513",
+  "rowCounts": {
+    "customer": 2,
+    "operation": 4,
+    "audit_event": 4,
+    "inventory_port": 10,
+    "inventory_rack": 2,
+    "inventory_room": 3,
+    "inventory_site": 3,
+    "inventory_device": 7,
+    "permission_grant": 19,
+    "user_group_member": 7,
+    "inventory_building": 3,
+    "inventory_connection": 2,
+    "inventory_port_group": 5,
+    "inventory_connection_endpoint": 4
+  },
+  "unchangedSinceWrite": true,
+  "origin": "http://127.0.0.1:62599",
+  "i04Scope": "i04-064-065-schema49-20261130",
+  "customers": [
+    {
+      "id": "b1aa5a92-afb0-45a8-87fa-315ce73ba7a5",
+      "name": "Cliente homónimo I04 Ω",
+      "label": "A: Rack origen / Rack destino"
+    },
+    {
+      "id": "d05d7bf3-92e5-454a-bd8d-794c5cd872cd",
+      "name": "Cliente homónimo I04 Ω",
+      "label": "B: Otro sitio / Sin otro destino"
+    }
+  ],
+  "accounts": [
+    {
+      "username": "move-admin",
+      "role": "principal; read/edit/delete, ambos clientes",
+      "userId": "9469b88f-92c3-421f-8953-ee59a65caa5d"
+    },
+    {
+      "username": "move-second",
+      "role": "read/edit, sin delete, ambos clientes",
+      "userId": "6206dbba-8848-4664-a186-96a518e9405c"
+    },
+    {
+      "username": "move-reader",
+      "role": "read, sin edit/delete, cliente A",
+      "userId": "1dc7242c-0e1c-4cc9-9c41-a7f024aff39b"
+    },
+    {
+      "username": "move-technician",
+      "role": "read/delete, sin edit, cliente A",
+      "userId": "f4057317-aa63-4162-b7e2-aeedc9dd6cfc"
+    }
+  ],
+  "pins": {
+    "manifest": "b0135e39cdbbc98d6730f0f1c6e308d49a112fa42915e00df2b0b6d15a875a4e",
+    "dll": "92b5a962fddbf4dcf2c4e146e81d0d7f5dee6adcd76aa0902239160e490e735d",
+    "frontend": "5294fd87a263ec700a4901466535070f270b0db943f69997a62985cb128f4c0e",
+    "files": 77
+  },
+  "privateCredentialsCopied": false,
+  "dataPreserved": true
+}

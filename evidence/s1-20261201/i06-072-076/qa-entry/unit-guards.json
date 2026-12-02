@@ -1,0 +1,48 @@
+{
+  "schema": "rackclick-i06-entry-guards-v1",
+  "executedCommands": [
+    {
+      "cwd": "ROOT",
+      "command": "C:/Python312/python.exe -B -m unittest tools.tests.test_i06_manual_qa -v",
+      "testsRun": 12,
+      "failures": 0,
+      "errors": 0,
+      "seconds": 2.388,
+      "exitCode": 0
+    },
+    {
+      "cwd": "R",
+      "command": "C:/Python312/python.exe -B -m unittest tools.tests.test_i06_manual_qa -v",
+      "testsRun": 12,
+      "failures": 0,
+      "errors": 0,
+      "seconds": 2.395,
+      "exitCode": 0
+    }
+  ],
+  "result": "PASS",
+  "sources": {
+    "tools/windows/Qa-I06.py": "5ffb380ca0733c108ac87ebe0f06651e87fb3c5671d50205f3760891e35389c5",
+    "tools/tests/test_i06_manual_qa.py": "236e65782f001459c8aa85464f514a6cb0726d0328c67cec7e9985d6fcbe4fff",
+    "development/frontend/tests/browser-i06-manual-qa.mjs": "a00a929a2975a56fa54198fbad8e25e033605b72e88056ab45443784b036f0b3",
+    "ABRIR-QA-I06.cmd": "a19b774a498942b8bc51e8468ce6bdb5e977fd264b03cf940051e95d7b525ef7",
+    "DETENER-QA-I06.cmd": "ec8507695f3adfcd016399fd217f86c8baf031be9cb9be481da01a71727b658c",
+    "tools/windows/Qa-I04.py": "b6c0bcab1e5742c970e1cfa3123d3a871347fd64cb55eae7ca8044059157670a",
+    "tools/windows/Qa-Local.py": "8a9ffd93f6fa8460e6a8b32681f2236c3f7e8bbb84961351d58d56d7fe2591fd",
+    "development/server/tests/test_room_device_move_gui.py": "55699b6792251b2402f2fbb03028d93b8a311cee9f8ef01cc7408f6e427c6284",
+    "development/server/tests/test_client_changes_gui.py": "616beb048fcb731b92e20bae7f02843fb2e57c286c0f8a94e1874f469668cffe",
+    "development/server/tests/test_i03_group_role_matrix.py": "125e84ad480c50ebadb9bd2c0a57edb12352a662d4f6b8d87a85e8eaadf3c92e",
+    "development/server/tests/pg_support.py": "fa5da11b657660f5335b6b5aef17387f8d0ceca5a1b0b095d2b4a09c8cdb1de5",
+    "tools/windows/windows_job.py": "8c5d9bce9e394c7b6706b37d350db1b5a8bde9bf5ba1dd6b38e70b5c66d429ee",
+    "development/frontend/tests/browser-client-changes-support.mjs": "116d706090677ca384ad8a89a5213077e0b4deff48567d558dcf1983bd0f5327"
+  },
+  "nativeProcessOrDbStarted": false,
+  "visibleOpen": "Mocks only; separate real Edge smoke will follow after API green",
+  "expectedArgparseRejection": "open --profile rc9 rejected with exit2 inside unit test",
+  "newCases": [
+    "foreign pointer scope before credentials",
+    "changed home before other QA scanned",
+    "edited origin/connection",
+    "changed manifest/DLL/frontend configuration pins"
+  ]
+}

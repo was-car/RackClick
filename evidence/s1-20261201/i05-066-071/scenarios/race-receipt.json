@@ -1,0 +1,79 @@
+{
+  "result": "PASS",
+  "scenario": "race",
+  "schema": 49,
+  "serverSha256": "92b5a962fddbf4dcf2c4e146e81d0d7f5dee6adcd76aa0902239160e490e735d",
+  "frontendSha256": "5294fd87a263ec700a4901466535070f270b0db943f69997a62985cb128f4c0e",
+  "fixtureCreatedBy": "SQL synthetic; connection actions through real Edge GUI, specified setup/negative API calls separate",
+  "dAccessed": false,
+  "vmAccessed": false,
+  "buildExecuted": false,
+  "postgresql": "17.11",
+  "commits": 2,
+  "observations": {
+    "scenario": "race",
+    "commits": 2,
+    "steps": [
+      {
+        "label": "two real scoped GUI drafts same port; one success, one explained conflict",
+        "loserDraftIntact": true,
+        "submissionBlockedUntilReload": true
+      },
+      {
+        "label": "explicit new target after review commits once",
+        "oldWinnerPreserved": true
+      }
+    ],
+    "guiActors": [
+      "i05-technician-a",
+      "i05-technician-b"
+    ],
+    "raceOrdering": "Two GUI drafts on same revision; first committed before second submission; actual concurrent API race reused separately",
+    "sentCommandTypes": [
+      {
+        "actor": "technician-b",
+        "type": "connections.createBatch"
+      },
+      {
+        "actor": "technician-a",
+        "type": "connections.createBatch"
+      },
+      {
+        "actor": "technician-a",
+        "type": "connections.createBatch"
+      }
+    ]
+  },
+  "nineInventoryTablesCompared": true,
+  "operationAuditExactlyOnce": true,
+  "apiNegatives": [
+    {
+      "target": "foreignPort",
+      "http": 404,
+      "error": "not_found",
+      "allPublicRowsExact": true
+    },
+    {
+      "target": "c3",
+      "http": 409,
+      "error": "port_blocked",
+      "allPublicRowsExact": true
+    },
+    {
+      "target": "c4",
+      "http": 409,
+      "error": "port_blocked",
+      "allPublicRowsExact": true
+    }
+  ],
+  "secondAccountRestartPersistence": true,
+  "candidateUnchanged": true,
+  "labStopped": true,
+  "serversStopped": true,
+  "seconds": 40.532,
+  "sourcePins": {
+    "development/server/tests/test_i05_connections_gui.py": "c58ee6682b6ffdd707a1ca976d0f4513f0a3fd627b4a0734c12857175ed6101b",
+    "development/frontend/tests/browser-i05-connections.mjs": "46b6636eccfc021cf0cb2d8cf211dad778693071d19c71d3aa80e22d213c3e40"
+  },
+  "originalReceiptSha256": "56f31848adaf074394e6dfbeded7130d782b7275899181f6d0327949067df7cd"
+}

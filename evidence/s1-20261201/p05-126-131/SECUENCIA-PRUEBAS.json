@@ -1,0 +1,739 @@
+{
+  "runs": [
+    {
+      "label": "quality-red-http",
+      "purpose": "initial missing routes",
+      "counters": {
+        "total": "4",
+        "executed": "4",
+        "passed": "0",
+        "failed": "4",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "exitCode": 1,
+      "qualitySha256": "21c4ecb4520fc839a228d9f20a2913f48578bb272cc1306c5f0288284968c07d",
+      "serverSha256": "9df91cb5b4bc7273046604cb53b199468565324cfe61cf62d530b19057c3d7cd",
+      "candidateManifestSha256": "5a88ef6ecec8692d97177e0c271291bd2a98165aa8b50243a16bbb61bf1ff82f",
+      "inputsUnchanged": true,
+      "ownClusterStopped": true,
+      "trxSha256": "57c515e8c7f9ba1fa4084c7b77a929b779f1f3e2a5ae2202104bfab37f0d5d43",
+      "privateLogSha256": "40253d0fd870905721fb7d52fe64a6f111bf00da64fa295991f259e9662a7806",
+      "failures": [
+        {
+          "test": "RackClick.Quality.Tests.InventoryToolsFlowTests.ExistingCustomerImportPreviewsAreScopedAndDoNotWriteInventory(mode: \"append\")",
+          "classification": "expected_assertion"
+        },
+        {
+          "test": "RackClick.Quality.Tests.InventoryToolsFlowTests.NamedSnapshotsArePersistedOnTheServerWithoutAnInventoryMutation",
+          "classification": "expected_assertion"
+        },
+        {
+          "test": "RackClick.Quality.Tests.InventoryToolsFlowTests.ExistingCustomerImportPreviewsAreScopedAndDoNotWriteInventory(mode: \"replace\")",
+          "classification": "expected_assertion"
+        },
+        {
+          "test": "RackClick.Quality.Tests.InventoryToolsFlowTests.CsvPreviewResolvesTheTwoPhysicalPortsWithoutCreatingACable",
+          "classification": "expected_assertion"
+        }
+      ]
+    },
+    {
+      "label": "quality-red-pure",
+      "purpose": "initial missing parser/source functions",
+      "counters": {
+        "total": "29",
+        "executed": "29",
+        "passed": "0",
+        "failed": "29",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "exitCode": 1,
+      "qualitySha256": "632df2a80137edf8c7ad1a97580a6be285e35e181a71ba3c854ce5f0f0b9ee90",
+      "serverSha256": "9df91cb5b4bc7273046604cb53b199468565324cfe61cf62d530b19057c3d7cd",
+      "candidateManifestSha256": "5a88ef6ecec8692d97177e0c271291bd2a98165aa8b50243a16bbb61bf1ff82f",
+      "inputsUnchanged": true,
+      "ownClusterStopped": true,
+      "trxSha256": "ab591c4e4a6cd78c7333efaba02d681aef6b6bd5f6258b192ff45b4ec09f63a0",
+      "privateLogSha256": "62a86b354e92ccdfa5fa24de2b345c651758f5488268046b3a308369cbd4e201",
+      "failures": [
+        {
+          "test": "RackClick.Quality.Tests.InventoryCsvImportTests.MalformedOrTruncatedRecordsAreRejectedWithoutPartialPairs(row: \"A,1,rj45,B,1,rj45,a\\\"b,\")",
+          "classification": "expected_assertion"
+        },
+        {
+          "test": "RackClick.Quality.Tests.InventoryCsvImportTests.RackAndPatchStatusCreatedColorAreInputMetadataNeverRoutingOrConnectionAttributes",
+          "classification": "expected_assertion"
+        },
+        {
+          "test": "RackClick.Quality.Tests.InventoryClientImportTests.SameLegacyIdentifiersInSeparateFilesHaveSeparateNamespacesUnderExplicitTarget",
+          "classification": "expected_assertion"
+        },
+        {
+          "test": "RackClick.Quality.Tests.InventoryCsvImportTests.PortNumbersAreStrictPositiveDecimalIntegers(gn: \"-1\")",
+          "classification": "expected_assertion"
+        },
+        {
+          "test": "RackClick.Quality.Tests.InventoryCsvImportTests.EmptyAndMoreThan128PairsAreRejectedBeforeAnyResolution",
+          "classification": "expected_assertion"
+        },
+        {
+          "test": "RackClick.Quality.Tests.InventoryCsvImportTests.PortNumbersAreStrictPositiveDecimalIntegers(gn: \"0\")",
+          "classification": "expected_assertion"
+        },
+        {
+          "test": "RackClick.Quality.Tests.InventoryCsvImportTests.MalformedOrTruncatedRecordsAreRejectedWithoutPartialPairs(row: \"A,1,rj45,B,1,rj45\")",
+          "classification": "expected_assertion"
+        },
+        {
+          "test": "RackClick.Quality.Tests.InventoryCsvImportTests.MalformedOrTruncatedRecordsAreRejectedWithoutPartialPairs(row: \"A,1,rj45,B,1,rj45,note,,extra\")",
+          "classification": "expected_assertion"
+        },
+        {
+          "test": "RackClick.Quality.Tests.InventoryCsvImportTests.DuplicateAmbiguousMissingAndEmptyHeadersAreRejected(csv: \"From Device,From Port#,To Device,To Port#,FROM DEV\"···)",
+          "classification": "expected_assertion"
+        },
+        {
+          "test": "RackClick.Quality.Tests.InventoryCsvImportTests.PortNumbersAreStrictPositiveDecimalIntegers(gn: \"0x1\")",
+          "classification": "expected_assertion"
+        },
+        {
+          "test": "RackClick.Quality.Tests.InventoryCsvImportTests.QuotedCommasNewlinesDoubleQuotesBomAndAllLineEndingsAreParsed",
+          "classification": "expected_assertion"
+        },
+        {
+          "test": "RackClick.Quality.Tests.InventoryCsvImportTests.ExcessiveCellsAndColumnsAreBoundedBeforeResolution",
+          "classification": "expected_assertion"
+        },
+        {
+          "test": "RackClick.Quality.Tests.InventoryCsvImportTests.MalformedOrTruncatedRecordsAreRejectedWithoutPartialPairs(row: \"A,1,rj45,B,1,rj45,\\\"note\\\"trailing,\")",
+          "classification": "expected_assertion"
+        },
+        {
+          "test": "RackClick.Quality.Tests.InventoryCsvImportTests.DuplicateAmbiguousMissingAndEmptyHeadersAreRejected(csv: \"From Device,From Port#,To Device,To Port#,From Dev\"···)",
+          "classification": "expected_assertion"
+        },
+        {
+          "test": "RackClick.Quality.Tests.InventoryCsvImportTests.PreviewResolvesCurrentUuidAndGroupLabelsWithoutMutatingSourceOrSnapshot",
+          "classification": "expected_assertion"
+        },
+        {
+          "test": "RackClick.Quality.Tests.InventoryCsvImportTests.RepeatedGnInDifferentGroupsNeverChoosesFirstAndExactTypeCanDisambiguate",
+          "classification": "expected_assertion"
+        },
+        {
+          "test": "RackClick.Quality.Tests.InventoryCsvImportTests.DuplicateAmbiguousMissingAndEmptyHeadersAreRejected(csv: \"From Device;From Port#;To Device;To Port#\\nA;1;B;1\")",
+          "classification": "expected_assertion"
+        },
+        {
+          "test": "RackClick.Quality.Tests.InventoryCsvImportTests.DeviceNamesAreExactScopedToSelectedRackAndHomonymsAreAmbiguous",
+          "classification": "expected_assertion"
+        },
+        {
+          "test": "RackClick.Quality.Tests.InventoryCsvImportTests.CrossRackAndAnyExistingCustomerEndpointOccupationAreRejected",
+          "classification": "expected_assertion"
+        },
+        {
+          "test": "RackClick.Quality.Tests.InventoryCsvImportTests.PortNumbersAreStrictPositiveDecimalIntegers(gn: \"2147483648\")",
+          "classification": "expected_assertion"
+        },
+        {
+          "test": "RackClick.Quality.Tests.InventoryCsvImportTests.DuplicateAmbiguousMissingAndEmptyHeadersAreRejected(csv: \"From Device,From Port#,To Device,\\nA,1,B,1\")",
+          "classification": "expected_assertion"
+        },
+        {
+          "test": "RackClick.Quality.Tests.InventoryCsvImportTests.MalformedOrTruncatedRecordsAreRejectedWithoutPartialPairs(row: \"A,1,rj45,B,1,rj45,\\\"unterminated,\")",
+          "classification": "expected_assertion"
+        },
+        {
+          "test": "RackClick.Quality.Tests.InventoryClientImportTests.SameTargetNativeReplacePreservesIdsWhileAppendCreatesFreshIds",
+          "classification": "expected_assertion"
+        },
+        {
+          "test": "RackClick.Quality.Tests.InventoryCsvImportTests.DuplicateAmbiguousMissingAndEmptyHeadersAreRejected(csv: \"From Device,From Port#,To Device,To Port#,\\nA,1,B,\"···)",
+          "classification": "expected_assertion"
+        },
+        {
+          "test": "RackClick.Quality.Tests.InventoryCsvImportTests.PortNumbersAreStrictPositiveDecimalIntegers(gn: \"1.0\")",
+          "classification": "expected_assertion"
+        },
+        {
+          "test": "RackClick.Quality.Tests.InventoryCsvImportTests.UnsupportedEncodingNullBytesAndOversizedSourcesAreRejected",
+          "classification": "expected_assertion"
+        },
+        {
+          "test": "RackClick.Quality.Tests.InventoryCsvImportTests.SameRepeatedBlockedAndPowerIncompatibleEndpointsAreRejectedAndReservedIsListed",
+          "classification": "expected_assertion"
+        },
+        {
+          "test": "RackClick.Quality.Tests.InventoryCsvImportTests.PortNumbersAreStrictPositiveDecimalIntegers(gn: \"+1\")",
+          "classification": "expected_assertion"
+        },
+        {
+          "test": "RackClick.Quality.Tests.InventoryCsvImportTests.PortNumbersAreStrictPositiveDecimalIntegers(gn: \"1e0\")",
+          "classification": "expected_assertion"
+        }
+      ]
+    },
+    {
+      "label": "quality-reference01",
+      "purpose": "CSV literal identity, snapshot metadata and count-page race",
+      "counters": {
+        "total": "3",
+        "executed": "3",
+        "passed": "0",
+        "failed": "3",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "exitCode": 1,
+      "qualitySha256": "d8005f2d5c55dc094936d324b98a0f376d739830a1de3732391f7bb36cd82b5a",
+      "serverSha256": "eaf2d6c81f0a3a126fb4188f37ceddc916ae09404b19c334853562b23cff73cc",
+      "candidateManifestSha256": "88a82eb63f6500025c574cb42a061d4993b0cfdd4589e375d236e592a04cb570",
+      "inputsUnchanged": true,
+      "ownClusterStopped": true,
+      "trxSha256": "9304ef93fd16b21a2af78a7eaa4de6e77036900505a3427e6dd861018972c320",
+      "privateLogSha256": "27306d7d428753eea65463a5541d662d74c743f8bc044c8c30523cf8c9c3bfdf",
+      "failures": [
+        {
+          "test": "RackClick.Quality.Tests.InventoryCsvImportTests.WhitespaceInQuotedDeviceNameNeverSelectsAnotherDeviceAfterTrimming",
+          "classification": "expected_assertion"
+        },
+        {
+          "test": "RackClick.Quality.Tests.InventorySnapshotConcurrencyTests.SnapshotListRejectsInvalidOwnedReceiptMetadataInsteadOfReturningAnInvalidDto",
+          "classification": "expected_assertion"
+        },
+        {
+          "test": "RackClick.Quality.Tests.InventorySnapshotConcurrencyTests.SnapshotListCountAndPageObserveOneSqlStatementSnapshotDuringConcurrentCreate",
+          "classification": "expected_assertion"
+        }
+      ]
+    },
+    {
+      "label": "quality-reference02",
+      "purpose": "first broad integration; fixture preparation errors not valid product red",
+      "counters": {
+        "total": "30",
+        "executed": "30",
+        "passed": "27",
+        "failed": "3",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "exitCode": 1,
+      "qualitySha256": "c23f4233cacd8c9530dfe6644ea7eac5e0800286e4dc122179663a5e59736de4",
+      "serverSha256": "eaf2d6c81f0a3a126fb4188f37ceddc916ae09404b19c334853562b23cff73cc",
+      "candidateManifestSha256": "88a82eb63f6500025c574cb42a061d4993b0cfdd4589e375d236e592a04cb570",
+      "inputsUnchanged": true,
+      "ownClusterStopped": true,
+      "trxSha256": "0ee9b16b5087683d13d0045de706f2ddcf9498e6e2cb8d60b15412ef144a4c2f",
+      "privateLogSha256": "5c1b3c73cc544810cd4cc811535f029309a862e2000687413ff105837c0e1a6b",
+      "failures": [
+        {
+          "test": "RackClick.Quality.Tests.InventoryToolsFlowTests.EveryImportCapabilityMustRemainGlobalNotOnlyGrantedForTheTarget(capability: \"security.manage\")",
+          "classification": "fixture_admin_permission_query"
+        },
+        {
+          "test": "RackClick.Quality.Tests.InventoryToolsFlowTests.EveryImportCapabilityMustRemainGlobalNotOnlyGrantedForTheTarget(capability: \"systemhaus.manage\")",
+          "classification": "fixture_admin_permission_query"
+        },
+        {
+          "test": "RackClick.Quality.Tests.InventoryCsvUndoFlowTests.CsvCommitHasTheExistingBatchUndoRedoWithStableCableIdentityAndLiteralNote",
+          "classification": "fixture_device_sort_order"
+        }
+      ]
+    },
+    {
+      "label": "quality-reference03",
+      "purpose": "valid CSV Undo negative after sort order fixture repair",
+      "counters": {
+        "total": "1",
+        "executed": "1",
+        "passed": "0",
+        "failed": "1",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "exitCode": 1,
+      "qualitySha256": "4a443edd8a08ad0ca2ab53e938bb6cf6df116f2a6306caa1f314ef8d2f3164f8",
+      "serverSha256": "eaf2d6c81f0a3a126fb4188f37ceddc916ae09404b19c334853562b23cff73cc",
+      "candidateManifestSha256": "88a82eb63f6500025c574cb42a061d4993b0cfdd4589e375d236e592a04cb570",
+      "inputsUnchanged": true,
+      "ownClusterStopped": true,
+      "trxSha256": "e6e09c547f7d804aa9898310b773defaf8ce7c0a672cf6a90d8ae90163738cc7",
+      "privateLogSha256": "5d18f88fee7a57e086c528a1f1ba2f3dd35446de5a144226ab72fac491c8a235",
+      "failures": [
+        {
+          "test": "RackClick.Quality.Tests.InventoryCsvUndoFlowTests.CsvCommitHasTheExistingBatchUndoRedoWithStableCableIdentityAndLiteralNote",
+          "classification": "expected_assertion"
+        }
+      ]
+    },
+    {
+      "label": "quality-reference04",
+      "purpose": "valid exact route body budget negative",
+      "counters": {
+        "total": "4",
+        "executed": "4",
+        "passed": "2",
+        "failed": "2",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "exitCode": 1,
+      "qualitySha256": "92496a4fe8d78bf330c411ab7485d6f08f2a4ae6f0f95dfb628b9bfbc96b661f",
+      "serverSha256": "eaf2d6c81f0a3a126fb4188f37ceddc916ae09404b19c334853562b23cff73cc",
+      "candidateManifestSha256": "88a82eb63f6500025c574cb42a061d4993b0cfdd4589e375d236e592a04cb570",
+      "inputsUnchanged": true,
+      "ownClusterStopped": true,
+      "trxSha256": "60fef2c8c9d120c37517ff4b384a3b995747a13f5d3fa9d2532993d60dcb239b",
+      "privateLogSha256": "2a6cf86337138c749182943f8e0fc21ffa3b0887e744957d8c53649403019fc9",
+      "failures": [
+        {
+          "test": "RackClick.Quality.Tests.InventoryToolsBodyBoundaryTests.OnlyTheExactClientPreviewGetsItsDocumentedBodyBudgetBeforeAuthentication(clientPreview: True, declared: 50331648, expected: Unauthorized)",
+          "classification": "expected_assertion"
+        },
+        {
+          "test": "RackClick.Quality.Tests.InventoryToolsBodyBoundaryTests.OnlyTheExactClientPreviewGetsItsDocumentedBodyBudgetBeforeAuthentication(clientPreview: True, declared: 67108864, expected: Unauthorized)",
+          "classification": "expected_assertion"
+        }
+      ]
+    },
+    {
+      "label": "quality-final",
+      "purpose": "first integrated70; four fixture issues, not accepted final",
+      "counters": {
+        "total": "70",
+        "executed": "70",
+        "passed": "66",
+        "failed": "4",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "exitCode": 1,
+      "qualitySha256": "b57cf6393c4bc75f76d18a6d102a1579a32e31de4e046b6e084b36c06a7b7b14",
+      "serverSha256": "33ef380fe4260f2002761599cca9bd2311822f869764d127f1c71da8a9c9106a",
+      "candidateManifestSha256": "d984dcc36062be10997ef96b97038ea429c514131b39aa8b083fb0cccc8e7a88",
+      "inputsUnchanged": true,
+      "ownClusterStopped": true,
+      "trxSha256": "e0380d398b8d980a6b09e0fb3cbcba2b4f0af532e6f1e21afe8f1c96472422cf",
+      "privateLogSha256": "881acb37a2a5d72b3911f5168cd29387bfe0fbcd9e5124d29781ca7d41fd829e",
+      "failures": [
+        {
+          "test": "RackClick.Quality.Tests.InventoryCsvUndoFlowTests.CsvCommitHasTheExistingBatchUndoRedoWithStableCableIdentityAndLiteralNote",
+          "classification": "fixture_runtime_function"
+        },
+        {
+          "test": "RackClick.Quality.Tests.InventoryToolsFlowTests.ImportPermissionRevokedWhileWaitingForHouseLockPreventsAllEffectsAfterTheWait",
+          "classification": "fixture_wait_observation"
+        },
+        {
+          "test": "RackClick.Quality.Tests.InventoryToolsFlowTests.APreparedUndoConsentBeforeNativeReplacementCannotAbaOverwriteTheRestoredInventory",
+          "classification": "fixture_runtime_function"
+        },
+        {
+          "test": "RackClick.Quality.Tests.InventoryToolsFlowTests.ARedoPreparedBeforeNativeReplacementCannotRecreateOldInventoryAfterRestore",
+          "classification": "fixture_runtime_function"
+        }
+      ]
+    },
+    {
+      "label": "quality-fixture03",
+      "purpose": "consent fixture grant corrected; search red and wait observation correction",
+      "counters": {
+        "total": "7",
+        "executed": "7",
+        "passed": "4",
+        "failed": "3",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "exitCode": 1,
+      "qualitySha256": "706ae7ca49f95aa35f529087788b38f3bb37996c969618e9e47d5f8d2fc95264",
+      "serverSha256": "33ef380fe4260f2002761599cca9bd2311822f869764d127f1c71da8a9c9106a",
+      "candidateManifestSha256": "d984dcc36062be10997ef96b97038ea429c514131b39aa8b083fb0cccc8e7a88",
+      "inputsUnchanged": true,
+      "ownClusterStopped": true,
+      "trxSha256": "fb5b1e478b0360091597423cf0f44410b884bb95466899a4ec26cee5207d3dfc",
+      "privateLogSha256": "52b635d9a7ce9b0ded5953accddea0f48797da836263a7d082152cc63f0ddd75",
+      "failures": [
+        {
+          "test": "RackClick.Quality.Tests.InventoryToolsFlowTests.ImportPermissionRevokedWhileWaitingForHouseLockPreventsAllEffectsAfterTheWait",
+          "classification": "fixture_wait_observation"
+        },
+        {
+          "test": "RackClick.Quality.Tests.InventorySearchP05Tests.KnownDeviceMetadataMatchesWithoutChangingNamesOrPublishingMetadata",
+          "classification": "expected_assertion"
+        },
+        {
+          "test": "RackClick.Quality.Tests.InventorySearchP05Tests.MetadataMatchesRetainExplicitPaginationQueryLimitAndRevisionBarrier",
+          "classification": "expected_assertion"
+        }
+      ]
+    },
+    {
+      "label": "quality-final03",
+      "purpose": "Preserved intermediate run; not a new final acceptance",
+      "counters": {
+        "total": "177",
+        "executed": "177",
+        "passed": "177",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "exitCode": 0,
+      "qualitySha256": "7b709a03a1f44973adaffcff3f8181718c9c60f1ec97d8bb56540bb6fc69c5ee",
+      "serverSha256": "f95bdd783b3539f3858de0bb6ca412db3a8f652a6aec63b09409767b57dde0b5",
+      "candidateManifestSha256": "81e4b1b64a71dba4602789b8f7006c091bb416854c18b4f46e4694da4b0b45ba",
+      "inputsUnchanged": true,
+      "ownClusterStopped": true,
+      "trxSha256": "b169376c7769035bbaeef80c427097c1f752abf29c66e8926b3e128d4d7e0e0c",
+      "privateLogSha256": "2cc8cdcd561678450e4145ff2203754aca05b555d43c7346d82024261f50c694",
+      "failures": []
+    },
+    {
+      "label": "quality-final03",
+      "purpose": "Preserved intermediate run; not a new final acceptance",
+      "counters": {
+        "total": "75",
+        "executed": "75",
+        "passed": "75",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "exitCode": 0,
+      "qualitySha256": "7b709a03a1f44973adaffcff3f8181718c9c60f1ec97d8bb56540bb6fc69c5ee",
+      "serverSha256": "f95bdd783b3539f3858de0bb6ca412db3a8f652a6aec63b09409767b57dde0b5",
+      "candidateManifestSha256": "81e4b1b64a71dba4602789b8f7006c091bb416854c18b4f46e4694da4b0b45ba",
+      "inputsUnchanged": true,
+      "ownClusterStopped": true,
+      "trxSha256": "820df7341958e4298598cc851fbd785a7b6cd4d131c916204933308aacfe024b",
+      "privateLogSha256": "bf6a90d8b5bfc2913a65a50e3af5dd3a9745553bff58fbd15a374e621284c918",
+      "failures": []
+    },
+    {
+      "label": "quality-final05",
+      "purpose": "Final candidate05 focused96 or regression177 on same test DLL",
+      "counters": {
+        "total": "96",
+        "executed": "96",
+        "passed": "96",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "exitCode": 0,
+      "qualitySha256": "e1bc4527105d676e0286fc49a5c3727a66381792d35ee9ffa814db5c1dfef0b8",
+      "serverSha256": "04f3347e0c2ff265c77364e5679a40ac2d6042b2bfdf0cddf6b56330318f34fb",
+      "candidateManifestSha256": "f89cc4872a2a080aa6926133ee799bc834998a9be85023a679704a6dc0a6b463",
+      "inputsUnchanged": true,
+      "ownClusterStopped": true,
+      "trxSha256": "37ea754fade44cd2c59faab87bf46e0d1be4ea31d5b015430a8394f70ea659da",
+      "privateLogSha256": "0b865a1a97e9bd2a3aefd7682c4f229ab8b9a0a730fe193edd4066c37446e3e9",
+      "failures": []
+    },
+    {
+      "label": "quality-round2-first",
+      "purpose": "Integrated CSV green16; three generated OpenAPI budget assertions red; two default-budget controls pass",
+      "counters": {
+        "total": "21",
+        "executed": "21",
+        "passed": "18",
+        "failed": "3",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "exitCode": 1,
+      "qualitySha256": "e126987d8376f93893b8e567514f088875f4a4453ed7a7c42d92d38bbbb185cf",
+      "serverSha256": "a4bf785d33a051463b9814a34844353397234dec19ecde6def5152e3d4031c01",
+      "candidateManifestSha256": "2198d77741ba3a2b7fd0f22b85956563475640e316d7c714188e0dc94306f4d4",
+      "inputsUnchanged": true,
+      "ownClusterStopped": true,
+      "trxSha256": "815e573ab71188ba32aeaae48ba97952cfafdfeff6ddcc37c7ce0412aece1b8f",
+      "privateLogSha256": "07e3673799a99f5ac467c44565b814e4c8495750f1fbae9222bce2e51efc4fe1",
+      "failures": [
+        {
+          "test": "RackClick.Quality.Tests.InventoryToolsOpenApiBoundaryTests.GeneratedOperationBodyAndIts413MatchTheExactRuntimeBudget(path: \"/api/v1/customers/{id}/imports/preview\", bytes: \"67108864\")",
+          "classification": "see_results_chronology_fixture_or_assertion"
+        },
+        {
+          "test": "RackClick.Quality.Tests.InventoryToolsOpenApiBoundaryTests.GeneratedOperationBodyAndIts413MatchTheExactRuntimeBudget(path: \"/api/v1/exports/rc9-connections-csv/operations/{re\"···, bytes: \"65536\")",
+          "classification": "see_results_chronology_fixture_or_assertion"
+        },
+        {
+          "test": "RackClick.Quality.Tests.InventoryToolsOpenApiBoundaryTests.GeneratedOperationBodyAndIts413MatchTheExactRuntimeBudget(path: \"/api/v1/exports/rc9-connections-csv\", bytes: \"65536\")",
+          "classification": "see_results_chronology_fixture_or_assertion"
+        }
+      ]
+    },
+    {
+      "label": "quality-round2-red",
+      "purpose": "Missing integrated CSV exporter; first two HTTP fixtures failed endpoint-order constraint, not valid product red",
+      "counters": {
+        "total": "10",
+        "executed": "10",
+        "passed": "0",
+        "failed": "10",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "exitCode": 1,
+      "qualitySha256": "bd91a363e9976cee026fb9587c705a88512eeaac5728cbaee79f802ef54dfe9b",
+      "serverSha256": "f95bdd783b3539f3858de0bb6ca412db3a8f652a6aec63b09409767b57dde0b5",
+      "candidateManifestSha256": "81e4b1b64a71dba4602789b8f7006c091bb416854c18b4f46e4694da4b0b45ba",
+      "inputsUnchanged": true,
+      "ownClusterStopped": true,
+      "trxSha256": "cd9a12be4c2c82ff9f0febbd0e5c9556e3c749674350921bd77361b8945cd5ad",
+      "privateLogSha256": "094b983cedd3477dbe26d79ff7c57f02e74803fdac075f9712090b0894f1d3e8",
+      "failures": [
+        {
+          "test": "RackClick.Quality.Tests.InventoryRc9CsvExportTests.UnionAddsTheLocalizedClientColumnAndPatchWithoutTranslatingNames(language: \"es\", client: \"Cliente\", patch: \"Planificado\")",
+          "classification": "see_results_chronology_fixture_or_assertion"
+        },
+        {
+          "test": "RackClick.Quality.Tests.InventoryRc9CsvExportTests.EmptyReportsHaveHeadersAndMoreThanTenThousandRowsOrFourMiBAreRejectedEntirely",
+          "classification": "see_results_chronology_fixture_or_assertion"
+        },
+        {
+          "test": "RackClick.Quality.Tests.InventoryRc9CsvExportTests.UnionAddsTheLocalizedClientColumnAndPatchWithoutTranslatingNames(language: \"en\", client: \"Client\", patch: \"Planned\")",
+          "classification": "see_results_chronology_fixture_or_assertion"
+        },
+        {
+          "test": "RackClick.Quality.Tests.InventoryRc9CsvExportTests.UnionAddsTheLocalizedClientColumnAndPatchWithoutTranslatingNames(language: \"de\", client: \"Kunde\", patch: \"Geplant\")",
+          "classification": "see_results_chronology_fixture_or_assertion"
+        },
+        {
+          "test": "RackClick.Quality.Tests.InventoryRc9CsvExportTests.FormulaApostropheUnicodeAndMultilineDataAreSafelyEncodedWithoutTrimming",
+          "classification": "see_results_chronology_fixture_or_assertion"
+        },
+        {
+          "test": "RackClick.Quality.Tests.InventoryRc9CsvExportTests.CrossRackAndRoomDevicesRetainTheirRealLocationAndEveryCableAppearsOnce",
+          "classification": "see_results_chronology_fixture_or_assertion"
+        },
+        {
+          "test": "RackClick.Quality.Tests.InventoryRc9CsvExportTests.LegacyCreatedValueIsLiteralAndMissingEndpointsFailInsteadOfOmittingTheCable",
+          "classification": "see_results_chronology_fixture_or_assertion"
+        },
+        {
+          "test": "RackClick.Quality.Tests.InventoryRc9CsvExportFlowTests.ValidCustomerAndExplicitTwoCustomerUnionHaveTheIntegratedProfile(union: True)",
+          "classification": "see_results_chronology_fixture_or_assertion"
+        },
+        {
+          "test": "RackClick.Quality.Tests.InventoryRc9CsvExportTests.IntegratedCustomerCsvHasTheExactElevenHeadersBomCrLfAndAdoptedTypeLabels",
+          "classification": "see_results_chronology_fixture_or_assertion"
+        },
+        {
+          "test": "RackClick.Quality.Tests.InventoryRc9CsvExportFlowTests.ValidCustomerAndExplicitTwoCustomerUnionHaveTheIntegratedProfile(union: False)",
+          "classification": "see_results_chronology_fixture_or_assertion"
+        }
+      ]
+    },
+    {
+      "label": "quality-round2-red02",
+      "purpose": "Corrected endpoint fixture: valid missing-route red",
+      "counters": {
+        "total": "2",
+        "executed": "2",
+        "passed": "0",
+        "failed": "2",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "exitCode": 1,
+      "qualitySha256": "3b820218757bef723379a20b95829f44933c719cdcbcb727c748965917f7a58f",
+      "serverSha256": "f95bdd783b3539f3858de0bb6ca412db3a8f652a6aec63b09409767b57dde0b5",
+      "candidateManifestSha256": "81e4b1b64a71dba4602789b8f7006c091bb416854c18b4f46e4694da4b0b45ba",
+      "inputsUnchanged": true,
+      "ownClusterStopped": true,
+      "trxSha256": "8b0cbbc08cd2e9c553177da64f34f87d18732a03ab873e66f98666fd55d8b6d5",
+      "privateLogSha256": "7e0e8a5e568d611ef7cdff50d9bb265912e6882a68744fce974cc6290b274a6e",
+      "failures": [
+        {
+          "test": "RackClick.Quality.Tests.InventoryRc9CsvExportFlowTests.ValidCustomerAndExplicitTwoCustomerUnionHaveTheIntegratedProfile(union: True)",
+          "classification": "see_results_chronology_fixture_or_assertion"
+        },
+        {
+          "test": "RackClick.Quality.Tests.InventoryRc9CsvExportFlowTests.ValidCustomerAndExplicitTwoCustomerUnionHaveTheIntegratedProfile(union: False)",
+          "classification": "see_results_chronology_fixture_or_assertion"
+        }
+      ]
+    },
+    {
+      "label": "quality-final05",
+      "purpose": "Final candidate05 focused96 or regression177 on same test DLL",
+      "counters": {
+        "total": "177",
+        "executed": "177",
+        "passed": "177",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "exitCode": 0,
+      "qualitySha256": "e1bc4527105d676e0286fc49a5c3727a66381792d35ee9ffa814db5c1dfef0b8",
+      "serverSha256": "04f3347e0c2ff265c77364e5679a40ac2d6042b2bfdf0cddf6b56330318f34fb",
+      "candidateManifestSha256": "f89cc4872a2a080aa6926133ee799bc834998a9be85023a679704a6dc0a6b463",
+      "inputsUnchanged": true,
+      "ownClusterStopped": true,
+      "trxSha256": "4f1919144cbb12f65e65cb2eeabf848e0fe16ee1267333e47cb1d59ad63fb8ed",
+      "privateLogSha256": "2ea91a3d02066ee7748f4ad9c72ab4fa87611947531f3aa335144c25c9f181fc",
+      "failures": []
+    }
+  ],
+  "vmAccessed": false,
+  "dAccessed": false,
+  "rawLogsPublished": false
+}

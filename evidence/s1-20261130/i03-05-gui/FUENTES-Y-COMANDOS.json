@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "sources": [
+    {
+      "path": "development/server/tests/test_i03_faces_gui.py",
+      "sha256": "ee3d20a9de241d2d86f740de2df3253bf2bc152945ef83cdf2f7a0a2b82c8943"
+    },
+    {
+      "path": "development/server/tests/test_i03_group_role_matrix.py",
+      "sha256": "125e84ad480c50ebadb9bd2c0a57edb12352a662d4f6b8d87a85e8eaadf3c92e"
+    },
+    {
+      "path": "development/frontend/tests/browser-i03-faces.mjs",
+      "sha256": "ee6c6c2c6094997b8c72d820fdcebfd9fcef2801b265a45062999a8ca56edbc6"
+    },
+    {
+      "path": "development/server/tests/test_inventory_poe_face_gui.py",
+      "sha256": "994440e6205496848ab117f36c53f85c650df2748694dfd9e81373feb8dddada"
+    },
+    {
+      "path": "development/server/tests/test_poe_budget_summary_gui.py",
+      "sha256": "cab4a072da2141d1c5b4ce6102c4f0b80538a008636637588510ab5b45ffe65b"
+    },
+    {
+      "path": "development/server/tests/test_inventory_movement_gui.py",
+      "sha256": "1387fc84769a57addca0bad7da9aa974b659e84cbfc7f9a066386006ddfdae7e"
+    },
+    {
+      "path": "development/server/tests/pg_support.py",
+      "sha256": "fa5da11b657660f5335b6b5aef17387f8d0ceca5a1b0b095d2b4a09c8cdb1de5"
+    },
+    {
+      "path": "development/frontend/tests/browser-inventory-poe-face.mjs",
+      "sha256": "ac2de0a71b80372626848a5cec264beb36413516cbabe5f6c0cd7f61dcc1c303"
+    },
+    {
+      "path": "development/frontend/tests/browser-poe-budget-summary.mjs",
+      "sha256": "8cb1ea31ccd8399865fdd69578e516202885513d0e0e72e807829f36201300f4"
+    },
+    {
+      "path": "development/frontend/tests/browser-quince-support.mjs",
+      "sha256": "24d230a582c896a75938f038b2c4438235d3bd252963724bbf8a566b8f40c6c4"
+    },
+    {
+      "path": "tools/windows/windows_job.py",
+      "sha256": "8c5d9bce9e394c7b6706b37d350db1b5a8bde9bf5ba1dd6b38e70b5c66d429ee"
+    }
+  ],
+  "commandTemplate": "C:/Python312/python.exe -X utf8 -B development/server/tests/test_i03_faces_gui.py --workspace C:/RackClick_SVR --candidate <private-pinned-candidate49> --output <NEW-.local-path> --scenario legacy-face|poe-summary|matrix",
+  "cwd": "Existing isolated R worktree",
+  "runtime": "MatrixLab uses fresh rc_db_/rc_owner_/rc_runtime_ names and approved compensation-schema prepare-runtime CLI49. No broad DML on evidence49. Owner and runtime separate; no superuser/owner/DDL for runtime.",
+  "researchReused": [
+    "docs/INVESTIGAR-ANTES-DE-IMPLEMENTAR.md",
+    "docs/FUENTES-OFICIALES-DESARROLLO.md",
+    "docs/I03-SOPORTE-RECHAZOS-Y-LIMITES.md",
+    "docs/I03-PRESUPUESTO-POE-COBERTURA.md",
+    "Prior face/PoE GUI harnesses and33-table PG group/role harness"
+  ],
+  "decision": "Reuse current rules/Edge CDP/PG17/pinned binaries; add only orthogonal test coverage. No new library, install, dependency or product change.",
+  "newResearchRequired": false
+}

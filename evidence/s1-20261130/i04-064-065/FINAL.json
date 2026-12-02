@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-01",
+  "result": "technical_complete",
+  "checkpoints": {
+    "64/I-04.06": "done",
+    "65/I-04.07": "done"
+  },
+  "review": {
+    "verdict": "favorable_technical",
+    "postApplicationChecked": true,
+    "manifest": "review/SHA256SUMS",
+    "manifestSha256": "b80300b99816df3514b3b25ab6fc0ad6c49d175f926f1162d1f41018639e3bfc",
+    "frozenFiles": 20,
+    "ownPgOrGuiClaimed": false
+  },
+  "executed": {
+    "currentPg17EdgeScenarios": 9,
+    "allPass": true,
+    "ownProcessRestarts": 9,
+    "manualEntryStartStopStartAndFourLogins": true,
+    "manualEntryDataPreserved": true,
+    "manualEntryStopped": true,
+    "visibleWindowOpeningMockedOnly": true
+  },
+  "reuse": {
+    "historicalC2Files": 109,
+    "integration49SourceReferences": 227,
+    "candidateFiles": 77,
+    "newApplicationBuild": false
+  },
+  "preservation": {
+    "rootOldFiles": 2837,
+    "sourceWorktreeOldFiles": 2268,
+    "unexpectedChanges": 0,
+    "dAccessed": false,
+    "vmAccessed": false,
+    "oldQaOrPersonalResultsChanged": false
+  },
+  "qa": {
+    "entry": "ABRIR-QA-I04.cmd",
+    "guide": "GUIA-QA-I04.html",
+    "localCases": 8,
+    "globalCases": 190,
+    "previousCasesExactlyPreserved": 185,
+    "previousCasesInstructionsUpdated": 4,
+    "newCase": "QA-190",
+    "previousAvailabilityStatesPreserved": true,
+    "wascarAcceptance": false
+  },
+  "accounting": {
+    "beforeExact": "3209/84",
+    "deltaExact": "5/7",
+    "afterExact": "467/12",
+    "remainingClosureIndex": "38.92/100",
+    "globalProductPercentage": null,
+    "done": 88,
+    "pending": 192,
+    "inProgress": 0,
+    "technicallyCompletedResults": 15,
+    "weightsAndCriteriaChanged": false
+  },
+  "secretScan": {
+    "receipt": "ESCANEO-SECRETOS.json",
+    "rawFindings": 0,
+    "unresolved": 0,
+    "scope": "Selected new I04 tests, helpers, docs and evidence plus complete updated closure documentation; not repository/history scan"
+  },
+  "limits": [
+    "No Windows installation or update of D",
+    "No manual Wascar pass or adoption attributed",
+    "Loopback HTTP manual lab, MFA disabled only in its process",
+    "Functional author runs independently reviewed; reviewer did not repeat PG/GUI",
+    "No commit, push or release"
+  ],
+  "nextNumberedStep": "66/I-05.01"
+}

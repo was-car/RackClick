@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-01",
+  "productDefectsObserved": 0,
+  "attempts": [
+    {
+      "case": "rack-01",
+      "result": "FAIL",
+      "browserPassed": true,
+      "reason": "Old expected row omitted four hardware columns introduced in SQL016/017; exact9table comparison retained. Only new wrapper adapter fills explicit NULLs for genuine generic sw8p.",
+      "sourceReportSha256": "17d1d6f011c8e9d63544eec210e39cdefef7a4206a28d34cbfb4e83be5127d54",
+      "final": "rack-02 PASS"
+    },
+    {
+      "case": "customers import preparation",
+      "result": "ModuleNotFoundError",
+      "reason": "New harness lacked tools/windows sys.path before windows_job import; fixed before DB creation."
+    },
+    {
+      "case": "customers-01",
+      "result": "FAIL",
+      "reason": "HTML .click() helper is not a method on SVG g; existing GUI convention dispatches bubbling MouseEvent. New fixture changed only port event dispatch.",
+      "sourceReportSha256": "ab809899310e2edc6a4df541110f42083529c90e2b3ca002262ee417c8d3c705",
+      "final": "customers-02 PASS"
+    },
+    {
+      "case": "room-move-01",
+      "result": "FAIL",
+      "reason": "Old observer invoked translated Move control immediately without opening current hierarchy/waiting for a visible translated control. Added explicit navigation/readiness only in new private adapter; no product defect inferred.",
+      "sourceReportSha256": "ae395581e3b46b7f8cc7429570f13f98b360a1c086c4b72eebc1573e5ff5fc5a",
+      "final": "room-move-02 PASS"
+    },
+    {
+      "case": "manual generator preparation",
+      "result": "SyntaxWarning",
+      "reason": "Windows path literal made raw; python -W error guide --check passes. Shell quoting attempt did not edit files; subsequent helper file corrected it."
+    }
+  ]
+}

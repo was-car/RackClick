@@ -1,3 +1,5 @@
+> **Current demo entry point:** use [Demo50 from the current sources](../../docs/FIRST-STEPS.en.md). The ten-customer inventory below remains a fixed historical reference. Its original loader keeps its reviewed schema15/45/48 limits; it is not the launcher for schema51.
+
 # Inventarios sintéticos
 
 ## Diez clientes originales

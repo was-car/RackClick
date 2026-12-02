@@ -1,0 +1,32 @@
+{
+  "result": "publication_layout_rejected",
+  "exitCode": 0,
+  "sdk": "10.0.401",
+  "configuration": "Release",
+  "restoreExecuted": false,
+  "apphost": false,
+  "sqlChanged": false,
+  "dependenciesChanged": false,
+  "privateBinlogs": [
+    {
+      "name": "publish-20261201-000926--39152--tPnTGI.binlog",
+      "sha256": "ba13cbb3b381c98a350eb9f178ed1f53cfb2cd21f46d5d67567db1c3c93d7556"
+    }
+  ],
+  "privateLogSha256": "56692cefe47c022d5038ac5d78732f4bfc9c69f4509db2dcf8301c015480a460",
+  "dAccessed": false,
+  "vmAccessed": false,
+  "publishFileCount": 59,
+  "oldServerFileCount": 59,
+  "extraFiles": [
+    "web.config"
+  ],
+  "missingFiles": [
+    "RackClick.Server.exe"
+  ],
+  "compilerExitCode": 0,
+  "candidateCreated": false,
+  "reason": "Driver assumed no apphost; expected candidate policy includes exe and excludes IIS web.config. Fresh publication02 uses official SDK options, no hand-removal or historical DLL/EXE mixing.",
+  "source": "https://learn.microsoft.com/en-us/aspnet/core/host-and-deploy/iis/transform-webconfig?view=aspnetcore-10.0",
+  "sdkTargetsChecked": "Microsoft.NET.Sdk.Publish.TransformFiles.targets supports IsWebConfigTransformDisabled"
+}

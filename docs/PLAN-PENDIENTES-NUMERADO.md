@@ -6,13 +6,13 @@ Fecha: 2026-11-11 · Versión: 2026-11-04-v1.23
 
 [Abrir visor con búsqueda](../VER-PENDIENTES-RACKCLICK.html) · [Datos completos](PLAN-PENDIENTES-NUMERADO.json) · [Hoja maestra](HOJA-DE-RUTA-MAESTRA.md)
 
-Números conservados tras un cierre posterior: 55. Ya están acreditados y no se ofrecen como nueva implementación.
+Números conservados tras un cierre posterior: 130. Ya están acreditados y no se ofrecen como nueva implementación.
 
 ## Qué representa esta lista
 
-Hay **268 opciones numeradas**: 202 subpasos del cierre (201 pendientes y 1 en curso), 7 cierres/mantenimiento del catálogo, 3 iniciativas posteriores y 1 proceso de repositorio. Son desgloses de trabajo, no 268 funciones ausentes ni una estimación de duración. Los 78 subpasos con crédito previo se conservan en el apéndice, fuera de los pendientes iniciales.
+Hay **268 opciones numeradas**: 127 subpasos del cierre (127 pendientes y 0 en curso), 7 cierres/mantenimiento del catálogo, 3 iniciativas posteriores y 1 proceso de repositorio. Son desgloses de trabajo, no 268 funciones ausentes ni una estimación de duración. Los 153 subpasos con crédito previo se conservan en el apéndice, fuera de los pendientes iniciales.
 
-**Índice acreditado del cierre: 34,87/100, sin cambio. No hay un nuevo porcentaje global del producto.** Los estados formales congelados no describen por sí solos la implementación actual. Un paso puede requerir sólo conciliar pruebas existentes, integración o QA. Las 302 acciones RC10 y 13 peticiones están trazadas en los apéndices; no se suman como trabajo duplicado.
+**Índice acreditado del cierre: 55,07/100, sin cambio. No hay un nuevo porcentaje global del producto.** Los estados formales congelados no describen por sí solos la implementación actual. Un paso puede requerir sólo conciliar pruebas existentes, integración o QA. Las 302 acciones RC10 y 13 peticiones están trazadas en los apéndices; no se suman como trabajo duplicado.
 
 **Se conserva D:** D45 se conserva: servicio/SID/DB/HTTPS/MFA y datos existentes intactos. La lista no ejecuta ni autoriza operaciones destructivas, reinstalación o recarga de Demo50; los ensayos futuros usan su laboratorio asignado.
 
@@ -635,13 +635,13 @@ Cerrar «Ofrecer e integrar Deshacer de crecimiento/reducción pura de grupos» 
 
 ### I-02 · Cerrar alcance restante de compensación colaborativa y Rehacer
 
-**Situación conocida:** 55 integrado y revisado: catálogo 33/8 sin recorte, evidencia/autoridad/consentimiento/inversas/Redo/API/migración49. Regresión R966/966, ROOT155/155, migración26/26 y frontera ROOT49 7/7; roundtrips reales y revisiones distintas. D/VM/QA/paquetes48 conservados.56 sigue en progreso,57 pendiente; sin nueva candidata49 Windows/adopción. Sólo55 obtiene5/12: cierre restante2929/84=34.87;78 done201 pending1 in_progress.
+**Situación conocida:** 57 cerrado con tabla33/8 y 82 negativos reales Undo/Redo de cambio ajeno; pruebas55/56 reutilizadas por hashes, sin recorte ni cambio de producto. Sólo57 +5/12:2999/84=35.702381;80 done200 pending0 in_progress. D/VM/Windows48 conservados; GUI49QAplanned, candidataWindows49 y aceptación manual/E07 pendientes. Continuar58/I03.01.
 
 **Cierre esperado:** Tabla completa soportado/no soportado y motivo; toda inversa prometida tiene prueba de cambios ajenos y QA; un rechazo422 nunca se cuenta como undo cumplido.
 
 **Dependencias del resultado:** I-01, Decisión expresa si se propone limitar Undo/Redo.
 
-**Fuentes:** [docs/PASO-055-IMPLEMENTACION-REHACER.md](../docs/PASO-055-IMPLEMENTACION-REHACER.md) · [evidence/s1-20261118/i02-04-cierre/RESULTADOS.md](../evidence/s1-20261118/i02-04-cierre/RESULTADOS.md) · [docs/CATALOGO-COMPENSACIONES-I02.json](../docs/CATALOGO-COMPENSACIONES-I02.json) · [docs/CONTRATO-REHACER-COLABORATIVO-I02.md](../docs/CONTRATO-REHACER-COLABORATIVO-I02.md) · [docs/PLAN-I0201-CATALOGO-REHACER.md](../docs/PLAN-I0201-CATALOGO-REHACER.md) · [docs/PASO-052-CATALOGO-Y-SEMANTICA-REHACER.md](../docs/PASO-052-CATALOGO-Y-SEMANTICA-REHACER.md) · [evidence/s1-20261117/i02-01-catalogo/ALCANCE-REVISION.json](../evidence/s1-20261117/i02-01-catalogo/ALCANCE-REVISION.json) · [evidence/s1-20261117/i02-01-catalogo/CONTROL-CATALOGO.json](../evidence/s1-20261117/i02-01-catalogo/CONTROL-CATALOGO.json) · [evidence/s1-20261117/i02-01-catalogo/FUENTES.json](../evidence/s1-20261117/i02-01-catalogo/FUENTES.json) · [evidence/s1-20261117/i02-01-catalogo/INVESTIGACION.md](../evidence/s1-20261117/i02-01-catalogo/INVESTIGACION.md) · [evidence/s1-20261117/i02-01-catalogo/RESULTADOS.md](../evidence/s1-20261117/i02-01-catalogo/RESULTADOS.md) · [evidence/s1-20261117/i02-01-catalogo/review/C1.json](../evidence/s1-20261117/i02-01-catalogo/review/C1.json) · [evidence/s1-20261117/i02-01-catalogo/review/C2.json](../evidence/s1-20261117/i02-01-catalogo/review/C2.json) · [evidence/s1-20261117/i02-01-catalogo/review/C3.json](../evidence/s1-20261117/i02-01-catalogo/review/C3.json) · [evidence/s1-20261117/i02-01-catalogo/review/C4.json](../evidence/s1-20261117/i02-01-catalogo/review/C4.json) · [evidence/s1-20261117/i02-01-catalogo/review/C5.json](../evidence/s1-20261117/i02-01-catalogo/review/C5.json) · [evidence/s1-20261117/i02-01-catalogo/review/C6.json](../evidence/s1-20261117/i02-01-catalogo/review/C6.json) · [evidence/s1-20261117/i02-01-catalogo/review/CONTROLES.json](../evidence/s1-20261117/i02-01-catalogo/review/CONTROLES.json) · [evidence/s1-20261117/i02-01-catalogo/review/DICTAMEN.md](../evidence/s1-20261117/i02-01-catalogo/review/DICTAMEN.md) · [evidence/s1-20261117/i02-01-catalogo/review/FUENTES-CONSULTADAS.json](../evidence/s1-20261117/i02-01-catalogo/review/FUENTES-CONSULTADAS.json) · [evidence/s1-20261117/i02-01-catalogo/review/SHA256SUMS](../evidence/s1-20261117/i02-01-catalogo/review/SHA256SUMS) · [evidence/s1-20261117/i02-01-catalogo/review/VERIFICACION.json](../evidence/s1-20261117/i02-01-catalogo/review/VERIFICACION.json) · [docs/CONTRATO-EVIDENCIA-Y-CONSENTIMIENTO-GRUPOS-I02.md](../docs/CONTRATO-EVIDENCIA-Y-CONSENTIMIENTO-GRUPOS-I02.md) · [docs/PERFIL-EVIDENCIA-GRUPOS-V2-I02.json](../docs/PERFIL-EVIDENCIA-GRUPOS-V2-I02.json) · [docs/PLAN-I0202-EVIDENCIA-CONSENTIMIENTO.md](../docs/PLAN-I0202-EVIDENCIA-CONSENTIMIENTO.md) · [docs/PASO-053-EVIDENCIA-Y-CONSENTIMIENTO-GRUPOS.md](../docs/PASO-053-EVIDENCIA-Y-CONSENTIMIENTO-GRUPOS.md) · [evidence/s1-20261117/i02-02-evidencia/ALCANCE-REVISION.json](../evidence/s1-20261117/i02-02-evidencia/ALCANCE-REVISION.json) · [evidence/s1-20261117/i02-02-evidencia/CONTROL-DEFINICION.json](../evidence/s1-20261117/i02-02-evidencia/CONTROL-DEFINICION.json) · [evidence/s1-20261117/i02-02-evidencia/ESCENARIOS-DE-DISENO.json](../evidence/s1-20261117/i02-02-evidencia/ESCENARIOS-DE-DISENO.json) · [evidence/s1-20261117/i02-02-evidencia/FUENTES.json](../evidence/s1-20261117/i02-02-evidencia/FUENTES.json) · [evidence/s1-20261117/i02-02-evidencia/INVESTIGACION.md](../evidence/s1-20261117/i02-02-evidencia/INVESTIGACION.md) · [evidence/s1-20261117/i02-02-evidencia/RESULTADOS.md](../evidence/s1-20261117/i02-02-evidencia/RESULTADOS.md) · [evidence/s1-20261117/i02-02-evidencia/review/CONTROLES-RESULTADO.json](../evidence/s1-20261117/i02-02-evidencia/review/CONTROLES-RESULTADO.json) · [evidence/s1-20261117/i02-02-evidencia/review/controles_independientes.py](../evidence/s1-20261117/i02-02-evidencia/review/controles_independientes.py) · [evidence/s1-20261117/i02-02-evidencia/review/DICTAMEN.md](../evidence/s1-20261117/i02-02-evidencia/review/DICTAMEN.md) · [evidence/s1-20261117/i02-02-evidencia/review/ESCENARIOS-REVISADOS.json](../evidence/s1-20261117/i02-02-evidencia/review/ESCENARIOS-REVISADOS.json) · [evidence/s1-20261117/i02-02-evidencia/review/PRIMER-PASE-CONTROLES.json](../evidence/s1-20261117/i02-02-evidencia/review/PRIMER-PASE-CONTROLES.json) · [evidence/s1-20261117/i02-02-evidencia/review/sellar_revision.py](../evidence/s1-20261117/i02-02-evidencia/review/sellar_revision.py) · [evidence/s1-20261117/i02-02-evidencia/review/SHA256SUMS](../evidence/s1-20261117/i02-02-evidencia/review/SHA256SUMS) · [evidence/s1-20261117/i02-02-evidencia/review/VERIFICACION.json](../evidence/s1-20261117/i02-02-evidencia/review/VERIFICACION.json) · [docs/CONTRATO-GUARDAS-INVERSAS-I02.md](../docs/CONTRATO-GUARDAS-INVERSAS-I02.md) · [docs/MATRIZ-GUARDAS-INVERSAS-I02.json](../docs/MATRIZ-GUARDAS-INVERSAS-I02.json) · [docs/PLAN-I0203-GUARDAS-INVERSAS.md](../docs/PLAN-I0203-GUARDAS-INVERSAS.md) · [docs/PASO-054-GUARDAS-INVERSAS.md](../docs/PASO-054-GUARDAS-INVERSAS.md) · [evidence/s1-20261118/i02-03-guardas/ALCANCE-REVISION.json](../evidence/s1-20261118/i02-03-guardas/ALCANCE-REVISION.json) · [evidence/s1-20261118/i02-03-guardas/CONTROL-PROTOCOLO.json](../evidence/s1-20261118/i02-03-guardas/CONTROL-PROTOCOLO.json) · [evidence/s1-20261118/i02-03-guardas/ESCENARIOS-PROTOCOLO.json](../evidence/s1-20261118/i02-03-guardas/ESCENARIOS-PROTOCOLO.json) · [evidence/s1-20261118/i02-03-guardas/FUENTES.json](../evidence/s1-20261118/i02-03-guardas/FUENTES.json) · [evidence/s1-20261118/i02-03-guardas/INVESTIGACION.md](../evidence/s1-20261118/i02-03-guardas/INVESTIGACION.md) · [evidence/s1-20261118/i02-03-guardas/RESULTADOS.md](../evidence/s1-20261118/i02-03-guardas/RESULTADOS.md) · [evidence/s1-20261118/i02-03-guardas/review/CONTROLES-RESULTADO.json](../evidence/s1-20261118/i02-03-guardas/review/CONTROLES-RESULTADO.json) · [evidence/s1-20261118/i02-03-guardas/review/controles_independientes.py](../evidence/s1-20261118/i02-03-guardas/review/controles_independientes.py) · [evidence/s1-20261118/i02-03-guardas/review/DICTAMEN.md](../evidence/s1-20261118/i02-03-guardas/review/DICTAMEN.md) · [evidence/s1-20261118/i02-03-guardas/review/FUENTES-CONSULTADAS.json](../evidence/s1-20261118/i02-03-guardas/review/FUENTES-CONSULTADAS.json) · [evidence/s1-20261118/i02-03-guardas/review/PRIMER-PASE-CONTROLES.json](../evidence/s1-20261118/i02-03-guardas/review/PRIMER-PASE-CONTROLES.json) · [evidence/s1-20261118/i02-03-guardas/review/sellar_revision.py](../evidence/s1-20261118/i02-03-guardas/review/sellar_revision.py) · [evidence/s1-20261118/i02-03-guardas/review/SHA256SUMS](../evidence/s1-20261118/i02-03-guardas/review/SHA256SUMS) · [evidence/s1-20261118/i02-03-guardas/review/VERIFICACION.json](../evidence/s1-20261118/i02-03-guardas/review/VERIFICACION.json) · [evidence/s1-20261118/i02-03-guardas/TRANSPORTE-CALCULADO.json](../evidence/s1-20261118/i02-03-guardas/TRANSPORTE-CALCULADO.json) · [development/server/src/RackClick.Server/InventoryCompensationEffects.cs](../development/server/src/RackClick.Server/InventoryCompensationEffects.cs) · [development/server/src/RackClick.Server/CompensationEvidenceTransport.cs](../development/server/src/RackClick.Server/CompensationEvidenceTransport.cs) · [development/server/src/RackClick.Server/CompensationEvidenceStore.cs](../development/server/src/RackClick.Server/CompensationEvidenceStore.cs) · [development/server/tests/RackClick.Quality.Tests/InventoryCompensationEffectsTests.cs](../development/server/tests/RackClick.Quality.Tests/InventoryCompensationEffectsTests.cs) · [development/server/tests/RackClick.Quality.Tests/CompensationEvidenceTransportTests.cs](../development/server/tests/RackClick.Quality.Tests/CompensationEvidenceTransportTests.cs) · [development/server/tests/RackClick.Quality.Tests/CompensationEvidenceStoreTests.cs](../development/server/tests/RackClick.Quality.Tests/CompensationEvidenceStoreTests.cs) · [development/server/database/components/compensation-evidence-v2.sql](../development/server/database/components/compensation-evidence-v2.sql) · [docs/PLAN-I0204-IMPLEMENTACION.md](../docs/PLAN-I0204-IMPLEMENTACION.md) · [evidence/s1-20261118/i02-04-implementacion/ALCANCE-REVISION-BASES-01.json](../evidence/s1-20261118/i02-04-implementacion/ALCANCE-REVISION-BASES-01.json) · [evidence/s1-20261118/i02-04-implementacion/EJECUCIONES-BASES-01.json](../evidence/s1-20261118/i02-04-implementacion/EJECUCIONES-BASES-01.json) · [evidence/s1-20261118/i02-04-implementacion/FUENTES-BASES-01.json](../evidence/s1-20261118/i02-04-implementacion/FUENTES-BASES-01.json) · [evidence/s1-20261118/i02-04-implementacion/INVESTIGACION.md](../evidence/s1-20261118/i02-04-implementacion/INVESTIGACION.md) · [evidence/s1-20261118/i02-04-implementacion/RESULTADOS-BASES-01.md](../evidence/s1-20261118/i02-04-implementacion/RESULTADOS-BASES-01.md) · [evidence/s1-20261118/i02-04-implementacion/review/CONTROL-ESTATICO.json](../evidence/s1-20261118/i02-04-implementacion/review/CONTROL-ESTATICO.json) · [evidence/s1-20261118/i02-04-implementacion/review/controles/review_faults.sql](../evidence/s1-20261118/i02-04-implementacion/review/controles/review_faults.sql) · [evidence/s1-20261118/i02-04-implementacion/review/controles/ReviewProbe.cs](../evidence/s1-20261118/i02-04-implementacion/review/controles/ReviewProbe.cs) · [evidence/s1-20261118/i02-04-implementacion/review/controles/ReviewProbe.csproj](../evidence/s1-20261118/i02-04-implementacion/review/controles/ReviewProbe.csproj) · [evidence/s1-20261118/i02-04-implementacion/review/controles/run_review.py](../evidence/s1-20261118/i02-04-implementacion/review/controles/run_review.py) · [evidence/s1-20261118/i02-04-implementacion/review/DICTAMEN.md](../evidence/s1-20261118/i02-04-implementacion/review/DICTAMEN.md) · [evidence/s1-20261118/i02-04-implementacion/review/EJECUCIONES-PROPIAS.json](../evidence/s1-20261118/i02-04-implementacion/review/EJECUCIONES-PROPIAS.json) · [evidence/s1-20261118/i02-04-implementacion/review/FUENTES-CONSULTADAS.json](../evidence/s1-20261118/i02-04-implementacion/review/FUENTES-CONSULTADAS.json) · [evidence/s1-20261118/i02-04-implementacion/review/SHA256SUMS](../evidence/s1-20261118/i02-04-implementacion/review/SHA256SUMS) · [evidence/s1-20261118/i02-04-implementacion/review/VERIFICACION.json](../evidence/s1-20261118/i02-04-implementacion/review/VERIFICACION.json) · [development/server/src/RackClick.Server/CompensationGroupEvidenceRows.cs](../development/server/src/RackClick.Server/CompensationGroupEvidenceRows.cs) · [development/server/src/RackClick.Server/CompensationGroupEvidenceDocument.cs](../development/server/src/RackClick.Server/CompensationGroupEvidenceDocument.cs) · [development/server/tests/RackClick.Quality.Tests/CompensationGroupEvidenceRowsTests.cs](../development/server/tests/RackClick.Quality.Tests/CompensationGroupEvidenceRowsTests.cs) · [development/server/tests/RackClick.Quality.Tests/CompensationGroupEvidenceRowsPostgresTests.cs](../development/server/tests/RackClick.Quality.Tests/CompensationGroupEvidenceRowsPostgresTests.cs) · [development/server/tests/RackClick.Quality.Tests/CompensationGroupEvidenceDocumentTests.cs](../development/server/tests/RackClick.Quality.Tests/CompensationGroupEvidenceDocumentTests.cs) · [docs/PLAN-I0204-SEMANTICA-02.md](../docs/PLAN-I0204-SEMANTICA-02.md) · [evidence/s1-20261118/i02-04-semantica/ALCANCE-REVISION.json](../evidence/s1-20261118/i02-04-semantica/ALCANCE-REVISION.json) · [evidence/s1-20261118/i02-04-semantica/EJECUCIONES.json](../evidence/s1-20261118/i02-04-semantica/EJECUCIONES.json) · [evidence/s1-20261118/i02-04-semantica/FUENTES.json](../evidence/s1-20261118/i02-04-semantica/FUENTES.json) · [evidence/s1-20261118/i02-04-semantica/INVESTIGACION.md](../evidence/s1-20261118/i02-04-semantica/INVESTIGACION.md) · [evidence/s1-20261118/i02-04-semantica/RESOLUCION-M01.md](../evidence/s1-20261118/i02-04-semantica/RESOLUCION-M01.md) · [evidence/s1-20261118/i02-04-semantica/RESULTADOS.md](../evidence/s1-20261118/i02-04-semantica/RESULTADOS.md) · [evidence/s1-20261118/i02-04-semantica/review/DICTAMEN.md](../evidence/s1-20261118/i02-04-semantica/review/DICTAMEN.md) · [evidence/s1-20261118/i02-04-semantica/review/SHA256SUMS](../evidence/s1-20261118/i02-04-semantica/review/SHA256SUMS) · [evidence/s1-20261118/i02-04-semantica/review/SONDA.json](../evidence/s1-20261118/i02-04-semantica/review/SONDA.json) · [evidence/s1-20261118/i02-04-semantica/review/VERIFICACION.json](../evidence/s1-20261118/i02-04-semantica/review/VERIFICACION.json) · [evidence/s1-20261118/i02-04-cierre/EJECUCIONES.json](../evidence/s1-20261118/i02-04-cierre/EJECUCIONES.json) · [evidence/s1-20261118/i02-04-cierre/COBERTURA-33-8.json](../evidence/s1-20261118/i02-04-cierre/COBERTURA-33-8.json) · [evidence/s1-20261118/i02-04-cierre/CONSERVACION.json](../evidence/s1-20261118/i02-04-cierre/CONSERVACION.json) · [development/server/tests/RackClick.Quality.Tests/CompensationEvidenceConcurrencyTests.cs](../development/server/tests/RackClick.Quality.Tests/CompensationEvidenceConcurrencyTests.cs) · [docs/PLAN-I0205-PRUEBAS.md](../docs/PLAN-I0205-PRUEBAS.md) · [docs/I02-05-MANUAL-Y-COBERTURA.md](../docs/I02-05-MANUAL-Y-COBERTURA.md) · [evidence/s1-20261118/i02-05-pruebas/COBERTURA.json](../evidence/s1-20261118/i02-05-pruebas/COBERTURA.json) · [evidence/s1-20261118/i02-05-pruebas/EJECUCIONES.json](../evidence/s1-20261118/i02-05-pruebas/EJECUCIONES.json) · [evidence/s1-20261118/i02-05-pruebas/FUENTES.json](../evidence/s1-20261118/i02-05-pruebas/FUENTES.json) · [evidence/s1-20261118/i02-05-pruebas/INVESTIGACION.md](../evidence/s1-20261118/i02-05-pruebas/INVESTIGACION.md) · [evidence/s1-20261118/i02-05-pruebas/RESULTADOS.md](../evidence/s1-20261118/i02-05-pruebas/RESULTADOS.md) · [evidence/s1-20261118/i02-05-pruebas/review/DICTAMEN.md](../evidence/s1-20261118/i02-05-pruebas/review/DICTAMEN.md) · [evidence/s1-20261118/i02-05-pruebas/review/VERIFICACION.json](../evidence/s1-20261118/i02-05-pruebas/review/VERIFICACION.json).
+**Fuentes:** [docs/PASO-057-CIERRE-COMPENSACION-COLABORATIVA.md](../docs/PASO-057-CIERRE-COMPENSACION-COLABORATIVA.md) · [evidence/s1-20261119/i02-06-cierre/RESULTADOS.md](../evidence/s1-20261119/i02-06-cierre/RESULTADOS.md) · [evidence/s1-20261119/i02-06-cierre/COBERTURA-FINAL-33-8.json](../evidence/s1-20261119/i02-06-cierre/COBERTURA-FINAL-33-8.json) · [evidence/s1-20261119/i02-06-cierre/MATRIZ-CAMBIO-AJENO-82.json](../evidence/s1-20261119/i02-06-cierre/MATRIZ-CAMBIO-AJENO-82.json) · [docs/CATALOGO-COMPENSACIONES-I02.json](../docs/CATALOGO-COMPENSACIONES-I02.json) · [docs/CONTRATO-REHACER-COLABORATIVO-I02.md](../docs/CONTRATO-REHACER-COLABORATIVO-I02.md) · [docs/PLAN-I0201-CATALOGO-REHACER.md](../docs/PLAN-I0201-CATALOGO-REHACER.md) · [docs/PASO-052-CATALOGO-Y-SEMANTICA-REHACER.md](../docs/PASO-052-CATALOGO-Y-SEMANTICA-REHACER.md) · [evidence/s1-20261117/i02-01-catalogo/ALCANCE-REVISION.json](../evidence/s1-20261117/i02-01-catalogo/ALCANCE-REVISION.json) · [evidence/s1-20261117/i02-01-catalogo/CONTROL-CATALOGO.json](../evidence/s1-20261117/i02-01-catalogo/CONTROL-CATALOGO.json) · [evidence/s1-20261117/i02-01-catalogo/FUENTES.json](../evidence/s1-20261117/i02-01-catalogo/FUENTES.json) · [evidence/s1-20261117/i02-01-catalogo/INVESTIGACION.md](../evidence/s1-20261117/i02-01-catalogo/INVESTIGACION.md) · [evidence/s1-20261117/i02-01-catalogo/RESULTADOS.md](../evidence/s1-20261117/i02-01-catalogo/RESULTADOS.md) · [evidence/s1-20261117/i02-01-catalogo/review/C1.json](../evidence/s1-20261117/i02-01-catalogo/review/C1.json) · [evidence/s1-20261117/i02-01-catalogo/review/C2.json](../evidence/s1-20261117/i02-01-catalogo/review/C2.json) · [evidence/s1-20261117/i02-01-catalogo/review/C3.json](../evidence/s1-20261117/i02-01-catalogo/review/C3.json) · [evidence/s1-20261117/i02-01-catalogo/review/C4.json](../evidence/s1-20261117/i02-01-catalogo/review/C4.json) · [evidence/s1-20261117/i02-01-catalogo/review/C5.json](../evidence/s1-20261117/i02-01-catalogo/review/C5.json) · [evidence/s1-20261117/i02-01-catalogo/review/C6.json](../evidence/s1-20261117/i02-01-catalogo/review/C6.json) · [evidence/s1-20261117/i02-01-catalogo/review/CONTROLES.json](../evidence/s1-20261117/i02-01-catalogo/review/CONTROLES.json) · [evidence/s1-20261117/i02-01-catalogo/review/DICTAMEN.md](../evidence/s1-20261117/i02-01-catalogo/review/DICTAMEN.md) · [evidence/s1-20261117/i02-01-catalogo/review/FUENTES-CONSULTADAS.json](../evidence/s1-20261117/i02-01-catalogo/review/FUENTES-CONSULTADAS.json) · [evidence/s1-20261117/i02-01-catalogo/review/SHA256SUMS](../evidence/s1-20261117/i02-01-catalogo/review/SHA256SUMS) · [evidence/s1-20261117/i02-01-catalogo/review/VERIFICACION.json](../evidence/s1-20261117/i02-01-catalogo/review/VERIFICACION.json) · [docs/CONTRATO-EVIDENCIA-Y-CONSENTIMIENTO-GRUPOS-I02.md](../docs/CONTRATO-EVIDENCIA-Y-CONSENTIMIENTO-GRUPOS-I02.md) · [docs/PERFIL-EVIDENCIA-GRUPOS-V2-I02.json](../docs/PERFIL-EVIDENCIA-GRUPOS-V2-I02.json) · [docs/PLAN-I0202-EVIDENCIA-CONSENTIMIENTO.md](../docs/PLAN-I0202-EVIDENCIA-CONSENTIMIENTO.md) · [docs/PASO-053-EVIDENCIA-Y-CONSENTIMIENTO-GRUPOS.md](../docs/PASO-053-EVIDENCIA-Y-CONSENTIMIENTO-GRUPOS.md) · [evidence/s1-20261117/i02-02-evidencia/ALCANCE-REVISION.json](../evidence/s1-20261117/i02-02-evidencia/ALCANCE-REVISION.json) · [evidence/s1-20261117/i02-02-evidencia/CONTROL-DEFINICION.json](../evidence/s1-20261117/i02-02-evidencia/CONTROL-DEFINICION.json) · [evidence/s1-20261117/i02-02-evidencia/ESCENARIOS-DE-DISENO.json](../evidence/s1-20261117/i02-02-evidencia/ESCENARIOS-DE-DISENO.json) · [evidence/s1-20261117/i02-02-evidencia/FUENTES.json](../evidence/s1-20261117/i02-02-evidencia/FUENTES.json) · [evidence/s1-20261117/i02-02-evidencia/INVESTIGACION.md](../evidence/s1-20261117/i02-02-evidencia/INVESTIGACION.md) · [evidence/s1-20261117/i02-02-evidencia/RESULTADOS.md](../evidence/s1-20261117/i02-02-evidencia/RESULTADOS.md) · [evidence/s1-20261117/i02-02-evidencia/review/CONTROLES-RESULTADO.json](../evidence/s1-20261117/i02-02-evidencia/review/CONTROLES-RESULTADO.json) · [evidence/s1-20261117/i02-02-evidencia/review/controles_independientes.py](../evidence/s1-20261117/i02-02-evidencia/review/controles_independientes.py) · [evidence/s1-20261117/i02-02-evidencia/review/DICTAMEN.md](../evidence/s1-20261117/i02-02-evidencia/review/DICTAMEN.md) · [evidence/s1-20261117/i02-02-evidencia/review/ESCENARIOS-REVISADOS.json](../evidence/s1-20261117/i02-02-evidencia/review/ESCENARIOS-REVISADOS.json) · [evidence/s1-20261117/i02-02-evidencia/review/PRIMER-PASE-CONTROLES.json](../evidence/s1-20261117/i02-02-evidencia/review/PRIMER-PASE-CONTROLES.json) · [evidence/s1-20261117/i02-02-evidencia/review/sellar_revision.py](../evidence/s1-20261117/i02-02-evidencia/review/sellar_revision.py) · [evidence/s1-20261117/i02-02-evidencia/review/SHA256SUMS](../evidence/s1-20261117/i02-02-evidencia/review/SHA256SUMS) · [evidence/s1-20261117/i02-02-evidencia/review/VERIFICACION.json](../evidence/s1-20261117/i02-02-evidencia/review/VERIFICACION.json) · [docs/CONTRATO-GUARDAS-INVERSAS-I02.md](../docs/CONTRATO-GUARDAS-INVERSAS-I02.md) · [docs/MATRIZ-GUARDAS-INVERSAS-I02.json](../docs/MATRIZ-GUARDAS-INVERSAS-I02.json) · [docs/PLAN-I0203-GUARDAS-INVERSAS.md](../docs/PLAN-I0203-GUARDAS-INVERSAS.md) · [docs/PASO-054-GUARDAS-INVERSAS.md](../docs/PASO-054-GUARDAS-INVERSAS.md) · [evidence/s1-20261118/i02-03-guardas/ALCANCE-REVISION.json](../evidence/s1-20261118/i02-03-guardas/ALCANCE-REVISION.json) · [evidence/s1-20261118/i02-03-guardas/CONTROL-PROTOCOLO.json](../evidence/s1-20261118/i02-03-guardas/CONTROL-PROTOCOLO.json) · [evidence/s1-20261118/i02-03-guardas/ESCENARIOS-PROTOCOLO.json](../evidence/s1-20261118/i02-03-guardas/ESCENARIOS-PROTOCOLO.json) · [evidence/s1-20261118/i02-03-guardas/FUENTES.json](../evidence/s1-20261118/i02-03-guardas/FUENTES.json) · [evidence/s1-20261118/i02-03-guardas/INVESTIGACION.md](../evidence/s1-20261118/i02-03-guardas/INVESTIGACION.md) · [evidence/s1-20261118/i02-03-guardas/RESULTADOS.md](../evidence/s1-20261118/i02-03-guardas/RESULTADOS.md) · [evidence/s1-20261118/i02-03-guardas/review/CONTROLES-RESULTADO.json](../evidence/s1-20261118/i02-03-guardas/review/CONTROLES-RESULTADO.json) · [evidence/s1-20261118/i02-03-guardas/review/controles_independientes.py](../evidence/s1-20261118/i02-03-guardas/review/controles_independientes.py) · [evidence/s1-20261118/i02-03-guardas/review/DICTAMEN.md](../evidence/s1-20261118/i02-03-guardas/review/DICTAMEN.md) · [evidence/s1-20261118/i02-03-guardas/review/FUENTES-CONSULTADAS.json](../evidence/s1-20261118/i02-03-guardas/review/FUENTES-CONSULTADAS.json) · [evidence/s1-20261118/i02-03-guardas/review/PRIMER-PASE-CONTROLES.json](../evidence/s1-20261118/i02-03-guardas/review/PRIMER-PASE-CONTROLES.json) · [evidence/s1-20261118/i02-03-guardas/review/sellar_revision.py](../evidence/s1-20261118/i02-03-guardas/review/sellar_revision.py) · [evidence/s1-20261118/i02-03-guardas/review/SHA256SUMS](../evidence/s1-20261118/i02-03-guardas/review/SHA256SUMS) · [evidence/s1-20261118/i02-03-guardas/review/VERIFICACION.json](../evidence/s1-20261118/i02-03-guardas/review/VERIFICACION.json) · [evidence/s1-20261118/i02-03-guardas/TRANSPORTE-CALCULADO.json](../evidence/s1-20261118/i02-03-guardas/TRANSPORTE-CALCULADO.json) · [development/server/src/RackClick.Server/InventoryCompensationEffects.cs](../development/server/src/RackClick.Server/InventoryCompensationEffects.cs) · [development/server/src/RackClick.Server/CompensationEvidenceTransport.cs](../development/server/src/RackClick.Server/CompensationEvidenceTransport.cs) · [development/server/src/RackClick.Server/CompensationEvidenceStore.cs](../development/server/src/RackClick.Server/CompensationEvidenceStore.cs) · [development/server/tests/RackClick.Quality.Tests/InventoryCompensationEffectsTests.cs](../development/server/tests/RackClick.Quality.Tests/InventoryCompensationEffectsTests.cs) · [development/server/tests/RackClick.Quality.Tests/CompensationEvidenceTransportTests.cs](../development/server/tests/RackClick.Quality.Tests/CompensationEvidenceTransportTests.cs) · [development/server/tests/RackClick.Quality.Tests/CompensationEvidenceStoreTests.cs](../development/server/tests/RackClick.Quality.Tests/CompensationEvidenceStoreTests.cs) · [development/server/database/components/compensation-evidence-v2.sql](../development/server/database/components/compensation-evidence-v2.sql) · [docs/PLAN-I0204-IMPLEMENTACION.md](../docs/PLAN-I0204-IMPLEMENTACION.md) · [evidence/s1-20261118/i02-04-implementacion/ALCANCE-REVISION-BASES-01.json](../evidence/s1-20261118/i02-04-implementacion/ALCANCE-REVISION-BASES-01.json) · [evidence/s1-20261118/i02-04-implementacion/EJECUCIONES-BASES-01.json](../evidence/s1-20261118/i02-04-implementacion/EJECUCIONES-BASES-01.json) · [evidence/s1-20261118/i02-04-implementacion/FUENTES-BASES-01.json](../evidence/s1-20261118/i02-04-implementacion/FUENTES-BASES-01.json) · [evidence/s1-20261118/i02-04-implementacion/INVESTIGACION.md](../evidence/s1-20261118/i02-04-implementacion/INVESTIGACION.md) · [evidence/s1-20261118/i02-04-implementacion/RESULTADOS-BASES-01.md](../evidence/s1-20261118/i02-04-implementacion/RESULTADOS-BASES-01.md) · [evidence/s1-20261118/i02-04-implementacion/review/CONTROL-ESTATICO.json](../evidence/s1-20261118/i02-04-implementacion/review/CONTROL-ESTATICO.json) · [evidence/s1-20261118/i02-04-implementacion/review/controles/review_faults.sql](../evidence/s1-20261118/i02-04-implementacion/review/controles/review_faults.sql) · [evidence/s1-20261118/i02-04-implementacion/review/controles/ReviewProbe.cs](../evidence/s1-20261118/i02-04-implementacion/review/controles/ReviewProbe.cs) · [evidence/s1-20261118/i02-04-implementacion/review/controles/ReviewProbe.csproj](../evidence/s1-20261118/i02-04-implementacion/review/controles/ReviewProbe.csproj) · [evidence/s1-20261118/i02-04-implementacion/review/controles/run_review.py](../evidence/s1-20261118/i02-04-implementacion/review/controles/run_review.py) · [evidence/s1-20261118/i02-04-implementacion/review/DICTAMEN.md](../evidence/s1-20261118/i02-04-implementacion/review/DICTAMEN.md) · [evidence/s1-20261118/i02-04-implementacion/review/EJECUCIONES-PROPIAS.json](../evidence/s1-20261118/i02-04-implementacion/review/EJECUCIONES-PROPIAS.json) · [evidence/s1-20261118/i02-04-implementacion/review/FUENTES-CONSULTADAS.json](../evidence/s1-20261118/i02-04-implementacion/review/FUENTES-CONSULTADAS.json) · [evidence/s1-20261118/i02-04-implementacion/review/SHA256SUMS](../evidence/s1-20261118/i02-04-implementacion/review/SHA256SUMS) · [evidence/s1-20261118/i02-04-implementacion/review/VERIFICACION.json](../evidence/s1-20261118/i02-04-implementacion/review/VERIFICACION.json) · [development/server/src/RackClick.Server/CompensationGroupEvidenceRows.cs](../development/server/src/RackClick.Server/CompensationGroupEvidenceRows.cs) · [development/server/src/RackClick.Server/CompensationGroupEvidenceDocument.cs](../development/server/src/RackClick.Server/CompensationGroupEvidenceDocument.cs) · [development/server/tests/RackClick.Quality.Tests/CompensationGroupEvidenceRowsTests.cs](../development/server/tests/RackClick.Quality.Tests/CompensationGroupEvidenceRowsTests.cs) · [development/server/tests/RackClick.Quality.Tests/CompensationGroupEvidenceRowsPostgresTests.cs](../development/server/tests/RackClick.Quality.Tests/CompensationGroupEvidenceRowsPostgresTests.cs) · [development/server/tests/RackClick.Quality.Tests/CompensationGroupEvidenceDocumentTests.cs](../development/server/tests/RackClick.Quality.Tests/CompensationGroupEvidenceDocumentTests.cs) · [docs/PLAN-I0204-SEMANTICA-02.md](../docs/PLAN-I0204-SEMANTICA-02.md) · [evidence/s1-20261118/i02-04-semantica/ALCANCE-REVISION.json](../evidence/s1-20261118/i02-04-semantica/ALCANCE-REVISION.json) · [evidence/s1-20261118/i02-04-semantica/EJECUCIONES.json](../evidence/s1-20261118/i02-04-semantica/EJECUCIONES.json) · [evidence/s1-20261118/i02-04-semantica/FUENTES.json](../evidence/s1-20261118/i02-04-semantica/FUENTES.json) · [evidence/s1-20261118/i02-04-semantica/INVESTIGACION.md](../evidence/s1-20261118/i02-04-semantica/INVESTIGACION.md) · [evidence/s1-20261118/i02-04-semantica/RESOLUCION-M01.md](../evidence/s1-20261118/i02-04-semantica/RESOLUCION-M01.md) · [evidence/s1-20261118/i02-04-semantica/RESULTADOS.md](../evidence/s1-20261118/i02-04-semantica/RESULTADOS.md) · [evidence/s1-20261118/i02-04-semantica/review/DICTAMEN.md](../evidence/s1-20261118/i02-04-semantica/review/DICTAMEN.md) · [evidence/s1-20261118/i02-04-semantica/review/SHA256SUMS](../evidence/s1-20261118/i02-04-semantica/review/SHA256SUMS) · [evidence/s1-20261118/i02-04-semantica/review/SONDA.json](../evidence/s1-20261118/i02-04-semantica/review/SONDA.json) · [evidence/s1-20261118/i02-04-semantica/review/VERIFICACION.json](../evidence/s1-20261118/i02-04-semantica/review/VERIFICACION.json) · [docs/PASO-055-IMPLEMENTACION-REHACER.md](../docs/PASO-055-IMPLEMENTACION-REHACER.md) · [evidence/s1-20261118/i02-04-cierre/RESULTADOS.md](../evidence/s1-20261118/i02-04-cierre/RESULTADOS.md) · [evidence/s1-20261118/i02-04-cierre/EJECUCIONES.json](../evidence/s1-20261118/i02-04-cierre/EJECUCIONES.json) · [evidence/s1-20261118/i02-04-cierre/COBERTURA-33-8.json](../evidence/s1-20261118/i02-04-cierre/COBERTURA-33-8.json) · [evidence/s1-20261118/i02-04-cierre/CONSERVACION.json](../evidence/s1-20261118/i02-04-cierre/CONSERVACION.json) · [development/server/tests/RackClick.Quality.Tests/CompensationEvidenceConcurrencyTests.cs](../development/server/tests/RackClick.Quality.Tests/CompensationEvidenceConcurrencyTests.cs) · [docs/PLAN-I0205-PRUEBAS.md](../docs/PLAN-I0205-PRUEBAS.md) · [docs/I02-05-MANUAL-Y-COBERTURA.md](../docs/I02-05-MANUAL-Y-COBERTURA.md) · [evidence/s1-20261118/i02-05-pruebas/COBERTURA.json](../evidence/s1-20261118/i02-05-pruebas/COBERTURA.json) · [evidence/s1-20261118/i02-05-pruebas/EJECUCIONES.json](../evidence/s1-20261118/i02-05-pruebas/EJECUCIONES.json) · [evidence/s1-20261118/i02-05-pruebas/FUENTES.json](../evidence/s1-20261118/i02-05-pruebas/FUENTES.json) · [evidence/s1-20261118/i02-05-pruebas/INVESTIGACION.md](../evidence/s1-20261118/i02-05-pruebas/INVESTIGACION.md) · [evidence/s1-20261118/i02-05-pruebas/RESULTADOS.md](../evidence/s1-20261118/i02-05-pruebas/RESULTADOS.md) · [evidence/s1-20261118/i02-05-pruebas/review/DICTAMEN.md](../evidence/s1-20261118/i02-05-pruebas/review/DICTAMEN.md) · [evidence/s1-20261118/i02-05-pruebas/review/VERIFICACION.json](../evidence/s1-20261118/i02-05-pruebas/review/VERIFICACION.json) · [docs/PASO-056-GUI-Y-PRUEBAS.md](../docs/PASO-056-GUI-Y-PRUEBAS.md) · [docs/MANUAL-DESHACER-REHACER-49.md](../docs/MANUAL-DESHACER-REHACER-49.md) · [evidence/s1-20261118/i02-05-cierre/RESULTADOS.md](../evidence/s1-20261118/i02-05-cierre/RESULTADOS.md) · [evidence/s1-20261118/i02-05-cierre/GUI.json](../evidence/s1-20261118/i02-05-cierre/GUI.json) · [evidence/s1-20261118/i02-05-cierre/FOCO-FINAL-PREPARACION.json](../evidence/s1-20261118/i02-05-cierre/FOCO-FINAL-PREPARACION.json) · [evidence/s1-20261118/i02-05-cierre/review/DICTAMEN-FINAL.md](../evidence/s1-20261118/i02-05-cierre/review/DICTAMEN-FINAL.md) · [evidence/s1-20261119/i02-06-cierre/CRITERIO-Y-ACEPTACION.json](../evidence/s1-20261119/i02-06-cierre/CRITERIO-Y-ACEPTACION.json) · [evidence/s1-20261119/i02-06-cierre/review/DICTAMEN-FINAL.md](../evidence/s1-20261119/i02-06-cierre/review/DICTAMEN-FINAL.md).
 
 #### Paso 052 · I-02.01
 
@@ -681,317 +681,351 @@ Implementar alcance contractual pendiente. Un recorte requiere decisión expresa
 Probar cambios ajenos, reutilización UUID, evidencia corrupta, concurrencia/replay/rollback; integrar GUI/manual y revisión distinta.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: in_progress; ámbito: Primera entrega; responsable: I-02.
+- Estado formal: done; ámbito: Primera entrega; responsable: I-02.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 057 · I-02.06
 
 Cerrar «Cerrar alcance restante de compensación colaborativa y Rehacer» con evidencia, revisión independiente y aceptación manual cuando corresponda.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: I-02.
+- Estado formal: done; ámbito: Primera entrega; responsable: I-02.
 - Texto histórico trazable: Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 ### I-03 · Cerrar matriz RC9 de conector, cara, rol eléctrico y presupuesto PoE
 
-**Situación conocida:** implementacion: UUID/grupo/tipo, PoE OFF/null≠0, cara única, roles AC y resumen agregado ya existen. Pair no exige igualdad universal de familias de datos ni presupuesto agregado.; integracion: Integradas históricamente QA13; combinación14 final sin acreditar.; prueba: 54-C/23.10 casos concretos;63–68 resumen. Sin matriz completa de presets/conectores/caras/roles.; revision: Favorable acotada; no matriz integral.; qa: QA27/35/59; S-23 visual parcial.
+**Situación conocida:** 59–63 revisados:23 tipos (10RC9+13 extensiones),529/729/225 filas de política por definición;21CLR+14Node y focos puros;60 seis casos distintos PG17.11/33 controlesHTTP/33 tablas;61 8 tests+19 escenarios+368 elegibilidades+6 inválidos+99 filas y revisión propia.62 tres recorridosGUI/PG sobre pareja49 pinada,92 guardadosGUI/23 tipos,33 presets/452 puertos,9 tablas,errores atómicos,otra cuenta/recarga/reinicio. L59-02 plantillaDC parcial conservado. Sin producto/D/VM/QA/build/instalación/publicación. Sólo59–63+25/12:3209/84=38.202381;86 done194 pending0 in_progress.
 
 **Cierre esperado:** Matriz finita sin huecos para combinaciones prometidas, ligada a evidencia o límite explícito; identidad/cables persisten. No certificación de circuito/medio/transceptor/suministro.
 
 **Dependencias del resultado:** Referencia RC9 inmutable, Candidata integrada.
 
-**Fuentes:** [docs/C2-CONCILIACION-INVENTARIO.md](../docs/C2-CONCILIACION-INVENTARIO.md) · [docs/CONTRATO-INVENTARIO-S1.md](../docs/CONTRATO-INVENTARIO-S1.md) · [evidence/s1-20261017/tres-tandas-54/CIERRE.md](../evidence/s1-20261017/tres-tandas-54/CIERRE.md) · [evidence/s1-20261017/seis-tandas-63-68/CIERRE.md](../evidence/s1-20261017/seis-tandas-63-68/CIERRE.md).
+**Fuentes:** [docs/PASOS-059-063-MATRIZ-CONECTORES-CARAS-POE.md](../docs/PASOS-059-063-MATRIZ-CONECTORES-CARAS-POE.md) · [evidence/s1-20261130/i03-059-063-cierre/COBERTURA.json](../evidence/s1-20261130/i03-059-063-cierre/COBERTURA.json) · [evidence/s1-20261130/i03-059-063-cierre/review/DICTAMEN-FINAL.md](../evidence/s1-20261130/i03-059-063-cierre/review/DICTAMEN-FINAL.md) · [docs/PASO-058-MATRIZ-RC9-CONECTORES.md](../docs/PASO-058-MATRIZ-RC9-CONECTORES.md) · [docs/MATRIZ-RC9-CONECTORES-CARAS-ROLES-I03.json](../docs/MATRIZ-RC9-CONECTORES-CARAS-ROLES-I03.json) · [evidence/s1-20261119/i03-01-rc9/RESULTADOS.md](../evidence/s1-20261119/i03-01-rc9/RESULTADOS.md) · [evidence/s1-20261119/i03-01-rc9/EJECUCION-REFERENCIA.json](../evidence/s1-20261119/i03-01-rc9/EJECUCION-REFERENCIA.json) · [evidence/s1-20261119/i03-01-rc9/VERIFICACION-REFERENCIA.json](../evidence/s1-20261119/i03-01-rc9/VERIFICACION-REFERENCIA.json) · [evidence/s1-20261119/i03-01-rc9/review/DICTAMEN.md](../evidence/s1-20261119/i03-01-rc9/review/DICTAMEN.md) · [docs/I03-SOPORTE-RECHAZOS-Y-LIMITES.md](../docs/I03-SOPORTE-RECHAZOS-Y-LIMITES.md) · [docs/I03-SOPORTE-RECHAZOS-Y-LIMITES.json](../docs/I03-SOPORTE-RECHAZOS-Y-LIMITES.json) · [evidence/s1-20261130/i03-02-soporte/RESULTADOS.md](../evidence/s1-20261130/i03-02-soporte/RESULTADOS.md) · [evidence/s1-20261130/i03-03-grupos-roles/RESULTADOS.md](../evidence/s1-20261130/i03-03-grupos-roles/RESULTADOS.md) · [evidence/s1-20261130/i03-03-grupos-roles/SUMMARY.json](../evidence/s1-20261130/i03-03-grupos-roles/SUMMARY.json) · [docs/I03-PRESUPUESTO-POE-COBERTURA.md](../docs/I03-PRESUPUESTO-POE-COBERTURA.md) · [evidence/s1-20261130/i03-04-poe/CIERRE.md](../evidence/s1-20261130/i03-04-poe/CIERRE.md) · [evidence/s1-20261130/i03-04-poe/review/DICTAMEN.md](../evidence/s1-20261130/i03-04-poe/review/DICTAMEN.md) · [evidence/s1-20261130/i03-05-gui/RESULTADOS.md](../evidence/s1-20261130/i03-05-gui/RESULTADOS.md) · [evidence/s1-20261130/i03-05-gui/RESULTADOS.json](../evidence/s1-20261130/i03-05-gui/RESULTADOS.json) · [evidence/s1-20261130/i03-05-gui/CANDIDATA-LAB49.json](../evidence/s1-20261130/i03-05-gui/CANDIDATA-LAB49.json).
 
 #### Paso 058 · I-03.01
 
 Enumerar combinaciones realmente soportadas por RC9 adoptada: tipo/grupo, auto/front/rear, inlet/outlet/unspecified y presets.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: I-03.
+- Estado formal: done; ámbito: Primera entrega; responsable: I-03.
 - Texto histórico trazable: Enumerar combinaciones realmente soportadas por RC9adoptada: tipo/grupo, auto/front/rear, inlet/outlet/unspecified y presets.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 059 · I-03.02
 
 Marcar soporte/rechazo/límite; no imponer compatibilidad física nueva por intuición.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: I-03.
+- Estado formal: done; ámbito: Primera entrega; responsable: I-03.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 060 · I-03.03
 
 Cubrir grupos gn repetidos, conservación al editar y revalidación de enlaces al cambiar rol.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: I-03.
+- Estado formal: done; ámbito: Primera entrega; responsable: I-03.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 061 · I-03.04
 
 Presupuesto nulo/cero/límite/excedido y watts heterogéneos/desconocidos, OFF/AC excluidos. No nueva restricción de suministro sin contrato.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: I-03.
+- Estado formal: done; ámbito: Primera entrega; responsable: I-03.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 062 · I-03.05
 
 Recorrido frontal/trasera persistente sobre candidata final, errores atómicos y revisión distinta.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: I-03.
+- Estado formal: done; ámbito: Primera entrega; responsable: I-03.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 063 · I-03.06
 
 Cerrar «Cerrar matriz RC9 de conector, cara, rol eléctrico y presupuesto PoE» con evidencia, revisión independiente y aceptación manual cuando corresponda.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: I-03.
+- Estado formal: done; ámbito: Primera entrega; responsable: I-03.
 - Texto histórico trazable: Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 ### I-04 · Cerrar variantes de jerarquía, racks, equipos y orden ya implementados
 
-**Situación conocida:** I-04.01–05 completos técnicamente en laboratorio. Borrado individual de final conectado y lote Dose+equipo: cinco conjuntos de impacto exactos, cancelaciones SQL/operaciones/auditoría intactas, dos commits y cable ajeno conservado. Regresión de lote, permisos/replay/conflicto y persistencia comprobados. I-04.06/07 pendientes: candidata final integrada, revisión y aceptación.
+**Situación conocida:** 64/65: nueve focos Edge/PG17.11 PASS sobre misma candidata49 de 77 archivos: jerarquía, rack/equipo, duplicado, orden/drag/touchcancel, impacto, permisos, lote/replay, homónimosclientes/rename/cambioconselección y trasladoDose/final. Nueve reinicios propios, otra cuenta/recarga, comparaciónSQL y negativos atómicos. Catálogo19 familias/23 comandos conservado;33 actuales separados por ámbito. Entrada QA I04 real start→cuatro roles→marcadorGUI→stop/start→SQL idéntico→stop, datos conservados.8 guardasROOT/R,guía8 recorridos,4 casosgeneralesactualizadossigueplanned+QA190 planned. Revisiónindependiente favorable;sinproducto/SQL/deps/build/VM/D/QAanterior/commits/push. Sólo64–65+5/7:3209/84→467/12=38.916667;88 done192 pending0 in_progress.
 
 **Cierre esperado:** Cada operación ofrecida tiene trayectoria positiva/negativos pertinentes por versión; huecos de evidencia cerrados sin declarar funciones inexistentes; QA visible de Wascar.
 
 **Dependencias del resultado:** I-06, Candidata estable.
 
-**Fuentes:** [docs/MATRIZ-INVENTARIO-PENDIENTE.md](../docs/MATRIZ-INVENTARIO-PENDIENTE.md) · [evidence/s1-20261017/tres-tandas-52/CIERRE.md](../evidence/s1-20261017/tres-tandas-52/CIERRE.md) · [evidence/s1-20261017/tres-tandas-53/CIERRE.md](../evidence/s1-20261017/tres-tandas-53/CIERRE.md) · [evidence/s1-20261017/quince-tandas-55-59/CIERRE.md](../evidence/s1-20261017/quince-tandas-55-59/CIERRE.md) · [evidence/s1-20261017/tres-tandas-61/CIERRE.md](../evidence/s1-20261017/tres-tandas-61/CIERRE.md) · [docs/C2-CATALOGO-JERARQUIA-25-10-2026.md](../docs/C2-CATALOGO-JERARQUIA-25-10-2026.md) · [evidence/s1-20261025/c2-catalogue-codex/CIERRE.md](../evidence/s1-20261025/c2-catalogue-codex/CIERRE.md) · [evidence/s1-20261025/c2-catalogue-codex/CATALOGO.json](../evidence/s1-20261025/c2-catalogue-codex/CATALOGO.json) · [evidence/s1-20261025/c2-catalogue-codex/REVISION-I0401.md](../evidence/s1-20261025/c2-catalogue-codex/REVISION-I0401.md) · [docs/C2-PERMISOS-BORRADO-25-10-2026.md](../docs/C2-PERMISOS-BORRADO-25-10-2026.md) · [evidence/s1-20261025/c2-delete-permission-codex/CIERRE.md](../evidence/s1-20261025/c2-delete-permission-codex/CIERRE.md) · [evidence/s1-20261025/c2-delete-permission-codex/REVISION.md](../evidence/s1-20261025/c2-delete-permission-codex/REVISION.md) · [evidence/s1-20261025/c2-delete-permission-codex/EDGE-PG.json](../evidence/s1-20261025/c2-delete-permission-codex/EDGE-PG.json) · [docs/C2-NOMBRES-DESTINOS-RACK-25-10-2026.md](../docs/C2-NOMBRES-DESTINOS-RACK-25-10-2026.md) · [evidence/s1-20261025/c2-rack-variants-codex/CIERRE.md](../evidence/s1-20261025/c2-rack-variants-codex/CIERRE.md) · [evidence/s1-20261025/c2-rack-variants-codex/EDGE-PG.json](../evidence/s1-20261025/c2-rack-variants-codex/EDGE-PG.json) · [evidence/s1-20261025/c2-rack-variants-codex/REVISION.md](../evidence/s1-20261025/c2-rack-variants-codex/REVISION.md) · [docs/C2-DUPLICADO-VARIANTES-25-10-2026.md](../docs/C2-DUPLICADO-VARIANTES-25-10-2026.md) · [evidence/s1-20261025/c2-duplicate-variants-codex/CIERRE.md](../evidence/s1-20261025/c2-duplicate-variants-codex/CIERRE.md) · [evidence/s1-20261025/c2-duplicate-variants-codex/EDGE-PG-VARIANTES.json](../evidence/s1-20261025/c2-duplicate-variants-codex/EDGE-PG-VARIANTES.json) · [evidence/s1-20261025/c2-duplicate-variants-codex/REGRESION-EXISTENTE.json](../evidence/s1-20261025/c2-duplicate-variants-codex/REGRESION-EXISTENTE.json) · [evidence/s1-20261025/c2-duplicate-variants-codex/REVISION.md](../evidence/s1-20261025/c2-duplicate-variants-codex/REVISION.md) · [docs/C2-ORDEN-TACTIL-25-10-2026.md](../docs/C2-ORDEN-TACTIL-25-10-2026.md) · [evidence/s1-20261025/c2-order-variants-codex/CIERRE.md](../evidence/s1-20261025/c2-order-variants-codex/CIERRE.md) · [evidence/s1-20261025/c2-order-variants-codex/REVISION.md](../evidence/s1-20261025/c2-order-variants-codex/REVISION.md) · [docs/C2-BORRADO-IMPACTO-25-10-2026.md](../docs/C2-BORRADO-IMPACTO-25-10-2026.md) · [evidence/s1-20261025/c2-delete-impact-codex/CIERRE.md](../evidence/s1-20261025/c2-delete-impact-codex/CIERRE.md) · [evidence/s1-20261025/c2-delete-impact-codex/REVISION.md](../evidence/s1-20261025/c2-delete-impact-codex/REVISION.md).
+**Fuentes:** [docs/PASOS-064-065-CIERRE-VARIANTES-INVENTARIO.md](../docs/PASOS-064-065-CIERRE-VARIANTES-INVENTARIO.md) · [evidence/s1-20261130/i04-064-065/COBERTURA.json](../evidence/s1-20261130/i04-064-065/COBERTURA.json) · [evidence/s1-20261130/i04-064-065/review/DICTAMEN-FINAL.md](../evidence/s1-20261130/i04-064-065/review/DICTAMEN-FINAL.md) · [evidence/s1-20261130/i04-064-065/ESCENARIOS.json](../evidence/s1-20261130/i04-064-065/ESCENARIOS.json) · [evidence/s1-20261130/i04-064-065/FUENTES-EJECUTADAS.json](../evidence/s1-20261130/i04-064-065/FUENTES-EJECUTADAS.json) · [evidence/s1-20261130/i04-064-065/ENTRADA-VERIFICADA.json](../evidence/s1-20261130/i04-064-065/ENTRADA-VERIFICADA.json) · [evidence/s1-20261130/i04-064-065/qa-entry/lifecycle.json](../evidence/s1-20261130/i04-064-065/qa-entry/lifecycle.json) · [docs/QA-I04-LOCAL.json](../docs/QA-I04-LOCAL.json) · [GUIA-QA-I04.html](../GUIA-QA-I04.html) · [evidence/s1-20261130/i04-064-065/GUIAS-Y-CASOS.json](../evidence/s1-20261130/i04-064-065/GUIAS-Y-CASOS.json).
 
 #### Paso 064 · I-04.06
 
 Repetir sólo focos afectados en candidata final con segunda cuenta/reinicio; revisión y guiones faltantes.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: I-04.
+- Estado formal: done; ámbito: Primera entrega; responsable: I-04.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 065 · I-04.07
 
 Cerrar «Cerrar variantes de jerarquía, racks, equipos y orden ya implementados» con evidencia, revisión independiente y aceptación manual cuando corresponda.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: I-04.
+- Estado formal: done; ámbito: Primera entrega; responsable: I-04.
 - Texto histórico trazable: Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 ### I-05 · Cerrar variantes de Click-Click, lotes, reconexión y cables
 
-**Situación conocida:** implementacion: Todas las familias existen, incluida GUI57 de pares atómicos y cinco patch/nota/color/desconexión58.; integracion: Históricamente QA29/30; combinación14 no probada por esas ejecuciones.; prueba: PG competencia/uncommit/ámbitos; GUI incertidumbre/reserved/412 y edición. No matriz visual completa cross/roles/carreras/reconexión reservada/cancelar.; revision: Acotada y con atribución de recorridos realmente repetidos.; qa: Casos disponibles históricos no equivalen a aprobación.
+**Situación conocida:** 66–71: seis focosGUI Edge/PG17.11 sobre los mismos77 archivos49 y una carreraAPI1/1PASS. Local/cross/sala/frente/trasera; reservas canceladas/confirmadas y origenfree→disabled revalidado. Reconexión cancelada/ocupado/disabled/faulty/reserved/ajeno preserva cable completo/vecino. Dos técnicos scopedGUI, ganador/conflicto412/borrador/revisión explícita. Precedencia colores y literales UIENDEES, unCSVconexiones/tresHTMLcliente,4 recibos persistidos. Lote57 yeditor58 actuales con replay/parches/cancelación. Revisión distinta y guía5 casos en laboratorioI04 existente49;195 casosgenerales,191–195 planned,estadospreviosconservados. Sin producto/SQL/deps/build/VM/D/commits/push; sólo66–71 +5/2,497/12=41.416667,94 done186 pending.
 
 **Cierre esperado:** Todas las variantes prometidas conservan extremos/identidad/atributos, atomicidad y Click-Click; pruebas/revisión y QA visibles vinculados a versión.
 
 **Dependencias del resultado:** I-03, P-10, Candidata final.
 
-**Fuentes:** [docs/GUI-LOTE-CONEXIONES-57.md](../docs/GUI-LOTE-CONEXIONES-57.md) · [docs/QA-CONEXIONES-EDICION-58.md](../docs/QA-CONEXIONES-EDICION-58.md) · [evidence/s1-20260928/impacto-reconexion-04/CIERRE.md](../evidence/s1-20260928/impacto-reconexion-04/CIERRE.md) · [evidence/s1-20261017/quince-tandas-55-59/CIERRE.md](../evidence/s1-20261017/quince-tandas-55-59/CIERRE.md).
+**Fuentes:** [docs/PASOS-066-071-CIERRE-CONEXIONES.md](../docs/PASOS-066-071-CIERRE-CONEXIONES.md) · [evidence/s1-20261201/i05-066-071/COBERTURA.json](../evidence/s1-20261201/i05-066-071/COBERTURA.json) · [evidence/s1-20261201/i05-066-071/review/DICTAMEN-FINAL.md](../evidence/s1-20261201/i05-066-071/review/DICTAMEN-FINAL.md) · [evidence/s1-20261201/i05-066-071/scenarios/matrix-receipt.json](../evidence/s1-20261201/i05-066-071/scenarios/matrix-receipt.json) · [evidence/s1-20261201/i05-066-071/scenarios/matrix-observations.json](../evidence/s1-20261201/i05-066-071/scenarios/matrix-observations.json) · [evidence/s1-20261201/i05-066-071/scenarios/reconnect-receipt.json](../evidence/s1-20261201/i05-066-071/scenarios/reconnect-receipt.json) · [evidence/s1-20261201/i05-066-071/scenarios/reconnect-observations.json](../evidence/s1-20261201/i05-066-071/scenarios/reconnect-observations.json) · [evidence/s1-20261201/i05-066-071/scenarios/race-receipt.json](../evidence/s1-20261201/i05-066-071/scenarios/race-receipt.json) · [evidence/s1-20261201/i05-066-071/API-CARRERA.json](../evidence/s1-20261201/i05-066-071/API-CARRERA.json) · [evidence/s1-20261201/i05-066-071/literal69/RESULTADOS.md](../evidence/s1-20261201/i05-066-071/literal69/RESULTADOS.md) · [evidence/s1-20261201/i05-066-071/literal69/result.json](../evidence/s1-20261201/i05-066-071/literal69/result.json) · [evidence/s1-20261201/i05-066-071/ESCENARIOS.json](../evidence/s1-20261201/i05-066-071/ESCENARIOS.json) · [evidence/s1-20261201/i05-066-071/INTENTOS.json](../evidence/s1-20261201/i05-066-071/INTENTOS.json) · [evidence/s1-20261201/i05-066-071/GUIAS-Y-CASOS.json](../evidence/s1-20261201/i05-066-071/GUIAS-Y-CASOS.json) · [GUIA-QA-I05.html](../GUIA-QA-I05.html).
 
 #### Paso 066 · I-05.01
 
 Matriz local/cross/sala y reserved positivo/negativo con origen revalidado.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: I-05.
+- Estado formal: done; ámbito: Primera entrega; responsable: I-05.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 067 · I-05.02
 
 Reconexión cancelada y a ocupado/disabled/faulty/reserved/ajeno conserva UUID/atributos/extremo previo.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: I-05.
+- Estado formal: done; ámbito: Primera entrega; responsable: I-05.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 068 · I-05.03
 
 Dos técnicos en GUI: un éxito y conflicto explicado sin borrador perdido; aprovechar prueba API existente.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: I-05.
+- Estado formal: done; ámbito: Primera entrega; responsable: I-05.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 069 · I-05.04
 
 Precedencia color manual y literalidad de notas/labels en UI e informes EN/DE/ES.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: I-05.
+- Estado formal: done; ámbito: Primera entrega; responsable: I-05.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 070 · I-05.05
 
 Corregir sólo fallos reproducidos y registrar build/pruebas/revisión/QA.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: I-05.
+- Estado formal: done; ámbito: Primera entrega; responsable: I-05.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 071 · I-05.06
 
 Cerrar «Cerrar variantes de Click-Click, lotes, reconexión y cables» con evidencia, revisión independiente y aceptación manual cuando corresponda.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: I-05.
+- Estado formal: done; ámbito: Primera entrega; responsable: I-05.
 - Texto histórico trazable: Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 ### I-06 · Completar verificación de Dosen y finales ya soportados en sala
 
-**Situación conocida:** I-06.02 cerrado técnicamente: Edge/PG17.11 PASS32,719 s,16 commits para todos los campos ofrecidos en Dose/final, roles power en puertos sin cable, gn repetido por grupo/ID, metadatos/cables exactos,7 rechazos atómicos y persistencia. Regresión edición nueva PASS27,562 s. Revisión distinta3 focos/13 mutaciones. Borrado individual/conjunto con impacto aceptado en I-04.05, evidencia anterior identificada. No completa soporte/plantillas/AP, rutas/informes/revocación, ocupación lógica, integración o QA de I-06.
+**Situación conocida:** 72–76: matriz genérico/BASE AP/plantilla privada-compartida/perfil físico; ocho API PG17.11 PASS, rutas Edge con dosCSV/HTML español y 15 negativos14 tablas exactas tras revocación. Una ocupación por UUID/UNIQUE; face no crea terminal. AP comercial standalone Mover corregido tras rojo49, migración050 aditiva y publicación50 completa78 archivos; ocho CLR migración/grants y dos inversos nativos Undo/Redo PASS. Regresión ediciónGUI16 commits/siete negativos; QAentrada50 propia reanudable, cinco casos planned,195 anteriores exactos. No aplazamiento externo; I07 conserva decisión/peso0. .02 intacto. Sin D/VM/instalación/commits/push; empaquetado/backup50 y aceptación pendientes.
 
 **Cierre esperado:** Operaciones externas de Dose/final probadas como objetos de sala con topología/ámbitos exactos y QA; cualquier aplazamiento tiene decisión expresa.
 
 **Dependencias del resultado:** I-03, I-04, I-05, P-06/P-07.
 
-**Fuentes:** [docs/CONTRATO-INVENTARIO-S1.md](../docs/CONTRATO-INVENTARIO-S1.md) · [docs/GUI-TRASLADO-SALA-S1.md](../docs/GUI-TRASLADO-SALA-S1.md) · [evidence/s1-20261017/tres-tandas-62/CIERRE.md](../evidence/s1-20261017/tres-tandas-62/CIERRE.md) · [docs/API-CATALOGO-BASE-S1.md](../docs/API-CATALOGO-BASE-S1.md) · [docs/API-EDITOR-PLANTILLA-PRIVADA-S1.md](../docs/API-EDITOR-PLANTILLA-PRIVADA-S1.md) · [docs/METODOLOGIA-PARA-CLAUDE.md](../docs/METODOLOGIA-PARA-CLAUDE.md) · [docs/REVISION-C2-OBJETOS-SALA-CODEX-25-10-2026.md](../docs/REVISION-C2-OBJETOS-SALA-CODEX-25-10-2026.md) · [evidence/s1-20261025/c2-room-object-codex/CIERRE.md](../evidence/s1-20261025/c2-room-object-codex/CIERRE.md) · [evidence/s1-20261025/c2-room-object-codex/REVISION.md](../evidence/s1-20261025/c2-room-object-codex/REVISION.md) · [docs/MENSAJE-PARA-CODEX-C2-SALA-ENTREGA-25-10-2026.md](../docs/MENSAJE-PARA-CODEX-C2-SALA-ENTREGA-25-10-2026.md) · [docs/C2-CAMPOS-SALA-25-10-2026.md](../docs/C2-CAMPOS-SALA-25-10-2026.md) · [evidence/s1-20261025/c2-room-fields-codex/CIERRE.md](../evidence/s1-20261025/c2-room-fields-codex/CIERRE.md) · [evidence/s1-20261025/c2-room-fields-codex/REVISION-INDEPENDIENTE.md](../evidence/s1-20261025/c2-room-fields-codex/REVISION-INDEPENDIENTE.md) · [docs/C2-BORRADO-IMPACTO-25-10-2026.md](../docs/C2-BORRADO-IMPACTO-25-10-2026.md) · [evidence/s1-20261025/c2-delete-impact-codex/CIERRE.md](../evidence/s1-20261025/c2-delete-impact-codex/CIERRE.md) · [evidence/s1-20261025/c2-delete-impact-codex/REVISION.md](../evidence/s1-20261025/c2-delete-impact-codex/REVISION.md).
+**Fuentes:** [docs/PASOS-072-076-CIERRE-OBJETOS-SALA.md](../docs/PASOS-072-076-CIERRE-OBJETOS-SALA.md) · [evidence/s1-20261201/i06-072-076/COBERTURA.json](../evidence/s1-20261201/i06-072-076/COBERTURA.json) · [evidence/s1-20261201/i06-072-076/review/DICTAMEN-FINAL.md](../evidence/s1-20261201/i06-072-076/review/DICTAMEN-FINAL.md) · [docs/SOPORTE-OBJETOS-SALA-I06.json](../docs/SOPORTE-OBJETOS-SALA-I06.json) · [evidence/s1-20261201/i06-072-076/SOPORTE-API50.json](../evidence/s1-20261201/i06-072-076/SOPORTE-API50.json) · [evidence/s1-20261201/i06-072-076/inverse/run02-public.json](../evidence/s1-20261201/i06-072-076/inverse/run02-public.json) · [evidence/s1-20261201/i06-072-076/routes50/result.json](../evidence/s1-20261201/i06-072-076/routes50/result.json) · [docs/SOPORTE-OBJETOS-SALA-I06.md](../docs/SOPORTE-OBJETOS-SALA-I06.md) · [docs/PLAN-I06-PASOS-072-076.md](../docs/PLAN-I06-PASOS-072-076.md) · [evidence/s1-20261201/i06-072-076/qa-entry/lifecycle.json](../evidence/s1-20261201/i06-072-076/qa-entry/lifecycle.json).
 
 #### Paso 072 · I-06.01
 
 Relacionar soporte real por operación/plantilla/AP y conservarlo.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: I-06.
+- Estado formal: done; ámbito: Primera entrega; responsable: I-06.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 073 · I-06.03
 
 Verificar extremos/rutas en consultas, informes y avisos tras mover y revocar permisos.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: I-06.
+- Estado formal: done; ámbito: Primera entrega; responsable: I-06.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 074 · I-06.04
 
 Documentar una ocupación por puerto lógico y separar I-07.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: I-06.
+- Estado formal: done; ámbito: Primera entrega; responsable: I-06.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 075 · I-06.05
 
 Si se propone aplazar, decisión expresa de Wascar; no inferirla del PLAN contradictorio.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: I-06.
+- Estado formal: done; ámbito: Primera entrega; responsable: I-06.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 076 · I-06.06
 
 Cerrar «Completar verificación de Dosen y finales ya soportados en sala» con evidencia, revisión independiente y aceptación manual cuando corresponda.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: I-06.
+- Estado formal: done; ámbito: Primera entrega; responsable: I-06.
 - Texto histórico trazable: Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 ### I-07 · Decidir modelo de terminales y pasos internos de Dose/panel
 
-**Situación conocida:** implementacion: No modelo acordado/implementado de entrada fija+salida latiguillo simultáneas; face no crea terminal.; integracion: No integrado por falta de contrato físico explícito.; prueba: Conexiones externas no demuestran continuidad interna.; revision: Sin diseño pasante adoptado.; qa: No anunciado/disponible como ruta completa.
+**Situación conocida:** 01.12.2026: Wascar confirmó1+2. Ruta pasiva de datos y ACdocumental, sin circuitos/fuente activa inferidos. Contrato previo, propiedad reservada y SQL051 aditiva, candidate51-04 completa79 archivos. API14/14, CLR23/23, native37+ACL/preflight, Node1478/1478, EdgeENDEES/390 px, backupPG70 tablas/132 partes exactas+UndoRedo y concurrenciaRC/RR. QAentrada propia reanudable14 tablas exactas trasstop/start, finaldetenida. Sin D/VM/QAprevia/commits/push; empaquetado51 y aceptación final no acreditados.
 
 **Cierre esperado:** Decisión trazable soporte/límite revisada. Si incluida, implementación/pruebas/QA propias. No deducir continuidad por una cara ni bloquear automáticamente CRUD externo.
 
 **Dependencias del resultado:** Decisión física de Wascar.
 
-**Fuentes:** [docs/CONTRATO-INVENTARIO-S1.md](../docs/CONTRATO-INVENTARIO-S1.md) · [docs/CONTRATO-SERVIDOR-v0.1.md](../docs/CONTRATO-SERVIDOR-v0.1.md) · [docs/C2-CONCILIACION-INVENTARIO.md](../docs/C2-CONCILIACION-INVENTARIO.md) · [docs/METODOLOGIA-PARA-CLAUDE.md](../docs/METODOLOGIA-PARA-CLAUDE.md).
+**Fuentes:** [docs/DECISION-I07-DATOS-Y-AC-01-12-2026.md](../docs/DECISION-I07-DATOS-Y-AC-01-12-2026.md) · [docs/PASOS-077-080-CIERRE-TRAZADO.md](../docs/PASOS-077-080-CIERRE-TRAZADO.md) · [evidence/s1-20261201/i07-077-080-implementacion/review-final/DICTAMEN.md](../evidence/s1-20261201/i07-077-080-implementacion/review-final/DICTAMEN.md) · [docs/CONTRATO-I07-DATOS-Y-AC-v1.md](../docs/CONTRATO-I07-DATOS-Y-AC-v1.md) · [docs/PLAN-I07-PASOS-077-080.md](../docs/PLAN-I07-PASOS-077-080.md) · [evidence/s1-20261201/i07-077-080-implementacion/api/51-04-result.json](../evidence/s1-20261201/i07-077-080-implementacion/api/51-04-result.json) · [evidence/s1-20261201/i07-077-080-implementacion/MIGRACION-NATIVA-Y-CLR.json](../evidence/s1-20261201/i07-077-080-implementacion/MIGRACION-NATIVA-Y-CLR.json) · [evidence/s1-20261201/i07-077-080-implementacion/backup-pg/RESULTADOS.md](../evidence/s1-20261201/i07-077-080-implementacion/backup-pg/RESULTADOS.md) · [evidence/s1-20261201/i07-077-080-implementacion/GUI-EDGE.json](../evidence/s1-20261201/i07-077-080-implementacion/GUI-EDGE.json) · [evidence/s1-20261201/i07-077-080-implementacion/QA-LIFECYCLE.json](../evidence/s1-20261201/i07-077-080-implementacion/QA-LIFECYCLE.json).
 
 #### Paso 077 · I-07.01
 
 Acordar ejemplos físicos requeridos, separando datos/PoE/AC.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: I-07.
+- Estado formal: done; ámbito: Primera entrega; responsable: I-07.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 078 · I-07.02
 
 Definir identidades de terminal/paso, ocupación y Click-Click antes de código.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: I-07.
+- Estado formal: done; ámbito: Primera entrega; responsable: I-07.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 079 · I-07.03
 
 Decidir si la primera entrega promete ruta pasante o límite expreso; separado de Dose/final ya requerido.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: I-07.
+- Estado formal: done; ámbito: Primera entrega; responsable: I-07.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 080 · I-07.04
 
 Sólo si incluido: diseño/migración y pruebas dos enlaces externos+paso interno sin doble ocupación ambigua; revisión network/arquitectura.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: I-07.
+- Estado formal: done; ámbito: Primera entrega; responsable: I-07.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 ## A · Usuarios, grupos y administración
 
 ### A-01 · Cerrar atribución técnica C1 S-38 a S-42 en la candidata vigente
 
-**Situación conocida:** API y panel ya existen, con pruebas históricas y regresión C1 10/10 M3 db5 aa9. No está demostrado un defecto nuevo de esos mecanismos; tampoco se transfieren a app03/VM por defecto.
+**Situación conocida:** C1 S38..42 atribuidos a candidata completa51-A01-01. Evidencia histórica reutilizada como referencia; nuevas ejecuciones C1 TCP15/15 y MFA/HTTP59/59 con PG17.11, código/SQL/GUI identificados y revisión distinta. Defecto desafío al desactivar/reactivar reproducido y corregido en la TX; D y aceptación visual A02 conservadas.
 
 **Cierre esperado:** S-38..42 tienen atribución actual y regresión pertinente posterior a cambios, conservando límites. Logs stdout/stderr ya ensayados no se declaran universalmente ausentes de secretos.
 
 **Dependencias del resultado:** F-10, F-11, F-12.
 
-**Fuentes:** [docs/C1-CONCILIACION-S38-S42.md](../docs/C1-CONCILIACION-S38-S42.md) · [docs/REVISION-M3-CORRECCIONES-CODEX.md](../docs/REVISION-M3-CORRECCIONES-CODEX.md) · [evidence/s1-20261023/c1-logs-d2/REVISION.md](../evidence/s1-20261023/c1-logs-d2/REVISION.md) · [docs/REVISION-D14-05-CODEX.md](../docs/REVISION-D14-05-CODEX.md).
+**Fuentes:** [docs/PASOS-081-085-C1-ADMINISTRACION.md](../docs/PASOS-081-085-C1-ADMINISTRACION.md) · [evidence/s1-20261201/a01-081-085/review/DICTAMEN.md](../evidence/s1-20261201/a01-081-085/review/DICTAMEN.md) · [evidence/s1-20261201/a01-081-085/FUENTES.json](../evidence/s1-20261201/a01-081-085/FUENTES.json) · [evidence/s1-20261201/a01-081-085/RESULTADOS.md](../evidence/s1-20261201/a01-081-085/RESULTADOS.md) · [evidence/s1-20261201/a01-081-085/C1-FINAL.json](../evidence/s1-20261201/a01-081-085/C1-FINAL.json) · [evidence/s1-20261201/a01-081-085/MFA-FINAL.json](../evidence/s1-20261201/a01-081-085/MFA-FINAL.json).
 
 #### Paso 081 · A-01.01
 
 Registrar candidata/DDL/GUI/instancia y relación de fuentes con pruebas C1 existentes.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: A-01.
+- Estado formal: done; ámbito: Primera entrega; responsable: A-01.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 082 · A-01.02
 
 Después de cambios MFA ejecutar sólo focos afectados: misma sesión tras retirar última vía, unión de concesiones, último admin y suplente activo/global, password/reset/desactivación/reactivación, revocación de tokens/desafíos y replay que conserva sesión nueva.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: A-01.
+- Estado formal: done; ámbito: Primera entrega; responsable: A-01.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 083 · A-01.03
 
 Mantener commit conjunto/revisión/operation/audit y negativos de fallo; comprobar logs capturados con marcadores sintéticos tras añadir factor/recuperación.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: A-01.
+- Estado formal: done; ámbito: Primera entrega; responsable: A-01.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 084 · A-01.04
 
 Revisión distinta y matriz criterio→ejecución/build/resultado/límite; no forzar fallos de último admin en cuentas reales.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: A-01.
+- Estado formal: done; ámbito: Primera entrega; responsable: A-01.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 085 · A-01.05
 
 Cerrar «Cerrar atribución técnica C1 S-38 a S-42 en la candidata vigente» con evidencia, revisión independiente y aceptación manual cuando corresponda.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: A-01.
+- Estado formal: done; ámbito: Primera entrega; responsable: A-01.
 - Texto histórico trazable: Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 ### A-02 · Completar aceptación visual del recorrido administrativo existente
 
-**Situación conocida:** Alta guiada, grupos de personas/clientes separados, relaciones UUID, efectivos con origen, sesiones y auditoría ya implementados/integrados históricamente. Preview administración-arbol no certifica producto ni sustituye estos recorridos.
+**Situación conocida:** 01.12:86 ejecutado por Codex por delegación expresa de Wascar, en Edge/PG17.11 aislados sobre51-A01-01. Cuatro enlaces reales, ambos tipos/homónimos, UUID y foco, efectivos y noherencia contrastados. Revisión distinta y conciliaciónv5 limitadas al actor;87–89 conservan su prueba anterior sin crédito adicional.90 y aceptación objetivo pendientes; no es Pass de Wascar. D/VM/QA previa conservados. Wascar aplaza expresamente90 para cuando disponga de tiempo, sin fecha fija; no bloquea91 ni modifica crédito.
 
 **Cierre esperado:** Resultados por caso/build conservados y observaciones administrativas resueltas/aceptadas expresamente por Wascar. Disponible no equivale a Pass; relación/árbol no se reinventa como AD.
 
 **Dependencias del resultado:** A-01, F-11, C4: candidata/instancia QA seleccionada y guiones disponibles.
 
-**Fuentes:** [docs/C1-CONCILIACION-S38-S42.md](../docs/C1-CONCILIACION-S38-S42.md) · [docs/UX-ADMINISTRACION-ARBOL.md](../docs/UX-ADMINISTRACION-ARBOL.md) · [docs/INTEGRACION-ALTA-GRUPOS-WINDOWS-QA-S1.md](../docs/INTEGRACION-ALTA-GRUPOS-WINDOWS-QA-S1.md) · [docs/GUI-AUDITORIA-CONTEXTO-55.md](../docs/GUI-AUDITORIA-CONTEXTO-55.md) · [docs/QA-CASOS-WASCAR.json](../docs/QA-CASOS-WASCAR.json).
+**Fuentes:** [docs/CONCILIACION-A02-DELEGACION-V5.md](../docs/CONCILIACION-A02-DELEGACION-V5.md) · [evidence/s1-20261201/a02-delegado-086/review/DICTAMEN.md](../evidence/s1-20261201/a02-delegado-086/review/DICTAMEN.md) · [docs/DECISION-A02-90-APLAZAMIENTO-20261201.md](../docs/DECISION-A02-90-APLAZAMIENTO-20261201.md) · [docs/PASOS-086-090-ACEPTACION-ADMINISTRATIVA.md](../docs/PASOS-086-090-ACEPTACION-ADMINISTRATIVA.md) · [evidence/s1-20261201/a02-086-090/review/DICTAMEN.md](../evidence/s1-20261201/a02-086-090/review/DICTAMEN.md) · [evidence/s1-20261201/a02-delegado-086/browser/result.json](../evidence/s1-20261201/a02-delegado-086/browser/result.json) · [evidence/s1-20261201/a02-delegado-086/browser/delegated-route.json](../evidence/s1-20261201/a02-delegado-086/browser/delegated-route.json) · [evidence/s1-20261201/a02-086-090/access/browser.json](../evidence/s1-20261201/a02-086-090/access/browser.json) · [evidence/s1-20261201/a02-086-090/GUI-FINAL.json](../evidence/s1-20261201/a02-086-090/GUI-FINAL.json) · [evidence/s1-20261201/a02-086-090/GUIA-PRUEBAS.json](../evidence/s1-20261201/a02-086-090/GUIA-PRUEBAS.json).
 
 #### Paso 086 · A-02.01
 
-Wascar recorre usuario→pertenencias→efectivos y grupo→miembros/concesiones; ambas clases de grupo, homónimos y varios padres explícitos sin herencia AD.
+Wascar o Codex por delegación expresa de Wascar recorre usuario→pertenencias→efectivos y grupo→miembros/concesiones; ambas clases de grupo, homónimos y varios padres explícitos sin herencia AD.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: A-02.
+- Estado formal: done; ámbito: Primera entrega; responsable: A-02.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 087 · A-02.02
 
 Comprobar retiro con sesión abierta y actualización de lectura/escritura sin logout; S-38 no exige push universal que borre todo dato ya renderizado.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: A-02.
+- Estado formal: done; ámbito: Primera entrega; responsable: A-02.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 088 · A-02.03
 
 Recorrer reset/estado/sesiones/auditoría y altas/navegación; registrar lugar exacto donde haya pérdida de contexto, legibilidad o accesibilidad, versión y navegador.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: A-02.
+- Estado formal: done; ámbito: Primera entrega; responsable: A-02.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 089 · A-02.04
 
 Conservar resultados previos y marcar cambios de versión; corregir sólo observaciones concretas y repetir focos. Probar teclado/voz habitual en su ámbito sin rediseñar RC9.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: A-02.
+- Estado formal: done; ámbito: Primera entrega; responsable: A-02.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 090 · A-02.05
 
@@ -1003,376 +1037,417 @@ Cerrar «Completar aceptación visual del recorrido administrativo existente» c
 
 ### A-03 · Conciliar y cerrar atribución de auditoría fuera de las 21 formas administrativas
 
-**Situación conocida:** 21 formas ya capturan contexto mínimo y tienen GUI tipada. El mapa mantiene parcial cobertura/atribución de otras acciones, especialmente inventario/intercambio/operación; no hay autorización para rellenar histórico ausente.
+**Situación conocida:** 01.12:75 etiquetas externas enumeradas por productor; metadatos publicados separados de campos privados/desconocidos/noaplicables. IDs finitos de intención y pares de revisión observados MFA/recuperación corregidos tras rojos. Perfil21 v1/notRecorded y SQL001–051 intactos. Candidata completa51-A03-01, regresión165/Node185,12 focosinventario distintos yGUI EN/DE/ES revisados. No contexto universal, backfill, rawJSONpúblico ni operadorSO inferido; QA instalada/aceptaciónWascar pendientes. D/VM/paso90 aplazado conservados.
 
 **Cierre esperado:** Cada acción contratada actual tiene cobertura mínima o limitación explícita sin inventar histórico; cambios y registro atómicos probados y lectura administrativa entendible.
 
 **Dependencias del resultado:** C2/C3/C5: inventario/import-export/backup que producen esos eventos, A-01.
 
-**Fuentes:** [docs/API-ADMIN-AUDITORIA-CONTEXTO-21-S1.md](../docs/API-ADMIN-AUDITORIA-CONTEXTO-21-S1.md) · [evidence/s1-20261017/quince-tandas-55-59/CIERRE.md](../evidence/s1-20261017/quince-tandas-55-59/CIERRE.md) · [docs/GUI-AUDITORIA-CONTEXTO-55.md](../docs/GUI-AUDITORIA-CONTEXTO-55.md) · [docs/MAPA-ENTREGA.json](../docs/MAPA-ENTREGA.json) · [docs/CONTRATO-SERVIDOR-v0.1.md](../docs/CONTRATO-SERVIDOR-v0.1.md).
+**Fuentes:** [docs/PASOS-091-095-AUDITORIA-EXTERNA.md](../docs/PASOS-091-095-AUDITORIA-EXTERNA.md) · [evidence/s1-20261201/a03-091-095/review/DICTAMEN.md](../evidence/s1-20261201/a03-091-095/review/DICTAMEN.md) · [docs/A03-MATRIZ-AUDITORIA-EXTERNA.json](../docs/A03-MATRIZ-AUDITORIA-EXTERNA.json) · [evidence/s1-20261201/a03-091-095/FUENTES.json](../evidence/s1-20261201/a03-091-095/FUENTES.json) · [evidence/s1-20261201/a03-091-095/QUALITY-FINAL.json](../evidence/s1-20261201/a03-091-095/QUALITY-FINAL.json).
 
 #### Paso 091 · A-03.01
 
 Enumerar acciones actuales fuera21 y contrastar actorUUID, cliente/ámbito cuando aplica, objetos directos, horaUTC, revisiones, outcome y request contra lo realmente capturado/publicado.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: A-03.
+- Estado formal: done; ámbito: Primera entrega; responsable: A-03.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 092 · A-03.02
 
 Registrar diferencia concreta por acción; implementar sólo atribución mínima faltante con fallo que revierta mutation/operation/audit, sin JSON arbitrario/secretos.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: A-03.
+- Estado formal: done; ámbito: Primera entrega; responsable: A-03.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 093 · A-03.03
 
 Verificar lectura honesta y aislamiento/rollback/replay de familias afectadas; contexto antiguo ausente permanece notRecorded.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: A-03.
+- Estado formal: done; ámbito: Primera entrega; responsable: A-03.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 094 · A-03.04
 
 Coordinar con C2/C3/C5 para que cada familia conserve su evidencia y sólo se contabilice una vez.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: A-03.
+- Estado formal: done; ámbito: Primera entrega; responsable: A-03.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 095 · A-03.05
 
 Cerrar «Conciliar y cerrar atribución de auditoría fuera de las 21 formas administrativas» con evidencia, revisión independiente y aceptación manual cuando corresponda.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: A-03.
+- Estado formal: done; ámbito: Primera entrega; responsable: A-03.
 - Texto histórico trazable: Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 ### A-04 · Cerrar retención operativa, correlación y recuperación de operaciones antiguas
 
-**Situación conocida:** Operaciones y auditoría durables existentes; consulta administrativa paginada y contexto ya implementados. No hay política completa de purga/caducidad; marcas canceladas no se purgan para evitar reejecución antigua.
+**Situación conocida:** 01.12.2026: 30 d como mínimo, sin TTL/purga automática de recibos, fences, auditoría o evidencia. Consulta/replay antiguos sujetos a autorización actual; evidencia parcial ausente rechaza sin reconstrucción. Correlación request/event donde consta y trace sólo observado en 503/log. Manual y exportador offline de UUID/UTC con contrato cerrado, sin nombres/cuerpos, probados con páginasHTTP reales. Se reutiliza candidata completa51-A03-01 sin modificar producto, SQL, dependencias, D o VM.
 
 **Cierre esperado:** Política explícita y comprobada en frontera30 d, sin resucitar operaciones canceladas ni afirmar éxito incierto; auditoría/logs consultables/correlacionables sin secretos y manual fiel.
 
 **Dependencias del resultado:** A-03, C5: retención y respaldo operativo.
 
-**Fuentes:** [docs/CONTRATO-SERVIDOR-v0.1.md](../docs/CONTRATO-SERVIDOR-v0.1.md) · [docs/OPERACIONES-PENDIENTES.md](../docs/OPERACIONES-PENDIENTES.md) · [docs/API-ADMIN-AUDITORIA-S1.md](../docs/API-ADMIN-AUDITORIA-S1.md) · [docs/IMPLEMENTACION-REV4.md](../docs/IMPLEMENTACION-REV4.md) · [development/server/database/001-foundation.sql](../development/server/database/001-foundation.sql).
+**Fuentes:** [docs/PASOS-096-100-RETENCION-OPERATIVA.md](../docs/PASOS-096-100-RETENCION-OPERATIVA.md) · [evidence/s1-20261201/a04-096-100/review/DICTAMEN.md](../evidence/s1-20261201/a04-096-100/review/DICTAMEN.md) · [docs/POLITICA-A04-RETENCION-Y-CORRELACION.md](../docs/POLITICA-A04-RETENCION-Y-CORRELACION.md) · [evidence/s1-20261201/a04-096-100/EXPORTACION-HTTP.json](../evidence/s1-20261201/a04-096-100/EXPORTACION-HTTP.json) · [evidence/s1-20261201/a04-096-100/POSTGRES-FINAL.json](../evidence/s1-20261201/a04-096-100/POSTGRES-FINAL.json).
 
 #### Paso 096 · A-04.01
 
 Concretar retención30 d de resultados y tratamiento de peticiones/replays después de caducidad; proteger cancelaciones/tombstones y compensaciones que dependan de evidencia.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: A-04.
+- Estado formal: done; ámbito: Primera entrega; responsable: A-04.
 - Texto histórico trazable: Concretar retención30d de resultados y tratamiento de peticiones/replays después de caducidad; proteger cancelaciones/tombstones y compensaciones que dependan de evidencia.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 097 · A-04.02
 
 Definir retención/correlación de auditoría/logs y procedimiento operativo de consulta/exportación saneada; no suponer que debe añadirse Serilog o un endpoint nuevo si lo existente cubre el uso.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: A-04.
+- Estado formal: done; ámbito: Primera entrega; responsable: A-04.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 098 · A-04.03
 
 Ensayar frontera temporal, petición antigua/cancelada y evidencia ausente: no reejecutar silenciosamente ni reconstruir desde el navegador.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: A-04.
+- Estado formal: done; ámbito: Primera entrega; responsable: A-04.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 099 · A-04.04
 
 Documentar qué se conserva/borra y qué recuperación/compensación deja de estar disponible; vincular request/event/trace sin secretos.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: A-04.
+- Estado formal: done; ámbito: Primera entrega; responsable: A-04.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 100 · A-04.05
 
 Cerrar «Cerrar retención operativa, correlación y recuperación de operaciones antiguas» con evidencia, revisión independiente y aceptación manual cuando corresponda.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: A-04.
+- Estado formal: done; ámbito: Primera entrega; responsable: A-04.
 - Texto histórico trazable: Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 ## P · Paridad funcional y visual RC9
 
 ### P-01 · Convertir restauración RC9 de laboratorio en importación normal
 
-**Situación conocida:** El Full Backup original ya se cargó en C conservando seguridad/MFA. El auxiliar fijado al original no equivale a importación JSON normal desde dashboard, que sigue pendiente.
+**Situación conocida:** 01.12.2026: importación aditiva normal autenticada stage/preview/commit desde Administración. RC9 proyecto0.8 (full/cliente indistinguibles), rack0.8-rack/legacy y nativosv1/v2 clasificados; originales exactos durables y descargables antes del inventario. Plan inmutable y UUID por plan, sin fusión por nombres ni aplanamiento nativo. Commit atómico, permisos actuales y fences en los tres pasos. Candidata completa51-P01-02,79 archivos;30 pruebasnuevas+29 regresiónseleccionadasPASS,Node40 y GUIEdgePG17 real10 clientes. D/VM/instalaciones conservados. Disponible además un laboratorio local P01/Demo50 persistente con 50 clientes para Wascar;sin instalación enD o aceptación automática.
 
 **Cierre esperado:** Usuario capacitado importa archivo desde GUI/API con diez clientes/jerarquía/topología correctos, sin aplanamiento ni restos; evidencia/version/revisión/QA.
 
 **Dependencias del resultado:** P-02, P-03 para original, Autenticación MFA estable.
 
-**Fuentes:** [evidence/s1-20261029/rc9-demo-original-codex/RESULTADOS.md](../evidence/s1-20261029/rc9-demo-original-codex/RESULTADOS.md) · [docs/QA-DATOS-ORIGINALES-MFA10-WASCAR.md](../docs/QA-DATOS-ORIGINALES-MFA10-WASCAR.md).
+**Fuentes:** [docs/P01-IMPORTACION-NORMAL-101-107.md](../docs/P01-IMPORTACION-NORMAL-101-107.md) · [evidence/s1-20261201/p01-101-107/review/DICTAMEN.md](../evidence/s1-20261201/p01-101-107/review/DICTAMEN.md) · [LEEME-RACKCLICK-ACTUAL.md](../LEEME-RACKCLICK-ACTUAL.md) · [evidence/s1-20261201/p01-demo50-manual/RESULTADOS.md](../evidence/s1-20261201/p01-demo50-manual/RESULTADOS.md) · [evidence/s1-20261201/p01-101-107/QUALITY-FOCAL.json](../evidence/s1-20261201/p01-101-107/QUALITY-FOCAL.json) · [evidence/s1-20261201/p01-101-107/SECUENCIA-PRUEBAS.json](../evidence/s1-20261201/p01-101-107/SECUENCIA-PRUEBAS.json) · [evidence/s1-20261201/p01-101-107/gui/result.json](../evidence/s1-20261201/p01-101-107/gui/result.json).
 
 #### Paso 101 · P-01.01
 
 Clasificar backup multicliente frente JSON cliente/rack por formato/versión, sin aplanar ni fusionar nombres.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: P-01.
+- Estado formal: done; ámbito: Primera entrega; responsable: P-01.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 102 · P-01.02
 
 Plan explícito destino/creación/mapeo por identidad y permisos; original exacto antes de confirmar.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: P-01.
+- Estado formal: done; ámbito: Primera entrega; responsable: P-01.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 103 · P-01.03
 
 API staging/preview/commit con revisión/actor/CSRF/idempotencia/auditoría y capacidad de transferencia vigente.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: P-01.
+- Estado formal: done; ámbito: Primera entrega; responsable: P-01.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 104 · P-01.04
 
 Reutilizar análisis validado; no convertir SQL generado por herramienta lab en entrada externa. Contrastar grupos/campos no soportados.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: P-01.
+- Estado formal: done; ámbito: Primera entrega; responsable: P-01.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 105 · P-01.05
 
 GUI archivo→compatibilidad/plan→confirmación→commit→recarga y recuperación de incertidumbre.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: P-01.
+- Estado formal: done; ámbito: Primera entrega; responsable: P-01.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 106 · P-01.06
 
 E2E10 clientes, revocación/fallo mitad y revisión distinta.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: P-01.
+- Estado formal: done; ámbito: Primera entrega; responsable: P-01.
 - Texto histórico trazable: E2E10clientes, revocación/fallo mitad y revisión distinta.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 107 · P-01.07
 
 Cerrar «Convertir restauración RC9 de laboratorio en importación normal» con evidencia, revisión independiente y aceptación manual cuando corresponda.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: P-01.
+- Estado formal: done; ámbito: Primera entrega; responsable: P-01.
 - Texto histórico trazable: Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 ### P-02 · Previsualizar inválidos y doble ocupación sin perder enlaces
 
-**Situación conocida:** implementacion: Conversor lab rechaza connection_occupied; no UI staging que conserve y muestre ambos enlaces incompatibles completos.; integracion: Sin preview de colisiones de producto localizado.; prueba: Golden RC9 justifica requisito; rechazo no es preview íntegro.; revision: No revisión de staging/resolución completo.; qa: No habilitado.
+**Situación conocida:** 01.12.2026: visor por aparición, registros/enlaces/referencias paginados, todos los propietarios y usos, texto UTF-8 estricto o bytes hex completos y descarga exacta. Incompatibles pendientes: corregir origen y subir etapa nueva, sin editor de reparación ni elección de cable. Revisión distinta retira confirmación; revalidación servidor P01 conservada. Tres defectos reproducidos y corregidos (null antes de stage, alias Unicode y fuentes nativas duplicadas/recibos históricos). Candidata completa 51-P02-02, 79 archivos; 38 pruebas nuevas, 59 regresión pertinente, Node54 y GUI Edge/PG17 reales PASS. No instalada ni incorporada al laboratorio manual P01/Demo50. D y VM conservados.
 
 **Cierre esperado:** Se ven ambos enlaces y el original se conserva; ningún commit normal sin resolver, fallos sin restos, revisión distinta y QA.
 
 **Dependencias del resultado:** P-01.
 
-**Fuentes:** [docs/CONTRATO-SERVIDOR-v0.1.md](../docs/CONTRATO-SERVIDOR-v0.1.md) · [docs/ACEPTACION.md](../docs/ACEPTACION.md) · [tools/windows/rc9_restore.py](../tools/windows/rc9_restore.py) · [docs/RESTAURACION-QA-RC9.md](../docs/RESTAURACION-QA-RC9.md).
+**Fuentes:** [docs/P02-PREVISUALIZACION-108-113.md](../docs/P02-PREVISUALIZACION-108-113.md) · [evidence/s1-20261201/p02-108-113/review/DICTAMEN.md](../evidence/s1-20261201/p02-108-113/review/DICTAMEN.md) · [evidence/s1-20261201/p02-108-113/QUALITY-FOCAL.json](../evidence/s1-20261201/p02-108-113/QUALITY-FOCAL.json) · [evidence/s1-20261201/p02-108-113/gui/result.json](../evidence/s1-20261201/p02-108-113/gui/result.json) · [evidence/s1-20261201/p02-108-113/REGRESION.json](../evidence/s1-20261201/p02-108-113/REGRESION.json).
 
 #### Paso 108 · P-02.01
 
 Preservar original/hash íntegros también si no se normaliza; límites de tamaño/tipo.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: P-02.
+- Estado formal: done; ámbito: Primera entrega; responsable: P-02.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 109 · P-02.02
 
 Mostrar todos los objetos/enlaces/ocupaciones e IDs/extremos; nunca elegir cable arbitrario.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: P-02.
+- Estado formal: done; ámbito: Primera entrega; responsable: P-02.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 110 · P-02.03
 
 Resolver explícitamente o dejar pendiente; nunca falso committed de import incompatible/parcial.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: P-02.
+- Estado formal: done; ámbito: Primera entrega; responsable: P-02.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 111 · P-02.04
 
 Revisión/actor/permiso cambiados invalidan plan; revalidar al commit.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: P-02.
+- Estado formal: done; ámbito: Primera entrega; responsable: P-02.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 112 · P-02.05
 
 JSON inválido, duplicados/dangling/grupos ambiguos/doble ocupación y fallo mitad/auditoría: cero efectos y original intacto.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: P-02.
+- Estado formal: done; ámbito: Primera entrega; responsable: P-02.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 113 · P-02.06
 
 Cerrar «Previsualizar inválidos y doble ocupación sin perder enlaces» con evidencia, revisión independiente y aceptación manual cuando corresponda.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: P-02.
+- Estado formal: done; ámbito: Primera entrega; responsable: P-02.
 - Texto histórico trazable: Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 ### P-03 · Exportar JSON actual y original exacto como funciones distintas
 
-**Situación conocida:** Exportación JSON actual por cliente con recibo, permisos vigentes, SHA256 y descarga probada en desarrollo43. La intención incierta no persiste al desmontar; importación/merge/originalRC9/backupPG quedan pendientes. No cierre íntegro de P-03.
+**Situación conocida:** 01.12.2026: contrato cliente/rack/copia global/original conciliado. Nuevo rack y componente conectado desde snapshot SQL autorizado, UUID estables y cierre por cables/montajes/jerarquía, sin truncación. Cliente/copia global/original P01/P02 reutilizados. Recibos propios, autorización actual, auditoría atómica y descarga verificada; referencia GUI persistente, recuperación GET-only y rack borrado/históricoN-M. Candidata completa51-P03-02,79 archivos;32 nuevas,97 regresión,54Node y GUI Edge/PG17 PASS con 7 transferencias/6 rutas. Ensayo cliente existente repetido sobre51 con reinicio host. No instalada; D/VM/laboratorio manualP01/Demo50 conservados.
 
 **Cierre esperado:** Actual refleja commits vigentes y original conserva hash; funciones separadas respetan permisos, prueba/revisión/QA por versión.
 
 **Dependencias del resultado:** P-01, P-04.
 
-**Fuentes:** [docs/PUNTO3-FUNCIONES-PENDIENTES.md](../docs/PUNTO3-FUNCIONES-PENDIENTES.md) · [evidence/s1-20261102/punto3/RESULTADOS.md](../evidence/s1-20261102/punto3/RESULTADOS.md).
+**Fuentes:** [docs/P03-EXPORTACION-ACTUAL-Y-ORIGINAL-114-119.md](../docs/P03-EXPORTACION-ACTUAL-Y-ORIGINAL-114-119.md) · [evidence/s1-20261201/p03-114-119/review/DICTAMEN.md](../evidence/s1-20261201/p03-114-119/review/DICTAMEN.md) · [docs/PUNTO3-FUNCIONES-PENDIENTES.md](../docs/PUNTO3-FUNCIONES-PENDIENTES.md) · [evidence/s1-20261102/punto3/RESULTADOS.md](../evidence/s1-20261102/punto3/RESULTADOS.md) · [evidence/s1-20261201/p03-114-119/RESULTADOS.md](../evidence/s1-20261201/p03-114-119/RESULTADOS.md) · [evidence/s1-20261201/p03-114-119/QUALITY-FOCAL.json](../evidence/s1-20261201/p03-114-119/QUALITY-FOCAL.json) · [evidence/s1-20261201/p03-114-119/gui/result.json](../evidence/s1-20261201/p03-114-119/gui/result.json).
 
 #### Paso 114 · P-03.01
 
 Completar contrato de cliente/rack/backup reutilizando el exportador actual por cliente; conservar UUID y revision sin rehacer lo ya construido.
 
 - Tipo de trabajo: Conciliar evidencia existente.
-- Estado formal: pending; ámbito: Primera entrega; responsable: P-03.
+- Estado formal: done; ámbito: Primera entrega; responsable: P-03.
 - Texto histórico trazable: Contrato export cliente/rack/backup acordado con revisión fuente y mapeo serverUUID↔IDexportable estable.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 115 · P-03.02
 
 Conciliar/acreditar la exportacion actual por cliente ya implementada desde snapshot autorizado; cerrar QA y formatos restantes sin duplicarla.
 
 - Tipo de trabajo: Conciliar evidencia existente.
-- Estado formal: pending; ámbito: Primera entrega; responsable: P-03.
+- Estado formal: done; ámbito: Primera entrega; responsable: P-03.
 - Texto histórico trazable: Exportar estado actual desde snapshot autorizado, no archivo importado/localStorage.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 116 · P-03.03
 
 Descargar original byteidéntico desde procedencia persistida segura, rotulado distinto.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: P-03.
+- Estado formal: done; ámbito: Primera entrega; responsable: P-03.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 117 · P-03.04
 
 Completar la matriz de autorizacion/recibo/auditoria y persistencia de intencion tras navegar/recargar; parte ya probada se conserva.
 
 - Tipo de trabajo: Conciliar evidencia existente.
-- Estado formal: pending; ámbito: Primera entrega; responsable: P-03.
+- Estado formal: done; ámbito: Primera entrega; responsable: P-03.
 - Texto histórico trazable: Permiso transferencia/ámbito/actor/CSRF/revisión/recibo/auditoría y recuperación sin filtrar ajenos.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 118 · P-03.05
 
 Completar original byteidentico, round-trip y QA/tamanos/reinicio pendientes reutilizando las pruebas del JSON actual; no confundirlo con Full Backup.
 
 - Tipo de trabajo: Conciliar evidencia existente.
-- Estado formal: pending; ámbito: Primera entrega; responsable: P-03.
+- Estado formal: done; ámbito: Primera entrega; responsable: P-03.
 - Texto histórico trazable: Validación/tamaño/hash/descarga segura; escritura→actual cambiado→originalSHAigual; revocación/replay/reinicio/revisión/QA.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 119 · P-03.06
 
 Cerrar «Exportar JSON actual y original exacto como funciones distintas» con evidencia, revisión independiente y aceptación manual cuando corresponda.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: P-03.
+- Estado formal: done; ámbito: Primera entrega; responsable: P-03.
 - Texto histórico trazable: Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 ### P-04 · Demostrar round-trip JSON y preservar extensiones
 
-**Situación conocida:** implementacion: properties/rc9OriginalId conservan parte de datos; metadata global no modelada sólo archivada. Sin exportactual→reimport completo.; integracion: Depende de P-01/P-03.; prueba: Comparación conversión10 tablas no es round-trip sin cambios.; revision: Conversión sí; round-trip completo no.; qa: No caso producto completo aceptado.
+**Situación conocida:** 01.12.2026: matriz de 9 perfiles de entrada de inventario conciliada con export actual/original exacto; roundtrip real en bases PostgreSQL17 nuevas por HTTP de 6 nativos,2 restores globales y 9 conversionesRC9/alcance. Comparador independiente con mapeo sólo tipado, homónimos/gn/legacyIDs/extensiones/nodos; restore conservaUUID. Protocolo JSONactual+Noriginales archivados preserva raíz global bajo permisos globales, sin copiarla a cada cliente; vínculo explícito por recibos/hashes, no asociaciónSQL automática. Corregidas colisiónrc9OriginalId y conservación del hint local; edición conocida/merge/extensiones y rollback probados. 48 nuevas+118 regresiónPASS; revisor ejecutó27 puras+13 sondas del oráculo. Candidata completa51-P04-01; no instalada, D/VM/laboratorio manual conservados.
 
 **Cierre esperado:** Cada formato prometido tiene ida/vuelta reproducible, diferencias permitidas documentadas y sin pérdida de campos/IDs/extensiones, con revisión.
 
 **Dependencias del resultado:** P-01, P-03, P-06.
 
-**Fuentes:** [docs/ACEPTACION.md](../docs/ACEPTACION.md) · [docs/CONTRATO-SERVIDOR-v0.1.md](../docs/CONTRATO-SERVIDOR-v0.1.md) · [docs/RESTAURACION-QA-RC9.md](../docs/RESTAURACION-QA-RC9.md) · [tools/windows/rc9_restore.py](../tools/windows/rc9_restore.py) · [evidence/s1-20261020/arranque-y-datos-rc9/CIERRE.md](../evidence/s1-20261020/arranque-y-datos-rc9/CIERRE.md).
+**Fuentes:** [docs/P04-ROUNDTRIP-JSON-120-125.md](../docs/P04-ROUNDTRIP-JSON-120-125.md) · [evidence/s1-20261201/p04-120-125/review/DICTAMEN.md](../evidence/s1-20261201/p04-120-125/review/DICTAMEN.md) · [evidence/s1-20261201/p04-120-125/RESULTADOS.md](../evidence/s1-20261201/p04-120-125/RESULTADOS.md) · [evidence/s1-20261201/p04-120-125/QUALITY-FOCAL.json](../evidence/s1-20261201/p04-120-125/QUALITY-FOCAL.json).
 
 #### Paso 120 · P-04.01
 
 Matriz formato/versión JSON soportado; CSV/XLS de informes no son backups.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: P-04.
+- Estado formal: done; ámbito: Primera entrega; responsable: P-04.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 121 · P-04.02
 
 Fixtures homónimos, grupos gn repetido, legacyIDs, extensiones anidadas y metadata global.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: P-04.
+- Estado formal: done; ámbito: Primera entrega; responsable: P-04.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 122 · P-04.03
 
 Export sin cambios→lab nuevo→import→export y comparación de conocidos/IDs/extensiones/semántica; no exigir igualdad byte si no contractual.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: P-04.
+- Estado formal: done; ámbito: Primera entrega; responsable: P-04.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 123 · P-04.04
 
 Precisar metadatos hoy sólo archivados y conservarlos en ida/vuelta; ninguna pérdida silenciosa.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: P-04.
+- Estado formal: done; ámbito: Primera entrega; responsable: P-04.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 124 · P-04.05
 
 Editar conocidos sin borrar desconocidos; límites/atomicidad y revisión independiente del comparador/resultados.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: P-04.
+- Estado formal: done; ámbito: Primera entrega; responsable: P-04.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 125 · P-04.06
 
 Cerrar «Demostrar round-trip JSON y preservar extensiones» con evidencia, revisión independiente y aceptación manual cuando corresponda.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: P-04.
+- Estado formal: done; ámbito: Primera entrega; responsable: P-04.
 - Texto histórico trazable: Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 ### P-05 · Cerrar lista de herramientas RC9 restantes y sus equivalentes
 
-**Situación conocida:** implementacion: Referencias loadJSON/importRackJSON/mergeProject/importCSV/irAppendProject y saveSnapshot/restoreSnapshot/irDownloadCurrentRescue; equivalentes completos de producto no localizados. No afirmar ausencia sólo por un nombre histórico.; integracion: BackupPG operativo es C5, no estas herramientas de inventario.; prueba: No ejecución servidor actual de esas familias acreditada.; revision: Lista de equivalencias/restantes por revisar.; qa: Sin guiones de equivalencia identificados.
+**Situación conocida:** 02.12.2026: Wascar confirmó incluir reemplazo global de instalaciones con datos. Implementado con plan, impacto coincidente/nuevo/ausente, rescate completo previo y confirmación; conserva identidades/seguridad/MFA/historia y aumenta revisiones actuales. Se mantiene restauración por cliente y autorización técnica por ámbito. Candidata completa51-P05-global-04 no instalada;136 focales+177 regresión+181Node PASS, GUI05 completa Edge/PG17 con runtimecompensaciónSELECTINSERT/noDDL/TEMP, pérdida200/GET-only, montaje/pasivos/cables y persistenciaASP.NET. Revisión independiente registrada.129–131 done técnicamente;D/VM/manual conservados y aceptación final pendiente.
 
 **Cierre esperado:** Desaparece rótulo genérico herramientasrestantes: lista cerrada, equivalentes/diferencias aceptadas y pruebas/revisión/QA de incluidas; S5/backup separados.
 
 **Dependencias del resultado:** P-01–P-04, I-02 si restaura estado.
 
-**Fuentes:** [docs/MAPA-RC9-R3.md](../docs/MAPA-RC9-R3.md) · [docs/CONTRATO-SERVIDOR-v0.1.md](../docs/CONTRATO-SERVIDOR-v0.1.md) · [docs/CIERRE-RESTANTE.md](../docs/CIERRE-RESTANTE.md) · [development/server/src/RackClick.Server/Program.cs](../development/server/src/RackClick.Server/Program.cs) · [development/frontend/src/InventoryPanel.jsx](../development/frontend/src/InventoryPanel.jsx).
+**Fuentes:** [docs/P05-RESTAURACION-GLOBAL-Y-POR-CLIENTE.md](../docs/P05-RESTAURACION-GLOBAL-Y-POR-CLIENTE.md) · [evidence/s1-20261202/p05-global-129-131/review/DICTAMEN.md](../evidence/s1-20261202/p05-global-129-131/review/DICTAMEN.md) · [docs/P05-HERRAMIENTAS-RC9-126-131.md](../docs/P05-HERRAMIENTAS-RC9-126-131.md) · [evidence/s1-20261201/p05-126-131/RESULTADOS.md](../evidence/s1-20261201/p05-126-131/RESULTADOS.md) · [evidence/s1-20261201/p05-126-131/review/DICTAMEN.md](../evidence/s1-20261201/p05-126-131/review/DICTAMEN.md) · [evidence/s1-20261202/p05-global-129-131/RESULTADOS.md](../evidence/s1-20261202/p05-global-129-131/RESULTADOS.md).
 
 #### Paso 126 · P-05.01
 
 Contrastar artefacto RC9 transformado y definir exactamente cada operación y pertenencia S1–S4.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: P-05.
+- Estado formal: done; ámbito: Primera entrega; responsable: P-05.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 127 · P-05.02
 
 Separar import cliente/rack/append/merge/CSV de P-01; por cada una equivalente/reutilización/límite explícito.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: P-05.
+- Estado formal: done; ámbito: Primera entrega; responsable: P-05.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 128 · P-05.03
 
 Separar snapshot/rescate por ámbito de backup/restorePG. Restaurar inventario requiere plan/revisión/permiso, nunca snapshot ciego sobre otro técnico.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: P-05.
+- Estado formal: done; ámbito: Primera entrega; responsable: P-05.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 129 · P-05.04
 
 Implementar faltantes contractuales con identidad/atomicidad/recuperación; pruebas/guiones por operación y revisión.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: P-05.
+- Estado formal: done; ámbito: Primera entrega; responsable: P-05.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 130 · P-05.05
 
 Decisión expresa para aplazamientos; S-50 return permanece S5.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: P-05.
+- Estado formal: done; ámbito: Primera entrega; responsable: P-05.
 - Texto histórico trazable: Decisión expresa para aplazamientos; S-50return permanece S5.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 #### Paso 131 · P-05.06
 
 Cerrar «Cerrar lista de herramientas RC9 restantes y sus equivalentes» con evidencia, revisión independiente y aceptación manual cuando corresponda.
 
 - Tipo de trabajo: Contrastar cierre; puede existir implementación.
-- Estado formal: pending; ámbito: Primera entrega; responsable: P-05.
+- Estado formal: done; ámbito: Primera entrega; responsable: P-05.
 - Texto histórico trazable: Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.
+- Número conservado tras el cierre: no repetir como nueva implementación.
 
 ### P-06 · Persistir identidad documental del cliente y branding RC9
 
@@ -3144,6 +3219,25 @@ Se conservan por trazabilidad; no se ofrecen como nueva implementación ni se su
 | F-12.03 | Acreditar MFA y fundamento sobre la candidata completa por HTTP/HTTPS: Con proveedor real final comprobar HTTPS/Secure en navegador y regresión afectada después de MFA, sin trasladar pruebas por similitud de DLL. |
 | F-12.04 | Acreditar MFA y fundamento sobre la candidata completa por HTTP/HTTPS: Revisión final acotada por rutas: SQL externo parametrizado/identificadores cerrados, datos hostiles literales DOM/SVG/reportes, autorización lectura/escritura, secretos y roles runtime DML sin DDL. SAST complementa, no sustituye pruebas negativas. |
 | F-12.05 | Acreditar MFA y fundamento sobre la candidata completa por HTTP/HTTPS: Actualizar guiones/evidencias de candidata y obtener revisión independiente antes de habilitar MFA en QA. |
+| A-01.01 | Cerrar atribución técnica C1 S-38 a S-42 en la candidata vigente: Registrar candidata/DDL/GUI/instancia y relación de fuentes con pruebas C1 existentes. |
+| A-01.02 | Cerrar atribución técnica C1 S-38 a S-42 en la candidata vigente: Después de cambios MFA ejecutar sólo focos afectados: misma sesión tras retirar última vía, unión de concesiones, último admin y suplente activo/global, password/reset/desactivación/reactivación, revocación de tokens/desafíos y replay que conserva sesión nueva. |
+| A-01.03 | Cerrar atribución técnica C1 S-38 a S-42 en la candidata vigente: Mantener commit conjunto/revisión/operation/audit y negativos de fallo; comprobar logs capturados con marcadores sintéticos tras añadir factor/recuperación. |
+| A-01.04 | Cerrar atribución técnica C1 S-38 a S-42 en la candidata vigente: Revisión distinta y matriz criterio→ejecución/build/resultado/límite; no forzar fallos de último admin en cuentas reales. |
+| A-01.05 | Cerrar atribución técnica C1 S-38 a S-42 en la candidata vigente: Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda. |
+| A-02.01 | Completar aceptación visual del recorrido administrativo existente: Wascar o Codex por delegación expresa de Wascar recorre usuario→pertenencias→efectivos y grupo→miembros/concesiones; ambas clases de grupo, homónimos y varios padres explícitos sin herencia AD. |
+| A-02.02 | Completar aceptación visual del recorrido administrativo existente: Comprobar retiro con sesión abierta y actualización de lectura/escritura sin logout; S-38 no exige push universal que borre todo dato ya renderizado. |
+| A-02.03 | Completar aceptación visual del recorrido administrativo existente: Recorrer reset/estado/sesiones/auditoría y altas/navegación; registrar lugar exacto donde haya pérdida de contexto, legibilidad o accesibilidad, versión y navegador. |
+| A-02.04 | Completar aceptación visual del recorrido administrativo existente: Conservar resultados previos y marcar cambios de versión; corregir sólo observaciones concretas y repetir focos. Probar teclado/voz habitual en su ámbito sin rediseñar RC9. |
+| A-03.01 | Conciliar y cerrar atribución de auditoría fuera de las21formas administrativas: Enumerar acciones actuales fuera21 y contrastar actorUUID, cliente/ámbito cuando aplica, objetos directos, horaUTC, revisiones, outcome y request contra lo realmente capturado/publicado. |
+| A-03.02 | Conciliar y cerrar atribución de auditoría fuera de las21formas administrativas: Registrar diferencia concreta por acción; implementar sólo atribución mínima faltante con fallo que revierta mutation/operation/audit, sin JSON arbitrario/secretos. |
+| A-03.03 | Conciliar y cerrar atribución de auditoría fuera de las21formas administrativas: Verificar lectura honesta y aislamiento/rollback/replay de familias afectadas; contexto antiguo ausente permanece notRecorded. |
+| A-03.04 | Conciliar y cerrar atribución de auditoría fuera de las21formas administrativas: Coordinar con C2/C3/C5 para que cada familia conserve su evidencia y sólo se contabilice una vez. |
+| A-03.05 | Conciliar y cerrar atribución de auditoría fuera de las21formas administrativas: Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda. |
+| A-04.01 | Cerrar retención operativa, correlación y recuperación de operaciones antiguas: Concretar retención30d de resultados y tratamiento de peticiones/replays después de caducidad; proteger cancelaciones/tombstones y compensaciones que dependan de evidencia. |
+| A-04.02 | Cerrar retención operativa, correlación y recuperación de operaciones antiguas: Definir retención/correlación de auditoría/logs y procedimiento operativo de consulta/exportación saneada; no suponer que debe añadirse Serilog o un endpoint nuevo si lo existente cubre el uso. |
+| A-04.03 | Cerrar retención operativa, correlación y recuperación de operaciones antiguas: Ensayar frontera temporal, petición antigua/cancelada y evidencia ausente: no reejecutar silenciosamente ni reconstruir desde el navegador. |
+| A-04.04 | Cerrar retención operativa, correlación y recuperación de operaciones antiguas: Documentar qué se conserva/borra y qué recuperación/compensación deja de estar disponible; vincular request/event/trace sin secretos. |
+| A-04.05 | Cerrar retención operativa, correlación y recuperación de operaciones antiguas: Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda. |
 | I-01.01 | Ofrecer e integrar Deshacer de crecimiento/reducción pura de grupos: Crear candidato desde operación confirmada propia, actor/cliente/revisión; ningún before del navegador. |
 | I-01.02 | Ofrecer e integrar Deshacer de crecimiento/reducción pura de grupos: Mostrar alcance/confirmación de retirar/restaurar grupos/puertos/cables y límites de evidencia completa1..256puertos/32grupos/256IDs combinados. |
 | I-01.03 | Ofrecer e integrar Deshacer de crecimiento/reducción pura de grupos: Integrar consulta/reintento/cancelación originales ante incertidumbre e invalidación tras otra revisión/permiso/cuenta/cliente. |
@@ -3155,12 +3249,68 @@ Se conservan por trazabilidad; no se ofrecen como nueva implementación ni se su
 | I-02.02 | Cerrar alcance restante de compensación colaborativa y Rehacer: Definir evidencia/consentimiento nuevo para grupos mixtos/reordenados y extremos reservados hoy rechazados. |
 | I-02.03 | Cerrar alcance restante de compensación colaborativa y Rehacer: Por cada inversa incluida: comparar after completo/estado actual, identidad, revisión, autorización y locks; no UPSERT ni desplazar cables actuales. |
 | I-02.04 | Cerrar alcance restante de compensación colaborativa y Rehacer: Implementar alcance contractual pendiente. Un recorte requiere decisión expresa de Wascar. |
+| I-02.05 | Cerrar alcance restante de compensación colaborativa y Rehacer: Probar cambios ajenos, reutilización UUID, evidencia corrupta, concurrencia/replay/rollback; integrar GUI/manual y revisión distinta. |
+| I-02.06 | Cerrar alcance restante de compensación colaborativa y Rehacer: Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda. |
+| I-03.01 | Cerrar matriz RC9 de conector, cara, rol eléctrico y presupuesto PoE: Enumerar combinaciones realmente soportadas por RC9adoptada: tipo/grupo, auto/front/rear, inlet/outlet/unspecified y presets. |
+| I-03.02 | Cerrar matriz RC9 de conector, cara, rol eléctrico y presupuesto PoE: Marcar soporte/rechazo/límite; no imponer compatibilidad física nueva por intuición. |
+| I-03.03 | Cerrar matriz RC9 de conector, cara, rol eléctrico y presupuesto PoE: Cubrir grupos gn repetidos, conservación al editar y revalidación de enlaces al cambiar rol. |
+| I-03.04 | Cerrar matriz RC9 de conector, cara, rol eléctrico y presupuesto PoE: Presupuesto nulo/cero/límite/excedido y watts heterogéneos/desconocidos, OFF/AC excluidos. No nueva restricción de suministro sin contrato. |
+| I-03.05 | Cerrar matriz RC9 de conector, cara, rol eléctrico y presupuesto PoE: Recorrido frontal/trasera persistente sobre candidata final, errores atómicos y revisión distinta. |
+| I-03.06 | Cerrar matriz RC9 de conector, cara, rol eléctrico y presupuesto PoE: Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda. |
 | I-04.01 | Cerrar variantes de jerarquía, racks, equipos y orden ya implementados: Cerrar lista de controles/comandos existentes y reutilizar prueba; no rehacer lotes ni CRUD por tabla51. |
 | I-04.02 | Cerrar variantes de jerarquía, racks, equipos y orden ya implementados: Focos de editar/reasignar rack, reducciónU con ocupación, equipo/metadatos/presets y tooltips por UUID/homónimos. |
 | I-04.03 | Cerrar variantes de jerarquía, racks, equipos y orden ya implementados: Duplicado sin/con cables y reserved confirmado válido; conservar negativos existentes. |
 | I-04.04 | Cerrar variantes de jerarquía, racks, equipos y orden ya implementados: Flechas/drag/táctil según controles ofrecidos; orden documental y local/cross sin inventar posiciónU. |
 | I-04.05 | Cerrar variantes de jerarquía, racks, equipos y orden ya implementados: Borrado individual/conjunto con objetos de sala y cables incidentes: commit único, impacto/cancelación exactos. |
+| I-04.06 | Cerrar variantes de jerarquía, racks, equipos y orden ya implementados: Repetir sólo focos afectados en candidata final con segunda cuenta/reinicio; revisión y guiones faltantes. |
+| I-04.07 | Cerrar variantes de jerarquía, racks, equipos y orden ya implementados: Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda. |
+| I-05.01 | Cerrar variantes de Click-Click, lotes, reconexión y cables: Matriz local/cross/sala y reserved positivo/negativo con origen revalidado. |
+| I-05.02 | Cerrar variantes de Click-Click, lotes, reconexión y cables: Reconexión cancelada y a ocupado/disabled/faulty/reserved/ajeno conserva UUID/atributos/extremo previo. |
+| I-05.03 | Cerrar variantes de Click-Click, lotes, reconexión y cables: Dos técnicos en GUI: un éxito y conflicto explicado sin borrador perdido; aprovechar prueba API existente. |
+| I-05.04 | Cerrar variantes de Click-Click, lotes, reconexión y cables: Precedencia color manual y literalidad de notas/labels en UI e informes EN/DE/ES. |
+| I-05.05 | Cerrar variantes de Click-Click, lotes, reconexión y cables: Corregir sólo fallos reproducidos y registrar build/pruebas/revisión/QA. |
+| I-05.06 | Cerrar variantes de Click-Click, lotes, reconexión y cables: Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda. |
+| I-06.01 | Completar verificación de Dosen y finales ya soportados en sala: Relacionar soporte real por operación/plantilla/AP y conservarlo. |
 | I-06.02 | Completar verificación de Dosen y finales ya soportados en sala: Cerrar edición/renombrado/puertos/roles/borrado con impacto de objetos de sala ofrecidos por GUI. |
+| I-06.03 | Completar verificación de Dosen y finales ya soportados en sala: Verificar extremos/rutas en consultas, informes y avisos tras mover y revocar permisos. |
+| I-06.04 | Completar verificación de Dosen y finales ya soportados en sala: Documentar una ocupación por puerto lógico y separar I-07. |
+| I-06.05 | Completar verificación de Dosen y finales ya soportados en sala: Si se propone aplazar, decisión expresa de Wascar; no inferirla del PLAN contradictorio. |
+| I-06.06 | Completar verificación de Dosen y finales ya soportados en sala: Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda. |
+| I-07.01 | Decidir modelo de terminales y pasos internos de Dose/panel: Acordar ejemplos físicos requeridos, separando datos/PoE/AC. |
+| I-07.02 | Decidir modelo de terminales y pasos internos de Dose/panel: Definir identidades de terminal/paso, ocupación y Click-Click antes de código. |
+| I-07.03 | Decidir modelo de terminales y pasos internos de Dose/panel: Decidir si la primera entrega promete ruta pasante o límite expreso; separado de Dose/final ya requerido. |
+| I-07.04 | Decidir modelo de terminales y pasos internos de Dose/panel: Sólo si incluido: diseño/migración y pruebas dos enlaces externos+paso interno sin doble ocupación ambigua; revisión network/arquitectura. |
+| P-01.01 | Convertir restauración RC9 de laboratorio en importación normal: Clasificar backup multicliente frente JSON cliente/rack por formato/versión, sin aplanar ni fusionar nombres. |
+| P-01.02 | Convertir restauración RC9 de laboratorio en importación normal: Plan explícito destino/creación/mapeo por identidad y permisos; original exacto antes de confirmar. |
+| P-01.03 | Convertir restauración RC9 de laboratorio en importación normal: API staging/preview/commit con revisión/actor/CSRF/idempotencia/auditoría y capacidad de transferencia vigente. |
+| P-01.04 | Convertir restauración RC9 de laboratorio en importación normal: Reutilizar análisis validado; no convertir SQL generado por herramienta lab en entrada externa. Contrastar grupos/campos no soportados. |
+| P-01.05 | Convertir restauración RC9 de laboratorio en importación normal: GUI archivo→compatibilidad/plan→confirmación→commit→recarga y recuperación de incertidumbre. |
+| P-01.06 | Convertir restauración RC9 de laboratorio en importación normal: E2E10clientes, revocación/fallo mitad y revisión distinta. |
+| P-01.07 | Convertir restauración RC9 de laboratorio en importación normal: Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda. |
+| P-02.01 | Previsualizar inválidos y doble ocupación sin perder enlaces: Preservar original/hash íntegros también si no se normaliza; límites de tamaño/tipo. |
+| P-02.02 | Previsualizar inválidos y doble ocupación sin perder enlaces: Mostrar todos los objetos/enlaces/ocupaciones e IDs/extremos; nunca elegir cable arbitrario. |
+| P-02.03 | Previsualizar inválidos y doble ocupación sin perder enlaces: Resolver explícitamente o dejar pendiente; nunca falso committed de import incompatible/parcial. |
+| P-02.04 | Previsualizar inválidos y doble ocupación sin perder enlaces: Revisión/actor/permiso cambiados invalidan plan; revalidar al commit. |
+| P-02.05 | Previsualizar inválidos y doble ocupación sin perder enlaces: JSON inválido, duplicados/dangling/grupos ambiguos/doble ocupación y fallo mitad/auditoría: cero efectos y original intacto. |
+| P-02.06 | Previsualizar inválidos y doble ocupación sin perder enlaces: Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda. |
+| P-03.01 | Exportar JSON actual y original exacto como funciones distintas: Contrato export cliente/rack/backup acordado con revisión fuente y mapeo serverUUID↔IDexportable estable. |
+| P-03.02 | Exportar JSON actual y original exacto como funciones distintas: Exportar estado actual desde snapshot autorizado, no archivo importado/localStorage. |
+| P-03.03 | Exportar JSON actual y original exacto como funciones distintas: Descargar original byteidéntico desde procedencia persistida segura, rotulado distinto. |
+| P-03.04 | Exportar JSON actual y original exacto como funciones distintas: Permiso transferencia/ámbito/actor/CSRF/revisión/recibo/auditoría y recuperación sin filtrar ajenos. |
+| P-03.05 | Exportar JSON actual y original exacto como funciones distintas: Validación/tamaño/hash/descarga segura; escritura→actual cambiado→originalSHAigual; revocación/replay/reinicio/revisión/QA. |
+| P-03.06 | Exportar JSON actual y original exacto como funciones distintas: Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda. |
+| P-04.01 | Demostrar round-trip JSON y preservar extensiones: Matriz formato/versión JSON soportado; CSV/XLS de informes no son backups. |
+| P-04.02 | Demostrar round-trip JSON y preservar extensiones: Fixtures homónimos, grupos gn repetido, legacyIDs, extensiones anidadas y metadata global. |
+| P-04.03 | Demostrar round-trip JSON y preservar extensiones: Export sin cambios→lab nuevo→import→export y comparación de conocidos/IDs/extensiones/semántica; no exigir igualdad byte si no contractual. |
+| P-04.04 | Demostrar round-trip JSON y preservar extensiones: Precisar metadatos hoy sólo archivados y conservarlos en ida/vuelta; ninguna pérdida silenciosa. |
+| P-04.05 | Demostrar round-trip JSON y preservar extensiones: Editar conocidos sin borrar desconocidos; límites/atomicidad y revisión independiente del comparador/resultados. |
+| P-04.06 | Demostrar round-trip JSON y preservar extensiones: Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda. |
+| P-05.01 | Cerrar lista de herramientas RC9 restantes y sus equivalentes: Contrastar artefacto RC9 transformado y definir exactamente cada operación y pertenencia S1–S4. |
+| P-05.02 | Cerrar lista de herramientas RC9 restantes y sus equivalentes: Separar import cliente/rack/append/merge/CSV de P-01; por cada una equivalente/reutilización/límite explícito. |
+| P-05.03 | Cerrar lista de herramientas RC9 restantes y sus equivalentes: Separar snapshot/rescate por ámbito de backup/restorePG. Restaurar inventario requiere plan/revisión/permiso, nunca snapshot ciego sobre otro técnico. |
+| P-05.04 | Cerrar lista de herramientas RC9 restantes y sus equivalentes: Implementar faltantes contractuales con identidad/atomicidad/recuperación; pruebas/guiones por operación y revisión. |
+| P-05.05 | Cerrar lista de herramientas RC9 restantes y sus equivalentes: Decisión expresa para aplazamientos; S-50return permanece S5. |
+| P-05.06 | Cerrar lista de herramientas RC9 restantes y sus equivalentes: Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda. |
 | W-01.01 | Corregir parada D14-07 y validación de edición del generador: Integrar publicación atómica de stop-request en el runtime de producto, conservando identidad/ACL y el caso de dos Stop concurrentes. |
 | W-01.02 | Corregir parada D14-07 y validación de edición del generador: Validar edición y nombres finales antes de escribir payload/envoltorio; rechazar traversal y combinaciones de pins incoherentes sin salidas. |
 | W-01.03 | Corregir parada D14-07 y validación de edición del generador: Ejecutar focos de carrera original/corregida, negativos de edición y Start/Backup/Stop/reinicio del runtime corregido. |

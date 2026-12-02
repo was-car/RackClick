@@ -1,3 +1,5 @@
+> **Aktuelle Vorschau mit Schema51:** die [bebilderte Anleitung](ERSTE-SCHRITTE.de.md) und den neuen Demo50-Starter verwenden. Der unten beschriebene eigenständige ältere Lader bleibt historisch und wird nicht auf51 erweitert. Die ursprünglichen Inventardateien bleiben unverändert.
+
 # Optionale Inventarsammlung mit 50 synthetischen Kunden
 
 Dieses Repository enthält [DEMO-50-CLIENTES-01](../DEMO-50-CLIENTES-01/) mit 50 fiktiven Kunden sowie Standorten, Räumen, Racks, Geräten, Ports und physischen Verbindungen. Repository herunterladen oder klonen und anschließend `DEMO-50-CLIENTES-01/VER-50-CLIENTES.html` im Browser öffnen. Suche und Detailansicht zeigen die Kunden; deren JSON-Dateien können heruntergeladen werden. Der Betrachter läuft lokal ohne Datenbankzugriff.

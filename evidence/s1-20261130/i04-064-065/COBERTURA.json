@@ -1,0 +1,839 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-01",
+  "result": "technical_reviewed_favorable",
+  "task": "I-04",
+  "closure": "Cada operación ofrecida tiene trayectoria positiva/negativos pertinentes por versión; huecos de evidencia cerrados sin declarar funciones inexistentes; QA visible de Wascar.",
+  "frozenFingerprint": "e7a85f3f5f95421bed4b4aecd190a2190910634be52f2208d3d8f59b101ae9ee",
+  "scopeAndWeightsUnchanged": true,
+  "historicalCatalogue": {
+    "path": "evidence/s1-20261025/c2-catalogue-codex/CATALOGO.json",
+    "sha256": "c664c4221e5ea824f9dadafea253010208277149cc17f62ceb07a3b893d133bc",
+    "families": 19,
+    "commands": [
+      "building.create",
+      "building.delete",
+      "building.update",
+      "device.create",
+      "device.createFromCatalog",
+      "device.createFromPrivateTemplate",
+      "device.createFromSharedTemplate",
+      "device.delete",
+      "device.move",
+      "device.reorder",
+      "device.update",
+      "devices.delete",
+      "rack.assignRoom",
+      "rack.create",
+      "rack.delete",
+      "rack.duplicate",
+      "rack.update",
+      "room.create",
+      "room.delete",
+      "room.update",
+      "site.create",
+      "site.delete",
+      "site.update"
+    ]
+  },
+  "currentDispatch": {
+    "path": "development/server/src/RackClick.Server/InventoryStore.cs",
+    "sha256": "0c492463912c16cf78c88ba50d9740c213a3225e8f8c60b9e3a694bbcaea31b5",
+    "commands": [
+      "building.create",
+      "building.delete",
+      "building.update",
+      "connections.create",
+      "connections.createBatch",
+      "connections.disconnect",
+      "connections.reconnect",
+      "connections.update",
+      "device.create",
+      "device.createFromCatalog",
+      "device.createFromPrivateTemplate",
+      "device.createFromSharedTemplate",
+      "device.createHardware",
+      "device.delete",
+      "device.editPortGroups",
+      "device.move",
+      "device.reorder",
+      "device.update",
+      "devices.delete",
+      "operations.compensate",
+      "ports.update",
+      "rack.assignRoom",
+      "rack.create",
+      "rack.createHardware",
+      "rack.delete",
+      "rack.duplicate",
+      "rack.update",
+      "room.create",
+      "room.delete",
+      "room.update",
+      "site.create",
+      "site.delete",
+      "site.update"
+    ],
+    "historicCommandsPreserved": true
+  },
+  "laterHardwareEntries": [
+    {
+      "command": "rack.createHardware",
+      "owner": "Catálogo/montaje y variantes hardware, no peso nuevo I04",
+      "newExecutionClaimed": false
+    },
+    {
+      "command": "device.createHardware",
+      "owner": "Catálogo/montaje y variantes hardware, no peso nuevo I04",
+      "newExecutionClaimed": false
+    }
+  ],
+  "families": [
+    {
+      "originalFamily": {
+        "family": 1,
+        "control": "Crear/editar sede: `hierarchy('site',…)`",
+        "commandAndPermission": "`site.create`, `site.update` · E",
+        "evidenceAndLimit": "[Pruebas PostgreSQL](../development/server/tests/test_inventory_postgres.py), [alta GUI](../development/frontend/tests/browser-inventory.mjs) y [edición 59](../development/frontend/tests/browser-hierarchy-edit59.mjs)."
+      },
+      "newExecution": [
+        "scenarios/hierarchy-receipt.json",
+        "scenarios/delete-permission-receipt.json"
+      ],
+      "originalEvidencePreserved": true,
+      "limit": "New current creation in delete-permission setup is real HTTP API; it is not claimed as GUI creation. Historical GUI creation evidence remains attributed."
+    },
+    {
+      "originalFamily": {
+        "family": 2,
+        "control": "Crear/editar edificio y elegir sede: `hierarchy('building',…)`",
+        "commandAndPermission": "`building.create`, `building.update` · E",
+        "evidenceAndLimit": "PostgreSQL y edición 59; reasignación por UUID, no por nombre."
+      },
+      "newExecution": [
+        "scenarios/hierarchy-receipt.json",
+        "scenarios/delete-permission-receipt.json"
+      ],
+      "originalEvidencePreserved": true,
+      "limit": "New current creation in delete-permission setup is real HTTP API; it is not claimed as GUI creation. Historical GUI creation evidence remains attributed."
+    },
+    {
+      "originalFamily": {
+        "family": 3,
+        "control": "Crear/editar sala y elegir edificio: `hierarchy('room',…)`",
+        "commandAndPermission": "`room.create`, `room.update` · E",
+        "evidenceAndLimit": "Mismas fuentes; padre obligatorio del mismo cliente."
+      },
+      "newExecution": [
+        "scenarios/hierarchy-receipt.json",
+        "scenarios/delete-permission-receipt.json"
+      ],
+      "originalEvidencePreserved": true,
+      "limit": "New current creation in delete-permission setup is real HTTP API; it is not claimed as GUI creation. Historical GUI creation evidence remains attributed."
+    },
+    {
+      "originalFamily": {
+        "family": 4,
+        "control": "Eliminar sede, edificio o sala: `removeEntity`",
+        "commandAndPermission": "`site.delete`, `building.delete`, `room.delete` · D",
+        "evidenceAndLimit": "PostgreSQL y edición 59; se rechazan ubicaciones ocupadas. No hay lote de ubicaciones."
+      },
+      "newExecution": [
+        "scenarios/hierarchy-receipt.json",
+        "scenarios/delete-permission-receipt.json"
+      ],
+      "originalEvidencePreserved": true,
+      "limit": "Focused variants, not every manufacturer model/port Cartesian product. Touch uses Edge/CDP emulation; process restart is not Windows restart."
+    },
+    {
+      "originalFamily": {
+        "family": 5,
+        "control": "Crear rack: `rackEditor()`",
+        "commandAndPermission": "`rack.create` · E",
+        "evidenceAndLimit": "PostgreSQL y alta GUI."
+      },
+      "newExecution": [
+        "scenarios/delete-permission-receipt.json"
+      ],
+      "originalEvidencePreserved": true,
+      "limit": "New current creation in delete-permission setup is real HTTP API; it is not claimed as GUI creation. Historical GUI creation evidence remains attributed."
+    },
+    {
+      "originalFamily": {
+        "family": 6,
+        "control": "Editar nombre, sala, U y ubicación del rack: `rackEditor(r)`",
+        "commandAndPermission": "`rack.update` · E",
+        "evidenceAndLimit": "Edición 59 asigna sala. Existe validación contra ocupación; falta cerrar todas las variantes visuales de reducción U."
+      },
+      "newExecution": [
+        "scenarios/rack-receipt.json",
+        "scenarios/hierarchy-receipt.json"
+      ],
+      "originalEvidencePreserved": true,
+      "limit": "Focused variants, not every manufacturer model/port Cartesian product. Touch uses Edge/CDP emulation; process restart is not Windows restart."
+    },
+    {
+      "originalFamily": {
+        "family": 7,
+        "control": "Asignación específica de sala, sólo API",
+        "commandAndPermission": "`rack.assignRoom` · E",
+        "evidenceAndLimit": "PostgreSQL. `roomId:null` desasigna. El selector GUI de la fila 6 envía `rack.update`; no inventar otro botón."
+      },
+      "newExecution": [],
+      "originalEvidencePreserved": true,
+      "limit": "Dedicated rack.assignRoom remains API-only; GUI room assignment uses rack.update. Reuse historical PG/I02 evidence; no invented button."
+    },
+    {
+      "originalFamily": {
+        "family": 8,
+        "control": "Duplicar rack, con opción de cables y confirmación reserved: `duplicateRack`",
+        "commandAndPermission": "`rack.duplicate` · E",
+        "evidenceAndLimit": "[GUI de duplicado](../development/frontend/tests/browser-inventory-duplicate.mjs) y PostgreSQL. El histórico 53 cubre con cables; sin cables y reserved positivo siguen en I-04.03."
+      },
+      "newExecution": [
+        "scenarios/duplicate-receipt.json"
+      ],
+      "originalEvidencePreserved": true,
+      "limit": "Focused variants, not every manufacturer model/port Cartesian product. Touch uses Edge/CDP emulation; process restart is not Windows restart."
+    },
+    {
+      "originalFamily": {
+        "family": 9,
+        "control": "Eliminar rack: `removeEntity('rack',r)`",
+        "commandAndPermission": "`rack.delete` · D, con preview",
+        "evidenceAndLimit": "[Impacto GUI](../development/frontend/tests/browser-impact.mjs) y PostgreSQL. Conserva equipos del extremo externo."
+      },
+      "newExecution": [
+        "scenarios/delete-permission-receipt.json",
+        "scenarios/delete-batch-receipt.json"
+      ],
+      "originalEvidencePreserved": true,
+      "limit": "Focused variants, not every manufacturer model/port Cartesian product. Touch uses Edge/CDP emulation; process restart is not Windows restart."
+    },
+    {
+      "originalFamily": {
+        "family": 10,
+        "control": "Alta manual de equipo, Dose o final: `deviceEditor`, modo manual",
+        "commandAndPermission": "`device.create` · E",
+        "evidenceAndLimit": "PostgreSQL y alta GUI. Clases cerradas: `rackEquipment`, `dose`, `endDevice`."
+      },
+      "newExecution": [
+        "scenarios/delete-permission-receipt.json"
+      ],
+      "originalEvidencePreserved": true,
+      "limit": "New current creation in delete-permission setup is real HTTP API; it is not claimed as GUI creation. Historical GUI creation evidence remains attributed."
+    },
+    {
+      "originalFamily": {
+        "family": 11,
+        "control": "Alta desde preset RC9: `InventoryCatalogFields`",
+        "commandAndPermission": "`device.createFromCatalog` · E",
+        "evidenceAndLimit": "[API catálogo](../development/server/tests/test_inventory_catalog.py), [GUI catálogo](../development/frontend/tests/browser-inventory-catalog.mjs); 33 presets, 7 categorías, EN/DE/ES. No todas las combinaciones visuales verificadas."
+      },
+      "newExecution": [
+        "scenarios/rack-receipt.json"
+      ],
+      "originalEvidencePreserved": true,
+      "limit": "Focused variants, not every manufacturer model/port Cartesian product. Touch uses Edge/CDP emulation; process restart is not Windows restart."
+    },
+    {
+      "originalFamily": {
+        "family": 12,
+        "control": "Instanciar plantilla privada: modo private",
+        "commandAndPermission": "`device.createFromPrivateTemplate` · E y plantilla propia",
+        "evidenceAndLimit": "[GUI privada](../development/frontend/tests/browser-private-templates.mjs). Mantenimiento de plantillas pertenece a otro resultado."
+      },
+      "newExecution": [],
+      "originalEvidencePreserved": true,
+      "limit": "Template instantiation has historical GUI evidence and current compensation integration proof; no new template GUI execution claimed in this I04 batch. Template management/publication remains separately owned."
+    },
+    {
+      "originalFamily": {
+        "family": 13,
+        "control": "Instanciar plantilla compartida: `sharedDeviceEditor`",
+        "commandAndPermission": "`device.createFromSharedTemplate` · E; no requiere `templates.publish`",
+        "evidenceAndLimit": "[GUI compartida](../development/frontend/tests/browser-shared-templates.mjs); existen pruebas de las tres clases de objeto."
+      },
+      "newExecution": [],
+      "originalEvidencePreserved": true,
+      "limit": "Template instantiation has historical GUI evidence and current compensation integration proof; no new template GUI execution claimed in this I04 batch. Template management/publication remains separately owned."
+    },
+    {
+      "originalFamily": {
+        "family": 14,
+        "control": "Editar equipo o tarjeta de sala: `deviceEditor(value)`",
+        "commandAndPermission": "`device.update` · E",
+        "evidenceAndLimit": "PostgreSQL cubre nombre/propiedad y conservación. GUI ofrece nombre, U, presupuesto, SN, modelo, IP, firmware y notas; falta comprobar cada variante prevista en I-04.02."
+      },
+      "newExecution": [
+        "scenarios/rack-receipt.json"
+      ],
+      "originalEvidencePreserved": true,
+      "limit": "Focused variants, not every manufacturer model/port Cartesian product. Touch uses Edge/CDP emulation; process restart is not Windows restart."
+    },
+    {
+      "originalFamily": {
+        "family": 15,
+        "control": "Opciones del equipo → Mover → rack destino: `moveDevice`",
+        "commandAndPermission": "`device.move` con `rackId` · E",
+        "evidenceAndLimit": "[Movimiento GUI](../development/frontend/tests/browser-inventory-movement.mjs), PostgreSQL e histórico 52."
+      },
+      "newExecution": [
+        "scenarios/order-receipt.json"
+      ],
+      "originalEvidencePreserved": true,
+      "limit": "Focused variants, not every manufacturer model/port Cartesian product. Touch uses Edge/CDP emulation; process restart is not Windows restart."
+    },
+    {
+      "originalFamily": {
+        "family": 16,
+        "control": "Tarjeta Dose/final → Mover → sala destino: `moveDevice`",
+        "commandAndPermission": "`device.move` con `roomId` · E",
+        "evidenceAndLimit": "[Traslado entre salas](../development/frontend/tests/browser-room-device-move.mjs), PostgreSQL e histórico 62. Conserva UUID y cables."
+      },
+      "newExecution": [
+        "scenarios/room-move-receipt.json"
+      ],
+      "originalEvidencePreserved": true,
+      "limit": "Focused variants, not every manufacturer model/port Cartesian product. Touch uses Edge/CDP emulation; process restart is not Windows restart."
+    },
+    {
+      "originalFamily": {
+        "family": 17,
+        "control": "Flechas ↑/↓, arrastre y callbacks táctiles: `reorder`, `drop`",
+        "commandAndPermission": "`device.reorder` · E",
+        "evidenceAndLimit": "Movimiento GUI 52 cubre flechas/límites; [edición rápida](../development/frontend/tests/browser-inventory-instant.mjs) cubre contexto. No acredita drag ni táctil."
+      },
+      "newExecution": [
+        "scenarios/order-receipt.json"
+      ],
+      "originalEvidencePreserved": true,
+      "limit": "Focused variants, not every manufacturer model/port Cartesian product. Touch uses Edge/CDP emulation; process restart is not Windows restart."
+    },
+    {
+      "originalFamily": {
+        "family": 18,
+        "control": "Papelera de equipo o tarjeta de sala: `removeEntity('device',d)`",
+        "commandAndPermission": "`device.delete` · D, con preview",
+        "evidenceAndLimit": "Impacto GUI y [regresión de borrado](../development/server/tests/test_inventory_delete_batch.py). También admite Dose/final."
+      },
+      "newExecution": [
+        "scenarios/delete-impact-receipt.json",
+        "scenarios/delete-permission-receipt.json"
+      ],
+      "originalEvidencePreserved": true,
+      "limit": "Focused variants, not every manufacturer model/port Cartesian product. Touch uses Edge/CDP emulation; process restart is not Windows restart."
+    },
+    {
+      "originalFamily": {
+        "family": 19,
+        "control": "Seleccionar/quitar selección y eliminar conjunto: `[data-delete-selected]`",
+        "commandAndPermission": "`devices.delete` · D, con preview",
+        "evidenceAndLimit": "[API de lote](../development/server/tests/test_inventory_delete_batch.py), [GUI de lote](../development/frontend/tests/browser-delete-batch.mjs), histórico 61: 1..64 UUID, clases mixtas y un commit/revisión."
+      },
+      "newExecution": [
+        "scenarios/delete-batch-receipt.json",
+        "scenarios/delete-impact-receipt.json"
+      ],
+      "originalEvidencePreserved": true,
+      "limit": "Focused variants, not every manufacturer model/port Cartesian product. Touch uses Edge/CDP emulation; process restart is not Windows restart."
+    }
+  ],
+  "additionalCriteria": [
+    {
+      "id": "S-08",
+      "proof": "scenarios/customers-receipt.json"
+    },
+    {
+      "id": "S-09",
+      "proof": "scenarios/customers-receipt.json"
+    },
+    {
+      "id": "S-25",
+      "proof": "scenarios/customers-receipt.json"
+    }
+  ],
+  "reusedCurrent49Integration": [
+    {
+      "tree": "ROOT",
+      "manifest": "evidence/s1-20261118/i02-04-cierre/FUENTES.json",
+      "sha256": "ff6354974f839c00f5ef52bd2784fd97e8da2475f4d76b51300a98a0f5d2c1d1",
+      "sourceReferences": 85,
+      "allStillExact": true
+    },
+    {
+      "tree": "ROOT",
+      "manifest": "evidence/s1-20261118/i02-05-cierre/FUENTES.json",
+      "sha256": "691a9fbf32a2e8977f5eb32077741983b50465599d619b9afcc40a296fc120a8",
+      "sourceReferences": 28,
+      "allStillExact": true
+    },
+    {
+      "tree": "R",
+      "manifest": "evidence/s1-20261118/i02-04-cierre/FUENTES.json",
+      "sha256": "e0d2acc3ff1b157914c7a8648ef7c72f47ed5a20ff8ecfbe634f8500256c4f9d",
+      "sourceReferences": 86,
+      "allStillExact": true
+    },
+    {
+      "tree": "R",
+      "manifest": "evidence/s1-20261118/i02-05-cierre/FUENTES.json",
+      "sha256": "691a9fbf32a2e8977f5eb32077741983b50465599d619b9afcc40a296fc120a8",
+      "sourceReferences": 28,
+      "allStillExact": true
+    }
+  ],
+  "historicalEvidencePins": [
+    {
+      "path": "evidence/s1-20261025/c2-catalogue-codex/CATALOGO.json",
+      "sha256": "c664c4221e5ea824f9dadafea253010208277149cc17f62ceb07a3b893d133bc"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-catalogue-codex/CIERRE.md",
+      "sha256": "d119c52e5b2c2290b5f00fa789af861e87c067a7eb924247ef89d828b6973e0a"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-catalogue-codex/CONTROLES.json",
+      "sha256": "94f2e0a8008c52532d9b537969cc2957279ef8e637336046d0ab70282bb1fbdd"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-catalogue-codex/CREDITO-I0401.json",
+      "sha256": "ec774f5cbfaab1fab8083e7a812f92e43104f167588158379d8cc38b2c9b4c51"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-catalogue-codex/ESCANEO.json",
+      "sha256": "f288f912f6d1a6cb1bd5aed3204a057ed3695142ee9401241436af249a16b8bc"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-catalogue-codex/FUENTES.json",
+      "sha256": "00413f72ebef4b432668196d7da1523632a20a9812b91c37ae468211d2dac94d"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-catalogue-codex/LECTURA.json",
+      "sha256": "af0fe1b512bf6efec1ffb1580dd9b3d73cf8b5867c70f2e3be15353943962adb"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-catalogue-codex/PLAN-ANTES-I0401.json",
+      "sha256": "5138edea89b00471098158a324ff6a315aea265e72aa78a7903fc1a1bbbb8e8c"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-catalogue-codex/REVISION-I0401.md",
+      "sha256": "cb63bc4454c9171e8cbcf66f8ffcae388aec52ba402e1dbe8c938348e7668d34"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-catalogue-codex/SHA256SUMS.txt",
+      "sha256": "07c0ea940e1242a40dab2b1196cf74f05e718043fa7a91c11f0566ca7a4c5f48"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-rack-variants-codex/BUILD-INTENTO-1.json",
+      "sha256": "c224b53e8f9da293a280d8f235833c43466726342facc1504566b1fa0b97e6e8"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-rack-variants-codex/catalogue-equipment-edited.png",
+      "sha256": "2856783ea8dbb07e7740514c670f02eadcf11fdc9eeef68a76a43ef0469dad62"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-rack-variants-codex/CIERRE.md",
+      "sha256": "04f77634617ff25eb25c27f65a5ea6f9184039cdac520ce119bcbb67482fb6f2"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-rack-variants-codex/CREDITO-I0402.json",
+      "sha256": "eeb32113beb35ace930a347bcb4a838db48fdc00214d045c6716b7656cbe0e9e"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-rack-variants-codex/EDGE-PG.json",
+      "sha256": "c16362d7a207e2297c1e459c5ce17fb0c324797ff9d5828102ea18164164aa94"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-rack-variants-codex/ENTORNO.json",
+      "sha256": "f415db24cac77008b12b5f9008b03c20a6dc136a2154322050ea7e08245820ce"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-rack-variants-codex/ESCANEO.json",
+      "sha256": "b94ce3d0984d37881846ee7698d89c81824aac376b9744306d6db7e38ac48802"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-rack-variants-codex/FUENTES.json",
+      "sha256": "d259be91e487fc91b5f590ee92833aa447307c255c919a1b9cb756148672d5e5"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-rack-variants-codex/HASH-VERIFY.json",
+      "sha256": "8eee08bba7811a9c0d66a2fda2ab762014cc8bae94b7a43c9b9532edfda8fb8d"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-rack-variants-codex/NAVEGADOR.json",
+      "sha256": "a1c2dc256a0a5f9ec524e368a1ac0e96c46669d3d25a8d5db5b37d3245a9efa1"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-rack-variants-codex/NODE.txt",
+      "sha256": "27d34c0bcfa8c25d730bfe11ed3415c6e2ff3142805961ff85affe9e255caed7"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-rack-variants-codex/ORIGINAL-DIAGNOSTICO.json",
+      "sha256": "e2bee6cc47d82f2bb574dade1e41e9d9098c137b32da964e7857743fcdb6efad"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-rack-variants-codex/ORIGINAL.json",
+      "sha256": "f6f0fcf8c3eaaaaa547db5ddffebea0330057402ee9c4811052d11499f3f6633"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-rack-variants-codex/QA-CONSERVACION.json",
+      "sha256": "0367742109d7ee35699aa5b6e7397c6d2f9677862c65e6df9a5d672e9541960a"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-rack-variants-codex/rack-capacity-409.png",
+      "sha256": "274dd91e3ebb5b931928be8504e3e7a8f6d81adf3168f2eecfd39d22e74fea60"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-rack-variants-codex/rack-edit-repeated-paths.png",
+      "sha256": "159a1358855526087d3ad3c4f9415361f1935c994e9819c1e2c335623fb8709d"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-rack-variants-codex/rack-move-literal-options.png",
+      "sha256": "3fb1e88bb08dfb0bef1e818f1990f24aabedee35ae10dced95a8e4a67d9ceb82"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-rack-variants-codex/REGRESION-EDICION.json",
+      "sha256": "ba29bd4e21cb9e9ea9c55ffb28bcf867ac5d2f7cc6ff6af3704b9262ef70f9d7"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-rack-variants-codex/review-fields.test.mjs",
+      "sha256": "400c7214fc68ec91fcc8fa5c4cbdb36934c44d58026f722a9237ef643dc4b5a0"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-rack-variants-codex/REVISION.md",
+      "sha256": "b1e791e38289a27fa2acaa3a2d9159b1b5c6a73e521a7954ef636ae8d69c206c"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-rack-variants-codex/SHA256SUMS.txt",
+      "sha256": "cda7708ecfc002af590e610193601f8ac629d1c074787b4920bca70c3619fd37"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-duplicate-variants-codex/CIERRE.md",
+      "sha256": "a9157cabfc728b91c3de62a1ce8b6957a260e9c7e666f7f548e46ea5e1512cdf"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-duplicate-variants-codex/CREDITO-I0403.json",
+      "sha256": "e980d8b0d0be86e8de5424920712e8cb4eff27b59408b947d4e9bdef79c1ca79"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-duplicate-variants-codex/duplicate-required-confirmation.png",
+      "sha256": "c495d249bd594bfc86e294357650230f984848c89bd8775fdedc249b9dbdd1e0"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-duplicate-variants-codex/duplicate-reserved-with-internal-cable.png",
+      "sha256": "6bf4a5047dd0fc3504805478fbc52ce3d3dfd877e5f8d5b0f72597f67a61a946"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-duplicate-variants-codex/duplicate-without-cables.png",
+      "sha256": "3561e77c6e0ba401ec520f762931655a6c6d91cbdf0ace89c02549cdae0184c6"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-duplicate-variants-codex/EDGE-PG-VARIANTES.json",
+      "sha256": "9f94464fbf6da2cd0969f7d44995a246efc04fc98d03c16f0f59c62b9154f94e"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-duplicate-variants-codex/ENTORNO.json",
+      "sha256": "51b122923a6e010fe7547b3bcc2aa2f252694b1aea278dd5fbf46b3e4c55be49"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-duplicate-variants-codex/ESCANEO.json",
+      "sha256": "de0bc72b583d6d5240225928505c08f967e9229d9e7cdc9b5c6afe3c4ef43850"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-duplicate-variants-codex/FUENTES.json",
+      "sha256": "170abf9e3047458b50269b99815f53dfd951a6e27557e5023557ab02b17afa7d"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-duplicate-variants-codex/HASH-VERIFY.json",
+      "sha256": "6cec380e78fe770ec4902b29cd1140c100aa18b4b080d1fcc608f810fa679b4f"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-duplicate-variants-codex/NAVEGADOR-EXISTENTE.json",
+      "sha256": "bea5de831f853270dc9bde003b8fed18c1d9f353c97d508713f60da5734c89df"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-duplicate-variants-codex/NAVEGADOR-VARIANTES.json",
+      "sha256": "f2eb26c8b156cfb2783cce2c321b525eaee0d6f412ae312baf308b65fafdcf52"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-duplicate-variants-codex/QA-CONSERVACION.json",
+      "sha256": "5d772f7b3c8165a420500d3cebd728aa01f66e63adf0ac7583de94ef5909b57d"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-duplicate-variants-codex/REGRESION-EXISTENTE.json",
+      "sha256": "dab50dbb5204a0657d391a9e8cde6d922ed54ca96b3e6f39258ddd8cb49e64ff"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-duplicate-variants-codex/review-sql-sensitivity.py",
+      "sha256": "10d53c4b179e59e5b730896fd3ad4bf91a4729161ba0c39a8ba51b9e1b58a548"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-duplicate-variants-codex/REVISION.md",
+      "sha256": "ef19eaa2ca3f9e729295ffdfc994a8bb2c248635f3b938de0a73b9a25bb371e8"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-duplicate-variants-codex/SHA256SUMS.txt",
+      "sha256": "aeb18dbb88e7eb15585b5d11697e8ff2abc1026e5d91aac8e888c96593068927"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-order-variants-codex/browser-order-variants.initial.mjs",
+      "sha256": "26d78abcbabe223ccb6651744d8a4ad8ad96305f475e66792627bd6b550c3ef3"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-order-variants-codex/BUILD.json",
+      "sha256": "95b2acb4e17429d438ab6e56537750afc6c26cfe841d85bca7c5c710073e6531"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-order-variants-codex/CIERRE.md",
+      "sha256": "a7ee9ebb73b3ca5cc2c8fd81ca48ef662388006e5b8351672e93153947232d82"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-order-variants-codex/CORREGIDO-INTENTO1-EDGE-PG.json",
+      "sha256": "a5f2f483b789edb085248236f5544053800baab883853d0b0fe51881142eca0d"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-order-variants-codex/CORREGIDO-INTENTO1-EXPECTATIVA-ORDEN.json",
+      "sha256": "ac6e60798b76e63d57542d2a8af578776309122b2f2f5f5288cce8e32fc3d06e"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-order-variants-codex/CREDITO-I0404.json",
+      "sha256": "66933afdfd4541445733a69ea0a3fb55b1695a3c1512b26988cd5169fd58a5bc"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-order-variants-codex/DETALLES-ORDEN.json",
+      "sha256": "e2f8d1efd1e82f3a356332fee36ebd5e1815bc2a445c36f2646380bd6d91c6f8"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-order-variants-codex/EDGE-BROWSER.json",
+      "sha256": "d6bcb4e46243953dfe063ffa20cc69adcf386bd508e8594a265301efd80173f9"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-order-variants-codex/EDGE-PG.json",
+      "sha256": "c1a869ddcea468bf1b15530f5de81890ea8f58f64054a9d92d09207226dd7892"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-order-variants-codex/ENTORNO.json",
+      "sha256": "9f52e3213e2e0afee16b26146d0462e9c27b0d99d52eb0f6b9536f680831eda0"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-order-variants-codex/InventoryPanel.original.jsx",
+      "sha256": "03cc6de0ee9b1e9881b2761801c8cb0025817804b4b382c3bbf96cac03579ebd"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-order-variants-codex/order-arrow-down.png",
+      "sha256": "43cfc82f2d73da496c97f21d34f9b1e799653c1b14ef939d3a7b5240ebac1d9d"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-order-variants-codex/order-cross-rack-destination.png",
+      "sha256": "f0c388c3d9b30c4fc1451e29f902c47ccba16bcabb75ea47e2ca339ede71592a"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-order-variants-codex/order-cross-rack-origin.png",
+      "sha256": "49ef6903fae4bbeb0713d5e08e1f209670e6d9b2b2236cc04fa876830a5d0fdf"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-order-variants-codex/order-html5-drop.png",
+      "sha256": "a5fb855ff66e76c1479a898c8edea54c42a52be6ef4f03ad84c0774bcf5105eb"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-order-variants-codex/order-touch-drop.png",
+      "sha256": "5a9d5157e8a788dca635c50260ec559c2f1ec6026ee64b1272adb8b413393ce6"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-order-variants-codex/ORIGINAL-EDGE-PG.json",
+      "sha256": "938646a7025104f7bcc6ebb2d27af85d6b9c30d465e51391f77d76beb8e49a03"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-order-variants-codex/ORIGINAL-FALLO-TACTIL.json",
+      "sha256": "da9c7060ce1becba1e09345c672a8739a66b739c504335e1f547cf6e3db40f7f"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-order-variants-codex/ORIGINAL-FALLO-TACTIL.png",
+      "sha256": "206fedda5b7b1c0e02ac3d5497f4534060c6600daa21c6375167a38b4209760e"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-order-variants-codex/REGRESION-BROWSER.json",
+      "sha256": "e82e7e646810bfedef0dc1315a819cccf1e121102e7c2aa4c4d0c4f07de83758"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-order-variants-codex/REGRESION-MOVIMIENTO.json",
+      "sha256": "9dcb5ad20319cae9f9458faed66a722d6c5d61ee219c5a2f9a6ec0caaf88d42b"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-order-variants-codex/REVISION.md",
+      "sha256": "0495917fd14708089d5f83b5c01f6f0b429e0beee8432bc656086b71d5549297"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-order-variants-codex/SECRET-SCAN.json",
+      "sha256": "5d362a97a55953a7e7b2797c9af566c6b1eb95d7cbe6bd07c678e346c8fd00a2"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-order-variants-codex/SHA256SUMS.txt",
+      "sha256": "d62482d3878f97df379afec2ff4de1357ef587e66d179b13d30b4551fce5e4c2"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-order-variants-codex/test_order_variants_gui.initial.py",
+      "sha256": "444350043632e00ad3d231c11cbe405a1f9770251b7e2f70ddc8e4d77cdd17bf"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-order-variants-codex/VALIDACIONES.json",
+      "sha256": "1ec8eae2f59d786e8bd71e5b0d0de8b154dccfd2afcd1b42a712900af6c4006a"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-order-variants-codex/VERIFICACION-HASHES.json",
+      "sha256": "1d03fffac5a8669b274491bd7462ff81213acf3df6e8f8675a2d374444138814"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-delete-permission-codex/CIERRE.md",
+      "sha256": "f8f01632e23d1810384a46366795306b160fca9028fcd69fd890292f44a00823"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-delete-permission-codex/CONTROLES.json",
+      "sha256": "440e1c3e13da95e698008f6bedfdf0574419fef8d162768f5722a64878f7d3cb"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-delete-permission-codex/CREDITO.json",
+      "sha256": "08540b000f35abed66b05d6222836983d6d984b61c82138121bb4428de030fcf"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-delete-permission-codex/delete-only-complete.png",
+      "sha256": "2cd1c565c518bbbb2f33d602695906cbd29226d5b93ada597260f71df2355005"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-delete-permission-codex/EDGE-PG.json",
+      "sha256": "3e065bb6bc18c09c51a9cdb8645f6b6364a851df43ca9ac7ff29234752a407cd"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-delete-permission-codex/edit-without-delete-recovery.png",
+      "sha256": "b98f7da61914a0cb7d390454638cac147d0d65e5838c26c5ade14c524709ae82"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-delete-permission-codex/ESCANEO.json",
+      "sha256": "82e74ecc7b35061ac87ea38ef66480c95b683f7a630a77c282764f0789d92948"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-delete-permission-codex/FUENTES.json",
+      "sha256": "c7964e2bea911e4db085b7fddb06abae9f1a4997842a9427c7767659f088ee91"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-delete-permission-codex/NAVEGADOR.json",
+      "sha256": "a04e0a9be67573aef10da1dcc6d2d8beba818b72f60e0305768e4efbea8a43fb"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-delete-permission-codex/NODE.json",
+      "sha256": "ed82d84493eae4554e6d27035cf5c9d67fc37d32ca21239905e0a7d6cb0aa758"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-delete-permission-codex/OBSERVADOR-DIAGNOSTICO.json",
+      "sha256": "6fdac0aa60687f0dd4f8386e70b7f2a39c760b069da2653334386d1c098ab57f"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-delete-permission-codex/OBSERVADOR-ENSAYO.json",
+      "sha256": "3f4af4558ec27cc418cd112be56aa8d4bb9eb4fffd4d9ee6e9b10419e61a6b3d"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-delete-permission-codex/ORIGINAL-DIAGNOSTICO.json",
+      "sha256": "c655779adf08a2e93cbeefd76ae9b2c19b10e0cdea083289040e09b36d0962d0"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-delete-permission-codex/ORIGINAL.json",
+      "sha256": "4101346fd4910553f5d9d4d441b0ae389813cb22c3f5e69db2781c33d7c2f00f"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-delete-permission-codex/REGRESION-EDICION.json",
+      "sha256": "74d72e22bbfb7807fb9349337841b2aa32f3500ba0d8a636832a558f1906338e"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-delete-permission-codex/REVISION.md",
+      "sha256": "7420bf76f7432cb94f8cafe5e46adc5ece083bf3db1cd18358c9bca2780db3bd"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-delete-permission-codex/SHA256SUMS.txt",
+      "sha256": "ac1acbeabe59b1aaa041778d4e87ebcaebc342f2ef048ab2b7c71ddadc95ea29"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-delete-impact-codex/CIERRE.md",
+      "sha256": "4f0c0ad44804507317499fc530c2bac678f88dd10aa382559b40f64f605483b2"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-delete-impact-codex/CREDITO-I0405.json",
+      "sha256": "8fc58948b845fbea6747a8f0e5fbd3cdd5d51f665ec78812b73d7c940f1907f0"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-delete-impact-codex/DETALLES-BORRADO.json",
+      "sha256": "ef55142baf1ec3d34fc9309ff8a6b9247d7d9ff4495e734f4c09b43cc1f6904d"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-delete-impact-codex/EDGE-BROWSER.json",
+      "sha256": "b287cc777ceb3f3c5f52bca0f35b5065dd13f6c46d98d9200c31e899314a7587"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-delete-impact-codex/EDGE-PG.json",
+      "sha256": "5c13e912d44e4f24e4a88e463d2aade113a2d9872252b8650d15b2eb7c807d53"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-delete-impact-codex/ENTORNO.json",
+      "sha256": "f5fd17548706119ce545dddbae2996c1fef28cef94f7b775ed4436b4c002d87e"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-delete-impact-codex/final-protected-cable.png",
+      "sha256": "e0a8c842f54b1637a6e1dfb43beafe097c5bab00add45f6137ce0487bcbbb794"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-delete-impact-codex/MAPA.json",
+      "sha256": "d1451b1171c51619069c23616006000cd61873ca68e4699846240cb1b4aaf3c6"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-delete-impact-codex/preview-mixed-room-rack.png",
+      "sha256": "3246c068141dd90bba66ea14ee05aa63f3858c591da56ddb294a3bdca9fc052c"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-delete-impact-codex/preview-single-room-object.png",
+      "sha256": "491c73d66a5be345f7b4bf713c19550309a11a0d01b9902bf04d0bfa694cfb81"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-delete-impact-codex/REGRESION-BROWSER.json",
+      "sha256": "aeeac4d38cee64e8c94c16fd9936964486ac0976cc78d45b7d83d855c291ffeb"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-delete-impact-codex/REGRESION-LOTE.json",
+      "sha256": "d568e2e7f99924263516780afcca2f07eb546a31b4eb2977e468a7ae7522e2af"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-delete-impact-codex/REVISION.md",
+      "sha256": "0fafc76993ea4ea395649171d85f41708081c6fc41db3af31c5989f64cc5c24f"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-delete-impact-codex/SECRET-SCAN.json",
+      "sha256": "176a07fd69cd99d5fa166c2630a88fffc98110c8a6d7133d6a9db08cdcd4c9c2"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-delete-impact-codex/SHA256SUMS.txt",
+      "sha256": "929577714e1343af34c2c78b9c391b9f39b58997a858460284580c17ca44af7a"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-delete-impact-codex/VALIDACIONES.json",
+      "sha256": "ead9cdbefef71a01d0e3e7b08f23f68c07c5d744eff62807cfbfb1c74cd26706"
+    },
+    {
+      "path": "evidence/s1-20261025/c2-delete-impact-codex/VERIFICACION-HASHES.json",
+      "sha256": "980d38bd4b19806fbdd8ef6e09382bd8b23faaabbffeb14d00e0bcec0cce87e8"
+    }
+  ],
+  "qaVisible": {
+    "entry": "ABRIR-QA-I04.cmd",
+    "stop": "DETENER-QA-I04.cmd",
+    "guide": "GUIA-QA-I04.html",
+    "script": "docs/QA-I04-LOCAL.json",
+    "verification": "qa-entry/lifecycle.json",
+    "availableInSeparateResumableLab": true,
+    "manualBrowserOpenMocked": true,
+    "realHeadlessLoginNavigationAndRestart": true,
+    "fourNewRoles": true,
+    "oldQaOrDModified": false,
+    "wascarPassClaimed": false
+  },
+  "manualAcceptance": "Pending Wascar; this is technical coverage and executable QA preparation, not installed Windows49 or adoption.",
+  "review": "review/DICTAMEN-FINAL.md"
+}

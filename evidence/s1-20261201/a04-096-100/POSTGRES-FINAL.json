@@ -1,0 +1,53 @@
+{
+  "result": "PASS",
+  "distinctVerified": 7,
+  "notSingleSevenOfSevenRun": true,
+  "actualRuns": [
+    {
+      "run": "run-02",
+      "result": "FAIL",
+      "testsRun": 7,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "publicReceiptSha256": "ec73cf4769bed0196e3d7820a44a16664816453716292f0d4a43a86e562c9c11"
+    },
+    {
+      "run": "run-03",
+      "result": "PASS",
+      "testsRun": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "publicReceiptSha256": "484ce0f01af94f86e015846ffc0dc90dabdd66a384c6c3439cf25e070b2a5bc6"
+    }
+  ],
+  "firstRunFixtureError": {
+    "result": "FAIL",
+    "testsRun": 7,
+    "errors": 12,
+    "reason": "SET command tag before JSON in anchor fixture; not a retention product failure"
+  },
+  "fiveUnrepeatedTestMethodsAstExact": [
+    "test_committed_receipts_and_status_survive_30d_boundaries_and_365d",
+    "test_cancelled_tombstones_survive_boundaries_and_reject_late_or_changed_body",
+    "test_not_recorded_is_unknown_and_old_cancel_fence_blocks_delayed_write",
+    "test_old_intact_journal_compensation_and_redo_use_native_v2_consent",
+    "test_forced_audit_503_rolls_back_trace_correlates_privately_then_cancel_fences"
+  ],
+  "allSharedClassMethodsAstExact": true,
+  "finalTestSha256": "3bed099e322ebdd20cdf5308d72098dbdafcd8c9505978f6770716cf7d2735fa",
+  "candidateManifestSha256": "c878d27c0e5f1814e1ea5c67615b34fa17431c85d1deab86767cc74292c7cf00",
+  "serverSha256": "1b00ac5f887cad91e63a2dbe62e713814d186f6227e819b9178046f696b159f9",
+  "frontendSha256": "92c305bed921b749a3183391bd5c8471cb51c9fd0dad02e59e7ca72939a1333a",
+  "schema": 51,
+  "postgresql": "17.11",
+  "restrictedRuntime": true,
+  "allLabsAndServersStopped": true,
+  "vmAccessed": false,
+  "dAccessed": false,
+  "productChanged": false,
+  "sqlChanged": false,
+  "buildExecuted": false,
+  "explicitPrecision": "Exact30d at PostgreSQL UTC fixture anchor; HTTP elapsed separately measured. Original compact response can differ in whitespace/order from JSONB replay; replay/status bytes remain stable across aging."
+}

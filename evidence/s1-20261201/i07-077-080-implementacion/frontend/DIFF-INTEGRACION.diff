@@ -1,0 +1,39 @@
+--- before/development/frontend/src/InventoryPanel.jsx
++++ after/development/frontend/src/InventoryPanel.jsx
+@@ -5,6 +5,7 @@
+ import { hardwareCreateCommand, expandMountOrder, hardwareReference } from './hardware-mounting.ts';
+ import { hardwareWords } from './hardware-words.ts';
+ import { InventoryReadViews } from './InventoryReadViews.jsx';
++import { InventoryInternalTopology } from './InventoryInternalTopology.jsx';
+ import { InventoryPrintExport } from './InventoryPrintExport.jsx';
+ import { InventoryJsonExport } from './InventoryJsonExport.jsx';
+ import { InventoryRackSvgExport } from './InventoryRackSvgExport.jsx';
+@@ -233,6 +234,7 @@
+  <InventoryRackSvgExport activeRackId={rack?.id||null} activeRackFace={face} key={'rack-svg:'+session.user.id+':'+customer.id} api={api} session={session} project={snapshot} lang={lang} blocked={blocked||loading||!!draft||!!recovery} authorityLost={readAuthorityLost} onRefresh={()=>refresh().catch(()=>{})}/>
+  <InventoryRc9ExcelExport activeRackId={rack?.id||null} key={'rc9-excel:'+session.user.id+':'+customer.id} api={api} session={session} project={snapshot} lang={lang} blocked={blocked||loading||!!draft||!!recovery} authorityLost={readAuthorityLost} onRefresh={()=>refresh().catch(()=>{})}/>
+  <PoeBudgetSummary snapshot={snapshot} rackId={rack?.id} lang={lang}/>
++ <InventoryInternalTopology key={'internal:'+session.user.id+':'+customer.id} api={api} session={session} project={snapshot} lang={lang} knownRevision={Math.max(snapshot.revision,customer.revision,observedRevision)} blocked={blocked||loading||!!draft||!!recovery||catalogOpen||privateTemplatesOpen||sharedTemplatesOpen} authorityLost={readAuthorityLost} onOpen={open} onRefresh={()=>refresh().catch(()=>{})}/>
+  <InventoryReadViews authorityLost={readAuthorityLost} key={'read:'+session.user.id+':'+customer.id} api={api} session={session} project={snapshot} lang={lang} blocked={blocked||loading||!!draft||!!recovery} onRefresh={()=>refresh().catch(()=>{})} onNavigate={item=>{setActiveRackId(item.rackId||null);if(['site','building','room'].includes(item.kind))setHierarchyOpen(true);if(item.rackId&&item.deviceId)setCollapsed(previous=>{const next=new Set(previous);next.delete(item.deviceId);return next});if(item.kind==='port'&&item.rackId){const p=snapshot.ports.find(p=>p.id===item.id);setFace(p?.face==='rear'?'rear':'front');}requestAnimationFrame(()=>{const selector=item.kind==='site'?'[data-site-id="'+item.id+'"]':item.kind==='building'?'[data-building-id="'+item.id+'"]':item.kind==='room'?'[data-room-id="'+item.id+'"]':item.kind==='rack'?'.ir-rack-title':item.kind==='port'?(item.rackId?'[data-vport="'+item.id+'"]':'[data-room-port="'+item.id+'"]'):item.rackId?'[data-devid="'+item.id+'"]':'[data-room-device-id="'+item.id+'"]';const node=document.querySelector(selector);if(node){node.setAttribute('tabindex','-1');node.focus();node.scrollIntoView({block:'center'});}})}}/>
+  </section>
+  <section className="rc-connections"><h2>{w.connections}</h2>{canEdit&&<button data-open-connection-batch disabled={blocked} onClick={connectionBatch}>{batchWords[lang].title}</button>}{project.connections.map(c=><button key={c.id} className={'ir-connection-card '+(wire===c.id?'active':'')} onClick={()=>setWire(c.id)}>{project.serverEndpoints[c.fp]} → {project.serverEndpoints[c.tp]}{c.note&&<span> · {c.note}</span>}</button>)}{chosenCable&&<div className="ir-inspector"><h3>{w.selectedCable}</h3><p>{project.serverEndpoints[chosenCable.fromPortId]} → {project.serverEndpoints[chosenCable.toPortId]}</p>{canEdit&&<div className="rc-inline-buttons"><button disabled={blocked} onClick={()=>connectionEditor(chosenCable.id)}>{w.edit}</button><button disabled={blocked} onClick={()=>{if(window.confirm(w.disconnectConfirm))instant('connections.disconnect',{connectionId:chosenCable.id},'disconnect')}}>{w.disconnect}</button>{[chosenCable.fromPortId,chosenCable.toPortId].map(id=><button key={id} disabled={blocked} onClick={()=>{setReconnect({id:chosenCable.id,keepPortId:id});setSelection(null)}}>{w.reconnect} · {project.serverEndpoints[id]}</button>)}</div>}</div>}</section>
+--- before/development/frontend/src/server.css
++++ after/development/frontend/src/server.css
+@@ -202,3 +202,18 @@
+ 
+ .rc-face-details{color:#d5e1ea;background:#17212b}
+ .rc-face-details>summary,.rc-model-details>summary{font-size:12px}
++
++/* I07: internal documentation stays separate from external Click-Click. */
++.rc-internal-topology { min-width:0; max-width:100%; overflow-wrap:anywhere; }
++.rc-internal-topology > div { margin-block-start:.75rem; }
++.rc-internal-topology label,.rc-internal-topology-editor label { display:grid; gap:.3rem; min-width:0; margin-block:.6rem; }
++.rc-internal-topology select,.rc-internal-topology-editor select,.rc-internal-topology-editor input:not([type=checkbox]) { min-width:0; width:100%; max-width:100%; }
++.rc-internal-topology-editor { min-width:0; overflow-wrap:anywhere; }
++.rc-internal-topology-editor fieldset { min-width:0; margin-block:.8rem; padding:.7rem; border:1px solid var(--border,#64748b); border-radius:6px; }
++.rc-internal-topology-editor .rc-internal-check { display:flex; align-items:flex-start; gap:.55rem; }
++.rc-internal-check input[type=checkbox] { flex:0 0 auto; margin-block-start:.25rem; }
++.rc-internal-terminal-pair,.rc-internal-trace-controls { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:.75rem; align-items:end; }
++.rc-internal-terminal-label { display:inline-block; margin-inline-end:.8rem; margin-block:.25rem; }
++.rc-internal-topology [data-internal-saved] { padding-inline-start:1.3rem; }
++.rc-internal-topology [data-internal-trace-path] { padding:.6rem; margin-block:.6rem; border-inline-start:3px solid var(--accent,#38bdf8); }
++.rc-internal-topology [data-internal-hop] { margin-block:.6rem; }

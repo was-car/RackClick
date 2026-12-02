@@ -18,6 +18,8 @@ test('lost response replay and committed cancellation use the same structural va
  const f=fixture();let count=0;f.api.sendMutation=async()=>{if(++count===1)throw {uncertain:true};return f.data};
  await assert.rejects(executeCommand(f.api,f.operation));assert.deepEqual(await executeCommand(f.api,f.operation),f.data);
  f.api.sendMutation=async()=>({state:'committed',customerId:id(2),requestId:f.operation.requestId,operation:f.data});
+ await assert.rejects(cancelPendingCommand(f.api,f.operation),e=>e.code==='response_invalid'&&e.uncertain);
+ f.api.sendMutation=async()=>({state:'committed',customerId:id(2),requestId:f.operation.requestId,revision:f.data.revision,operation:f.data});
  assert.equal((await cancelPendingCommand(f.api,f.operation)).state,'committed');
  f.data.result.removedGroupIds=[id(6)];await assert.rejects(cancelPendingCommand(f.api,f.operation),e=>e.uncertain);
 });

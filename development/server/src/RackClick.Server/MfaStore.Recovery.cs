@@ -115,7 +115,8 @@ public sealed partial class MfaStore
             INSERT INTO audit_event(id,systemhaus_id,actor_id,request_id,action,resource_id,before_json,after_json)
             VALUES(@id,@house,@user,@request,'auth.mfa.recovery_code_redeemed',@user,NULL,CAST(@after AS jsonb))
             """, ("id", Guid.NewGuid()), ("house", state.Systemhaus), ("user", state.User), ("request", Guid.NewGuid()),
-            ("after", JsonSerializer.Serialize(new { enrollmentPending = true, retiredCodes, revokedSessions, revokedChallenges }))))
+            ("after", JsonSerializer.Serialize(new { enrollmentPending = true, retiredCodes, revokedSessions, revokedChallenges,
+                revisionScope = "mfaPolicy", revisionBefore = state.CurrentRevision, revisionAfter = revision }))))
             await audit.ExecuteNonQueryAsync(ct);
         await tx.CommitAsync(ct);
         return new(nextToken, nextCsrf);

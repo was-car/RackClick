@@ -1,0 +1,205 @@
+{
+  "result": "PASS",
+  "startedUtc": "2026-12-01T13:04:40.325798+00:00",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "candidateManifestSha256": "c878d27c0e5f1814e1ea5c67615b34fa17431c85d1deab86767cc74292c7cf00",
+  "serverSha256": "1b00ac5f887cad91e63a2dbe62e713814d186f6227e819b9178046f696b159f9",
+  "frontendSha256": "92c305bed921b749a3183391bd5c8471cb51c9fd0dad02e59e7ca72939a1333a",
+  "schema": 51,
+  "sourcePins": {
+    "development/server/tests/test_a03_audit_gui.py": "836d67af758345cf98af20200a304f0f6e8c4fcaaadb99850a71c4fa160eec70",
+    "development/frontend/tests/browser-a03-audit-external.mjs": "6d6608fe15d777957dc85ed9ef2c9930844ef5c492657ce03b626066712acd80",
+    "development/frontend/tests/browser-client-changes-support.mjs": "116d706090677ca384ad8a89a5213077e0b4deff48567d558dcf1983bd0f5327",
+    "development/server/tests/pg_support.py": "fa5da11b657660f5335b6b5aef17387f8d0ceca5a1b0b095d2b4a09c8cdb1de5",
+    "development/server/tests/test_i03_faces_gui.py": "ee3d20a9de241d2d86f740de2df3253bf2bc152945ef83cdf2f7a0a2b82c8943",
+    "development/server/tests/test_i03_group_role_matrix.py": "125e84ad480c50ebadb9bd2c0a57edb12352a662d4f6b8d87a85e8eaadf3c92e",
+    "development/server/tests/test_i07_topology_api.py": "d221701f4599d1ff172169e3ef1a276bea93b463e9d3b5ceb156e1f5d938a032",
+    "development/server/tests/test_admin_audit_gui.py": "06e8026e1455c59903cbcca32eff86142e37ea22bcf511a42b39515d5362082f",
+    "development/server/tests/audit_administration_fixture.py": "8be4355b8424bc1e54cdc4f0693abd9c45e8d0b269dc78787c82ec932cf473a7",
+    "development/server/tests/test_admin_effective_permissions_gui.py": "19ab55a0ea99b914d098f70271a69304b92148697a344ef3dd8b54e412db2589",
+    "development/frontend/src/AdminAudit.jsx": "9ec535657c89682683449e993b023c4df1c3b58a1e16b4b3aeb46e1208bab0c9",
+    "development/frontend/src/AdminAuditContext.jsx": "d3e7def71567e6c6ecf8f72c80ee50c68d0b1ec8d55cfdac083cf3f6932c47b6",
+    "development/frontend/src/admin-audit.ts": "fd42f4acdd7c4f3765b4d82e66040e76361098d92e7f9a870aecff208bd6a4cc",
+    "development/frontend/src/admin-audit-context.ts": "f1b8b280527fd64ad2e5e3966235463679e83b06cce7546874731b3f109561a6"
+  },
+  "developerGuiTest": true,
+  "manualWascarAcceptance": false,
+  "installed": false,
+  "buildExecuted": false,
+  "vmAccessed": false,
+  "dAccessed": false,
+  "mfaProvider": false,
+  "sqlFixturesAreWriterEvidence": false,
+  "limits": [
+    "Synthetic SQL external rows test reader/UI, not those producer paths.",
+    "One HTTP preference and one HTTP v1 rename; locale preferences and membership revocation are separate real writes.",
+    "No arbitrary JSON publication, history reconstruction, full21-shape regression, Wascar QA or installation."
+  ],
+  "browserExitCode": 0,
+  "monitorErrors": [],
+  "postgresql": "17.11",
+  "restrictedRuntimeVerified": true,
+  "runtimePrepared": true,
+  "actualSetupWrites": [
+    "PUT /api/v1/systemhaus",
+    "POST /api/v1/me/preferences (theme=light)"
+  ],
+  "syntheticReaderActions": [
+    "user.preference.set.cancel",
+    "inventory.rack.update",
+    "user.deviceTemplate.capture",
+    "auth.mfa.policy.require_all",
+    "future.a03.<img>"
+  ],
+  "browser": "Edg/158.0.4370.45",
+  "measured": {
+    "result": "PASS",
+    "readerFixturesAreWriterEvidence": false,
+    "reads": [
+      {
+        "provenance": "synthetic SQL reader fixture",
+        "action": "user.preference.set.cancel",
+        "list": 200,
+        "detail": 200,
+        "detailStatus": "unavailable",
+        "context": 200,
+        "contextStatus": "notRecorded"
+      },
+      {
+        "provenance": "synthetic SQL reader fixture",
+        "action": "inventory.rack.update",
+        "list": 200,
+        "detail": 200,
+        "detailStatus": "unavailable",
+        "context": 200,
+        "contextStatus": "notRecorded"
+      },
+      {
+        "provenance": "synthetic SQL reader fixture",
+        "action": "user.deviceTemplate.capture",
+        "list": 200,
+        "detail": 200,
+        "detailStatus": "unavailable",
+        "context": 200,
+        "contextStatus": "notRecorded"
+      },
+      {
+        "provenance": "synthetic SQL reader fixture",
+        "action": "auth.mfa.policy.require_all",
+        "list": 200,
+        "detail": 200,
+        "detailStatus": "unavailable",
+        "context": 200,
+        "contextStatus": "notRecorded"
+      },
+      {
+        "provenance": "synthetic SQL reader fixture",
+        "action": "future.a03.<img>",
+        "list": 200,
+        "detail": 200,
+        "detailStatus": "unavailable",
+        "context": 200,
+        "contextStatus": "notRecorded"
+      },
+      {
+        "provenance": "real HTTP self theme preference",
+        "action": "user.preference.set",
+        "detail": 200,
+        "detailStatus": "unavailable",
+        "context": 200,
+        "contextStatus": "notRecorded"
+      },
+      {
+        "provenance": "pre-context SQL name fixture; no backfill",
+        "action": "customer.rename",
+        "detailStatus": "available",
+        "contextStatus": "notRecorded"
+      }
+    ],
+    "languages": [
+      {
+        "language": "en",
+        "metadata": true,
+        "detailUnavailable": true,
+        "contextNotRecorded": true,
+        "accountNamePreserved": true
+      },
+      {
+        "language": "de",
+        "metadata": true,
+        "detailUnavailable": true,
+        "contextNotRecorded": true,
+        "accountNamePreserved": true
+      },
+      {
+        "language": "es",
+        "metadata": true,
+        "detailUnavailable": true,
+        "contextNotRecorded": true,
+        "accountNamePreserved": true
+      }
+    ],
+    "errorsInjected": [
+      {
+        "target": "event detail",
+        "status": 401,
+        "via": "CDP Fetch.fulfillRequest",
+        "pageDetailAndContextCleared": true
+      }
+    ],
+    "realRevocation": {
+      "via": "POST user-group members assigned=false from independent live account",
+      "mutation": 200,
+      "contextRefresh": 403,
+      "list": 403,
+      "detail": 403,
+      "context": 403,
+      "session": 200,
+      "pageDetailAndContextCleared": true
+    },
+    "readOnlyTablesUnchanged": true,
+    "limits": [
+      "Five SQL external rows, including unknown action, test publication and rendering only.",
+      "One real HTTP self theme preference and one real HTTP v1 rename; no external producer family coverage inferred.",
+      "Authority401 is CDP-injected; final context403 and direct403 reads follow real membership removal.",
+      "Developer Edge/PG evidence, not Wascar acceptance, installation or all21-form regression."
+    ]
+  },
+  "browserReportSha256": "6a38075d14768678c3d64b74a23060e534dc3571545b268fb3d29a06bdc148f7",
+  "labStopped": true,
+  "serversStopped": true,
+  "candidateUnchanged": true,
+  "sourcesUnchanged": true,
+  "screenshotsVisuallyInspected": {
+    "a03-external-en-1440x1000.png": "347ca6d54d056b68642af0bb87a7274252a40f1138ffd7f858cc1d7fe9a66ed3",
+    "a03-external-de-1440x1000.png": "7dda9c5aad28032734fafffdff725cd3bc3426467919ce7e43bcc4f122ca7c6a",
+    "a03-external-es-1440x1000.png": "08b2974db1edaa527d99c1433ac349710fb63c2b4dacc58ea83bcaa53188218d",
+    "a03-authority-cleared-es-1440x1000.png": "23a61affd45f66a3aecef26313ec960f904ea964a155705227bf6c646c44e636"
+  },
+  "firstAttempt": {
+    "result": "FAIL",
+    "stage": "second synthetic account login401 before audit reads",
+    "cause": "SQL fixture username did not match existing invariant lowercase normalization",
+    "correction": "synthetic current account name normalized; application and candidate unchanged",
+    "labStopped": true,
+    "serversStopped": true,
+    "rawDiagnosticsPublished": false
+  },
+  "consultedSymbols": [
+    "test_admin_audit_gui.fixture",
+    "test_admin_effective_permissions_gui.durable",
+    "candidate_inputs",
+    "ApiLab",
+    "MatrixLab.grant_runtime",
+    "configure",
+    "runScenario",
+    "CDP",
+    "AdminAudit.openDetail",
+    "AdminAuditContext.read",
+    "readAuditDetail",
+    "readAuditContext",
+    "PostgresStore.ReadAudit",
+    "UserNames.Normalize",
+    "AuthenticateCore"
+  ]
+}

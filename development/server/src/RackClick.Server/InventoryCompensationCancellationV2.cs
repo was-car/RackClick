@@ -63,7 +63,8 @@ public sealed partial class InventoryStore
           VALUES(@id,@h,@a,@q,'operation.cancel',@c,CAST(@before AS jsonb),CAST(@after AS jsonb))
           """,ct,("id",operationId),("h",actor.HouseId),("a",actor.Id),("q",requestId),("c",customer),
             ("before",JsonSerializer.Serialize(new{state="notRecorded",customerId=customer},Json)),
-            ("after",JsonSerializer.Serialize(new{state="cancelled",customerId=customer,requestHash=digest,originalType=request.Type,digestProfile=CompensationRequestProtocol.DigestProfile,revision},Json)));
+            ("after",JsonSerializer.Serialize(new{state="cancelled",customerId=customer,requestHash=digest,originalType=request.Type,
+                digestProfile=CompensationRequestProtocol.DigestProfile,revision,intent=new{operationId=causalId}},Json)));
         await CompensationOperationSources.AuthorizeCancellationAsync(db,tx,actor,customer,original,redo,ct);
         await InventoryInverseAuthority.RequireEffectAsync(db,tx,actor,customer,original.SourceCommand,redo,ct);
         await tx.CommitAsync(ct);return cancelled;

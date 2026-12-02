@@ -8,7 +8,7 @@
 
 D fue actualizada en sitio a aplicación45 el03.11.2026, conservando servicio/SID/DB/cuentas/MFA/certificados/URL. HTTPS ready45 y backup real posteriorPASS, Auto/Running. Inventario actual preservado:50clientes,180racks,1561equipos/objetos,20650puertos,2202conexiones;43tablas comparadas idénticas. Catálogo884revisiones/877comerciales, selección506 intacta. Datos previos manuales no se sustituyen por cifras históricas Demo50. Windows no reiniciado para postboot45; QA/login personal posterior y cierre restante pendientes. No volver a migrar o cargar Demo50.
 
-El cierre cuantificado mantiene 53 resultados (50 con peso y 3 controles), 280 subpasos y 78 acreditados. Son comprobaciones de cierre, no funciones nuevas que haya que escribir. Las 302 acciones RC10 son detalle trazado; el catálogo nuevo es una ampliación diferenciada.
+El cierre cuantificado mantiene 53 resultados (50 con peso y 3 controles), 280 subpasos y 153 acreditados. Son comprobaciones de cierre, no funciones nuevas que haya que escribir. Las 302 acciones RC10 son detalle trazado; el catálogo nuevo es una ampliación diferenciada.
 
 ## Qué falta, por bloques
 
@@ -101,7 +101,7 @@ Regeneración documental desde la raíz: C:/Python312/python.exe -B tools/build_
 ## Siguiente grupo propuesto
 
 - **SIG-DE-CPE-01 · Revisión visual de Alemania, repetidores y soportes antes del paso 9** (C-HW-07, P-11, REQ-DE-CPE-01, REQ-UX-RACK-02). Wascar revisa D45 con Ctrl+F5; usar perfiles del catálogo/sala y comprobar soportes sin repetir instalación ni Demo50. Registrar observaciones. Los pasos9/10 están cerrados documentalmente; paso11 cerrado en fuentes. Postboot45/instalación limpia/Restore45 mantienen su criterio propio.
-- **SIG-CIERRE-01 · Elegir un paso del inventario numerado de pendientes** (E-07, F-10, E-05, I-01, I-02). 55 completado técnicamente en fuentes49 y laboratorio, sin recorte33/8. Continuar56 con GUI/manual EN/DE/ES, nuevas guardas/recorridos por familia y revisión;57 cierra I02. Reutilizar regresión966, ROOT155, fronteras7 y roundtrips reales sin repetir por inercia. D/VM/QA y paquetes48 intactos. Cierre restante34,87/100, no porcentaje global nuevo.
+- **SIG-CIERRE-01 · Elegir un paso del inventario numerado de pendientes** (E-07, F-10, E-05, I-01, I-02, I-03, I-04, I-05, I-06, I-07). P05/126–131cerrados técnicamente: Wascar eligió restoreglobalpoblado, probado con rescate/atomicidad/seguridad; candidata51-P05-global-04 noinstalada.136+177servidor/181Node yGUI05completaPASS. D/VM/manual y paso90conservados. Índice55,07/100delcierre restante, no nuevo porcentaje global; continuar siguiente paso del plan y reservaradopciónWascar.
 - **SIG-RECUPERACION-02 · Cerrar recuperacion MFA portable y local de forma integrada** (F-05, F-06, F-08, F-09, R-03, R-04). F04 writer ya integrado en candidata16 completa y revisado, aceptación nativa pendiente. Completar coordinador D2/vínculo backup-material/CLI/RestoreMFA con fence-journal-marcador y cortes, reutilizando componentes/DBTOTP comprobados. No quitar guardia recovery_mfa_envelope_required o tocar D.
 - **SIG-JSON-03 · Importacion JSON normal con previsualizacion y original** (P-01, P-02, P-03, P-04, REQ-UX-05). Completar importacion/merge/round-trip sin confundir cargador fijo de demo con importador general.
 
@@ -210,112 +210,112 @@ A continuación están los53 resultados existentes con su avance acreditado, con
 
 #### I-02 · Cerrar alcance restante de compensación colaborativa y Rehacer
 
-- **Cierre acreditado:** 4/6 subpasos; 1,67/2,50 puntos. Estado:parcial_acreditado.
-- **Lo que hay:** 55 integrado y revisado: catálogo33/8 sin recorte, evidencia/autoridad/consentimiento/inversas/Redo/API/migración49. Regresión R966/966, ROOT155/155, migración26/26 y frontera ROOT49 7/7; roundtrips reales y revisiones distintas. D/VM/QA/paquetes48 conservados.56 sigue en progreso,57 pendiente; sin nueva candidata49 Windows/adopción. Sólo55 obtiene5/12: cierre restante2929/84=34.87;78done201pending1in_progress.
-- **Resultado que falta cerrar:** Tabla completa soportado/no soportado y motivo; toda inversa prometida tiene prueba de cambios ajenos y QA; un rechazo422 nunca se cuenta como undo cumplido.
-- **Fuentes:** [PASO-055-IMPLEMENTACION-REHACER.md](PASO-055-IMPLEMENTACION-REHACER.md); [RESULTADOS.md](../evidence/s1-20261118/i02-04-cierre/RESULTADOS.md)
+- **Cierre acreditado:** 6/6 subpasos; 2,50/2,50 puntos. Estado:cerrado_acreditado.
+- **Lo que hay:** 57 cerrado con tabla33/8 y82negativos reales Undo/Redo de cambio ajeno; pruebas55/56 reutilizadas por hashes, sin recorte ni cambio de producto. Sólo57 +5/12:2999/84=35.702381;80done200pending0in_progress. D/VM/Windows48 conservados; GUI49QAplanned, candidataWindows49 y aceptación manual/E07 pendientes. Continuar58/I03.01.
+- **Criterio conservado; no reabrir por este registro:** Tabla completa soportado/no soportado y motivo; toda inversa prometida tiene prueba de cambios ajenos y QA; un rechazo422 nunca se cuenta como undo cumplido.
+- **Fuentes:** [PASO-057-CIERRE-COMPENSACION-COLABORATIVA.md](PASO-057-CIERRE-COMPENSACION-COLABORATIVA.md); [RESULTADOS.md](../evidence/s1-20261119/i02-06-cierre/RESULTADOS.md); [COBERTURA-FINAL-33-8.json](../evidence/s1-20261119/i02-06-cierre/COBERTURA-FINAL-33-8.json); [MATRIZ-CAMBIO-AJENO-82.json](../evidence/s1-20261119/i02-06-cierre/MATRIZ-CAMBIO-AJENO-82.json)
 
 #### I-03 · Cerrar matriz RC9 de conector, cara, rol eléctrico y presupuesto PoE
 
-- **Cierre acreditado:** 0/6 subpasos; 0,00/2,50 puntos. Estado:pendiente_de_cierre_acreditado.
-- **Lo que hay:** implementacion: UUID/grupo/tipo, PoE OFF/null≠0, cara única, roles AC y resumen agregado ya existen. Pair no exige igualdad universal de familias de datos ni presupuesto agregado.; integracion: Integradas históricamente QA13; combinación14 final sin acreditar.; prueba: 54-C/23.10 casos concretos;63–68 resumen. Sin matriz completa de presets/conectores/caras/roles.; revision: Favorable acotada; no matriz integral.; qa: QA27/35/59; S-23 visual parcial.
-- **Resultado que falta cerrar:** Matriz finita sin huecos para combinaciones prometidas, ligada a evidencia o límite explícito; identidad/cables persisten. No certificación de circuito/medio/transceptor/suministro.
-- **Fuentes:** [C2-CONCILIACION-INVENTARIO.md](C2-CONCILIACION-INVENTARIO.md); [CONTRATO-INVENTARIO-S1.md](CONTRATO-INVENTARIO-S1.md); [CIERRE.md](../evidence/s1-20261017/tres-tandas-54/CIERRE.md); [CIERRE.md](../evidence/s1-20261017/seis-tandas-63-68/CIERRE.md)
+- **Cierre acreditado:** 6/6 subpasos; 2,50/2,50 puntos. Estado:cerrado_acreditado.
+- **Lo que hay:** 59–63 revisados:23 tipos (10RC9+13extensiones),529/729/225 filas de política por definición;21CLR+14Node y focos puros;60 seis casos distintos PG17.11/33controlesHTTP/33tablas;61 8tests+19escenarios+368elegibilidades+6inválidos+99filas y revisión propia.62 tres recorridosGUI/PG sobre pareja49 pinada,92guardadosGUI/23tipos,33presets/452puertos,9tablas,errores atómicos,otra cuenta/recarga/reinicio. L59-02plantillaDC parcial conservado. Sin producto/D/VM/QA/build/instalación/publicación. Sólo59–63+25/12:3209/84=38.202381;86done194pending0in_progress.
+- **Criterio conservado; no reabrir por este registro:** Matriz finita sin huecos para combinaciones prometidas, ligada a evidencia o límite explícito; identidad/cables persisten. No certificación de circuito/medio/transceptor/suministro.
+- **Fuentes:** [PASOS-059-063-MATRIZ-CONECTORES-CARAS-POE.md](PASOS-059-063-MATRIZ-CONECTORES-CARAS-POE.md); [COBERTURA.json](../evidence/s1-20261130/i03-059-063-cierre/COBERTURA.json); [DICTAMEN-FINAL.md](../evidence/s1-20261130/i03-059-063-cierre/review/DICTAMEN-FINAL.md)
 
 #### I-04 · Cerrar variantes de jerarquía, racks, equipos y orden ya implementados
 
-- **Cierre acreditado:** 5/7 subpasos; 1,79/2,50 puntos. Estado:parcial_acreditado.
-- **Lo que hay:** I-04.01–05 completos técnicamente en laboratorio. Borrado individual de final conectado y lote Dose+equipo: cinco conjuntos de impacto exactos, cancelaciones SQL/operaciones/auditoría intactas, dos commits y cable ajeno conservado. Regresión de lote, permisos/replay/conflicto y persistencia comprobados. I-04.06/07 pendientes: candidata final integrada, revisión y aceptación.
-- **Resultado que falta cerrar:** Cada operación ofrecida tiene trayectoria positiva/negativos pertinentes por versión; huecos de evidencia cerrados sin declarar funciones inexistentes; QA visible de Wascar.
-- **Fuentes:** [MATRIZ-INVENTARIO-PENDIENTE.md](MATRIZ-INVENTARIO-PENDIENTE.md); [CIERRE.md](../evidence/s1-20261017/tres-tandas-52/CIERRE.md); [CIERRE.md](../evidence/s1-20261017/tres-tandas-53/CIERRE.md); [CIERRE.md](../evidence/s1-20261017/quince-tandas-55-59/CIERRE.md); [CIERRE.md](../evidence/s1-20261017/tres-tandas-61/CIERRE.md); [C2-CATALOGO-JERARQUIA-25-10-2026.md](C2-CATALOGO-JERARQUIA-25-10-2026.md); [CIERRE.md](../evidence/s1-20261025/c2-catalogue-codex/CIERRE.md); [CATALOGO.json](../evidence/s1-20261025/c2-catalogue-codex/CATALOGO.json); [REVISION-I0401.md](../evidence/s1-20261025/c2-catalogue-codex/REVISION-I0401.md); [C2-PERMISOS-BORRADO-25-10-2026.md](C2-PERMISOS-BORRADO-25-10-2026.md); [CIERRE.md](../evidence/s1-20261025/c2-delete-permission-codex/CIERRE.md); [REVISION.md](../evidence/s1-20261025/c2-delete-permission-codex/REVISION.md); [EDGE-PG.json](../evidence/s1-20261025/c2-delete-permission-codex/EDGE-PG.json); [C2-NOMBRES-DESTINOS-RACK-25-10-2026.md](C2-NOMBRES-DESTINOS-RACK-25-10-2026.md); [CIERRE.md](../evidence/s1-20261025/c2-rack-variants-codex/CIERRE.md); [EDGE-PG.json](../evidence/s1-20261025/c2-rack-variants-codex/EDGE-PG.json); [REVISION.md](../evidence/s1-20261025/c2-rack-variants-codex/REVISION.md); [C2-DUPLICADO-VARIANTES-25-10-2026.md](C2-DUPLICADO-VARIANTES-25-10-2026.md); [CIERRE.md](../evidence/s1-20261025/c2-duplicate-variants-codex/CIERRE.md); [EDGE-PG-VARIANTES.json](../evidence/s1-20261025/c2-duplicate-variants-codex/EDGE-PG-VARIANTES.json); [REGRESION-EXISTENTE.json](../evidence/s1-20261025/c2-duplicate-variants-codex/REGRESION-EXISTENTE.json); [REVISION.md](../evidence/s1-20261025/c2-duplicate-variants-codex/REVISION.md); [C2-ORDEN-TACTIL-25-10-2026.md](C2-ORDEN-TACTIL-25-10-2026.md); [CIERRE.md](../evidence/s1-20261025/c2-order-variants-codex/CIERRE.md); [REVISION.md](../evidence/s1-20261025/c2-order-variants-codex/REVISION.md); [C2-BORRADO-IMPACTO-25-10-2026.md](C2-BORRADO-IMPACTO-25-10-2026.md); [CIERRE.md](../evidence/s1-20261025/c2-delete-impact-codex/CIERRE.md); [REVISION.md](../evidence/s1-20261025/c2-delete-impact-codex/REVISION.md)
+- **Cierre acreditado:** 7/7 subpasos; 2,50/2,50 puntos. Estado:cerrado_acreditado.
+- **Lo que hay:** 64/65: nueve focos Edge/PG17.11 PASS sobre misma candidata49 de77archivos: jerarquía, rack/equipo, duplicado, orden/drag/touchcancel, impacto, permisos, lote/replay, homónimosclientes/rename/cambioconselección y trasladoDose/final. Nueve reinicios propios, otra cuenta/recarga, comparaciónSQL y negativos atómicos. Catálogo19familias/23comandos conservado;33actuales separados por ámbito. Entrada QA I04 real start→cuatro roles→marcadorGUI→stop/start→SQL idéntico→stop, datos conservados.8guardasROOT/R,guía8recorridos,4casosgeneralesactualizadossigueplanned+QA190planned. Revisiónindependiente favorable;sinproducto/SQL/deps/build/VM/D/QAanterior/commits/push. Sólo64–65+5/7:3209/84→467/12=38.916667;88done192pending0in_progress.
+- **Criterio conservado; no reabrir por este registro:** Cada operación ofrecida tiene trayectoria positiva/negativos pertinentes por versión; huecos de evidencia cerrados sin declarar funciones inexistentes; QA visible de Wascar.
+- **Fuentes:** [PASOS-064-065-CIERRE-VARIANTES-INVENTARIO.md](PASOS-064-065-CIERRE-VARIANTES-INVENTARIO.md); [COBERTURA.json](../evidence/s1-20261130/i04-064-065/COBERTURA.json); [DICTAMEN-FINAL.md](../evidence/s1-20261130/i04-064-065/review/DICTAMEN-FINAL.md)
 
 #### I-05 · Cerrar variantes de Click-Click, lotes, reconexión y cables
 
-- **Cierre acreditado:** 0/6 subpasos; 0,00/2,50 puntos. Estado:pendiente_de_cierre_acreditado.
-- **Lo que hay:** implementacion: Todas las familias existen, incluida GUI57 de pares atómicos y cinco patch/nota/color/desconexión58.; integracion: Históricamente QA29/30; combinación14 no probada por esas ejecuciones.; prueba: PG competencia/uncommit/ámbitos; GUI incertidumbre/reserved/412 y edición. No matriz visual completa cross/roles/carreras/reconexión reservada/cancelar.; revision: Acotada y con atribución de recorridos realmente repetidos.; qa: Casos disponibles históricos no equivalen a aprobación.
-- **Resultado que falta cerrar:** Todas las variantes prometidas conservan extremos/identidad/atributos, atomicidad y Click-Click; pruebas/revisión y QA visibles vinculados a versión.
-- **Fuentes:** [GUI-LOTE-CONEXIONES-57.md](GUI-LOTE-CONEXIONES-57.md); [QA-CONEXIONES-EDICION-58.md](QA-CONEXIONES-EDICION-58.md); [CIERRE.md](../evidence/s1-20260928/impacto-reconexion-04/CIERRE.md); [CIERRE.md](../evidence/s1-20261017/quince-tandas-55-59/CIERRE.md)
+- **Cierre acreditado:** 6/6 subpasos; 2,50/2,50 puntos. Estado:cerrado_acreditado.
+- **Lo que hay:** 66–71: seis focosGUI Edge/PG17.11 sobre los mismos77archivos49 y una carreraAPI1/1PASS. Local/cross/sala/frente/trasera; reservas canceladas/confirmadas y origenfree→disabled revalidado. Reconexión cancelada/ocupado/disabled/faulty/reserved/ajeno preserva cable completo/vecino. Dos técnicos scopedGUI, ganador/conflicto412/borrador/revisión explícita. Precedencia colores y literales UIENDEES, unCSVconexiones/tresHTMLcliente,4recibos persistidos. Lote57yeditor58 actuales con replay/parches/cancelación. Revisión distinta y guía5casos en laboratorioI04existente49;195casosgenerales,191–195planned,estadospreviosconservados. Sin producto/SQL/deps/build/VM/D/commits/push; sólo66–71 +5/2,497/12=41.416667,94done186pending.
+- **Criterio conservado; no reabrir por este registro:** Todas las variantes prometidas conservan extremos/identidad/atributos, atomicidad y Click-Click; pruebas/revisión y QA visibles vinculados a versión.
+- **Fuentes:** [PASOS-066-071-CIERRE-CONEXIONES.md](PASOS-066-071-CIERRE-CONEXIONES.md); [COBERTURA.json](../evidence/s1-20261201/i05-066-071/COBERTURA.json); [DICTAMEN-FINAL.md](../evidence/s1-20261201/i05-066-071/review/DICTAMEN-FINAL.md)
 
 #### I-06 · Completar verificación de Dosen y finales ya soportados en sala
 
-- **Cierre acreditado:** 1/6 subpasos; 0,42/2,50 puntos. Estado:parcial_acreditado.
-- **Lo que hay:** I-06.02 cerrado técnicamente: Edge/PG17.11 PASS32,719s,16 commits para todos los campos ofrecidos en Dose/final, roles power en puertos sin cable, gn repetido por grupo/ID, metadatos/cables exactos,7 rechazos atómicos y persistencia. Regresión edición nueva PASS27,562s. Revisión distinta3focos/13mutaciones. Borrado individual/conjunto con impacto aceptado en I-04.05, evidencia anterior identificada. No completa soporte/plantillas/AP, rutas/informes/revocación, ocupación lógica, integración o QA de I-06.
-- **Resultado que falta cerrar:** Operaciones externas de Dose/final probadas como objetos de sala con topología/ámbitos exactos y QA; cualquier aplazamiento tiene decisión expresa.
-- **Fuentes:** [CONTRATO-INVENTARIO-S1.md](CONTRATO-INVENTARIO-S1.md); [GUI-TRASLADO-SALA-S1.md](GUI-TRASLADO-SALA-S1.md); [CIERRE.md](../evidence/s1-20261017/tres-tandas-62/CIERRE.md); [API-CATALOGO-BASE-S1.md](API-CATALOGO-BASE-S1.md); [API-EDITOR-PLANTILLA-PRIVADA-S1.md](API-EDITOR-PLANTILLA-PRIVADA-S1.md); [METODOLOGIA-PARA-CLAUDE.md](METODOLOGIA-PARA-CLAUDE.md); [REVISION-C2-OBJETOS-SALA-CODEX-25-10-2026.md](REVISION-C2-OBJETOS-SALA-CODEX-25-10-2026.md); [CIERRE.md](../evidence/s1-20261025/c2-room-object-codex/CIERRE.md); [REVISION.md](../evidence/s1-20261025/c2-room-object-codex/REVISION.md); [MENSAJE-PARA-CODEX-C2-SALA-ENTREGA-25-10-2026.md](MENSAJE-PARA-CODEX-C2-SALA-ENTREGA-25-10-2026.md); [C2-CAMPOS-SALA-25-10-2026.md](C2-CAMPOS-SALA-25-10-2026.md); [CIERRE.md](../evidence/s1-20261025/c2-room-fields-codex/CIERRE.md); [REVISION-INDEPENDIENTE.md](../evidence/s1-20261025/c2-room-fields-codex/REVISION-INDEPENDIENTE.md); [C2-BORRADO-IMPACTO-25-10-2026.md](C2-BORRADO-IMPACTO-25-10-2026.md); [CIERRE.md](../evidence/s1-20261025/c2-delete-impact-codex/CIERRE.md); [REVISION.md](../evidence/s1-20261025/c2-delete-impact-codex/REVISION.md)
+- **Cierre acreditado:** 6/6 subpasos; 2,50/2,50 puntos. Estado:cerrado_acreditado.
+- **Lo que hay:** 72–76: matriz genérico/BASE AP/plantilla privada-compartida/perfil físico; ocho API PG17.11 PASS, rutas Edge con dosCSV/HTML español y15negativos14tablas exactas tras revocación. Una ocupación por UUID/UNIQUE; face no crea terminal. AP comercial standalone Mover corregido tras rojo49, migración050 aditiva y publicación50 completa78archivos; ocho CLR migración/grants y dos inversos nativos Undo/Redo PASS. Regresión ediciónGUI16commits/siete negativos; QAentrada50 propia reanudable, cinco casos planned,195anteriores exactos. No aplazamiento externo; I07 conserva decisión/peso0. .02 intacto. Sin D/VM/instalación/commits/push; empaquetado/backup50 y aceptación pendientes.
+- **Criterio conservado; no reabrir por este registro:** Operaciones externas de Dose/final probadas como objetos de sala con topología/ámbitos exactos y QA; cualquier aplazamiento tiene decisión expresa.
+- **Fuentes:** [PASOS-072-076-CIERRE-OBJETOS-SALA.md](PASOS-072-076-CIERRE-OBJETOS-SALA.md); [COBERTURA.json](../evidence/s1-20261201/i06-072-076/COBERTURA.json); [DICTAMEN-FINAL.md](../evidence/s1-20261201/i06-072-076/review/DICTAMEN-FINAL.md)
 
 #### I-07 · Decidir modelo de terminales y pasos internos de Dose/panel
 
-- **Cierre acreditado:** 0/4 subpasos; 0,00/0,00 puntos. Estado:pendiente_de_cierre_acreditado.
-- **Lo que hay:** implementacion: No modelo acordado/implementado de entrada fija+salida latiguillo simultáneas; face no crea terminal.; integracion: No integrado por falta de contrato físico explícito.; prueba: Conexiones externas no demuestran continuidad interna.; revision: Sin diseño pasante adoptado.; qa: No anunciado/disponible como ruta completa.
-- **Resultado que falta cerrar:** Decisión trazable soporte/límite revisada. Si incluida, implementación/pruebas/QA propias. No deducir continuidad por una cara ni bloquear automáticamente CRUD externo.
-- **Fuentes:** [CONTRATO-INVENTARIO-S1.md](CONTRATO-INVENTARIO-S1.md); [CONTRATO-SERVIDOR-v0.1.md](CONTRATO-SERVIDOR-v0.1.md); [C2-CONCILIACION-INVENTARIO.md](C2-CONCILIACION-INVENTARIO.md); [METODOLOGIA-PARA-CLAUDE.md](METODOLOGIA-PARA-CLAUDE.md)
+- **Cierre acreditado:** 4/4 subpasos; 0,00/0,00 puntos. Estado:cerrado_acreditado.
+- **Lo que hay:** 01.12.2026: Wascar confirmó1+2. Ruta pasiva de datos y ACdocumental, sin circuitos/fuente activa inferidos. Contrato previo, propiedad reservada y SQL051 aditiva, candidate51-04 completa79archivos. API14/14, CLR23/23, native37+ACL/preflight, Node1478/1478, EdgeENDEES/390px, backupPG70tablas/132partes exactas+UndoRedo y concurrenciaRC/RR. QAentrada propia reanudable14tablas exactas trasstop/start, finaldetenida. Sin D/VM/QAprevia/commits/push; empaquetado51 y aceptación final no acreditados.
+- **Criterio conservado; no reabrir por este registro:** Decisión trazable soporte/límite revisada. Si incluida, implementación/pruebas/QA propias. No deducir continuidad por una cara ni bloquear automáticamente CRUD externo.
+- **Fuentes:** [DECISION-I07-DATOS-Y-AC-01-12-2026.md](DECISION-I07-DATOS-Y-AC-01-12-2026.md); [PASOS-077-080-CIERRE-TRAZADO.md](PASOS-077-080-CIERRE-TRAZADO.md); [DICTAMEN.md](../evidence/s1-20261201/i07-077-080-implementacion/review-final/DICTAMEN.md)
 
 ### A · Usuarios, grupos y administración
 
 #### A-01 · Cerrar atribución técnica C1 S-38 a S-42 en la candidata vigente
 
-- **Cierre acreditado:** 0/5 subpasos; 0,00/1,25 puntos. Estado:pendiente_de_cierre_acreditado.
-- **Lo que hay:** API y panel ya existen, con pruebas históricas y regresión C1 10/10 M3 db5aa9. No está demostrado un defecto nuevo de esos mecanismos; tampoco se transfieren a app03/VM por defecto.
-- **Resultado que falta cerrar:** S-38..42 tienen atribución actual y regresión pertinente posterior a cambios, conservando límites. Logs stdout/stderr ya ensayados no se declaran universalmente ausentes de secretos.
-- **Fuentes:** [C1-CONCILIACION-S38-S42.md](C1-CONCILIACION-S38-S42.md); [REVISION-M3-CORRECCIONES-CODEX.md](REVISION-M3-CORRECCIONES-CODEX.md); [REVISION.md](../evidence/s1-20261023/c1-logs-d2/REVISION.md); [REVISION-D14-05-CODEX.md](REVISION-D14-05-CODEX.md)
+- **Cierre acreditado:** 5/5 subpasos; 1,25/1,25 puntos. Estado:cerrado_acreditado.
+- **Lo que hay:** C1 S38..42 atribuidos a candidata completa51-A01-01. Evidencia histórica reutilizada como referencia; nuevas ejecuciones C1 TCP15/15 y MFA/HTTP59/59 con PG17.11, código/SQL/GUI identificados y revisión distinta. Defecto desafío al desactivar/reactivar reproducido y corregido en la TX; D y aceptación visual A02 conservadas.
+- **Criterio conservado; no reabrir por este registro:** S-38..42 tienen atribución actual y regresión pertinente posterior a cambios, conservando límites. Logs stdout/stderr ya ensayados no se declaran universalmente ausentes de secretos.
+- **Fuentes:** [PASOS-081-085-C1-ADMINISTRACION.md](PASOS-081-085-C1-ADMINISTRACION.md); [DICTAMEN.md](../evidence/s1-20261201/a01-081-085/review/DICTAMEN.md)
 
 #### A-02 · Completar aceptación visual del recorrido administrativo existente
 
-- **Cierre acreditado:** 0/5 subpasos; 0,00/1,25 puntos. Estado:pendiente_de_cierre_acreditado.
-- **Lo que hay:** Alta guiada, grupos de personas/clientes separados, relaciones UUID, efectivos con origen, sesiones y auditoría ya implementados/integrados históricamente. Preview administración-arbol no certifica producto ni sustituye estos recorridos.
+- **Cierre acreditado:** 4/5 subpasos; 1,00/1,25 puntos. Estado:parcial_acreditado.
+- **Lo que hay:** 01.12:86 ejecutado por Codex por delegación expresa de Wascar, en Edge/PG17.11 aislados sobre51-A01-01. Cuatro enlaces reales, ambos tipos/homónimos, UUID y foco, efectivos y noherencia contrastados. Revisión distinta y conciliaciónv5 limitadas al actor;87–89 conservan su prueba anterior sin crédito adicional.90 y aceptación objetivo pendientes; no es Pass de Wascar. D/VM/QA previa conservados. Wascar aplaza expresamente90 para cuando disponga de tiempo, sin fecha fija; no bloquea91 ni modifica crédito.
 - **Resultado que falta cerrar:** Resultados por caso/build conservados y observaciones administrativas resueltas/aceptadas expresamente por Wascar. Disponible no equivale a Pass; relación/árbol no se reinventa como AD.
-- **Fuentes:** [C1-CONCILIACION-S38-S42.md](C1-CONCILIACION-S38-S42.md); [UX-ADMINISTRACION-ARBOL.md](UX-ADMINISTRACION-ARBOL.md); [INTEGRACION-ALTA-GRUPOS-WINDOWS-QA-S1.md](INTEGRACION-ALTA-GRUPOS-WINDOWS-QA-S1.md); [GUI-AUDITORIA-CONTEXTO-55.md](GUI-AUDITORIA-CONTEXTO-55.md); [QA-CASOS-WASCAR.json](QA-CASOS-WASCAR.json)
+- **Fuentes:** [CONCILIACION-A02-DELEGACION-V5.md](CONCILIACION-A02-DELEGACION-V5.md); [DICTAMEN.md](../evidence/s1-20261201/a02-delegado-086/review/DICTAMEN.md); [DECISION-A02-90-APLAZAMIENTO-20261201.md](DECISION-A02-90-APLAZAMIENTO-20261201.md)
 
 #### A-03 · Conciliar y cerrar atribución de auditoría fuera de las21 formas administrativas
 
-- **Cierre acreditado:** 0/5 subpasos; 0,00/1,25 puntos. Estado:pendiente_de_cierre_acreditado.
-- **Lo que hay:** 21 formas ya capturan contexto mínimo y tienen GUI tipada. El mapa mantiene parcial cobertura/atribución de otras acciones, especialmente inventario/intercambio/operación; no hay autorización para rellenar histórico ausente.
-- **Resultado que falta cerrar:** Cada acción contratada actual tiene cobertura mínima o limitación explícita sin inventar histórico; cambios y registro atómicos probados y lectura administrativa entendible.
-- **Fuentes:** [API-ADMIN-AUDITORIA-CONTEXTO-21-S1.md](API-ADMIN-AUDITORIA-CONTEXTO-21-S1.md); [CIERRE.md](../evidence/s1-20261017/quince-tandas-55-59/CIERRE.md); [GUI-AUDITORIA-CONTEXTO-55.md](GUI-AUDITORIA-CONTEXTO-55.md); [MAPA-ENTREGA.json](MAPA-ENTREGA.json); [CONTRATO-SERVIDOR-v0.1.md](CONTRATO-SERVIDOR-v0.1.md)
+- **Cierre acreditado:** 5/5 subpasos; 1,25/1,25 puntos. Estado:cerrado_acreditado.
+- **Lo que hay:** 01.12:75etiquetas externas enumeradas por productor; metadatos publicados separados de campos privados/desconocidos/noaplicables. IDs finitos de intención y pares de revisión observados MFA/recuperación corregidos tras rojos. Perfil21v1/notRecorded y SQL001–051 intactos. Candidata completa51-A03-01, regresión165/Node185,12focosinventario distintos yGUI EN/DE/ES revisados. No contexto universal, backfill, rawJSONpúblico ni operadorSO inferido; QA instalada/aceptaciónWascar pendientes. D/VM/paso90aplazado conservados.
+- **Criterio conservado; no reabrir por este registro:** Cada acción contratada actual tiene cobertura mínima o limitación explícita sin inventar histórico; cambios y registro atómicos probados y lectura administrativa entendible.
+- **Fuentes:** [PASOS-091-095-AUDITORIA-EXTERNA.md](PASOS-091-095-AUDITORIA-EXTERNA.md); [DICTAMEN.md](../evidence/s1-20261201/a03-091-095/review/DICTAMEN.md)
 
 #### A-04 · Cerrar retención operativa, correlación y recuperación de operaciones antiguas
 
-- **Cierre acreditado:** 0/5 subpasos; 0,00/1,25 puntos. Estado:pendiente_de_cierre_acreditado.
-- **Lo que hay:** Operaciones y auditoría durables existentes; consulta administrativa paginada y contexto ya implementados. No hay política completa de purga/caducidad; marcas canceladas no se purgan para evitar reejecución antigua.
-- **Resultado que falta cerrar:** Política explícita y comprobada en frontera30d, sin resucitar operaciones canceladas ni afirmar éxito incierto; auditoría/logs consultables/correlacionables sin secretos y manual fiel.
-- **Fuentes:** [CONTRATO-SERVIDOR-v0.1.md](CONTRATO-SERVIDOR-v0.1.md); [OPERACIONES-PENDIENTES.md](OPERACIONES-PENDIENTES.md); [API-ADMIN-AUDITORIA-S1.md](API-ADMIN-AUDITORIA-S1.md); [IMPLEMENTACION-REV4.md](IMPLEMENTACION-REV4.md); [001-foundation.sql](../development/server/database/001-foundation.sql)
+- **Cierre acreditado:** 5/5 subpasos; 1,25/1,25 puntos. Estado:cerrado_acreditado.
+- **Lo que hay:** 01.12.2026: 30d como mínimo, sin TTL/purga automática de recibos, fences, auditoría o evidencia. Consulta/replay antiguos sujetos a autorización actual; evidencia parcial ausente rechaza sin reconstrucción. Correlación request/event donde consta y trace sólo observado en503/log. Manual y exportador offline de UUID/UTC con contrato cerrado, sin nombres/cuerpos, probados con páginasHTTP reales. Se reutiliza candidata completa51-A03-01 sin modificar producto, SQL, dependencias, D o VM.
+- **Criterio conservado; no reabrir por este registro:** Política explícita y comprobada en frontera30d, sin resucitar operaciones canceladas ni afirmar éxito incierto; auditoría/logs consultables/correlacionables sin secretos y manual fiel.
+- **Fuentes:** [PASOS-096-100-RETENCION-OPERATIVA.md](PASOS-096-100-RETENCION-OPERATIVA.md); [DICTAMEN.md](../evidence/s1-20261201/a04-096-100/review/DICTAMEN.md)
 
 ### P · Paridad funcional y visual RC9
 
 #### P-01 · Convertir restauración RC9 de laboratorio en importación normal
 
-- **Cierre acreditado:** 0/7 subpasos; 0,00/1,36 puntos. Estado:pendiente_de_cierre_acreditado.
-- **Lo que hay:** El Full Backup original ya se cargó en C conservando seguridad/MFA. El auxiliar fijado al original no equivale a importación JSON normal desde dashboard, que sigue pendiente.
-- **Resultado que falta cerrar:** Usuario capacitado importa archivo desde GUI/API con diez clientes/jerarquía/topología correctos, sin aplanamiento ni restos; evidencia/version/revisión/QA.
-- **Fuentes:** [RESULTADOS.md](../evidence/s1-20261029/rc9-demo-original-codex/RESULTADOS.md); [QA-DATOS-ORIGINALES-MFA10-WASCAR.md](QA-DATOS-ORIGINALES-MFA10-WASCAR.md)
+- **Cierre acreditado:** 7/7 subpasos; 1,36/1,36 puntos. Estado:cerrado_acreditado.
+- **Lo que hay:** 01.12.2026: importación aditiva normal autenticada stage/preview/commit desde Administración. RC9 proyecto0.8 (full/cliente indistinguibles), rack0.8-rack/legacy y nativosv1/v2 clasificados; originales exactos durables y descargables antes del inventario. Plan inmutable y UUID por plan, sin fusión por nombres ni aplanamiento nativo. Commit atómico, permisos actuales y fences en los tres pasos. Candidata completa51-P01-02,79archivos;30pruebasnuevas+29regresiónseleccionadasPASS,Node40 y GUIEdgePG17real10clientes. D/VM/instalaciones conservados. Disponible además un laboratorio local P01/Demo50 persistente con50clientes para Wascar;sin instalación enD o aceptación automática.
+- **Criterio conservado; no reabrir por este registro:** Usuario capacitado importa archivo desde GUI/API con diez clientes/jerarquía/topología correctos, sin aplanamiento ni restos; evidencia/version/revisión/QA.
+- **Fuentes:** [P01-IMPORTACION-NORMAL-101-107.md](P01-IMPORTACION-NORMAL-101-107.md); [DICTAMEN.md](../evidence/s1-20261201/p01-101-107/review/DICTAMEN.md); [LEEME-RACKCLICK-ACTUAL.md](../LEEME-RACKCLICK-ACTUAL.md); [RESULTADOS.md](../evidence/s1-20261201/p01-demo50-manual/RESULTADOS.md)
 
 #### P-02 · Previsualizar inválidos y doble ocupación sin perder enlaces
 
-- **Cierre acreditado:** 0/6 subpasos; 0,00/1,36 puntos. Estado:pendiente_de_cierre_acreditado.
-- **Lo que hay:** implementacion: Conversor lab rechaza connection_occupied; no UI staging que conserve y muestre ambos enlaces incompatibles completos.; integracion: Sin preview de colisiones de producto localizado.; prueba: Golden RC9 justifica requisito; rechazo no es preview íntegro.; revision: No revisión de staging/resolución completo.; qa: No habilitado.
-- **Resultado que falta cerrar:** Se ven ambos enlaces y el original se conserva; ningún commit normal sin resolver, fallos sin restos, revisión distinta y QA.
-- **Fuentes:** [CONTRATO-SERVIDOR-v0.1.md](CONTRATO-SERVIDOR-v0.1.md); [ACEPTACION.md](ACEPTACION.md); [rc9_restore.py](../tools/windows/rc9_restore.py); [RESTAURACION-QA-RC9.md](RESTAURACION-QA-RC9.md)
+- **Cierre acreditado:** 6/6 subpasos; 1,36/1,36 puntos. Estado:cerrado_acreditado.
+- **Lo que hay:** 01.12.2026: visor por aparición, registros/enlaces/referencias paginados, todos los propietarios y usos, texto UTF-8 estricto o bytes hex completos y descarga exacta. Incompatibles pendientes: corregir origen y subir etapa nueva, sin editor de reparación ni elección de cable. Revisión distinta retira confirmación; revalidación servidor P01 conservada. Tres defectos reproducidos y corregidos (null antes de stage, alias Unicode y fuentes nativas duplicadas/recibos históricos). Candidata completa 51-P02-02, 79 archivos; 38 pruebas nuevas, 59 regresión pertinente, Node54 y GUI Edge/PG17 reales PASS. No instalada ni incorporada al laboratorio manual P01/Demo50. D y VM conservados.
+- **Criterio conservado; no reabrir por este registro:** Se ven ambos enlaces y el original se conserva; ningún commit normal sin resolver, fallos sin restos, revisión distinta y QA.
+- **Fuentes:** [P02-PREVISUALIZACION-108-113.md](P02-PREVISUALIZACION-108-113.md); [DICTAMEN.md](../evidence/s1-20261201/p02-108-113/review/DICTAMEN.md)
 
 #### P-03 · Exportar JSON actual y original exacto como funciones distintas
 
-- **Cierre acreditado:** 0/6 subpasos; 0,00/1,36 puntos. Estado:pendiente_de_cierre_acreditado.
-- **Lo que hay:** Exportación JSON actual por cliente con recibo, permisos vigentes, SHA256 y descarga probada en desarrollo43. La intención incierta no persiste al desmontar; importación/merge/originalRC9/backupPG quedan pendientes. No cierre íntegro de P-03.
-- **Resultado que falta cerrar:** Actual refleja commits vigentes y original conserva hash; funciones separadas respetan permisos, prueba/revisión/QA por versión.
-- **Fuentes:** [PUNTO3-FUNCIONES-PENDIENTES.md](PUNTO3-FUNCIONES-PENDIENTES.md); [RESULTADOS.md](../evidence/s1-20261102/punto3/RESULTADOS.md)
+- **Cierre acreditado:** 6/6 subpasos; 1,36/1,36 puntos. Estado:cerrado_acreditado.
+- **Lo que hay:** 01.12.2026: contrato cliente/rack/copia global/original conciliado. Nuevo rack y componente conectado desde snapshot SQL autorizado, UUID estables y cierre por cables/montajes/jerarquía, sin truncación. Cliente/copia global/original P01/P02 reutilizados. Recibos propios, autorización actual, auditoría atómica y descarga verificada; referencia GUI persistente, recuperación GET-only y rack borrado/históricoN-M. Candidata completa51-P03-02,79archivos;32nuevas,97regresión,54Node y GUI Edge/PG17 PASS con7transferencias/6rutas. Ensayo cliente existente repetido sobre51 con reinicio host. No instalada; D/VM/laboratorio manualP01/Demo50 conservados.
+- **Criterio conservado; no reabrir por este registro:** Actual refleja commits vigentes y original conserva hash; funciones separadas respetan permisos, prueba/revisión/QA por versión.
+- **Fuentes:** [P03-EXPORTACION-ACTUAL-Y-ORIGINAL-114-119.md](P03-EXPORTACION-ACTUAL-Y-ORIGINAL-114-119.md); [DICTAMEN.md](../evidence/s1-20261201/p03-114-119/review/DICTAMEN.md)
 
 #### P-04 · Demostrar round-trip JSON y preservar extensiones
 
-- **Cierre acreditado:** 0/6 subpasos; 0,00/1,36 puntos. Estado:pendiente_de_cierre_acreditado.
-- **Lo que hay:** implementacion: properties/rc9OriginalId conservan parte de datos; metadata global no modelada sólo archivada. Sin exportactual→reimport completo.; integracion: Depende de P-01/P-03.; prueba: Comparación conversión10tablas no es round-trip sin cambios.; revision: Conversión sí; round-trip completo no.; qa: No caso producto completo aceptado.
-- **Resultado que falta cerrar:** Cada formato prometido tiene ida/vuelta reproducible, diferencias permitidas documentadas y sin pérdida de campos/IDs/extensiones, con revisión.
-- **Fuentes:** [ACEPTACION.md](ACEPTACION.md); [CONTRATO-SERVIDOR-v0.1.md](CONTRATO-SERVIDOR-v0.1.md); [RESTAURACION-QA-RC9.md](RESTAURACION-QA-RC9.md); [rc9_restore.py](../tools/windows/rc9_restore.py); [CIERRE.md](../evidence/s1-20261020/arranque-y-datos-rc9/CIERRE.md)
+- **Cierre acreditado:** 6/6 subpasos; 1,36/1,36 puntos. Estado:cerrado_acreditado.
+- **Lo que hay:** 01.12.2026: matriz de9perfiles de entrada de inventario conciliada con export actual/original exacto; roundtrip real en bases PostgreSQL 17 nuevas por HTTP de6nativos,2restores globales y9conversionesRC9/alcance. Comparador independiente con mapeo sólo tipado, homónimos/gn/legacyIDs/extensiones/nodos; restore conservaUUID. Protocolo JSONactual+Noriginales archivados preserva raíz global bajo permisos globales, sin copiarla a cada cliente; vínculo explícito por recibos/hashes, no asociaciónSQL automática. Corregidas colisiónrc9OriginalId y conservación del hint local; edición conocida/merge/extensiones y rollback probados. 48nuevas+118regresiónPASS; revisor ejecutó27puras+13sondas del oráculo. Candidata completa51-P04-01; no instalada, D/VM/laboratorio manual conservados.
+- **Criterio conservado; no reabrir por este registro:** Cada formato prometido tiene ida/vuelta reproducible, diferencias permitidas documentadas y sin pérdida de campos/IDs/extensiones, con revisión.
+- **Fuentes:** [P04-ROUNDTRIP-JSON-120-125.md](P04-ROUNDTRIP-JSON-120-125.md); [DICTAMEN.md](../evidence/s1-20261201/p04-120-125/review/DICTAMEN.md)
 
 #### P-05 · Cerrar lista de herramientas RC9 restantes y sus equivalentes
 
-- **Cierre acreditado:** 0/6 subpasos; 0,00/1,36 puntos. Estado:pendiente_de_cierre_acreditado.
-- **Lo que hay:** implementacion: Referencias loadJSON/importRackJSON/mergeProject/importCSV/irAppendProject y saveSnapshot/restoreSnapshot/irDownloadCurrentRescue; equivalentes completos de producto no localizados. No afirmar ausencia sólo por un nombre histórico.; integracion: BackupPG operativo es C5, no estas herramientas de inventario.; prueba: No ejecución servidor actual de esas familias acreditada.; revision: Lista de equivalencias/restantes por revisar.; qa: Sin guiones de equivalencia identificados.
-- **Resultado que falta cerrar:** Desaparece rótulo genérico herramientasrestantes: lista cerrada, equivalentes/diferencias aceptadas y pruebas/revisión/QA de incluidas; S5/backup separados.
-- **Fuentes:** [MAPA-RC9-R3.md](MAPA-RC9-R3.md); [CONTRATO-SERVIDOR-v0.1.md](CONTRATO-SERVIDOR-v0.1.md); [CIERRE-RESTANTE.md](CIERRE-RESTANTE.md); [Program.cs](../development/server/src/RackClick.Server/Program.cs); [InventoryPanel.jsx](../development/frontend/src/InventoryPanel.jsx)
+- **Cierre acreditado:** 6/6 subpasos; 1,36/1,36 puntos. Estado:cerrado_acreditado.
+- **Lo que hay:** 02.12.2026: Wascar confirmó incluir reemplazo global de instalaciones con datos. Implementado con plan, impacto coincidente/nuevo/ausente, rescate completo previo y confirmación; conserva identidades/seguridad/MFA/historia y aumenta revisiones actuales. Se mantiene restauración por cliente y autorización técnica por ámbito. Candidata completa51-P05-global-04 no instalada;136focales+177regresión+181Node PASS, GUI05 completa Edge/PG17 con runtimecompensaciónSELECTINSERT/noDDL/TEMP, pérdida200/GET-only, montaje/pasivos/cables y persistenciaASP.NET. Revisión independiente registrada.129–131done técnicamente;D/VM/manual conservados y aceptación final pendiente.
+- **Criterio conservado; no reabrir por este registro:** Desaparece rótulo genérico herramientasrestantes: lista cerrada, equivalentes/diferencias aceptadas y pruebas/revisión/QA de incluidas; S5/backup separados.
+- **Fuentes:** [P05-RESTAURACION-GLOBAL-Y-POR-CLIENTE.md](P05-RESTAURACION-GLOBAL-Y-POR-CLIENTE.md); [DICTAMEN.md](../evidence/s1-20261202/p05-global-129-131/review/DICTAMEN.md)
 
 #### P-06 · Persistir identidad documental del cliente y branding RC9
 
@@ -500,6 +500,6 @@ A continuación están los53 resultados existentes con su avance acreditado, con
 
 ## Progreso y cierre de esta consolidación
 
-**34,87/100 del cierre restante**, misma base RC-CIERRE-20261112-v4, 53 resultados / 280 subpasos / 78 acreditados. **No es porcentaje global del producto.** Registrar pendientes, descargar modelos o regenerar esta hoja no suma implementación.
+**55,07/100 del cierre restante**, misma base RC-CIERRE-20261201-v5, 53 resultados / 280 subpasos / 153 acreditados. **No es porcentaje global del producto.** Registrar pendientes, descargar modelos o regenerar esta hoja no suma implementación.
 
 El cierre de esta consolidación es documental: ninguna función, plantilla o prueba de producto se acredita por este registro. Los originales y los paquetes históricos se conservan.

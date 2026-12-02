@@ -1,0 +1,28 @@
+Entrada QA I04 64/65 · cierre del auxiliar · 01.12.2026
+
+Resultado observado: PASS técnico del auxiliar. No acredita adopción ni QA manual de Wascar. Es la misma candidata completa schema49 del laboratorio, no una entrega instalable.
+
+Uso para Wascar (Windows, un clic):
+ C:\RackClick_SVR\ABRIR-QA-I04.cmd
+ C:\RackClick_SVR\DETENER-QA-I04.cmd
+El primer CMD arranca/reanuda el mismo laboratorio y abre ROOT/GUIA-QA-I04.html y la app en Edge con perfil privado independiente. Abre ACCESO-PRIVADO.txt sólo en el equipo. Las pruebas no invocaron este open visible: se comprobó con mocks y la app se ejercitó en Edge headless.
+
+Comandos realmente ejecutados:
+ C:/Python312/python.exe -B tools/tests/test_i04_manual_qa.py (R y ROOT)
+ C:/Python312/python.exe -B tools/windows/Qa-I04.py start / status / stop (ROOT)
+ C:/Python312/python.exe -B .local/i04-6465-20261130/qa-entry/run-browser.private.py write
+ C:/Python312/python.exe -B .local/i04-6465-20261130/qa-entry/run-browser.private.py resume
+ C:/Python312/python.exe -B .local/i04-6465-20261130/qa-entry/snapshot.private.py write / resume
+ C:/Python312/python.exe -B .local/i04-6465-20261130/qa-entry/runtime.private.py
+ pg_ctl status -D <directorio propio/data> (exit3 final)
+ dotnet --version; postgres --version; node --version (cada uno por separado, sin build)
+
+TDD: seis fallos iniciales por entrada ausente; seis pruebas verdes. Se añadió guarda de open --profile rc9, observada roja por llegar a load; después ocho pruebas verdes, tanto R como ROOT. Los recibos unit-red.txt y profile-open-red.txt conservan los fallos deliberados; no son ejecuciones aprobadas.
+
+Ciclo real: start nuevo → Edge cuatro logins y navegación → marcador de etiqueta Dose por GUI y guardado postcommit → snapshot SQL → stop → start → comparación SQL exacta. La primera llamada del runner resume falló antes de abrir Edge por lectura cp1252 de expected-project.json; se fijó UTF-8 en el auxiliar privado y se conservó el intento. Se ejecutó de nuevo start → Edge resume PASS (cuatro cuentas y proyecto idéntico) → snapshot SQL igual → stop final. La exportación pública write-sql.json también falló inicialmente por cp1252 y quedó vacía; fue regenerada desde el snapshot original privado retenido, sin atribuir otra ejecución. Todos los JSON públicos se validan al cierre.
+
+Perfiles: move-admin full ambos clientes; move-second read/edit sin delete ambos; move-reader read clienteA; move-technician read/delete sin edit clienteA. Cuatro claves aleatorias distintas; provisión mediante reset nativo. Dos clientes con idéntico nombre y UUID distintos, identificables por Rack origen/Rack destino (A) y Otro sitio/Sin otro destino (B). Sus UUID/roles figuran en resume-sql.json sin claves. Inventario:3 sitios,3 edificios,3 salas,2 racks,7 dispositivos,5 grupos,10 puertos,2 cables/4 extremos. El marcador permanece en un puerto Dose; no cambia el nombre homónimo del cliente.
+
+Pins: CANDIDATE.json b0135e39cdbbc98d6730f0f1c6e308d49a112fa42915e00df2b0b6d15a875a4e; DLL92b5a962fddbf4dcf2c4e146e81d0d7f5dee6adcd76aa0902239160e490e735d; frontend5294fd87a263ec700a4901466535070f270b0db943f69997a62985cb128f4c0e. Se validan los77 archivos y el conjunto exacto, además del manifiesto. source-pins.json contiene todos los hashes y las cinco rutas nuevas únicas, idénticas en ROOT y R. No hubo sexta fuente nueva; hay10 archivos físicos por los espejos.
+
+Limitaciones: HTTP loopback Development; proveedor MFA false sólo en este proceso. No instalaciones, builds, dependencias, certificados, claves MFA, servicios externos, D, VM ni QA anterior. No reinicio de Windows. El open visible se ensayó con mocks; no se mostró al usuario. Las pruebas relevantes fueron guardas, Edge y PostgreSQL del auxiliar; no se ejecutó una suite global ni se volvió a ejecutar producto que ya estaba congelado. Revisión independiente a cargo del coordinador; QA manual final de Wascar pendiente. No cambia la métrica de cierre global.

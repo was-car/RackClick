@@ -1,0 +1,572 @@
+--- /dev/null
++++ development/server/tests/test_i05_connections_gui.py
+@@ -0,0 +1,104 @@
++"""I05: current Click-Click/reconnection/two GUI actors, isolated PG17/schema49.
++
++No product changes, builds, previous labs, installed QA or VM access. Raw rows,
++credentials, tracebacks and browser HTTP details remain private under .local.
++"""
++import argparse,hashlib,json,sys,time,uuid
++from pathlib import Path
++ROOT=Path(__file__).resolve().parents[3]
++sys.path.insert(0,str(ROOT/'tools/windows'))
++import pg_support as pg
++from windows_job import run_isolated
++from test_i03_faces_gui import configure
++from test_i03_group_role_matrix import MatrixLab
++from test_inventory_movement_gui import fixture as seed,durable,project_by_id
++
++def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
++def atomic(lab,db):
++ tables=['customer','operation','audit_event',*durable(lab,db)]
++ return {t:lab.sql(db,f"SELECT COALESCE(jsonb_agg(to_jsonb(t) ORDER BY to_jsonb(t)::text),'[]') FROM {t} t")for t in tables}
++
++def fixture(lab,db,dll,scenario):
++ ids,password=seed(lab,db,dll);house=lab.sql(db,'SELECT id FROM systemhaus')
++ ids.update({k:str(uuid.uuid4())for k in ['site','building','room','dose','final','gd','ge','foreignRack','foreignDevice','foreignGroup','foreignPort','occupied']})
++ q=[f"INSERT INTO inventory_site(id,systemhaus_id,customer_id,name) VALUES('{ids['site']}','{house}','{ids['customer']}','I05 Site');",
++ f"INSERT INTO inventory_building(id,systemhaus_id,customer_id,site_id,name) VALUES('{ids['building']}','{house}','{ids['customer']}','{ids['site']}','I05 Building');",
++ f"INSERT INTO inventory_room(id,systemhaus_id,customer_id,building_id,name) VALUES('{ids['room']}','{house}','{ids['customer']}','{ids['building']}','I05 Room');"]
++ for key,kind in [('dose','dose'),('final','endDevice')]:
++  group=ids['gd'if key=='dose'else'ge'];q.append(f"INSERT INTO inventory_device(id,systemhaus_id,customer_id,kind,room_id,name,size_u,sort_order,properties)VALUES('{ids[key]}','{house}','{ids['customer']}','{kind}','{ids['room']}','I05 {key}',NULL,0,'{{}}');")
++  q.append(f"INSERT INTO inventory_port_group(id,systemhaus_id,customer_id,device_id,type,name,prefix,sort_order)VALUES('{group}','{house}','{ids['customer']}','{ids[key]}','rj45','Room RJ45','R',0);")
++  for n in range(1,5):
++   k=('d'if key=='dose'else'e')+str(n);ids[k]=str(uuid.uuid4());status='reserved'if k in ['d3','d4']else'free';q.append(f"INSERT INTO inventory_port(id,systemhaus_id,customer_id,device_id,group_id,type,gn,sort_order,label,status,poe,face,properties)VALUES('{ids[k]}','{house}','{ids['customer']}','{ids[key]}','{group}','rj45',{n},{n-1},'I05 room {k}','{status}',false,'front','{{}}');")
++ for key in ['a','b','c']:
++  for n in range(3,13):
++   k=key+str(n);ids[k]=str(uuid.uuid4());status='disabled'if k=='c3'else'faulty'if k=='c4'else'reserved'if k in ['a6','b6','c5','c6']else'free'
++   face='rear'if n==10 and key in ['a','b']else'front'
++   q.append(f"INSERT INTO inventory_port(id,systemhaus_id,customer_id,device_id,group_id,type,gn,sort_order,label,status,poe,face,properties)VALUES('{ids[k]}','{house}','{ids['customer']}','{ids[key]}','{ids['g'+key]}','rj45',{n},{n-1},'I05 {k}','{status}',false,'{face}','{{}}');")
++ q += [f"INSERT INTO inventory_connection(id,systemhaus_id,customer_id,note,color,patch,properties)VALUES('{ids['occupied']}','{house}','{ids['customer']}','Occupied neighbour','#112233','planned','{{}}');",
++       f"INSERT INTO inventory_connection_endpoint VALUES('{house}','{ids['customer']}','{ids['occupied']}',0,'{ids['pc']}'),('{house}','{ids['customer']}','{ids['occupied']}',1,'{ids['pc2']}');",
++       f"INSERT INTO inventory_rack(id,systemhaus_id,customer_id,name,size_u,location,properties)VALUES('{ids['foreignRack']}','{house}','{ids['other']}','Foreign I05 rack',12,'','{{}}');",
++       f"INSERT INTO inventory_device(id,systemhaus_id,customer_id,kind,rack_id,name,size_u,sort_order,properties)VALUES('{ids['foreignDevice']}','{house}','{ids['other']}','rackEquipment','{ids['foreignRack']}','Foreign I05 device',1,0,'{{}}');",
++       f"INSERT INTO inventory_port_group(id,systemhaus_id,customer_id,device_id,type,name,prefix,sort_order)VALUES('{ids['foreignGroup']}','{house}','{ids['other']}','{ids['foreignDevice']}','rj45','Foreign','F',0);",
++       f"INSERT INTO inventory_port(id,systemhaus_id,customer_id,device_id,group_id,type,gn,sort_order,label,status,poe,face,properties)VALUES('{ids['foreignPort']}','{house}','{ids['other']}','{ids['foreignDevice']}','{ids['foreignGroup']}','rj45',1,0,'Foreign port','free',false,'front','{{}}');"]
++ # Two independent non-global editors, scoped to the current customer only.
++ for key,name in [('techOne','i05-technician-a'),('techTwo','i05-technician-b')]:
++  ids[key]=str(uuid.uuid4());group=str(uuid.uuid4())
++  q += [f"INSERT INTO app_user(id,systemhaus_id,username,password_hash)SELECT '{ids[key]}',systemhaus_id,'{name}',password_hash FROM app_user WHERE username='move-admin';",
++        f"INSERT INTO user_group VALUES('{group}','{house}','{name}');",
++        f"INSERT INTO user_group_member VALUES('{house}','{ids[key]}','{group}');"]
++  for capability,customer in [('systemhaus.read','NULL'),('inventory.read',pg.literal(ids['customer'])),('inventory.edit',pg.literal(ids['customer']))]:
++   q.append(f"INSERT INTO permission_grant VALUES('{uuid.uuid4()}','{house}','{group}','{capability}',{customer},NULL);")
++ ids['scenario']=scenario;lab.sql(db,'BEGIN;'+''.join(q)+'COMMIT;',sensitive=True)
++ return ids,password
++
++def main():
++ p=argparse.ArgumentParser();p.add_argument('--workspace',type=Path,required=True);p.add_argument('--candidate',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--scenario',choices=['matrix','reconnect','race'],required=True);a=p.parse_args()
++ c=a.candidate.resolve(strict=True);c.relative_to(ROOT/'.local');a.output=a.output.resolve();a.output.relative_to(ROOT/'.local');a.output.mkdir(parents=True,exist_ok=False);pg.protect_directory(a.output)
++ manifest=json.loads((c/'CANDIDATE.json').read_text('utf-8'));assert manifest['schema']==49
++ assert manifest['serverSha256']=='92b5a962fddbf4dcf2c4e146e81d0d7f5dee6adcd76aa0902239160e490e735d'
++ assert manifest['frontendSha256']=='5294fd87a263ec700a4901466535070f270b0db943f69997a62985cb128f4c0e'
++ for r in manifest['files']:assert sha(c/r['path'])==r['sha256']
++ dll=c/'server/RackClick.Server.dll';tools=configure(a.workspace.resolve(strict=True),a.output,dll)
++ lab=MatrixLab('i05-'+a.scenario);tick=time.monotonic();record=dict(result='FAIL',scenario=a.scenario,schema=49,serverSha256=sha(dll),frontendSha256=sha(c/'frontend/app.js'),fixtureCreatedBy='SQL synthetic; connection actions through real Edge GUI, specified setup/negative API calls separate',dAccessed=False,vmAccessed=False,buildExecuted=False)
++ try:
++  with lab:
++   db=lab.create_database(a.scenario);ids,password=fixture(lab,db,dll,a.scenario);lab.grant_runtime(db)
++   before=durable(lab,db);op=int(lab.sql(db,'SELECT count(*) FROM operation'));audit=int(lab.sql(db,'SELECT count(*) FROM audit_event'))
++   server=lab.start_server(db,dll=dll,frontend=c/'frontend');env=lab.environment();env.update(RACKCLICK_TEST_ORIGIN=server.origin,RACKCLICK_TEST_USERNAME='i05-technician-a',RACKCLICK_TEST_PASSWORD=password,RACKCLICK_TEST_OUTPUT=str(a.output),RACKCLICK_FIXTURE=json.dumps(ids))
++   browser=ROOT/'development/frontend/tests/browser-i05-connections.mjs'
++   with(a.output/'browser.private.log').open('wb')as log:done=run_isolated([str(tools['node']),str(browser)],env=env,cwd=ROOT/'development/frontend',stdout=log,stderr=log,timeout=240)
++   assert done.returncode==0,'Browser failed; see retained private output'
++   expected=json.loads((a.output/'expected-project.json').read_text('utf-8'));observed=json.loads((a.output/'observations.json').read_text('utf-8'))
++   assert int(lab.sql(db,'SELECT count(*) FROM operation'))==op+observed['commits']
++   assert int(lab.sql(db,'SELECT count(*) FROM audit_event'))==audit+observed['commits']
++   after=durable(lab,db)
++   for table in before:
++    if table not in ['inventory_connection','inventory_connection_endpoint','inventory_port']:assert before[table]==after[table],table
++   allowed={ids['a8']}if a.scenario=='matrix'else{ids['pa']}if a.scenario=='reconnect'else set()
++   expected_ports=json.loads(json.dumps(before['inventory_port']))
++   for row in expected_ports:
++    if row['id']in allowed:row['status']='disabled'if a.scenario=='matrix'else'reserved'
++   assert expected_ports==after['inventory_port']
++   # Negatives for actual client boundary and every blocked target, using the
++   # exact current cable and revision. Check all public rows, operation/audit.
++   client=pg.Client(server);assert client.login('i05-technician-a',password).status==200;client.actor_id=ids['techOne'];neg=[]
++   for target in ['foreignPort','c3','c4']:
++    state=atomic(lab,db);headers={'If-Match':'"'+str(expected['revision'])+'"','Idempotency-Key':str(uuid.uuid4()),'X-RackClick-Actor':ids['techOne']}
++    response=client.request('POST',f"/api/v1/customers/{ids['customer']}/commands",{'type':'connections.reconnect','payload':{'connectionId':ids['cable'],'keepPortId':ids['pa'],'newPortId':ids[target],'confirmedReservedPortIds':[ids['pa']]if a.scenario=='reconnect'else[]}},headers)
++    error=response.json().get('error');assert (response.status,error)==((404,'not_found')if target=='foreignPort'else(409,'port_blocked')),(response.status,error);assert atomic(lab,db)==state;neg.append(dict(target=target,http=response.status,error=error,allPublicRowsExact=True))
++   if a.scenario=='matrix':
++    state=atomic(lab,db);response=client.request('POST',f"/api/v1/customers/{ids['customer']}/commands",{'type':'connections.create','payload':{'fromPortId':ids['a8'],'toPortId':ids['c11']}},{'If-Match':'"'+str(expected['revision'])+'"','Idempotency-Key':str(uuid.uuid4()),'X-RackClick-Actor':ids['techOne']})
++    assert(response.status,response.json().get('error'))==(409,'port_blocked');assert atomic(lab,db)==state;neg.append(dict(target='disabled_origin',http=409,error='port_blocked',allPublicRowsExact=True))
++   server.close();server=lab.start_server(db,dll=dll,frontend=c/'frontend');reader=pg.Client(server);assert reader.login('i05-technician-b',password).status==200
++   response=reader.request('GET',f"/api/v1/customers/{ids['customer']}/project");assert response.status==200 and project_by_id(response.json())==project_by_id(expected)
++   assert durable(lab,db)==after
++   record.update(result='PASS',postgresql=lab.sql('postgres','SHOW server_version'),commits=observed['commits'],observations=observed,nineInventoryTablesCompared=True,operationAuditExactlyOnce=True,apiNegatives=neg,secondAccountRestartPersistence=True)
++ except Exception as error:
++  import traceback
++  (a.output/'failure.private.log').write_text(traceback.format_exc(),'utf-8');record['failureType']=type(error).__name__
++ finally:
++  for r in manifest['files']:assert sha(c/r['path'])==r['sha256']
++  record.update(candidateUnchanged=True,labStopped=not lab.running,serversStopped=all(s.process.poll()is not None for s in lab.servers),seconds=round(time.monotonic()-tick,3),sourcePins={str(p.relative_to(ROOT)).replace('\\','/'):sha(p)for p in [Path(__file__),ROOT/'development/frontend/tests/browser-i05-connections.mjs']})
++  (a.output/'result.json').write_text(json.dumps(record,ensure_ascii=False,indent=2)+'\n','utf-8')
++ print(json.dumps({k:v for k,v in record.items()if k not in ['observations']},ensure_ascii=False));return 0 if record['result']=='PASS'and record['labStopped']and record['serversStopped']else 1
++if __name__=='__main__':raise SystemExit(main())
+--- /dev/null
++++ development/frontend/tests/browser-i05-connections.mjs
+@@ -0,0 +1,85 @@
++import assert from 'node:assert/strict';
++import {writeFile} from 'node:fs/promises';
++import path from 'node:path';
++import {runScenario,infrastructure,snapshot,saved,submit,normalize} from './browser-quince-support.mjs';
++
++await runScenario(async({first,session,checks,fixture:f,out,shot,responses})=>{
++ await infrastructure(first);const initial=await snapshot(first),original=initial.connections.find(c=>c.id===f.cable),neighbour=initial.connections.find(c=>c.id===f.occupied);
++ const facts={scenario:f.scenario,commits:0,steps:[],guiActors:['i05-technician-a','i05-technician-b'],raceOrdering:'Two GUI drafts on same revision; first committed before second submission; actual concurrent API race reused separately'};
++ const sent=[];
++ function watch(t,actor){t.ws.addEventListener('message',event=>{const d=JSON.parse(event.data),r=d.params?.request;if(d.method==='Network.requestWillBeSent'&&r?.method==='POST'&&/\/commands$/.test(new URL(r.url).pathname)){sent.push({actor,type:JSON.parse(r.postData).type});}});}
++ watch(first,'technician-a');
++ const commands=()=>sent.length;
++ async function idle(t){await t.wait(`!document.querySelector('.rc-inventory-toolbar button:disabled')`,'idle journal and toolbar');}
++ async function refresh(t){await t.evaluate(`(()=>{const b=[...document.querySelectorAll('.rc-inventory-toolbar button')].find(e=>e.textContent.trim()==='Actualizar');if(!b)throw Error('inventory refresh missing');b.click()})()`);await idle(t);await t.wait(`document.querySelector('.rc-inventory-toolbar [role=status]')?.textContent==='Cargado desde el servidor'`,'current snapshot loaded');}
++ async function port(t,id){
++  const p=initial.ports.find(p=>p.id===id);assert.ok(p);const d=initial.devices.find(d=>d.id===p.deviceId);
++  await t.button('Gestionar infraestructura');await idle(t);
++  if(d.rackId){await t.click(`[data-rack-id="${d.rackId}"] .rc-rack-open`);await t.wait(`!!document.querySelector('#rack-detail-export')`,'rack opened');await t.click(`[data-face="${p.face==='rear'?'rear':'front'}"]`);}
++  const sel=d.rackId?`[data-vport="${id}"]`:`[data-room-port="${id}"]`;
++  await t.wait(`(()=>{const e=document.querySelector(${JSON.stringify(sel)});return e&&e.getBoundingClientRect().width>0&&e.getBoundingClientRect().height>0})()`,'visible real port UUID');
++  await t.evaluate(`(()=>{const e=document.querySelector(${JSON.stringify(sel)});e.scrollIntoView({block:'center'});e.dispatchEvent(new MouseEvent('click',{bubbles:true}))})()`);
++ }
++ async function noChange(label,action,{noPost=false}={}){const before=await snapshot(first),count=commands();await action();await idle(first);assert.deepEqual(normalize(await snapshot(first)),normalize(before),label);if(noPost)assert.equal(commands(),count,label+' no POST');facts.steps.push({label,unchanged:true,noPost});}
++ async function newCable(label,from,to){const before=await snapshot(first);await port(first,from);await port(first,to);await saved(first);const after=await snapshot(first);assert.equal(after.revision,before.revision+1);const added=after.connections.filter(c=>!before.connections.some(old=>old.id===c.id));assert.equal(added.length,1);assert.deepEqual(new Set([added[0].fromPortId,added[0].toPortId]),new Set([from,to]));for(const c of before.connections)assert.deepEqual(after.connections.find(x=>x.id===c.id),c);facts.commits++;facts.steps.push({label,from,to,connectionId:added[0].id,revisionDelta:1});}
++ async function api(t,type,payload){return t.evaluate(`(async()=>{const me=await fetch('/api/v1/me').then(r=>r.json()),p=await fetch('/api/v1/customers/${f.customer}/project').then(r=>r.json());const r=await fetch('/api/v1/customers/${f.customer}/commands',{method:'POST',headers:{'Content-Type':'application/json','X-RackClick-CSRF':me.csrf,'X-RackClick-Actor':me.user.id,'If-Match':'"'+p.revision+'"','Idempotency-Key':crypto.randomUUID()},body:JSON.stringify({type:${JSON.stringify(type)},payload:${JSON.stringify(payload)}})});return{status:r.status,error:r.ok?null:(await r.json()).error}})()`);}
++ async function beginReconnect(){
++  await first.evaluate(`(()=>{const b=[...document.querySelectorAll('.rc-connections .ir-connection-card')].find(e=>e.textContent.includes('Cable literal'));if(!b)throw Error('original cable card missing');b.click()})()`);
++  await first.wait(`document.querySelectorAll('.rc-connections .ir-inspector .rc-inline-buttons button').length===4`,'cable actions');
++  await first.evaluate(`document.querySelectorAll('.rc-connections .ir-inspector .rc-inline-buttons button')[2].click()`);
++  await first.wait(`document.querySelector('.ir-connect-hint')?.textContent.includes('Conservar este extremo')`,'keep original endpoint');
++ }
++ const second=await session('i05-technician-b');watch(second,'technician-b');await infrastructure(second);
++ if(f.scenario==='matrix'){
++  await newCable('local rack front',f.a3,f.b3);
++  await newCable('cross rack same customer',f.a4,f.c8);
++  await newCable('rack to room Dose',f.a5,f.d1);
++  await newCable('room Dose to room final',f.d2,f.e1);
++  await newCable('rear face UUIDs',f.a10,f.b10);
++  await port(first,f.a6);first.acceptDialog=false;
++  await noChange('reserved both endpoints confirmation cancelled',()=>port(first,f.c6),{noPost:true});
++  assert.ok(await first.evaluate(`!!document.querySelector('.ir-connect-hint')`));first.acceptDialog=true;
++  const before=await snapshot(first);await port(first,f.c6);await saved(first);const after=await snapshot(first);assert.equal(after.revision,before.revision+1);assert.ok(after.connections.some(c=>new Set([c.fromPortId,c.toPortId]).has(f.a6)&&new Set([c.fromPortId,c.toPortId]).has(f.c6)));facts.commits++;facts.steps.push({label:'reserved both endpoints confirmed',revisionDelta:1});
++  for(const [label,from,to]of[['reserved local',f.a11,f.b6],['reserved rack-room',f.a12,f.d3],['reserved room-room origin',f.d4,f.e4]]){
++   await port(first,from);first.acceptDialog=false;await noChange(label+' cancelled',()=>port(first,to),{noPost:true});first.acceptDialog=true;
++   const before=await snapshot(first);await port(first,to);await saved(first);const after=await snapshot(first);assert.equal(after.revision,before.revision+1);assert.ok(after.connections.some(c=>[c.fromPortId,c.toPortId].includes(from)&&[c.fromPortId,c.toPortId].includes(to)));facts.commits++;facts.steps.push({label:label+' confirmed',revisionDelta:1});
++  }
++  for(const key of ['c3','c4'])await noChange('new connection blocked '+key,async()=>{await port(first,f[key]);await first.wait(`document.querySelector('.rc-inventory > [role=alert]')?.textContent.includes('deshabilitado o defectuoso')`,'blocked port message');},{noPost:true});
++  await port(first,f.a8);assert.ok(await first.evaluate(`document.querySelector('.ir-connect-hint')?.textContent.includes('I05 a8')`));
++  assert.equal((await api(second,'ports.update',{deviceId:f.a,groupId:f.ga,groupType:'rj45',portIds:[f.a8],changes:{status:'disabled'}})).status,200);facts.commits++;
++  const beforeStale=await snapshot(first);await port(first,f.c11);await idle(first);await first.wait(`document.querySelector('.rc-inventory > [role=alert]')?.textContent.includes('Otra sesión')`,'origin stale revision explained');assert.deepEqual(normalize(await snapshot(first)),normalize(beforeStale));assert.ok(await first.evaluate(`document.querySelector('.ir-connect-hint')?.textContent.includes('I05 a8')`));
++  facts.steps.push({label:'selected origin changed by other actor; stale revision rejected',unchanged:true,intentionPreserved:true});
++  await first.button('Quitar selección');await refresh(first);
++  await noChange('origin now disabled is rejected before selecting',()=>port(first,f.a8),{noPost:true});
++  const beforeApi=await snapshot(first);const rejected=await api(first,'connections.create',{fromPortId:f.a8,toPortId:f.c11});assert.deepEqual(rejected,{status:409,error:'port_blocked'});assert.deepEqual(normalize(await snapshot(first)),normalize(beforeApi));facts.steps.push({label:'current revision disabled origin revalidated by server',http:rejected.status,error:rejected.error,unchanged:true});
++ }else if(f.scenario==='reconnect'){
++  await beginReconnect();await noChange('cancel reconnect mode',()=>first.button('Quitar selección'),{noPost:true});assert.equal(await first.evaluate(`!!document.querySelector('.ir-connect-hint')`),false);
++  for(const key of ['pc','c3','c4']){
++   await beginReconnect();await noChange('reconnect target '+key,async()=>{await port(first,f[key]);await first.wait(`!!document.querySelector('.rc-inventory > [role=alert]')`,'reconnect rejected');},{noPost:key!=='pc'});
++   const current=await snapshot(first);assert.deepEqual(current.connections.find(c=>c.id===f.cable),original);assert.deepEqual(current.connections.find(c=>c.id===f.occupied),neighbour);await first.button('Quitar selección');
++  }
++  await beginReconnect();first.acceptDialog=false;await noChange('reserved target reconnect cancelled',()=>port(first,f.c5),{noPost:true});first.acceptDialog=true;
++  let before=await snapshot(first);await port(first,f.c5);await saved(first);let current=await snapshot(first);assert.equal(current.revision,before.revision+1);let cable=current.connections.find(c=>c.id===f.cable);assert.deepEqual(cable,{...original,toPortId:f.c5});assert.deepEqual(current.connections.find(c=>c.id===f.occupied),neighbour);facts.commits++;facts.steps.push({label:'reserved target reconnect confirmed',sameCableAndMetadata:true,revisionDelta:1});
++  assert.equal((await api(second,'ports.update',{deviceId:f.a,groupId:f.ga,groupType:'rj45',portIds:[f.pa],changes:{status:'reserved'}})).status,200);facts.commits++;await refresh(first);
++  await beginReconnect();first.acceptDialog=false;await noChange('reserved retained endpoint requires confirmation',()=>port(first,f.c11),{noPost:true});first.acceptDialog=true;
++  before=await snapshot(first);await port(first,f.c11);await saved(first);current=await snapshot(first);assert.equal(current.revision,before.revision+1);assert.deepEqual(current.connections.find(c=>c.id===f.cable),{...original,toPortId:f.c11});assert.deepEqual(current.connections.find(c=>c.id===f.occupied),neighbour);facts.commits++;facts.steps.push({label:'reserved retained endpoint confirmed',sameCableAndMetadata:true,revisionDelta:1});
++  assert.equal(await first.evaluate(`!!document.querySelector('[data-vport="${f.foreignPort}"],[data-room-port="${f.foreignPort}"]')`),false);facts.steps.push({label:'other customer target absent from GUI',notExposed:true});
++ }else{
++  async function draft(t,source,target){await t.click('[data-open-connection-batch]');await t.wait(`!!document.querySelector('[data-connection-batch]')`,'batch form');await t.field('[name=pair-0-from-group]',source===f.a9?f.ga:f.gb);await t.field('[name=pair-0-from-port]',source);await t.field('[name=pair-0-to-group]',f.gc);await t.field('[name=pair-0-to-port]',target);}
++  await draft(first,f.a9,f.c9);await draft(second,f.b9,f.c9);
++  await submit(second);await saved(second);facts.commits++;
++  const winner=await snapshot(second);assert.equal(winner.revision,initial.revision+1);assert.equal(winner.connections.length,initial.connections.length+1);
++  await submit(first);await first.wait(`document.querySelector('dialog [role=alert]')?.textContent.includes('Otra sesión')`,'second GUI technician conflict');assert.equal(await first.evaluate(`document.querySelector('[name=pair-0-from-port]').value`),f.a9);assert.equal(await first.evaluate(`document.querySelector('[name=pair-0-to-port]').value`),f.c9);assert.equal(await first.evaluate(`document.querySelector('dialog button[type=submit]').disabled`),true);assert.deepEqual(normalize(await snapshot(first)),normalize(winner));
++  facts.steps.push({label:'two real scoped GUI drafts same port; one success, one explained conflict',loserDraftIntact:true,submissionBlockedUntilReload:true});
++  await first.button('Cargar datos actuales');await first.wait(`!document.querySelector('dialog button[type=submit]').disabled&&!document.querySelector('dialog [role=alert]')`,'revalidated draft');
++  await submit(first);await first.wait(`!!document.querySelector('dialog [role=alert]')`,'occupied refreshed target rejected');assert.deepEqual(normalize(await snapshot(first)),normalize(winner));assert.equal(await first.evaluate(`document.querySelector('[name=pair-0-from-port]').value`),f.a9);
++  await first.field('[name=pair-0-to-port]',f.c11);await submit(first);await saved(first);facts.commits++;
++  const after=await snapshot(first);assert.equal(after.connections.length,initial.connections.length+2);assert.equal(after.revision,initial.revision+2);assert.equal(after.connections.filter(c=>[c.fromPortId,c.toPortId].includes(f.c9)).length,1);facts.steps.push({label:'explicit new target after review commits once',oldWinnerPreserved:true});
++ }
++ const expected=await snapshot(first);assert.deepEqual(expected.connections.find(c=>c.id===f.occupied),neighbour);
++ if(f.scenario!=='reconnect')assert.deepEqual(expected.connections.find(c=>c.id===f.cable),original);
++ await refresh(second);assert.deepEqual(normalize(await snapshot(second)),normalize(expected));
++ await first.send('Page.reload');await first.wait(`!!document.querySelector('.ir-nav')`,'reload login retained');await infrastructure(first);assert.deepEqual(normalize(await snapshot(first)),normalize(expected));
++ await shot(first,'i05-'+f.scenario+'.png');
++ facts.sentCommandTypes=sent;await writeFile(path.join(out,'expected-project.json'),JSON.stringify(expected,null,2));await writeFile(path.join(out,'observations.json'),JSON.stringify(facts,null,2));checks.push(...facts.steps.map(s=>s.label));
++});
+--- /dev/null
++++ development/server/tests/test_i05_existing_focus.py
+@@ -0,0 +1,29 @@
++"""Run unchanged connection57/58 and concurrent API race against pinned49."""
++import argparse,hashlib,importlib,json,sys
++from pathlib import Path
++ROOT=Path(__file__).resolve().parents[3]
++from test_i03_faces_gui import configure
++from test_i03_group_role_matrix import MatrixLab
++
++def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
++def main():
++ p=argparse.ArgumentParser();p.add_argument('--workspace',type=Path,required=True);p.add_argument('--candidate',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--scenario',choices=['batch','edit','api-race'],required=True);a=p.parse_args()
++ c=a.candidate.resolve(strict=True);c.relative_to(ROOT/'.local');out=a.output.resolve();out.relative_to(ROOT/'.local');assert not out.exists();out.mkdir(parents=True)
++ m=json.loads((c/'CANDIDATE.json').read_text('utf-8'));assert len(m['files'])==77 and m['schema']==49
++ assert m['serverSha256']=='92b5a962fddbf4dcf2c4e146e81d0d7f5dee6adcd76aa0902239160e490e735d'
++ for r in m['files']:assert sha(c/r['path'])==r['sha256']
++ tools=configure(a.workspace.resolve(strict=True),out,c/'server/RackClick.Server.dll')
++ if a.scenario=='api-race':
++  mod=importlib.import_module('test_inventory_postgres');mod.Lab=MatrixLab;mod.WORKSPACE=ROOT;mod.DEFAULT_DLL=c/'server/RackClick.Server.dll'
++  sys.argv=[mod.__file__,'--filter','test_two_writers_same_port_only_one_cable_commits','--evidence',str(out/'result')]
++ else:
++  mod=importlib.import_module('test_quince_frontend_gui');mod.Lab=MatrixLab;mod.toolchain=lambda:tools
++  sys.argv=[mod.__file__,'--case','57'if a.scenario=='batch'else'58','--dll',str(c/'server/RackClick.Server.dll'),'--frontend',str(c/'frontend'),'--output',str(out/'result')]
++ code=1
++ try:code=mod.main()
++ finally:
++  for r in m['files']:assert sha(c/r['path'])==r['sha256']
++  record=dict(result='PASS'if code==0 else'FAIL',exitCode=code,scenario=a.scenario,schema=49,harness=Path(mod.__file__).relative_to(ROOT).as_posix(),harnessSha256=sha(Path(mod.__file__)),wrapperSha256=sha(Path(__file__)),serverSha256=m['serverSha256'],frontendSha256=m['frontendSha256'],candidateUnchanged=True,dAccessed=False,vmAccessed=False,productChanged=False)
++  (out/'invocation.json').write_text(json.dumps(record,indent=2)+'\n','utf-8')
++ return code
++if __name__=='__main__':raise SystemExit(main())
+--- /dev/null
++++ development/server/tests/test_i05_cable_literal_gui.py
+@@ -0,0 +1,215 @@
++"""I-05.04 / step69: real Windows Edge/HTTP/PG on immutable source49.
++
++New tests for existing behavior, no artificial red phase or product changes.
++Fixture SQL is synthetic; all five inventory edits under test use the GUI.
++Raw logs, new passwords and browser evidence stay in the supplied private path.
++"""
++import argparse
++import base64
++import csv
++import hashlib
++import io
++import json
++import platform
++import sys
++import time
++import traceback
++import uuid
++from datetime import datetime, timezone
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parents[3]
++sys.path.insert(0, str(ROOT / 'development/server/tests'))
++sys.path.insert(0, str(ROOT / 'tools/windows'))
++import pg_support as pg
++from windows_job import run_isolated
++from test_i03_faces_gui import configure
++from test_i03_group_role_matrix import MatrixLab
++from test_inventory_movement_gui import fixture as seed, durable, project_by_id
++from test_inventory_printable_reports_gui import PassiveHtml
++
++SERVER_PIN = '92b5a962fddbf4dcf2c4e146e81d0d7f5dee6adcd76aa0902239160e490e735d'
++FRONTEND_PIN = '5294fd87a263ec700a4901466535070f270b0db943f69997a62985cb128f4c0e'
++NOTE = 'Nota literal <img src=x onerror=globalThis.i05Pwned=1> Ω 😀\nSegunda línea 日本語'
++LABEL_A = '=SUM(1,2) <img src=x onerror=globalThis.i05Pwned=1> Ω 東京'
++LABEL_B = "'literal <svg onload=globalThis.i05Pwned=1> Ä 😀"
++
++
++def sha(path):
++    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
++
++
++def canon(value):
++    return {key: sorted(json.dumps(row, sort_keys=True, ensure_ascii=True) for row in rows)
++            for key, rows in value.items()}
++
++
++def digest(value):
++    return hashlib.sha256(json.dumps(value, sort_keys=True, ensure_ascii=True).encode()).hexdigest()
++
++
++def inputs():
++    names = [Path(__file__), ROOT / 'development/frontend/tests/browser-i05-cable-literal.mjs',
++             ROOT / 'development/frontend/tests/browser-quince-support.mjs',
++             *[ROOT / 'development/server/tests' / n for n in ['pg_support.py',
++               'test_i03_faces_gui.py', 'test_i03_group_role_matrix.py',
++               'test_inventory_movement_gui.py', 'test_inventory_printable_reports_gui.py']],
++             ROOT / 'tools/windows/windows_job.py']
++    return {p.relative_to(ROOT).as_posix(): sha(p) for p in names}
++
++
++def fixture(lab, db, dll):
++    ids, password = seed(lab, db, dll)
++    ids.update({key: str(uuid.uuid4()) for key in ['pa3', 'pb3']})
++    house = lab.sql(db, 'SELECT id FROM systemhaus')
++    # All uncolored ports exercise cable/personal-palette precedence; pa alone
++    # retains its explicit color. Existing generic devices remain generic.
++    queries = [f"UPDATE inventory_port SET color=NULL WHERE id<>'{ids['pa']}';"]
++    for port, device, group in [('pa3', 'a', 'ga'), ('pb3', 'b', 'gb')]:
++        queries.append(f"INSERT INTO inventory_port(id,systemhaus_id,customer_id,device_id,group_id,type,gn,sort_order,label,status,poe,watts,color,face,properties) "
++                       f"VALUES('{ids[port]}','{house}','{ids['customer']}','{ids[device]}','{ids[group]}','rj45',3,2,'I05 literal peer','free',false,NULL,NULL,'front','{{\"sentinel\":\"{port}\"}}');")
++    lab.sql(db, 'BEGIN;\n' + '\n'.join(queries) + '\nCOMMIT;', sensitive=True)
++    ids.update(literalNote=NOTE, literalLabelA=LABEL_A, literalLabelB=LABEL_B)
++    return ids, password
++
++
++def public_rows(lab, db):
++    tables = ['customer', 'operation', 'audit_event', *durable(lab, db)]
++    return {table: lab.sql(db, f"SELECT COALESCE(jsonb_agg(to_jsonb(t) ORDER BY to_jsonb(t)::text),'[]') FROM {table} t")
++            for table in tables}
++
++
++def main():
++    parser = argparse.ArgumentParser()
++    parser.add_argument('--workspace', type=Path, required=True)
++    parser.add_argument('--candidate', type=Path, required=True)
++    parser.add_argument('--output', type=Path, required=True)
++    args = parser.parse_args()
++    workspace, candidate, output = args.workspace.resolve(strict=True), args.candidate.resolve(strict=True), args.output.resolve()
++    output.relative_to(ROOT / '.local/i05-6671-20261201')
++    manifest = json.loads((candidate / 'CANDIDATE.json').read_text('utf-8-sig'))
++    assert manifest['schema'] == 49 and manifest['serverSha256'] == SERVER_PIN and manifest['frontendSha256'] == FRONTEND_PIN
++    assert len(manifest['files']) == 77
++    assert all(sha(candidate / r['path']) == r['sha256'] for r in manifest['files'])
++    output.mkdir(parents=True, exist_ok=False)
++    pg.protect_directory(output)
++    dll, frontend = candidate / 'server/RackClick.Server.dll', candidate / 'frontend'
++    tools = configure(workspace, output, dll)
++    started, initial_inputs = time.monotonic(), inputs()
++    record = dict(result='FAIL', step=69, criterion='I-05.04', utc=datetime.now(timezone.utc).isoformat(),
++                  platform=platform.platform(), candidateServer=SERVER_PIN, candidateFrontend=FRONTEND_PIN,
++                  candidateFileCount=77, schema=49, tests=1, buildExecuted=False, productModified=False,
++                  dAccessed=False, vmAccessed=False, realQaAccessed=False, fixtureCreatedBy='SQL synthetic; not GUI creation',
++                  reportScope=['connections CSV (technical English columns)', 'client HTML en', 'client HTML de', 'client HTML es'],
++                  limits=['No PDF/SVG/Excel or all report families/languages.', 'Process restart is ASP.NET only; no Windows reboot.',
++                          'No Wascar manual QA, adoption or physical hardware certification.', 'MFA explicitly disabled only in this source lab.'])
++    lab = MatrixLab('i05-literal69')
++    try:
++        with lab:
++            db = lab.create_database('literal69')
++            ids, password = fixture(lab, db, dll)
++            lab.grant_runtime(db)
++            assert lab.sql(db, 'SELECT max(version) FROM schema_migration') == '49'
++            assert lab.sql(db, f"SELECT rolsuper,rolcreatedb,rolcreaterole,rolreplication,rolbypassrls FROM pg_roles WHERE rolname={pg.literal(db.runtime)}") == 'f|f|f|f|f'
++            assert lab.sql(db, f"SELECT has_schema_privilege({pg.literal(db.runtime)},'public','CREATE'),EXISTS(SELECT FROM pg_tables WHERE schemaname='public' AND tableowner={pg.literal(db.runtime)})") == 'f|f'
++            before = durable(lab, db)
++            server = lab.start_server(db, dll=dll, frontend=frontend)
++            fixture_file = output / 'fixture.private.json'
++            fixture_file.write_text(json.dumps(ids, ensure_ascii=True), 'utf-8')
++            env = lab.environment()
++            env.update(RACKCLICK_TEST_ORIGIN=server.origin, RACKCLICK_TEST_USERNAME='move-admin',
++                       RACKCLICK_TEST_PASSWORD=password, RACKCLICK_TEST_OUTPUT=str(output), RACKCLICK_FIXTURE_PATH=str(fixture_file))
++            with (output / 'browser.private.log').open('wb') as log:
++                result = run_isolated([str(tools['node']), str(ROOT / 'development/frontend/tests/browser-i05-cable-literal.mjs')],
++                                      env=env, cwd=ROOT / 'development/frontend', stdout=log, stderr=log, timeout=360)
++            record['browserExitCode'] = result.returncode
++            assert result.returncode == 0, 'Browser failed; private evidence retained'
++            expected = json.loads((output / 'expected-project.json').read_text('utf-8'))
++            after = durable(lab, db)
++            wanted = json.loads(json.dumps(before))
++            for row in wanted['inventory_port']:
++                if row['id'] == ids['pa']: row['label'] = LABEL_A
++                if row['id'] == ids['pb']: row['label'] = LABEL_B
++            for row in wanted['inventory_connection']:
++                if row['id'] == ids['cable']: row.update(note=NOTE, color='#12ab34', patch='tested')
++            for first, second, color in [('pa2', 'pb2', '#10b981'), ('pa3', 'pb3', '#60a5fa')]:
++                cable = next(c for c in expected['connections'] if c['fromPortId'] == ids[first])
++                assert datetime.fromisoformat(cable['createdAt']).tzinfo is not None
++                assert {k:v for k,v in cable.items() if k != 'createdAt'} == dict(id=cable['id'], fromPortId=ids[first], toPortId=ids[second], note='', color=color, patch='none', properties={})
++                wanted['inventory_connection'].append(dict(id=cable['id'], systemhaus_id=before['inventory_connection'][0]['systemhaus_id'],
++                                                          customer_id=ids['customer'], note='', color=color, patch='none', properties={}, created_at=cable['createdAt']))
++                for ordinal, port in enumerate([ids[first], ids[second]]):
++                    wanted['inventory_connection_endpoint'].append(dict(systemhaus_id=before['inventory_connection'][0]['systemhaus_id'],
++                        customer_id=ids['customer'], connection_id=cable['id'], ordinal=ordinal, port_id=port))
++            assert canon(after) == canon(wanted), 'Nine SQL tables exact except two labels, one cable attributes and two declared new pairs'
++            record.update(sqlNineTablesExact=True, sqlRowCounts={k: len(v) for k,v in after.items()},
++                          sqlBeforeSha256=digest(canon(before)), sqlAfterSha256=digest(canon(after)))
++            reports = json.loads((output / 'downloaded-reports.json').read_text('utf-8'))
++            assert len(reports) == 4
++            receipts = []
++            for result in reports:
++                report = result['report']
++                raw = (output / 'downloads' / report['filename']).read_bytes()
++                assert raw == base64.b64decode(report['contentBase64'])
++                assert len(raw) == report['byteLength'] and sha(output / 'downloads' / report['filename']) == report['sha256']
++                if report['filename'].endswith('.csv'):
++                    assert raw.startswith(b'\xef\xbb\xbf')
++                    rows = list(csv.reader(io.StringIO(raw.decode('utf-8-sig'), newline='')))
++                    assert len(rows) == report['rowCount'] + 1 and report['rowCount'] == 3
++                    mapped = [dict(zip(rows[0], row)) for row in rows[1:]]
++                    cable = next(r for r in mapped if r['connection_id'] == ids['cable'])
++                    assert cable['note'] == NOTE and cable['color'] == '#12ab34'
++                    assert cable['from_label'] == "'" + LABEL_A and cable['to_label'] == "'" + LABEL_B
++                    assert cable['from_port_id'] == ids['pa'] and cable['to_port_id'] == ids['pb']
++                else:
++                    parser = PassiveHtml(); parser.feed(raw.decode('utf-8'))
++                    assert not parser.active and parser.rows == report['rowCount']
++                receipts.append({k: report[k] for k in ['filename', 'sha256', 'byteLength', 'rowCount']} |
++                                dict(reportKind=report['reportKind'], language=report.get('language'),
++                                     requestId=result['requestId'], operationId=result['operationId'], revision=result['revision']))
++            assert lab.sql(db, "SELECT count(*) FROM audit_event WHERE action='reports.csv.generate'") == '1'
++            assert lab.sql(db, "SELECT count(*) FROM audit_event WHERE action='reports.printable.generate'") == '3'
++            assert lab.sql(db, "SELECT count(*) FROM operation WHERE result_json->>'kind'='report'") == '4'
++            admin = pg.Client(server); assert admin.login('move-admin', password).status == 200
++            actor = lab.sql(db, "SELECT id FROM app_user WHERE username='move-admin'")
++            baseline = public_rows(lab, db)
++            rejected = admin.request('POST', f"/api/v1/customers/{ids['customer']}/commands",
++                dict(type='connections.update', payload=dict(connectionId=ids['cable'], color='not-a-color', note='Must not commit')),
++                {'If-Match': f'"{expected["revision"]}"', 'Idempotency-Key': str(uuid.uuid4()), 'X-RackClick-Actor': actor})
++            assert rejected.status == 422 and public_rows(lab, db) == baseline
++            record['invalidColorNegative'] = dict(http=rejected.status, error=rejected.json()['error'], inventoryRevisionOperationAuditUnchanged=True)
++            server.close()
++            restarted = lab.start_server(db, dll=dll, frontend=frontend)
++            for username in ['move-admin', 'move-second']:
++                reader = pg.Client(restarted); assert reader.login(username, password).status == 200
++                response = reader.request('GET', f"/api/v1/customers/{ids['customer']}/project")
++                assert response.status == 200 and project_by_id(response.json()) == project_by_id(expected)
++            reader = pg.Client(restarted); assert reader.login('move-admin', password).status == 200
++            for result in reports:
++                family = 'printable/operations' if result['report']['filename'].endswith('.html') else 'operations'
++                status = reader.request('GET', f"/api/v1/customers/{ids['customer']}/reports/{family}/{result['requestId']}")
++                assert status.status == 200 and status.json()['operation'] == result
++            assert canon(durable(lab, db)) == canon(after)
++            browser = json.loads((output / 'browser.json').read_text('utf-8'))
++            measurements = json.loads((output / 'measurements.json').read_text('utf-8'))
++            record.update(result='PASS', postgres=lab.sql('postgres', 'SHOW server_version'), browser=browser['browser'],
++                          guiCommands=5, inventoryCommits=5, browserChecks=len(browser['checks']), checks=browser['checks'],
++                          reportCount=4, reportReceipts=receipts, measurements=measurements,
++                          processRestartPersistence=True, restartReaders=2, committedReportRecoveryAfterRestart=4,
++                          candidateUnchanged=True, restrictedRuntime=True)
++    except Exception as error:
++        (output / 'failure.private.log').write_text(traceback.format_exc(), 'utf-8')
++        record.update(failureType=type(error).__name__, failure=str(error))
++    finally:
++        record.update(seconds=round(time.monotonic()-started, 3), labStopped=not lab.running,
++                      serversStopped=all(s.process.poll() is not None for s in lab.servers),
++                      candidateUnchanged=all(sha(candidate/r['path']) == r['sha256'] for r in manifest['files']),
++                      testInputsUnchanged=inputs() == initial_inputs, inputs=initial_inputs)
++        if not record['candidateUnchanged'] or not record['testInputsUnchanged']: record['result'] = 'FAIL_INPUTS_CHANGED'
++        (output / 'result.json').write_text(json.dumps(record, indent=2, ensure_ascii=True)+'\n', 'utf-8')
++        print(json.dumps({k:v for k,v in record.items() if k != 'inputs'}, ensure_ascii=True))
++    return 0 if record['result'] == 'PASS' and record['labStopped'] and record['serversStopped'] else 1
++
++
++if __name__ == '__main__':
++    raise SystemExit(main())
+--- /dev/null
++++ development/frontend/tests/browser-i05-cable-literal.mjs
+@@ -0,0 +1,124 @@
++// I-05.04: five actual GUI inventory commands, exact identities and four reports.
++// Catch palette recoloring, HTML interpretation/translation, or changed endpoints.
++import assert from 'node:assert/strict';
++import {mkdir,readFile,writeFile} from 'node:fs/promises';
++import {createHash} from 'node:crypto';
++import {pathToFileURL} from 'node:url';
++import path from 'node:path';
++import {runScenario,infrastructure,snapshot,saved,submit,normalize,poll,CDP} from './browser-quince-support.mjs';
++
++await runScenario(async({first,session,browser,info,fixture:f,out,origin,checks,shot})=>{
++ const commands=[],reports=[],measurements={portPrecedence:[],uiLanguages:[],htmlLanguages:[]};
++ first.ws.addEventListener('message',e=>{const d=JSON.parse(e.data);if(d.method==='Network.requestWillBeSent'&&new URL(d.params.request.url).pathname.endsWith('/commands')&&d.params.request.postData)commands.push(JSON.parse(d.params.request.postData));});
++ const initial=await snapshot(first);let expected=structuredClone(initial);
++ const pair='Other↔Other';
++ async function palette(tab,type,categoryColor,portColor){
++  if(await tab.evaluate(`!!document.querySelector('.ir-crumb-home')`))await tab.click('.ir-crumb-home');
++  await tab.wait(`!!document.querySelector('[data-port-colors-open]')&&!document.querySelector('[data-port-colors-open]').disabled`,'palette available');
++  await tab.click('[data-port-colors-open]');
++  await tab.wait(`!!document.querySelector('[data-port-colors-panel]')&&!document.querySelector('[data-port-colors-save]').disabled`,'port palette');
++  await tab.field('[data-port-colors-input="rj45"]',portColor);
++  await tab.click('[data-port-colors-save]');
++  await tab.wait(`document.querySelector('[data-port-colors-status]')?.dataset.portColorsStatus==='saved'&&!document.querySelector('[data-port-colors-save]').disabled`,'port palette saved');
++  assert.equal((await tab.evaluate(`fetch('/api/v1/me/port-colors').then(r=>r.json())`)).colors.rj45,portColor);
++  await tab.click('dialog[open] [data-palette-tab="categories"]');
++  await tab.wait(`!!document.querySelector('[data-category-colors-panel][open]')&&!document.querySelector('[data-category-colors-save]').disabled`,'category palette');
++  await tab.click(`[data-category-colors-key="${pair}"][data-category-colors-swatch="${categoryColor}"]`);
++  await tab.click('[data-category-colors-save]');
++  await tab.wait(`document.querySelector('[data-category-colors-status]')?.dataset.categoryColorsStatus==='saved'&&!document.querySelector('[data-category-colors-save]').disabled`,'category palette saved');
++  assert.deepEqual((await tab.evaluate(`fetch('/api/v1/me/category-colors').then(r=>r.json())`)).colors,{[pair]:categoryColor});
++  await tab.click('[data-category-colors-close]');await tab.wait(`!document.querySelector('dialog[open]')`,'palette closed');
++ }
++ async function rack(tab,id=f.rackA){await infrastructure(tab);await tab.click(`[data-rack-id="${id}"] .rc-rack-open`);await tab.wait(`!!document.querySelector('#rack-detail-export [data-vport]')`,'rack face');}
++ const hit=(tab,id)=>tab.evaluate(`document.querySelector('[data-vport="${id}"]').dispatchEvent(new MouseEvent('click',{bubbles:true}))`);
++ const strokes=tab=>tab.evaluate(`Object.fromEntries([...document.querySelectorAll('[data-ir-hit]')].map(e=>[e.dataset.irHit,e.getAttribute('stroke')]))`);
++ async function portLabel(id,value){
++  await first.evaluate(`document.querySelector('[data-vport="${id}"]').dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,cancelable:true}))`);
++  await first.wait(`!!document.querySelector('dialog .rc-port-selection')`,'port editor');
++  assert.equal(await first.evaluate(`document.querySelectorAll('dialog .rc-port-selection input:checked').length`),1);
++  await first.field('dialog section > label:nth-of-type(2) select','label');
++  await first.field('dialog section > label:last-child input',value);await submit(first);await saved(first);
++  expected.ports.find(p=>p.id===id).label=value;expected.revision++;
++  assert.deepEqual(normalize(await snapshot(first)),normalize(expected));
++ }
++ async function language(tab,lang){await tab.click('.ir-crumb-home');await tab.wait(`!!document.querySelector('.rc-settings select')&&!document.querySelector('.rc-settings select').disabled`,'language ready on clients home');await tab.field('.rc-settings select',lang);await tab.wait(`document.documentElement.lang===${JSON.stringify(lang)}&&!document.querySelector('.rc-settings select').disabled`,'language saved');await rack(tab);}
++ async function literalUi(tab,lang){
++  const dom=await tab.evaluate(`({connections:document.querySelector('.rc-connections').textContent,titles:[...document.querySelectorAll('[data-vport] title')].map(e=>e.textContent),active:document.querySelectorAll('.rc-inventory img,.rc-inventory script,.rc-inventory [onerror],.rc-inventory [onload]').length,pwned:globalThis.i05Pwned||0})`);
++  assert.ok(dom.connections.includes(f.literalNote));assert.ok(dom.connections.includes(f.literalLabelA));assert.ok(dom.connections.includes(f.literalLabelB));
++  assert.ok(dom.titles.some(t=>t.includes(f.literalLabelA)));assert.ok(dom.titles.some(t=>t.includes(f.literalLabelB)));
++  assert.equal(dom.active,0);assert.equal(dom.pwned,0);assert.deepEqual(normalize(await snapshot(tab)),normalize(expected));
++  measurements.uiLanguages.push(lang);
++ }
++
++ await palette(first,'initial','#10b981','#aabbcc');await rack(first);
++ let visual=await strokes(first);assert.equal(visual[f.pa],'#654321');assert.equal(visual[f.pb],'#abcdef');assert.equal(visual[f.pa2],'#aabbcc');
++ measurements.portPrecedence.push({phase:'before-edit',explicitPort:visual[f.pa],cable:visual[f.pb],personalPalette:visual[f.pa2]});
++ await portLabel(f.pa,f.literalLabelA);await portLabel(f.pb,f.literalLabelB);
++ await first.click('.rc-connections .ir-connection-card');await first.click('.rc-connections .ir-inspector .rc-inline-buttons button');await first.wait(`!!document.querySelector('dialog[open] [name=note]')`,'cable editor');
++ await first.field('[name=note]',f.literalNote);await first.field('[name=color]','#12ab34');await first.field('[name=patch]','tested');await submit(first);await saved(first);
++ Object.assign(expected.connections.find(c=>c.id===f.cable),{note:f.literalNote,color:'#12ab34',patch:'tested'});expected.revision++;
++ assert.deepEqual(normalize(await snapshot(first)),normalize(expected));
++ await hit(first,f.pa2);await hit(first,f.pb2);await saved(first);
++ let current=await snapshot(first),auto=current.connections.find(c=>c.fromPortId===f.pa2);assert.ok(auto);assert.ok(Number.isFinite(Date.parse(auto.createdAt)));const {createdAt:autoCreated,...autoFields}=auto;assert.deepEqual(autoFields,{id:auto.id,fromPortId:f.pa2,toPortId:f.pb2,note:'',color:'#10b981',patch:'none',properties:{}});
++ expected.connections.push(auto);expected.revision++;assert.deepEqual(normalize(current),normalize(expected));
++ await first.click('.ir-next .ir-swatches button[title="#60a5fa"]');await hit(first,f.pa3);await hit(first,f.pb3);await saved(first);
++ current=await snapshot(first);const manual=current.connections.find(c=>c.fromPortId===f.pa3);assert.ok(manual);assert.ok(Number.isFinite(Date.parse(manual.createdAt)));const {createdAt:manualCreated,...manualFields}=manual;assert.deepEqual(manualFields,{id:manual.id,fromPortId:f.pa3,toPortId:f.pb3,note:'',color:'#60a5fa',patch:'none',properties:{}});
++ expected.connections.push(manual);expected.revision++;assert.deepEqual(normalize(current),normalize(expected));await first.click('.ir-next .ir-auto');
++ assert.equal(commands.length,5);assert.deepEqual(commands.map(c=>c.type),['ports.update','ports.update','connections.update','connections.create','connections.create']);
++ assert.equal(commands[3].payload.color,null);assert.equal(commands[4].payload.color,'#60a5fa');
++ checks.push('Five actual GUI commits: two literal port labels, one cable note/manual color edit, automatic creation from category palette and explicit creation overriding it. Exact entire snapshots/revisions after every commit.');
++
++ await palette(first,'changed','#ef4444','#112233');await rack(first);assert.deepEqual(normalize(await snapshot(first)),normalize(expected));
++ visual=await strokes(first);for(const [id,color] of [[f.pa,'#654321'],[f.pb,'#12ab34'],[f.pa2,'#10b981'],[f.pb2,'#10b981'],[f.pa3,'#60a5fa'],[f.pb3,'#60a5fa']])assert.equal(visual[id],color);
++ measurements.portPrecedence.push({phase:'after-palette-change',explicitPort:visual[f.pa],editedCable:visual[f.pb],automaticCable:visual[f.pa2],manualCable:visual[f.pa3]});
++ checks.push('Explicit port > cable > personal type palette; both stored cable colors survive changed category/type palettes, with original UUIDs, endpoint order and properties intact.');
++ for(const lang of ['en','de','es']){await language(first,lang);await literalUi(first,lang);}
++ await first.evaluate(`document.querySelector('#rack-detail-export').scrollIntoView({block:'start'})`);await shot(first,'literal-colors.png');
++ await first.evaluate(`document.querySelector('.rc-connections').scrollIntoView({block:'start'})`);await shot(first,'literal-ui-es.png');
++ await first.send('Page.reload');await first.wait(`!!document.querySelector('[data-customer-id="${f.customer}"]')`,'page reload');await rack(first);await literalUi(first,'es-after-reload');
++ const second=await session('move-second');await rack(second);await literalUi(second,'es-second-account');
++ const secondPalettes=await second.evaluate(`Promise.all([fetch('/api/v1/me/port-colors').then(r=>r.json()),fetch('/api/v1/me/category-colors').then(r=>r.json())])`);assert.deepEqual(secondPalettes.map(p=>p.colors),[{},{}]);
++ visual=await strokes(second);assert.equal(visual[f.pa],'#654321');assert.equal(visual[f.pb],'#12ab34');assert.equal(visual[f.pa2],'#10b981');assert.equal(visual[f.pa3],'#60a5fa');
++ checks.push('Notes and labels remain exact literal HTML/Unicode in UI/tooltips EN/DE/ES, after reload and for a distinct account with empty own palettes; no injected image, handler, script or executed sentinel.');
++
++ const downloads=path.join(out,'downloads');await mkdir(downloads,{recursive:true});const context=(await first.send('Target.getTargetInfo')).targetInfo.browserContextId;
++ await browser.send('Browser.setDownloadBehavior',{behavior:'allow',downloadPath:downloads,browserContextId:context,eventsEnabled:true});
++ async function generate(family){
++  const print=family==='printable',prefix=print?'print':'report';
++  await first.send('Fetch.enable',{patterns:[{urlPattern:origin+'/api/v1/customers/'+f.customer+'/reports/'+(print?'printable':'csv'),requestStage:'Response'}]});
++  await first.click(`[data-${prefix}-generate]`);const held=await poll(()=>first.paused?.shift(),'real report response');assert.equal(held.responseStatusCode,200);
++  const raw=await first.send('Fetch.getResponseBody',{requestId:held.requestId}),result=JSON.parse(raw.base64Encoded?Buffer.from(raw.body,'base64').toString('utf8'):raw.body);reports.push(result);
++  await first.send('Fetch.continueRequest',{requestId:held.requestId});await first.send('Fetch.disable');
++  await first.wait(`document.querySelector('[data-${prefix}-status]')?.dataset.${print?'printStatus':'reportStatus'}==='confirmed'&&!!document.querySelector('[data-${prefix}-download]')`,'report committed before download');
++  await first.click(`[data-${prefix}-download]`);await first.wait(`document.querySelector('[data-${prefix}-status]')?.dataset.${print?'printStatus':'reportStatus'}==='started'`,'download started');
++  const bytes=Buffer.from(result.report.contentBase64,'base64');const actual=await poll(async()=>{try{const b=await readFile(path.join(downloads,result.report.filename));return b.length===bytes.length?b:null}catch{return null}},'exact downloaded bytes');
++  assert.deepEqual(actual,bytes);assert.equal(createHash('sha256').update(actual).digest('hex'),result.report.sha256);assert.deepEqual(normalize(await snapshot(first)),normalize(expected));return result;
++ }
++ await first.click('[data-read-toggle]');await first.wait(`!!document.querySelector('[data-read-summary]')&&!document.querySelector('[data-inventory-read] [aria-busy=true]')`,'read ready');await first.click('[data-read-tab="connections"]');await first.wait(`!!document.querySelector('[data-report-generate]')&&!document.querySelector('[data-inventory-read] [aria-busy=true]')`,'connections read ready');
++ const csv=await generate('csv');assert.equal(csv.report.reportKind,'connections');assert.equal(csv.report.rowCount,3);
++ checks.push('One connections CSV generated/downloaded through real GUI; exact server byteLength/SHA256 retained. Technical English CSV columns are language-neutral, not three translated CSV formats.');
++ await first.click('[data-print-toggle]');await first.field('[data-print-kind]','client');
++ async function renderHtml(result){
++  const target=await browser.send('Target.createTarget',{url:'about:blank',browserContextId:context}),endpoint=new URL(info.webSocketDebuggerUrl);endpoint.protocol='http:';endpoint.pathname='/json/list';endpoint.search='';
++  const tabInfo=await poll(async()=>(await(await fetch(endpoint)).json()).find(t=>t.id===target.targetId),'report tab'),tab=await CDP.open(tabInfo.webSocketDebuggerUrl),requested=[];
++  tab.ws.addEventListener('message',e=>{const d=JSON.parse(e.data);if(d.method==='Network.requestWillBeSent')requested.push(d.params.request.url);});
++  for(const domain of ['Runtime','Network','Page'])await tab.send(domain+'.enable');
++  await tab.send('Page.navigate',{url:pathToFileURL(path.join(downloads,result.report.filename)).href});await tab.wait(`document.body?.dataset.reportKind==='client'`,'downloaded HTML parsed');
++  const dom=await tab.evaluate(`({lang:document.documentElement.lang,rows:document.querySelectorAll('[data-report-row]').length,active:document.querySelectorAll('script,img,iframe,object,embed,form,link,svg,[onerror],[onload]').length,pwned:globalThis.i05Pwned||0,ports:Object.fromEntries([...document.querySelectorAll('[data-report-row="port"]')].map(e=>[e.dataset.id,e.textContent])),cables:Object.fromEntries([...document.querySelectorAll('[data-report-row="connection"]')].map(e=>[e.dataset.id,[...e.cells].map(c=>c.textContent)])),headings:[...document.querySelectorAll('h2')].map(e=>e.textContent)})`);
++  assert.equal(dom.lang,result.report.language);assert.equal(dom.rows,result.report.rowCount);assert.equal(dom.active,0);assert.equal(dom.pwned,0);
++  assert.ok(dom.ports[f.pa].includes(f.literalLabelA));assert.ok(dom.ports[f.pb].includes(f.literalLabelB));
++  const cable=dom.cables[f.cable];assert.equal(cable[3],f.literalNote);assert.ok(cable[1].includes(f.pa)&&cable[1].includes(f.literalLabelA));assert.ok(cable[2].includes(f.pb)&&cable[2].includes(f.literalLabelB));assert.ok(cable[4].includes('#12ab34'));
++  assert.deepEqual(Object.keys(dom.cables).sort(),expected.connections.map(c=>c.id).sort());
++  assert.ok(dom.headings.includes(result.report.language==='de'?'Verbindungen':result.report.language==='es'?'Conexiones':'Connections'));
++  assert.deepEqual(requested.filter(url=>!url.startsWith('file:')&&!url.startsWith('about:')),[]);
++  measurements.htmlLanguages.push({language:dom.lang,rowCount:dom.rows,connectionIds:Object.keys(dom.cables).sort(),literalNoteAndLabels:true,activeElements:0,remoteRequests:0});
++  await tab.evaluate(`document.querySelector('[data-report-section="connections"]').scrollIntoView({block:'start'})`);await shot(tab,'literal-client-'+dom.lang+'.png');await browser.send('Target.closeTarget',{targetId:target.targetId});
++ }
++ for(const lang of ['en','de','es']){await first.field('[data-print-language]',lang);const result=await generate('printable');assert.equal(result.report.reportKind,'client');assert.equal(result.report.language,lang);await renderHtml(result);}
++ assert.deepEqual(normalize(await snapshot(first)),normalize(expected));assert.deepEqual(normalize(await snapshot(second)),normalize(expected));
++ checks.push('Three client HTML reports EN/DE/ES generated/downloaded and parsed in separate Edge file tabs. Notes/labels remain exact text; UUIDs/endpoints/colors preserved, translated headings verified, no active payload or remote requests.');
++ await writeFile(path.join(out,'expected-project.json'),JSON.stringify(expected,null,2)+'\n');
++ await writeFile(path.join(out,'gui-commands.json'),JSON.stringify(commands,null,2)+'\n');
++ await writeFile(path.join(out,'downloaded-reports.json'),JSON.stringify(reports,null,2)+'\n');
++ await writeFile(path.join(out,'measurements.json'),JSON.stringify(measurements,null,2)+'\n');
++});

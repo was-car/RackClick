@@ -202,3 +202,18 @@
 
 .rc-face-details{color:#d5e1ea;background:#17212b}
 .rc-face-details>summary,.rc-model-details>summary{font-size:12px}
+
+/* I07: internal documentation stays separate from external Click-Click. */
+.rc-internal-topology { min-width:0; max-width:100%; overflow-wrap:anywhere; }
+.rc-internal-topology > div { margin-block-start:.75rem; }
+.rc-internal-topology label,.rc-internal-topology-editor label { display:grid; gap:.3rem; min-width:0; margin-block:.6rem; }
+.rc-internal-topology select,.rc-internal-topology-editor select,.rc-internal-topology-editor input:not([type=checkbox]) { min-width:0; width:100%; max-width:100%; }
+.rc-internal-topology-editor { min-width:0; overflow-wrap:anywhere; }
+.rc-internal-topology-editor fieldset { min-width:0; margin-block:.8rem; padding:.7rem; border:1px solid var(--border,#64748b); border-radius:6px; }
+.rc-internal-topology-editor .rc-internal-check { display:flex; align-items:flex-start; gap:.55rem; }
+.rc-internal-check input[type=checkbox] { flex:0 0 auto; margin-block-start:.25rem; }
+.rc-internal-terminal-pair,.rc-internal-trace-controls { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:.75rem; align-items:end; }
+.rc-internal-terminal-label { display:inline-block; margin-inline-end:.8rem; margin-block:.25rem; }
+.rc-internal-topology [data-internal-saved] { padding-inline-start:1.3rem; }
+.rc-internal-topology [data-internal-trace-path] { padding:.6rem; margin-block:.6rem; border-inline-start:3px solid var(--accent,#38bdf8); }
+.rc-internal-topology [data-internal-hop] { margin-block:.6rem; }

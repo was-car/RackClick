@@ -1,0 +1,50 @@
+{
+  "execution": {
+    "result": "PASS",
+    "dAccessed": false,
+    "vmAccessed": false,
+    "freshCluster": true,
+    "scenario": "preparation",
+    "fixture": "synthetic SQL; original commands HTTP; inverse actions GUI",
+    "serverSha256": "92b5a962fddbf4dcf2c4e146e81d0d7f5dee6adcd76aa0902239160e490e735d",
+    "runtimeEvidenceSelectInsertOnly": true,
+    "browserScriptSha256": "e502a1c2d491ce40e290c1c602c940ae4088da4db5337e9366c3432dd2ed2565",
+    "browserScript": "browser-compensation-v2-preparation.mjs",
+    "browserExitCode": 0,
+    "observedScenarioChecks": 1,
+    "initialNativeRows": {
+      "inventory_site": 2,
+      "inventory_building": 2,
+      "inventory_room": 3,
+      "inventory_rack": 2,
+      "inventory_device": 3,
+      "inventory_port_group": 4,
+      "inventory_port": 12,
+      "inventory_connection": 1,
+      "inventory_connection_endpoint": 2
+    },
+    "persistenceAfterServerRestart": true,
+    "postgresql": "17.11",
+    "ownClusterStopped": true,
+    "serversStopped": true,
+    "seconds": 25.906,
+    "inputsUnchanged": true
+  },
+  "checks": [
+    "ACK503 before intention: truthful preparation error, no journal/command/project change; explicit retry confirms exactly one inverse and restores original state."
+  ],
+  "exceptions": [],
+  "delta": {
+    "matrixFrontendAppSha256": "2e79b5e5939d9aea52a9f0be8f70852dde15c6626621ca10dc166ef5c861ae92",
+    "finalFrontendAppSha256": "5294fd87a263ec700a4901466535070f270b0db943f69997a62985cb128f4c0e",
+    "onlyProductDelta": [
+      "development/frontend/src/OperationDialog.jsx"
+    ],
+    "beforeSha256": "a050b1171345672c2d0b97f5d84a6c276d282ab60009e213546a2ae3a354e523",
+    "afterSha256": "498098a85cf18b97e52d4c10bba36660ec61621f92ef9c7080b38a85c77eeb38",
+    "reason": "ACK error before any inventory intention must not claim journal durability",
+    "matrixReexecuted": false,
+    "finalVerification": "full1461 Node plus dedicated HTTP/Edge ACK503 focus",
+    "newDependencies": false
+  }
+}

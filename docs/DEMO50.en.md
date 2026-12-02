@@ -1,3 +1,5 @@
+> **Current schema51 preview:** follow the [illustrated current-source guide](FIRST-STEPS.en.md) and its new Demo50 launcher. The dated standalone loader described below remains historical and is not extended to51. Original inventory bytes and names are preserved.
+
 # Optional50-customer synthetic inventory
 
 This repository includes [DEMO-50-CLIENTES-01](../DEMO-50-CLIENTES-01/), with 50 fictitious customers and their sites, rooms, racks, devices, ports and physical connections. Download or clone the repository, then open `DEMO-50-CLIENTES-01/VER-50-CLIENTES.html` in a browser. Use its search/details controls to inspect each customer and its downloadable JSON. The viewer works locally; no database access is required.

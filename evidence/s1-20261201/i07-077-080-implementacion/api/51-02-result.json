@@ -1,0 +1,235 @@
+{
+  "result": "FAIL",
+  "schemaVersion": 51,
+  "startedUtcMeasured": "2026-12-01T08:24:44.313334+00:00",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "externalManifestSha256": "956fb0e9faa1c28ec9e3861a8ab010fede39040b5185adc02f2fd01fff19dd66",
+  "serverSha256": "2fc06c3b4914fd67673bf735414e5fee6f4f95c6c64bd4c0624b87af5be14b36",
+  "frontendSha256": "12c80b150117882d81d3cc645a671916fd6a7f65866cb7d951fd6ca3b2943563",
+  "candidateFileCount": 79,
+  "sourcePins": {
+    "development/server/tests/test_i07_topology_api.py": "d221701f4599d1ff172169e3ef1a276bea93b463e9d3b5ceb156e1f5d938a032",
+    "development/server/tests/test_i03_faces_gui.py": "ee3d20a9de241d2d86f740de2df3253bf2bc152945ef83cdf2f7a0a2b82c8943",
+    "development/server/tests/test_i03_group_role_matrix.py": "125e84ad480c50ebadb9bd2c0a57edb12352a662d4f6b8d87a85e8eaadf3c92e",
+    "development/server/tests/test_inventory_postgres.py": "44cba628bed789f6c8a3581199d99308ccd29fbf4cf904f0cbb3ce4c32148394",
+    "development/server/tests/pg_support.py": "fa5da11b657660f5335b6b5aef17387f8d0ceca5a1b0b095d2b4a09c8cdb1de5",
+    "development/server/tests/test_postgres.py": "7d996c1dbea61f249fd2313fbeb9ebe4b76b40d19fc8ce4aed12dd0329127f3d"
+  },
+  "selectedCases": [
+    "data-minimal",
+    "data-idc-catalog",
+    "ac-directed",
+    "invalid-atomic",
+    "ac-invalid",
+    "authorization",
+    "lifecycle-duplicate",
+    "replay-persistence",
+    "compensation",
+    "legacy-reserved",
+    "archive-roundtrip",
+    "continuity-controls",
+    "duplicate-compensation",
+    "catalog-compensation"
+  ],
+  "fixture": "New synthetic PG17 bootstrap; mutations and reads use real HTTP",
+  "freshCluster": true,
+  "restrictedRuntime": true,
+  "separateOwner": true,
+  "buildExecuted": false,
+  "productModified": false,
+  "installed": false,
+  "edgeStarted": false,
+  "dAccessed": false,
+  "vmAccessed": false,
+  "realQaAccessed": false,
+  "testsRun": 14,
+  "failures": 2,
+  "errors": 0,
+  "cases": [
+    {
+      "test": "__main__.TopologyApi.test_data_dose_two_cables_persists_internal_step_and_traces_real_ids",
+      "status": "passed",
+      "elapsedSeconds": 8.781
+    },
+    {
+      "test": "__main__.TopologyApi.test_idc_catalog_factory_pairs_and_three_external_cables",
+      "status": "failed",
+      "elapsedSeconds": 6.875
+    },
+    {
+      "test": "__main__.TopologyApi.test_ac_distribution_and_ats_keep_directed_alternatives_unverified",
+      "status": "passed",
+      "elapsedSeconds": 10.61
+    },
+    {
+      "test": "__main__.TopologyApi.test_closed_json_invalid_references_and_reserved_property_are_atomic",
+      "status": "passed",
+      "elapsedSeconds": 16.125
+    },
+    {
+      "test": "__main__.TopologyApi.test_ac_invalid_roles_types_selection_and_duplicate_members_are_atomic",
+      "status": "passed",
+      "elapsedSeconds": 12.844
+    },
+    {
+      "test": "__main__.TopologyApi.test_read_edit_scopes_revocation_and_trace_headers",
+      "status": "passed",
+      "elapsedSeconds": 10.515
+    },
+    {
+      "test": "__main__.TopologyApi.test_retype_reduction_requires_explicit_map_removal_and_duplicate_remaps",
+      "status": "passed",
+      "elapsedSeconds": 7.985
+    },
+    {
+      "test": "__main__.TopologyApi.test_replay_conflict_second_actor_and_process_restart_preserve_layout",
+      "status": "passed",
+      "elapsedSeconds": 9.343
+    },
+    {
+      "test": "__main__.TopologyApi.test_native_compensation_undo_redo_restores_typed_map_and_keeps_cables",
+      "status": "passed",
+      "elapsedSeconds": 8.875
+    },
+    {
+      "test": "__main__.TopologyApi.test_legacy_archive_must_reject_reserved_map_instead_of_promoting_it",
+      "status": "passed",
+      "elapsedSeconds": 6.813
+    },
+    {
+      "test": "__main__.TopologyApi.test_archive_v2_feature_roundtrip_preserves_ids_and_maps_in_new_empty_house",
+      "status": "passed",
+      "elapsedSeconds": 13.594
+    },
+    {
+      "test": "__main__.TopologyApi.test_unmapped_optical_active_hardware_and_documented_cycle_controls",
+      "status": "passed",
+      "elapsedSeconds": 11.531
+    },
+    {
+      "test": "__main__.TopologyApi.test_native_duplicate_undo_redo_preserves_original_and_remaps_new_topology",
+      "status": "passed",
+      "elapsedSeconds": 10.281
+    },
+    {
+      "test": "__main__.TopologyApi.test_native_hardware_catalog_map_adoption_undo_redo_preserves_sealed_ports",
+      "status": "failed",
+      "elapsedSeconds": 6.781
+    }
+  ],
+  "observations": [
+    {
+      "case": "test_data_dose_two_cables_persists_internal_step_and_traces_real_ids",
+      "fixtureReady": true,
+      "externalCables": 2,
+      "dosePorts": 2,
+      "typedUpdateStatus": 200,
+      "typedUpdateError": null,
+      "reservedMapPresent": true,
+      "traceStatus": 200,
+      "fixtureSchema": 51
+    },
+    {
+      "case": "test_ac_distribution_and_ats_keep_directed_alternatives_unverified",
+      "pduInputs": 1,
+      "pduOutputs": 2,
+      "atsAlternativeInputs": 2,
+      "externalCables": 3,
+      "noSourceToSourceTraversal": true,
+      "serviceNotVerified": true,
+      "activeFeedNotDetermined": true
+    },
+    {
+      "case": "test_closed_json_invalid_references_and_reserved_property_are_atomic",
+      "invalidTypedDocuments": 18,
+      "reservedPropertyPatchNegatives": 3,
+      "typedFieldOnReorderRejected": true,
+      "allDurableInventoryJournalOperationAuditExact": true
+    },
+    {
+      "case": "test_ac_invalid_roles_types_selection_and_duplicate_members_are_atomic",
+      "acInvalidDocuments": 10,
+      "incidentPowerRoleEditRejected": true,
+      "allDurableInventoryJournalOperationAuditExact": true
+    },
+    {
+      "case": "test_read_edit_scopes_revocation_and_trace_headers",
+      "readerRead200": true,
+      "readerEdit403": true,
+      "foreignPortAndCustomer404": true,
+      "revokedRead404": true,
+      "revokedEdit403": true,
+      "traceHeadersRevalidated": true
+    },
+    {
+      "case": "test_retype_reduction_requires_explicit_map_removal_and_duplicate_remaps",
+      "incidentRetypeRejected": true,
+      "incidentReductionRejected": true,
+      "explicitEmptyThenRetype": true,
+      "duplicateNewNodeAndPortIds": true
+    },
+    {
+      "case": "test_replay_conflict_second_actor_and_process_restart_preserve_layout",
+      "replaySameReceiptAndExactDurableRows": true,
+      "stale412": true,
+      "keyBody409": true,
+      "secondActorReadsSameLayout": true,
+      "processRestartPersistence": true
+    },
+    {
+      "case": "test_native_compensation_undo_redo_restores_typed_map_and_keeps_cables",
+      "nativePreviewAckUndoRedo": true,
+      "typedMapRestored": true,
+      "externalCableExact": true,
+      "devicePortGroupsAndPortsExact": true
+    },
+    {
+      "case": "test_legacy_archive_must_reject_reserved_map_instead_of_promoting_it",
+      "legacyControlStatus": 200,
+      "reservedLegacyStatus": 422,
+      "fixtureSchema": 51,
+      "plausibleMapOnlyDifference": true
+    },
+    {
+      "case": "test_archive_v2_feature_roundtrip_preserves_ids_and_maps_in_new_empty_house",
+      "plainGlobalFormat": 1,
+      "plainCustomerFormat": 1,
+      "topologyGlobalFormat": 2,
+      "topologyCustomerFormat": 2,
+      "feature": "internalTopologyV1",
+      "destinationFreshBootstrap": true,
+      "emptyDestinationRequired": true,
+      "allEightCollectionsExact": true,
+      "idsMapsCablesExact": true,
+      "destinationUsersUnchanged": true,
+      "backupAndRestoreAuditFormatMatchesArtifact": true
+    },
+    {
+      "case": "test_unmapped_optical_active_hardware_and_documented_cycle_controls",
+      "opticalUnknownContinuity": true,
+      "activeHardwareNoManualBridge": true,
+      "documentedPhysicalCycleAccepted": true,
+      "cycleReadBoundedAndPure": true
+    },
+    {
+      "case": "test_native_duplicate_undo_redo_preserves_original_and_remaps_new_topology",
+      "sourcePorts": 2,
+      "sourceMapExact": true,
+      "copiedRackAndDeviceIdsNew": true,
+      "copiedNodeAndTerminalIdsRemapped": true,
+      "externalCablesNotCopied": true,
+      "originalEightCollectionsPreserved": true,
+      "nativeDuplicateJournalUndoRedo": true,
+      "redoRestoresSameCopiedIdsAndMap": true
+    }
+  ],
+  "fixturesReady": 14,
+  "stoppedAfterSetupFailure": false,
+  "postgresql": "17.11",
+  "candidateUnchanged": true,
+  "labStopped": true,
+  "serversStarted": 16,
+  "serversStopped": true,
+  "seconds": 156.718,
+  "testSourceSha256": "d221701f4599d1ff172169e3ef1a276bea93b463e9d3b5ceb156e1f5d938a032"
+}

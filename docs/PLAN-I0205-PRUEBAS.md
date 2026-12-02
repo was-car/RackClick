@@ -1,3 +1,7 @@
+## Adenda vigente · 18.11.2026
+
+55 y56 están completados técnicamente en fuentes49 y laboratorios. El texto siguiente describe la primera tanda y conserva sus límites históricos; no es el estado actual. Ver [cierre56](PASO-056-GUI-Y-PRUEBAS.md), [manual EN/DE/ES](MANUAL-DESHACER-REHACER-49.md) y evidencia i02-05-cierre. D/VM/instalador48 se conservan;57/aceptación y Windows49 pendientes.
+
 # I-02.05 · Pruebas, GUI y manual de compensación
 
 18.11.2026. Paso56 en ejecución, dependiente de la implementación completa del55. Conservar D y reutilizar la evidencia vigente; sin desplegar ni modificar instalaciones.

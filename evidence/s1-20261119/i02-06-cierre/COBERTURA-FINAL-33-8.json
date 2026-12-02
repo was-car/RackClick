@@ -1,0 +1,1635 @@
+{
+  "date": "2026-11-19",
+  "checkpoint": "I-02.06",
+  "historicalCatalogueSha256": "f7fc6e68f401aaa04cf13a6fad7558274050b56990001e6ed68c1b213daaf793",
+  "sourceSchema": 49,
+  "stableInstallerSchema": 48,
+  "commands": 33,
+  "variants": 8,
+  "scopeReduced": false,
+  "rows": [
+    {
+      "id": "C01",
+      "kind": "command",
+      "command": "building.create",
+      "family": "hierarchy",
+      "variant": null,
+      "source49": "supported_and_tested",
+      "windows48": "new_scope_not_installed",
+      "reason": "Typed evidence plus current revision, identity, effect permission and consent; successful inverse verified",
+      "positiveBackend": {
+        "evidence": "evidence/s1-20261118/i02-04-cierre/COBERTURA-33-8.json",
+        "cases": [
+          "RackClick.Quality.Tests.CompensationInverseIntegrationTests.All32RealOriginalsUndoRedoExactNativeRowsWithNewConsent(command: \"building.create\")",
+          "RackClick.Quality.Tests.CompensationForwardCaptureIntegrationTests.EveryLiteralOriginalCommandCommitsItsBoundNativeEvidenceAndMetadata(command: \"building.create\")"
+        ]
+      },
+      "otherActorGuards": {
+        "evidence": "evidence/s1-20261119/i02-06-cierre/MATRIZ-CAMBIO-AJENO-82.json",
+        "cases": [
+          {
+            "direction": "undo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"building.create\", redo: False)",
+            "outcome": "Passed"
+          },
+          {
+            "direction": "redo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"building.create\", redo: True)",
+            "outcome": "Passed"
+          }
+        ]
+      },
+      "browserQa": {
+        "evidence": "evidence/s1-20261118/i02-05-cierre/GUI.json",
+        "proof": "building.create: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "executedPreviously": true,
+        "wascarAcceptance": false
+      },
+      "notes": "HTTP412 is the negative guard, not the proof of implemented Undo/Redo; positives are separate."
+    },
+    {
+      "id": "C02",
+      "kind": "command",
+      "command": "building.delete",
+      "family": "hierarchy",
+      "variant": null,
+      "source49": "supported_and_tested",
+      "windows48": "new_scope_not_installed",
+      "reason": "Typed evidence plus current revision, identity, effect permission and consent; successful inverse verified",
+      "positiveBackend": {
+        "evidence": "evidence/s1-20261118/i02-04-cierre/COBERTURA-33-8.json",
+        "cases": [
+          "RackClick.Quality.Tests.CompensationInverseIntegrationTests.All32RealOriginalsUndoRedoExactNativeRowsWithNewConsent(command: \"building.delete\")",
+          "RackClick.Quality.Tests.CompensationForwardCaptureIntegrationTests.EveryLiteralOriginalCommandCommitsItsBoundNativeEvidenceAndMetadata(command: \"building.delete\")"
+        ]
+      },
+      "otherActorGuards": {
+        "evidence": "evidence/s1-20261119/i02-06-cierre/MATRIZ-CAMBIO-AJENO-82.json",
+        "cases": [
+          {
+            "direction": "undo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"building.delete\", redo: False)",
+            "outcome": "Passed"
+          },
+          {
+            "direction": "redo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"building.delete\", redo: True)",
+            "outcome": "Passed"
+          }
+        ]
+      },
+      "browserQa": {
+        "evidence": "evidence/s1-20261118/i02-05-cierre/GUI.json",
+        "proof": "building.delete: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "executedPreviously": true,
+        "wascarAcceptance": false
+      },
+      "notes": "HTTP412 is the negative guard, not the proof of implemented Undo/Redo; positives are separate."
+    },
+    {
+      "id": "C03",
+      "kind": "command",
+      "command": "building.update",
+      "family": "hierarchy",
+      "variant": null,
+      "source49": "supported_and_tested",
+      "windows48": "new_scope_not_installed",
+      "reason": "Typed evidence plus current revision, identity, effect permission and consent; successful inverse verified",
+      "positiveBackend": {
+        "evidence": "evidence/s1-20261118/i02-04-cierre/COBERTURA-33-8.json",
+        "cases": [
+          "RackClick.Quality.Tests.CompensationForwardCaptureIntegrationTests.EveryLiteralOriginalCommandCommitsItsBoundNativeEvidenceAndMetadata(command: \"building.update\")",
+          "RackClick.Quality.Tests.CompensationInverseIntegrationTests.All32RealOriginalsUndoRedoExactNativeRowsWithNewConsent(command: \"building.update\")"
+        ]
+      },
+      "otherActorGuards": {
+        "evidence": "evidence/s1-20261119/i02-06-cierre/MATRIZ-CAMBIO-AJENO-82.json",
+        "cases": [
+          {
+            "direction": "undo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"building.update\", redo: False)",
+            "outcome": "Passed"
+          },
+          {
+            "direction": "redo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"building.update\", redo: True)",
+            "outcome": "Passed"
+          }
+        ]
+      },
+      "browserQa": {
+        "evidence": "evidence/s1-20261118/i02-05-cierre/GUI.json",
+        "proof": "building.update: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "executedPreviously": true,
+        "wascarAcceptance": false
+      },
+      "notes": "HTTP412 is the negative guard, not the proof of implemented Undo/Redo; positives are separate."
+    },
+    {
+      "id": "C04",
+      "kind": "command",
+      "command": "connections.create",
+      "family": "connections",
+      "variant": null,
+      "source49": "supported_and_tested",
+      "windows48": "new_scope_not_installed",
+      "reason": "Typed evidence plus current revision, identity, effect permission and consent; successful inverse verified",
+      "positiveBackend": {
+        "evidence": "evidence/s1-20261118/i02-04-cierre/COBERTURA-33-8.json",
+        "cases": [
+          "RackClick.Quality.Tests.CompensationInverseIntegrationTests.All32RealOriginalsUndoRedoExactNativeRowsWithNewConsent(command: \"connections.create\")",
+          "RackClick.Quality.Tests.CompensationForwardCaptureIntegrationTests.EveryLiteralOriginalCommandCommitsItsBoundNativeEvidenceAndMetadata(command: \"connections.create\")"
+        ]
+      },
+      "otherActorGuards": {
+        "evidence": "evidence/s1-20261119/i02-06-cierre/MATRIZ-CAMBIO-AJENO-82.json",
+        "cases": [
+          {
+            "direction": "undo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"connections.create\", redo: False)",
+            "outcome": "Passed"
+          },
+          {
+            "direction": "redo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"connections.create\", redo: True)",
+            "outcome": "Passed"
+          }
+        ]
+      },
+      "browserQa": {
+        "evidence": "evidence/s1-20261118/i02-05-cierre/GUI.json",
+        "proof": "connections.create: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "executedPreviously": true,
+        "wascarAcceptance": false
+      },
+      "notes": "HTTP412 is the negative guard, not the proof of implemented Undo/Redo; positives are separate."
+    },
+    {
+      "id": "C05",
+      "kind": "command",
+      "command": "connections.createBatch",
+      "family": "connections",
+      "variant": null,
+      "source49": "supported_and_tested",
+      "windows48": "new_scope_not_installed",
+      "reason": "Typed evidence plus current revision, identity, effect permission and consent; successful inverse verified",
+      "positiveBackend": {
+        "evidence": "evidence/s1-20261118/i02-04-cierre/COBERTURA-33-8.json",
+        "cases": [
+          "RackClick.Quality.Tests.CompensationInverseIntegrationTests.All32RealOriginalsUndoRedoExactNativeRowsWithNewConsent(command: \"connections.createBatch\")",
+          "RackClick.Quality.Tests.CompensationForwardCaptureIntegrationTests.EveryLiteralOriginalCommandCommitsItsBoundNativeEvidenceAndMetadata(command: \"connections.createBatch\")"
+        ]
+      },
+      "otherActorGuards": {
+        "evidence": "evidence/s1-20261119/i02-06-cierre/MATRIZ-CAMBIO-AJENO-82.json",
+        "cases": [
+          {
+            "direction": "undo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"connections.createBatch\", redo: False)",
+            "outcome": "Passed"
+          },
+          {
+            "direction": "redo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"connections.createBatch\", redo: True)",
+            "outcome": "Passed"
+          }
+        ]
+      },
+      "browserQa": {
+        "evidence": "evidence/s1-20261118/i02-05-cierre/GUI.json",
+        "proof": "connections.createBatch: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "executedPreviously": true,
+        "wascarAcceptance": false
+      },
+      "notes": "HTTP412 is the negative guard, not the proof of implemented Undo/Redo; positives are separate."
+    },
+    {
+      "id": "C06",
+      "kind": "command",
+      "command": "connections.disconnect",
+      "family": "connections",
+      "variant": null,
+      "source49": "supported_and_tested",
+      "windows48": "new_scope_not_installed",
+      "reason": "Typed evidence plus current revision, identity, effect permission and consent; successful inverse verified",
+      "positiveBackend": {
+        "evidence": "evidence/s1-20261118/i02-04-cierre/COBERTURA-33-8.json",
+        "cases": [
+          "RackClick.Quality.Tests.CompensationInverseIntegrationTests.All32RealOriginalsUndoRedoExactNativeRowsWithNewConsent(command: \"connections.disconnect\")",
+          "RackClick.Quality.Tests.CompensationForwardCaptureIntegrationTests.EveryLiteralOriginalCommandCommitsItsBoundNativeEvidenceAndMetadata(command: \"connections.disconnect\")"
+        ]
+      },
+      "otherActorGuards": {
+        "evidence": "evidence/s1-20261119/i02-06-cierre/MATRIZ-CAMBIO-AJENO-82.json",
+        "cases": [
+          {
+            "direction": "undo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"connections.disconnect\", redo: False)",
+            "outcome": "Passed"
+          },
+          {
+            "direction": "redo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"connections.disconnect\", redo: True)",
+            "outcome": "Passed"
+          }
+        ]
+      },
+      "browserQa": {
+        "evidence": "evidence/s1-20261118/i02-05-cierre/GUI.json",
+        "proof": "connections.disconnect: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "executedPreviously": true,
+        "wascarAcceptance": false
+      },
+      "notes": "HTTP412 is the negative guard, not the proof of implemented Undo/Redo; positives are separate."
+    },
+    {
+      "id": "C07",
+      "kind": "command",
+      "command": "connections.reconnect",
+      "family": "connections",
+      "variant": null,
+      "source49": "supported_and_tested",
+      "windows48": "new_scope_not_installed",
+      "reason": "Typed evidence plus current revision, identity, effect permission and consent; successful inverse verified",
+      "positiveBackend": {
+        "evidence": "evidence/s1-20261118/i02-04-cierre/COBERTURA-33-8.json",
+        "cases": [
+          "RackClick.Quality.Tests.CompensationInverseIntegrationTests.All32RealOriginalsUndoRedoExactNativeRowsWithNewConsent(command: \"connections.reconnect\")",
+          "RackClick.Quality.Tests.CompensationForwardCaptureIntegrationTests.EveryLiteralOriginalCommandCommitsItsBoundNativeEvidenceAndMetadata(command: \"connections.reconnect\")"
+        ]
+      },
+      "otherActorGuards": {
+        "evidence": "evidence/s1-20261119/i02-06-cierre/MATRIZ-CAMBIO-AJENO-82.json",
+        "cases": [
+          {
+            "direction": "undo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"connections.reconnect\", redo: False)",
+            "outcome": "Passed"
+          },
+          {
+            "direction": "redo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"connections.reconnect\", redo: True)",
+            "outcome": "Passed"
+          }
+        ]
+      },
+      "browserQa": {
+        "evidence": "evidence/s1-20261118/i02-05-cierre/GUI.json",
+        "proof": "connections.reconnect: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "executedPreviously": true,
+        "wascarAcceptance": false
+      },
+      "notes": "HTTP412 is the negative guard, not the proof of implemented Undo/Redo; positives are separate."
+    },
+    {
+      "id": "C08",
+      "kind": "command",
+      "command": "connections.update",
+      "family": "connections",
+      "variant": null,
+      "source49": "supported_and_tested",
+      "windows48": "new_scope_not_installed",
+      "reason": "Typed evidence plus current revision, identity, effect permission and consent; successful inverse verified",
+      "positiveBackend": {
+        "evidence": "evidence/s1-20261118/i02-04-cierre/COBERTURA-33-8.json",
+        "cases": [
+          "RackClick.Quality.Tests.CompensationForwardCaptureIntegrationTests.EveryLiteralOriginalCommandCommitsItsBoundNativeEvidenceAndMetadata(command: \"connections.update\")",
+          "RackClick.Quality.Tests.CompensationInverseIntegrationTests.All32RealOriginalsUndoRedoExactNativeRowsWithNewConsent(command: \"connections.update\")"
+        ]
+      },
+      "otherActorGuards": {
+        "evidence": "evidence/s1-20261119/i02-06-cierre/MATRIZ-CAMBIO-AJENO-82.json",
+        "cases": [
+          {
+            "direction": "undo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"connections.update\", redo: False)",
+            "outcome": "Passed"
+          },
+          {
+            "direction": "redo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"connections.update\", redo: True)",
+            "outcome": "Passed"
+          }
+        ]
+      },
+      "browserQa": {
+        "evidence": "evidence/s1-20261118/i02-05-cierre/GUI.json",
+        "proof": "connections.update: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "executedPreviously": true,
+        "wascarAcceptance": false
+      },
+      "notes": "HTTP412 is the negative guard, not the proof of implemented Undo/Redo; positives are separate."
+    },
+    {
+      "id": "C09",
+      "kind": "command",
+      "command": "device.create",
+      "family": "device",
+      "variant": null,
+      "source49": "supported_and_tested",
+      "windows48": "new_scope_not_installed",
+      "reason": "Typed evidence plus current revision, identity, effect permission and consent; successful inverse verified",
+      "positiveBackend": {
+        "evidence": "evidence/s1-20261118/i02-04-cierre/COBERTURA-33-8.json",
+        "cases": [
+          "RackClick.Quality.Tests.CompensationInverseIntegrationTests.All32RealOriginalsUndoRedoExactNativeRowsWithNewConsent(command: \"device.create\")",
+          "RackClick.Quality.Tests.CompensationForwardCaptureIntegrationTests.EveryLiteralOriginalCommandCommitsItsBoundNativeEvidenceAndMetadata(command: \"device.create\")"
+        ]
+      },
+      "otherActorGuards": {
+        "evidence": "evidence/s1-20261119/i02-06-cierre/MATRIZ-CAMBIO-AJENO-82.json",
+        "cases": [
+          {
+            "direction": "undo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"device.create\", redo: False)",
+            "outcome": "Passed"
+          },
+          {
+            "direction": "redo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"device.create\", redo: True)",
+            "outcome": "Passed"
+          }
+        ]
+      },
+      "browserQa": {
+        "evidence": "evidence/s1-20261118/i02-05-cierre/GUI.json",
+        "proof": "device.create: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "executedPreviously": true,
+        "wascarAcceptance": false
+      },
+      "notes": "HTTP412 is the negative guard, not the proof of implemented Undo/Redo; positives are separate."
+    },
+    {
+      "id": "C10",
+      "kind": "command",
+      "command": "device.createFromCatalog",
+      "family": "template_creation",
+      "variant": null,
+      "source49": "supported_and_tested",
+      "windows48": "new_scope_not_installed",
+      "reason": "Typed evidence plus current revision, identity, effect permission and consent; successful inverse verified",
+      "positiveBackend": {
+        "evidence": "evidence/s1-20261118/i02-04-cierre/COBERTURA-33-8.json",
+        "cases": [
+          "RackClick.Quality.Tests.CompensationInverseIntegrationTests.All32RealOriginalsUndoRedoExactNativeRowsWithNewConsent(command: \"device.createFromCatalog\")",
+          "RackClick.Quality.Tests.CompensationForwardCaptureIntegrationTests.EveryLiteralOriginalCommandCommitsItsBoundNativeEvidenceAndMetadata(command: \"device.createFromCatalog\")"
+        ]
+      },
+      "otherActorGuards": {
+        "evidence": "evidence/s1-20261119/i02-06-cierre/MATRIZ-CAMBIO-AJENO-82.json",
+        "cases": [
+          {
+            "direction": "undo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"device.createFromCatalog\", redo: False)",
+            "outcome": "Passed"
+          },
+          {
+            "direction": "redo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"device.createFromCatalog\", redo: True)",
+            "outcome": "Passed"
+          }
+        ]
+      },
+      "browserQa": {
+        "evidence": "evidence/s1-20261118/i02-05-cierre/GUI.json",
+        "proof": "device.createFromCatalog: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "executedPreviously": true,
+        "wascarAcceptance": false
+      },
+      "notes": "HTTP412 is the negative guard, not the proof of implemented Undo/Redo; positives are separate."
+    },
+    {
+      "id": "C11",
+      "kind": "command",
+      "command": "device.createFromPrivateTemplate",
+      "family": "template_creation",
+      "variant": null,
+      "source49": "supported_and_tested",
+      "windows48": "new_scope_not_installed",
+      "reason": "Typed evidence plus current revision, identity, effect permission and consent; successful inverse verified",
+      "positiveBackend": {
+        "evidence": "evidence/s1-20261118/i02-04-cierre/COBERTURA-33-8.json",
+        "cases": [
+          "RackClick.Quality.Tests.CompensationInverseIntegrationTests.All32RealOriginalsUndoRedoExactNativeRowsWithNewConsent(command: \"device.createFromPrivateTemplate\")",
+          "RackClick.Quality.Tests.CompensationForwardCaptureIntegrationTests.EveryLiteralOriginalCommandCommitsItsBoundNativeEvidenceAndMetadata(command: \"device.createFromPrivateTemplate\")"
+        ]
+      },
+      "otherActorGuards": {
+        "evidence": "evidence/s1-20261119/i02-06-cierre/MATRIZ-CAMBIO-AJENO-82.json",
+        "cases": [
+          {
+            "direction": "undo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"device.createFromPrivateTemplate\", redo: False)",
+            "outcome": "Passed"
+          },
+          {
+            "direction": "redo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"device.createFromPrivateTemplate\", redo: True)",
+            "outcome": "Passed"
+          }
+        ]
+      },
+      "browserQa": {
+        "evidence": "evidence/s1-20261118/i02-05-cierre/GUI.json",
+        "proof": "device.createFromPrivateTemplate: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "executedPreviously": true,
+        "wascarAcceptance": false
+      },
+      "notes": "HTTP412 is the negative guard, not the proof of implemented Undo/Redo; positives are separate."
+    },
+    {
+      "id": "C12",
+      "kind": "command",
+      "command": "device.createFromSharedTemplate",
+      "family": "template_creation",
+      "variant": null,
+      "source49": "supported_and_tested",
+      "windows48": "new_scope_not_installed",
+      "reason": "Typed evidence plus current revision, identity, effect permission and consent; successful inverse verified",
+      "positiveBackend": {
+        "evidence": "evidence/s1-20261118/i02-04-cierre/COBERTURA-33-8.json",
+        "cases": [
+          "RackClick.Quality.Tests.CompensationInverseIntegrationTests.All32RealOriginalsUndoRedoExactNativeRowsWithNewConsent(command: \"device.createFromSharedTemplate\")",
+          "RackClick.Quality.Tests.CompensationForwardCaptureIntegrationTests.EveryLiteralOriginalCommandCommitsItsBoundNativeEvidenceAndMetadata(command: \"device.createFromSharedTemplate\")"
+        ]
+      },
+      "otherActorGuards": {
+        "evidence": "evidence/s1-20261119/i02-06-cierre/MATRIZ-CAMBIO-AJENO-82.json",
+        "cases": [
+          {
+            "direction": "undo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"device.createFromSharedTemplate\", redo: False)",
+            "outcome": "Passed"
+          },
+          {
+            "direction": "redo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"device.createFromSharedTemplate\", redo: True)",
+            "outcome": "Passed"
+          }
+        ]
+      },
+      "browserQa": {
+        "evidence": "evidence/s1-20261118/i02-05-cierre/GUI.json",
+        "proof": "device.createFromSharedTemplate: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "executedPreviously": true,
+        "wascarAcceptance": false
+      },
+      "notes": "HTTP412 is the negative guard, not the proof of implemented Undo/Redo; positives are separate."
+    },
+    {
+      "id": "C13",
+      "kind": "command",
+      "command": "device.createHardware",
+      "family": "hardware",
+      "variant": null,
+      "source49": "supported_and_tested",
+      "windows48": "new_scope_not_installed",
+      "reason": "Typed evidence plus current revision, identity, effect permission and consent; successful inverse verified",
+      "positiveBackend": {
+        "evidence": "evidence/s1-20261118/i02-04-cierre/COBERTURA-33-8.json",
+        "cases": [
+          "RackClick.Quality.Tests.CompensationForwardCaptureIntegrationTests.EveryLiteralOriginalCommandCommitsItsBoundNativeEvidenceAndMetadata(command: \"device.createHardware\")",
+          "RackClick.Quality.Tests.CompensationInverseIntegrationTests.All32RealOriginalsUndoRedoExactNativeRowsWithNewConsent(command: \"device.createHardware\")"
+        ]
+      },
+      "otherActorGuards": {
+        "evidence": "evidence/s1-20261119/i02-06-cierre/MATRIZ-CAMBIO-AJENO-82.json",
+        "cases": [
+          {
+            "direction": "undo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"device.createHardware\", redo: False)",
+            "outcome": "Passed"
+          },
+          {
+            "direction": "redo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"device.createHardware\", redo: True)",
+            "outcome": "Passed"
+          }
+        ]
+      },
+      "browserQa": {
+        "evidence": "evidence/s1-20261118/i02-05-cierre/GUI.json",
+        "proof": "device.createHardware: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "executedPreviously": true,
+        "wascarAcceptance": false
+      },
+      "notes": "HTTP412 is the negative guard, not the proof of implemented Undo/Redo; positives are separate."
+    },
+    {
+      "id": "C14",
+      "kind": "command",
+      "command": "device.delete",
+      "family": "inventory_delete",
+      "variant": null,
+      "source49": "supported_and_tested",
+      "windows48": "new_scope_not_installed",
+      "reason": "Typed evidence plus current revision, identity, effect permission and consent; successful inverse verified",
+      "positiveBackend": {
+        "evidence": "evidence/s1-20261118/i02-04-cierre/COBERTURA-33-8.json",
+        "cases": [
+          "RackClick.Quality.Tests.CompensationForwardCaptureIntegrationTests.EveryLiteralOriginalCommandCommitsItsBoundNativeEvidenceAndMetadata(command: \"device.delete\")",
+          "RackClick.Quality.Tests.CompensationInverseIntegrationTests.All32RealOriginalsUndoRedoExactNativeRowsWithNewConsent(command: \"device.delete\")"
+        ]
+      },
+      "otherActorGuards": {
+        "evidence": "evidence/s1-20261119/i02-06-cierre/MATRIZ-CAMBIO-AJENO-82.json",
+        "cases": [
+          {
+            "direction": "undo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"device.delete\", redo: False)",
+            "outcome": "Passed"
+          },
+          {
+            "direction": "redo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"device.delete\", redo: True)",
+            "outcome": "Passed"
+          }
+        ]
+      },
+      "browserQa": {
+        "evidence": "evidence/s1-20261118/i02-05-cierre/GUI.json",
+        "proof": "device.delete: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "executedPreviously": true,
+        "wascarAcceptance": false
+      },
+      "notes": "HTTP412 is the negative guard, not the proof of implemented Undo/Redo; positives are separate."
+    },
+    {
+      "id": "C15",
+      "kind": "command",
+      "command": "device.editPortGroups",
+      "family": "port_groups",
+      "variant": null,
+      "source49": "supported_and_tested",
+      "windows48": "new_scope_not_installed",
+      "reason": "Typed evidence plus current revision, identity, effect permission and consent; successful inverse verified",
+      "positiveBackend": {
+        "evidence": "evidence/s1-20261118/i02-04-cierre/COBERTURA-33-8.json",
+        "cases": [
+          "RackClick.Quality.Tests.CompensationInverseIntegrationTests.All32RealOriginalsUndoRedoExactNativeRowsWithNewConsent(command: \"device.editPortGroups\")",
+          "RackClick.Quality.Tests.CompensationForwardCaptureIntegrationTests.EveryLiteralOriginalCommandCommitsItsBoundNativeEvidenceAndMetadata(command: \"device.editPortGroups\")"
+        ]
+      },
+      "otherActorGuards": {
+        "evidence": "evidence/s1-20261119/i02-06-cierre/MATRIZ-CAMBIO-AJENO-82.json",
+        "cases": [
+          {
+            "direction": "undo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"device.editPortGroups\", redo: False)",
+            "outcome": "Passed"
+          },
+          {
+            "direction": "redo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"device.editPortGroups\", redo: True)",
+            "outcome": "Passed"
+          }
+        ]
+      },
+      "browserQa": {
+        "evidence": "evidence/s1-20261118/i02-05-cierre/GUI.json",
+        "proof": "V02: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "executedPreviously": true,
+        "wascarAcceptance": false
+      },
+      "notes": "HTTP412 is the negative guard, not the proof of implemented Undo/Redo; positives are separate."
+    },
+    {
+      "id": "C16",
+      "kind": "command",
+      "command": "device.move",
+      "family": "device",
+      "variant": null,
+      "source49": "supported_and_tested",
+      "windows48": "new_scope_not_installed",
+      "reason": "Typed evidence plus current revision, identity, effect permission and consent; successful inverse verified",
+      "positiveBackend": {
+        "evidence": "evidence/s1-20261118/i02-04-cierre/COBERTURA-33-8.json",
+        "cases": [
+          "RackClick.Quality.Tests.CompensationForwardCaptureIntegrationTests.EveryLiteralOriginalCommandCommitsItsBoundNativeEvidenceAndMetadata(command: \"device.move\")",
+          "RackClick.Quality.Tests.CompensationInverseIntegrationTests.All32RealOriginalsUndoRedoExactNativeRowsWithNewConsent(command: \"device.move\")"
+        ]
+      },
+      "otherActorGuards": {
+        "evidence": "evidence/s1-20261119/i02-06-cierre/MATRIZ-CAMBIO-AJENO-82.json",
+        "cases": [
+          {
+            "direction": "undo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"device.move\", redo: False)",
+            "outcome": "Passed"
+          },
+          {
+            "direction": "redo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"device.move\", redo: True)",
+            "outcome": "Passed"
+          }
+        ]
+      },
+      "browserQa": {
+        "evidence": "evidence/s1-20261118/i02-05-cierre/GUI.json",
+        "proof": "device.move: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "executedPreviously": true,
+        "wascarAcceptance": false
+      },
+      "notes": "HTTP412 is the negative guard, not the proof of implemented Undo/Redo; positives are separate."
+    },
+    {
+      "id": "C17",
+      "kind": "command",
+      "command": "device.reorder",
+      "family": "device",
+      "variant": null,
+      "source49": "supported_and_tested",
+      "windows48": "new_scope_not_installed",
+      "reason": "Typed evidence plus current revision, identity, effect permission and consent; successful inverse verified",
+      "positiveBackend": {
+        "evidence": "evidence/s1-20261118/i02-04-cierre/COBERTURA-33-8.json",
+        "cases": [
+          "RackClick.Quality.Tests.CompensationForwardCaptureIntegrationTests.EveryLiteralOriginalCommandCommitsItsBoundNativeEvidenceAndMetadata(command: \"device.reorder\")",
+          "RackClick.Quality.Tests.CompensationInverseIntegrationTests.All32RealOriginalsUndoRedoExactNativeRowsWithNewConsent(command: \"device.reorder\")"
+        ]
+      },
+      "otherActorGuards": {
+        "evidence": "evidence/s1-20261119/i02-06-cierre/MATRIZ-CAMBIO-AJENO-82.json",
+        "cases": [
+          {
+            "direction": "undo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"device.reorder\", redo: False)",
+            "outcome": "Passed"
+          },
+          {
+            "direction": "redo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"device.reorder\", redo: True)",
+            "outcome": "Passed"
+          }
+        ]
+      },
+      "browserQa": {
+        "evidence": "evidence/s1-20261118/i02-05-cierre/GUI.json",
+        "proof": "device.reorder: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "executedPreviously": true,
+        "wascarAcceptance": false
+      },
+      "notes": "HTTP412 is the negative guard, not the proof of implemented Undo/Redo; positives are separate."
+    },
+    {
+      "id": "C18",
+      "kind": "command",
+      "command": "device.update",
+      "family": "device",
+      "variant": null,
+      "source49": "supported_and_tested",
+      "windows48": "new_scope_not_installed",
+      "reason": "Typed evidence plus current revision, identity, effect permission and consent; successful inverse verified",
+      "positiveBackend": {
+        "evidence": "evidence/s1-20261118/i02-04-cierre/COBERTURA-33-8.json",
+        "cases": [
+          "RackClick.Quality.Tests.CompensationForwardCaptureIntegrationTests.EveryLiteralOriginalCommandCommitsItsBoundNativeEvidenceAndMetadata(command: \"device.update\")",
+          "RackClick.Quality.Tests.CompensationInverseIntegrationTests.All32RealOriginalsUndoRedoExactNativeRowsWithNewConsent(command: \"device.update\")"
+        ]
+      },
+      "otherActorGuards": {
+        "evidence": "evidence/s1-20261119/i02-06-cierre/MATRIZ-CAMBIO-AJENO-82.json",
+        "cases": [
+          {
+            "direction": "undo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"device.update\", redo: False)",
+            "outcome": "Passed"
+          },
+          {
+            "direction": "redo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"device.update\", redo: True)",
+            "outcome": "Passed"
+          }
+        ]
+      },
+      "browserQa": {
+        "evidence": "evidence/s1-20261118/i02-05-cierre/GUI.json",
+        "proof": "device.update: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "executedPreviously": true,
+        "wascarAcceptance": false
+      },
+      "notes": "HTTP412 is the negative guard, not the proof of implemented Undo/Redo; positives are separate."
+    },
+    {
+      "id": "C19",
+      "kind": "command",
+      "command": "devices.delete",
+      "family": "inventory_delete",
+      "variant": null,
+      "source49": "supported_and_tested",
+      "windows48": "new_scope_not_installed",
+      "reason": "Typed evidence plus current revision, identity, effect permission and consent; successful inverse verified",
+      "positiveBackend": {
+        "evidence": "evidence/s1-20261118/i02-04-cierre/COBERTURA-33-8.json",
+        "cases": [
+          "RackClick.Quality.Tests.CompensationInverseIntegrationTests.All32RealOriginalsUndoRedoExactNativeRowsWithNewConsent(command: \"devices.delete\")",
+          "RackClick.Quality.Tests.CompensationForwardCaptureIntegrationTests.EveryLiteralOriginalCommandCommitsItsBoundNativeEvidenceAndMetadata(command: \"devices.delete\")"
+        ]
+      },
+      "otherActorGuards": {
+        "evidence": "evidence/s1-20261119/i02-06-cierre/MATRIZ-CAMBIO-AJENO-82.json",
+        "cases": [
+          {
+            "direction": "undo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"devices.delete\", redo: False)",
+            "outcome": "Passed"
+          },
+          {
+            "direction": "redo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"devices.delete\", redo: True)",
+            "outcome": "Passed"
+          }
+        ]
+      },
+      "browserQa": {
+        "evidence": "evidence/s1-20261118/i02-05-cierre/GUI.json",
+        "proof": "devices.delete: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "executedPreviously": true,
+        "wascarAcceptance": false
+      },
+      "notes": "HTTP412 is the negative guard, not the proof of implemented Undo/Redo; positives are separate."
+    },
+    {
+      "id": "C20",
+      "kind": "command",
+      "command": "operations.compensate",
+      "family": "compensation_control",
+      "variant": null,
+      "source49": "supported_and_tested",
+      "windows48": "new_scope_not_installed",
+      "reason": "Typed causal control U2/R2 over confirmed O/U/R; not arbitrary recursion",
+      "positiveBackend": {
+        "evidence": "evidence/s1-20261118/i02-04-cierre/COBERTURA-33-8.json",
+        "cases": [
+          "RackClick.Quality.Tests.CompensationInverseIntegrationTests.C20TypedControlReceiptsSupportOriginalUndoRedoUndoAndHistoricalReplay"
+        ]
+      },
+      "otherActorGuards": {
+        "evidence": "evidence/s1-20261119/i02-06-cierre/MATRIZ-CAMBIO-AJENO-82.json",
+        "cases": [
+          {
+            "direction": "undo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"operations.compensate\", redo: False)",
+            "outcome": "Passed"
+          },
+          {
+            "direction": "redo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"operations.compensate\", redo: True)",
+            "outcome": "Passed"
+          }
+        ]
+      },
+      "browserQa": {
+        "evidence": "evidence/s1-20261118/i02-05-cierre/GUI.json",
+        "proof": "locale es: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "executedPreviously": true,
+        "wascarAcceptance": false
+      },
+      "notes": "HTTP412 is the negative guard, not the proof of implemented Undo/Redo; positives are separate."
+    },
+    {
+      "id": "C21",
+      "kind": "command",
+      "command": "ports.update",
+      "family": "port_attributes",
+      "variant": null,
+      "source49": "supported_and_tested",
+      "windows48": "new_scope_not_installed",
+      "reason": "Typed evidence plus current revision, identity, effect permission and consent; successful inverse verified",
+      "positiveBackend": {
+        "evidence": "evidence/s1-20261118/i02-04-cierre/COBERTURA-33-8.json",
+        "cases": [
+          "RackClick.Quality.Tests.CompensationForwardCaptureIntegrationTests.EveryLiteralOriginalCommandCommitsItsBoundNativeEvidenceAndMetadata(command: \"ports.update\")",
+          "RackClick.Quality.Tests.CompensationInverseIntegrationTests.All32RealOriginalsUndoRedoExactNativeRowsWithNewConsent(command: \"ports.update\")"
+        ]
+      },
+      "otherActorGuards": {
+        "evidence": "evidence/s1-20261119/i02-06-cierre/MATRIZ-CAMBIO-AJENO-82.json",
+        "cases": [
+          {
+            "direction": "undo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"ports.update\", redo: False)",
+            "outcome": "Passed"
+          },
+          {
+            "direction": "redo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"ports.update\", redo: True)",
+            "outcome": "Passed"
+          }
+        ]
+      },
+      "browserQa": {
+        "evidence": "evidence/s1-20261118/i02-05-cierre/GUI.json",
+        "proof": "ports.update: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "executedPreviously": true,
+        "wascarAcceptance": false
+      },
+      "notes": "HTTP412 is the negative guard, not the proof of implemented Undo/Redo; positives are separate."
+    },
+    {
+      "id": "C22",
+      "kind": "command",
+      "command": "rack.assignRoom",
+      "family": "hierarchy",
+      "variant": null,
+      "source49": "supported_and_tested",
+      "windows48": "new_scope_not_installed",
+      "reason": "Typed evidence plus current revision, identity, effect permission and consent; successful inverse verified",
+      "positiveBackend": {
+        "evidence": "evidence/s1-20261118/i02-04-cierre/COBERTURA-33-8.json",
+        "cases": [
+          "RackClick.Quality.Tests.CompensationForwardCaptureIntegrationTests.EveryLiteralOriginalCommandCommitsItsBoundNativeEvidenceAndMetadata(command: \"rack.assignRoom\")",
+          "RackClick.Quality.Tests.CompensationInverseIntegrationTests.All32RealOriginalsUndoRedoExactNativeRowsWithNewConsent(command: \"rack.assignRoom\")"
+        ]
+      },
+      "otherActorGuards": {
+        "evidence": "evidence/s1-20261119/i02-06-cierre/MATRIZ-CAMBIO-AJENO-82.json",
+        "cases": [
+          {
+            "direction": "undo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"rack.assignRoom\", redo: False)",
+            "outcome": "Passed"
+          },
+          {
+            "direction": "redo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"rack.assignRoom\", redo: True)",
+            "outcome": "Passed"
+          }
+        ]
+      },
+      "browserQa": {
+        "evidence": "evidence/s1-20261118/i02-05-cierre/GUI.json",
+        "proof": "rack.assignRoom: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "executedPreviously": true,
+        "wascarAcceptance": false
+      },
+      "notes": "HTTP412 is the negative guard, not the proof of implemented Undo/Redo; positives are separate."
+    },
+    {
+      "id": "C23",
+      "kind": "command",
+      "command": "rack.create",
+      "family": "hierarchy",
+      "variant": null,
+      "source49": "supported_and_tested",
+      "windows48": "new_scope_not_installed",
+      "reason": "Typed evidence plus current revision, identity, effect permission and consent; successful inverse verified",
+      "positiveBackend": {
+        "evidence": "evidence/s1-20261118/i02-04-cierre/COBERTURA-33-8.json",
+        "cases": [
+          "RackClick.Quality.Tests.CompensationInverseIntegrationTests.All32RealOriginalsUndoRedoExactNativeRowsWithNewConsent(command: \"rack.create\")",
+          "RackClick.Quality.Tests.CompensationForwardCaptureIntegrationTests.EveryLiteralOriginalCommandCommitsItsBoundNativeEvidenceAndMetadata(command: \"rack.create\")"
+        ]
+      },
+      "otherActorGuards": {
+        "evidence": "evidence/s1-20261119/i02-06-cierre/MATRIZ-CAMBIO-AJENO-82.json",
+        "cases": [
+          {
+            "direction": "undo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"rack.create\", redo: False)",
+            "outcome": "Passed"
+          },
+          {
+            "direction": "redo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"rack.create\", redo: True)",
+            "outcome": "Passed"
+          }
+        ]
+      },
+      "browserQa": {
+        "evidence": "evidence/s1-20261118/i02-05-cierre/GUI.json",
+        "proof": "rack.create: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "executedPreviously": true,
+        "wascarAcceptance": false
+      },
+      "notes": "HTTP412 is the negative guard, not the proof of implemented Undo/Redo; positives are separate."
+    },
+    {
+      "id": "C24",
+      "kind": "command",
+      "command": "rack.createHardware",
+      "family": "hardware",
+      "variant": null,
+      "source49": "supported_and_tested",
+      "windows48": "new_scope_not_installed",
+      "reason": "Typed evidence plus current revision, identity, effect permission and consent; successful inverse verified",
+      "positiveBackend": {
+        "evidence": "evidence/s1-20261118/i02-04-cierre/COBERTURA-33-8.json",
+        "cases": [
+          "RackClick.Quality.Tests.CompensationInverseIntegrationTests.All32RealOriginalsUndoRedoExactNativeRowsWithNewConsent(command: \"rack.createHardware\")",
+          "RackClick.Quality.Tests.CompensationForwardCaptureIntegrationTests.EveryLiteralOriginalCommandCommitsItsBoundNativeEvidenceAndMetadata(command: \"rack.createHardware\")"
+        ]
+      },
+      "otherActorGuards": {
+        "evidence": "evidence/s1-20261119/i02-06-cierre/MATRIZ-CAMBIO-AJENO-82.json",
+        "cases": [
+          {
+            "direction": "undo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"rack.createHardware\", redo: False)",
+            "outcome": "Passed"
+          },
+          {
+            "direction": "redo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"rack.createHardware\", redo: True)",
+            "outcome": "Passed"
+          }
+        ]
+      },
+      "browserQa": {
+        "evidence": "evidence/s1-20261118/i02-05-cierre/GUI.json",
+        "proof": "rack.createHardware: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "executedPreviously": true,
+        "wascarAcceptance": false
+      },
+      "notes": "HTTP412 is the negative guard, not the proof of implemented Undo/Redo; positives are separate."
+    },
+    {
+      "id": "C25",
+      "kind": "command",
+      "command": "rack.delete",
+      "family": "inventory_delete",
+      "variant": null,
+      "source49": "supported_and_tested",
+      "windows48": "new_scope_not_installed",
+      "reason": "Typed evidence plus current revision, identity, effect permission and consent; successful inverse verified",
+      "positiveBackend": {
+        "evidence": "evidence/s1-20261118/i02-04-cierre/COBERTURA-33-8.json",
+        "cases": [
+          "RackClick.Quality.Tests.CompensationForwardCaptureIntegrationTests.EveryLiteralOriginalCommandCommitsItsBoundNativeEvidenceAndMetadata(command: \"rack.delete\")",
+          "RackClick.Quality.Tests.CompensationInverseIntegrationTests.All32RealOriginalsUndoRedoExactNativeRowsWithNewConsent(command: \"rack.delete\")"
+        ]
+      },
+      "otherActorGuards": {
+        "evidence": "evidence/s1-20261119/i02-06-cierre/MATRIZ-CAMBIO-AJENO-82.json",
+        "cases": [
+          {
+            "direction": "undo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"rack.delete\", redo: False)",
+            "outcome": "Passed"
+          },
+          {
+            "direction": "redo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"rack.delete\", redo: True)",
+            "outcome": "Passed"
+          }
+        ]
+      },
+      "browserQa": {
+        "evidence": "evidence/s1-20261118/i02-05-cierre/GUI.json",
+        "proof": "rack.delete: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "executedPreviously": true,
+        "wascarAcceptance": false
+      },
+      "notes": "HTTP412 is the negative guard, not the proof of implemented Undo/Redo; positives are separate."
+    },
+    {
+      "id": "C26",
+      "kind": "command",
+      "command": "rack.duplicate",
+      "family": "rack_duplicate",
+      "variant": null,
+      "source49": "supported_and_tested",
+      "windows48": "new_scope_not_installed",
+      "reason": "Typed evidence plus current revision, identity, effect permission and consent; successful inverse verified",
+      "positiveBackend": {
+        "evidence": "evidence/s1-20261118/i02-04-cierre/COBERTURA-33-8.json",
+        "cases": [
+          "RackClick.Quality.Tests.CompensationInverseIntegrationTests.All32RealOriginalsUndoRedoExactNativeRowsWithNewConsent(command: \"rack.duplicate\")",
+          "RackClick.Quality.Tests.CompensationForwardCaptureIntegrationTests.EveryLiteralOriginalCommandCommitsItsBoundNativeEvidenceAndMetadata(command: \"rack.duplicate\")"
+        ]
+      },
+      "otherActorGuards": {
+        "evidence": "evidence/s1-20261119/i02-06-cierre/MATRIZ-CAMBIO-AJENO-82.json",
+        "cases": [
+          {
+            "direction": "undo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"rack.duplicate\", redo: False)",
+            "outcome": "Passed"
+          },
+          {
+            "direction": "redo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"rack.duplicate\", redo: True)",
+            "outcome": "Passed"
+          }
+        ]
+      },
+      "browserQa": {
+        "evidence": "evidence/s1-20261118/i02-05-cierre/GUI.json",
+        "proof": "rack.duplicate: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "executedPreviously": true,
+        "wascarAcceptance": false
+      },
+      "notes": "HTTP412 is the negative guard, not the proof of implemented Undo/Redo; positives are separate."
+    },
+    {
+      "id": "C27",
+      "kind": "command",
+      "command": "rack.update",
+      "family": "hierarchy",
+      "variant": null,
+      "source49": "supported_and_tested",
+      "windows48": "new_scope_not_installed",
+      "reason": "Typed evidence plus current revision, identity, effect permission and consent; successful inverse verified",
+      "positiveBackend": {
+        "evidence": "evidence/s1-20261118/i02-04-cierre/COBERTURA-33-8.json",
+        "cases": [
+          "RackClick.Quality.Tests.CompensationInverseIntegrationTests.All32RealOriginalsUndoRedoExactNativeRowsWithNewConsent(command: \"rack.update\")",
+          "RackClick.Quality.Tests.CompensationForwardCaptureIntegrationTests.EveryLiteralOriginalCommandCommitsItsBoundNativeEvidenceAndMetadata(command: \"rack.update\")"
+        ]
+      },
+      "otherActorGuards": {
+        "evidence": "evidence/s1-20261119/i02-06-cierre/MATRIZ-CAMBIO-AJENO-82.json",
+        "cases": [
+          {
+            "direction": "undo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"rack.update\", redo: False)",
+            "outcome": "Passed"
+          },
+          {
+            "direction": "redo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"rack.update\", redo: True)",
+            "outcome": "Passed"
+          }
+        ]
+      },
+      "browserQa": {
+        "evidence": "evidence/s1-20261118/i02-05-cierre/GUI.json",
+        "proof": "rack.update: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "executedPreviously": true,
+        "wascarAcceptance": false
+      },
+      "notes": "HTTP412 is the negative guard, not the proof of implemented Undo/Redo; positives are separate."
+    },
+    {
+      "id": "C28",
+      "kind": "command",
+      "command": "room.create",
+      "family": "hierarchy",
+      "variant": null,
+      "source49": "supported_and_tested",
+      "windows48": "new_scope_not_installed",
+      "reason": "Typed evidence plus current revision, identity, effect permission and consent; successful inverse verified",
+      "positiveBackend": {
+        "evidence": "evidence/s1-20261118/i02-04-cierre/COBERTURA-33-8.json",
+        "cases": [
+          "RackClick.Quality.Tests.CompensationInverseIntegrationTests.All32RealOriginalsUndoRedoExactNativeRowsWithNewConsent(command: \"room.create\")",
+          "RackClick.Quality.Tests.CompensationForwardCaptureIntegrationTests.EveryLiteralOriginalCommandCommitsItsBoundNativeEvidenceAndMetadata(command: \"room.create\")"
+        ]
+      },
+      "otherActorGuards": {
+        "evidence": "evidence/s1-20261119/i02-06-cierre/MATRIZ-CAMBIO-AJENO-82.json",
+        "cases": [
+          {
+            "direction": "undo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"room.create\", redo: False)",
+            "outcome": "Passed"
+          },
+          {
+            "direction": "redo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"room.create\", redo: True)",
+            "outcome": "Passed"
+          }
+        ]
+      },
+      "browserQa": {
+        "evidence": "evidence/s1-20261118/i02-05-cierre/GUI.json",
+        "proof": "room.create: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "executedPreviously": true,
+        "wascarAcceptance": false
+      },
+      "notes": "HTTP412 is the negative guard, not the proof of implemented Undo/Redo; positives are separate."
+    },
+    {
+      "id": "C29",
+      "kind": "command",
+      "command": "room.delete",
+      "family": "hierarchy",
+      "variant": null,
+      "source49": "supported_and_tested",
+      "windows48": "new_scope_not_installed",
+      "reason": "Typed evidence plus current revision, identity, effect permission and consent; successful inverse verified",
+      "positiveBackend": {
+        "evidence": "evidence/s1-20261118/i02-04-cierre/COBERTURA-33-8.json",
+        "cases": [
+          "RackClick.Quality.Tests.CompensationForwardCaptureIntegrationTests.EveryLiteralOriginalCommandCommitsItsBoundNativeEvidenceAndMetadata(command: \"room.delete\")",
+          "RackClick.Quality.Tests.CompensationInverseIntegrationTests.All32RealOriginalsUndoRedoExactNativeRowsWithNewConsent(command: \"room.delete\")"
+        ]
+      },
+      "otherActorGuards": {
+        "evidence": "evidence/s1-20261119/i02-06-cierre/MATRIZ-CAMBIO-AJENO-82.json",
+        "cases": [
+          {
+            "direction": "undo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"room.delete\", redo: False)",
+            "outcome": "Passed"
+          },
+          {
+            "direction": "redo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"room.delete\", redo: True)",
+            "outcome": "Passed"
+          }
+        ]
+      },
+      "browserQa": {
+        "evidence": "evidence/s1-20261118/i02-05-cierre/GUI.json",
+        "proof": "room.delete: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "executedPreviously": true,
+        "wascarAcceptance": false
+      },
+      "notes": "HTTP412 is the negative guard, not the proof of implemented Undo/Redo; positives are separate."
+    },
+    {
+      "id": "C30",
+      "kind": "command",
+      "command": "room.update",
+      "family": "hierarchy",
+      "variant": null,
+      "source49": "supported_and_tested",
+      "windows48": "new_scope_not_installed",
+      "reason": "Typed evidence plus current revision, identity, effect permission and consent; successful inverse verified",
+      "positiveBackend": {
+        "evidence": "evidence/s1-20261118/i02-04-cierre/COBERTURA-33-8.json",
+        "cases": [
+          "RackClick.Quality.Tests.CompensationInverseIntegrationTests.All32RealOriginalsUndoRedoExactNativeRowsWithNewConsent(command: \"room.update\")",
+          "RackClick.Quality.Tests.CompensationForwardCaptureIntegrationTests.EveryLiteralOriginalCommandCommitsItsBoundNativeEvidenceAndMetadata(command: \"room.update\")"
+        ]
+      },
+      "otherActorGuards": {
+        "evidence": "evidence/s1-20261119/i02-06-cierre/MATRIZ-CAMBIO-AJENO-82.json",
+        "cases": [
+          {
+            "direction": "undo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"room.update\", redo: False)",
+            "outcome": "Passed"
+          },
+          {
+            "direction": "redo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"room.update\", redo: True)",
+            "outcome": "Passed"
+          }
+        ]
+      },
+      "browserQa": {
+        "evidence": "evidence/s1-20261118/i02-05-cierre/GUI.json",
+        "proof": "room.update: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "executedPreviously": true,
+        "wascarAcceptance": false
+      },
+      "notes": "HTTP412 is the negative guard, not the proof of implemented Undo/Redo; positives are separate."
+    },
+    {
+      "id": "C31",
+      "kind": "command",
+      "command": "site.create",
+      "family": "hierarchy",
+      "variant": null,
+      "source49": "supported_and_tested",
+      "windows48": "new_scope_not_installed",
+      "reason": "Typed evidence plus current revision, identity, effect permission and consent; successful inverse verified",
+      "positiveBackend": {
+        "evidence": "evidence/s1-20261118/i02-04-cierre/COBERTURA-33-8.json",
+        "cases": [
+          "RackClick.Quality.Tests.CompensationForwardCaptureIntegrationTests.EveryLiteralOriginalCommandCommitsItsBoundNativeEvidenceAndMetadata(command: \"site.create\")",
+          "RackClick.Quality.Tests.CompensationInverseIntegrationTests.All32RealOriginalsUndoRedoExactNativeRowsWithNewConsent(command: \"site.create\")"
+        ]
+      },
+      "otherActorGuards": {
+        "evidence": "evidence/s1-20261119/i02-06-cierre/MATRIZ-CAMBIO-AJENO-82.json",
+        "cases": [
+          {
+            "direction": "undo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"site.create\", redo: False)",
+            "outcome": "Passed"
+          },
+          {
+            "direction": "redo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"site.create\", redo: True)",
+            "outcome": "Passed"
+          }
+        ]
+      },
+      "browserQa": {
+        "evidence": "evidence/s1-20261118/i02-05-cierre/GUI.json",
+        "proof": "site.create: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "executedPreviously": true,
+        "wascarAcceptance": false
+      },
+      "notes": "HTTP412 is the negative guard, not the proof of implemented Undo/Redo; positives are separate."
+    },
+    {
+      "id": "C32",
+      "kind": "command",
+      "command": "site.delete",
+      "family": "hierarchy",
+      "variant": null,
+      "source49": "supported_and_tested",
+      "windows48": "new_scope_not_installed",
+      "reason": "Typed evidence plus current revision, identity, effect permission and consent; successful inverse verified",
+      "positiveBackend": {
+        "evidence": "evidence/s1-20261118/i02-04-cierre/COBERTURA-33-8.json",
+        "cases": [
+          "RackClick.Quality.Tests.CompensationForwardCaptureIntegrationTests.EveryLiteralOriginalCommandCommitsItsBoundNativeEvidenceAndMetadata(command: \"site.delete\")",
+          "RackClick.Quality.Tests.CompensationInverseIntegrationTests.All32RealOriginalsUndoRedoExactNativeRowsWithNewConsent(command: \"site.delete\")"
+        ]
+      },
+      "otherActorGuards": {
+        "evidence": "evidence/s1-20261119/i02-06-cierre/MATRIZ-CAMBIO-AJENO-82.json",
+        "cases": [
+          {
+            "direction": "undo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"site.delete\", redo: False)",
+            "outcome": "Passed"
+          },
+          {
+            "direction": "redo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"site.delete\", redo: True)",
+            "outcome": "Passed"
+          }
+        ]
+      },
+      "browserQa": {
+        "evidence": "evidence/s1-20261118/i02-05-cierre/GUI.json",
+        "proof": "site.delete: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "executedPreviously": true,
+        "wascarAcceptance": false
+      },
+      "notes": "HTTP412 is the negative guard, not the proof of implemented Undo/Redo; positives are separate."
+    },
+    {
+      "id": "C33",
+      "kind": "command",
+      "command": "site.update",
+      "family": "hierarchy",
+      "variant": null,
+      "source49": "supported_and_tested",
+      "windows48": "new_scope_not_installed",
+      "reason": "Typed evidence plus current revision, identity, effect permission and consent; successful inverse verified",
+      "positiveBackend": {
+        "evidence": "evidence/s1-20261118/i02-04-cierre/COBERTURA-33-8.json",
+        "cases": [
+          "RackClick.Quality.Tests.CompensationForwardCaptureIntegrationTests.EveryLiteralOriginalCommandCommitsItsBoundNativeEvidenceAndMetadata(command: \"site.update\")",
+          "RackClick.Quality.Tests.CompensationInverseIntegrationTests.All32RealOriginalsUndoRedoExactNativeRowsWithNewConsent(command: \"site.update\")"
+        ]
+      },
+      "otherActorGuards": {
+        "evidence": "evidence/s1-20261119/i02-06-cierre/MATRIZ-CAMBIO-AJENO-82.json",
+        "cases": [
+          {
+            "direction": "undo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"site.update\", redo: False)",
+            "outcome": "Passed"
+          },
+          {
+            "direction": "redo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"site.update\", redo: True)",
+            "outcome": "Passed"
+          }
+        ]
+      },
+      "browserQa": {
+        "evidence": "evidence/s1-20261118/i02-05-cierre/GUI.json",
+        "proof": "site.update: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "executedPreviously": true,
+        "wascarAcceptance": false
+      },
+      "notes": "HTTP412 is the negative guard, not the proof of implemented Undo/Redo; positives are separate."
+    },
+    {
+      "id": "V01",
+      "kind": "variant",
+      "command": "ports.update",
+      "family": null,
+      "variant": "status/label/color/face/poe/watts y alias RJ45 derivado",
+      "source49": "supported_and_tested",
+      "windows48": "new_scope_not_installed",
+      "reason": "Typed evidence plus current revision, identity, effect permission and consent; successful inverse verified",
+      "positiveBackend": {
+        "evidence": "evidence/s1-20261118/i02-04-cierre/COBERTURA-33-8.json",
+        "cases": [
+          "RackClick.Quality.Tests.CompensationForwardCaptureIntegrationTests.EightCatalogVariantsCaptureTheirActualForwardDelta(variant: \"V01\")",
+          "RackClick.Quality.Tests.CompensationInverseIntegrationTests.AllEightPortAndGroupVariantsUndoRedoExactNativeRows(variant: \"V01\")"
+        ]
+      },
+      "otherActorGuards": {
+        "evidence": "evidence/s1-20261119/i02-06-cierre/MATRIZ-CAMBIO-AJENO-82.json",
+        "cases": [
+          {
+            "direction": "undo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"V01\", redo: False)",
+            "outcome": "Passed"
+          },
+          {
+            "direction": "redo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"V01\", redo: True)",
+            "outcome": "Passed"
+          }
+        ]
+      },
+      "browserQa": {
+        "evidence": "evidence/s1-20261118/i02-05-cierre/GUI.json",
+        "proof": "V01: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "executedPreviously": true,
+        "wascarAcceptance": false
+      },
+      "notes": "HTTP412 is the negative guard, not the proof of implemented Undo/Redo; positives are separate."
+    },
+    {
+      "id": "V02",
+      "kind": "variant",
+      "command": "ports.update",
+      "family": null,
+      "variant": "powerRole/properties editables según reglas del forward",
+      "source49": "supported_and_tested",
+      "windows48": "new_scope_not_installed",
+      "reason": "Typed evidence plus current revision, identity, effect permission and consent; successful inverse verified",
+      "positiveBackend": {
+        "evidence": "evidence/s1-20261118/i02-04-cierre/COBERTURA-33-8.json",
+        "cases": [
+          "RackClick.Quality.Tests.CompensationForwardCaptureIntegrationTests.EightCatalogVariantsCaptureTheirActualForwardDelta(variant: \"V02\")",
+          "RackClick.Quality.Tests.CompensationInverseIntegrationTests.AllEightPortAndGroupVariantsUndoRedoExactNativeRows(variant: \"V02\")"
+        ]
+      },
+      "otherActorGuards": {
+        "evidence": "evidence/s1-20261119/i02-06-cierre/MATRIZ-CAMBIO-AJENO-82.json",
+        "cases": [
+          {
+            "direction": "undo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"V02\", redo: False)",
+            "outcome": "Passed"
+          },
+          {
+            "direction": "redo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"V02\", redo: True)",
+            "outcome": "Passed"
+          }
+        ]
+      },
+      "browserQa": {
+        "evidence": "evidence/s1-20261118/i02-05-cierre/GUI.json",
+        "proof": "V02: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "executedPreviously": true,
+        "wascarAcceptance": false
+      },
+      "notes": "HTTP412 is the negative guard, not the proof of implemented Undo/Redo; positives are separate."
+    },
+    {
+      "id": "V03",
+      "kind": "variant",
+      "command": "device.editPortGroups",
+      "family": null,
+      "variant": "crecimiento puro",
+      "source49": "supported_and_tested",
+      "windows48": "new_scope_not_installed",
+      "reason": "Typed evidence plus current revision, identity, effect permission and consent; successful inverse verified",
+      "positiveBackend": {
+        "evidence": "evidence/s1-20261118/i02-04-cierre/COBERTURA-33-8.json",
+        "cases": [
+          "RackClick.Quality.Tests.CompensationForwardCaptureIntegrationTests.EightCatalogVariantsCaptureTheirActualForwardDelta(variant: \"V03\")",
+          "RackClick.Quality.Tests.CompensationInverseIntegrationTests.AllEightPortAndGroupVariantsUndoRedoExactNativeRows(variant: \"V03\")"
+        ]
+      },
+      "otherActorGuards": {
+        "evidence": "evidence/s1-20261119/i02-06-cierre/MATRIZ-CAMBIO-AJENO-82.json",
+        "cases": [
+          {
+            "direction": "undo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"V03\", redo: False)",
+            "outcome": "Passed"
+          },
+          {
+            "direction": "redo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"V03\", redo: True)",
+            "outcome": "Passed"
+          }
+        ]
+      },
+      "browserQa": {
+        "evidence": "evidence/s1-20261118/i02-05-cierre/GUI.json",
+        "proof": "V03: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "executedPreviously": true,
+        "wascarAcceptance": false
+      },
+      "notes": "HTTP412 is the negative guard, not the proof of implemented Undo/Redo; positives are separate."
+    },
+    {
+      "id": "V04",
+      "kind": "variant",
+      "command": "device.editPortGroups",
+      "family": null,
+      "variant": "reducción pura",
+      "source49": "supported_and_tested",
+      "windows48": "new_scope_not_installed",
+      "reason": "Typed evidence plus current revision, identity, effect permission and consent; successful inverse verified",
+      "positiveBackend": {
+        "evidence": "evidence/s1-20261118/i02-04-cierre/COBERTURA-33-8.json",
+        "cases": [
+          "RackClick.Quality.Tests.CompensationInverseIntegrationTests.AllEightPortAndGroupVariantsUndoRedoExactNativeRows(variant: \"V04\")",
+          "RackClick.Quality.Tests.CompensationForwardCaptureIntegrationTests.EightCatalogVariantsCaptureTheirActualForwardDelta(variant: \"V04\")"
+        ]
+      },
+      "otherActorGuards": {
+        "evidence": "evidence/s1-20261119/i02-06-cierre/MATRIZ-CAMBIO-AJENO-82.json",
+        "cases": [
+          {
+            "direction": "undo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"V04\", redo: False)",
+            "outcome": "Passed"
+          },
+          {
+            "direction": "redo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"V04\", redo: True)",
+            "outcome": "Passed"
+          }
+        ]
+      },
+      "browserQa": {
+        "evidence": "evidence/s1-20261118/i02-05-cierre/GUI.json",
+        "proof": "V04: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "executedPreviously": true,
+        "wascarAcceptance": false
+      },
+      "notes": "HTTP412 is the negative guard, not the proof of implemented Undo/Redo; positives are separate."
+    },
+    {
+      "id": "V05",
+      "kind": "variant",
+      "command": "device.editPortGroups",
+      "family": null,
+      "variant": "mezcla de altas y bajas",
+      "source49": "supported_and_tested",
+      "windows48": "new_scope_not_installed",
+      "reason": "Typed evidence plus current revision, identity, effect permission and consent; successful inverse verified",
+      "positiveBackend": {
+        "evidence": "evidence/s1-20261118/i02-04-cierre/COBERTURA-33-8.json",
+        "cases": [
+          "RackClick.Quality.Tests.CompensationForwardCaptureIntegrationTests.EightCatalogVariantsCaptureTheirActualForwardDelta(variant: \"V05\")",
+          "RackClick.Quality.Tests.CompensationInverseIntegrationTests.AllEightPortAndGroupVariantsUndoRedoExactNativeRows(variant: \"V05\")"
+        ]
+      },
+      "otherActorGuards": {
+        "evidence": "evidence/s1-20261119/i02-06-cierre/MATRIZ-CAMBIO-AJENO-82.json",
+        "cases": [
+          {
+            "direction": "undo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"V05\", redo: False)",
+            "outcome": "Passed"
+          },
+          {
+            "direction": "redo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"V05\", redo: True)",
+            "outcome": "Passed"
+          }
+        ]
+      },
+      "browserQa": {
+        "evidence": "evidence/s1-20261118/i02-05-cierre/GUI.json",
+        "proof": "V05: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "executedPreviously": true,
+        "wascarAcceptance": false
+      },
+      "notes": "HTTP412 is the negative guard, not the proof of implemented Undo/Redo; positives are separate."
+    },
+    {
+      "id": "V06",
+      "kind": "variant",
+      "command": "device.editPortGroups",
+      "family": null,
+      "variant": "renombre/prefijo/orden de grupos o puertos retenidos",
+      "source49": "supported_and_tested",
+      "windows48": "new_scope_not_installed",
+      "reason": "Typed evidence plus current revision, identity, effect permission and consent; successful inverse verified",
+      "positiveBackend": {
+        "evidence": "evidence/s1-20261118/i02-04-cierre/COBERTURA-33-8.json",
+        "cases": [
+          "RackClick.Quality.Tests.CompensationForwardCaptureIntegrationTests.EightCatalogVariantsCaptureTheirActualForwardDelta(variant: \"V06\")",
+          "RackClick.Quality.Tests.CompensationInverseIntegrationTests.AllEightPortAndGroupVariantsUndoRedoExactNativeRows(variant: \"V06\")"
+        ]
+      },
+      "otherActorGuards": {
+        "evidence": "evidence/s1-20261119/i02-06-cierre/MATRIZ-CAMBIO-AJENO-82.json",
+        "cases": [
+          {
+            "direction": "undo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"V06\", redo: False)",
+            "outcome": "Passed"
+          },
+          {
+            "direction": "redo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"V06\", redo: True)",
+            "outcome": "Passed"
+          }
+        ]
+      },
+      "browserQa": {
+        "evidence": "evidence/s1-20261118/i02-05-cierre/GUI.json",
+        "proof": "V06: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "executedPreviously": true,
+        "wascarAcceptance": false
+      },
+      "notes": "HTTP412 is the negative guard, not the proof of implemented Undo/Redo; positives are separate."
+    },
+    {
+      "id": "V07",
+      "kind": "variant",
+      "command": "device.editPortGroups",
+      "family": null,
+      "variant": "cambio compatible de tipo/familia permitido por el editor genérico",
+      "source49": "supported_and_tested",
+      "windows48": "new_scope_not_installed",
+      "reason": "Typed evidence plus current revision, identity, effect permission and consent; successful inverse verified",
+      "positiveBackend": {
+        "evidence": "evidence/s1-20261118/i02-04-cierre/COBERTURA-33-8.json",
+        "cases": [
+          "RackClick.Quality.Tests.CompensationInverseIntegrationTests.AllEightPortAndGroupVariantsUndoRedoExactNativeRows(variant: \"V07\")",
+          "RackClick.Quality.Tests.CompensationForwardCaptureIntegrationTests.EightCatalogVariantsCaptureTheirActualForwardDelta(variant: \"V07\")"
+        ]
+      },
+      "otherActorGuards": {
+        "evidence": "evidence/s1-20261119/i02-06-cierre/MATRIZ-CAMBIO-AJENO-82.json",
+        "cases": [
+          {
+            "direction": "undo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"V07\", redo: False)",
+            "outcome": "Passed"
+          },
+          {
+            "direction": "redo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"V07\", redo: True)",
+            "outcome": "Passed"
+          }
+        ]
+      },
+      "browserQa": {
+        "evidence": "evidence/s1-20261118/i02-05-cierre/GUI.json",
+        "proof": "V07: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "executedPreviously": true,
+        "wascarAcceptance": false
+      },
+      "notes": "HTTP412 is the negative guard, not the proof of implemented Undo/Redo; positives are separate."
+    },
+    {
+      "id": "V08",
+      "kind": "variant",
+      "command": "device.editPortGroups",
+      "family": null,
+      "variant": "restaurar enlaces sobre extremos actualmente reservados",
+      "source49": "supported_and_tested",
+      "windows48": "new_scope_not_installed",
+      "reason": "Typed evidence plus current revision, identity, effect permission and consent; successful inverse verified",
+      "positiveBackend": {
+        "evidence": "evidence/s1-20261118/i02-04-cierre/COBERTURA-33-8.json",
+        "cases": [
+          "RackClick.Quality.Tests.CompensationInverseIntegrationTests.AllEightPortAndGroupVariantsUndoRedoExactNativeRows(variant: \"V08\")",
+          "RackClick.Quality.Tests.CompensationForwardCaptureIntegrationTests.EightCatalogVariantsCaptureTheirActualForwardDelta(variant: \"V08\")"
+        ]
+      },
+      "otherActorGuards": {
+        "evidence": "evidence/s1-20261119/i02-06-cierre/MATRIZ-CAMBIO-AJENO-82.json",
+        "cases": [
+          {
+            "direction": "undo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"V08\", redo: False)",
+            "outcome": "Passed"
+          },
+          {
+            "direction": "redo",
+            "name": "RackClick.Quality.Tests.CompensationClosureScopeGuardTests.EveryPromisedInverseRejectsALaterOtherActorCommitWithoutAnyWrite(item: \"V08\", redo: True)",
+            "outcome": "Passed"
+          }
+        ]
+      },
+      "browserQa": {
+        "evidence": "evidence/s1-20261118/i02-05-cierre/GUI.json",
+        "proof": "V08: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "executedPreviously": true,
+        "wascarAcceptance": false
+      },
+      "notes": "HTTP412 is the negative guard, not the proof of implemented Undo/Redo; positives are separate."
+    }
+  ],
+  "notSupportedOrNotClaimed": [
+    {
+      "item": "Arbitrary project snapshot or offline30-level history",
+      "reason": "Collaborative contract §6 requires typed compensation; no global rewind"
+    },
+    {
+      "item": "Imports/merge/demo50/backup/restore/security administration via inventory compensation dispatcher",
+      "reason": "Separate contracts/deliverables; no generic inverse claimed here"
+    },
+    {
+      "item": "Foreign/stale/reused/corrupt/expired or unauthorized inverse",
+      "reason": "Safely rejected; rejection does not count as a positive inverse"
+    },
+    {
+      "item": "New source49 behavior installed on D or in Online20",
+      "reason": "D preserved and stable Online20 remains48; package49/Windows QA pending"
+    },
+    {
+      "item": "Final manual acceptance/adoption by Wascar",
+      "reason": "Pending coherent installed candidate and E-07; no acceptance invented"
+    }
+  ],
+  "reusedMatrixAppSha256": "2e79b5e5939d9aea52a9f0be8f70852dde15c6626621ca10dc166ef5c861ae92",
+  "finalAppSha256": "5294fd87a263ec700a4901466535070f270b0db943f69997a62985cb128f4c0e",
+  "finalDeltaEvidence": "evidence/s1-20261118/i02-05-cierre/FOCO-FINAL-PREPARACION.json"
+}

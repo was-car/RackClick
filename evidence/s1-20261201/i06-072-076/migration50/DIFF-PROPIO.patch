@@ -1,0 +1,145 @@
+--- before/SchemaMigrations.cs
++++ after/SchemaMigrations.cs
+@@ -5,8 +5,8 @@
+ 
+ public static class SchemaMigrations
+ {
+-    public const int LatestVersion = 49;
+-    private static readonly string[] Files = ["001-foundation.sql", "002-inventory.sql", "003-operation-cancellation.sql", "004-session-identity.sql", "005-audit-context.sql", "006-audit-state-intent.sql", "007-audit-context-families.sql", "008-user-catalog-favorites.sql", "009-private-device-templates.sql", "010-customer-shared-device-templates.sql", "011-user-preferences.sql", "012-user-port-colors.sql", "013-user-category-colors.sql", "014-mfa.sql", "015-mfa-account-policy.sql", "016-hardware-mounting.sql", "017-hardware-catalog.sql", "018-commercial-hardware.sql", "019-aruba-hardware.sql", "020-fortinet-hardware.sql", "021-synology-hardware.sql", "022-diskstation-hardware.sql", "023-qnap-hardware.sql", "024-batch50-hardware.sql", "025-batch50b-hardware.sql", "026-batch100-hardware.sql", "027-batch100b-hardware.sql", "028-batch100c-hardware.sql", "029-selected506a-hardware.sql", "030-selected506b-hardware.sql", "031-selected506c-hardware.sql", "032-selected506d-hardware.sql", "033-selected506e-hardware.sql", "034-selected506f-hardware.sql", "035-selected506g-hardware.sql", "036-physical-media.sql", "037-selected506h-hardware.sql", "038-selected506i-hardware.sql", "039-selected506j-hardware.sql", "040-hardware-families.sql", "041-selected506k-hardware.sql", "042-hardware-family-l.sql", "043-selected506l-hardware.sql", "044-german-cpe-hardware.sql", "045-german-repeaters-hardware.sql", "046-mfa-key-rotation.sql", "047-mfa-loss-reset.sql", "048-mfa-loss-startup.sql", "049-inventory-compensation-v2.sql"];
++    public const int LatestVersion = 50;
++    private static readonly string[] Files = ["001-foundation.sql", "002-inventory.sql", "003-operation-cancellation.sql", "004-session-identity.sql", "005-audit-context.sql", "006-audit-state-intent.sql", "007-audit-context-families.sql", "008-user-catalog-favorites.sql", "009-private-device-templates.sql", "010-customer-shared-device-templates.sql", "011-user-preferences.sql", "012-user-port-colors.sql", "013-user-category-colors.sql", "014-mfa.sql", "015-mfa-account-policy.sql", "016-hardware-mounting.sql", "017-hardware-catalog.sql", "018-commercial-hardware.sql", "019-aruba-hardware.sql", "020-fortinet-hardware.sql", "021-synology-hardware.sql", "022-diskstation-hardware.sql", "023-qnap-hardware.sql", "024-batch50-hardware.sql", "025-batch50b-hardware.sql", "026-batch100-hardware.sql", "027-batch100b-hardware.sql", "028-batch100c-hardware.sql", "029-selected506a-hardware.sql", "030-selected506b-hardware.sql", "031-selected506c-hardware.sql", "032-selected506d-hardware.sql", "033-selected506e-hardware.sql", "034-selected506f-hardware.sql", "035-selected506g-hardware.sql", "036-physical-media.sql", "037-selected506h-hardware.sql", "038-selected506i-hardware.sql", "039-selected506j-hardware.sql", "040-hardware-families.sql", "041-selected506k-hardware.sql", "042-hardware-family-l.sql", "043-selected506l-hardware.sql", "044-german-cpe-hardware.sql", "045-german-repeaters-hardware.sql", "046-mfa-key-rotation.sql", "047-mfa-loss-reset.sql", "048-mfa-loss-startup.sql", "049-inventory-compensation-v2.sql", "050-room-hardware-move-journal.sql"];
+ 
+     public static async Task Apply(NpgsqlConnection db, NpgsqlTransaction tx, CancellationToken ct)
+     {
+--- before/CompensationSchemaAdministration.cs
++++ after/CompensationSchemaAdministration.cs
+@@ -7,7 +7,7 @@
+ 
+ public sealed record CompensationRestoreValidation(long Groups,long Journals,long Operations,long Sources,long HistoricalConsents);
+ 
+-/// <summary>Owner-only schema49 administration. Never an HTTP/runtime authority.
++/// <summary>Owner-only schema50 administration. Never an HTTP/runtime authority.
+ /// The caller owns the transaction, deployment marker, recovery and commit.</summary>
+ public static class CompensationSchemaAdministration
+ {
+@@ -30,25 +30,25 @@
+           FROM pg_database d JOIN pg_roles r ON r.rolname=current_user WHERE d.datname=current_database()
+           """);if(await cmd.ExecuteScalarAsync(ct)is not true)throw new DomainError(403,"compensation_owner_required");
+     }
+-    private static async Task Schema49(NpgsqlConnection db,NpgsqlTransaction tx,CancellationToken ct)
++    private static async Task Schema50(NpgsqlConnection db,NpgsqlTransaction tx,CancellationToken ct)
+     {
+         int registered=SchemaMigrations.LatestVersion;
+-        if(registered!=49)throw new DomainError(409,"compensation_schema49_required");
++        if(registered!=50)throw new DomainError(409,"compensation_schema50_required");
+         await using(var cmd=Cmd(db,tx,"SELECT version FROM public.schema_migration ORDER BY version"))
+         await using(var rows=await cmd.ExecuteReaderAsync(ct))
+         {
+-            for(int i=1;i<=49;i++)if(!await rows.ReadAsync(ct)||rows.GetInt32(0)!=i)throw new DomainError(409,"compensation_schema49_required");
+-            if(await rows.ReadAsync(ct))throw new DomainError(409,"compensation_schema49_required");
+-        }
+-        // All49 receipts were already proven present: Apply verifies their SQL
+-        // digests only. It cannot bootstrap or silently upgrade a source48 here.
++            for(int i=1;i<=registered;i++)if(!await rows.ReadAsync(ct)||rows.GetInt32(0)!=i)throw new DomainError(409,"compensation_schema50_required");
++            if(await rows.ReadAsync(ct))throw new DomainError(409,"compensation_schema50_required");
++        }
++        // All50 receipts were already proven present: Apply verifies their SQL
++        // digests only. It cannot bootstrap or silently upgrade an older source.
+         await SchemaMigrations.Apply(db,tx,ct);
+         await using var tables=Cmd(db,tx,"""
+           SELECT count(*) FROM unnest(@tables) t(name) LEFT JOIN pg_namespace n ON n.nspname='public'
+             LEFT JOIN pg_class c ON c.relnamespace=n.oid AND c.relname=t.name
+           WHERE c.oid IS NULL OR c.relkind<>'r' OR c.relowner<>(SELECT oid FROM pg_roles WHERE rolname=current_user)
+           """);tables.Parameters.AddWithValue("tables",NpgsqlDbType.Array|NpgsqlDbType.Text,Tables);
+-        if(await tables.ExecuteScalarAsync(ct)is not 0L)throw new DomainError(409,"compensation_schema49_required");
++        if(await tables.ExecuteScalarAsync(ct)is not 0L)throw new DomainError(409,"compensation_schema50_required");
+     }
+     public static async Task GrantRuntimeAsync(NpgsqlConnection db,NpgsqlTransaction tx,string runtimeRole,CancellationToken ct)
+     {
+@@ -56,7 +56,7 @@
+         if(runtimeRole is null||runtimeRole.Length!=43||!runtimeRole.StartsWith("rc_runtime_",StringComparison.Ordinal)
+             ||!runtimeRole.AsSpan(11).ToString().All(c=>c is >= '0' and <= '9' or >= 'a' and <= 'f'))
+             throw new DomainError(422,"compensation_runtime_role_invalid");
+-        await Schema49(db,tx,ct);
++        await Schema50(db,tx,ct);
+         await using(var role=Cmd(db,tx,"""
+           SELECT r.oid<>d.datdba AND NOT r.rolsuper AND NOT r.rolcreatedb AND NOT r.rolcreaterole
+             AND NOT r.rolbypassrls AND NOT r.rolreplication
+@@ -103,7 +103,7 @@
+     {await using var cmd=Cmd(db,tx,sql);return(long)(await cmd.ExecuteScalarAsync(ct)??throw Invalid());}
+     public static async Task<CompensationRestoreValidation> ValidateRestoreAsync(NpgsqlConnection db,NpgsqlTransaction tx,CancellationToken ct)
+     {
+-        Active(db,tx,ct);await Owner(db,tx,ct);await Schema49(db,tx,ct);
++        Active(db,tx,ct);await Owner(db,tx,ct);await Schema50(db,tx,ct);
+         foreach(string queue in CompensationBackupRestoreContract.ValidationQueueTables)
+             if(await Count(db,tx,"SELECT count(*) FROM "+queue,ct)!=0)throw new DomainError(409,"compensation_restore_queue_not_empty");
+         try
+--- before/CompensationSchemaCommand.cs
++++ after/CompensationSchemaCommand.cs
+@@ -71,7 +71,7 @@
+         catch(Rejected error){return await Reject(output,error.Code);}
+         catch(DomainError error)
+         {
+-            string code=error.Code is "compensation_owner_required" or "compensation_schema49_required"
++            string code=error.Code is "compensation_owner_required" or "compensation_schema49_required" or "compensation_schema50_required"
+                 or "compensation_runtime_role_invalid" or "compensation_runtime_role_rejected" or "compensation_restore_invalid"
+                 or "compensation_restore_queue_not_empty" or "migration_digest_mismatch" or "schema_version_unsupported"
+                 ?error.Code:"compensation_schema_failed";
+--- /dev/null
++++ development/server/database/050-room-hardware-move-journal.sql
+@@ -0,0 +1,55 @@
++-- Additive I06 correction. Keep migration049 and its effect validator intact.
++-- PG17 ALTER FUNCTION preserves the old function under an explicit version name;
++-- the wrapper only adds the standalone room-hardware move signature below.
++-- https://www.postgresql.org/docs/17/sql-alterfunction.html
++-- https://www.postgresql.org/docs/17/functions-json.html
++ALTER FUNCTION public.rc_comp_journal_effect_valid(uuid)
++ RENAME TO rc_comp_journal_effect_valid_v49;
++
++CREATE FUNCTION public.rc_comp_journal_effect_valid(operation uuid) RETURNS boolean
++LANGUAGE plpgsql SECURITY INVOKER SET search_path=pg_catalog,public AS $$
++DECLARE j public.inventory_compensation_journal_document%ROWTYPE;
++        e public.inventory_compensation_journal_event%ROWTYPE;
++BEGIN
++ -- Every effect already accepted by49 retains its historical behavior.
++ IF public.rc_comp_journal_effect_valid_v49(operation) IS TRUE THEN RETURN true; END IF;
++ SELECT * INTO j FROM public.inventory_compensation_journal_document WHERE operation_id=operation;
++ IF NOT FOUND OR j.command IS DISTINCT FROM 'device.move' OR j.direction IS DISTINCT FROM 'original'
++    OR j.capture_kind IS DISTINCT FROM 'original'
++    OR public.rc_comp_journal_storage_valid(operation) IS NOT TRUE THEN RETURN false; END IF;
++
++ -- One physical UPDATE only: no extra keys, cascades or net-cancelled events.
++ -- With one U event, these are also the reducer's complete first/last images.
++ IF (SELECT count(*) FROM public.inventory_compensation_journal_event WHERE operation_id=operation)<>1 THEN RETURN false; END IF;
++ SELECT * INTO e FROM public.inventory_compensation_journal_event WHERE operation_id=operation;
++ IF NOT FOUND OR e.table_name IS DISTINCT FROM 'inventory_device' OR e.event_kind IS DISTINCT FROM 'U'
++    OR e.row_id IS DISTINCT FROM j.resource_id OR e.row_ordinal IS DISTINCT FROM -1
++    OR e.old_json IS NULL OR e.new_json IS NULL
++    OR (e.old_json-ARRAY['room_id','sort_order']) IS DISTINCT FROM (e.new_json-ARRAY['room_id','sort_order'])
++    OR e.old_json->>'kind' IS DISTINCT FROM 'endDevice'
++    OR e.old_json->>'room_id' IS NULL OR e.new_json->>'room_id' IS NULL
++    OR e.old_json->'rack_id' IS DISTINCT FROM 'null'::jsonb
++    OR e.old_json->'size_u' IS DISTINCT FROM 'null'::jsonb
++    OR e.old_json->'mount_parent_id' IS DISTINCT FROM 'null'::jsonb
++    OR e.old_json->'mount_slot_key' IS DISTINCT FROM 'null'::jsonb
++    OR e.old_json->>'hardware_profile_key' IS NULL
++    OR e.old_json->>'hardware_profile_revision' IS NULL THEN RETURN false; END IF;
++
++ -- Same sealed physical definition/revision as before. Room kinds mirror
++ -- FamilyLRules.IsRoom and SQL042/045; desktop/rack assemblies stay excluded.
++ IF NOT EXISTS(SELECT 1 FROM public.hardware_definition h
++   WHERE h.profile_key=e.old_json->>'hardware_profile_key'
++     AND h.revision=e.old_json->>'hardware_profile_revision' AND h.sealed
++     AND h.mount_kind IN ('wall','pole','din','floor','tabletop') AND h.rack_units=0)
++    OR NOT EXISTS(SELECT 1 FROM public.inventory_room r
++      WHERE r.systemhaus_id=j.systemhaus_id AND r.customer_id=j.customer_id AND r.id=(e.old_json->>'room_id')::uuid)
++    OR NOT EXISTS(SELECT 1 FROM public.inventory_room r
++      WHERE r.systemhaus_id=j.systemhaus_id AND r.customer_id=j.customer_id AND r.id=(e.new_json->>'room_id')::uuid)
++ THEN RETURN false; END IF;
++
++ -- Reuse the complete native scope/row frame and exact current post-image.
++ -- No bypass of receipts, anchor selection, permissions or physical guards.
++ RETURN public.rc_comp_journal_scope_valid(operation) IS TRUE;
++EXCEPTION WHEN data_exception THEN RETURN false;
++END;
++$$;

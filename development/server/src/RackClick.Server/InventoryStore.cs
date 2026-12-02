@@ -93,6 +93,7 @@ public sealed partial class InventoryStore(NpgsqlDataSource source)
     {
         var payload = Object(request.Payload);
         string type = request.Type ?? throw new DomainError(422, "command_required");
+        bool csvImport = type == "connections.importCsv";
         if (requestId == Guid.Empty) throw new DomainError(422, "request_id_invalid");
         string requestHash = RequestDigest(customer, request, expected);
         await using var db = await source.OpenConnectionAsync(ct);
@@ -100,6 +101,9 @@ public sealed partial class InventoryStore(NpgsqlDataSource source)
         try
         {
             long revision = await InventoryInverseAuthority.AcquireAsync(db,tx,actor,customer,requestId,ct);
+            // The public CSV intent retains its import authority even for a
+            // committed replay. Its original digest is never rewritten below.
+            if (csvImport) await ImportAuthority(db, tx, actor, ct);
             var priorMetadata=await ForwardReplayMetadata(db,tx,actor,customer,requestId,ct);
             if(priorMetadata is not null)
             {
@@ -123,10 +127,23 @@ public sealed partial class InventoryStore(NpgsqlDataSource source)
                 }
             if(committedReplay is not null)
             {
+                if (csvImport)
+                {
+                    await ImportAuthority(db, tx, actor, ct);
+                    await RequireRead(db, tx, actor, customer, ct);
+                }
                 await PostgresStore.RequireCurrentSession(db,tx,actor,ct);
                 await tx.CommitAsync(ct);return committedReplay;
             }
             Revisions.Require(expected, revision);
+            if (csvImport)
+            {
+                // Resolve immutable owned bytes under this same customer lock,
+                // before capture. The actual effect is the established batch,
+                // so audit, journal and inverse metadata share one known type.
+                payload = await ResolveCsvConnectionBatch(db, tx, actor, customer, payload, ct);
+                type = "connections.createBatch";
+            }
             await RequireLegacyControlSelection(db,tx,actor,customer,type,payload,ct);
             Guid operationId = Guid.NewGuid();
             var detailsBefore = await CaptureChangeDetails(db, tx, actor, customer, type, payload, null, true, ct);
@@ -161,6 +178,11 @@ public sealed partial class InventoryStore(NpgsqlDataSource source)
             if (type == "device.createFromCatalog") await RequireCatalogCreateAuthorization(db, tx, actor, customer, ct);
             if (type == "device.createFromPrivateTemplate") await PrivateDeviceTemplates.Authorize(db, tx, actor, customer, true, ct);
             if (type == "device.createFromSharedTemplate") await SharedDeviceTemplates.AuthorizeCreation(db, tx, actor, customer, ct);
+            if (csvImport)
+            {
+                await ImportAuthority(db, tx, actor, ct);
+                await RequireRead(db, tx, actor, customer, ct);
+            }
             await PostgresStore.RequireCurrentSession(db, tx, actor, ct);
             await tx.CommitAsync(ct);
             return result;

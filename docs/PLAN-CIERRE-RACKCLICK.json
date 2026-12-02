@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "baseline_id": "RC-CIERRE-20261112-v4",
-  "date": "2026-11-12",
+  "baseline_id": "RC-CIERRE-20261201-v5",
+  "date": "2026-12-01",
   "title": "Plan medible del trabajo restante de RackClick",
   "scope": "CierreS1–S4 y requisitos producto autorizados de revisión4; no se inventa aceptación ni se retira alcance por propuestas ambiguas. Enmienda autorizada29.10: graciaMFA45 desdecreación/rollout yexenciónpropia deladministradorglobalSystemhaus; pesos e IDs conservados. Enmienda03.11: archivo administrativo autorizado sólo del antecedente run-1/25.10 sin salida conservada, con incertidumbre y reapertura; sin falso positivo ni revocación inferida.",
   "metric": {
@@ -25,7 +25,8 @@
       "Los55 criteriosS1–S4 son cobertura; no son55pruebas nuevas ni otro denominador.",
       "La revisiónv2 conserva53tareas/280subpasos/100puntos; documenta el cambio de Wascar a45días y exención global. F-07.04 mantiene todos sus negativos y pesa0,50; no acredita instalación/recuperación/QA.",
       "V3 del03.11 conserva53tareas/280checkpoints/100puntos. Sólo admite archivo administrativo autorizado del antecedente run-1/25.10 con incertidumbre y reapertura; .02/.04 no son prueba de revocación. Si aparece evidencia concreta se reabren y se retira su crédito.",
-      "V4 del12.11 conserva53tareas/280checkpoints/100puntos y alinea exclusivamente título/cierre deF10 y textosF10.03/.04 con45días/exención global confirmada29.10. No concede puntos por rebase ni exige MFA inmediato universal; negativos de sesiones/roles y pesos preservados."
+      "V4 del12.11 conserva53tareas/280checkpoints/100puntos y alinea exclusivamente título/cierre deF10 y textosF10.03/.04 con45días/exención global confirmada29.10. No concede puntos por rebase ni exige MFA inmediato universal; negativos de sesiones/roles y pesos preservados.",
+      "V5 del01.12 conserva53tareas/280subpasos/100puntos y sólo permite ejecutar A02.01 a Codex por delegación expresa de Wascar. No cambia el recorrido ni crédito1/4 y no delega aceptación final90. Rebase0; ejecución y revisión se acreditan separadas."
     ]
   },
   "areas": [
@@ -3203,14 +3204,20 @@
       "area": "A",
       "title": "Cerrar atribución técnica C1 S-38 a S-42 en la candidata vigente",
       "kind": "verificación",
-      "status": "probado_acotado",
-      "current": "API y panel ya existen, con pruebas históricas y regresión C1 10/10 M3 db5aa9. No está demostrado un defecto nuevo de esos mecanismos; tampoco se transfieren a app03/VM por defecto.",
+      "status": "cerrado_tecnico",
+      "current": "C1 S38..42 atribuidos a candidata completa51-A01-01. Evidencia histórica reutilizada como referencia; nuevas ejecuciones C1 TCP15/15 y MFA/HTTP59/59 con PG17.11, código/SQL/GUI identificados y revisión distinta. Defecto desafío al desactivar/reactivar reproducido y corregido en la TX; D y aceptación visual A02 conservadas.",
       "available": [],
       "evidence": [
         "docs/C1-CONCILIACION-S38-S42.md",
         "docs/REVISION-M3-CORRECCIONES-CODEX.md",
         "evidence/s1-20261023/c1-logs-d2/REVISION.md",
-        "docs/REVISION-D14-05-CODEX.md"
+        "docs/REVISION-D14-05-CODEX.md",
+        "docs/PASOS-081-085-C1-ADMINISTRACION.md",
+        "evidence/s1-20261201/a01-081-085/RESULTADOS.md",
+        "evidence/s1-20261201/a01-081-085/C1-FINAL.json",
+        "evidence/s1-20261201/a01-081-085/MFA-FINAL.json",
+        "evidence/s1-20261201/a01-081-085/FUENTES.json",
+        "evidence/s1-20261201/a01-081-085/review/DICTAMEN.md"
       ],
       "criteria": [
         "S-38",
@@ -3252,47 +3259,44 @@
           ]
         },
         "technical_tests_same_scope": {
-          "state": "pending",
+          "state": "done",
           "applicable": true,
-          "reason": "Faltan pruebas del entregable completo/final o de los cambios afectados; no repetir suites que ya cubren partes invariantes.",
+          "reason": "C1 S38..42 atribuidos a candidata completa51-A01-01. Evidencia histórica reutilizada como referencia; nuevas ejecuciones C1 TCP15/15 y MFA/HTTP59/59 con PG17.11, código/SQL/GUI identificados y revisión distinta. Defecto desafío al desactivar/reactivar reproducido y corregido en la TX; D y aceptación visual A02 conservadas.",
           "evidence": [
-            "docs/C1-CONCILIACION-S38-S42.md",
-            "docs/REVISION-M3-CORRECCIONES-CODEX.md",
-            "evidence/s1-20261023/c1-logs-d2/REVISION.md",
-            "docs/REVISION-D14-05-CODEX.md"
+            "docs/PASOS-081-085-C1-ADMINISTRACION.md",
+            "evidence/s1-20261201/a01-081-085/C1-FINAL.json",
+            "evidence/s1-20261201/a01-081-085/MFA-FINAL.json",
+            "evidence/s1-20261201/a01-081-085/review/DICTAMEN.md"
           ]
         },
         "independent_review_same_scope": {
-          "state": "pending",
+          "state": "done",
           "applicable": true,
-          "reason": "Revisión distinta final/afectada pendiente tras implementar o integrar el resultado.",
+          "reason": "C1 S38..42 atribuidos a candidata completa51-A01-01. Evidencia histórica reutilizada como referencia; nuevas ejecuciones C1 TCP15/15 y MFA/HTTP59/59 con PG17.11, código/SQL/GUI identificados y revisión distinta. Defecto desafío al desactivar/reactivar reproducido y corregido en la TX; D y aceptación visual A02 conservadas.",
           "evidence": [
-            "docs/C1-CONCILIACION-S38-S42.md",
-            "docs/REVISION-M3-CORRECCIONES-CODEX.md",
-            "evidence/s1-20261023/c1-logs-d2/REVISION.md",
-            "docs/REVISION-D14-05-CODEX.md"
+            "docs/PASOS-081-085-C1-ADMINISTRACION.md",
+            "evidence/s1-20261201/a01-081-085/C1-FINAL.json",
+            "evidence/s1-20261201/a01-081-085/MFA-FINAL.json",
+            "evidence/s1-20261201/a01-081-085/review/DICTAMEN.md"
           ]
         },
         "integrated_current_candidate": {
-          "state": "unknown",
+          "state": "done",
           "applicable": true,
-          "reason": "Existe implementación o evidencia anterior, pero esta tarea no prueba atribución completa al conjunto candidato/instancia objetivo actual.",
+          "reason": "C1 S38..42 atribuidos a candidata completa51-A01-01. Evidencia histórica reutilizada como referencia; nuevas ejecuciones C1 TCP15/15 y MFA/HTTP59/59 con PG17.11, código/SQL/GUI identificados y revisión distinta. Defecto desafío al desactivar/reactivar reproducido y corregido en la TX; D y aceptación visual A02 conservadas.",
           "evidence": [
-            "docs/C1-CONCILIACION-S38-S42.md",
-            "docs/REVISION-M3-CORRECCIONES-CODEX.md",
-            "evidence/s1-20261023/c1-logs-d2/REVISION.md",
-            "docs/REVISION-D14-05-CODEX.md"
+            "docs/PASOS-081-085-C1-ADMINISTRACION.md",
+            "evidence/s1-20261201/a01-081-085/C1-FINAL.json",
+            "evidence/s1-20261201/a01-081-085/MFA-FINAL.json",
+            "evidence/s1-20261201/a01-081-085/review/DICTAMEN.md"
           ]
         },
         "target_acceptance": {
           "state": "pending",
           "applicable": true,
-          "reason": "Aceptación o validación del objetivo final pendiente; responsable y criterio concreto se definen en owners/close_criterion.",
+          "reason": "Aceptación visual A02/Wascar y del servidor objetivo permanece pendiente; el cierre de A01 es atribución técnica y revisión. No instala ni adopta D.",
           "evidence": [
-            "docs/C1-CONCILIACION-S38-S42.md",
-            "docs/REVISION-M3-CORRECCIONES-CODEX.md",
-            "evidence/s1-20261023/c1-logs-d2/REVISION.md",
-            "docs/REVISION-D14-05-CODEX.md"
+            "docs/PASOS-081-085-C1-ADMINISTRACION.md"
           ]
         }
       },
@@ -3303,39 +3307,60 @@
         {
           "id": "A-01.01",
           "text": "Registrar candidata/DDL/GUI/instancia y relación de fuentes con pruebas C1 existentes.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "evidence/s1-20261201/a01-081-085/FUENTES.json",
+            "docs/PASOS-081-085-C1-ADMINISTRACION.md",
+            "evidence/s1-20261201/a01-081-085/RESULTADOS.md"
+          ],
           "weight_points": "1/4"
         },
         {
           "id": "A-01.02",
           "text": "Después de cambios MFA ejecutar sólo focos afectados: misma sesión tras retirar última vía, unión de concesiones, último admin y suplente activo/global, password/reset/desactivación/reactivación, revocación de tokens/desafíos y replay que conserva sesión nueva.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "evidence/s1-20261201/a01-081-085/C1-FINAL.json",
+            "docs/PASOS-081-085-C1-ADMINISTRACION.md",
+            "evidence/s1-20261201/a01-081-085/RESULTADOS.md"
+          ],
           "weight_points": "1/4"
         },
         {
           "id": "A-01.03",
           "text": "Mantener commit conjunto/revisión/operation/audit y negativos de fallo; comprobar logs capturados con marcadores sintéticos tras añadir factor/recuperación.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "evidence/s1-20261201/a01-081-085/MFA-FINAL.json",
+            "docs/PASOS-081-085-C1-ADMINISTRACION.md",
+            "evidence/s1-20261201/a01-081-085/RESULTADOS.md"
+          ],
           "weight_points": "1/4"
         },
         {
           "id": "A-01.04",
           "text": "Revisión distinta y matriz criterio→ejecución/build/resultado/límite; no forzar fallos de último admin en cuentas reales.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "evidence/s1-20261201/a01-081-085/review/DICTAMEN.md",
+            "docs/PASOS-081-085-C1-ADMINISTRACION.md",
+            "evidence/s1-20261201/a01-081-085/RESULTADOS.md"
+          ],
           "weight_points": "1/4"
         },
         {
           "id": "A-01.05",
           "text": "Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "docs/PASOS-081-085-C1-ADMINISTRACION.md",
+            "evidence/s1-20261201/a01-081-085/RESULTADOS.md"
+          ],
           "weight_points": "1/4",
           "closure_review_required": true,
-          "review_evidence": []
+          "review_evidence": [
+            "evidence/s1-20261201/a01-081-085/review/DICTAMEN.md"
+          ]
         }
       ],
       "baseline_state": "pending_remaining_work_as_of_2026-10-25",
@@ -3353,15 +3378,27 @@
       "area": "A",
       "title": "Completar aceptación visual del recorrido administrativo existente",
       "kind": "aceptación",
-      "status": "aceptación",
-      "current": "Alta guiada, grupos de personas/clientes separados, relaciones UUID, efectivos con origen, sesiones y auditoría ya implementados/integrados históricamente. Preview administración-arbol no certifica producto ni sustituye estos recorridos.",
-      "available": [],
+      "status": "recorrido delegado verificado; aceptación final pendiente",
+      "current": "01.12:86 ejecutado por Codex por delegación expresa de Wascar, en Edge/PG17.11 aislados sobre51-A01-01. Cuatro enlaces reales, ambos tipos/homónimos, UUID y foco, efectivos y noherencia contrastados. Revisión distinta y conciliaciónv5 limitadas al actor;87–89 conservan su prueba anterior sin crédito adicional.90 y aceptación objetivo pendientes; no es Pass de Wascar. D/VM/QA previa conservados.",
+      "available": [
+        "ABRIR-QA-A02.cmd abre guía y laboratorio persistente propios; credenciales sintéticas privadas separadas. Guardado/exportación explícitos, sin resultados personales escritos por el desarrollador."
+      ],
       "evidence": [
         "docs/C1-CONCILIACION-S38-S42.md",
         "docs/UX-ADMINISTRACION-ARBOL.md",
         "docs/INTEGRACION-ALTA-GRUPOS-WINDOWS-QA-S1.md",
         "docs/GUI-AUDITORIA-CONTEXTO-55.md",
-        "docs/QA-CASOS-WASCAR.json"
+        "docs/QA-CASOS-WASCAR.json",
+        "docs/PASOS-086-090-ACEPTACION-ADMINISTRATIVA.md",
+        "evidence/s1-20261201/a02-086-090/RESULTADOS.md",
+        "evidence/s1-20261201/a02-086-090/review/DICTAMEN.md",
+        "evidence/s1-20261201/a02-086-090/GUI-FINAL.json",
+        "evidence/s1-20261201/a02-086-090/access/result.json",
+        "evidence/s1-20261201/a02-086-090/LAB-LIFECYCLE.json",
+        "docs/CONCILIACION-A02-DELEGACION-V5.md",
+        "evidence/s1-20261201/a02-delegado-086/RESULTADOS.md",
+        "evidence/s1-20261201/a02-delegado-086/browser/result.json",
+        "evidence/s1-20261201/a02-delegado-086/review/DICTAMEN.md"
       ],
       "criteria": [
         "S-38",
@@ -3410,41 +3447,59 @@
         "technical_tests_same_scope": {
           "state": "done",
           "applicable": true,
-          "reason": "API/GUI existentes probadas en alcance histórico, incluidas altas/relaciones/efectivos/contexto. Falta aceptación visual integral y revisión de cambios concretos, no otra implementación por defecto.",
+          "reason": "Atribución técnica a candidata congelada51-A01-01, con resultados actuales y revisión independiente; aceptación integral reservada a Wascar. No acredita instalación Windows ni MFA nativo.",
           "evidence": [
             "docs/C1-CONCILIACION-S38-S42.md",
             "docs/INTEGRACION-ALTA-GRUPOS-WINDOWS-QA-S1.md",
-            "evidence/s1-20261017/quince-tandas-55-59/CIERRE.md"
+            "evidence/s1-20261017/quince-tandas-55-59/CIERRE.md",
+            "docs/PASOS-086-090-ACEPTACION-ADMINISTRATIVA.md",
+            "evidence/s1-20261201/a02-086-090/RESULTADOS.md",
+            "evidence/s1-20261201/a02-086-090/review/DICTAMEN.md",
+            "evidence/s1-20261201/a02-086-090/GUI-FINAL.json",
+            "evidence/s1-20261201/a02-086-090/access/result.json",
+            "evidence/s1-20261201/a02-086-090/LAB-LIFECYCLE.json"
           ]
         },
         "independent_review_same_scope": {
           "state": "done",
           "applicable": true,
-          "reason": "Revisión distinta histórica en el alcance descrito; no aprueba candidata final ni observaciones futuras.",
+          "reason": "Atribución técnica a candidata congelada51-A01-01, con resultados actuales y revisión independiente; aceptación integral reservada a Wascar. No acredita instalación Windows ni MFA nativo.",
           "evidence": [
             "docs/C1-CONCILIACION-S38-S42.md",
             "docs/UX-ADMINISTRACION-ARBOL.md",
             "docs/INTEGRACION-ALTA-GRUPOS-WINDOWS-QA-S1.md",
             "docs/GUI-AUDITORIA-CONTEXTO-55.md",
-            "docs/QA-CASOS-WASCAR.json"
+            "docs/QA-CASOS-WASCAR.json",
+            "docs/PASOS-086-090-ACEPTACION-ADMINISTRATIVA.md",
+            "evidence/s1-20261201/a02-086-090/RESULTADOS.md",
+            "evidence/s1-20261201/a02-086-090/review/DICTAMEN.md",
+            "evidence/s1-20261201/a02-086-090/GUI-FINAL.json",
+            "evidence/s1-20261201/a02-086-090/access/result.json",
+            "evidence/s1-20261201/a02-086-090/LAB-LIFECYCLE.json"
           ]
         },
         "integrated_current_candidate": {
-          "state": "unknown",
+          "state": "done",
           "applicable": true,
-          "reason": "Existe implementación o evidencia anterior, pero esta tarea no prueba atribución completa al conjunto candidato/instancia objetivo actual.",
+          "reason": "Atribución técnica a candidata congelada51-A01-01, con resultados actuales y revisión independiente; aceptación integral reservada a Wascar. No acredita instalación Windows ni MFA nativo.",
           "evidence": [
             "docs/C1-CONCILIACION-S38-S42.md",
             "docs/UX-ADMINISTRACION-ARBOL.md",
             "docs/INTEGRACION-ALTA-GRUPOS-WINDOWS-QA-S1.md",
             "docs/GUI-AUDITORIA-CONTEXTO-55.md",
-            "docs/QA-CASOS-WASCAR.json"
+            "docs/QA-CASOS-WASCAR.json",
+            "docs/PASOS-086-090-ACEPTACION-ADMINISTRATIVA.md",
+            "evidence/s1-20261201/a02-086-090/RESULTADOS.md",
+            "evidence/s1-20261201/a02-086-090/review/DICTAMEN.md",
+            "evidence/s1-20261201/a02-086-090/GUI-FINAL.json",
+            "evidence/s1-20261201/a02-086-090/access/result.json",
+            "evidence/s1-20261201/a02-086-090/LAB-LIFECYCLE.json"
           ]
         },
         "target_acceptance": {
           "state": "pending",
           "applicable": true,
-          "reason": "Aceptación o validación del objetivo final pendiente; responsable y criterio concreto se definen en owners/close_criterion.",
+          "reason": "Wascar delegó el recorrido86 a Codex, ejecutado y revisado bajo v5. La delegación no constituye aceptación final:90 y target_acceptance siguen pendientes; no se ha escrito ningún resultado personal de Wascar.",
           "evidence": [
             "docs/C1-CONCILIACION-S38-S42.md",
             "docs/UX-ADMINISTRACION-ARBOL.md",
@@ -3454,46 +3509,66 @@
           ]
         }
       },
-      "note": "",
+      "note": "La captura relations-en-390 recorta parte del título bajo cabecera fija tras scrollIntoView artificial del runner. Ubicación/browser registrados como observaciónP3 a contrastar manualmente; no se demuestra un defecto del recorrido habitual. Teclado cubre Enter en14destinos yTab en selectores, no WCAG ni hit-testing universal. Enmiendav5 sólo autoriza el actor delegado86; la observaciónP3 de capturaEN390 no se declara resuelta por este foco de escritorio. Intento ComputerUse incompleto no se confunde con test por protocolo.",
       "scored": true,
       "counting_note": "Resultado único de cierre; no sumar sus referencias cruzadas como otras tareas.",
       "checkpoints": [
         {
           "id": "A-02.01",
-          "text": "Wascar recorre usuario→pertenencias→efectivos y grupo→miembros/concesiones; ambas clases de grupo, homónimos y varios padres explícitos sin herencia AD.",
-          "status": "pending",
-          "evidence": [],
+          "text": "Wascar o Codex por delegación expresa de Wascar recorre usuario→pertenencias→efectivos y grupo→miembros/concesiones; ambas clases de grupo, homónimos y varios padres explícitos sin herencia AD.",
+          "status": "done",
+          "evidence": [
+            "docs/PASOS-086-090-ACEPTACION-ADMINISTRATIVA.md",
+            "evidence/s1-20261201/a02-086-090/review/DICTAMEN.md",
+            "evidence/s1-20261201/a02-delegado-086/browser/result.json",
+            "evidence/s1-20261201/a02-delegado-086/browser/delegated-route.json",
+            "evidence/s1-20261201/a02-delegado-086/review/DICTAMEN.md",
+            "docs/CONCILIACION-A02-DELEGACION-V5.md"
+          ],
           "weight_points": "1/4"
         },
         {
           "id": "A-02.02",
           "text": "Comprobar retiro con sesión abierta y actualización de lectura/escritura sin logout; S-38 no exige push universal que borre todo dato ya renderizado.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "evidence/s1-20261201/a02-086-090/access/browser.json",
+            "evidence/s1-20261201/a02-086-090/review/DICTAMEN.md"
+          ],
           "weight_points": "1/4"
         },
         {
           "id": "A-02.03",
           "text": "Recorrer reset/estado/sesiones/auditoría y altas/navegación; registrar lugar exacto donde haya pérdida de contexto, legibilidad o accesibilidad, versión y navegador.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "evidence/s1-20261201/a02-086-090/GUI-FINAL.json",
+            "evidence/s1-20261201/a02-086-090/review/DICTAMEN.md"
+          ],
           "weight_points": "1/4"
         },
         {
           "id": "A-02.04",
           "text": "Conservar resultados previos y marcar cambios de versión; corregir sólo observaciones concretas y repetir focos. Probar teclado/voz habitual en su ámbito sin rediseñar RC9.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "evidence/s1-20261201/a02-086-090/GUIA-PRUEBAS.json",
+            "evidence/s1-20261201/a02-086-090/review/DICTAMEN.md"
+          ],
           "weight_points": "1/4"
         },
         {
           "id": "A-02.05",
           "text": "Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.",
           "status": "pending",
-          "evidence": [],
+          "evidence": [
+            "evidence/s1-20261201/a02-086-090/review/DICTAMEN.md"
+          ],
           "weight_points": "1/4",
           "closure_review_required": true,
-          "review_evidence": []
+          "review_evidence": [
+            "evidence/s1-20261201/a02-086-090/review/DICTAMEN.md"
+          ]
         }
       ],
       "baseline_state": "pending_remaining_work_as_of_2026-10-25",
@@ -3512,15 +3587,26 @@
       "area": "A",
       "title": "Conciliar y cerrar atribución de auditoría fuera de las21formas administrativas",
       "kind": "conciliación/verificación y corrección si se demuestra hueco",
-      "status": "integración",
-      "current": "21formas ya capturan contexto mínimo y tienen GUI tipada. El mapa mantiene parcial cobertura/atribución de otras acciones, especialmente inventario/intercambio/operación; no hay autorización para rellenar histórico ausente.",
-      "available": [],
+      "status": "atribución mínima conciliada y corregida; aceptación final pendiente",
+      "current": "01.12:75etiquetas externas enumeradas por productor; metadatos publicados separados de campos privados/desconocidos/noaplicables. IDs finitos de intención y pares de revisión observados MFA/recuperación corregidos tras rojos. Perfil21v1/notRecorded y SQL001–051 intactos. Candidata completa51-A03-01, regresión165/Node185,12focosinventario distintos yGUI EN/DE/ES revisados. No contexto universal, backfill, rawJSONpúblico ni operadorSO inferido; QA instalada/aceptaciónWascar pendientes. D/VM/paso90aplazado conservados.",
+      "available": [
+        "Matriz75JSON/MD con fuentes/huellas, ámbitos/revisiones y límites poracción; correcciones internas pequeñas y mensajes de auditoría honestos EN/DE/ES.",
+        "Candidata técnica completa51-A03-01 de79archivos; SQL51 y dependencias conservados. No actualiza instaladores o D."
+      ],
       "evidence": [
         "docs/API-ADMIN-AUDITORIA-CONTEXTO-21-S1.md",
         "evidence/s1-20261017/quince-tandas-55-59/CIERRE.md",
         "docs/GUI-AUDITORIA-CONTEXTO-55.md",
         "docs/MAPA-ENTREGA.json",
-        "docs/CONTRATO-SERVIDOR-v0.1.md"
+        "docs/CONTRATO-SERVIDOR-v0.1.md",
+        "docs/PLAN-A03-PASOS-091-095.md",
+        "docs/A03-MATRIZ-AUDITORIA-EXTERNA.json",
+        "docs/PASOS-091-095-AUDITORIA-EXTERNA.md",
+        "evidence/s1-20261201/a03-091-095/BUILD.json",
+        "evidence/s1-20261201/a03-091-095/QUALITY-FINAL.json",
+        "evidence/s1-20261201/a03-091-095/INVENTORY-FINAL.json",
+        "evidence/s1-20261201/a03-091-095/gui/RESULTADO-GUI.json",
+        "evidence/s1-20261201/a03-091-095/review/DICTAMEN.md"
       ],
       "criteria": [
         "S-42",
@@ -3551,57 +3637,89 @@
           ]
         },
         "implementation_complete": {
-          "state": "unknown",
+          "state": "done",
           "applicable": true,
-          "reason": "No se ha demostrado una ausencia ni completitud exhaustiva de todas las rutas de este entregable; hace falta conciliación.",
+          "reason": "Cierre técnico mínimo de A03 según criterio vigente cobertura o límite explícito por acción; pérdidas conocidas corregidas, pruebas/candidata y revisión distintas atribuidas. No se crea contexto universal ni aceptación instalada.",
           "evidence": [
             "docs/API-ADMIN-AUDITORIA-CONTEXTO-21-S1.md",
             "evidence/s1-20261017/quince-tandas-55-59/CIERRE.md",
             "docs/GUI-AUDITORIA-CONTEXTO-55.md",
             "docs/MAPA-ENTREGA.json",
-            "docs/CONTRATO-SERVIDOR-v0.1.md"
+            "docs/CONTRATO-SERVIDOR-v0.1.md",
+            "docs/PLAN-A03-PASOS-091-095.md",
+            "docs/A03-MATRIZ-AUDITORIA-EXTERNA.json",
+            "docs/PASOS-091-095-AUDITORIA-EXTERNA.md",
+            "evidence/s1-20261201/a03-091-095/BUILD.json",
+            "evidence/s1-20261201/a03-091-095/QUALITY-FINAL.json",
+            "evidence/s1-20261201/a03-091-095/INVENTORY-FINAL.json",
+            "evidence/s1-20261201/a03-091-095/gui/RESULTADO-GUI.json",
+            "evidence/s1-20261201/a03-091-095/review/DICTAMEN.md"
           ]
         },
         "technical_tests_same_scope": {
-          "state": "unknown",
+          "state": "done",
           "applicable": true,
-          "reason": "No hay conciliación completa del entregable; no convertir pruebas parciales en ausencia ni éxito global.",
+          "reason": "Cierre técnico mínimo de A03 según criterio vigente cobertura o límite explícito por acción; pérdidas conocidas corregidas, pruebas/candidata y revisión distintas atribuidas. No se crea contexto universal ni aceptación instalada.",
           "evidence": [
             "docs/API-ADMIN-AUDITORIA-CONTEXTO-21-S1.md",
             "evidence/s1-20261017/quince-tandas-55-59/CIERRE.md",
             "docs/GUI-AUDITORIA-CONTEXTO-55.md",
             "docs/MAPA-ENTREGA.json",
-            "docs/CONTRATO-SERVIDOR-v0.1.md"
+            "docs/CONTRATO-SERVIDOR-v0.1.md",
+            "docs/PLAN-A03-PASOS-091-095.md",
+            "docs/A03-MATRIZ-AUDITORIA-EXTERNA.json",
+            "docs/PASOS-091-095-AUDITORIA-EXTERNA.md",
+            "evidence/s1-20261201/a03-091-095/BUILD.json",
+            "evidence/s1-20261201/a03-091-095/QUALITY-FINAL.json",
+            "evidence/s1-20261201/a03-091-095/INVENTORY-FINAL.json",
+            "evidence/s1-20261201/a03-091-095/gui/RESULTADO-GUI.json",
+            "evidence/s1-20261201/a03-091-095/review/DICTAMEN.md"
           ]
         },
         "independent_review_same_scope": {
-          "state": "unknown",
+          "state": "done",
           "applicable": true,
-          "reason": "No está conciliada revisión distinta del entregable completo.",
+          "reason": "Cierre técnico mínimo de A03 según criterio vigente cobertura o límite explícito por acción; pérdidas conocidas corregidas, pruebas/candidata y revisión distintas atribuidas. No se crea contexto universal ni aceptación instalada.",
           "evidence": [
             "docs/API-ADMIN-AUDITORIA-CONTEXTO-21-S1.md",
             "evidence/s1-20261017/quince-tandas-55-59/CIERRE.md",
             "docs/GUI-AUDITORIA-CONTEXTO-55.md",
             "docs/MAPA-ENTREGA.json",
-            "docs/CONTRATO-SERVIDOR-v0.1.md"
+            "docs/CONTRATO-SERVIDOR-v0.1.md",
+            "docs/PLAN-A03-PASOS-091-095.md",
+            "docs/A03-MATRIZ-AUDITORIA-EXTERNA.json",
+            "docs/PASOS-091-095-AUDITORIA-EXTERNA.md",
+            "evidence/s1-20261201/a03-091-095/BUILD.json",
+            "evidence/s1-20261201/a03-091-095/QUALITY-FINAL.json",
+            "evidence/s1-20261201/a03-091-095/INVENTORY-FINAL.json",
+            "evidence/s1-20261201/a03-091-095/gui/RESULTADO-GUI.json",
+            "evidence/s1-20261201/a03-091-095/review/DICTAMEN.md"
           ]
         },
         "integrated_current_candidate": {
-          "state": "unknown",
+          "state": "done",
           "applicable": true,
-          "reason": "Existe implementación o evidencia anterior, pero esta tarea no prueba atribución completa al conjunto candidato/instancia objetivo actual.",
+          "reason": "Cierre técnico mínimo de A03 según criterio vigente cobertura o límite explícito por acción; pérdidas conocidas corregidas, pruebas/candidata y revisión distintas atribuidas. No se crea contexto universal ni aceptación instalada.",
           "evidence": [
             "docs/API-ADMIN-AUDITORIA-CONTEXTO-21-S1.md",
             "evidence/s1-20261017/quince-tandas-55-59/CIERRE.md",
             "docs/GUI-AUDITORIA-CONTEXTO-55.md",
             "docs/MAPA-ENTREGA.json",
-            "docs/CONTRATO-SERVIDOR-v0.1.md"
+            "docs/CONTRATO-SERVIDOR-v0.1.md",
+            "docs/PLAN-A03-PASOS-091-095.md",
+            "docs/A03-MATRIZ-AUDITORIA-EXTERNA.json",
+            "docs/PASOS-091-095-AUDITORIA-EXTERNA.md",
+            "evidence/s1-20261201/a03-091-095/BUILD.json",
+            "evidence/s1-20261201/a03-091-095/QUALITY-FINAL.json",
+            "evidence/s1-20261201/a03-091-095/INVENTORY-FINAL.json",
+            "evidence/s1-20261201/a03-091-095/gui/RESULTADO-GUI.json",
+            "evidence/s1-20261201/a03-091-095/review/DICTAMEN.md"
           ]
         },
         "target_acceptance": {
           "state": "pending",
           "applicable": true,
-          "reason": "Aceptación o validación del objetivo final pendiente; responsable y criterio concreto se definen en owners/close_criterion.",
+          "reason": "Pendiente de integración/QA final de lectura administrativa por Wascar; esta candidata sólo se probó en laboratorios aislados. Paso90 conserva su aplazamiento y no recibe crédito.",
           "evidence": [
             "docs/API-ADMIN-AUDITORIA-CONTEXTO-21-S1.md",
             "evidence/s1-20261017/quince-tandas-55-59/CIERRE.md",
@@ -3611,46 +3729,62 @@
           ]
         }
       },
-      "note": "",
+      "note": "Las75etiquetas son censo estático, no75ejecuciones. Contexto externo tipado sigue notRecorded.12focosinventario se verifican en11+1 tras probar orden inestable del hashlegacy; no otra corrida12/12.165incluye6nuevos y excluye3casos externos declarados. Límite256UUID/intención, before=null inicial de política sin aserción específica nueva; sourceUUID privado no registrado en publish confirmado. Sin doblecréditoC2/C3/C5.",
       "scored": true,
       "counting_note": "Resultado único de cierre; no sumar sus referencias cruzadas como otras tareas.",
       "checkpoints": [
         {
           "id": "A-03.01",
           "text": "Enumerar acciones actuales fuera21 y contrastar actorUUID, cliente/ámbito cuando aplica, objetos directos, horaUTC, revisiones, outcome y request contra lo realmente capturado/publicado.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "docs/A03-MATRIZ-AUDITORIA-EXTERNA.json",
+            "evidence/s1-20261201/a03-091-095/review/DICTAMEN.md"
+          ],
           "weight_points": "1/4"
         },
         {
           "id": "A-03.02",
           "text": "Registrar diferencia concreta por acción; implementar sólo atribución mínima faltante con fallo que revierta mutation/operation/audit, sin JSON arbitrario/secretos.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "evidence/s1-20261201/a03-091-095/FUENTES.json",
+            "evidence/s1-20261201/a03-091-095/review/DICTAMEN.md"
+          ],
           "weight_points": "1/4"
         },
         {
           "id": "A-03.03",
           "text": "Verificar lectura honesta y aislamiento/rollback/replay de familias afectadas; contexto antiguo ausente permanece notRecorded.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "evidence/s1-20261201/a03-091-095/QUALITY-FINAL.json",
+            "evidence/s1-20261201/a03-091-095/review/DICTAMEN.md"
+          ],
           "weight_points": "1/4"
         },
         {
           "id": "A-03.04",
           "text": "Coordinar con C2/C3/C5 para que cada familia conserve su evidencia y sólo se contabilice una vez.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "docs/PASOS-091-095-AUDITORIA-EXTERNA.md",
+            "evidence/s1-20261201/a03-091-095/review/DICTAMEN.md"
+          ],
           "weight_points": "1/4"
         },
         {
           "id": "A-03.05",
           "text": "Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "evidence/s1-20261201/a03-091-095/review/DICTAMEN.md"
+          ],
           "weight_points": "1/4",
           "closure_review_required": true,
-          "review_evidence": []
+          "review_evidence": [
+            "evidence/s1-20261201/a03-091-095/review/DICTAMEN.md"
+          ]
         }
       ],
       "baseline_state": "pending_remaining_work_as_of_2026-10-25",
@@ -3666,15 +3800,25 @@
       "area": "A",
       "title": "Cerrar retención operativa, correlación y recuperación de operaciones antiguas",
       "kind": "decisión técnica/implementación operativa",
-      "status": "implementación",
-      "current": "Operaciones y auditoría durables existentes; consulta administrativa paginada y contexto ya implementados. No hay política completa de purga/caducidad; marcas canceladas no se purgan para evitar reejecución antigua.",
-      "available": [],
+      "status": "política conservadora y operación técnica verificadas; aceptación final pendiente",
+      "current": "01.12.2026: 30d como mínimo, sin TTL/purga automática de recibos, fences, auditoría o evidencia. Consulta/replay antiguos sujetos a autorización actual; evidencia parcial ausente rechaza sin reconstrucción. Correlación request/event donde consta y trace sólo observado en503/log. Manual y exportador offline de UUID/UTC con contrato cerrado, sin nombres/cuerpos, probados con páginasHTTP reales. Se reutiliza candidata completa51-A03-01 sin modificar producto, SQL, dependencias, D o VM.",
+      "available": [
+        "Política explícita por registro y manual operativo de consulta/exportación; límites de pérdida total de testigos, TTL de consentimientos y páginas no snapshot.",
+        "Exportador local de metadatos mínimos, 9pruebas y foco de sensibilidad; 7focosPG distintos verificados en ejecuciones atribuidas, con fixtures y fallos previos conservados."
+      ],
       "evidence": [
         "docs/CONTRATO-SERVIDOR-v0.1.md",
         "docs/OPERACIONES-PENDIENTES.md",
         "docs/API-ADMIN-AUDITORIA-S1.md",
         "docs/IMPLEMENTACION-REV4.md",
-        "development/server/database/001-foundation.sql"
+        "development/server/database/001-foundation.sql",
+        "docs/PLAN-A04-PASOS-096-100.md",
+        "docs/POLITICA-A04-RETENCION-Y-CORRELACION.md",
+        "docs/PASOS-096-100-RETENCION-OPERATIVA.md",
+        "evidence/s1-20261201/a04-096-100/POSTGRES-FINAL.json",
+        "evidence/s1-20261201/a04-096-100/EXPORTADOR.json",
+        "evidence/s1-20261201/a04-096-100/EXPORTACION-HTTP.json",
+        "evidence/s1-20261201/a04-096-100/review/DICTAMEN.md"
       ],
       "criteria": [
         "CONTRATO §6: retención inicial30d/idempotencia",
@@ -3695,66 +3839,101 @@
       "closure": "Política explícita y comprobada en frontera30d, sin resucitar operaciones canceladas ni afirmar éxito incierto; auditoría/logs consultables/correlacionables sin secretos y manual fiel.",
       "milestones": {
         "definition_confirmed": {
-          "state": "pending",
+          "state": "done",
           "applicable": true,
-          "reason": "Hay propuesta/condiciones o transición operativa por concretar; no inventar decisión.",
+          "reason": "Concreción conservadora compatible con contrato30d, sin borrado ni cambio de replay. Evidencia PG/exportador y revisión distinta sobre candidata51-A03-01 exacta; nueva herramienta operativa permanece en fuentes, sin afirmar paquete/instalación.",
           "evidence": [
             "docs/CONTRATO-SERVIDOR-v0.1.md",
             "docs/OPERACIONES-PENDIENTES.md",
             "docs/API-ADMIN-AUDITORIA-S1.md",
             "docs/IMPLEMENTACION-REV4.md",
-            "development/server/database/001-foundation.sql"
+            "development/server/database/001-foundation.sql",
+            "docs/PLAN-A04-PASOS-096-100.md",
+            "docs/POLITICA-A04-RETENCION-Y-CORRELACION.md",
+            "docs/PASOS-096-100-RETENCION-OPERATIVA.md",
+            "evidence/s1-20261201/a04-096-100/POSTGRES-FINAL.json",
+            "evidence/s1-20261201/a04-096-100/EXPORTADOR.json",
+            "evidence/s1-20261201/a04-096-100/EXPORTACION-HTTP.json",
+            "evidence/s1-20261201/a04-096-100/review/DICTAMEN.md"
           ]
         },
         "implementation_complete": {
-          "state": "pending",
+          "state": "done",
           "applicable": true,
-          "reason": "No se localiza política completa de purga/caducidad. La conservación durable actual es funcional y se preserva; falta cerrar semántica30d de resultado/antireplay, retención y correlación operacional.",
+          "reason": "Concreción conservadora compatible con contrato30d, sin borrado ni cambio de replay. Evidencia PG/exportador y revisión distinta sobre candidata51-A03-01 exacta; nueva herramienta operativa permanece en fuentes, sin afirmar paquete/instalación.",
           "evidence": [
             "docs/OPERACIONES-PENDIENTES.md",
-            "docs/IMPLEMENTACION-REV4.md"
+            "docs/IMPLEMENTACION-REV4.md",
+            "docs/PLAN-A04-PASOS-096-100.md",
+            "docs/POLITICA-A04-RETENCION-Y-CORRELACION.md",
+            "docs/PASOS-096-100-RETENCION-OPERATIVA.md",
+            "evidence/s1-20261201/a04-096-100/POSTGRES-FINAL.json",
+            "evidence/s1-20261201/a04-096-100/EXPORTADOR.json",
+            "evidence/s1-20261201/a04-096-100/EXPORTACION-HTTP.json",
+            "evidence/s1-20261201/a04-096-100/review/DICTAMEN.md"
           ]
         },
         "technical_tests_same_scope": {
-          "state": "pending",
+          "state": "done",
           "applicable": true,
-          "reason": "Faltan pruebas del entregable completo/final o de los cambios afectados; no repetir suites que ya cubren partes invariantes.",
+          "reason": "Concreción conservadora compatible con contrato30d, sin borrado ni cambio de replay. Evidencia PG/exportador y revisión distinta sobre candidata51-A03-01 exacta; nueva herramienta operativa permanece en fuentes, sin afirmar paquete/instalación.",
           "evidence": [
             "docs/CONTRATO-SERVIDOR-v0.1.md",
             "docs/OPERACIONES-PENDIENTES.md",
             "docs/API-ADMIN-AUDITORIA-S1.md",
             "docs/IMPLEMENTACION-REV4.md",
-            "development/server/database/001-foundation.sql"
+            "development/server/database/001-foundation.sql",
+            "docs/PLAN-A04-PASOS-096-100.md",
+            "docs/POLITICA-A04-RETENCION-Y-CORRELACION.md",
+            "docs/PASOS-096-100-RETENCION-OPERATIVA.md",
+            "evidence/s1-20261201/a04-096-100/POSTGRES-FINAL.json",
+            "evidence/s1-20261201/a04-096-100/EXPORTADOR.json",
+            "evidence/s1-20261201/a04-096-100/EXPORTACION-HTTP.json",
+            "evidence/s1-20261201/a04-096-100/review/DICTAMEN.md"
           ]
         },
         "independent_review_same_scope": {
-          "state": "pending",
+          "state": "done",
           "applicable": true,
-          "reason": "Revisión distinta final/afectada pendiente tras implementar o integrar el resultado.",
+          "reason": "Concreción conservadora compatible con contrato30d, sin borrado ni cambio de replay. Evidencia PG/exportador y revisión distinta sobre candidata51-A03-01 exacta; nueva herramienta operativa permanece en fuentes, sin afirmar paquete/instalación.",
           "evidence": [
             "docs/CONTRATO-SERVIDOR-v0.1.md",
             "docs/OPERACIONES-PENDIENTES.md",
             "docs/API-ADMIN-AUDITORIA-S1.md",
             "docs/IMPLEMENTACION-REV4.md",
-            "development/server/database/001-foundation.sql"
+            "development/server/database/001-foundation.sql",
+            "docs/PLAN-A04-PASOS-096-100.md",
+            "docs/POLITICA-A04-RETENCION-Y-CORRELACION.md",
+            "docs/PASOS-096-100-RETENCION-OPERATIVA.md",
+            "evidence/s1-20261201/a04-096-100/POSTGRES-FINAL.json",
+            "evidence/s1-20261201/a04-096-100/EXPORTADOR.json",
+            "evidence/s1-20261201/a04-096-100/EXPORTACION-HTTP.json",
+            "evidence/s1-20261201/a04-096-100/review/DICTAMEN.md"
           ]
         },
         "integrated_current_candidate": {
-          "state": "pending",
+          "state": "done",
           "applicable": true,
-          "reason": "Resultado completo todavía no integrado en la candidata objetivo; no confundir app03 interna con GUI MFA/instalación final.",
+          "reason": "Concreción conservadora compatible con contrato30d, sin borrado ni cambio de replay. Evidencia PG/exportador y revisión distinta sobre candidata51-A03-01 exacta; nueva herramienta operativa permanece en fuentes, sin afirmar paquete/instalación.",
           "evidence": [
             "docs/CONTRATO-SERVIDOR-v0.1.md",
             "docs/OPERACIONES-PENDIENTES.md",
             "docs/API-ADMIN-AUDITORIA-S1.md",
             "docs/IMPLEMENTACION-REV4.md",
-            "development/server/database/001-foundation.sql"
+            "development/server/database/001-foundation.sql",
+            "docs/PLAN-A04-PASOS-096-100.md",
+            "docs/POLITICA-A04-RETENCION-Y-CORRELACION.md",
+            "docs/PASOS-096-100-RETENCION-OPERATIVA.md",
+            "evidence/s1-20261201/a04-096-100/POSTGRES-FINAL.json",
+            "evidence/s1-20261201/a04-096-100/EXPORTADOR.json",
+            "evidence/s1-20261201/a04-096-100/EXPORTACION-HTTP.json",
+            "evidence/s1-20261201/a04-096-100/review/DICTAMEN.md"
           ]
         },
         "target_acceptance": {
           "state": "pending",
           "applicable": true,
-          "reason": "Aceptación o validación del objetivo final pendiente; responsable y criterio concreto se definen en owners/close_criterion.",
+          "reason": "Pendiente de aceptación operativa final por Wascar; no se ha actualizado una instalación ni ejecutado el manual sobre D. Paso90 permanece aplazado por Wascar.",
           "evidence": [
             "docs/CONTRATO-SERVIDOR-v0.1.md",
             "docs/OPERACIONES-PENDIENTES.md",
@@ -3764,46 +3943,58 @@
           ]
         }
       },
-      "note": "Retención de backup es C5, distinta de retención de operation/audit; no duplicar la implementación compartida.",
+      "note": "Retención de backup/claves en C5/F06 separada. No garantía antireplay si se pierden todos los testigos o se restaura historia anterior. Foco temporal exacto respectoanclaUTC de fixture, con elapsedHTTP medido. No unión universal request/event/trace ni snapshot multipágina; exporter omite acción/nombre libres. Fallos de harness conservados, sin pruebas históricas adjudicadas como nuevas.",
       "scored": true,
       "counting_note": "Resultado único de cierre; no sumar sus referencias cruzadas como otras tareas.",
       "checkpoints": [
         {
           "id": "A-04.01",
           "text": "Concretar retención30d de resultados y tratamiento de peticiones/replays después de caducidad; proteger cancelaciones/tombstones y compensaciones que dependan de evidencia.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "docs/POLITICA-A04-RETENCION-Y-CORRELACION.md"
+          ],
           "weight_points": "1/4"
         },
         {
           "id": "A-04.02",
           "text": "Definir retención/correlación de auditoría/logs y procedimiento operativo de consulta/exportación saneada; no suponer que debe añadirse Serilog o un endpoint nuevo si lo existente cubre el uso.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "evidence/s1-20261201/a04-096-100/EXPORTACION-HTTP.json"
+          ],
           "weight_points": "1/4"
         },
         {
           "id": "A-04.03",
           "text": "Ensayar frontera temporal, petición antigua/cancelada y evidencia ausente: no reejecutar silenciosamente ni reconstruir desde el navegador.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "evidence/s1-20261201/a04-096-100/POSTGRES-FINAL.json"
+          ],
           "weight_points": "1/4"
         },
         {
           "id": "A-04.04",
           "text": "Documentar qué se conserva/borra y qué recuperación/compensación deja de estar disponible; vincular request/event/trace sin secretos.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "docs/PASOS-096-100-RETENCION-OPERATIVA.md"
+          ],
           "weight_points": "1/4"
         },
         {
           "id": "A-04.05",
           "text": "Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "evidence/s1-20261201/a04-096-100/review/DICTAMEN.md"
+          ],
           "weight_points": "1/4",
           "closure_review_required": true,
-          "review_evidence": []
+          "review_evidence": [
+            "evidence/s1-20261201/a04-096-100/review/DICTAMEN.md"
+          ]
         }
       ],
       "baseline_state": "pending_remaining_work_as_of_2026-10-25",
@@ -4120,14 +4311,16 @@
       "area": "I",
       "title": "Cerrar alcance restante de compensación colaborativa y Rehacer",
       "kind": "definición finita e implementación",
-      "status": "Implementación backend I-02.04 completada; I-02.05 GUI/manual y ampliación de pruebas en progreso; cierre I02 pendiente",
-      "current": "55 integrado y revisado: catálogo33/8 sin recorte, evidencia/autoridad/consentimiento/inversas/Redo/API/migración49. Regresión R966/966, ROOT155/155, migración26/26 y frontera ROOT49 7/7; roundtrips reales y revisiones distintas. D/VM/QA/paquetes48 conservados.56 sigue en progreso,57 pendiente; sin nueva candidata49 Windows/adopción. Sólo55 obtiene5/12: cierre restante2929/84=34.87;78done201pending1in_progress.",
+      "status": "Cierre técnico I02 completo y revisado en fuentes49; instalación49 y aceptación de Wascar pendientes",
+      "current": "57 cerrado con tabla33/8 y82negativos reales Undo/Redo de cambio ajeno; pruebas55/56 reutilizadas por hashes, sin recorte ni cambio de producto. Sólo57 +5/12:2999/84=35.702381;80done200pending0in_progress. D/VM/Windows48 conservados; GUI49QAplanned, candidataWindows49 y aceptación manual/E07 pendientes. Continuar58/I03.01.",
       "available": [
         "Catálogo finito33comandos/8variantes ysemántica causal deRehacer definidos/revisados; documentación, no API/GUI o inversas nuevas disponibles.",
         "Contrato de evidencia v2 y consentimiento servidor para V05–V08 definido y revisado; documentación, no nuevos endpoints, inversas o consentimiento habilitados.",
         "Matriz33/8 y protocolo concreto de guardas por inversa revisados; fuentes/prueba previa de variantes soportadas contrastadas. No son nuevas inversas activadas ni prueba runtime universal.",
         "Componentes fuente de transporte de una sección, perfiles de efecto y almacén transaccional verificados en laboratorio/revisados; aún sin wiring a comandos, migrador, GUI o instaladores.",
-        "Backend de Undo/Redo33/8 implementado en fuentes49 y probado con PostgreSQL17.11; GUI/instalador49 y adopción pendientes según56/57 y entrega posterior."
+        "Backend de Undo/Redo33/8 implementado en fuentes49 y probado con PostgreSQL17.11; GUI/instalador49 y adopción pendientes según56/57 y entrega posterior.",
+        "GUI49 Deshacer/Rehacer y manual EN/DE/ES integrados y revisados en laboratorio; alcance33/8 conservado. D e instalador48 sin actualizar.",
+        "Estado19.11: catálogo33/8 implementado y QAautomatizada/revisión completos en fuentes49; matriz82cubre cambio ajeno por cada inversa. Los primeros registros available son historia de52–56, no disponibilidad instalada. D/Online20 mantienen48."
       ],
       "evidence": [
         "docs/CONTRATO-SERVIDOR-v0.1.md",
@@ -4240,7 +4433,19 @@
         "evidence/s1-20261118/i02-04-semantica/review/SHA256SUMS",
         "evidence/s1-20261118/i02-04-semantica/review/SONDA.json",
         "evidence/s1-20261118/i02-04-semantica/review/VERIFICACION.json",
-        "evidence/s1-20261118/i02-04-cierre/RESULTADOS.md"
+        "evidence/s1-20261118/i02-04-cierre/RESULTADOS.md",
+        "docs/PASO-056-GUI-Y-PRUEBAS.md",
+        "docs/MANUAL-DESHACER-REHACER-49.md",
+        "evidence/s1-20261118/i02-05-cierre/RESULTADOS.md",
+        "evidence/s1-20261118/i02-05-cierre/GUI.json",
+        "evidence/s1-20261118/i02-05-cierre/FOCO-FINAL-PREPARACION.json",
+        "evidence/s1-20261118/i02-05-cierre/review/DICTAMEN-FINAL.md",
+        "docs/PASO-057-CIERRE-COMPENSACION-COLABORATIVA.md",
+        "evidence/s1-20261119/i02-06-cierre/RESULTADOS.md",
+        "evidence/s1-20261119/i02-06-cierre/COBERTURA-FINAL-33-8.json",
+        "evidence/s1-20261119/i02-06-cierre/MATRIZ-CAMBIO-AJENO-82.json",
+        "evidence/s1-20261119/i02-06-cierre/CRITERIO-Y-ACEPTACION.json",
+        "evidence/s1-20261119/i02-06-cierre/review/DICTAMEN-FINAL.md"
       ],
       "criteria": [
         "S-14",
@@ -4262,13 +4467,13 @@
       "closure": "Tabla completa soportado/no soportado y motivo; toda inversa prometida tiene prueba de cambios ajenos y QA; un rechazo422 nunca se cuenta como undo cumplido.",
       "milestones": {
         "definicion": "done",
-        "implementacion_completa": "pending",
-        "pruebas_mismo_alcance": "pending",
-        "revision_distinta": "pending",
+        "implementacion_completa": "done",
+        "pruebas_mismo_alcance": "done",
+        "revision_distinta": "done",
         "integracion_candidata_actual": "pending",
         "aceptacion_objetivo": "pending"
       },
-      "note": "S1–S4; sin exclusión confirmada 17.11.2026: I02.01 fija definición finita sin recorte, con I01 cerrado técnicamente en candidata48. Las menciones iniciales fuera de14 son históricas; no anulan I01. La definición no acredita otras inversas, comandoRedo, implementación, pruebas oQA deI02.02–.06. No aceptar rechazo422comoUndo ni convertir la propuesta en aprobación deWascar. 17.11.2026: I-02.02 define evidencia/consentimiento sin recortar el forward ni reescribir v1. El crédito es de definición; cabecera, almacenamiento, locks, digest/adaptador y flujo necesitan I-02.03–.06. Mantener la evidencia histórica y los resultados de Wascar; no contar un rechazo seguro como la inversa implementada. 18.11.2026: I-02.03 acredita concreción y contraste del protocolo previsto en52/53, no implementación/ejecución universal. Los controles de fuente y cálculos JSON son documentales;55 implementa y56 ejecuta pruebas. El nuevo orden de casa/cliente, DTO/DDL/digests/adaptador y autorización por efecto requieren integración real sin recorte antes de acreditarlos como funcionales. 18.11.2026: Primera tanda55 sólo bases ejecutables nuevas, no inversas activadas. Transporte no validaJSON/filas; la autoridad y coherencia causal siguen siendo obligaciones del consumidor servidor. RuntimeSQL de laboratorio SELECTINSERT; integración de grants/migrador/retención pendiente. 55in_progress ycrédito0, sin recorte33/8 ni hitos completos adicionales. 18.11.2026: Tanda1 de56 verifica componentes y regresión v1, no cierra la dependencia55. UUID de evidencia no prueba UUID de inventario; rechazo de mixtos422 no es su inversa. Sin crédito ni recorte33/8. 18.11.2026: Segunda tanda55 añade perfiles de fila y raíz documental. Validate(JsonElement) no es streaming; Create no verifica bytes/JSON y Verify sólo integridad/UTF8. Cotas/relaciones/autoridad se exigen al consumidor futuro. No equivale a evidencia semántica completa o al cierre de la primera casilla de continuación. 18.11.2026: cierre técnico I-02.04 con integración real33/8 y revisión; los límites anteriores de componentes quedan superados en fuentes. No acredita GUI/manual56, cierre57, instalación49 ni QA.",
+      "note": "S1–S4; sin exclusión confirmada 17.11.2026: I02.01 fija definición finita sin recorte, con I01 cerrado técnicamente en candidata48. Las menciones iniciales fuera de14 son históricas; no anulan I01. La definición no acredita otras inversas, comandoRedo, implementación, pruebas oQA deI02.02–.06. No aceptar rechazo422comoUndo ni convertir la propuesta en aprobación deWascar. 17.11.2026: I-02.02 define evidencia/consentimiento sin recortar el forward ni reescribir v1. El crédito es de definición; cabecera, almacenamiento, locks, digest/adaptador y flujo necesitan I-02.03–.06. Mantener la evidencia histórica y los resultados de Wascar; no contar un rechazo seguro como la inversa implementada. 18.11.2026: I-02.03 acredita concreción y contraste del protocolo previsto en52/53, no implementación/ejecución universal. Los controles de fuente y cálculos JSON son documentales;55 implementa y56 ejecuta pruebas. El nuevo orden de casa/cliente, DTO/DDL/digests/adaptador y autorización por efecto requieren integración real sin recorte antes de acreditarlos como funcionales. 18.11.2026: Primera tanda55 sólo bases ejecutables nuevas, no inversas activadas. Transporte no validaJSON/filas; la autoridad y coherencia causal siguen siendo obligaciones del consumidor servidor. RuntimeSQL de laboratorio SELECTINSERT; integración de grants/migrador/retención pendiente. 55in_progress ycrédito0, sin recorte33/8 ni hitos completos adicionales. 18.11.2026: Tanda1 de56 verifica componentes y regresión v1, no cierra la dependencia55. UUID de evidencia no prueba UUID de inventario; rechazo de mixtos422 no es su inversa. Sin crédito ni recorte33/8. 18.11.2026: Segunda tanda55 añade perfiles de fila y raíz documental. Validate(JsonElement) no es streaming; Create no verifica bytes/JSON y Verify sólo integridad/UTF8. Cotas/relaciones/autoridad se exigen al consumidor futuro. No equivale a evidencia semántica completa o al cierre de la primera casilla de continuación. 18.11.2026: cierre técnico I-02.04 con integración real33/8 y revisión; los límites anteriores de componentes quedan superados en fuentes. No acredita GUI/manual56, cierre57, instalación49 ni QA. 19.11.2026: cierre técnico57 tras contraste33/8, nuevos82negativos y revisión distinta. Se concilian cuatro hitos técnicos obsoletos, conservando pendientes candidataWindows49/aceptación. No implica adopción ni se acredita un rechazo como inversa positiva.",
       "scored": true,
       "counting_note": "Resultado único de cierre; no sumar sus referencias cruzadas como otras tareas.",
       "checkpoints": [
@@ -4422,7 +4627,7 @@
         {
           "id": "I-02.05",
           "text": "Probar cambios ajenos, reutilización UUID, evidencia corrupta, concurrencia/replay/rollback; integrar GUI/manual y revisión distinta.",
-          "status": "in_progress",
+          "status": "done",
           "evidence": [
             "development/server/tests/RackClick.Quality.Tests/CompensationEvidenceConcurrencyTests.cs",
             "docs/PLAN-I0205-PRUEBAS.md",
@@ -4433,21 +4638,37 @@
             "evidence/s1-20261118/i02-05-pruebas/INVESTIGACION.md",
             "evidence/s1-20261118/i02-05-pruebas/RESULTADOS.md",
             "evidence/s1-20261118/i02-05-pruebas/review/DICTAMEN.md",
-            "evidence/s1-20261118/i02-05-pruebas/review/VERIFICACION.json"
+            "evidence/s1-20261118/i02-05-pruebas/review/VERIFICACION.json",
+            "docs/PASO-056-GUI-Y-PRUEBAS.md",
+            "docs/MANUAL-DESHACER-REHACER-49.md",
+            "evidence/s1-20261118/i02-05-cierre/RESULTADOS.md",
+            "evidence/s1-20261118/i02-05-cierre/GUI.json",
+            "evidence/s1-20261118/i02-05-cierre/FOCO-FINAL-PREPARACION.json",
+            "evidence/s1-20261118/i02-05-cierre/review/DICTAMEN-FINAL.md"
           ],
           "weight_points": "5/12",
           "review_evidence": [
-            "evidence/s1-20261118/i02-05-pruebas/review/DICTAMEN.md"
+            "evidence/s1-20261118/i02-05-pruebas/review/DICTAMEN.md",
+            "evidence/s1-20261118/i02-05-cierre/review/DICTAMEN-FINAL.md"
           ]
         },
         {
           "id": "I-02.06",
           "text": "Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "docs/PASO-057-CIERRE-COMPENSACION-COLABORATIVA.md",
+            "evidence/s1-20261119/i02-06-cierre/RESULTADOS.md",
+            "evidence/s1-20261119/i02-06-cierre/COBERTURA-FINAL-33-8.json",
+            "evidence/s1-20261119/i02-06-cierre/MATRIZ-CAMBIO-AJENO-82.json",
+            "evidence/s1-20261119/i02-06-cierre/CRITERIO-Y-ACEPTACION.json",
+            "evidence/s1-20261119/i02-06-cierre/review/DICTAMEN-FINAL.md"
+          ],
           "weight_points": "5/12",
           "closure_review_required": true,
-          "review_evidence": []
+          "review_evidence": [
+            "evidence/s1-20261119/i02-06-cierre/review/DICTAMEN-FINAL.md"
+          ]
         }
       ],
       "baseline_state": "pending_remaining_work_as_of_2026-10-25",
@@ -4463,14 +4684,37 @@
       "area": "I",
       "title": "Cerrar matriz RC9 de conector, cara, rol eléctrico y presupuesto PoE",
       "kind": "cobertura y corrección sólo de defectos reproducidos",
-      "status": "cobertura y corrección sólo de defectos reproducidos",
-      "current": "implementacion: UUID/grupo/tipo, PoE OFF/null≠0, cara única, roles AC y resumen agregado ya existen. Pair no exige igualdad universal de familias de datos ni presupuesto agregado.; integracion: Integradas históricamente QA13; combinación14 final sin acreditar.; prueba: 54-C/23.10 casos concretos;63–68 resumen. Sin matriz completa de presets/conectores/caras/roles.; revision: Favorable acotada; no matriz integral.; qa: QA27/35/59; S-23 visual parcial.",
-      "available": [],
+      "status": "I-03.01 a .06 cerrados técnicamente; límites por ruta registrados y aceptación/instalación pendientes",
+      "current": "59–63 revisados:23 tipos (10RC9+13extensiones),529/729/225 filas de política por definición;21CLR+14Node y focos puros;60 seis casos distintos PG17.11/33controlesHTTP/33tablas;61 8tests+19escenarios+368elegibilidades+6inválidos+99filas y revisión propia.62 tres recorridosGUI/PG sobre pareja49 pinada,92guardadosGUI/23tipos,33presets/452puertos,9tablas,errores atómicos,otra cuenta/recarga/reinicio. L59-02plantillaDC parcial conservado. Sin producto/D/VM/QA/build/instalación/publicación. Sólo59–63+25/12:3209/84=38.202381;86done194pending0in_progress.",
+      "available": [
+        "Enumeración finita de tipos/grupos/caras/roles/presets de la RC9 adoptada, revisada sin cambiarla. No clasifica como soporte físico universal las parejas permitidas ni acredita los pasos59–63.",
+        "Clasificación finita por ruta genérica/hardware/plantilla con límites explícitos; grupos UUID/gn y roles persistentes, resumenPoE y caras comprobados en laboratorio completo49. No equivale a compatibilidad física universal o disponibilidad en la instalación actual."
+      ],
       "evidence": [
         "docs/C2-CONCILIACION-INVENTARIO.md",
         "docs/CONTRATO-INVENTARIO-S1.md",
         "evidence/s1-20261017/tres-tandas-54/CIERRE.md",
-        "evidence/s1-20261017/seis-tandas-63-68/CIERRE.md"
+        "evidence/s1-20261017/seis-tandas-63-68/CIERRE.md",
+        "docs/PASO-058-MATRIZ-RC9-CONECTORES.md",
+        "docs/MATRIZ-RC9-CONECTORES-CARAS-ROLES-I03.json",
+        "evidence/s1-20261119/i03-01-rc9/RESULTADOS.md",
+        "evidence/s1-20261119/i03-01-rc9/EJECUCION-REFERENCIA.json",
+        "evidence/s1-20261119/i03-01-rc9/VERIFICACION-REFERENCIA.json",
+        "evidence/s1-20261119/i03-01-rc9/review/DICTAMEN.md",
+        "docs/I03-SOPORTE-RECHAZOS-Y-LIMITES.md",
+        "docs/I03-SOPORTE-RECHAZOS-Y-LIMITES.json",
+        "evidence/s1-20261130/i03-02-soporte/RESULTADOS.md",
+        "evidence/s1-20261130/i03-03-grupos-roles/RESULTADOS.md",
+        "evidence/s1-20261130/i03-03-grupos-roles/SUMMARY.json",
+        "docs/I03-PRESUPUESTO-POE-COBERTURA.md",
+        "evidence/s1-20261130/i03-04-poe/CIERRE.md",
+        "evidence/s1-20261130/i03-04-poe/review/DICTAMEN.md",
+        "evidence/s1-20261130/i03-05-gui/RESULTADOS.md",
+        "evidence/s1-20261130/i03-05-gui/RESULTADOS.json",
+        "evidence/s1-20261130/i03-05-gui/CANDIDATA-LAB49.json",
+        "evidence/s1-20261130/i03-059-063-cierre/COBERTURA.json",
+        "docs/PASOS-059-063-MATRIZ-CONECTORES-CARAS-POE.md",
+        "evidence/s1-20261130/i03-059-063-cierre/review/DICTAMEN-FINAL.md"
       ],
       "criteria": [
         "S-13",
@@ -4491,60 +4735,111 @@
       },
       "closure": "Matriz finita sin huecos para combinaciones prometidas, ligada a evidencia o límite explícito; identidad/cables persisten. No certificación de circuito/medio/transceptor/suministro.",
       "milestones": {
-        "definicion": "pending",
+        "definicion": "done",
         "implementacion_completa": "unknown",
-        "pruebas_mismo_alcance": "pending",
-        "revision_distinta": "pending",
+        "pruebas_mismo_alcance": "done",
+        "revision_distinta": "done",
         "integracion_candidata_actual": "unknown",
         "aceptacion_objetivo": "pending"
       },
-      "note": "S1–S4; sin exclusión confirmada",
+      "note": "30.11.2026: cierre técnico por definición/pruebas/revisión del criterio completo, sin cambios de textos/pesos/baseline. L59-02 direccionesDC en plantillas privadas sigue como soporte parcial; no se afirma implementacion_completa por esa clasificación. Integración instalada49 y aceptación de Wascar desconocida/pendiente; las filas por definición no se presentan como ejecuciones HTTP exhaustivas.",
       "scored": true,
       "counting_note": "Resultado único de cierre; no sumar sus referencias cruzadas como otras tareas.",
       "checkpoints": [
         {
           "id": "I-03.01",
           "text": "Enumerar combinaciones realmente soportadas por RC9adoptada: tipo/grupo, auto/front/rear, inlet/outlet/unspecified y presets.",
-          "status": "pending",
-          "evidence": [],
-          "weight_points": "5/12"
+          "status": "done",
+          "evidence": [
+            "docs/PASO-058-MATRIZ-RC9-CONECTORES.md",
+            "docs/MATRIZ-RC9-CONECTORES-CARAS-ROLES-I03.json",
+            "evidence/s1-20261119/i03-01-rc9/RESULTADOS.md",
+            "evidence/s1-20261119/i03-01-rc9/EJECUCION-REFERENCIA.json",
+            "evidence/s1-20261119/i03-01-rc9/VERIFICACION-REFERENCIA.json",
+            "evidence/s1-20261119/i03-01-rc9/review/DICTAMEN.md"
+          ],
+          "weight_points": "5/12",
+          "review_evidence": [
+            "evidence/s1-20261119/i03-01-rc9/review/DICTAMEN.md"
+          ]
         },
         {
           "id": "I-03.02",
           "text": "Marcar soporte/rechazo/límite; no imponer compatibilidad física nueva por intuición.",
-          "status": "pending",
-          "evidence": [],
-          "weight_points": "5/12"
+          "status": "done",
+          "evidence": [
+            "docs/I03-SOPORTE-RECHAZOS-Y-LIMITES.md",
+            "docs/I03-SOPORTE-RECHAZOS-Y-LIMITES.json",
+            "evidence/s1-20261130/i03-02-soporte/RESULTADOS.md",
+            "docs/PASOS-059-063-MATRIZ-CONECTORES-CARAS-POE.md",
+            "evidence/s1-20261130/i03-059-063-cierre/review/DICTAMEN-FINAL.md"
+          ],
+          "weight_points": "5/12",
+          "review_evidence": [
+            "evidence/s1-20261130/i03-059-063-cierre/review/DICTAMEN-FINAL.md"
+          ]
         },
         {
           "id": "I-03.03",
           "text": "Cubrir grupos gn repetidos, conservación al editar y revalidación de enlaces al cambiar rol.",
-          "status": "pending",
-          "evidence": [],
-          "weight_points": "5/12"
+          "status": "done",
+          "evidence": [
+            "evidence/s1-20261130/i03-03-grupos-roles/RESULTADOS.md",
+            "evidence/s1-20261130/i03-03-grupos-roles/SUMMARY.json",
+            "docs/PASOS-059-063-MATRIZ-CONECTORES-CARAS-POE.md",
+            "evidence/s1-20261130/i03-059-063-cierre/review/DICTAMEN-FINAL.md"
+          ],
+          "weight_points": "5/12",
+          "review_evidence": [
+            "evidence/s1-20261130/i03-059-063-cierre/review/DICTAMEN-FINAL.md"
+          ]
         },
         {
           "id": "I-03.04",
           "text": "Presupuesto nulo/cero/límite/excedido y watts heterogéneos/desconocidos, OFF/AC excluidos. No nueva restricción de suministro sin contrato.",
-          "status": "pending",
-          "evidence": [],
-          "weight_points": "5/12"
+          "status": "done",
+          "evidence": [
+            "docs/I03-PRESUPUESTO-POE-COBERTURA.md",
+            "evidence/s1-20261130/i03-04-poe/CIERRE.md",
+            "evidence/s1-20261130/i03-04-poe/review/DICTAMEN.md",
+            "docs/PASOS-059-063-MATRIZ-CONECTORES-CARAS-POE.md",
+            "evidence/s1-20261130/i03-059-063-cierre/review/DICTAMEN-FINAL.md"
+          ],
+          "weight_points": "5/12",
+          "review_evidence": [
+            "evidence/s1-20261130/i03-059-063-cierre/review/DICTAMEN-FINAL.md"
+          ]
         },
         {
           "id": "I-03.05",
           "text": "Recorrido frontal/trasera persistente sobre candidata final, errores atómicos y revisión distinta.",
-          "status": "pending",
-          "evidence": [],
-          "weight_points": "5/12"
+          "status": "done",
+          "evidence": [
+            "evidence/s1-20261130/i03-05-gui/RESULTADOS.md",
+            "evidence/s1-20261130/i03-05-gui/RESULTADOS.json",
+            "evidence/s1-20261130/i03-05-gui/CANDIDATA-LAB49.json",
+            "docs/PASOS-059-063-MATRIZ-CONECTORES-CARAS-POE.md",
+            "evidence/s1-20261130/i03-059-063-cierre/review/DICTAMEN-FINAL.md"
+          ],
+          "weight_points": "5/12",
+          "review_evidence": [
+            "evidence/s1-20261130/i03-059-063-cierre/review/DICTAMEN-FINAL.md"
+          ]
         },
         {
           "id": "I-03.06",
           "text": "Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "evidence/s1-20261130/i03-059-063-cierre/COBERTURA.json",
+            "docs/PASOS-059-063-MATRIZ-CONECTORES-CARAS-POE.md",
+            "evidence/s1-20261130/i03-059-063-cierre/review/DICTAMEN-FINAL.md"
+          ],
           "weight_points": "5/12",
           "closure_review_required": true,
-          "review_evidence": []
+          "review_evidence": [
+            "evidence/s1-20261130/i03-059-063-cierre/review/DICTAMEN-FINAL.md"
+          ]
         }
       ],
       "baseline_state": "pending_remaining_work_as_of_2026-10-25",
@@ -4561,13 +4856,13 @@
       "area": "I",
       "title": "Cerrar variantes de jerarquía, racks, equipos y orden ya implementados",
       "kind": "cobertura de operaciones existentes",
-      "status": "parcial; catálogo, variantes de rack y duplicado revisados en laboratorio",
-      "current": "I-04.01–05 completos técnicamente en laboratorio. Borrado individual de final conectado y lote Dose+equipo: cinco conjuntos de impacto exactos, cancelaciones SQL/operaciones/auditoría intactas, dos commits y cable ajeno conservado. Regresión de lote, permisos/replay/conflicto y persistencia comprobados. I-04.06/07 pendientes: candidata final integrada, revisión y aceptación.",
+      "status": "I-04.01–07 cerrados técnicamente; QA local49 reanudable disponible, aceptación final pendiente",
+      "current": "64/65: nueve focos Edge/PG17.11 PASS sobre misma candidata49 de77archivos: jerarquía, rack/equipo, duplicado, orden/drag/touchcancel, impacto, permisos, lote/replay, homónimosclientes/rename/cambioconselección y trasladoDose/final. Nueve reinicios propios, otra cuenta/recarga, comparaciónSQL y negativos atómicos. Catálogo19familias/23comandos conservado;33actuales separados por ámbito. Entrada QA I04 real start→cuatro roles→marcadorGUI→stop/start→SQL idéntico→stop, datos conservados.8guardasROOT/R,guía8recorridos,4casosgeneralesactualizadossigueplanned+QA190planned. Revisiónindependiente favorable;sinproducto/SQL/deps/build/VM/D/QAanterior/commits/push. Sólo64–65+5/7:3209/84→467/12=38.916667;88done192pending0in_progress.",
       "available": [
-        "Catálogo finito de jerarquía/racks/equipos/orden conciliado con despachador actual y fuentes de pruebas históricas. rack.assignRoom es sólo API; variantes de U, duplicado, drag/táctil y borrado conservan sus pendientes.",
-        "I04-GUI-01 corregido y revisado en desarrollo: controles/apertura separados y recuperación clasificada por JSON original. Caso QA-118 planned, 117 anteriores conservados; no integración automática en edición07 ni acceso a VM/QA.",
-        "Nombres literales y UUID/título completos en selectores; rack exactamente ocupado/409 sin cambios; preset sw8p real editado conservando catálogo/puertos/cables. Edge/PG17.11 PASS22s, regresión permisos20.95s,47Node y7casos propios del revisor; sin candidata final ni QA disponible.",
-        "Dos duplicados GUI sin/con cables y confirmación original reservada exacta; reserved suelto/externo excluidos, gn repetido por grupos sin confusión. PG17.11 PASS23.219s y prueba existente33.469s con negativos atómicos; revisión distinta3sensibilidadesSQL. Artefactos previos invariables, sin builds/producto/QA/VM."
+        "Catálogo histórico C2 de19familias/23comandos conservado y conciliado con despacho33 actual; rack.assignRoom sigueAPI, asignaciónGUI por rack.update. Entradas hardware posteriores y mantenimiento de plantillas mantienen sus responsables; no pesos nuevos.",
+        "I04-GUI-01 y cancelación táctil ya corregidos antes; sus variantes se repitieron ahora en candidata49. Los arneses antiguos no se modifican: sólo nuevos adaptadores de columnas/visibilidad/eventos conservan igualdad completa y guardas.",
+        "Nueve focos actuales con PG17.11 y Edge, segunda cuenta, recarga y reinicio del proceso; mismos77archivos en cada recorrido. IDs/roles/ámbitos/cables conservados y rechazos sin estado parcial.",
+        "QA visible/reanudable separada: ABRIR-QA-I04.cmd, DETENER-QA-I04.cmd y GUIA-QA-I04.html,2clientes homónimos/4cuentas privadas/datos sintéticos. Preparada y detenida; no reinicializar al reabrir, no resultados manuales atribuidos. D/QA anterior/instalador49 conservan su propio estado."
       ],
       "evidence": [
         "docs/MATRIZ-INVENTARIO-PENDIENTE.md",
@@ -4597,7 +4892,17 @@
         "evidence/s1-20261025/c2-order-variants-codex/REVISION.md",
         "docs/C2-BORRADO-IMPACTO-25-10-2026.md",
         "evidence/s1-20261025/c2-delete-impact-codex/CIERRE.md",
-        "evidence/s1-20261025/c2-delete-impact-codex/REVISION.md"
+        "evidence/s1-20261025/c2-delete-impact-codex/REVISION.md",
+        "evidence/s1-20261130/i04-064-065/ESCENARIOS.json",
+        "evidence/s1-20261130/i04-064-065/FUENTES-EJECUTADAS.json",
+        "evidence/s1-20261130/i04-064-065/ENTRADA-VERIFICADA.json",
+        "evidence/s1-20261130/i04-064-065/qa-entry/lifecycle.json",
+        "docs/QA-I04-LOCAL.json",
+        "GUIA-QA-I04.html",
+        "evidence/s1-20261130/i04-064-065/COBERTURA.json",
+        "evidence/s1-20261130/i04-064-065/GUIAS-Y-CASOS.json",
+        "docs/PASOS-064-065-CIERRE-VARIANTES-INVENTARIO.md",
+        "evidence/s1-20261130/i04-064-065/review/DICTAMEN-FINAL.md"
       ],
       "criteria": [
         "S-08",
@@ -4626,12 +4931,12 @@
       "milestones": {
         "definicion": "done",
         "implementacion_completa": "done",
-        "pruebas_mismo_alcance": "pending",
-        "revision_distinta": "pending",
+        "pruebas_mismo_alcance": "done",
+        "revision_distinta": "done",
         "integracion_candidata_actual": "unknown",
         "aceptacion_objetivo": "pending"
       },
-      "note": "Delta0. Hallazgo I04-GUI-01 cerrado sólo en fuentes/build de laboratorio identificados; no cierra todo I-04.05. Falta conciliar/completar impacto, cancelación y cables incidentes del subpaso; candidata coordinada/segunda cuenta/reinicio y aceptación siguen en06/07. QA-118 planned. No versiones/pesos/alcance nuevos.",
+      "note": "01.12.2026: cierre técnico por mismo candidato49 y QA visible mediante laboratorio persistente/reanudable verificado. Hitos de integración instalada/aceptación siguen unknown/pending; no son los ensayos del proceso local. Mantener separación entre pruebas nuevas y evidencia histórica, casosgeneralesplanned y disponibilidad sóloI04. Textos/pesos/baselinev4 intactos. Capturas parciales y táctil emulado; no certificación física o GUI exhaustiva de todos los modelos.",
       "scored": true,
       "counting_note": "Resultado único de cierre; no sumar sus referencias cruzadas como otras tareas.",
       "checkpoints": [
@@ -4721,18 +5026,37 @@
         {
           "id": "I-04.06",
           "text": "Repetir sólo focos afectados en candidata final con segunda cuenta/reinicio; revisión y guiones faltantes.",
-          "status": "pending",
-          "evidence": [],
-          "weight_points": "5/14"
+          "status": "done",
+          "evidence": [
+            "evidence/s1-20261130/i04-064-065/ESCENARIOS.json",
+            "evidence/s1-20261130/i04-064-065/FUENTES-EJECUTADAS.json",
+            "evidence/s1-20261130/i04-064-065/ENTRADA-VERIFICADA.json",
+            "evidence/s1-20261130/i04-064-065/qa-entry/lifecycle.json",
+            "docs/QA-I04-LOCAL.json",
+            "GUIA-QA-I04.html",
+            "docs/PASOS-064-065-CIERRE-VARIANTES-INVENTARIO.md",
+            "evidence/s1-20261130/i04-064-065/review/DICTAMEN-FINAL.md"
+          ],
+          "weight_points": "5/14",
+          "review_evidence": [
+            "evidence/s1-20261130/i04-064-065/review/DICTAMEN-FINAL.md"
+          ]
         },
         {
           "id": "I-04.07",
           "text": "Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "evidence/s1-20261130/i04-064-065/COBERTURA.json",
+            "evidence/s1-20261130/i04-064-065/GUIAS-Y-CASOS.json",
+            "docs/PASOS-064-065-CIERRE-VARIANTES-INVENTARIO.md",
+            "evidence/s1-20261130/i04-064-065/review/DICTAMEN-FINAL.md"
+          ],
           "weight_points": "5/14",
           "closure_review_required": true,
-          "review_evidence": []
+          "review_evidence": [
+            "evidence/s1-20261130/i04-064-065/review/DICTAMEN-FINAL.md"
+          ]
         }
       ],
       "baseline_state": "pending_remaining_work_as_of_2026-10-25",
@@ -4753,14 +5077,34 @@
       "area": "I",
       "title": "Cerrar variantes de Click-Click, lotes, reconexión y cables",
       "kind": "cobertura y aceptación",
-      "status": "cobertura y aceptación",
-      "current": "implementacion: Todas las familias existen, incluida GUI57 de pares atómicos y cinco patch/nota/color/desconexión58.; integracion: Históricamente QA29/30; combinación14 no probada por esas ejecuciones.; prueba: PG competencia/uncommit/ámbitos; GUI incertidumbre/reserved/412 y edición. No matriz visual completa cross/roles/carreras/reconexión reservada/cancelar.; revision: Acotada y con atribución de recorridos realmente repetidos.; qa: Casos disponibles históricos no equivalen a aprobación.",
-      "available": [],
+      "status": "I-05.01–06 cerrados técnicamente; QA local49 disponible por entrada I04 conservada; aceptación final pendiente",
+      "current": "66–71: seis focosGUI Edge/PG17.11 sobre los mismos77archivos49 y una carreraAPI1/1PASS. Local/cross/sala/frente/trasera; reservas canceladas/confirmadas y origenfree→disabled revalidado. Reconexión cancelada/ocupado/disabled/faulty/reserved/ajeno preserva cable completo/vecino. Dos técnicos scopedGUI, ganador/conflicto412/borrador/revisión explícita. Precedencia colores y literales UIENDEES, unCSVconexiones/tresHTMLcliente,4recibos persistidos. Lote57yeditor58 actuales con replay/parches/cancelación. Revisión distinta y guía5casos en laboratorioI04existente49;195casosgenerales,191–195planned,estadospreviosconservados. Sin producto/SQL/deps/build/VM/D/commits/push; sólo66–71 +5/2,497/12=41.416667,94done186pending.",
+      "available": [
+        "Seis focos actuales sobre candidata técnica49; runtime separado sinDDL, filasSQL/revisión/operaciones/auditoría, otra cuenta y seis reiniciosASP.NET. Carrera API concurrente actual complementa orden controlado de dosformulariosGUI.",
+        "Identidad/atributos de cables y extremos/vecino conservados; confirmaciónreserved exacta, cancelaciones observadas como ausencia de solicitud saliente. Negativos de cliente/estados con errores concretos y filas públicas exactas.",
+        "Manual crea color sobrepaleta automática y explícitopuerto sobrecable sobrepaletatipo. Labels/notas literales UI/tooltipsENDEES y4informes ejecutados con bytes/DOM/recibos contrastados; no todos formatos o modelos.",
+        "QA visibleI05 con5recorridos enlazados a ABRIR-QA-I04.cmd/DETENER-QA-I04.cmd existentes e idénticos: laboratorio persistente49 ya probado sin reset ni nueva ejecución por puntuación. Sin aceptación manual atribuida."
+      ],
       "evidence": [
         "docs/GUI-LOTE-CONEXIONES-57.md",
         "docs/QA-CONEXIONES-EDICION-58.md",
         "evidence/s1-20260928/impacto-reconexion-04/CIERRE.md",
-        "evidence/s1-20261017/quince-tandas-55-59/CIERRE.md"
+        "evidence/s1-20261017/quince-tandas-55-59/CIERRE.md",
+        "evidence/s1-20261201/i05-066-071/scenarios/matrix-receipt.json",
+        "evidence/s1-20261201/i05-066-071/scenarios/matrix-observations.json",
+        "evidence/s1-20261201/i05-066-071/scenarios/reconnect-receipt.json",
+        "evidence/s1-20261201/i05-066-071/scenarios/reconnect-observations.json",
+        "evidence/s1-20261201/i05-066-071/scenarios/race-receipt.json",
+        "evidence/s1-20261201/i05-066-071/API-CARRERA.json",
+        "evidence/s1-20261201/i05-066-071/literal69/RESULTADOS.md",
+        "evidence/s1-20261201/i05-066-071/literal69/result.json",
+        "evidence/s1-20261201/i05-066-071/ESCENARIOS.json",
+        "evidence/s1-20261201/i05-066-071/INTENTOS.json",
+        "evidence/s1-20261201/i05-066-071/GUIAS-Y-CASOS.json",
+        "GUIA-QA-I05.html",
+        "evidence/s1-20261201/i05-066-071/COBERTURA.json",
+        "docs/PASOS-066-071-CIERRE-CONEXIONES.md",
+        "evidence/s1-20261201/i05-066-071/review/DICTAMEN-FINAL.md"
       ],
       "criteria": [
         "S-15",
@@ -4789,58 +5133,106 @@
       "milestones": {
         "definicion": "done",
         "implementacion_completa": "done",
-        "pruebas_mismo_alcance": "pending",
-        "revision_distinta": "pending",
+        "pruebas_mismo_alcance": "done",
+        "revision_distinta": "done",
         "integracion_candidata_actual": "unknown",
         "aceptacion_objetivo": "pending"
       },
-      "note": "S1–S4; sin exclusión confirmada",
+      "note": "01.12.2026: cierre técnico por evidencia nueva y reutilizada ligada a misma candidata49. Instalada49/integración y aceptación final conservan unknown/pending. HTTPloopback conMFAfalse sólo en proceso de labs. UI2técnicos conordencontrolado; carreraAPI concurrente distinta. Fuentes/SQL/deps/build anteriores inmutables. Sin nuevos pesos ni aprobación deWascar.",
       "scored": true,
       "counting_note": "Resultado único de cierre; no sumar sus referencias cruzadas como otras tareas.",
       "checkpoints": [
         {
           "id": "I-05.01",
           "text": "Matriz local/cross/sala y reserved positivo/negativo con origen revalidado.",
-          "status": "pending",
-          "evidence": [],
-          "weight_points": "5/12"
+          "status": "done",
+          "evidence": [
+            "evidence/s1-20261201/i05-066-071/scenarios/matrix-receipt.json",
+            "evidence/s1-20261201/i05-066-071/scenarios/matrix-observations.json",
+            "docs/PASOS-066-071-CIERRE-CONEXIONES.md",
+            "evidence/s1-20261201/i05-066-071/review/DICTAMEN-FINAL.md"
+          ],
+          "weight_points": "5/12",
+          "review_evidence": [
+            "evidence/s1-20261201/i05-066-071/review/DICTAMEN-FINAL.md"
+          ]
         },
         {
           "id": "I-05.02",
           "text": "Reconexión cancelada y a ocupado/disabled/faulty/reserved/ajeno conserva UUID/atributos/extremo previo.",
-          "status": "pending",
-          "evidence": [],
-          "weight_points": "5/12"
+          "status": "done",
+          "evidence": [
+            "evidence/s1-20261201/i05-066-071/scenarios/reconnect-receipt.json",
+            "evidence/s1-20261201/i05-066-071/scenarios/reconnect-observations.json",
+            "docs/PASOS-066-071-CIERRE-CONEXIONES.md",
+            "evidence/s1-20261201/i05-066-071/review/DICTAMEN-FINAL.md"
+          ],
+          "weight_points": "5/12",
+          "review_evidence": [
+            "evidence/s1-20261201/i05-066-071/review/DICTAMEN-FINAL.md"
+          ]
         },
         {
           "id": "I-05.03",
           "text": "Dos técnicos en GUI: un éxito y conflicto explicado sin borrador perdido; aprovechar prueba API existente.",
-          "status": "pending",
-          "evidence": [],
-          "weight_points": "5/12"
+          "status": "done",
+          "evidence": [
+            "evidence/s1-20261201/i05-066-071/scenarios/race-receipt.json",
+            "evidence/s1-20261201/i05-066-071/API-CARRERA.json",
+            "docs/PASOS-066-071-CIERRE-CONEXIONES.md",
+            "evidence/s1-20261201/i05-066-071/review/DICTAMEN-FINAL.md"
+          ],
+          "weight_points": "5/12",
+          "review_evidence": [
+            "evidence/s1-20261201/i05-066-071/review/DICTAMEN-FINAL.md"
+          ]
         },
         {
           "id": "I-05.04",
           "text": "Precedencia color manual y literalidad de notas/labels en UI e informes EN/DE/ES.",
-          "status": "pending",
-          "evidence": [],
-          "weight_points": "5/12"
+          "status": "done",
+          "evidence": [
+            "evidence/s1-20261201/i05-066-071/literal69/RESULTADOS.md",
+            "evidence/s1-20261201/i05-066-071/literal69/result.json",
+            "docs/PASOS-066-071-CIERRE-CONEXIONES.md",
+            "evidence/s1-20261201/i05-066-071/review/DICTAMEN-FINAL.md"
+          ],
+          "weight_points": "5/12",
+          "review_evidence": [
+            "evidence/s1-20261201/i05-066-071/review/DICTAMEN-FINAL.md"
+          ]
         },
         {
           "id": "I-05.05",
           "text": "Corregir sólo fallos reproducidos y registrar build/pruebas/revisión/QA.",
-          "status": "pending",
-          "evidence": [],
-          "weight_points": "5/12"
+          "status": "done",
+          "evidence": [
+            "evidence/s1-20261201/i05-066-071/ESCENARIOS.json",
+            "evidence/s1-20261201/i05-066-071/INTENTOS.json",
+            "evidence/s1-20261201/i05-066-071/GUIAS-Y-CASOS.json",
+            "GUIA-QA-I05.html",
+            "docs/PASOS-066-071-CIERRE-CONEXIONES.md",
+            "evidence/s1-20261201/i05-066-071/review/DICTAMEN-FINAL.md"
+          ],
+          "weight_points": "5/12",
+          "review_evidence": [
+            "evidence/s1-20261201/i05-066-071/review/DICTAMEN-FINAL.md"
+          ]
         },
         {
           "id": "I-05.06",
           "text": "Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "evidence/s1-20261201/i05-066-071/COBERTURA.json",
+            "docs/PASOS-066-071-CIERRE-CONEXIONES.md",
+            "evidence/s1-20261201/i05-066-071/review/DICTAMEN-FINAL.md"
+          ],
           "weight_points": "5/12",
           "closure_review_required": true,
-          "review_evidence": []
+          "review_evidence": [
+            "evidence/s1-20261201/i05-066-071/review/DICTAMEN-FINAL.md"
+          ]
         }
       ],
       "baseline_state": "pending_remaining_work_as_of_2026-10-25",
@@ -4856,11 +5248,15 @@
       "area": "I",
       "title": "Completar verificación de Dosen y finales ya soportados en sala",
       "kind": "cobertura; sin exclusión confirmada",
-      "status": "edición, puertos, roles y borrado GUI verificados técnicamente; matriz restante pendiente",
-      "current": "I-06.02 cerrado técnicamente: Edge/PG17.11 PASS32,719s,16 commits para todos los campos ofrecidos en Dose/final, roles power en puertos sin cable, gn repetido por grupo/ID, metadatos/cables exactos,7 rechazos atómicos y persistencia. Regresión edición nueva PASS27,562s. Revisión distinta3focos/13mutaciones. Borrado individual/conjunto con impacto aceptado en I-04.05, evidencia anterior identificada. No completa soporte/plantillas/AP, rutas/informes/revocación, ocupación lógica, integración o QA de I-06.",
+      "status": "I-06 completo técnicamente; candidata50 y QA local separada; instalación/aceptación final pendientes",
+      "current": "72–76: matriz genérico/BASE AP/plantilla privada-compartida/perfil físico; ocho API PG17.11 PASS, rutas Edge con dosCSV/HTML español y15negativos14tablas exactas tras revocación. Una ocupación por UUID/UNIQUE; face no crea terminal. AP comercial standalone Mover corregido tras rojo49, migración050 aditiva y publicación50 completa78archivos; ocho CLR migración/grants y dos inversos nativos Undo/Redo PASS. Regresión ediciónGUI16commits/siete negativos; QAentrada50 propia reanudable, cinco casos planned,195anteriores exactos. No aplazamiento externo; I07 conserva decisión/peso0. .02 intacto. Sin D/VM/instalación/commits/push; empaquetado/backup50 y aceptación pendientes.",
       "available": [
         "Edición GUI Dose/final y estado de puerto comprobados en laboratorio nuevo; comparador de propiedades reforzado y quinto evento identificado como user.preference.set. No nuevo código de producto ni candidata integrada.",
-        "Todos los campos de editor Dose/final y roles power ofrecidos, más borrado/impacto individual y conjunto comprobados por GUI y SQL en laboratorio; sin reconstruir producto ni integrar automáticamente en instalador08."
+        "Todos los campos de editor Dose/final y roles power ofrecidos, más borrado/impacto individual y conjunto comprobados por GUI y SQL en laboratorio; sin reconstruir producto ni integrar automáticamente en instalador08.",
+        "Matriz explícita de soporte lógico frente a perfil sellado; plantillas crean IDs nuevos/reset sin cables, no clonan perfil físico. AP BASE EN/DE/ES sólo endDevice/sala.",
+        "Candidata técnica50 completa y pines explícitos, traslado AP conectado sin alterar perfil/puerto/cable; compensación nativa undo/redo y migraciones/grants reales.",
+        "Consultas, nuevos informes y avisos con rutas/ámbitos actuales. Revocación bloquea nuevas solicitudes; no borra páginas/archivos ya leídos.",
+        "Entrada QA50 nueva con cinco guiones; runtime restringido, datos persistentes y cuentas privadas; no Pass de Wascar ni integración instalada."
       ],
       "evidence": [
         "docs/CONTRATO-INVENTARIO-S1.md",
@@ -4878,7 +5274,19 @@
         "evidence/s1-20261025/c2-room-fields-codex/REVISION-INDEPENDIENTE.md",
         "docs/C2-BORRADO-IMPACTO-25-10-2026.md",
         "evidence/s1-20261025/c2-delete-impact-codex/CIERRE.md",
-        "evidence/s1-20261025/c2-delete-impact-codex/REVISION.md"
+        "evidence/s1-20261025/c2-delete-impact-codex/REVISION.md",
+        "docs/SOPORTE-OBJETOS-SALA-I06.json",
+        "evidence/s1-20261201/i06-072-076/SOPORTE-API50.json",
+        "evidence/s1-20261201/i06-072-076/inverse/run02-public.json",
+        "evidence/s1-20261201/i06-072-076/routes50/result.json",
+        "docs/SOPORTE-OBJETOS-SALA-I06.md",
+        "docs/PLAN-I06-PASOS-072-076.md",
+        "docs/PASOS-072-076-CIERRE-OBJETOS-SALA.md",
+        "evidence/s1-20261201/i06-072-076/COBERTURA.json",
+        "evidence/s1-20261201/i06-072-076/qa-entry/lifecycle.json",
+        "evidence/s1-20261201/i06-072-076/review/DICTAMEN-FINAL.md",
+        "evidence/s1-20261201/i06-072-076/MIGRACION-GRANTS-CLR50.json",
+        "evidence/s1-20261201/i06-072-076/EDICION-REGRESION50.json"
       ],
       "criteria": [
         "S-07",
@@ -4905,21 +5313,30 @@
       "milestones": {
         "definicion": "done",
         "implementacion_completa": "done",
-        "pruebas_mismo_alcance": "pending",
-        "revision_distinta": "pending",
+        "pruebas_mismo_alcance": "done",
+        "revision_distinta": "done",
         "integracion_candidata_actual": "unknown",
         "aceptacion_objetivo": "pending"
       },
-      "note": "S1–S4; sin exclusión confirmada",
+      "note": "01.12.2026: cierre técnico externo sin retirada de alcance ni decisión física inventada; I07 no se acredita. I06.02 y otros52resultados intactos. Instalada50/backup/paquete y aceptación final no se acreditan. La rama nueva SQL50 sólo admite el efecto live en la transacción original; no es verificador histórico universal.",
       "scored": true,
       "counting_note": "Resultado único de cierre; no sumar sus referencias cruzadas como otras tareas.",
       "checkpoints": [
         {
           "id": "I-06.01",
           "text": "Relacionar soporte real por operación/plantilla/AP y conservarlo.",
-          "status": "pending",
-          "evidence": [],
-          "weight_points": "5/12"
+          "status": "done",
+          "evidence": [
+            "docs/SOPORTE-OBJETOS-SALA-I06.json",
+            "evidence/s1-20261201/i06-072-076/SOPORTE-API50.json",
+            "evidence/s1-20261201/i06-072-076/inverse/run02-public.json",
+            "docs/PASOS-072-076-CIERRE-OBJETOS-SALA.md",
+            "evidence/s1-20261201/i06-072-076/review/DICTAMEN-FINAL.md"
+          ],
+          "weight_points": "5/12",
+          "review_evidence": [
+            "evidence/s1-20261201/i06-072-076/review/DICTAMEN-FINAL.md"
+          ]
         },
         {
           "id": "I-06.02",
@@ -4946,32 +5363,62 @@
         {
           "id": "I-06.03",
           "text": "Verificar extremos/rutas en consultas, informes y avisos tras mover y revocar permisos.",
-          "status": "pending",
-          "evidence": [],
-          "weight_points": "5/12"
+          "status": "done",
+          "evidence": [
+            "evidence/s1-20261201/i06-072-076/routes50/result.json",
+            "docs/PASOS-072-076-CIERRE-OBJETOS-SALA.md",
+            "evidence/s1-20261201/i06-072-076/review/DICTAMEN-FINAL.md"
+          ],
+          "weight_points": "5/12",
+          "review_evidence": [
+            "evidence/s1-20261201/i06-072-076/review/DICTAMEN-FINAL.md"
+          ]
         },
         {
           "id": "I-06.04",
           "text": "Documentar una ocupación por puerto lógico y separar I-07.",
-          "status": "pending",
-          "evidence": [],
-          "weight_points": "5/12"
+          "status": "done",
+          "evidence": [
+            "evidence/s1-20261201/i06-072-076/SOPORTE-API50.json",
+            "docs/SOPORTE-OBJETOS-SALA-I06.md",
+            "docs/PASOS-072-076-CIERRE-OBJETOS-SALA.md",
+            "evidence/s1-20261201/i06-072-076/review/DICTAMEN-FINAL.md"
+          ],
+          "weight_points": "5/12",
+          "review_evidence": [
+            "evidence/s1-20261201/i06-072-076/review/DICTAMEN-FINAL.md"
+          ]
         },
         {
           "id": "I-06.05",
           "text": "Si se propone aplazar, decisión expresa de Wascar; no inferirla del PLAN contradictorio.",
-          "status": "pending",
-          "evidence": [],
-          "weight_points": "5/12"
+          "status": "done",
+          "evidence": [
+            "docs/SOPORTE-OBJETOS-SALA-I06.md",
+            "docs/PLAN-I06-PASOS-072-076.md",
+            "docs/PASOS-072-076-CIERRE-OBJETOS-SALA.md",
+            "evidence/s1-20261201/i06-072-076/review/DICTAMEN-FINAL.md"
+          ],
+          "weight_points": "5/12",
+          "review_evidence": [
+            "evidence/s1-20261201/i06-072-076/review/DICTAMEN-FINAL.md"
+          ]
         },
         {
           "id": "I-06.06",
           "text": "Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "docs/PASOS-072-076-CIERRE-OBJETOS-SALA.md",
+            "evidence/s1-20261201/i06-072-076/COBERTURA.json",
+            "evidence/s1-20261201/i06-072-076/qa-entry/lifecycle.json",
+            "evidence/s1-20261201/i06-072-076/review/DICTAMEN-FINAL.md"
+          ],
           "weight_points": "5/12",
           "closure_review_required": true,
-          "review_evidence": []
+          "review_evidence": [
+            "evidence/s1-20261201/i06-072-076/review/DICTAMEN-FINAL.md"
+          ]
         }
       ],
       "baseline_state": "pending_remaining_work_as_of_2026-10-25",
@@ -4989,14 +5436,36 @@
       "area": "I",
       "title": "Decidir modelo de terminales y pasos internos de Dose/panel",
       "kind": "decisión física y diseño condicional",
-      "status": "decisión física y diseño condicional",
-      "current": "implementacion: No modelo acordado/implementado de entrada fija+salida latiguillo simultáneas; face no crea terminal.; integracion: No integrado por falta de contrato físico explícito.; prueba: Conexiones externas no demuestran continuidad interna.; revision: Sin diseño pasante adoptado.; qa: No anunciado/disponible como ruta completa.",
-      "available": [],
+      "status": "77–80 completos técnicamente en candidata51; aceptación de Wascar e instalación pendientes",
+      "current": "01.12.2026: Wascar confirmó1+2. Ruta pasiva de datos y ACdocumental, sin circuitos/fuente activa inferidos. Contrato previo, propiedad reservada y SQL051 aditiva, candidate51-04 completa79archivos. API14/14, CLR23/23, native37+ACL/preflight, Node1478/1478, EdgeENDEES/390px, backupPG70tablas/132partes exactas+UndoRedo y concurrenciaRC/RR. QAentrada propia reanudable14tablas exactas trasstop/start, finaldetenida. Sin D/VM/QAprevia/commits/push; empaquetado51 y aceptación final no acreditados.",
+      "available": [
+        "Propuesta concreta de ruta completa de datos con terminales explícitos; alternativas de primera entrega y AC por decidir.",
+        "Diseño revisado de terminalUUID/paso1:1, unicidad en ambos extremos, matriz interna separada y trazado documental sin inferir servicio/PoE/AC.",
+        "Ejemplos estructurados E1–E5: dos diagramas coherentes comprobados como documento, sin implementación/ejecución del motor.",
+        "Decisión1+2 trazable y contrato de terminales/pasos distinto de cables externos.",
+        "Panel y trazado autorizados EN/DE/ES de datos y dependenciasAC; mapas manuales o de catálogo sellado, ciclos/límites y causas de fin.",
+        "Duplicación con remapeo, import/export featurev2, restorePG y compensación nativa; entrada QA51 independiente con datos persistentes."
+      ],
       "evidence": [
         "docs/CONTRATO-INVENTARIO-S1.md",
         "docs/CONTRATO-SERVIDOR-v0.1.md",
         "docs/C2-CONCILIACION-INVENTARIO.md",
-        "docs/METODOLOGIA-PARA-CLAUDE.md"
+        "docs/METODOLOGIA-PARA-CLAUDE.md",
+        "docs/PROPUESTA-I07-TERMINALES-Y-PASOS-INTERNOS.md",
+        "docs/I07-EJEMPLOS-Y-CONTRATO-PROPUESTO.json",
+        "evidence/s1-20261201/i07-077-080/review/DICTAMEN-DISENO.md",
+        "evidence/s1-20261201/i07-077-080/ESTADO-PASOS.json",
+        "docs/DECISION-I07-DATOS-Y-AC-01-12-2026.md",
+        "docs/CONTRATO-I07-DATOS-Y-AC-v1.md",
+        "docs/PLAN-I07-PASOS-077-080.md",
+        "evidence/s1-20261201/i07-077-080-implementacion/api/51-04-result.json",
+        "evidence/s1-20261201/i07-077-080-implementacion/MIGRACION-NATIVA-Y-CLR.json",
+        "evidence/s1-20261201/i07-077-080-implementacion/backup-pg/RESULTADOS.md",
+        "evidence/s1-20261201/i07-077-080-implementacion/GUI-EDGE.json",
+        "evidence/s1-20261201/i07-077-080-implementacion/QA-LIFECYCLE.json",
+        "docs/PASOS-077-080-CIERRE-TRAZADO.md",
+        "evidence/s1-20261201/i07-077-080-implementacion/review-final/DICTAMEN.md",
+        "evidence/s1-20261201/i07-077-080-implementacion/CANDIDATA-I07-51-04.json"
       ],
       "criteria": [
         "CONTRATO §4",
@@ -5015,44 +5484,78 @@
       },
       "closure": "Decisión trazable soporte/límite revisada. Si incluida, implementación/pruebas/QA propias. No deducir continuidad por una cara ni bloquear automáticamente CRUD externo.",
       "milestones": {
-        "definicion": "pending",
-        "implementacion_completa": "pending",
-        "pruebas_mismo_alcance": "pending",
-        "revision_distinta": "pending",
-        "integracion_candidata_actual": "pending",
+        "definicion": "done",
+        "implementacion_completa": "done",
+        "pruebas_mismo_alcance": "done",
+        "revision_distinta": "done",
+        "integracion_candidata_actual": "done",
         "aceptacion_objetivo": "pending"
       },
-      "note": "Por decidir; incertidumbre física separada, sin exclusión automática de Dose/final",
+      "note": "La nota contable histórica de decisión no confirmada se conserva como texto congelado; la decisión1+2 de01.12 la supera sin cambiar pesos. Cuatro criterios de peso0 cerrados tras revisión. No simulación eléctrica, promesa de todos los modelos ópticos, instalador51, despliegue enD o aceptación manual.",
       "scored": false,
       "counting_note": "Modelo físico interno no confirmado paraS1–S4; investigación/decisión registrada fuera de los100puntos.",
       "checkpoints": [
         {
           "id": "I-07.01",
           "text": "Acordar ejemplos físicos requeridos, separando datos/PoE/AC.",
-          "status": "pending",
-          "evidence": [],
-          "weight_points": "0"
+          "status": "done",
+          "evidence": [
+            "docs/DECISION-I07-DATOS-Y-AC-01-12-2026.md",
+            "docs/CONTRATO-I07-DATOS-Y-AC-v1.md",
+            "docs/PASOS-077-080-CIERRE-TRAZADO.md",
+            "evidence/s1-20261201/i07-077-080-implementacion/review-final/DICTAMEN.md"
+          ],
+          "weight_points": "0",
+          "review_evidence": [
+            "evidence/s1-20261201/i07-077-080-implementacion/review-final/DICTAMEN.md"
+          ]
         },
         {
           "id": "I-07.02",
           "text": "Definir identidades de terminal/paso, ocupación y Click-Click antes de código.",
-          "status": "pending",
-          "evidence": [],
-          "weight_points": "0"
+          "status": "done",
+          "evidence": [
+            "docs/CONTRATO-I07-DATOS-Y-AC-v1.md",
+            "docs/PLAN-I07-PASOS-077-080.md",
+            "docs/PASOS-077-080-CIERRE-TRAZADO.md",
+            "evidence/s1-20261201/i07-077-080-implementacion/review-final/DICTAMEN.md"
+          ],
+          "weight_points": "0",
+          "review_evidence": [
+            "evidence/s1-20261201/i07-077-080-implementacion/review-final/DICTAMEN.md"
+          ]
         },
         {
           "id": "I-07.03",
           "text": "Decidir si la primera entrega promete ruta pasante o límite expreso; separado de Dose/final ya requerido.",
-          "status": "pending",
-          "evidence": [],
-          "weight_points": "0"
+          "status": "done",
+          "evidence": [
+            "docs/DECISION-I07-DATOS-Y-AC-01-12-2026.md",
+            "docs/PASOS-077-080-CIERRE-TRAZADO.md",
+            "evidence/s1-20261201/i07-077-080-implementacion/review-final/DICTAMEN.md"
+          ],
+          "weight_points": "0",
+          "review_evidence": [
+            "evidence/s1-20261201/i07-077-080-implementacion/review-final/DICTAMEN.md"
+          ]
         },
         {
           "id": "I-07.04",
           "text": "Sólo si incluido: diseño/migración y pruebas dos enlaces externos+paso interno sin doble ocupación ambigua; revisión network/arquitectura.",
-          "status": "pending",
-          "evidence": [],
-          "weight_points": "0"
+          "status": "done",
+          "evidence": [
+            "evidence/s1-20261201/i07-077-080-implementacion/api/51-04-result.json",
+            "evidence/s1-20261201/i07-077-080-implementacion/MIGRACION-NATIVA-Y-CLR.json",
+            "evidence/s1-20261201/i07-077-080-implementacion/backup-pg/RESULTADOS.md",
+            "evidence/s1-20261201/i07-077-080-implementacion/GUI-EDGE.json",
+            "evidence/s1-20261201/i07-077-080-implementacion/QA-LIFECYCLE.json",
+            "docs/PASOS-077-080-CIERRE-TRAZADO.md",
+            "evidence/s1-20261201/i07-077-080-implementacion/review-final/DICTAMEN.md"
+          ],
+          "weight_points": "0",
+          "review_evidence": [
+            "evidence/s1-20261201/i07-077-080-implementacion/review-final/DICTAMEN.md"
+          ]
         }
       ],
       "baseline_state": "pending_remaining_work_as_of_2026-10-25",
@@ -5068,15 +5571,27 @@
       "area": "P",
       "title": "Convertir restauración RC9 de laboratorio en importación normal",
       "kind": "implementación API/GUI",
-      "status": "implementación API/GUI",
-      "current": "implementacion: rc9_restore.py analiza/importa v0.8 a lab nuevo, conserva propiedades/original y mapea UUID. No rutas imports/preview/commit ni GUI upload localizadas.; integracion: Conversión/Restore de datos existente no es flujo normal de producto.; prueba: 04.10 y20.10:10clientes/68racks/311equipos/5408puertos/623cables; comparación10tablas y restorePGnuevo. Sin import normal autenticado.; revision: Conversión/restauración revisadas; flujo nuevo aún no.; qa: QA11 inspecciona copia, no preview/commit de usuario.",
-      "available": [],
+      "status": "importación normal API/GUI cerrada técnicamente; aceptación final pendiente",
+      "current": "01.12.2026: importación aditiva normal autenticada stage/preview/commit desde Administración. RC9 proyecto0.8 (full/cliente indistinguibles), rack0.8-rack/legacy y nativosv1/v2 clasificados; originales exactos durables y descargables antes del inventario. Plan inmutable y UUID por plan, sin fusión por nombres ni aplanamiento nativo. Commit atómico, permisos actuales y fences en los tres pasos. Candidata completa51-P01-02,79archivos;30pruebasnuevas+29regresiónseleccionadasPASS,Node40 y GUIEdgePG17real10clientes. D/VM/instalaciones conservados.",
+      "available": [
+        "Original exacto, diagnóstico de compatibilidad y mapeo explícito, plan sellado, confirmación y recibo de commit sin cambios de seguridad.",
+        "Recuperación de stage/preview/commit con UUID propio, consulta y cancelación durable; notRecorded conserva incertidumbre.",
+        "API/GUI EN/DE/ES,30nuevas y29regresión finales,40Node y10clientesGUI/SQL; límites y fallos de fixture atribuidos."
+      ],
       "evidence": [
         "docs/RESTAURACION-QA-RC9.md",
         "tools/windows/rc9_restore.py",
         "evidence/s1-20261004/rc9-restauracion-12/CIERRE.md",
         "evidence/s1-20261020/arranque-y-datos-rc9/CIERRE.md",
-        "development/server/src/RackClick.Server/Program.cs"
+        "development/server/src/RackClick.Server/Program.cs",
+        "docs/PLAN-P01-PASOS-101-107.md",
+        "docs/P01-IMPORTACION-NORMAL-101-107.md",
+        "evidence/s1-20261201/p01-101-107/RESULTADOS.md",
+        "evidence/s1-20261201/p01-101-107/QUALITY-FOCAL.json",
+        "evidence/s1-20261201/p01-101-107/REGRESION.json",
+        "evidence/s1-20261201/p01-101-107/NODE.json",
+        "evidence/s1-20261201/p01-101-107/gui/result.json",
+        "evidence/s1-20261201/p01-101-107/review/DICTAMEN.md"
       ],
       "criteria": [
         "S-31",
@@ -5098,67 +5613,83 @@
       },
       "closure": "Usuario capacitado importa archivo desde GUI/API con diez clientes/jerarquía/topología correctos, sin aplanamiento ni restos; evidencia/version/revisión/QA.",
       "milestones": {
-        "definicion": "pending",
-        "implementacion_completa": "pending",
-        "pruebas_mismo_alcance": "pending",
-        "revision_distinta": "pending",
-        "integracion_candidata_actual": "pending",
+        "definicion": "done",
+        "implementacion_completa": "done",
+        "pruebas_mismo_alcance": "done",
+        "revision_distinta": "done",
+        "integracion_candidata_actual": "done",
         "aceptacion_objetivo": "pending"
       },
-      "note": "S1–S4; sin exclusión confirmada",
+      "note": "Primera importación normal crea clientes nuevos con asignaciones explícitas; no merge ni reemplazo. Native exige1:1,RC9noinventa alcancefull/cliente. Originales/planes privados enoperation y guardas genéricas; no purga/TTL nuevo. Límite100000identidades además de32MiB/500clientes/100000filas; tipos/grupos no representables bloquean conservando original. A03 recibe4acciones externas nuevas con contexto público notRecorded, metadatos mínimos, sin alterar su evidencia/censo histórico. QA/instalador51 y aceptación final no se acreditan. ÁrbolROOT conserva divergencias previas; candidata procede del worktree completo y copia privada.",
       "scored": true,
       "counting_note": "Resultado único de cierre; no sumar sus referencias cruzadas como otras tareas.",
       "checkpoints": [
         {
           "id": "P-01.01",
           "text": "Clasificar backup multicliente frente JSON cliente/rack por formato/versión, sin aplanar ni fusionar nombres.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "docs/P01-IMPORTACION-NORMAL-101-107.md"
+          ],
           "weight_points": "15/77"
         },
         {
           "id": "P-01.02",
           "text": "Plan explícito destino/creación/mapeo por identidad y permisos; original exacto antes de confirmar.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "evidence/s1-20261201/p01-101-107/QUALITY-FOCAL.json"
+          ],
           "weight_points": "15/77"
         },
         {
           "id": "P-01.03",
           "text": "API staging/preview/commit con revisión/actor/CSRF/idempotencia/auditoría y capacidad de transferencia vigente.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "evidence/s1-20261201/p01-101-107/QUALITY-FOCAL.json"
+          ],
           "weight_points": "15/77"
         },
         {
           "id": "P-01.04",
           "text": "Reutilizar análisis validado; no convertir SQL generado por herramienta lab en entrada externa. Contrastar grupos/campos no soportados.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "evidence/s1-20261201/p01-101-107/SECUENCIA-PRUEBAS.json"
+          ],
           "weight_points": "15/77"
         },
         {
           "id": "P-01.05",
           "text": "GUI archivo→compatibilidad/plan→confirmación→commit→recarga y recuperación de incertidumbre.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "evidence/s1-20261201/p01-101-107/gui/result.json"
+          ],
           "weight_points": "15/77"
         },
         {
           "id": "P-01.06",
           "text": "E2E10clientes, revocación/fallo mitad y revisión distinta.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "evidence/s1-20261201/p01-101-107/gui/result.json"
+          ],
           "weight_points": "15/77"
         },
         {
           "id": "P-01.07",
           "text": "Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "evidence/s1-20261201/p01-101-107/review/DICTAMEN.md"
+          ],
           "weight_points": "15/77",
           "closure_review_required": true,
-          "review_evidence": []
+          "review_evidence": [
+            "evidence/s1-20261201/p01-101-107/review/DICTAMEN.md"
+          ]
         }
       ],
       "baseline_state": "pending_remaining_work_as_of_2026-10-25",
@@ -5175,14 +5706,28 @@
       "area": "P",
       "title": "Previsualizar inválidos y doble ocupación sin perder enlaces",
       "kind": "staging y pruebas",
-      "status": "staging y pruebas",
-      "current": "implementacion: Conversor lab rechaza connection_occupied; no UI staging que conserve y muestre ambos enlaces incompatibles completos.; integracion: Sin preview de colisiones de producto localizado.; prueba: Golden RC9 justifica requisito; rechazo no es preview íntegro.; revision: No revisión de staging/resolución completo.; qa: No habilitado.",
-      "available": [],
+      "status": "inspección de fuentes incompatibles cerrada técnicamente; aceptación final pendiente",
+      "current": "01.12.2026: visor por aparición, registros/enlaces/referencias paginados, todos los propietarios y usos, texto UTF-8 estricto o bytes hex completos y descarga exacta. Incompatibles pendientes: corregir origen y subir etapa nueva, sin editor de reparación ni elección de cable. Revisión distinta retira confirmación; revalidación servidor P01 conservada. Tres defectos reproducidos y corregidos (null antes de stage, alias Unicode y fuentes nativas duplicadas/recibos históricos). Candidata completa 51-P02-02, 79 archivos; 38 pruebas nuevas, 59 regresión pertinente, Node54 y GUI Edge/PG17 reales PASS. No instalada ni incorporada al laboratorio manual P01/Demo50. D y VM conservados.",
+      "available": [
+        "GET de inspección autenticada de sólo lectura por aparición: no colapsa IDs/propiedades duplicadas ni elige cables o dueños arbitrarios.",
+        "Original completo en texto/hex y descarga exacta; recortes y presupuesto estructurado declarados, sin normalización implícita.",
+        "Fuentes incompatibles pendientes, corrección explícita en etapa nueva y retirada de confirmación por revisión cambiada; límites/autoridad/rollback contrastados.",
+        "GUI EN/DE/ES y pruebas sobre candidata02 con revisión distinta; aceptación manual e instalación pendientes."
+      ],
       "evidence": [
         "docs/CONTRATO-SERVIDOR-v0.1.md",
         "docs/ACEPTACION.md",
         "tools/windows/rc9_restore.py",
-        "docs/RESTAURACION-QA-RC9.md"
+        "docs/RESTAURACION-QA-RC9.md",
+        "docs/PLAN-P02-PASOS-108-113.md",
+        "docs/P02-PREVISUALIZACION-108-113.md",
+        "evidence/s1-20261201/p02-108-113/INVESTIGACION.md",
+        "evidence/s1-20261201/p02-108-113/RESULTADOS.md",
+        "evidence/s1-20261201/p02-108-113/QUALITY-FOCAL.json",
+        "evidence/s1-20261201/p02-108-113/REGRESION.json",
+        "evidence/s1-20261201/p02-108-113/NODE.json",
+        "evidence/s1-20261201/p02-108-113/gui/result.json",
+        "evidence/s1-20261201/p02-108-113/review/DICTAMEN.md"
       ],
       "criteria": [
         "S-32",
@@ -5202,59 +5747,73 @@
       "closure": "Se ven ambos enlaces y el original se conserva; ningún commit normal sin resolver, fallos sin restos, revisión distinta y QA.",
       "milestones": {
         "definicion": "done",
-        "implementacion_completa": "pending",
-        "pruebas_mismo_alcance": "pending",
-        "revision_distinta": "pending",
-        "integracion_candidata_actual": "pending",
+        "implementacion_completa": "done",
+        "pruebas_mismo_alcance": "done",
+        "revision_distinta": "done",
+        "integracion_candidata_actual": "done",
         "aceptacion_objetivo": "pending"
       },
-      "note": "S1–S4; sin exclusión confirmada",
+      "note": "P02 usa la alternativa explícita de dejar incompatible pendiente; no acredita reparación/merge ni P03. Proyección de colecciones físicas reconocidas con presupuesto100000 y literales8192 UTF-16 señalados; original completo accesible aparte. Recibos históricos duplicados proyectados en memoria, sin reescribir DB/original/hash; ensayo histórico sintético. P3 visual: barra horizontal con contenido largo a1440px, origen/regresión y390px no medidos, diferido sin rediseño. SQL001–051, dependencias, pesos/criterios y otras52 tareas conservados; no QA personal, VM, MFA/TLS/servicio o instalador. Candidata desde worktree completo y copia privada; diferencias previas ROOT conservadas, sin afirmar compilación completa de ROOT.",
       "scored": true,
       "counting_note": "Resultado único de cierre; no sumar sus referencias cruzadas como otras tareas.",
       "checkpoints": [
         {
           "id": "P-02.01",
           "text": "Preservar original/hash íntegros también si no se normaliza; límites de tamaño/tipo.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "evidence/s1-20261201/p02-108-113/QUALITY-FOCAL.json"
+          ],
           "weight_points": "5/22"
         },
         {
           "id": "P-02.02",
           "text": "Mostrar todos los objetos/enlaces/ocupaciones e IDs/extremos; nunca elegir cable arbitrario.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "evidence/s1-20261201/p02-108-113/gui/result.json"
+          ],
           "weight_points": "5/22"
         },
         {
           "id": "P-02.03",
           "text": "Resolver explícitamente o dejar pendiente; nunca falso committed de import incompatible/parcial.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "evidence/s1-20261201/p02-108-113/QUALITY-FOCAL.json"
+          ],
           "weight_points": "5/22"
         },
         {
           "id": "P-02.04",
           "text": "Revisión/actor/permiso cambiados invalidan plan; revalidar al commit.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "evidence/s1-20261201/p02-108-113/gui/result.json"
+          ],
           "weight_points": "5/22"
         },
         {
           "id": "P-02.05",
           "text": "JSON inválido, duplicados/dangling/grupos ambiguos/doble ocupación y fallo mitad/auditoría: cero efectos y original intacto.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "evidence/s1-20261201/p02-108-113/REGRESION.json"
+          ],
           "weight_points": "5/22"
         },
         {
           "id": "P-02.06",
           "text": "Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "evidence/s1-20261201/p02-108-113/review/DICTAMEN.md"
+          ],
           "weight_points": "5/22",
           "closure_review_required": true,
-          "review_evidence": []
+          "review_evidence": [
+            "evidence/s1-20261201/p02-108-113/review/DICTAMEN.md"
+          ]
         }
       ],
       "baseline_state": "pending_remaining_work_as_of_2026-10-25",
@@ -5270,15 +5829,29 @@
       "area": "P",
       "title": "Exportar JSON actual y original exacto como funciones distintas",
       "kind": "implementación API/GUI",
-      "status": "implementación API/GUI",
-      "current": "implementacion: GETproject es consultaSQL, no exportRC9. Original/mapeos archivados por herramienta lab; no rutas/UI exportJSON/original localizadas en producto. R3 histórico es distinto.; integracion: Sin flujo producto actual/original identificado.; prueba: Preservación original y reportes exactos no prueban exportJSONnormal.; revision: Sin revisión de ese flujo.; qa: No disponible como exportJSONnormal.",
-      "available": [],
+      "status": "exportación actual y original diferenciados, cerrada técnicamente; aceptación final pendiente",
+      "current": "01.12.2026: contrato cliente/rack/copia global/original conciliado. Nuevo rack y componente conectado desde snapshot SQL autorizado, UUID estables y cierre por cables/montajes/jerarquía, sin truncación. Cliente/copia global/original P01/P02 reutilizados. Recibos propios, autorización actual, auditoría atómica y descarga verificada; referencia GUI persistente, recuperación GET-only y rack borrado/históricoN-M. Candidata completa51-P03-02,79archivos;32nuevas,97regresión,54Node y GUI Edge/PG17 PASS con7transferencias/6rutas. Ensayo cliente existente repetido sobre51 con reinicio host. No instalada; D/VM/laboratorio manualP01/Demo50 conservados.",
+      "available": [
+        "Export cliente actual nativo y backup global conservados; nuevo formato rack con componente conectado explícito, mismos UUID y metadatos de snapshot.",
+        "Original exacto de procedencia persistida y SHA idéntico tras edición/export/reinicio; controles y permisos diferenciados de actual.",
+        "Diario opaco de referencias de exportación, GET-only tras recarga, historial propio de rack eliminado, aviso históricoN/M; bytes validados y ninguna autoridad en IndexedDB.",
+        "Candidata completa,32nuevas+97regresión+54Node y7transferencias reales con4recibos/dosoriginales tras reinicioASP.NET; revisión distinta."
+      ],
       "evidence": [
         "docs/CONTRATO-SERVIDOR-v0.1.md",
         "docs/MAPA-RC9-R3.md",
         "tools/windows/rc9_restore.py",
         "development/server/src/RackClick.Server/Program.cs",
-        "development/frontend/src/InventoryPanel.jsx"
+        "development/frontend/src/InventoryPanel.jsx",
+        "docs/PLAN-P03-PASOS-114-119.md",
+        "docs/P03-EXPORTACION-ACTUAL-Y-ORIGINAL-114-119.md",
+        "evidence/s1-20261201/p03-114-119/RESULTADOS.md",
+        "evidence/s1-20261201/p03-114-119/QUALITY-FOCAL.json",
+        "evidence/s1-20261201/p03-114-119/REGRESION.json",
+        "evidence/s1-20261201/p03-114-119/NODE.json",
+        "evidence/s1-20261201/p03-114-119/LEGACY-CLIENTE.json",
+        "evidence/s1-20261201/p03-114-119/gui/result.json",
+        "evidence/s1-20261201/p03-114-119/review/DICTAMEN.md"
       ],
       "criteria": [
         "S-34",
@@ -5300,59 +5873,73 @@
       "closure": "Actual refleja commits vigentes y original conserva hash; funciones separadas respetan permisos, prueba/revisión/QA por versión.",
       "milestones": {
         "definicion": "done",
-        "implementacion_completa": "pending",
-        "pruebas_mismo_alcance": "pending",
-        "revision_distinta": "pending",
-        "integracion_candidata_actual": "pending",
+        "implementacion_completa": "done",
+        "pruebas_mismo_alcance": "done",
+        "revision_distinta": "done",
+        "integracion_candidata_actual": "done",
         "aceptacion_objetivo": "pending"
       },
-      "note": "S1–S4; sin exclusión confirmada",
+      "note": "Cliente4MiB/100000filas, rack salida4MiB/100000 y fuente32MiB/100000, copia global32MiB/500clientes/100000. No copia PostgreSQL/Windows/cuentas/MFA ni reconstrucción RC9. P01 acepta rack nativo para clientes nuevos con mapeo explícito, no merge/round-tripP04 completo. Diario local≤1000referencias propias; no catálogo global de servidor. Tres defectos de perfil/cierre corregidos tras rojo; variantes null validadas localmente sin catch globalNRE. Dos intentos GUI fallaron por fixtures/oráculo, no producto; sieteGUIDcompleted/seisrutas, no siete nombres nuevos. A03 nueva acción de exportación probada aquí sin reescribir/reacreditar censo histórico. SQL/deps/CSS intactos, RootPostgresStore sólo delta propio y diferencias previas conservadas; no afirmar compilación completa deROOT. P3 visual de barra lateral con literal largo diferida, sin diagnóstico responsive. Instalación/servicio/MFA/TLS nativo y aceptación deWascar pendientes.",
       "scored": true,
       "counting_note": "Resultado único de cierre; no sumar sus referencias cruzadas como otras tareas.",
       "checkpoints": [
         {
           "id": "P-03.01",
           "text": "Contrato export cliente/rack/backup acordado con revisión fuente y mapeo serverUUID↔IDexportable estable.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "evidence/s1-20261201/p03-114-119/RESULTADOS.md"
+          ],
           "weight_points": "5/22"
         },
         {
           "id": "P-03.02",
           "text": "Exportar estado actual desde snapshot autorizado, no archivo importado/localStorage.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "evidence/s1-20261201/p03-114-119/QUALITY-FOCAL.json"
+          ],
           "weight_points": "5/22"
         },
         {
           "id": "P-03.03",
           "text": "Descargar original byteidéntico desde procedencia persistida segura, rotulado distinto.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "evidence/s1-20261201/p03-114-119/gui/result.json"
+          ],
           "weight_points": "5/22"
         },
         {
           "id": "P-03.04",
           "text": "Permiso transferencia/ámbito/actor/CSRF/revisión/recibo/auditoría y recuperación sin filtrar ajenos.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "evidence/s1-20261201/p03-114-119/QUALITY-FOCAL.json"
+          ],
           "weight_points": "5/22"
         },
         {
           "id": "P-03.05",
           "text": "Validación/tamaño/hash/descarga segura; escritura→actual cambiado→originalSHAigual; revocación/replay/reinicio/revisión/QA.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "evidence/s1-20261201/p03-114-119/gui/result.json"
+          ],
           "weight_points": "5/22"
         },
         {
           "id": "P-03.06",
           "text": "Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "evidence/s1-20261201/p03-114-119/review/DICTAMEN.md"
+          ],
           "weight_points": "5/22",
           "closure_review_required": true,
-          "review_evidence": []
+          "review_evidence": [
+            "evidence/s1-20261201/p03-114-119/review/DICTAMEN.md"
+          ]
         }
       ],
       "baseline_state": "pending_remaining_work_as_of_2026-10-25",
@@ -5369,15 +5956,28 @@
       "area": "P",
       "title": "Demostrar round-trip JSON y preservar extensiones",
       "kind": "integración y compatibilidad",
-      "status": "integración y compatibilidad",
-      "current": "implementacion: properties/rc9OriginalId conservan parte de datos; metadata global no modelada sólo archivada. Sin exportactual→reimport completo.; integracion: Depende de P-01/P-03.; prueba: Comparación conversión10tablas no es round-trip sin cambios.; revision: Conversión sí; round-trip completo no.; qa: No caso producto completo aceptado.",
-      "available": [],
+      "status": "ida/vuelta JSON cerrada técnicamente; aceptación final pendiente",
+      "current": "01.12.2026: matriz de9perfiles de entrada de inventario conciliada con export actual/original exacto; roundtrip real en bases PostgreSQL17 nuevas por HTTP de6nativos,2restores globales y9conversionesRC9/alcance. Comparador independiente con mapeo sólo tipado, homónimos/gn/legacyIDs/extensiones/nodos; restore conservaUUID. Protocolo JSONactual+Noriginales archivados preserva raíz global bajo permisos globales, sin copiarla a cada cliente; vínculo explícito por recibos/hashes, no asociaciónSQL automática. Corregidas colisiónrc9OriginalId y conservación del hint local; edición conocida/merge/extensiones y rollback probados. 48nuevas+118regresiónPASS; revisor ejecutó27puras+13sondas del oráculo. Candidata completa51-P04-01; no instalada, D/VM/laboratorio manual conservados.",
+      "available": [
+        "Matriz cerrada de formatos/versiones/límites; CSV/XLS/HTML/SVG son informes, no backups. RC9 convierte a nativo, no reconstruye RC9 actual.",
+        "Comparador semántico completo con identityMap persistido sólo para relaciones tipadas; arrays desconocidos y cadenas UUID permanecen literales; diez clientes P01 reutilizados.",
+        "Seis perfiles nativos y restoreglobal v1/v2 en destinos vacíos contrastados;9ciclos RC9/alcance conservan inventario y companionexacto en nuevo staging sin doblecommit.",
+        "Raíz global sólo archivada, no expuesta en inventarios de clientes. Colisiones conservan copia completa de desconocidos y hintlocal no adquiere autoridad.",
+        "Edición sitio/equipo/puerto/conexión, límite final properties y rollback de auditoría con estado/revisión/recibo íntegros; revisión independiente registrada."
+      ],
       "evidence": [
         "docs/ACEPTACION.md",
         "docs/CONTRATO-SERVIDOR-v0.1.md",
         "docs/RESTAURACION-QA-RC9.md",
         "tools/windows/rc9_restore.py",
-        "evidence/s1-20261020/arranque-y-datos-rc9/CIERRE.md"
+        "evidence/s1-20261020/arranque-y-datos-rc9/CIERRE.md",
+        "docs/PLAN-P04-PASOS-120-125.md",
+        "docs/P04-ROUNDTRIP-JSON-120-125.md",
+        "evidence/s1-20261201/p04-120-125/RESULTADOS.md",
+        "evidence/s1-20261201/p04-120-125/QUALITY-FOCAL.json",
+        "evidence/s1-20261201/p04-120-125/REGRESION.json",
+        "evidence/s1-20261201/p04-120-125/FUENTES.json",
+        "evidence/s1-20261201/p04-120-125/review/DICTAMEN.md"
       ],
       "criteria": [
         "S-35",
@@ -5400,59 +6000,73 @@
       "closure": "Cada formato prometido tiene ida/vuelta reproducible, diferencias permitidas documentadas y sin pérdida de campos/IDs/extensiones, con revisión.",
       "milestones": {
         "definicion": "done",
-        "implementacion_completa": "pending",
-        "pruebas_mismo_alcance": "pending",
-        "revision_distinta": "pending",
-        "integracion_candidata_actual": "pending",
+        "implementacion_completa": "done",
+        "pruebas_mismo_alcance": "done",
+        "revision_distinta": "done",
+        "integracion_candidata_actual": "done",
         "aceptacion_objetivo": "pending"
       },
-      "note": "S1–S4; sin exclusión confirmada",
+      "note": "JSONactual sólo transporta inventario; para contexto completo se exige JSONactual+todoslosoriginales pertinentes, N=1 en fixturesRC9. Staging destino conserva original; vínculo es protocolo/recibos/hashes/mapas, no relación nueva automática enSQL ni cápsulaP06. No copiar rootglobal a racks: fuga de información entre clientes. No reconstrucción del formatoRC9 ni backup de usuarios/MFA/configuración. Propiedades8KiB finales; colisión puede exceder y bloquear sin truncar. Dos bases independientes en mismo clúster propio, WAF/SQLrestringido, no doshosts/TLS/servicio/VM. Tres errores de fixtures del primer intento explicados y conservados; positivo límite añadido y rojo corregido contraDLLP03. Sólo un archivo de producto modificado; frontend reutilizado byteexacto, SQL/deps intactos. ROOT conserva tres fuentes previas ausentes y diferencias ajenas; no equivalencia de árbol completo ni buildROOT. Aceptación final deWascar pendiente; paso90 y su laboratorio de50clientes conservados.",
       "scored": true,
       "counting_note": "Resultado único de cierre; no sumar sus referencias cruzadas como otras tareas.",
       "checkpoints": [
         {
           "id": "P-04.01",
           "text": "Matriz formato/versión JSON soportado; CSV/XLS de informes no son backups.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "evidence/s1-20261201/p04-120-125/RESULTADOS.md"
+          ],
           "weight_points": "5/22"
         },
         {
           "id": "P-04.02",
           "text": "Fixtures homónimos, grupos gn repetido, legacyIDs, extensiones anidadas y metadata global.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "evidence/s1-20261201/p04-120-125/QUALITY-FOCAL.json"
+          ],
           "weight_points": "5/22"
         },
         {
           "id": "P-04.03",
           "text": "Export sin cambios→lab nuevo→import→export y comparación de conocidos/IDs/extensiones/semántica; no exigir igualdad byte si no contractual.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "evidence/s1-20261201/p04-120-125/QUALITY-FOCAL.json"
+          ],
           "weight_points": "5/22"
         },
         {
           "id": "P-04.04",
           "text": "Precisar metadatos hoy sólo archivados y conservarlos en ida/vuelta; ninguna pérdida silenciosa.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "evidence/s1-20261201/p04-120-125/QUALITY-FOCAL.json"
+          ],
           "weight_points": "5/22"
         },
         {
           "id": "P-04.05",
           "text": "Editar conocidos sin borrar desconocidos; límites/atomicidad y revisión independiente del comparador/resultados.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "evidence/s1-20261201/p04-120-125/QUALITY-FOCAL.json"
+          ],
           "weight_points": "5/22"
         },
         {
           "id": "P-04.06",
           "text": "Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "evidence/s1-20261201/p04-120-125/review/DICTAMEN.md"
+          ],
           "weight_points": "5/22",
           "closure_review_required": true,
-          "review_evidence": []
+          "review_evidence": [
+            "evidence/s1-20261201/p04-120-125/review/DICTAMEN.md"
+          ]
         }
       ],
       "baseline_state": "pending_remaining_work_as_of_2026-10-25",
@@ -5469,15 +6083,34 @@
       "area": "P",
       "title": "Cerrar lista de herramientas RC9 restantes y sus equivalentes",
       "kind": "definición finita e implementación condicional",
-      "status": "definición finita e implementación condicional",
-      "current": "implementacion: Referencias loadJSON/importRackJSON/mergeProject/importCSV/irAppendProject y saveSnapshot/restoreSnapshot/irDownloadCurrentRescue; equivalentes completos de producto no localizados. No afirmar ausencia sólo por un nombre histórico.; integracion: BackupPG operativo es C5, no estas herramientas de inventario.; prueba: No ejecución servidor actual de esas familias acreditada.; revision: Lista de equivalencias/restantes por revisar.; qa: Sin guiones de equivalencia identificados.",
-      "available": [],
+      "status": "completado técnicamente con restauración global poblada; aceptación final pendiente",
+      "current": "02.12.2026: Wascar confirmó incluir reemplazo global de instalaciones con datos. Implementado con plan, impacto coincidente/nuevo/ausente, rescate completo previo y confirmación; conserva identidades/seguridad/MFA/historia y aumenta revisiones actuales. Se mantiene restauración por cliente y autorización técnica por ámbito. Candidata completa51-P05-global-04 no instalada;136focales+177regresión+181Node PASS, GUI05 completa Edge/PG17 con runtimecompensaciónSELECTINSERT/noDDL/TEMP, pérdida200/GET-only, montaje/pasivos/cables y persistenciaASP.NET. Revisión independiente registrada.129–131done técnicamente;D/VM/manual conservados y aceptación final pendiente.",
+      "available": [
+        "Lista cerrada de33acciones, fuentes RC9 pinadas, equivalentes/límites/manual EN-DE-ES; sin reasignar O245 ni sumar peso.",
+        "JSON hacia clientes nuevos reutilizaP01–P04; append/replace hacia cliente existente, planes/recibos/fences/impacto/rescate y UUID explícitos. Reemplazo preserva seguridad/otros clientes e invalida Undo/Redo/consents anteriores por revisión actual+1.",
+        "CSV RC9 local1–128pares con nombres literales y resolución inequívoca; batch canónico atómico e inversión histórica. CSV integrado1–500clientes/10000filas/4MiB con permisos/revisiones de cada cliente; informe distinto debackup/importador general.",
+        "Snapshots propios por actor/cliente con20elementos por página y todo historial retenido; retirada lógica. Recuperación desde SQL confirmado y referencias opacas, nunca volcado de storage/credenciales ni inventario maestro local.",
+        "Restauración global poblada con7capacidadesglobales, copia nativa v1/v2, plan/rescate/commit/fence; sustituye inventario sin eliminar fichas ni seguridad. Candidata técnica completa79archivos revisada,136+177pruebas servidor,181Node y GUI05 completa; sin despliegue/adopción."
+      ],
       "evidence": [
         "docs/MAPA-RC9-R3.md",
         "docs/CONTRATO-SERVIDOR-v0.1.md",
         "docs/CIERRE-RESTANTE.md",
         "development/server/src/RackClick.Server/Program.cs",
-        "development/frontend/src/InventoryPanel.jsx"
+        "development/frontend/src/InventoryPanel.jsx",
+        "docs/PLAN-P05-PASOS-126-131.md",
+        "docs/P05-HERRAMIENTAS-RC9-126-131.md",
+        "evidence/s1-20261201/p05-126-131/RESULTADOS.md",
+        "evidence/s1-20261201/p05-126-131/QUALITY-FOCAL.json",
+        "evidence/s1-20261201/p05-126-131/REGRESION.json",
+        "evidence/s1-20261201/p05-126-131/GUI.json",
+        "evidence/s1-20261201/p05-126-131/FUENTES.json",
+        "evidence/s1-20261201/p05-126-131/review/DICTAMEN.md",
+        "docs/PLAN-P05-RESTAURACION-GLOBAL-129-131.md",
+        "docs/P05-RESTAURACION-GLOBAL-Y-POR-CLIENTE.md",
+        "evidence/s1-20261202/p05-global-129-131/RESULTADOS.md",
+        "evidence/s1-20261202/p05-global-129-131/review/DICTAMEN.md",
+        "evidence/s1-20261202/p05-global-129-131/GUI.json"
       ],
       "criteria": [
         "S-31",
@@ -5501,60 +6134,96 @@
       },
       "closure": "Desaparece rótulo genérico herramientasrestantes: lista cerrada, equivalentes/diferencias aceptadas y pruebas/revisión/QA de incluidas; S5/backup separados.",
       "milestones": {
-        "definicion": "pending",
-        "implementacion_completa": "unknown",
-        "pruebas_mismo_alcance": "unknown",
-        "revision_distinta": "pending",
-        "integracion_candidata_actual": "unknown",
+        "definicion": "done",
+        "implementacion_completa": "done",
+        "pruebas_mismo_alcance": "done",
+        "revision_distinta": "done",
+        "integracion_candidata_actual": "done",
         "aceptacion_objetivo": "pending"
       },
-      "note": "S1–S4; sin exclusión confirmada",
+      "note": "La consulta130 fue resuelta por autorización expresa deWascar de implementar ahora el reemplazo global con datos. No hay aplazamiento supuesto ni eliminación de clientes para restaurar.129/130/131cerrados técnicamente después de implementar/probar/revisar; S-50continúaS5. GUI05 completa sobre candidata04; fallos previos de producto y guiones conservados/clasificados. WAF usa DI MFA sintética; GUI runtime no-DDL/TEMP y21tablascompensaciónSELECTINSERT, no cuentaWindows/TLS/VM. ROOT recibe sólo deltas propios y callback/guardia previa necesarios, conserva tres fuentes previas ausentes; buildcompleto desdeR/snapshot, no equivalencia de árbol completo. Aceptación final deWascar pendiente.",
       "scored": true,
       "counting_note": "Resultado único de cierre; no sumar sus referencias cruzadas como otras tareas.",
       "checkpoints": [
         {
           "id": "P-05.01",
           "text": "Contrastar artefacto RC9 transformado y definir exactamente cada operación y pertenencia S1–S4.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "docs/P05-HERRAMIENTAS-RC9-126-131.md",
+            "evidence/s1-20261201/p05-126-131/RESULTADOS.md",
+            "evidence/s1-20261201/p05-126-131/review/DICTAMEN.md"
+          ],
           "weight_points": "5/22"
         },
         {
           "id": "P-05.02",
           "text": "Separar import cliente/rack/append/merge/CSV de P-01; por cada una equivalente/reutilización/límite explícito.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "docs/P05-HERRAMIENTAS-RC9-126-131.md",
+            "evidence/s1-20261201/p05-126-131/RESULTADOS.md",
+            "evidence/s1-20261201/p05-126-131/review/DICTAMEN.md"
+          ],
           "weight_points": "5/22"
         },
         {
           "id": "P-05.03",
           "text": "Separar snapshot/rescate por ámbito de backup/restorePG. Restaurar inventario requiere plan/revisión/permiso, nunca snapshot ciego sobre otro técnico.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "docs/P05-HERRAMIENTAS-RC9-126-131.md",
+            "evidence/s1-20261201/p05-126-131/RESULTADOS.md",
+            "evidence/s1-20261201/p05-126-131/review/DICTAMEN.md"
+          ],
           "weight_points": "5/22"
         },
         {
           "id": "P-05.04",
           "text": "Implementar faltantes contractuales con identidad/atomicidad/recuperación; pruebas/guiones por operación y revisión.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "docs/P05-HERRAMIENTAS-RC9-126-131.md",
+            "evidence/s1-20261201/p05-126-131/RESULTADOS.md",
+            "evidence/s1-20261201/p05-126-131/review/DICTAMEN.md",
+            "evidence/s1-20261202/p05-global-129-131/RESULTADOS.md",
+            "evidence/s1-20261202/p05-global-129-131/review/DICTAMEN.md",
+            "docs/P05-RESTAURACION-GLOBAL-Y-POR-CLIENTE.md"
+          ],
           "weight_points": "5/22"
         },
         {
           "id": "P-05.05",
           "text": "Decisión expresa para aplazamientos; S-50return permanece S5.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "docs/P05-HERRAMIENTAS-RC9-126-131.md",
+            "evidence/s1-20261201/p05-126-131/RESULTADOS.md",
+            "evidence/s1-20261201/p05-126-131/review/DICTAMEN.md",
+            "evidence/s1-20261202/p05-global-129-131/RESULTADOS.md",
+            "evidence/s1-20261202/p05-global-129-131/review/DICTAMEN.md",
+            "docs/P05-RESTAURACION-GLOBAL-Y-POR-CLIENTE.md"
+          ],
           "weight_points": "5/22"
         },
         {
           "id": "P-05.06",
           "text": "Comprobar el criterio de cierre y registrar revisión independiente/evidencia del resultado; aceptación manual sólo donde corresponda.",
-          "status": "pending",
-          "evidence": [],
+          "status": "done",
+          "evidence": [
+            "docs/P05-HERRAMIENTAS-RC9-126-131.md",
+            "evidence/s1-20261201/p05-126-131/RESULTADOS.md",
+            "evidence/s1-20261201/p05-126-131/review/DICTAMEN.md",
+            "evidence/s1-20261202/p05-global-129-131/RESULTADOS.md",
+            "evidence/s1-20261202/p05-global-129-131/review/DICTAMEN.md",
+            "docs/P05-RESTAURACION-GLOBAL-Y-POR-CLIENTE.md"
+          ],
           "weight_points": "5/22",
           "closure_review_required": true,
-          "review_evidence": []
+          "review_evidence": [
+            "evidence/s1-20261201/p05-126-131/review/DICTAMEN.md",
+            "evidence/s1-20261202/p05-global-129-131/review/DICTAMEN.md"
+          ]
         }
       ],
       "baseline_state": "pending_remaining_work_as_of_2026-10-25",
@@ -8208,29 +8877,38 @@
     "builds": 0,
     "commits": 0
   },
-  "frozen_structure_sha256": "e7a85f3f5f95421bed4b4aecd190a2190910634be52f2208d3d8f59b101ae9ee",
+  "frozen_structure_sha256": "5539f883e5f7c62f58c2fbf940f86c7c93a6306108322884b3c2b345df931724",
   "baseline_revision": {
-    "previous": "RC-CIERRE-20261103-v3",
-    "previous_date": "2026-11-03",
+    "previous": "RC-CIERRE-20261112-v4",
+    "previous_date": "2026-11-12",
     "previous_revision": {
-      "previous": "RC-CIERRE-20261029-v2",
-      "previous_date": "2026-10-29",
+      "previous": "RC-CIERRE-20261103-v3",
+      "previous_date": "2026-11-03",
       "previous_revision": {
-        "previous": "RC-CIERRE-20261025-v1",
-        "evidence": "evidence/s1-20261029/mfa-dashboard-codex/REBASE.md",
-        "reason": "Decisión explícita de Wascar29oct; sustitución limitada de exigencia inmediata por45días/exención global, sin cambiar puntuación ni denominador."
+        "previous": "RC-CIERRE-20261029-v2",
+        "previous_date": "2026-10-29",
+        "previous_revision": {
+          "previous": "RC-CIERRE-20261025-v1",
+          "evidence": "evidence/s1-20261029/mfa-dashboard-codex/REBASE.md",
+          "reason": "Decisión explícita de Wascar29oct; sustitución limitada de exigencia inmediata por45días/exención global, sin cambiar puntuación ni denominador."
+        },
+        "evidence": "docs/DECISION-F01-ARCHIVO-ADMINISTRATIVO-03-11-2026.md",
+        "reason": "Archivo administrativo explícito de Wascar del antecedente concreto run-1/25.10 no conservado; incertidumbre y reapertura obligatoria. No equivale a falso positivo, revocación o higiene global; pesos/IDs/denominador sin cambios.",
+        "oldLedgerSha256": "5d5f9951060975267721663e1be830c20eb4272f6020b54df2604c84a1464c34",
+        "oldFrozenStructureSha256": "ae686f21994f3af247456f0dcc56108c16c0a229f7500d86bd20ddb41f78cdf3",
+        "preservedSnapshot": "evidence/s1-20261103/f01-archivo-administrativo/before-state/PLAN-CIERRE-RACKCLICK.json"
       },
-      "evidence": "docs/DECISION-F01-ARCHIVO-ADMINISTRATIVO-03-11-2026.md",
-      "reason": "Archivo administrativo explícito de Wascar del antecedente concreto run-1/25.10 no conservado; incertidumbre y reapertura obligatoria. No equivale a falso positivo, revocación o higiene global; pesos/IDs/denominador sin cambios.",
-      "oldLedgerSha256": "5d5f9951060975267721663e1be830c20eb4272f6020b54df2604c84a1464c34",
-      "oldFrozenStructureSha256": "ae686f21994f3af247456f0dcc56108c16c0a229f7500d86bd20ddb41f78cdf3",
-      "preservedSnapshot": "evidence/s1-20261103/f01-archivo-administrativo/before-state/PLAN-CIERRE-RACKCLICK.json"
+      "evidence": "docs/CONCILIACION-F10-GRACIA45-V4.md",
+      "reason": "Conciliación formal de F10 con la decisión confirmada29.10:45días y exención propia global. Corrige cuatro campos congelados históricos incompatibles;53IDs/280checkpoints/pesos/estados previos y100puntos conservados.0crédito por rebase.",
+      "oldLedgerSha256": "81927b335719aa7d891b18cfb3c1c5c4a88210bc820a51e045a41e1122137162",
+      "oldFrozenStructureSha256": "9ef507b41abc2c8cab58e38bf345c4a4f30dd48a8a156b0d1d4ebd7ea45be974",
+      "preservedSnapshot": "evidence/s1-20261112/f10-01-administracion/baseline-v3/PLAN-CIERRE-RACKCLICK.json"
     },
-    "evidence": "docs/CONCILIACION-F10-GRACIA45-V4.md",
-    "reason": "Conciliación formal de F10 con la decisión confirmada29.10:45días y exención propia global. Corrige cuatro campos congelados históricos incompatibles;53IDs/280checkpoints/pesos/estados previos y100puntos conservados.0crédito por rebase.",
-    "oldLedgerSha256": "81927b335719aa7d891b18cfb3c1c5c4a88210bc820a51e045a41e1122137162",
-    "oldFrozenStructureSha256": "9ef507b41abc2c8cab58e38bf345c4a4f30dd48a8a156b0d1d4ebd7ea45be974",
-    "preservedSnapshot": "evidence/s1-20261112/f10-01-administracion/baseline-v3/PLAN-CIERRE-RACKCLICK.json"
+    "evidence": "docs/CONCILIACION-A02-DELEGACION-V5.md",
+    "reason": "Delegación expresa de Wascar a Codex para ejecutar A-02.01. Sólo cambia el actor permitido; recorrido, peso1/4, revisión y aceptación final de Wascar conservados. Rebase sin crédito.",
+    "oldLedgerSha256": "e41578915effe19abe769f6807f2b6ddc0ceb9b7410ab5512509b9649395531e",
+    "oldFrozenStructureSha256": "e7a85f3f5f95421bed4b4aecd190a2190910634be52f2208d3d8f59b101ae9ee",
+    "preservedSnapshot": "evidence/s1-20261201/a02-delegado-086/baseline-v4/PLAN-CIERRE-RACKCLICK.json"
   },
   "checkpoint_updates": [
     {
@@ -8825,6 +9503,945 @@
       "evidence": "evidence/s1-20261118/i02-04-cierre/RESULTADOS.md",
       "review": "evidence/s1-20261118/i02-04-cierre/review/DICTAMEN-FINAL.md",
       "reason": "Implementación backend completa33/8, migración/Restore y revisión distinta, sin recorte y conservando D.56/57 pendientes."
+    },
+    {
+      "date": "2026-11-18",
+      "checkpoint": "I-02.05",
+      "batch": "gui49",
+      "from": "in_progress",
+      "to": "done",
+      "creditAdded": "5/12",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261118/i02-05-cierre/RESULTADOS.md",
+      "review": "evidence/s1-20261118/i02-05-cierre/review/DICTAMEN-FINAL.md",
+      "reason": "GUI/manual y guardas completas revisadas; sólo56 acreditado, sin adopción57 ni instalador49. Matriz anterior y foco de delta final distinguidos por hash."
+    },
+    {
+      "date": "2026-11-19",
+      "checkpoint": "I-02.06",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "5/12",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261119/i02-06-cierre/RESULTADOS.md",
+      "review": "evidence/s1-20261119/i02-06-cierre/review/DICTAMEN-FINAL.md",
+      "reason": "Cierre técnico por criterio íntegro33/8, nueva matriz82de cambio ajeno y revisión independiente; QAmanual/Windows49/E07 pendientes."
+    },
+    {
+      "date": "2026-11-19",
+      "checkpoint": "I-03.01",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "5/12",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261119/i03-01-rc9/RESULTADOS.md",
+      "review": "evidence/s1-20261119/i03-01-rc9/review/DICTAMEN.md",
+      "reason": "Enumeración real RC9 pinada, contraste JSX/HTML y revisión independiente; no implementación nueva ni crédito de59–63."
+    },
+    {
+      "date": "2026-11-30",
+      "checkpoint": "I-03.02",
+      "to": "done",
+      "creditAdded": "5/12",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "docs/I03-SOPORTE-RECHAZOS-Y-LIMITES.md",
+      "review": "evidence/s1-20261130/i03-059-063-cierre/review/DICTAMEN-FINAL.md",
+      "reason": "Criterio técnico I03 íntegro: clasificación por ruta y límites explícitos, grupos/roles PG, presupuesto y candidata49 GUI persistente; revisión distinta. No adopción, instalación Windows49 o QA manual.",
+      "from": "pending"
+    },
+    {
+      "date": "2026-11-30",
+      "checkpoint": "I-03.03",
+      "to": "done",
+      "creditAdded": "5/12",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261130/i03-03-grupos-roles/RESULTADOS.md",
+      "review": "evidence/s1-20261130/i03-059-063-cierre/review/DICTAMEN-FINAL.md",
+      "reason": "Criterio técnico I03 íntegro: clasificación por ruta y límites explícitos, grupos/roles PG, presupuesto y candidata49 GUI persistente; revisión distinta. No adopción, instalación Windows49 o QA manual.",
+      "from": "pending"
+    },
+    {
+      "date": "2026-11-30",
+      "checkpoint": "I-03.04",
+      "to": "done",
+      "creditAdded": "5/12",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "docs/I03-PRESUPUESTO-POE-COBERTURA.md",
+      "review": "evidence/s1-20261130/i03-059-063-cierre/review/DICTAMEN-FINAL.md",
+      "reason": "Criterio técnico I03 íntegro: clasificación por ruta y límites explícitos, grupos/roles PG, presupuesto y candidata49 GUI persistente; revisión distinta. No adopción, instalación Windows49 o QA manual.",
+      "from": "pending"
+    },
+    {
+      "date": "2026-11-30",
+      "checkpoint": "I-03.05",
+      "to": "done",
+      "creditAdded": "5/12",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261130/i03-05-gui/RESULTADOS.md",
+      "review": "evidence/s1-20261130/i03-059-063-cierre/review/DICTAMEN-FINAL.md",
+      "reason": "Criterio técnico I03 íntegro: clasificación por ruta y límites explícitos, grupos/roles PG, presupuesto y candidata49 GUI persistente; revisión distinta. No adopción, instalación Windows49 o QA manual.",
+      "from": "pending"
+    },
+    {
+      "date": "2026-11-30",
+      "checkpoint": "I-03.06",
+      "to": "done",
+      "creditAdded": "5/12",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261130/i03-059-063-cierre/COBERTURA.json",
+      "review": "evidence/s1-20261130/i03-059-063-cierre/review/DICTAMEN-FINAL.md",
+      "reason": "Criterio técnico I03 íntegro: clasificación por ruta y límites explícitos, grupos/roles PG, presupuesto y candidata49 GUI persistente; revisión distinta. No adopción, instalación Windows49 o QA manual.",
+      "from": "pending"
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "I-04.06",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "5/14",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261130/i04-064-065/ESCENARIOS.json",
+      "review": "evidence/s1-20261130/i04-064-065/review/DICTAMEN-FINAL.md",
+      "reason": "Focos afectados sobre candidata49 completa y pinada, otras cuentas/recarga/reinicio, guiones corregidos y QA local realmente reanudable. Revisión distinta del criterio completo. No aceptación manual, adopción o actualización instalada de D."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "I-04.07",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "5/14",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261130/i04-064-065/COBERTURA.json",
+      "review": "evidence/s1-20261130/i04-064-065/review/DICTAMEN-FINAL.md",
+      "reason": "Focos afectados sobre candidata49 completa y pinada, otras cuentas/recarga/reinicio, guiones corregidos y QA local realmente reanudable. Revisión distinta del criterio completo. No aceptación manual, adopción o actualización instalada de D."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "I-05.01",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "5/12",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261201/i05-066-071/scenarios/matrix-receipt.json",
+      "review": "evidence/s1-20261201/i05-066-071/review/DICTAMEN-FINAL.md",
+      "reason": "Candidata49 completa reutilizada; seis focos GUI/PG17.11, carrera API, positivos/negativos e identidades/atomicidad/reinicio propios. Guiones I05 en laboratorio reanudable I04 verificado. Revisión distinta del criterio completo; no adopción, QA manual o actualización de D."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "I-05.02",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "5/12",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261201/i05-066-071/scenarios/reconnect-receipt.json",
+      "review": "evidence/s1-20261201/i05-066-071/review/DICTAMEN-FINAL.md",
+      "reason": "Candidata49 completa reutilizada; seis focos GUI/PG17.11, carrera API, positivos/negativos e identidades/atomicidad/reinicio propios. Guiones I05 en laboratorio reanudable I04 verificado. Revisión distinta del criterio completo; no adopción, QA manual o actualización de D."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "I-05.03",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "5/12",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261201/i05-066-071/scenarios/race-receipt.json",
+      "review": "evidence/s1-20261201/i05-066-071/review/DICTAMEN-FINAL.md",
+      "reason": "Candidata49 completa reutilizada; seis focos GUI/PG17.11, carrera API, positivos/negativos e identidades/atomicidad/reinicio propios. Guiones I05 en laboratorio reanudable I04 verificado. Revisión distinta del criterio completo; no adopción, QA manual o actualización de D."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "I-05.04",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "5/12",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261201/i05-066-071/literal69/RESULTADOS.md",
+      "review": "evidence/s1-20261201/i05-066-071/review/DICTAMEN-FINAL.md",
+      "reason": "Candidata49 completa reutilizada; seis focos GUI/PG17.11, carrera API, positivos/negativos e identidades/atomicidad/reinicio propios. Guiones I05 en laboratorio reanudable I04 verificado. Revisión distinta del criterio completo; no adopción, QA manual o actualización de D."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "I-05.05",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "5/12",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261201/i05-066-071/ESCENARIOS.json",
+      "review": "evidence/s1-20261201/i05-066-071/review/DICTAMEN-FINAL.md",
+      "reason": "Candidata49 completa reutilizada; seis focos GUI/PG17.11, carrera API, positivos/negativos e identidades/atomicidad/reinicio propios. Guiones I05 en laboratorio reanudable I04 verificado. Revisión distinta del criterio completo; no adopción, QA manual o actualización de D."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "I-05.06",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "5/12",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261201/i05-066-071/COBERTURA.json",
+      "review": "evidence/s1-20261201/i05-066-071/review/DICTAMEN-FINAL.md",
+      "reason": "Candidata49 completa reutilizada; seis focos GUI/PG17.11, carrera API, positivos/negativos e identidades/atomicidad/reinicio propios. Guiones I05 en laboratorio reanudable I04 verificado. Revisión distinta del criterio completo; no adopción, QA manual o actualización de D."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "I-06.01",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "5/12",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "docs/SOPORTE-OBJETOS-SALA-I06.json",
+      "review": "evidence/s1-20261201/i06-072-076/review/DICTAMEN-FINAL.md",
+      "reason": "Soporte/rutas/ocupación externos I06 en candidata50; defecto AP reproducido y corregido con migración aditiva, PG17.11/Edge actuales, QA local separada y revisión distinta. Sin aplazamiento propuesto ni aceptación manual/instalación atribuida; D conservada."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "I-06.03",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "5/12",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261201/i06-072-076/routes50/result.json",
+      "review": "evidence/s1-20261201/i06-072-076/review/DICTAMEN-FINAL.md",
+      "reason": "Soporte/rutas/ocupación externos I06 en candidata50; defecto AP reproducido y corregido con migración aditiva, PG17.11/Edge actuales, QA local separada y revisión distinta. Sin aplazamiento propuesto ni aceptación manual/instalación atribuida; D conservada."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "I-06.04",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "5/12",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261201/i06-072-076/SOPORTE-API50.json",
+      "review": "evidence/s1-20261201/i06-072-076/review/DICTAMEN-FINAL.md",
+      "reason": "Soporte/rutas/ocupación externos I06 en candidata50; defecto AP reproducido y corregido con migración aditiva, PG17.11/Edge actuales, QA local separada y revisión distinta. Sin aplazamiento propuesto ni aceptación manual/instalación atribuida; D conservada."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "I-06.05",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "5/12",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "docs/SOPORTE-OBJETOS-SALA-I06.md",
+      "review": "evidence/s1-20261201/i06-072-076/review/DICTAMEN-FINAL.md",
+      "reason": "Soporte/rutas/ocupación externos I06 en candidata50; defecto AP reproducido y corregido con migración aditiva, PG17.11/Edge actuales, QA local separada y revisión distinta. Sin aplazamiento propuesto ni aceptación manual/instalación atribuida; D conservada."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "I-06.06",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "5/12",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "docs/PASOS-072-076-CIERRE-OBJETOS-SALA.md",
+      "review": "evidence/s1-20261201/i06-072-076/review/DICTAMEN-FINAL.md",
+      "reason": "Soporte/rutas/ocupación externos I06 en candidata50; defecto AP reproducido y corregido con migración aditiva, PG17.11/Edge actuales, QA local separada y revisión distinta. Sin aplazamiento propuesto ni aceptación manual/instalación atribuida; D conservada."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "I-07.01",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "0",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "docs/DECISION-I07-DATOS-Y-AC-01-12-2026.md",
+      "review": "evidence/s1-20261201/i07-077-080-implementacion/review-final/DICTAMEN.md",
+      "reason": "Alcance datos+AC1+2 confirmado por Wascar; terminales explícitos, SQL051, candidato completo, PG17/Edge, transporte y revisión distinta. I07 conserva peso0; sin adoptar o cambiar D."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "I-07.02",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "0",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "docs/CONTRATO-I07-DATOS-Y-AC-v1.md",
+      "review": "evidence/s1-20261201/i07-077-080-implementacion/review-final/DICTAMEN.md",
+      "reason": "Alcance datos+AC1+2 confirmado por Wascar; terminales explícitos, SQL051, candidato completo, PG17/Edge, transporte y revisión distinta. I07 conserva peso0; sin adoptar o cambiar D."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "I-07.03",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "0",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "docs/DECISION-I07-DATOS-Y-AC-01-12-2026.md",
+      "review": "evidence/s1-20261201/i07-077-080-implementacion/review-final/DICTAMEN.md",
+      "reason": "Alcance datos+AC1+2 confirmado por Wascar; terminales explícitos, SQL051, candidato completo, PG17/Edge, transporte y revisión distinta. I07 conserva peso0; sin adoptar o cambiar D."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "I-07.04",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "0",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261201/i07-077-080-implementacion/api/51-04-result.json",
+      "review": "evidence/s1-20261201/i07-077-080-implementacion/review-final/DICTAMEN.md",
+      "reason": "Alcance datos+AC1+2 confirmado por Wascar; terminales explícitos, SQL051, candidato completo, PG17/Edge, transporte y revisión distinta. I07 conserva peso0; sin adoptar o cambiar D."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "A-01.01",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "1/4",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261201/a01-081-085/FUENTES.json",
+      "review": "evidence/s1-20261201/a01-081-085/review/DICTAMEN.md",
+      "reason": "Atribución C1 actual, regresión pertinente, defecto MFA reproducido/corregido y revisión independiente; sin D/VM ni aceptación visual por el desarrollador."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "A-01.02",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "1/4",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261201/a01-081-085/C1-FINAL.json",
+      "review": "evidence/s1-20261201/a01-081-085/review/DICTAMEN.md",
+      "reason": "Atribución C1 actual, regresión pertinente, defecto MFA reproducido/corregido y revisión independiente; sin D/VM ni aceptación visual por el desarrollador."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "A-01.03",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "1/4",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261201/a01-081-085/MFA-FINAL.json",
+      "review": "evidence/s1-20261201/a01-081-085/review/DICTAMEN.md",
+      "reason": "Atribución C1 actual, regresión pertinente, defecto MFA reproducido/corregido y revisión independiente; sin D/VM ni aceptación visual por el desarrollador."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "A-01.04",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "1/4",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261201/a01-081-085/review/DICTAMEN.md",
+      "review": "evidence/s1-20261201/a01-081-085/review/DICTAMEN.md",
+      "reason": "Atribución C1 actual, regresión pertinente, defecto MFA reproducido/corregido y revisión independiente; sin D/VM ni aceptación visual por el desarrollador."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "A-01.05",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "1/4",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "docs/PASOS-081-085-C1-ADMINISTRACION.md",
+      "review": "evidence/s1-20261201/a01-081-085/review/DICTAMEN.md",
+      "reason": "Atribución C1 actual, regresión pertinente, defecto MFA reproducido/corregido y revisión independiente; sin D/VM ni aceptación visual por el desarrollador."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "A-02.01",
+      "from": "pending",
+      "to": "in_progress",
+      "creditAdded": "0",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "docs/PASOS-086-090-ACEPTACION-ADMINISTRATIVA.md",
+      "review": "evidence/s1-20261201/a02-086-090/review/DICTAMEN.md",
+      "reason": "Pruebas técnicas actuales y revisión distinta; aceptación visual86/90 sigue pendiente tras respuesta de Wascar."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "A-02.02",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "1/4",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261201/a02-086-090/access/browser.json",
+      "review": "evidence/s1-20261201/a02-086-090/review/DICTAMEN.md",
+      "reason": "Pruebas técnicas actuales y revisión distinta; aceptación visual86/90 sigue pendiente tras respuesta de Wascar."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "A-02.03",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "1/4",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261201/a02-086-090/GUI-FINAL.json",
+      "review": "evidence/s1-20261201/a02-086-090/review/DICTAMEN.md",
+      "reason": "Pruebas técnicas actuales y revisión distinta; aceptación visual86/90 sigue pendiente tras respuesta de Wascar."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "A-02.04",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "1/4",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261201/a02-086-090/GUIA-PRUEBAS.json",
+      "review": "evidence/s1-20261201/a02-086-090/review/DICTAMEN.md",
+      "reason": "Pruebas técnicas actuales y revisión distinta; aceptación visual86/90 sigue pendiente tras respuesta de Wascar."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "A-02.01",
+      "from": "in_progress",
+      "to": "done",
+      "creditAdded": "1/4",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "criterionBaseline": "RC-CIERRE-20261201-v5",
+      "explicitActorAmendment": "docs/CONCILIACION-A02-DELEGACION-V5.md",
+      "evidence": "evidence/s1-20261201/a02-delegado-086/browser/result.json",
+      "review": "evidence/s1-20261201/a02-delegado-086/review/DICTAMEN.md",
+      "reason": "Recorrido delegado completo y revisado; texto respecto de v5 intacto. Actor v4→v5 conciliado expresamente; rebase0, ejecución1/4, aceptación90pendiente."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "A-03.01",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "1/4",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "docs/A03-MATRIZ-AUDITORIA-EXTERNA.json",
+      "review": "evidence/s1-20261201/a03-091-095/review/DICTAMEN.md",
+      "reason": "Mínimo A03 conciliado por acción, pérdidas demostradas corregidas y pruebas/revisión en candidata identificada; límites honestos y aceptación final separados. Sin D/VM ni crédito duplicado."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "A-03.02",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "1/4",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261201/a03-091-095/FUENTES.json",
+      "review": "evidence/s1-20261201/a03-091-095/review/DICTAMEN.md",
+      "reason": "Mínimo A03 conciliado por acción, pérdidas demostradas corregidas y pruebas/revisión en candidata identificada; límites honestos y aceptación final separados. Sin D/VM ni crédito duplicado."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "A-03.03",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "1/4",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261201/a03-091-095/QUALITY-FINAL.json",
+      "review": "evidence/s1-20261201/a03-091-095/review/DICTAMEN.md",
+      "reason": "Mínimo A03 conciliado por acción, pérdidas demostradas corregidas y pruebas/revisión en candidata identificada; límites honestos y aceptación final separados. Sin D/VM ni crédito duplicado."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "A-03.04",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "1/4",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "docs/PASOS-091-095-AUDITORIA-EXTERNA.md",
+      "review": "evidence/s1-20261201/a03-091-095/review/DICTAMEN.md",
+      "reason": "Mínimo A03 conciliado por acción, pérdidas demostradas corregidas y pruebas/revisión en candidata identificada; límites honestos y aceptación final separados. Sin D/VM ni crédito duplicado."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "A-03.05",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "1/4",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261201/a03-091-095/review/DICTAMEN.md",
+      "review": "evidence/s1-20261201/a03-091-095/review/DICTAMEN.md",
+      "reason": "Mínimo A03 conciliado por acción, pérdidas demostradas corregidas y pruebas/revisión en candidata identificada; límites honestos y aceptación final separados. Sin D/VM ni crédito duplicado."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "A-04.01",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "1/4",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "docs/POLITICA-A04-RETENCION-Y-CORRELACION.md",
+      "review": "evidence/s1-20261201/a04-096-100/review/DICTAMEN.md",
+      "reason": "Política conservadora explícita y prueba30d, exportación mínima/correlación limitada, manual y revisión independiente; sin purga, cambio de producto, D o VM."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "A-04.02",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "1/4",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261201/a04-096-100/EXPORTACION-HTTP.json",
+      "review": "evidence/s1-20261201/a04-096-100/review/DICTAMEN.md",
+      "reason": "Política conservadora explícita y prueba30d, exportación mínima/correlación limitada, manual y revisión independiente; sin purga, cambio de producto, D o VM."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "A-04.03",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "1/4",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261201/a04-096-100/POSTGRES-FINAL.json",
+      "review": "evidence/s1-20261201/a04-096-100/review/DICTAMEN.md",
+      "reason": "Política conservadora explícita y prueba30d, exportación mínima/correlación limitada, manual y revisión independiente; sin purga, cambio de producto, D o VM."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "A-04.04",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "1/4",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "docs/PASOS-096-100-RETENCION-OPERATIVA.md",
+      "review": "evidence/s1-20261201/a04-096-100/review/DICTAMEN.md",
+      "reason": "Política conservadora explícita y prueba30d, exportación mínima/correlación limitada, manual y revisión independiente; sin purga, cambio de producto, D o VM."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "A-04.05",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "1/4",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261201/a04-096-100/review/DICTAMEN.md",
+      "review": "evidence/s1-20261201/a04-096-100/review/DICTAMEN.md",
+      "reason": "Política conservadora explícita y prueba30d, exportación mínima/correlación limitada, manual y revisión independiente; sin purga, cambio de producto, D o VM."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "P-01.01",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "15/77",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "docs/P01-IMPORTACION-NORMAL-101-107.md",
+      "review": "evidence/s1-20261201/p01-101-107/review/DICTAMEN.md",
+      "reason": "Importación normal con original exacto, plan por identidad y commit transaccional;30nuevas,29regresión y GUI10clientes con revisión distinta. No se acredita instalación ni aceptación personal de Wascar."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "P-01.02",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "15/77",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261201/p01-101-107/QUALITY-FOCAL.json",
+      "review": "evidence/s1-20261201/p01-101-107/review/DICTAMEN.md",
+      "reason": "Importación normal con original exacto, plan por identidad y commit transaccional;30nuevas,29regresión y GUI10clientes con revisión distinta. No se acredita instalación ni aceptación personal de Wascar."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "P-01.03",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "15/77",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261201/p01-101-107/QUALITY-FOCAL.json",
+      "review": "evidence/s1-20261201/p01-101-107/review/DICTAMEN.md",
+      "reason": "Importación normal con original exacto, plan por identidad y commit transaccional;30nuevas,29regresión y GUI10clientes con revisión distinta. No se acredita instalación ni aceptación personal de Wascar."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "P-01.04",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "15/77",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261201/p01-101-107/SECUENCIA-PRUEBAS.json",
+      "review": "evidence/s1-20261201/p01-101-107/review/DICTAMEN.md",
+      "reason": "Importación normal con original exacto, plan por identidad y commit transaccional;30nuevas,29regresión y GUI10clientes con revisión distinta. No se acredita instalación ni aceptación personal de Wascar."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "P-01.05",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "15/77",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261201/p01-101-107/gui/result.json",
+      "review": "evidence/s1-20261201/p01-101-107/review/DICTAMEN.md",
+      "reason": "Importación normal con original exacto, plan por identidad y commit transaccional;30nuevas,29regresión y GUI10clientes con revisión distinta. No se acredita instalación ni aceptación personal de Wascar."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "P-01.06",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "15/77",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261201/p01-101-107/gui/result.json",
+      "review": "evidence/s1-20261201/p01-101-107/review/DICTAMEN.md",
+      "reason": "Importación normal con original exacto, plan por identidad y commit transaccional;30nuevas,29regresión y GUI10clientes con revisión distinta. No se acredita instalación ni aceptación personal de Wascar."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "P-01.07",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "15/77",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261201/p01-101-107/review/DICTAMEN.md",
+      "review": "evidence/s1-20261201/p01-101-107/review/DICTAMEN.md",
+      "reason": "Importación normal con original exacto, plan por identidad y commit transaccional;30nuevas,29regresión y GUI10clientes con revisión distinta. No se acredita instalación ni aceptación personal de Wascar."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "P-02.01",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "5/22",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261201/p02-108-113/QUALITY-FOCAL.json",
+      "review": "evidence/s1-20261201/p02-108-113/review/DICTAMEN.md",
+      "reason": "Inspección por aparición y original exacto, incompatibles pendientes, revalidación y revisión distinta. 38 nuevas +59 de regresión seleccionada,54Node y GUI real, sin nuevo crédito por repetir P01 ni aceptación personal de Wascar."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "P-02.02",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "5/22",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261201/p02-108-113/gui/result.json",
+      "review": "evidence/s1-20261201/p02-108-113/review/DICTAMEN.md",
+      "reason": "Inspección por aparición y original exacto, incompatibles pendientes, revalidación y revisión distinta. 38 nuevas +59 de regresión seleccionada,54Node y GUI real, sin nuevo crédito por repetir P01 ni aceptación personal de Wascar."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "P-02.03",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "5/22",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261201/p02-108-113/QUALITY-FOCAL.json",
+      "review": "evidence/s1-20261201/p02-108-113/review/DICTAMEN.md",
+      "reason": "Inspección por aparición y original exacto, incompatibles pendientes, revalidación y revisión distinta. 38 nuevas +59 de regresión seleccionada,54Node y GUI real, sin nuevo crédito por repetir P01 ni aceptación personal de Wascar."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "P-02.04",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "5/22",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261201/p02-108-113/gui/result.json",
+      "review": "evidence/s1-20261201/p02-108-113/review/DICTAMEN.md",
+      "reason": "Inspección por aparición y original exacto, incompatibles pendientes, revalidación y revisión distinta. 38 nuevas +59 de regresión seleccionada,54Node y GUI real, sin nuevo crédito por repetir P01 ni aceptación personal de Wascar."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "P-02.05",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "5/22",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261201/p02-108-113/REGRESION.json",
+      "review": "evidence/s1-20261201/p02-108-113/review/DICTAMEN.md",
+      "reason": "Inspección por aparición y original exacto, incompatibles pendientes, revalidación y revisión distinta. 38 nuevas +59 de regresión seleccionada,54Node y GUI real, sin nuevo crédito por repetir P01 ni aceptación personal de Wascar."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "P-02.06",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "5/22",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261201/p02-108-113/review/DICTAMEN.md",
+      "review": "evidence/s1-20261201/p02-108-113/review/DICTAMEN.md",
+      "reason": "Inspección por aparición y original exacto, incompatibles pendientes, revalidación y revisión distinta. 38 nuevas +59 de regresión seleccionada,54Node y GUI real, sin nuevo crédito por repetir P01 ni aceptación personal de Wascar."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "P-03.01",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "5/22",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261201/p03-114-119/RESULTADOS.md",
+      "review": "evidence/s1-20261201/p03-114-119/review/DICTAMEN.md",
+      "reason": "Actual SQL y original persistido diferenciados; nuevo rack conectado, recuperación/bytes/autorización probados.32nuevas/97regresión/54Node/GUI con revisión distinta; no nuevo crédito por pruebas repetidas ni aceptación personal."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "P-03.02",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "5/22",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261201/p03-114-119/QUALITY-FOCAL.json",
+      "review": "evidence/s1-20261201/p03-114-119/review/DICTAMEN.md",
+      "reason": "Actual SQL y original persistido diferenciados; nuevo rack conectado, recuperación/bytes/autorización probados.32nuevas/97regresión/54Node/GUI con revisión distinta; no nuevo crédito por pruebas repetidas ni aceptación personal."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "P-03.03",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "5/22",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261201/p03-114-119/gui/result.json",
+      "review": "evidence/s1-20261201/p03-114-119/review/DICTAMEN.md",
+      "reason": "Actual SQL y original persistido diferenciados; nuevo rack conectado, recuperación/bytes/autorización probados.32nuevas/97regresión/54Node/GUI con revisión distinta; no nuevo crédito por pruebas repetidas ni aceptación personal."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "P-03.04",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "5/22",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261201/p03-114-119/QUALITY-FOCAL.json",
+      "review": "evidence/s1-20261201/p03-114-119/review/DICTAMEN.md",
+      "reason": "Actual SQL y original persistido diferenciados; nuevo rack conectado, recuperación/bytes/autorización probados.32nuevas/97regresión/54Node/GUI con revisión distinta; no nuevo crédito por pruebas repetidas ni aceptación personal."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "P-03.05",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "5/22",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261201/p03-114-119/gui/result.json",
+      "review": "evidence/s1-20261201/p03-114-119/review/DICTAMEN.md",
+      "reason": "Actual SQL y original persistido diferenciados; nuevo rack conectado, recuperación/bytes/autorización probados.32nuevas/97regresión/54Node/GUI con revisión distinta; no nuevo crédito por pruebas repetidas ni aceptación personal."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "P-03.06",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "5/22",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261201/p03-114-119/review/DICTAMEN.md",
+      "review": "evidence/s1-20261201/p03-114-119/review/DICTAMEN.md",
+      "reason": "Actual SQL y original persistido diferenciados; nuevo rack conectado, recuperación/bytes/autorización probados.32nuevas/97regresión/54Node/GUI con revisión distinta; no nuevo crédito por pruebas repetidas ni aceptación personal."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "P-04.01",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "5/22",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261201/p04-120-125/RESULTADOS.md",
+      "review": "evidence/s1-20261201/p04-120-125/review/DICTAMEN.md",
+      "reason": "Matriz y roundtrip real con inventario+procedencia archivada diferenciados; extensiones/IDs/edición/atomicidad contrastados.48nuevas/118regresión y revisión distinta, sin crédito por repetir pruebas ni aceptación personal."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "P-04.02",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "5/22",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261201/p04-120-125/QUALITY-FOCAL.json",
+      "review": "evidence/s1-20261201/p04-120-125/review/DICTAMEN.md",
+      "reason": "Matriz y roundtrip real con inventario+procedencia archivada diferenciados; extensiones/IDs/edición/atomicidad contrastados.48nuevas/118regresión y revisión distinta, sin crédito por repetir pruebas ni aceptación personal."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "P-04.03",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "5/22",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261201/p04-120-125/QUALITY-FOCAL.json",
+      "review": "evidence/s1-20261201/p04-120-125/review/DICTAMEN.md",
+      "reason": "Matriz y roundtrip real con inventario+procedencia archivada diferenciados; extensiones/IDs/edición/atomicidad contrastados.48nuevas/118regresión y revisión distinta, sin crédito por repetir pruebas ni aceptación personal."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "P-04.04",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "5/22",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261201/p04-120-125/QUALITY-FOCAL.json",
+      "review": "evidence/s1-20261201/p04-120-125/review/DICTAMEN.md",
+      "reason": "Matriz y roundtrip real con inventario+procedencia archivada diferenciados; extensiones/IDs/edición/atomicidad contrastados.48nuevas/118regresión y revisión distinta, sin crédito por repetir pruebas ni aceptación personal."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "P-04.05",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "5/22",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261201/p04-120-125/QUALITY-FOCAL.json",
+      "review": "evidence/s1-20261201/p04-120-125/review/DICTAMEN.md",
+      "reason": "Matriz y roundtrip real con inventario+procedencia archivada diferenciados; extensiones/IDs/edición/atomicidad contrastados.48nuevas/118regresión y revisión distinta, sin crédito por repetir pruebas ni aceptación personal."
+    },
+    {
+      "date": "2026-12-01",
+      "checkpoint": "P-04.06",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "5/22",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261201/p04-120-125/review/DICTAMEN.md",
+      "review": "evidence/s1-20261201/p04-120-125/review/DICTAMEN.md",
+      "reason": "Matriz y roundtrip real con inventario+procedencia archivada diferenciados; extensiones/IDs/edición/atomicidad contrastados.48nuevas/118regresión y revisión distinta, sin crédito por repetir pruebas ni aceptación personal."
+    },
+    {
+      "date": "2026-12-02",
+      "checkpoint": "P-05.01",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "5/22",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261201/p05-126-131/RESULTADOS.md",
+      "review": "evidence/s1-20261201/p05-126-131/review/DICTAMEN.md",
+      "reason": "Definición finita y separación de contratos contrastadas; implementación/revisión de la tanda acreditadas, cierre completo condicionado a decisión expresa130. No crédito por número de acciones o pruebas."
+    },
+    {
+      "date": "2026-12-02",
+      "checkpoint": "P-05.02",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "5/22",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261201/p05-126-131/RESULTADOS.md",
+      "review": "evidence/s1-20261201/p05-126-131/review/DICTAMEN.md",
+      "reason": "Definición finita y separación de contratos contrastadas; implementación/revisión de la tanda acreditadas, cierre completo condicionado a decisión expresa130. No crédito por número de acciones o pruebas."
+    },
+    {
+      "date": "2026-12-02",
+      "checkpoint": "P-05.03",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "5/22",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261201/p05-126-131/RESULTADOS.md",
+      "review": "evidence/s1-20261201/p05-126-131/review/DICTAMEN.md",
+      "reason": "Definición finita y separación de contratos contrastadas; implementación/revisión de la tanda acreditadas, cierre completo condicionado a decisión expresa130. No crédito por número de acciones o pruebas."
+    },
+    {
+      "date": "2026-12-02",
+      "checkpoint": "P-05.04",
+      "from": "pending",
+      "to": "in_progress",
+      "creditAdded": "0",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261201/p05-126-131/RESULTADOS.md",
+      "review": "evidence/s1-20261201/p05-126-131/review/DICTAMEN.md",
+      "reason": "Definición finita y separación de contratos contrastadas; implementación/revisión de la tanda acreditadas, cierre completo condicionado a decisión expresa130. No crédito por número de acciones o pruebas."
+    },
+    {
+      "date": "2026-12-02",
+      "checkpoint": "P-05.06",
+      "from": "pending",
+      "to": "in_progress",
+      "creditAdded": "0",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261201/p05-126-131/RESULTADOS.md",
+      "review": "evidence/s1-20261201/p05-126-131/review/DICTAMEN.md",
+      "reason": "Definición finita y separación de contratos contrastadas; implementación/revisión de la tanda acreditadas, cierre completo condicionado a decisión expresa130. No crédito por número de acciones o pruebas."
+    },
+    {
+      "date": "2026-12-02",
+      "checkpoint": "P-05.04",
+      "from": "in_progress",
+      "to": "done",
+      "creditAdded": "5/22",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261202/p05-global-129-131/RESULTADOS.md",
+      "review": "evidence/s1-20261202/p05-global-129-131/review/DICTAMEN.md",
+      "reason": "Decisión expresa deWascar para incluir restauración global poblada, implementada y ensayada en laboratorio separado con revisión distinta. Se conserva restauración por cliente y seguridad; sin crédito por número de pruebas ni adopción final."
+    },
+    {
+      "date": "2026-12-02",
+      "checkpoint": "P-05.05",
+      "from": "pending",
+      "to": "done",
+      "creditAdded": "5/22",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261202/p05-global-129-131/RESULTADOS.md",
+      "review": "evidence/s1-20261202/p05-global-129-131/review/DICTAMEN.md",
+      "reason": "Decisión expresa deWascar para incluir restauración global poblada, implementada y ensayada en laboratorio separado con revisión distinta. Se conserva restauración por cliente y seguridad; sin crédito por número de pruebas ni adopción final."
+    },
+    {
+      "date": "2026-12-02",
+      "checkpoint": "P-05.06",
+      "from": "in_progress",
+      "to": "done",
+      "creditAdded": "5/22",
+      "scopeChanged": false,
+      "checkpointCriterionUnchanged": true,
+      "evidence": "evidence/s1-20261202/p05-global-129-131/RESULTADOS.md",
+      "review": "evidence/s1-20261202/p05-global-129-131/review/DICTAMEN.md",
+      "reason": "Decisión expresa deWascar para incluir restauración global poblada, implementada y ensayada en laboratorio separado con revisión distinta. Se conserva restauración por cliente y seguridad; sin crédito por número de pruebas ni adopción final."
     }
   ]
 }

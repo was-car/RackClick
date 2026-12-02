@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "startDate": "2026-11-30",
+  "date": "2026-12-01",
+  "title": "QA local de variantes de inventario I04",
+  "candidateSchema": 49,
+  "candidateManifestSha256": "b0135e39cdbbc98d6730f0f1c6e308d49a112fa42915e00df2b0b6d15a875a4e",
+  "availability": "prepared_reopenable_verified",
+  "launch": "ABRIR-QA-I04.cmd",
+  "stop": "DETENER-QA-I04.cmd",
+  "qaGeneralUnchanged": true,
+  "wascarResultsModified": false,
+  "cases": [
+    {
+      "id": "I04-QA-01",
+      "title": "Abrir el laboratorio y distinguir sus cuatro cuentas",
+      "steps": [
+        "En el Explorador de Windows abre C:\\RackClick_SVR. Haz doble clic en ABRIR-QA-I04.cmd. Espera la confirmación de laboratorio listo. Esta entrada sólo inicia el laboratorio local I04; no abre una VM ni modifica D.",
+        "Se abre RackClick en un perfil de navegador separado y esta guía. La dirección es http://127.0.0.1:PUERTO asignada al laboratorio. Para ver tus datos de acceso abre únicamente el archivo ACCESO-PRIVADO.txt cuya ruta indica la consola; no lo copies al chat, GitHub ni a capturas.",
+        "Usa move-admin para preparar o editar datos sintéticos. move-second es editor sin borrado; move-reader es lector; move-technician tiene lectura y borrado sin edición en el cliente principal. Usa sesiones de navegador distintas al comparar cuentas.",
+        "Después de probar, vuelve al Explorador y haz doble clic en DETENER-QA-I04.cmd. Los datos se conservan. ABRIR-QA-I04.cmd los vuelve a abrir; no reinstala ni regenera las cuentas."
+      ],
+      "expected": "Se identifica la misma candidata49, el laboratorio responde y sus datos reaparecen al detener/iniciar. Ninguna clave se publica.",
+      "limits": "MFA está desactivado sólo en este host sintético. HTTP de loopback no acredita HTTPS instalado, MFA, una actualización de D o reinicio de Windows."
+    },
+    {
+      "id": "I04-QA-02",
+      "title": "Clientes homónimos, renombrado y cambio de selección (S-08/S-09/S-25)",
+      "steps": [
+        "Entra con move-admin. En Todos los clientes verás dos clientes sintéticos del mismo nombre. Abre cada tarjeta: son clientes distintos. El principal contiene Rack origen y Rack destino; el otro conserva su infraestructura propia. No se deben fusionar por compartir nombre.",
+        "En el principal pulsa Gestionar infraestructura y comprueba que la jerarquía queda desplegada. En la tarjeta del rack pulsa el botón que muestra el nombre Rack origen. Marca la casilla de un equipo; Eliminar seleccionados debe mostrar 1/64. Pulsa una boca libre para iniciar Click-Click, sin seleccionar una segunda boca.",
+        "Pulsa Todos los clientes y abre la otra tarjeta homónima. No debe permanecer el lote seleccionado ni el aviso del puerto anterior; tampoco deben aparecer los racks/puertos del principal. Vuelve al principal: su selección anterior también debe estar limpia y no debe haberse creado ningún cable.",
+        "Con la selección limpia pulsa Renombrar cliente en la cabecera central. En Nombre escribe Acme I04 renamed, confirma Guardar y espera confirmación. Sólo ese cliente cambia de nombre; el otro conserva el nombre anterior.",
+        "Pulsa F5 y abre el cliente renombrado. Comprueba los mismos racks, equipos y cables. En otra sesión move-second debe leer el nuevo nombre y los datos. move-reader sigue viendo sólo su cliente permitido; no adquiere Renombrar cliente ni acceso al otro por el cambio de nombre."
+      ],
+      "expected": "Dos UUID e inventarios separados; rename conserva las entidades y los permisos. Cambiar cliente limpia selección de equipo/puerto y no envía conexiones antiguas.",
+      "limits": "Los rechazos HTTP403/404 y la igualdad completa de tablas se prueban automáticamente. No fuerces peticiones con credenciales en la consola del navegador."
+    },
+    {
+      "id": "I04-QA-03",
+      "title": "Jerarquía visible, destinos y capacidad del rack (QA-121)",
+      "steps": [
+        "Entra como move-admin al cliente principal y pulsa Gestionar infraestructura. El bloque debe estar abierto; si aparece plegado, pulsa su resumen. Deben verse las tarjetas Sede, Edificio, Sala y Rack con sus botones.",
+        "En una Sede sintética pulsa Editar. Cambia Nombre a Sede I04 literal <img> Ω y guarda. El texto se debe mostrar literalmente, sin crear una imagen. En un Edificio o Sala pulsa Editar y selecciona otro destino del listado; revisa ruta y UUID de la opción, especialmente si tienen nombres iguales.",
+        "En Rack origen pulsa Editar. Revisa sus equipos actuales antes de ajustar Altura (U). El mínimo aceptado es la ocupación real mostrada; guardar exactamente ese mínimo debe funcionar. Una U menos debe rechazarse sin perder el rack o desplazar equipos.",
+        "Abre Rack destino, pulsa Añadir equipo o Catálogo RC9 y elige Switch 8P PoE (sw8p). Crea sólo el equipo ficticio. Pulsa el nombre del equipo en la fila del rack para abrir su editor y cambia nombre, notas y presupuesto PoE a 0; guarda y revisa sus puertos y las notas en el tooltip.",
+        "Recarga con F5 y comprueba el resultado desde move-second. Los nombres se mantienen tal como los escribiste. Si vas a probar otros casos, conserva capacidad suficiente en los racks o usa una copia sintética."
+      ],
+      "expected": "Los cambios se guardan por UUID y reaparecen; un rack insuficiente se rechaza completo. Preset/puertos/cables no se reconstruyen al editar notas.",
+      "limits": "rack.assignRoom también existe como API histórica; no se inventa un botón diferente cuando la asignación ya está en Editar rack. No es una matriz manual de todos los modelos."
+    },
+    {
+      "id": "I04-QA-04",
+      "title": "Duplicar sin cables y con reserva confirmada (QA-122)",
+      "steps": [
+        "En Rack origen elige dos puertos libres de equipos distintos y conéctalos por Click-Click. Anota sus etiquetas y el cable. Mantén también un cable hacia un objeto de sala como ejemplo externo al rack. Si los puertos ya están ocupados, prepara otros libres en este laboratorio.",
+        "En el puerto de uno de los extremos del cable interno abre el menú contextual y cambia Estado a Reservado, guardando el cambio. Anota el puerto original; un puerto reservado suelto no debe convertirse por sí solo en una confirmación de cable.",
+        "Vuelve a Gestionar infraestructura. En el rack pulsa Duplicar, escribe un nombre inequívoco y en el selector Incluir conexiones internas elige No. Guarda: la copia debe tener equipos y puertos nuevos sin copiar cables. El original y el cable hacia la sala siguen intactos.",
+        "Duplica otra vez con el selector Incluir conexiones internas en Sí. Revisa la confirmación de los puertos reservados originales que participan en el cable interno. Sin confirmar no debe enviarse el guardado; confirma sólo los IDs pertinentes y guarda.",
+        "Abre la segunda copia. Debe tener su propio cable interno y nuevos IDs, sin robar los puertos ni copiar el cable externo. Recarga y comprueba desde otra cuenta autorizada."
+      ],
+      "expected": "Original y copias separados por identidad. Sólo se copian conexiones internas cuando se eligen y se confirma su reserva; los enlaces externos quedan en el original.",
+      "limits": "Nunca confirmes una lista por el número gn solamente: puede repetirse en otro grupo. Los negativos atómicos y el remapeo completo se comprueban automáticamente."
+    },
+    {
+      "id": "I04-QA-05",
+      "title": "Orden, arrastre y cancelación (QA-123)",
+      "steps": [
+        "Abre un rack con dos equipos sintéticos y anota su orden y un cable. Usa Bajar o Subir en el asa del equipo y espera Guardado por el servidor. La flecha del límite debe estar deshabilitada.",
+        "Con ratón arrastra el asa de un equipo hasta otro del mismo rack. No arrastres desde una boca. Soltar sobre el propio equipo no debe guardar otro cambio.",
+        "En Mover elige el otro rack y cancela: nada debe trasladarse. Reabre Mover y confirma el destino; el equipo se añade por orden documental, con sus mismos puertos y cable. No se deduce una posición U física persistida.",
+        "Si tienes pantalla táctil, prueba el gesto desde el asa. Si el sistema cancela el gesto, tocar después fuera del asa no debe ejecutar aquel movimiento cancelado. Si no tienes ese dispositivo, anótalo como no probado manualmente, sin atribuirte la emulación automática.",
+        "Recarga y lee desde move-second. Deben permanecer el orden y el destino confirmados, con los mismos nombres/puertos/cables."
+      ],
+      "expected": "Sólo una intención confirmada cambia el orden o destino; cancelar no cambia datos. Identidades y extremos de cables se conservan.",
+      "limits": "El ensayo automático emplea HTML5/DataTransfer y táctil emulado Edge/CDP; no certifica todos los ratones o pantallas físicas."
+    },
+    {
+      "id": "I04-QA-06",
+      "title": "Impacto, cancelación y borrado por capacidad (QA-118)",
+      "steps": [
+        "Usa únicamente los objetos sintéticos prescindibles de este laboratorio. Para probar permisos entra como move-technician: debe ver Eliminar pero no Editar en su cliente. move-second debe poder editar, pero no ver ni confirmar borrados.",
+        "En Gestionar infraestructura localiza un dispositivo final conectado en Objetos de sala. Pulsa Eliminar y Revisar objetos afectados. Revisa los cinco conjuntos por ID: racks, equipos, grupos, puertos y conexiones; incluye sólo el objeto y sus cables incidentes.",
+        "Pulsa Cancelar y comprueba que el objeto y sus enlaces siguen presentes. Reabre el mismo flujo y confirma únicamente después de revisar de nuevo el impacto; espera Guardado por el servidor.",
+        "Para el lote selecciona una Dose y un equipo de rack. Puedes marcar la casilla en el rack y volver a Gestionar infraestructura para marcar Seleccionar equipo en la Dose. Pulsa Eliminar seleccionados (2/64), revisa la unión del impacto y cancela una vez. La selección y los datos deben conservarse.",
+        "Confirma después el lote completo. Un vecino cuyos puertos son extremos de los cables afectados no se elimina por ser vecino. Conserva como testigo un cable no incidente, por ejemplo el de una copia de rack creada en el caso anterior.",
+        "Con F5 y desde move-second revisa el resultado. Si otra cuenta borró un objeto seleccionado antes de tu confirmación, no debe enviarse silenciosamente un subconjunto. Actualiza y revisa la selección completa."
+      ],
+      "expected": "Cancelar no guarda. Cada confirmación produce un commit de la selección completa y borra sólo el impacto confirmado; el cable ajeno y los vecinos quedan intactos.",
+      "limits": "La revocación con cuadro abierto, los cortes/respuestas perdidas y replay son pruebas automáticas; no apagues Windows, la VM ni la red para simularlos."
+    },
+    {
+      "id": "I04-QA-07",
+      "title": "Leer desde otra cuenta y reabrir el laboratorio",
+      "steps": [
+        "Después de un cambio confirmado, abre una sesión separada con move-second o move-reader según su ámbito. Usa Actualizar y F5: ambas deben leer los cambios permitidos.",
+        "Cierra las pestañas de prueba y ejecuta DETENER-QA-I04.cmd. Vuelve a ejecutar ABRIR-QA-I04.cmd y entra otra vez. Tus entidades sintéticas y los cambios confirmados deben seguir ahí.",
+        "No reviertas snapshots, reinstales, ejecutes Demo50 ni borres carpetas para repetir un caso. Si ya consumiste una entidad del escenario, crea otra ficticia por la GUI o registra el caso como bloqueado por preparación."
+      ],
+      "expected": "Stop/start sólo afecta al laboratorio I04 y conserva su base, cuentas y datos. D y los demás QA no cambian.",
+      "limits": "No equivale a un reinicio de Windows, una instalación limpia o aceptación de todo RackClick."
+    },
+    {
+      "id": "I04-QA-08",
+      "title": "Idiomas y registro propio",
+      "steps": [
+        "En Todos los clientes usa el selector de idioma de la cabecera para ES, EN o DE. Los controles cambian de idioma; los nombres que escribiste no se traducen. Consulta la tabla de nombres de botones de esta guía.",
+        "Anota fecha, candidata49, cuenta sin contraseña, caso, IDs de objetos y resultado Sin probar/Pass/Not Pass/Bloqueado con observaciones. Usa tus resultados personales habituales o un archivo propio y conserva una copia.",
+        "Esta guía no marca ningún Pass por ti, no modifica tu localStorage ni importa resultados antiguos. Las pruebas técnicas registradas en el expediente no son tus pruebas manuales."
+      ],
+      "expected": "Resultados de Wascar independientes y conservados; idioma de controles separado de nombres de usuario.",
+      "limits": "La disponibilidad se limita a este laboratorio. Los casos de la QA general conservada continúan planned hasta que su propia candidata se integre y se seleccione."
+    }
+  ],
+  "verification": "evidence/s1-20261130/i04-064-065/qa-entry/lifecycle.json",
+  "visibleBrowserOpenTestedWithMocksOnly": true
+}

@@ -268,7 +268,10 @@ app.Use(async (context, next) =>
             throw new DomainError(403, "origin_invalid");
         long? bodyLimit = InventoryCompensationEndpoints.IsAcknowledgementRequest(context.Request) ? null
             : InventoryCompensationEndpoints.IsCommandRequest(context.Request) ? CompensationRequestProtocol.GroupBodyBytes
-            : InventoryDataAdministrationEndpoints.IsLargeInventoryDataRequest(context.Request)
+            : InventoryRc9CsvExportEndpoints.IsRc9CsvExportRequest(context.Request) ? InventoryRc9CsvExportEndpoints.MaximumBodyBytes
+            : InventoryGlobalRestoreEndpoints.IsLargeInventoryGlobalRestoreRequest(context.Request) ? InventoryGlobalRestoreEndpoints.MaximumBodyBytes
+            : InventoryClientImportEndpoints.IsLargeClientImportRequest(context.Request) ? InventoryClientImportEndpoints.MaximumBodyBytes
+            : InventoryDataAdministrationEndpoints.IsLargeInventoryDataRequest(context.Request) || InventoryImportEndpoints.IsLargeImportRequest(context.Request)
             ? InventoryDataAdministrationEndpoints.MaximumBodyBytes : PrivateDeviceTemplates.IsConfigurationCreate(context.Request)
             ? PrivateDeviceTemplates.MaximumConfigurationBodyBytes : 16_384;
         var bodyFeature = context.Features.Get<Microsoft.AspNetCore.Http.Features.IHttpMaxRequestBodySizeFeature>();
@@ -404,6 +407,11 @@ app.MapMfaAccounts(store, mfa is not null);
 app.MapMfaRecoveryCodes(store, mfa is not null);
 app.MapInventoryJsonExports(inventory);
 app.MapInventoryDataAdministration(inventory);
+app.MapInventoryGlobalRestores(inventory);
+app.MapInventoryImports(inventory);
+app.MapInventoryClientImports(inventory);
+app.MapInventoryCsvImports(inventory);
+app.MapInventoryRc9CsvExports(inventory);
 app.MapGet("/api/v1/me/preferences", async Task<IResult> (HttpContext c) =>
 {
     UserPreferences.RequireEmptyRead(c.Request);
@@ -643,6 +651,12 @@ app.MapGet("/api/v1/customers/{id:guid}/changes/details", async Task<IResult> (G
         query.TryGetValue("afterRevision", out var after) ? after.ToString() : null,
         query.TryGetValue("limit", out var limit) ? limit.ToString() : null, c.RequestAborted);
     c.Response.Headers.ETag = Revisions.ETag(value.CurrentRevision);
+    return Results.Ok(value);
+});
+app.MapGet("/api/v1/customers/{id:guid}/inventory/trace", async Task<IResult> (Guid id, HttpContext c) =>
+{
+    var value = await inventory.Trace(Identity(c).Actor, id, Revision(c), c.Request.Query, c.RequestAborted);
+    c.Response.Headers.ETag = Revisions.ETag(value.Revision);
     return Results.Ok(value);
 });
 app.MapGet("/api/v1/customers/{id:guid}/inventory/search", async Task<IResult> (Guid id, HttpContext c) =>

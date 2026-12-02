@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-01",
+  "result": "technical_complete",
+  "checkpoints": {
+    "72/I-06.01": "done",
+    "73/I-06.03": "done",
+    "74/I-06.04": "done",
+    "75/I-06.05": "done",
+    "76/I-06.06": "done"
+  },
+  "review": {
+    "verdict": "PASS_TECHNICAL_I06",
+    "postApplicationChecked": true,
+    "manifest": "review/SHA256SUMS",
+    "manifestSha256": "018dcb7937a228df35221ad7ee94f564fd9d36548d9c478345c359ceb6212130",
+    "frozenFiles": 22,
+    "ownPgOrGuiClaimed": false
+  },
+  "executed": {
+    "supportApi": 8,
+    "migrationGrantClr": 8,
+    "nativeInverse": 2,
+    "routeGui": 1,
+    "fieldRegressionGui": 1,
+    "qaEntryLifecycle": 1,
+    "allPass": true,
+    "postgresql": "17.11",
+    "candidateSchema": 50,
+    "candidateFiles": 78,
+    "manualWascarAcceptance": false
+  },
+  "preservation": {
+    "rootOldFiles": 3020,
+    "sourceWorktreeOldFiles": 2451,
+    "unexpectedChanges": 0,
+    "dAccessed": false,
+    "vmAccessed": false,
+    "historySuffixesExactlyPreserved": 6,
+    "oldSql001to049Unchanged": true,
+    "frontendAndDependenciesUnchanged": true,
+    "originalCandidate49Unchanged": true
+  },
+  "qa": {
+    "guide": "GUIA-QA-I06.html",
+    "entry": "ABRIR-QA-I06.cmd",
+    "stop": "DETENER-QA-I06.cmd",
+    "localCases": 5,
+    "globalCases": 200,
+    "previousCasesExactlyPreserved": 195,
+    "newPlanned": [
+      "QA-196",
+      "QA-197",
+      "QA-198",
+      "QA-199",
+      "QA-200"
+    ],
+    "personalResultsWritten": false,
+    "finalLocalLabStopped": true,
+    "dataPreserved": true
+  },
+  "accounting": {
+    "beforeExact": "497/12",
+    "deltaExact": "25/12",
+    "afterExact": "87/2",
+    "remainingClosureIndex": "43.50/100",
+    "globalProductPercentage": null,
+    "done": 99,
+    "pending": 181,
+    "inProgress": 0,
+    "technicallyCompletedResults": 17,
+    "weightsAndCriteriaChanged": false,
+    "i0602Recredited": false,
+    "i07Changed": false
+  },
+  "secretScan": {
+    "receipt": "ESCANEO-SECRETOS.json",
+    "rawFindings": 6,
+    "verifiedFileIntegrityMetadata": 6,
+    "unresolved": 0,
+    "rulesSuppressed": false,
+    "scope": "Selected I06 source/tests/guide and evidence plus complete updated closure documentation; not full repository or Git history scan"
+  },
+  "limits": [
+    "No installation or update of D/VM/installed QA",
+    "One representative commercial AP, not every model or assembly",
+    "Two CSV and one complete customer HTML/es, not every format/language",
+    "No forged-journal SQL mutation matrix; nine structural HTTP negatives",
+    "Previously received DOM/files are not retrospectively erased on revocation",
+    "Installer and backup-reader paths still fixed49; no full restore50 or release adoption",
+    "Loopback HTTP/MFAfalse only in this isolated lab; no installed HTTPS/MFA or Windows reboot",
+    "No Wascar manual pass, commits, push or release"
+  ],
+  "nextNumberedStep": "77/I-07.01"
+}

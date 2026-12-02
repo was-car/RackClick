@@ -1,0 +1,461 @@
+{
+  "executions": [
+    {
+      "scenario": "main",
+      "checks": [
+        "locale es: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "locale de: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "locale en: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "site.create: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "site.update: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "site.delete: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "building.create: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "building.update: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "building.delete: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "room.create: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "room.update: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "room.delete: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "rack.create: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "rack.update: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "rack.assignRoom: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "rack.delete: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "rack.duplicate: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "device.create: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "device.update: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "device.move: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "device.reorder: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "device.delete: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "devices.delete: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "ports.update: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "connections.create: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "connections.createBatch: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "connections.update: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "connections.disconnect: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "connections.reconnect: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "device.createHardware: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "rack.createHardware: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions."
+      ],
+      "result": {
+        "result": "PASS",
+        "dAccessed": false,
+        "vmAccessed": false,
+        "freshCluster": true,
+        "scenario": "main",
+        "fixture": "synthetic SQL; original commands HTTP; inverse actions GUI",
+        "serverSha256": "92b5a962fddbf4dcf2c4e146e81d0d7f5dee6adcd76aa0902239160e490e735d",
+        "runtimeEvidenceSelectInsertOnly": true,
+        "browserScriptSha256": "334fa1b5f2e747de2b79dc3c254f5119fb0df95920fa4a73d7fb600a3ebe3901",
+        "browserScript": "browser-compensation-v2.mjs",
+        "browserExitCode": 0,
+        "observedScenarioChecks": 31,
+        "initialNativeRows": {
+          "inventory_site": 2,
+          "inventory_building": 2,
+          "inventory_room": 3,
+          "inventory_rack": 2,
+          "inventory_device": 3,
+          "inventory_port_group": 4,
+          "inventory_port": 12,
+          "inventory_connection": 1,
+          "inventory_connection_endpoint": 2
+        },
+        "persistenceAfterServerRestart": true,
+        "postgresql": "17.11",
+        "ownClusterStopped": true,
+        "serversStopped": true,
+        "seconds": 324.0,
+        "inputsUnchanged": true
+      },
+      "browser": "Edg/157.0.4341.60",
+      "responseStatusCounts": {
+        "200": 1817,
+        "404": 1,
+        "401": 1
+      },
+      "exceptions": [],
+      "rawBrowserReportSha256": "4614e80fa18b8ba06134c49a6ad5804b2e058c9eac3b23ff39fb7e0e9259eee8"
+    },
+    {
+      "scenario": "variants",
+      "checks": [
+        "device.createFromCatalog: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "device.createFromPrivateTemplate: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "device.createFromSharedTemplate: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "V02: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "V03: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "V04: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "V05: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "V06: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "V07: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "V01: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "V08: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+        "Cancel/reopen uses a new preview and explicit unchecked confirmation.",
+        "Lost committed Redo response: durable consent/body/etag/requestId, reload and read-only query recover one commit without a new ACK.",
+        "Reload and second session reconstruct current own source; another actor and reader cannot use its inverse controls.",
+        "Real reader403 preserves project; another actor commit makes an open confirmed scope stale with no inverse/ACK write and preserves that actor change."
+      ],
+      "result": {
+        "result": "PASS",
+        "dAccessed": false,
+        "vmAccessed": false,
+        "freshCluster": true,
+        "scenario": "variants",
+        "fixture": "synthetic SQL; original commands HTTP; inverse actions GUI",
+        "serverSha256": "92b5a962fddbf4dcf2c4e146e81d0d7f5dee6adcd76aa0902239160e490e735d",
+        "runtimeEvidenceSelectInsertOnly": true,
+        "browserScriptSha256": "334fa1b5f2e747de2b79dc3c254f5119fb0df95920fa4a73d7fb600a3ebe3901",
+        "browserScript": "browser-compensation-v2.mjs",
+        "browserExitCode": 0,
+        "observedScenarioChecks": 15,
+        "initialNativeRows": {
+          "inventory_site": 2,
+          "inventory_building": 2,
+          "inventory_room": 3,
+          "inventory_rack": 2,
+          "inventory_device": 3,
+          "inventory_port_group": 4,
+          "inventory_port": 12,
+          "inventory_connection": 1,
+          "inventory_connection_endpoint": 2
+        },
+        "persistenceAfterServerRestart": true,
+        "postgresql": "17.11",
+        "ownClusterStopped": true,
+        "serversStopped": true,
+        "seconds": 127.968,
+        "inputsUnchanged": true
+      },
+      "browser": "Edg/157.0.4341.60",
+      "responseStatusCounts": {
+        "200": 792,
+        "401": 4,
+        "404": 1,
+        "403": 1,
+        "412": 1
+      },
+      "exceptions": [],
+      "rawBrowserReportSha256": "f98174e9c0b2547838bb485ea1419831fd161b1a914647fc8b79032b048b21fc"
+    },
+    {
+      "scenario": "large",
+      "checks": [
+        "98 native changes: first page50, second page98, GUI Undo/Redo preserve exact96 ports/UUIDs and complete scope.",
+        "96 reserved identities: page50/96, impact alone cannot ACK, both confirmations restore the full set."
+      ],
+      "result": {
+        "result": "PASS",
+        "dAccessed": false,
+        "vmAccessed": false,
+        "freshCluster": true,
+        "scenario": "large",
+        "fixture": "synthetic SQL; original commands HTTP; inverse actions GUI",
+        "serverSha256": "92b5a962fddbf4dcf2c4e146e81d0d7f5dee6adcd76aa0902239160e490e735d",
+        "runtimeEvidenceSelectInsertOnly": true,
+        "browserExitCode": 0,
+        "initialNativeRows": {
+          "inventory_site": 2,
+          "inventory_building": 2,
+          "inventory_room": 3,
+          "inventory_rack": 2,
+          "inventory_device": 3,
+          "inventory_port_group": 4,
+          "inventory_port": 12,
+          "inventory_connection": 1,
+          "inventory_connection_endpoint": 2
+        },
+        "persistenceAfterServerRestart": true,
+        "postgresql": "17.11",
+        "ownClusterStopped": true,
+        "serversStopped": true,
+        "seconds": 64.407,
+        "inputsUnchanged": true
+      },
+      "browser": "Edg/157.0.4341.60",
+      "responseStatusCounts": {
+        "200": 67,
+        "401": 1,
+        "404": 1
+      },
+      "exceptions": [],
+      "rawBrowserReportSha256": "e018c55d8007cb4babad0ddb90660acf2b716813e37f449b355733071220c0cd"
+    }
+  ],
+  "commands": [
+    {
+      "id": "C01",
+      "command": "building.create",
+      "gui": "verified",
+      "proof": "building.create: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+      "typedControl": false
+    },
+    {
+      "id": "C02",
+      "command": "building.delete",
+      "gui": "verified",
+      "proof": "building.delete: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+      "typedControl": false
+    },
+    {
+      "id": "C03",
+      "command": "building.update",
+      "gui": "verified",
+      "proof": "building.update: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+      "typedControl": false
+    },
+    {
+      "id": "C04",
+      "command": "connections.create",
+      "gui": "verified",
+      "proof": "connections.create: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+      "typedControl": false
+    },
+    {
+      "id": "C05",
+      "command": "connections.createBatch",
+      "gui": "verified",
+      "proof": "connections.createBatch: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+      "typedControl": false
+    },
+    {
+      "id": "C06",
+      "command": "connections.disconnect",
+      "gui": "verified",
+      "proof": "connections.disconnect: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+      "typedControl": false
+    },
+    {
+      "id": "C07",
+      "command": "connections.reconnect",
+      "gui": "verified",
+      "proof": "connections.reconnect: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+      "typedControl": false
+    },
+    {
+      "id": "C08",
+      "command": "connections.update",
+      "gui": "verified",
+      "proof": "connections.update: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+      "typedControl": false
+    },
+    {
+      "id": "C09",
+      "command": "device.create",
+      "gui": "verified",
+      "proof": "device.create: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+      "typedControl": false
+    },
+    {
+      "id": "C10",
+      "command": "device.createFromCatalog",
+      "gui": "verified",
+      "proof": "device.createFromCatalog: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+      "typedControl": false
+    },
+    {
+      "id": "C11",
+      "command": "device.createFromPrivateTemplate",
+      "gui": "verified",
+      "proof": "device.createFromPrivateTemplate: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+      "typedControl": false
+    },
+    {
+      "id": "C12",
+      "command": "device.createFromSharedTemplate",
+      "gui": "verified",
+      "proof": "device.createFromSharedTemplate: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+      "typedControl": false
+    },
+    {
+      "id": "C13",
+      "command": "device.createHardware",
+      "gui": "verified",
+      "proof": "device.createHardware: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+      "typedControl": false
+    },
+    {
+      "id": "C14",
+      "command": "device.delete",
+      "gui": "verified",
+      "proof": "device.delete: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+      "typedControl": false
+    },
+    {
+      "id": "C15",
+      "command": "device.editPortGroups",
+      "gui": "verified",
+      "proof": "V02: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+      "typedControl": false
+    },
+    {
+      "id": "C16",
+      "command": "device.move",
+      "gui": "verified",
+      "proof": "device.move: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+      "typedControl": false
+    },
+    {
+      "id": "C17",
+      "command": "device.reorder",
+      "gui": "verified",
+      "proof": "device.reorder: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+      "typedControl": false
+    },
+    {
+      "id": "C18",
+      "command": "device.update",
+      "gui": "verified",
+      "proof": "device.update: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+      "typedControl": false
+    },
+    {
+      "id": "C19",
+      "command": "devices.delete",
+      "gui": "verified",
+      "proof": "devices.delete: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+      "typedControl": false
+    },
+    {
+      "id": "C20",
+      "command": "operations.compensate",
+      "gui": "verified",
+      "proof": "locale es: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+      "typedControl": true
+    },
+    {
+      "id": "C21",
+      "command": "ports.update",
+      "gui": "verified",
+      "proof": "ports.update: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+      "typedControl": false
+    },
+    {
+      "id": "C22",
+      "command": "rack.assignRoom",
+      "gui": "verified",
+      "proof": "rack.assignRoom: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+      "typedControl": false
+    },
+    {
+      "id": "C23",
+      "command": "rack.create",
+      "gui": "verified",
+      "proof": "rack.create: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+      "typedControl": false
+    },
+    {
+      "id": "C24",
+      "command": "rack.createHardware",
+      "gui": "verified",
+      "proof": "rack.createHardware: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+      "typedControl": false
+    },
+    {
+      "id": "C25",
+      "command": "rack.delete",
+      "gui": "verified",
+      "proof": "rack.delete: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+      "typedControl": false
+    },
+    {
+      "id": "C26",
+      "command": "rack.duplicate",
+      "gui": "verified",
+      "proof": "rack.duplicate: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+      "typedControl": false
+    },
+    {
+      "id": "C27",
+      "command": "rack.update",
+      "gui": "verified",
+      "proof": "rack.update: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+      "typedControl": false
+    },
+    {
+      "id": "C28",
+      "command": "room.create",
+      "gui": "verified",
+      "proof": "room.create: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+      "typedControl": false
+    },
+    {
+      "id": "C29",
+      "command": "room.delete",
+      "gui": "verified",
+      "proof": "room.delete: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+      "typedControl": false
+    },
+    {
+      "id": "C30",
+      "command": "room.update",
+      "gui": "verified",
+      "proof": "room.update: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+      "typedControl": false
+    },
+    {
+      "id": "C31",
+      "command": "site.create",
+      "gui": "verified",
+      "proof": "site.create: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+      "typedControl": false
+    },
+    {
+      "id": "C32",
+      "command": "site.delete",
+      "gui": "verified",
+      "proof": "site.delete: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+      "typedControl": false
+    },
+    {
+      "id": "C33",
+      "command": "site.update",
+      "gui": "verified",
+      "proof": "site.update: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions.",
+      "typedControl": false
+    }
+  ],
+  "variants": [
+    {
+      "id": "V01",
+      "command": "ports.update",
+      "proof": "V01: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions."
+    },
+    {
+      "id": "V02",
+      "command": "ports.update",
+      "proof": "V02: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions."
+    },
+    {
+      "id": "V03",
+      "command": "device.editPortGroups",
+      "proof": "V03: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions."
+    },
+    {
+      "id": "V04",
+      "command": "device.editPortGroups",
+      "proof": "V04: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions."
+    },
+    {
+      "id": "V05",
+      "command": "device.editPortGroups",
+      "proof": "V05: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions."
+    },
+    {
+      "id": "V06",
+      "command": "device.editPortGroups",
+      "proof": "V06: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions."
+    },
+    {
+      "id": "V07",
+      "command": "device.editPortGroups",
+      "proof": "V07: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions."
+    },
+    {
+      "id": "V08",
+      "command": "device.editPortGroups",
+      "proof": "V08: real original HTTP, GUI Undo → reload → Redo → Undo, exact project/UUID/cables and new revisions."
+    }
+  ],
+  "scopeReduced": false,
+  "originalCommandsCreatedThrough": "real HTTP after synthetic SQL seed",
+  "inverseActions": "actual Edge GUI"
+}

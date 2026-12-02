@@ -118,14 +118,16 @@ public static class MfaPolicyAdministration
             challenges = await revoke.ExecuteNonQueryAsync(ct);
 
         long nextRevision = checked(houseRevision + 1);
-        await using (var revision = Command(db, tx, "UPDATE public.systemhaus SET revision=@next WHERE id=@house",
+        long observedHouse;
+        await using (var revision = Command(db, tx, "UPDATE public.systemhaus SET revision=@next WHERE id=@house RETURNING revision",
             ("next", nextRevision), ("house", houseId)))
-            await revision.ExecuteNonQueryAsync(ct);
+            observedHouse = (long)(await revision.ExecuteScalarAsync(ct) ?? throw new InvalidOperationException("MFA policy Systemhaus missing."));
         var auditId = Guid.NewGuid();
         string after = JsonSerializer.Serialize(new
         {
             origin = "localMfaPolicy", databaseInstanceId, changedUserIds = changedIds,
-            changedUsers = changes.Count, revokedSessions = sessions, revokedChallenges = challenges
+            changedUsers = changes.Count, revokedSessions = sessions, revokedChallenges = challenges,
+            revisionScope = "systemhaus", revisionBefore = houseRevision, revisionAfter = observedHouse
         }, Json);
         await using (var audit = Command(db, tx, """
             INSERT INTO public.audit_event(id,systemhaus_id,actor_id,request_id,action,resource_id,before_json,after_json)

@@ -63,15 +63,18 @@ public sealed partial class InventoryStore
     private static async Task<Change> UpdateHardware(NpgsqlConnection db, NpgsqlTransaction tx, Actor actor, Guid customer,
         JsonObject payload, JsonObject before, CancellationToken ct)
     {
-        if (payload.Any(field => field.Key is not ("id" or "name" or "properties"))) throw new DomainError(422, "hardware_operation_unsupported");
+        if (payload.Any(field => field.Key is not ("id" or "name" or "properties" or "internalTopology"))) throw new DomainError(422, "hardware_operation_unsupported");
         if (payload["properties"] is not null && payload["properties"] is not JsonObject) throw new DomainError(422, "properties_invalid");
         if (payload["properties"] is JsonObject patch && patch.Any(field => field.Key is not ("notes" or "color")))
             throw new DomainError(422, "hardware_metadata_immutable");
         if (payload["properties"] is JsonObject colorPatch && colorPatch.ContainsKey("color")) _ = Color(colorPatch);
         Guid id = Id(before, "id");
         string name = payload.ContainsKey("name") ? Names.Validate(String(payload, "name")) : String(before, "name");
+        string properties = Properties(payload, before["properties"]!.AsObject());
+        if (payload.ContainsKey("internalTopology"))
+            properties = await InternalTopologyProperties(db, tx, actor, customer, before, payload["internalTopology"], properties, ct);
         await Exec(db, tx, "UPDATE inventory_device SET name=@name,properties=CAST(@properties AS jsonb) WHERE systemhaus_id=@house AND customer_id=@customer AND id=@id", ct,
-            ("name", name), ("properties", Properties(payload, before["properties"]!.AsObject())), ("house", actor.HouseId), ("customer", customer), ("id", id));
+            ("name", name), ("properties", properties), ("house", actor.HouseId), ("customer", customer), ("id", id));
         return new(id, before, await Row(db, tx, actor, customer, "inventory_device", id, ct), new { resourceId = id });
     }
 

@@ -1,0 +1,51 @@
+{
+  "utc": "2026-11-30T22:56:35.551218+00:00",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "result": "PASS",
+  "realQaAccessed": false,
+  "productModified": false,
+  "fixtureCreatedBy": "SQL initial inventory; genuine sw8p creation and edits through Edge GUI",
+  "limits": [
+    "One sw8p preset; no33-preset matrix, Dosen, drag/touch, Windows reboot, actual QA or adoption."
+  ],
+  "browserExitCode": 0,
+  "browserSeconds": 11.797,
+  "sqlExactOriginalRowsAndIntendedChanges": true,
+  "sqlExactPresetRows": true,
+  "presetCatalogAndNonNotePropertiesPreserved": true,
+  "groupsPortsCablesExactAfterEdit": true,
+  "sqlTableRowCounts": {
+    "inventory_site": 2,
+    "inventory_building": 2,
+    "inventory_room": 2,
+    "inventory_rack": 2,
+    "inventory_device": 4,
+    "inventory_port_group": 5,
+    "inventory_port": 16,
+    "inventory_connection": 1,
+    "inventory_connection_endpoint": 2
+  },
+  "auditCommits": {
+    "rack.update": 1,
+    "device.createFromCatalog": 1,
+    "device.update": 1,
+    "device.move": 0
+  },
+  "sqlBeforeSha256": "a9262b5bc9254bc2d23e88923533edaa29d8deeca8e554d9595535c43f211eb8",
+  "sqlAfterSha256": "480539cfe6634d8bfd32c70e1030c1be6f7c08a5bf7b94b32effea6dd73068ea",
+  "serverRestartPersistence": true,
+  "postgresql": "17.11",
+  "seconds": 27.485,
+  "labStopped": true,
+  "serversStopped": true,
+  "inputsUnchanged": true,
+  "originalPrivateReceiptSha256": "804403ddf443d5e9b7ca5f0e01530a9e6320ae8a5e3f581caa637d2c3b86eeaa",
+  "originalHarnessSources": {
+    "development/server/tests/test_rack_variants_gui.py": "e209cca50bdcbba55aade674762acba0145e6f24596962ded23d34f0ff1464bb",
+    "development/server/tests/test_inventory_movement_gui.py": "1387fc84769a57addca0bad7da9aa974b659e84cbfc7f9a066386006ddfdae7e",
+    "development/server/tests/pg_support.py": "fa5da11b657660f5335b6b5aef17387f8d0ceca5a1b0b095d2b4a09c8cdb1de5",
+    "tools/windows/windows_job.py": "8c5d9bce9e394c7b6706b37d350db1b5a8bde9bf5ba1dd6b38e70b5c66d429ee",
+    "development/frontend/tests/browser-quince-support.mjs": "24d230a582c896a75938f038b2c4438235d3bd252963724bbf8a566b8f40c6c4",
+    "development/frontend/tests/browser-rack-variants.mjs": "485e141101d5dba6cfa7165bb8e4b92c972cad03d19f6ad0051ce42edf8bd5ff"
+  }
+}

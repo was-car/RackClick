@@ -1,0 +1,22 @@
+--- author-01/test_i03_group_role_matrix.py
++++ author-02/test_i03_group_role_matrix.py
+@@ -399,7 +399,7 @@
+         self.checked('ports.update', payload | {'changes': {'label': 'Reader cannot write'}},
+                      client=reader, expected=403, error='forbidden', label='reader lacks edit capability')
+         self.checked('ports.update', self.patch(foreign, foreign_groups[0], [foreign_ports[0]], {'label': 'Forbidden'}),
+-                     client=editor, customer=other_customer, expected=403, error='forbidden',
++                     client=editor, customer=other_customer, expected=404, error='not_found',
+                      label='editor cannot write foreign customer')
+         self.checked('ports.update', payload | {'portIds': [divided[0][0]['id'], foreign_ports[0]['id']]},
+                      client=editor, expected=404, error='not_found', label='foreign UUID second rolls back first')
+@@ -407,8 +407,8 @@
+         desired[0]['retainedPortIds'][0] = foreign_ports[0]['id']
+         self.checked('device.editPortGroups', dict(deviceId=device['id'], groups=desired, removedPortIds=[]),
+                      client=editor, expected=404, error='not_found', label='group edit cannot retain foreign UUID')
+-        self.expect(editor.request('GET', f'/api/v1/customers/{other_customer}/project'), 403, 'forbidden')
+-        self.details.append({'check': 'foreign_customer_read_denied', 'httpStatus': 403})
++        self.expect(editor.request('GET', f'/api/v1/customers/{other_customer}/project'), 404, 'not_found')
++        self.details.append({'check': 'foreign_customer_read_denied', 'httpStatus': 404})
+ 
+ 
+ def main():

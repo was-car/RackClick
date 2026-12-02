@@ -1,0 +1,71 @@
+{
+  "result": "PASS",
+  "configuration": "Release",
+  "sdk": "10.0.401",
+  "node": "24.21.0",
+  "schema": 51,
+  "candidateFiles": 79,
+  "serverFiles": 61,
+  "frontendFiles": 18,
+  "commands": [
+    {
+      "mode": "frontend-build",
+      "exitCode": 0,
+      "privateLogSha256": "5662d6a917327b31fe5066f090cfadbf4f59214cb21fee36a07ec97911266f06"
+    },
+    {
+      "mode": "server-restore",
+      "exitCode": 0,
+      "privateLogSha256": "9b2db580384ab3c392a83def560b50f94191ad47fc26f794b4c844b9f81664ba"
+    },
+    {
+      "mode": "server-publish",
+      "exitCode": 0,
+      "privateLogSha256": "a38a9ded306bafa72ef5d1d1be6eea1bad5c41c4fa4e4d40f26aa86bf377dee1"
+    },
+    {
+      "mode": "frontend-normalized-source-rebuild",
+      "exitCode": 0,
+      "privateLogSha256": "5662d6a917327b31fe5066f090cfadbf4f59214cb21fee36a07ec97911266f06"
+    }
+  ],
+  "candidateManifestSha256": "c878d27c0e5f1814e1ea5c67615b34fa17431c85d1deab86767cc74292c7cf00",
+  "serverSha256": "1b00ac5f887cad91e63a2dbe62e713814d186f6227e819b9178046f696b159f9",
+  "frontendSha256": "92c305bed921b749a3183391bd5c8471cb51c9fd0dad02e59e7ca72939a1333a",
+  "cssSha256": "e6a3c8747c5ed9f3928a46cfa36c6c421b6676a8a1f963a4088ab316515bbbd4",
+  "changedProductFiles": [
+    "development/frontend/src/AdminAudit.jsx",
+    "development/server/src/RackClick.Server/InventoryCompensationCancellationV2.cs",
+    "development/server/src/RackClick.Server/MfaAccountManagement.cs",
+    "development/server/src/RackClick.Server/MfaAccountRecoveryCodes.cs",
+    "development/server/src/RackClick.Server/MfaGraceEnforcement.cs",
+    "development/server/src/RackClick.Server/MfaPolicyAdministration.cs",
+    "development/server/src/RackClick.Server/MfaStore.Enrollment.cs",
+    "development/server/src/RackClick.Server/MfaStore.Recovery.cs",
+    "development/server/src/RackClick.Server/OperationCancellation.cs",
+    "development/server/src/RackClick.Server/PrivateDeviceTemplates.cs",
+    "development/server/src/RackClick.Server/RecoveryAdministrator.cs",
+    "development/server/src/RackClick.Server/SharedDeviceTemplates.cs"
+  ],
+  "newProductSources": [
+    "development/server/src/RackClick.Server/CancellationAuditIntent.cs"
+  ],
+  "sql001to051Unchanged": true,
+  "dependenciesChanged": false,
+  "privateBinlogs": [
+    {
+      "name": "publish-20261201-130025--48872--V3R5Zd.binlog",
+      "sha256": "a877eecf1f1b9f486ad633937a954d3095457c373c044fcab6a27237b2cbfe33"
+    },
+    {
+      "name": "restore-20261201-130024--17256--xZxfzz.binlog",
+      "sha256": "1e12db0b94579a93436cd3654d22e36573f116bcdb507c55706e20986105633a"
+    }
+  ],
+  "defaultDistAndServerBinsNotUsedOrOverwritten": true,
+  "vmAccessed": false,
+  "dAccessed": false,
+  "installed": false,
+  "frontendSourceLineEndingsPreserved": true,
+  "frontendRebuildByteIdentical": true
+}

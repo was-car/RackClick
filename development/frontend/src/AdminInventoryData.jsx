@@ -1,7 +1,9 @@
 import { inventoryDataWords } from './admin-inventory-data-words.ts';
+import { AdminInventoryImport } from './AdminInventoryImport.jsx';
+import { AdminInventoryGlobalRestore } from './AdminInventoryGlobalRestore.jsx';
 import { inventoryDataAllowed, inventoryDataCountKeys, readInventoryData, readInventoryDataFile, previewInventoryData, prepareInventoryDataIntent, inventoryDataJournal, executeInventoryDataIntent, inventoryDataStatus, cancelInventoryData, completeInventoryDataIntent, verifyInventoryDataArchive } from './admin-inventory-data.ts';
 
-const {useState,useRef,useEffect,useLayoutEffect} = React;
+const {useState,useRef,useEffect,useLayoutEffect,useCallback} = React;
 function InventoryDataCounts({counts,w,label}) {
  return <details data-inventory-data-counts><summary>{label}</summary><dl className="rc-session">{inventoryDataCountKeys.map(key=><React.Fragment key={key}><dt>{w.labels[key]}</dt><dd data-inventory-count={key}>{counts[key]}</dd></React.Fragment>)}</dl></details>;
 }
@@ -20,7 +22,11 @@ export function AdminInventoryData({api,session,lang,blocked=false,onBlockedChan
  const [ready,setReady]=useState(false),[authorized,setAuthorized]=useState(false),[phase,setPhase]=useState('loading'),[error,setError]=useState(null),[unknown,setUnknown]=useState(false),[cancelled,setCancelled]=useState(false),[cancelAck,setCancelAck]=useState(false);
  const [selected,setSelected]=useState(null),[fileName,setFileName]=useState(''),[preview,setPreview]=useState(null),[demoAck,setDemoAck]=useState(false),[restoreAck,setRestoreAck]=useState(false);
  const fileRef=useRef(null),busy=phase!==null;
- useLayoutEffect(()=>{onBlockedChange?.(allowed&&(busy||!!pending))},[allowed,busy,pending,onBlockedChange]);
+ const [importBlocked,setImportBlocked]=useState(false);
+ const importBlockChange=useCallback(value=>setImportBlocked(value),[]);
+ const [globalRestoreBlocked,setGlobalRestoreBlocked]=useState(false);
+ const globalRestoreBlockChange=useCallback(value=>setGlobalRestoreBlocked(value),[]);
+ useLayoutEffect(()=>{onBlockedChange?.(allowed&&(busy||!!pending||importBlocked||globalRestoreBlocked))},[allowed,busy,pending,importBlocked,globalRestoreBlocked,onBlockedChange]);
  useEffect(()=>()=>onBlockedChange?.(false),[onBlockedChange]);
  function report(e){setError(e);if(e.status===401||e.status===403||e.code==='actor_changed'){setAuthorized(false);setSnapshot(null);setDownload(null)}if(e.code==='inventory_data_storage')setReady(false)}
  async function load(){const value=await readInventoryData(api,context);if(current()){setSnapshot(value);setAuthorized(true)}}
@@ -64,13 +70,13 @@ export function AdminInventoryData({api,session,lang,blocked=false,onBlockedChan
  async function check(){if(lock.current||!current()||!pending)return;lock.current=true;setPhase('checking');setError(null);try{const result=await inventoryDataStatus(api,pending,context);if(current()){if(result)await committed(result,pending);else setUnknown(true)}}catch(e){if(current())report(e)}finally{if(current()){lock.current=false;setPhase(null)}}}
  async function cancel(){if(lock.current||!current()||!pending||!cancelAck)return;lock.current=true;setPhase('cancelling');setError(null);try{const result=await cancelInventoryData(api,pending,context);if(current())await committed(result,pending)}catch(e){if(current())report(e)}finally{if(current()){lock.current=false;setPhase(null)}}}
  async function selectFile(e){
-  if(lock.current||pending||!current())return;const file=e.target.files?.[0];setSelected(null);setPreview(null);setRestoreAck(false);setFileName(file?.name||'');setError(null);
+  if(lock.current||pending||importBlocked||globalRestoreBlocked||!current())return;const file=e.target.files?.[0];setSelected(null);setPreview(null);setRestoreAck(false);setFileName(file?.name||'');setError(null);
   if(!file)return;lock.current=true;setPhase('reading');
   try{const value=await readInventoryDataFile(file,snapshot?.maxArchiveBytes);if(current())setSelected(value)}catch(err){if(current()){report(err);if(fileRef.current)fileRef.current.value=''}}finally{if(current()){lock.current=false;setPhase(null)}}
  }
- async function previewFile(){if(lock.current||pending||!selected||!current()||!canImport)return;lock.current=true;setPhase('previewing');setPreview(null);setRestoreAck(false);setError(null);try{const value=await previewInventoryData(api,context,selected);if(current())setPreview(value)}catch(e){if(current())report(e)}finally{if(current()){lock.current=false;setPhase(null)}}}
+ async function previewFile(){if(lock.current||pending||importBlocked||globalRestoreBlocked||!selected||!current()||!canImport)return;lock.current=true;setPhase('previewing');setPreview(null);setRestoreAck(false);setError(null);try{const value=await previewInventoryData(api,context,selected);if(current())setPreview(value)}catch(e){if(current())report(e)}finally{if(current()){lock.current=false;setPhase(null)}}}
  async function run(action){
-  if(lock.current||!current()||!ready||pending||blocked||!snapshot||(action==='backup'?!canExport:!canImport||!snapshot.empty)||(action==='demo50'&&(!demoAck||!snapshot.demo.available))||(action==='restore'&&(!restoreAck||!preview||!selected)))return;
+  if(lock.current||!current()||!ready||pending||blocked||importBlocked||globalRestoreBlocked||!snapshot||(action==='backup'?!canExport:!canImport||!snapshot.empty)||(action==='demo50'&&(!demoAck||!snapshot.demo.available))||(action==='restore'&&(!restoreAck||!preview||!selected)))return;
   lock.current=true;setPhase('recording');setError(null);setReceipt(null);setDownload(null);setUnknown(false);setCancelled(false);setCancelAck(false);
   try{
    const intent=prepareInventoryDataIntent(session,action,snapshot.systemhausRevision,action==='restore'?preview:null,origin);
@@ -82,7 +88,7 @@ export function AdminInventoryData({api,session,lang,blocked=false,onBlockedChan
  }
  function saveFile(){if(!download||!authorized||!current()||busy)return;const url=URL.createObjectURL(download.blob),anchor=document.createElement('a');anchor.href=url;anchor.download=download.filename;anchor.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
  if(!allowed)return null;
- const disabled=!ready||busy||!!pending||blocked||!snapshot;
+ const disabled=!ready||busy||!!pending||blocked||importBlocked||globalRestoreBlocked||!snapshot;
  const code=typeof error?.code==='string'?error.code:'',message=error&&(error.status===401||code==='actor_changed'?w.expired:error.status===403?w.denied:error.status===412?w.conflict:code==='inventory_data_storage'?w.storage:code==='inventory_archive_size'?w.size:code==='inventory_crypto_unavailable'?w.crypto:['inventory_archive_integrity','inventory_archive_changed','response_invalid'].includes(code)?w.integrity:code.includes('archive')?w.archiveInvalid:w.error);
  return <section id="rc-admin-inventory-data" className="rc-admin-section rc-group-creation" tabIndex={-1} aria-label={w.title} data-admin-inventory-data aria-busy={busy}>
   <h2>{w.title}</h2><p>{w.help}</p><p className="ir-warning" data-inventory-data-scope>{w.scope}</p>
@@ -97,7 +103,9 @@ export function AdminInventoryData({api,session,lang,blocked=false,onBlockedChan
   <div className="rc-hierarchy">
    <section data-inventory-data-card="demo50"><h3>{w.demoTitle}</h3><p>{w.demoHelp}</p>{snapshot?.demo&&<InventoryDataCounts counts={snapshot.demo.counts} w={w} label={w.example}/>}<form className="rc-form" onSubmit={e=>{e.preventDefault();run('demo50')}}><label><input type="checkbox" name="inventoryDemoConfirm" checked={demoAck} disabled={disabled||!canImport||!snapshot?.empty} onChange={e=>setDemoAck(e.target.checked)}/>{w.demoConfirm}</label><button type="submit" data-inventory-data-demo disabled={disabled||!canImport||!snapshot?.empty||!snapshot?.demo.available||!demoAck}>{w.demo}</button></form>{!canImport&&<p>{w.importDenied}</p>}</section>
    <section data-inventory-data-card="backup"><h3>{w.backupTitle}</h3><p>{w.backupHelp}</p><div className="rc-form"><button type="button" data-inventory-data-backup onClick={()=>run('backup')} disabled={disabled||!canExport}>{w.backup}</button></div>{!canExport&&<p>{w.exportDenied}</p>}</section>
-   <section data-inventory-data-card="restore"><h3>{w.restoreTitle}</h3><p>{w.restoreHelp}</p><div className="rc-form"><label>{w.file}<input ref={fileRef} type="file" name="inventoryDataFile" accept=".json,application/json" disabled={!ready||busy||!!pending||!snapshot||!canImport} onChange={selectFile}/></label>{fileName&&<p>{fileName}</p>}{selected&&<p role="status">{w.fileSelected} · {w.bytes}: {selected.byteLength}</p>}<button type="button" data-inventory-data-preview onClick={previewFile} disabled={busy||!!pending||!selected||!canImport}>{w.preview}</button>{preview&&<div data-inventory-data-preview-result><h4>{w.previewTitle}</h4><p className="rc-session">{w.hash}: {preview.archiveSha256}</p><p>{w.bytes}: {preview.byteLength}</p><InventoryDataCounts counts={preview.counts} w={w} label={w.counts}/></div>}<label><input type="checkbox" name="inventoryRestoreConfirm" checked={restoreAck} disabled={disabled||!canImport||!snapshot?.empty||!preview} onChange={e=>setRestoreAck(e.target.checked)}/>{w.restoreConfirm}</label><button type="button" data-inventory-data-restore onClick={()=>run('restore')} disabled={disabled||!canImport||!snapshot?.empty||!preview||!restoreAck}>{w.restore}</button></div></section>
+   <section data-inventory-data-card="restore"><h3>{w.restoreTitle}</h3><p>{w.restoreHelp}</p><div className="rc-form"><label>{w.file}<input ref={fileRef} type="file" name="inventoryDataFile" accept=".json,application/json" disabled={!ready||busy||!!pending||importBlocked||globalRestoreBlocked||!snapshot||!canImport} onChange={selectFile}/></label>{fileName&&<p>{fileName}</p>}{selected&&<p role="status">{w.fileSelected} · {w.bytes}: {selected.byteLength}</p>}<button type="button" data-inventory-data-preview onClick={previewFile} disabled={busy||!!pending||importBlocked||globalRestoreBlocked||!selected||!canImport}>{w.preview}</button>{preview&&<div data-inventory-data-preview-result><h4>{w.previewTitle}</h4><p className="rc-session">{w.hash}: {preview.archiveSha256}</p><p>{w.bytes}: {preview.byteLength}</p><InventoryDataCounts counts={preview.counts} w={w} label={w.counts}/></div>}<label><input type="checkbox" name="inventoryRestoreConfirm" checked={restoreAck} disabled={disabled||!canImport||!snapshot?.empty||!preview} onChange={e=>setRestoreAck(e.target.checked)}/>{w.restoreConfirm}</label><button type="button" data-inventory-data-restore onClick={()=>run('restore')} disabled={disabled||!canImport||!snapshot?.empty||!preview||!restoreAck}>{w.restore}</button></div></section>
   </div>
+  <AdminInventoryGlobalRestore api={api} session={session} lang={lang} blocked={blocked||busy||!!pending||importBlocked||!snapshot} onBlockedChange={globalRestoreBlockChange} onInventoryChanged={async result=>{await load();if(current())await onInventoryChanged?.(result)}}/>
+  <AdminInventoryImport api={api} session={session} lang={lang} revision={snapshot?.systemhausRevision} blocked={blocked||busy||!!pending||globalRestoreBlocked||!snapshot} onBlockedChange={importBlockChange} onInventoryChanged={async result=>{await load();if(current())await onInventoryChanged?.(result)}}/>
  </section>;
 }

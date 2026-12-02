@@ -1,0 +1,57 @@
+{
+  "phase": "write",
+  "roles": [
+    {
+      "account": "move-admin",
+      "capabilities": [
+        "inventory.delete",
+        "inventory.edit",
+        "inventory.read"
+      ],
+      "otherCustomerVisible": true,
+      "editButton": true,
+      "deleteButton": true
+    },
+    {
+      "account": "move-second",
+      "capabilities": [
+        "inventory.edit",
+        "inventory.read"
+      ],
+      "otherCustomerVisible": true,
+      "editButton": true,
+      "deleteButton": false
+    },
+    {
+      "account": "move-reader",
+      "capabilities": [
+        "inventory.read"
+      ],
+      "otherCustomerVisible": false,
+      "editButton": false,
+      "deleteButton": false
+    },
+    {
+      "account": "move-technician",
+      "capabilities": [
+        "inventory.delete",
+        "inventory.read"
+      ],
+      "otherCustomerVisible": false,
+      "editButton": false,
+      "deleteButton": true
+    }
+  ],
+  "forbiddenStatuses": [
+    403,
+    403,
+    403
+  ],
+  "revision": 2,
+  "marker": "QA I04 reanudaci\u00c3\u00b3n 01.12.2026 \u00ce\u00a9",
+  "checks": [
+    "Four independent UI logins and /me match full, edit-only, read-only and delete-only scopes; both homonymous customers visible only to first two accounts.",
+    "Editor deletion403; reader/technician editing403; rejected requests leave project and revision identical.",
+    "One GUI port label marker confirmed only after server commit; all other inventory fields unchanged."
+  ]
+}

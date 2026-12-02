@@ -1,0 +1,4401 @@
+{
+  "portTypes": [
+    {
+      "type": "rj45",
+      "label": "RJ45",
+      "shape": "sq",
+      "color": "#3b82f6"
+    },
+    {
+      "type": "rj45_poe",
+      "label": "RJ45 PoE",
+      "shape": "sq",
+      "color": "#3b82f6",
+      "poe": true
+    },
+    {
+      "type": "sfp",
+      "label": "SFP/SFP+",
+      "shape": "rect",
+      "color": "#a855f7"
+    },
+    {
+      "type": "sfp28",
+      "label": "SFP28",
+      "shape": "rect",
+      "color": "#ef4444"
+    },
+    {
+      "type": "qsfp",
+      "label": "QSFP+",
+      "shape": "wide",
+      "color": "#10b981"
+    },
+    {
+      "type": "mgmt",
+      "label": "MGMT",
+      "shape": "circ",
+      "color": "#f59e0b"
+    },
+    {
+      "type": "console",
+      "label": "Console",
+      "shape": "circ",
+      "color": "#6b7280"
+    },
+    {
+      "type": "power",
+      "label": "Power",
+      "shape": "sq",
+      "color": "#ef4444"
+    },
+    {
+      "type": "usb_a",
+      "label": "USB-A",
+      "shape": "sq",
+      "color": "#9ca3af"
+    },
+    {
+      "type": "usb_c",
+      "label": "USB-C",
+      "shape": "rect",
+      "color": "#9ca3af"
+    }
+  ],
+  "statuses": [
+    {
+      "status": "free",
+      "label": "Free",
+      "color": null,
+      "sym": ""
+    },
+    {
+      "status": "reserved",
+      "label": "Reserved",
+      "color": "#f59e0b",
+      "sym": "R"
+    },
+    {
+      "status": "disabled",
+      "label": "Disabled",
+      "color": "#ef4444",
+      "sym": "×"
+    },
+    {
+      "status": "faulty",
+      "label": "Faulty",
+      "color": "#dc2626",
+      "sym": "!"
+    }
+  ],
+  "categories": [
+    {
+      "label": "Patch Panels",
+      "keys": [
+        "pp24",
+        "pp48",
+        "ppf24"
+      ]
+    },
+    {
+      "label": "Switches",
+      "keys": [
+        "sw8",
+        "sw8p",
+        "sw16",
+        "sw24",
+        "sw24p",
+        "sw48",
+        "sw48p",
+        "swsfp"
+      ]
+    },
+    {
+      "label": "Servers",
+      "keys": [
+        "srv1u",
+        "srv1u4",
+        "srv2u",
+        "srv4u"
+      ]
+    },
+    {
+      "label": "Storage",
+      "keys": [
+        "nas1u",
+        "nas2u",
+        "nas4u",
+        "san"
+      ]
+    },
+    {
+      "label": "Network",
+      "keys": [
+        "rtr",
+        "rtr8",
+        "fw",
+        "fw4",
+        "ap",
+        "mc"
+      ]
+    },
+    {
+      "label": "Power",
+      "keys": [
+        "pdu",
+        "ups"
+      ]
+    },
+    {
+      "label": "Spacers",
+      "keys": [
+        "bl1u",
+        "bl2u",
+        "sp1u",
+        "sp2u",
+        "cbl1u",
+        "shelf"
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "key": "pp24",
+      "label": "Patch Panel 24P",
+      "rackUnits": 1,
+      "portCount": 24,
+      "groups": [
+        {
+          "definitionIndex": 0,
+          "type": "rj45",
+          "count": 24,
+          "gnFirst": 1,
+          "gnLast": 24,
+          "automaticFace": "front",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        }
+      ],
+      "category": "Patch Panels",
+      "initialPoeStats": {
+        "sum": 0,
+        "unknown": 0,
+        "eligible": 0
+      },
+      "hasPowerPorts": false
+    },
+    {
+      "key": "pp48",
+      "label": "Patch Panel 48P",
+      "rackUnits": 2,
+      "portCount": 48,
+      "groups": [
+        {
+          "definitionIndex": 0,
+          "type": "rj45",
+          "count": 48,
+          "gnFirst": 1,
+          "gnLast": 48,
+          "automaticFace": "front",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        }
+      ],
+      "category": "Patch Panels",
+      "initialPoeStats": {
+        "sum": 0,
+        "unknown": 0,
+        "eligible": 0
+      },
+      "hasPowerPorts": false
+    },
+    {
+      "key": "ppf24",
+      "label": "Fiber Patch 24P",
+      "rackUnits": 1,
+      "portCount": 24,
+      "groups": [
+        {
+          "definitionIndex": 0,
+          "type": "sfp",
+          "count": 24,
+          "gnFirst": 1,
+          "gnLast": 24,
+          "automaticFace": "front",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        }
+      ],
+      "category": "Patch Panels",
+      "initialPoeStats": {
+        "sum": 0,
+        "unknown": 0,
+        "eligible": 0
+      },
+      "hasPowerPorts": false
+    },
+    {
+      "key": "sw24",
+      "label": "Switch 24P",
+      "rackUnits": 1,
+      "portCount": 29,
+      "groups": [
+        {
+          "definitionIndex": 0,
+          "type": "rj45",
+          "count": 24,
+          "gnFirst": 1,
+          "gnLast": 24,
+          "automaticFace": "front",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        },
+        {
+          "definitionIndex": 1,
+          "type": "sfp",
+          "count": 2,
+          "gnFirst": 1,
+          "gnLast": 2,
+          "automaticFace": "front",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        },
+        {
+          "definitionIndex": 2,
+          "type": "mgmt",
+          "count": 1,
+          "gnFirst": 1,
+          "gnLast": 1,
+          "automaticFace": "front",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        },
+        {
+          "definitionIndex": 3,
+          "type": "console",
+          "count": 1,
+          "gnFirst": 1,
+          "gnLast": 1,
+          "automaticFace": "front",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        },
+        {
+          "definitionIndex": 4,
+          "type": "power",
+          "count": 1,
+          "gnFirst": 1,
+          "gnLast": 1,
+          "automaticFace": "rear",
+          "seededRoleCounts": {
+            "inlet": 1
+          },
+          "poeInitiallyEnabled": 0
+        }
+      ],
+      "category": "Switches",
+      "initialPoeStats": {
+        "sum": 0,
+        "unknown": 0,
+        "eligible": 0
+      },
+      "hasPowerPorts": true
+    },
+    {
+      "key": "sw24p",
+      "label": "Switch 24P PoE",
+      "rackUnits": 1,
+      "portCount": 29,
+      "groups": [
+        {
+          "definitionIndex": 0,
+          "type": "rj45_poe",
+          "count": 24,
+          "gnFirst": 1,
+          "gnLast": 24,
+          "automaticFace": "front",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 24
+        },
+        {
+          "definitionIndex": 1,
+          "type": "sfp",
+          "count": 2,
+          "gnFirst": 1,
+          "gnLast": 2,
+          "automaticFace": "front",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        },
+        {
+          "definitionIndex": 2,
+          "type": "mgmt",
+          "count": 1,
+          "gnFirst": 1,
+          "gnLast": 1,
+          "automaticFace": "front",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        },
+        {
+          "definitionIndex": 3,
+          "type": "console",
+          "count": 1,
+          "gnFirst": 1,
+          "gnLast": 1,
+          "automaticFace": "front",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        },
+        {
+          "definitionIndex": 4,
+          "type": "power",
+          "count": 1,
+          "gnFirst": 1,
+          "gnLast": 1,
+          "automaticFace": "rear",
+          "seededRoleCounts": {
+            "inlet": 1
+          },
+          "poeInitiallyEnabled": 0
+        }
+      ],
+      "category": "Switches",
+      "initialPoeStats": {
+        "sum": 0,
+        "unknown": 24,
+        "eligible": 24
+      },
+      "hasPowerPorts": true
+    },
+    {
+      "key": "sw48",
+      "label": "Switch 48P",
+      "rackUnits": 1,
+      "portCount": 55,
+      "groups": [
+        {
+          "definitionIndex": 0,
+          "type": "rj45",
+          "count": 48,
+          "gnFirst": 1,
+          "gnLast": 48,
+          "automaticFace": "front",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        },
+        {
+          "definitionIndex": 1,
+          "type": "sfp",
+          "count": 4,
+          "gnFirst": 1,
+          "gnLast": 4,
+          "automaticFace": "front",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        },
+        {
+          "definitionIndex": 2,
+          "type": "mgmt",
+          "count": 1,
+          "gnFirst": 1,
+          "gnLast": 1,
+          "automaticFace": "front",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        },
+        {
+          "definitionIndex": 3,
+          "type": "console",
+          "count": 1,
+          "gnFirst": 1,
+          "gnLast": 1,
+          "automaticFace": "front",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        },
+        {
+          "definitionIndex": 4,
+          "type": "power",
+          "count": 1,
+          "gnFirst": 1,
+          "gnLast": 1,
+          "automaticFace": "rear",
+          "seededRoleCounts": {
+            "inlet": 1
+          },
+          "poeInitiallyEnabled": 0
+        }
+      ],
+      "category": "Switches",
+      "initialPoeStats": {
+        "sum": 0,
+        "unknown": 0,
+        "eligible": 0
+      },
+      "hasPowerPorts": true
+    },
+    {
+      "key": "sw48p",
+      "label": "Switch 48P PoE",
+      "rackUnits": 1,
+      "portCount": 55,
+      "groups": [
+        {
+          "definitionIndex": 0,
+          "type": "rj45_poe",
+          "count": 48,
+          "gnFirst": 1,
+          "gnLast": 48,
+          "automaticFace": "front",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 48
+        },
+        {
+          "definitionIndex": 1,
+          "type": "sfp",
+          "count": 4,
+          "gnFirst": 1,
+          "gnLast": 4,
+          "automaticFace": "front",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        },
+        {
+          "definitionIndex": 2,
+          "type": "mgmt",
+          "count": 1,
+          "gnFirst": 1,
+          "gnLast": 1,
+          "automaticFace": "front",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        },
+        {
+          "definitionIndex": 3,
+          "type": "console",
+          "count": 1,
+          "gnFirst": 1,
+          "gnLast": 1,
+          "automaticFace": "front",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        },
+        {
+          "definitionIndex": 4,
+          "type": "power",
+          "count": 1,
+          "gnFirst": 1,
+          "gnLast": 1,
+          "automaticFace": "rear",
+          "seededRoleCounts": {
+            "inlet": 1
+          },
+          "poeInitiallyEnabled": 0
+        }
+      ],
+      "category": "Switches",
+      "initialPoeStats": {
+        "sum": 0,
+        "unknown": 48,
+        "eligible": 48
+      },
+      "hasPowerPorts": true
+    },
+    {
+      "key": "swsfp",
+      "label": "Switch SFP+ 24P",
+      "rackUnits": 1,
+      "portCount": 28,
+      "groups": [
+        {
+          "definitionIndex": 0,
+          "type": "sfp",
+          "count": 24,
+          "gnFirst": 1,
+          "gnLast": 24,
+          "automaticFace": "front",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        },
+        {
+          "definitionIndex": 1,
+          "type": "qsfp",
+          "count": 2,
+          "gnFirst": 1,
+          "gnLast": 2,
+          "automaticFace": "front",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        },
+        {
+          "definitionIndex": 2,
+          "type": "mgmt",
+          "count": 1,
+          "gnFirst": 1,
+          "gnLast": 1,
+          "automaticFace": "front",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        },
+        {
+          "definitionIndex": 3,
+          "type": "power",
+          "count": 1,
+          "gnFirst": 1,
+          "gnLast": 1,
+          "automaticFace": "rear",
+          "seededRoleCounts": {
+            "inlet": 1
+          },
+          "poeInitiallyEnabled": 0
+        }
+      ],
+      "category": "Switches",
+      "initialPoeStats": {
+        "sum": 0,
+        "unknown": 0,
+        "eligible": 0
+      },
+      "hasPowerPorts": true
+    },
+    {
+      "key": "srv1u",
+      "label": "Server 1U",
+      "rackUnits": 1,
+      "portCount": 7,
+      "groups": [
+        {
+          "definitionIndex": 0,
+          "type": "rj45",
+          "count": 2,
+          "gnFirst": 1,
+          "gnLast": 2,
+          "automaticFace": "rear",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        },
+        {
+          "definitionIndex": 1,
+          "type": "sfp",
+          "count": 2,
+          "gnFirst": 1,
+          "gnLast": 2,
+          "automaticFace": "rear",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        },
+        {
+          "definitionIndex": 2,
+          "type": "mgmt",
+          "count": 1,
+          "gnFirst": 1,
+          "gnLast": 1,
+          "automaticFace": "rear",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        },
+        {
+          "definitionIndex": 3,
+          "type": "power",
+          "count": 2,
+          "gnFirst": 1,
+          "gnLast": 2,
+          "automaticFace": "rear",
+          "seededRoleCounts": {
+            "inlet": 2
+          },
+          "poeInitiallyEnabled": 0
+        }
+      ],
+      "category": "Servers",
+      "initialPoeStats": {
+        "sum": 0,
+        "unknown": 0,
+        "eligible": 0
+      },
+      "hasPowerPorts": true
+    },
+    {
+      "key": "srv2u",
+      "label": "Server 2U",
+      "rackUnits": 2,
+      "portCount": 9,
+      "groups": [
+        {
+          "definitionIndex": 0,
+          "type": "rj45",
+          "count": 4,
+          "gnFirst": 1,
+          "gnLast": 4,
+          "automaticFace": "rear",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        },
+        {
+          "definitionIndex": 1,
+          "type": "sfp",
+          "count": 2,
+          "gnFirst": 1,
+          "gnLast": 2,
+          "automaticFace": "rear",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        },
+        {
+          "definitionIndex": 2,
+          "type": "mgmt",
+          "count": 1,
+          "gnFirst": 1,
+          "gnLast": 1,
+          "automaticFace": "rear",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        },
+        {
+          "definitionIndex": 3,
+          "type": "power",
+          "count": 2,
+          "gnFirst": 1,
+          "gnLast": 2,
+          "automaticFace": "rear",
+          "seededRoleCounts": {
+            "inlet": 2
+          },
+          "poeInitiallyEnabled": 0
+        }
+      ],
+      "category": "Servers",
+      "initialPoeStats": {
+        "sum": 0,
+        "unknown": 0,
+        "eligible": 0
+      },
+      "hasPowerPorts": true
+    },
+    {
+      "key": "srv4u",
+      "label": "Server 4U (GPU)",
+      "rackUnits": 4,
+      "portCount": 9,
+      "groups": [
+        {
+          "definitionIndex": 0,
+          "type": "rj45",
+          "count": 2,
+          "gnFirst": 1,
+          "gnLast": 2,
+          "automaticFace": "rear",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        },
+        {
+          "definitionIndex": 1,
+          "type": "sfp28",
+          "count": 2,
+          "gnFirst": 1,
+          "gnLast": 2,
+          "automaticFace": "rear",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        },
+        {
+          "definitionIndex": 2,
+          "type": "qsfp",
+          "count": 2,
+          "gnFirst": 1,
+          "gnLast": 2,
+          "automaticFace": "rear",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        },
+        {
+          "definitionIndex": 3,
+          "type": "mgmt",
+          "count": 1,
+          "gnFirst": 1,
+          "gnLast": 1,
+          "automaticFace": "rear",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        },
+        {
+          "definitionIndex": 4,
+          "type": "power",
+          "count": 2,
+          "gnFirst": 1,
+          "gnLast": 2,
+          "automaticFace": "rear",
+          "seededRoleCounts": {
+            "inlet": 2
+          },
+          "poeInitiallyEnabled": 0
+        }
+      ],
+      "category": "Servers",
+      "initialPoeStats": {
+        "sum": 0,
+        "unknown": 0,
+        "eligible": 0
+      },
+      "hasPowerPorts": true
+    },
+    {
+      "key": "nas2u",
+      "label": "NAS 2U",
+      "rackUnits": 2,
+      "portCount": 7,
+      "groups": [
+        {
+          "definitionIndex": 0,
+          "type": "rj45",
+          "count": 2,
+          "gnFirst": 1,
+          "gnLast": 2,
+          "automaticFace": "rear",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        },
+        {
+          "definitionIndex": 1,
+          "type": "sfp",
+          "count": 2,
+          "gnFirst": 1,
+          "gnLast": 2,
+          "automaticFace": "rear",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        },
+        {
+          "definitionIndex": 2,
+          "type": "mgmt",
+          "count": 1,
+          "gnFirst": 1,
+          "gnLast": 1,
+          "automaticFace": "rear",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        },
+        {
+          "definitionIndex": 3,
+          "type": "power",
+          "count": 2,
+          "gnFirst": 1,
+          "gnLast": 2,
+          "automaticFace": "rear",
+          "seededRoleCounts": {
+            "inlet": 2
+          },
+          "poeInitiallyEnabled": 0
+        }
+      ],
+      "category": "Storage",
+      "initialPoeStats": {
+        "sum": 0,
+        "unknown": 0,
+        "eligible": 0
+      },
+      "hasPowerPorts": true
+    },
+    {
+      "key": "nas4u",
+      "label": "NAS 4U",
+      "rackUnits": 4,
+      "portCount": 9,
+      "groups": [
+        {
+          "definitionIndex": 0,
+          "type": "rj45",
+          "count": 4,
+          "gnFirst": 1,
+          "gnLast": 4,
+          "automaticFace": "rear",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        },
+        {
+          "definitionIndex": 1,
+          "type": "sfp",
+          "count": 2,
+          "gnFirst": 1,
+          "gnLast": 2,
+          "automaticFace": "rear",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        },
+        {
+          "definitionIndex": 2,
+          "type": "mgmt",
+          "count": 1,
+          "gnFirst": 1,
+          "gnLast": 1,
+          "automaticFace": "rear",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        },
+        {
+          "definitionIndex": 3,
+          "type": "power",
+          "count": 2,
+          "gnFirst": 1,
+          "gnLast": 2,
+          "automaticFace": "rear",
+          "seededRoleCounts": {
+            "inlet": 2
+          },
+          "poeInitiallyEnabled": 0
+        }
+      ],
+      "category": "Storage",
+      "initialPoeStats": {
+        "sum": 0,
+        "unknown": 0,
+        "eligible": 0
+      },
+      "hasPowerPorts": true
+    },
+    {
+      "key": "san",
+      "label": "SAN Storage",
+      "rackUnits": 2,
+      "portCount": 7,
+      "groups": [
+        {
+          "definitionIndex": 0,
+          "type": "sfp",
+          "count": 4,
+          "gnFirst": 1,
+          "gnLast": 4,
+          "automaticFace": "rear",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        },
+        {
+          "definitionIndex": 1,
+          "type": "mgmt",
+          "count": 1,
+          "gnFirst": 1,
+          "gnLast": 1,
+          "automaticFace": "rear",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        },
+        {
+          "definitionIndex": 2,
+          "type": "power",
+          "count": 2,
+          "gnFirst": 1,
+          "gnLast": 2,
+          "automaticFace": "rear",
+          "seededRoleCounts": {
+            "inlet": 2
+          },
+          "poeInitiallyEnabled": 0
+        }
+      ],
+      "category": "Storage",
+      "initialPoeStats": {
+        "sum": 0,
+        "unknown": 0,
+        "eligible": 0
+      },
+      "hasPowerPorts": true
+    },
+    {
+      "key": "rtr",
+      "label": "Router",
+      "rackUnits": 1,
+      "portCount": 9,
+      "groups": [
+        {
+          "definitionIndex": 0,
+          "type": "rj45",
+          "count": 4,
+          "gnFirst": 1,
+          "gnLast": 4,
+          "automaticFace": "front",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        },
+        {
+          "definitionIndex": 1,
+          "type": "sfp",
+          "count": 2,
+          "gnFirst": 1,
+          "gnLast": 2,
+          "automaticFace": "front",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        },
+        {
+          "definitionIndex": 2,
+          "type": "mgmt",
+          "count": 1,
+          "gnFirst": 1,
+          "gnLast": 1,
+          "automaticFace": "front",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        },
+        {
+          "definitionIndex": 3,
+          "type": "console",
+          "count": 1,
+          "gnFirst": 1,
+          "gnLast": 1,
+          "automaticFace": "front",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        },
+        {
+          "definitionIndex": 4,
+          "type": "power",
+          "count": 1,
+          "gnFirst": 1,
+          "gnLast": 1,
+          "automaticFace": "rear",
+          "seededRoleCounts": {
+            "inlet": 1
+          },
+          "poeInitiallyEnabled": 0
+        }
+      ],
+      "category": "Network",
+      "initialPoeStats": {
+        "sum": 0,
+        "unknown": 0,
+        "eligible": 0
+      },
+      "hasPowerPorts": true
+    },
+    {
+      "key": "fw",
+      "label": "Firewall",
+      "rackUnits": 1,
+      "portCount": 12,
+      "groups": [
+        {
+          "definitionIndex": 0,
+          "type": "rj45",
+          "count": 8,
+          "gnFirst": 1,
+          "gnLast": 8,
+          "automaticFace": "front",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        },
+        {
+          "definitionIndex": 1,
+          "type": "sfp",
+          "count": 2,
+          "gnFirst": 1,
+          "gnLast": 2,
+          "automaticFace": "front",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        },
+        {
+          "definitionIndex": 2,
+          "type": "mgmt",
+          "count": 1,
+          "gnFirst": 1,
+          "gnLast": 1,
+          "automaticFace": "front",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        },
+        {
+          "definitionIndex": 3,
+          "type": "power",
+          "count": 1,
+          "gnFirst": 1,
+          "gnLast": 1,
+          "automaticFace": "rear",
+          "seededRoleCounts": {
+            "inlet": 1
+          },
+          "poeInitiallyEnabled": 0
+        }
+      ],
+      "category": "Network",
+      "initialPoeStats": {
+        "sum": 0,
+        "unknown": 0,
+        "eligible": 0
+      },
+      "hasPowerPorts": true
+    },
+    {
+      "key": "pdu",
+      "label": "PDU",
+      "rackUnits": 1,
+      "portCount": 9,
+      "groups": [
+        {
+          "definitionIndex": 0,
+          "type": "power",
+          "count": 9,
+          "gnFirst": 1,
+          "gnLast": 9,
+          "automaticFace": "rear",
+          "seededRoleCounts": {
+            "inlet": 1,
+            "outlet": 8
+          },
+          "poeInitiallyEnabled": 0
+        }
+      ],
+      "category": "Power",
+      "initialPoeStats": {
+        "sum": 0,
+        "unknown": 0,
+        "eligible": 0
+      },
+      "hasPowerPorts": true
+    },
+    {
+      "key": "ups",
+      "label": "UPS 2U",
+      "rackUnits": 2,
+      "portCount": 7,
+      "groups": [
+        {
+          "definitionIndex": 0,
+          "type": "power",
+          "count": 5,
+          "gnFirst": 1,
+          "gnLast": 5,
+          "automaticFace": "rear",
+          "seededRoleCounts": {
+            "inlet": 1,
+            "outlet": 4
+          },
+          "poeInitiallyEnabled": 0
+        },
+        {
+          "definitionIndex": 1,
+          "type": "mgmt",
+          "count": 1,
+          "gnFirst": 1,
+          "gnLast": 1,
+          "automaticFace": "rear",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        },
+        {
+          "definitionIndex": 2,
+          "type": "usb_a",
+          "count": 1,
+          "gnFirst": 1,
+          "gnLast": 1,
+          "automaticFace": "rear",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        }
+      ],
+      "category": "Power",
+      "initialPoeStats": {
+        "sum": 0,
+        "unknown": 0,
+        "eligible": 0
+      },
+      "hasPowerPorts": true
+    },
+    {
+      "key": "mc",
+      "label": "Media Converter",
+      "rackUnits": 1,
+      "portCount": 9,
+      "groups": [
+        {
+          "definitionIndex": 0,
+          "type": "rj45",
+          "count": 4,
+          "gnFirst": 1,
+          "gnLast": 4,
+          "automaticFace": "front",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        },
+        {
+          "definitionIndex": 1,
+          "type": "sfp",
+          "count": 4,
+          "gnFirst": 1,
+          "gnLast": 4,
+          "automaticFace": "front",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        },
+        {
+          "definitionIndex": 2,
+          "type": "power",
+          "count": 1,
+          "gnFirst": 1,
+          "gnLast": 1,
+          "automaticFace": "rear",
+          "seededRoleCounts": {
+            "inlet": 1
+          },
+          "poeInitiallyEnabled": 0
+        }
+      ],
+      "category": "Network",
+      "initialPoeStats": {
+        "sum": 0,
+        "unknown": 0,
+        "eligible": 0
+      },
+      "hasPowerPorts": true
+    },
+    {
+      "key": "bl1u",
+      "label": "Blank 1U",
+      "rackUnits": 1,
+      "portCount": 0,
+      "groups": [],
+      "category": "Spacers",
+      "initialPoeStats": {
+        "sum": 0,
+        "unknown": 0,
+        "eligible": 0
+      },
+      "hasPowerPorts": false
+    },
+    {
+      "key": "bl2u",
+      "label": "Blank 2U",
+      "rackUnits": 2,
+      "portCount": 0,
+      "groups": [],
+      "category": "Spacers",
+      "initialPoeStats": {
+        "sum": 0,
+        "unknown": 0,
+        "eligible": 0
+      },
+      "hasPowerPorts": false
+    },
+    {
+      "key": "sp1u",
+      "label": "Spacer 1U",
+      "rackUnits": 1,
+      "portCount": 0,
+      "groups": [],
+      "category": "Spacers",
+      "initialPoeStats": {
+        "sum": 0,
+        "unknown": 0,
+        "eligible": 0
+      },
+      "hasPowerPorts": false
+    },
+    {
+      "key": "sp2u",
+      "label": "Spacer 2U",
+      "rackUnits": 2,
+      "portCount": 0,
+      "groups": [],
+      "category": "Spacers",
+      "initialPoeStats": {
+        "sum": 0,
+        "unknown": 0,
+        "eligible": 0
+      },
+      "hasPowerPorts": false
+    },
+    {
+      "key": "cbl1u",
+      "label": "Cable Mgmt 1U",
+      "rackUnits": 1,
+      "portCount": 0,
+      "groups": [],
+      "category": "Spacers",
+      "initialPoeStats": {
+        "sum": 0,
+        "unknown": 0,
+        "eligible": 0
+      },
+      "hasPowerPorts": false
+    },
+    {
+      "key": "shelf",
+      "label": "Shelf 1U",
+      "rackUnits": 1,
+      "portCount": 0,
+      "groups": [],
+      "category": "Spacers",
+      "initialPoeStats": {
+        "sum": 0,
+        "unknown": 0,
+        "eligible": 0
+      },
+      "hasPowerPorts": false
+    },
+    {
+      "key": "sw8",
+      "label": "Switch 8P",
+      "rackUnits": 1,
+      "portCount": 10,
+      "groups": [
+        {
+          "definitionIndex": 0,
+          "type": "rj45",
+          "count": 8,
+          "gnFirst": 1,
+          "gnLast": 8,
+          "automaticFace": "front",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        },
+        {
+          "definitionIndex": 1,
+          "type": "sfp",
+          "count": 2,
+          "gnFirst": 1,
+          "gnLast": 2,
+          "automaticFace": "front",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        }
+      ],
+      "category": "Switches",
+      "initialPoeStats": {
+        "sum": 0,
+        "unknown": 0,
+        "eligible": 0
+      },
+      "hasPowerPorts": false
+    },
+    {
+      "key": "sw16",
+      "label": "Switch 16P",
+      "rackUnits": 1,
+      "portCount": 18,
+      "groups": [
+        {
+          "definitionIndex": 0,
+          "type": "rj45",
+          "count": 16,
+          "gnFirst": 1,
+          "gnLast": 16,
+          "automaticFace": "front",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        },
+        {
+          "definitionIndex": 1,
+          "type": "sfp",
+          "count": 2,
+          "gnFirst": 1,
+          "gnLast": 2,
+          "automaticFace": "front",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        }
+      ],
+      "category": "Switches",
+      "initialPoeStats": {
+        "sum": 0,
+        "unknown": 0,
+        "eligible": 0
+      },
+      "hasPowerPorts": false
+    },
+    {
+      "key": "sw8p",
+      "label": "Switch 8P PoE",
+      "rackUnits": 1,
+      "portCount": 10,
+      "groups": [
+        {
+          "definitionIndex": 0,
+          "type": "rj45_poe",
+          "count": 8,
+          "gnFirst": 1,
+          "gnLast": 8,
+          "automaticFace": "front",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 8
+        },
+        {
+          "definitionIndex": 1,
+          "type": "sfp",
+          "count": 2,
+          "gnFirst": 1,
+          "gnLast": 2,
+          "automaticFace": "front",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        }
+      ],
+      "category": "Switches",
+      "initialPoeStats": {
+        "sum": 0,
+        "unknown": 8,
+        "eligible": 8
+      },
+      "hasPowerPorts": false
+    },
+    {
+      "key": "rtr8",
+      "label": "Router 8P",
+      "rackUnits": 1,
+      "portCount": 11,
+      "groups": [
+        {
+          "definitionIndex": 0,
+          "type": "rj45",
+          "count": 8,
+          "gnFirst": 1,
+          "gnLast": 8,
+          "automaticFace": "front",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        },
+        {
+          "definitionIndex": 1,
+          "type": "sfp",
+          "count": 2,
+          "gnFirst": 1,
+          "gnLast": 2,
+          "automaticFace": "front",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        },
+        {
+          "definitionIndex": 2,
+          "type": "console",
+          "count": 1,
+          "gnFirst": 1,
+          "gnLast": 1,
+          "automaticFace": "front",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        }
+      ],
+      "category": "Network",
+      "initialPoeStats": {
+        "sum": 0,
+        "unknown": 0,
+        "eligible": 0
+      },
+      "hasPowerPorts": false
+    },
+    {
+      "key": "fw4",
+      "label": "Firewall 4P",
+      "rackUnits": 1,
+      "portCount": 5,
+      "groups": [
+        {
+          "definitionIndex": 0,
+          "type": "rj45",
+          "count": 4,
+          "gnFirst": 1,
+          "gnLast": 4,
+          "automaticFace": "front",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        },
+        {
+          "definitionIndex": 1,
+          "type": "console",
+          "count": 1,
+          "gnFirst": 1,
+          "gnLast": 1,
+          "automaticFace": "front",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        }
+      ],
+      "category": "Network",
+      "initialPoeStats": {
+        "sum": 0,
+        "unknown": 0,
+        "eligible": 0
+      },
+      "hasPowerPorts": false
+    },
+    {
+      "key": "nas1u",
+      "label": "NAS 1U",
+      "rackUnits": 1,
+      "portCount": 4,
+      "groups": [
+        {
+          "definitionIndex": 0,
+          "type": "rj45",
+          "count": 2,
+          "gnFirst": 1,
+          "gnLast": 2,
+          "automaticFace": "rear",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        },
+        {
+          "definitionIndex": 1,
+          "type": "usb_a",
+          "count": 2,
+          "gnFirst": 1,
+          "gnLast": 2,
+          "automaticFace": "rear",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        }
+      ],
+      "category": "Storage",
+      "initialPoeStats": {
+        "sum": 0,
+        "unknown": 0,
+        "eligible": 0
+      },
+      "hasPowerPorts": false
+    },
+    {
+      "key": "srv1u4",
+      "label": "Server 1U 4LAN",
+      "rackUnits": 1,
+      "portCount": 7,
+      "groups": [
+        {
+          "definitionIndex": 0,
+          "type": "rj45",
+          "count": 4,
+          "gnFirst": 1,
+          "gnLast": 4,
+          "automaticFace": "rear",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        },
+        {
+          "definitionIndex": 1,
+          "type": "mgmt",
+          "count": 1,
+          "gnFirst": 1,
+          "gnLast": 1,
+          "automaticFace": "rear",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        },
+        {
+          "definitionIndex": 2,
+          "type": "usb_a",
+          "count": 2,
+          "gnFirst": 1,
+          "gnLast": 2,
+          "automaticFace": "rear",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        }
+      ],
+      "category": "Servers",
+      "initialPoeStats": {
+        "sum": 0,
+        "unknown": 0,
+        "eligible": 0
+      },
+      "hasPowerPorts": false
+    },
+    {
+      "key": "ap",
+      "label": "Access Point (AP)",
+      "rackUnits": 1,
+      "portCount": 1,
+      "groups": [
+        {
+          "definitionIndex": 0,
+          "type": "rj45",
+          "count": 1,
+          "gnFirst": 1,
+          "gnLast": 1,
+          "automaticFace": "front",
+          "seededRoleCounts": {},
+          "poeInitiallyEnabled": 0
+        }
+      ],
+      "category": "Network",
+      "initialPoeStats": {
+        "sum": 0,
+        "unknown": 0,
+        "eligible": 0
+      },
+      "hasPowerPorts": false
+    }
+  ],
+  "normalizedFaceRoleRows": [
+    {
+      "type": "rj45",
+      "role": "unspecified",
+      "face": "auto",
+      "serializedFace": "omitted",
+      "serializedRole": "omitted",
+      "automaticExample": "front"
+    },
+    {
+      "type": "rj45",
+      "role": "unspecified",
+      "face": "front",
+      "serializedFace": "front",
+      "serializedRole": "omitted",
+      "automaticExample": "front"
+    },
+    {
+      "type": "rj45",
+      "role": "unspecified",
+      "face": "rear",
+      "serializedFace": "rear",
+      "serializedRole": "omitted",
+      "automaticExample": "front"
+    },
+    {
+      "type": "rj45_poe",
+      "role": "unspecified",
+      "face": "auto",
+      "serializedFace": "omitted",
+      "serializedRole": "omitted",
+      "automaticExample": "front"
+    },
+    {
+      "type": "rj45_poe",
+      "role": "unspecified",
+      "face": "front",
+      "serializedFace": "front",
+      "serializedRole": "omitted",
+      "automaticExample": "front"
+    },
+    {
+      "type": "rj45_poe",
+      "role": "unspecified",
+      "face": "rear",
+      "serializedFace": "rear",
+      "serializedRole": "omitted",
+      "automaticExample": "front"
+    },
+    {
+      "type": "sfp",
+      "role": "unspecified",
+      "face": "auto",
+      "serializedFace": "omitted",
+      "serializedRole": "omitted",
+      "automaticExample": "front"
+    },
+    {
+      "type": "sfp",
+      "role": "unspecified",
+      "face": "front",
+      "serializedFace": "front",
+      "serializedRole": "omitted",
+      "automaticExample": "front"
+    },
+    {
+      "type": "sfp",
+      "role": "unspecified",
+      "face": "rear",
+      "serializedFace": "rear",
+      "serializedRole": "omitted",
+      "automaticExample": "front"
+    },
+    {
+      "type": "sfp28",
+      "role": "unspecified",
+      "face": "auto",
+      "serializedFace": "omitted",
+      "serializedRole": "omitted",
+      "automaticExample": "front"
+    },
+    {
+      "type": "sfp28",
+      "role": "unspecified",
+      "face": "front",
+      "serializedFace": "front",
+      "serializedRole": "omitted",
+      "automaticExample": "front"
+    },
+    {
+      "type": "sfp28",
+      "role": "unspecified",
+      "face": "rear",
+      "serializedFace": "rear",
+      "serializedRole": "omitted",
+      "automaticExample": "front"
+    },
+    {
+      "type": "qsfp",
+      "role": "unspecified",
+      "face": "auto",
+      "serializedFace": "omitted",
+      "serializedRole": "omitted",
+      "automaticExample": "front"
+    },
+    {
+      "type": "qsfp",
+      "role": "unspecified",
+      "face": "front",
+      "serializedFace": "front",
+      "serializedRole": "omitted",
+      "automaticExample": "front"
+    },
+    {
+      "type": "qsfp",
+      "role": "unspecified",
+      "face": "rear",
+      "serializedFace": "rear",
+      "serializedRole": "omitted",
+      "automaticExample": "front"
+    },
+    {
+      "type": "mgmt",
+      "role": "unspecified",
+      "face": "auto",
+      "serializedFace": "omitted",
+      "serializedRole": "omitted",
+      "automaticExample": "front"
+    },
+    {
+      "type": "mgmt",
+      "role": "unspecified",
+      "face": "front",
+      "serializedFace": "front",
+      "serializedRole": "omitted",
+      "automaticExample": "front"
+    },
+    {
+      "type": "mgmt",
+      "role": "unspecified",
+      "face": "rear",
+      "serializedFace": "rear",
+      "serializedRole": "omitted",
+      "automaticExample": "front"
+    },
+    {
+      "type": "console",
+      "role": "unspecified",
+      "face": "auto",
+      "serializedFace": "omitted",
+      "serializedRole": "omitted",
+      "automaticExample": "front"
+    },
+    {
+      "type": "console",
+      "role": "unspecified",
+      "face": "front",
+      "serializedFace": "front",
+      "serializedRole": "omitted",
+      "automaticExample": "front"
+    },
+    {
+      "type": "console",
+      "role": "unspecified",
+      "face": "rear",
+      "serializedFace": "rear",
+      "serializedRole": "omitted",
+      "automaticExample": "front"
+    },
+    {
+      "type": "power",
+      "role": "unspecified",
+      "face": "auto",
+      "serializedFace": "omitted",
+      "serializedRole": "omitted",
+      "automaticExample": "rear"
+    },
+    {
+      "type": "power",
+      "role": "unspecified",
+      "face": "front",
+      "serializedFace": "front",
+      "serializedRole": "omitted",
+      "automaticExample": "rear"
+    },
+    {
+      "type": "power",
+      "role": "unspecified",
+      "face": "rear",
+      "serializedFace": "rear",
+      "serializedRole": "omitted",
+      "automaticExample": "rear"
+    },
+    {
+      "type": "power",
+      "role": "inlet",
+      "face": "auto",
+      "serializedFace": "omitted",
+      "serializedRole": "inlet",
+      "automaticExample": "rear"
+    },
+    {
+      "type": "power",
+      "role": "inlet",
+      "face": "front",
+      "serializedFace": "front",
+      "serializedRole": "inlet",
+      "automaticExample": "rear"
+    },
+    {
+      "type": "power",
+      "role": "inlet",
+      "face": "rear",
+      "serializedFace": "rear",
+      "serializedRole": "inlet",
+      "automaticExample": "rear"
+    },
+    {
+      "type": "power",
+      "role": "outlet",
+      "face": "auto",
+      "serializedFace": "omitted",
+      "serializedRole": "outlet",
+      "automaticExample": "rear"
+    },
+    {
+      "type": "power",
+      "role": "outlet",
+      "face": "front",
+      "serializedFace": "front",
+      "serializedRole": "outlet",
+      "automaticExample": "rear"
+    },
+    {
+      "type": "power",
+      "role": "outlet",
+      "face": "rear",
+      "serializedFace": "rear",
+      "serializedRole": "outlet",
+      "automaticExample": "rear"
+    },
+    {
+      "type": "usb_a",
+      "role": "unspecified",
+      "face": "auto",
+      "serializedFace": "omitted",
+      "serializedRole": "omitted",
+      "automaticExample": "front"
+    },
+    {
+      "type": "usb_a",
+      "role": "unspecified",
+      "face": "front",
+      "serializedFace": "front",
+      "serializedRole": "omitted",
+      "automaticExample": "front"
+    },
+    {
+      "type": "usb_a",
+      "role": "unspecified",
+      "face": "rear",
+      "serializedFace": "rear",
+      "serializedRole": "omitted",
+      "automaticExample": "front"
+    },
+    {
+      "type": "usb_c",
+      "role": "unspecified",
+      "face": "auto",
+      "serializedFace": "omitted",
+      "serializedRole": "omitted",
+      "automaticExample": "front"
+    },
+    {
+      "type": "usb_c",
+      "role": "unspecified",
+      "face": "front",
+      "serializedFace": "front",
+      "serializedRole": "omitted",
+      "automaticExample": "front"
+    },
+    {
+      "type": "usb_c",
+      "role": "unspecified",
+      "face": "rear",
+      "serializedFace": "rear",
+      "serializedRole": "omitted",
+      "automaticExample": "front"
+    }
+  ],
+  "referencePairPredicate": [
+    {
+      "first": {
+        "type": "rj45",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "rj45",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "rj45",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "rj45_poe",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "rj45",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "sfp",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "rj45",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "sfp28",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "rj45",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "qsfp",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "rj45",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "mgmt",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "rj45",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "console",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "rj45",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "power",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": false
+    },
+    {
+      "first": {
+        "type": "rj45",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "power",
+        "role": "inlet"
+      },
+      "referencePredicateAllows": false
+    },
+    {
+      "first": {
+        "type": "rj45",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "power",
+        "role": "outlet"
+      },
+      "referencePredicateAllows": false
+    },
+    {
+      "first": {
+        "type": "rj45",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "usb_a",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "rj45",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "usb_c",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "rj45_poe",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "rj45",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "rj45_poe",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "rj45_poe",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "rj45_poe",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "sfp",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "rj45_poe",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "sfp28",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "rj45_poe",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "qsfp",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "rj45_poe",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "mgmt",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "rj45_poe",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "console",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "rj45_poe",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "power",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": false
+    },
+    {
+      "first": {
+        "type": "rj45_poe",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "power",
+        "role": "inlet"
+      },
+      "referencePredicateAllows": false
+    },
+    {
+      "first": {
+        "type": "rj45_poe",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "power",
+        "role": "outlet"
+      },
+      "referencePredicateAllows": false
+    },
+    {
+      "first": {
+        "type": "rj45_poe",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "usb_a",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "rj45_poe",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "usb_c",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "sfp",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "rj45",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "sfp",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "rj45_poe",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "sfp",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "sfp",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "sfp",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "sfp28",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "sfp",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "qsfp",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "sfp",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "mgmt",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "sfp",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "console",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "sfp",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "power",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": false
+    },
+    {
+      "first": {
+        "type": "sfp",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "power",
+        "role": "inlet"
+      },
+      "referencePredicateAllows": false
+    },
+    {
+      "first": {
+        "type": "sfp",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "power",
+        "role": "outlet"
+      },
+      "referencePredicateAllows": false
+    },
+    {
+      "first": {
+        "type": "sfp",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "usb_a",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "sfp",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "usb_c",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "sfp28",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "rj45",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "sfp28",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "rj45_poe",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "sfp28",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "sfp",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "sfp28",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "sfp28",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "sfp28",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "qsfp",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "sfp28",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "mgmt",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "sfp28",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "console",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "sfp28",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "power",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": false
+    },
+    {
+      "first": {
+        "type": "sfp28",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "power",
+        "role": "inlet"
+      },
+      "referencePredicateAllows": false
+    },
+    {
+      "first": {
+        "type": "sfp28",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "power",
+        "role": "outlet"
+      },
+      "referencePredicateAllows": false
+    },
+    {
+      "first": {
+        "type": "sfp28",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "usb_a",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "sfp28",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "usb_c",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "qsfp",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "rj45",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "qsfp",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "rj45_poe",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "qsfp",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "sfp",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "qsfp",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "sfp28",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "qsfp",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "qsfp",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "qsfp",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "mgmt",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "qsfp",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "console",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "qsfp",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "power",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": false
+    },
+    {
+      "first": {
+        "type": "qsfp",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "power",
+        "role": "inlet"
+      },
+      "referencePredicateAllows": false
+    },
+    {
+      "first": {
+        "type": "qsfp",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "power",
+        "role": "outlet"
+      },
+      "referencePredicateAllows": false
+    },
+    {
+      "first": {
+        "type": "qsfp",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "usb_a",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "qsfp",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "usb_c",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "mgmt",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "rj45",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "mgmt",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "rj45_poe",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "mgmt",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "sfp",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "mgmt",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "sfp28",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "mgmt",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "qsfp",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "mgmt",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "mgmt",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "mgmt",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "console",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "mgmt",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "power",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": false
+    },
+    {
+      "first": {
+        "type": "mgmt",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "power",
+        "role": "inlet"
+      },
+      "referencePredicateAllows": false
+    },
+    {
+      "first": {
+        "type": "mgmt",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "power",
+        "role": "outlet"
+      },
+      "referencePredicateAllows": false
+    },
+    {
+      "first": {
+        "type": "mgmt",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "usb_a",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "mgmt",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "usb_c",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "console",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "rj45",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "console",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "rj45_poe",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "console",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "sfp",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "console",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "sfp28",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "console",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "qsfp",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "console",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "mgmt",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "console",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "console",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "console",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "power",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": false
+    },
+    {
+      "first": {
+        "type": "console",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "power",
+        "role": "inlet"
+      },
+      "referencePredicateAllows": false
+    },
+    {
+      "first": {
+        "type": "console",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "power",
+        "role": "outlet"
+      },
+      "referencePredicateAllows": false
+    },
+    {
+      "first": {
+        "type": "console",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "usb_a",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "console",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "usb_c",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "power",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "rj45",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": false
+    },
+    {
+      "first": {
+        "type": "power",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "rj45_poe",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": false
+    },
+    {
+      "first": {
+        "type": "power",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "sfp",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": false
+    },
+    {
+      "first": {
+        "type": "power",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "sfp28",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": false
+    },
+    {
+      "first": {
+        "type": "power",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "qsfp",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": false
+    },
+    {
+      "first": {
+        "type": "power",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "mgmt",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": false
+    },
+    {
+      "first": {
+        "type": "power",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "console",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": false
+    },
+    {
+      "first": {
+        "type": "power",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "power",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "power",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "power",
+        "role": "inlet"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "power",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "power",
+        "role": "outlet"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "power",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "usb_a",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": false
+    },
+    {
+      "first": {
+        "type": "power",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "usb_c",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": false
+    },
+    {
+      "first": {
+        "type": "power",
+        "role": "inlet"
+      },
+      "second": {
+        "type": "rj45",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": false
+    },
+    {
+      "first": {
+        "type": "power",
+        "role": "inlet"
+      },
+      "second": {
+        "type": "rj45_poe",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": false
+    },
+    {
+      "first": {
+        "type": "power",
+        "role": "inlet"
+      },
+      "second": {
+        "type": "sfp",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": false
+    },
+    {
+      "first": {
+        "type": "power",
+        "role": "inlet"
+      },
+      "second": {
+        "type": "sfp28",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": false
+    },
+    {
+      "first": {
+        "type": "power",
+        "role": "inlet"
+      },
+      "second": {
+        "type": "qsfp",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": false
+    },
+    {
+      "first": {
+        "type": "power",
+        "role": "inlet"
+      },
+      "second": {
+        "type": "mgmt",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": false
+    },
+    {
+      "first": {
+        "type": "power",
+        "role": "inlet"
+      },
+      "second": {
+        "type": "console",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": false
+    },
+    {
+      "first": {
+        "type": "power",
+        "role": "inlet"
+      },
+      "second": {
+        "type": "power",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "power",
+        "role": "inlet"
+      },
+      "second": {
+        "type": "power",
+        "role": "inlet"
+      },
+      "referencePredicateAllows": false
+    },
+    {
+      "first": {
+        "type": "power",
+        "role": "inlet"
+      },
+      "second": {
+        "type": "power",
+        "role": "outlet"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "power",
+        "role": "inlet"
+      },
+      "second": {
+        "type": "usb_a",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": false
+    },
+    {
+      "first": {
+        "type": "power",
+        "role": "inlet"
+      },
+      "second": {
+        "type": "usb_c",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": false
+    },
+    {
+      "first": {
+        "type": "power",
+        "role": "outlet"
+      },
+      "second": {
+        "type": "rj45",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": false
+    },
+    {
+      "first": {
+        "type": "power",
+        "role": "outlet"
+      },
+      "second": {
+        "type": "rj45_poe",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": false
+    },
+    {
+      "first": {
+        "type": "power",
+        "role": "outlet"
+      },
+      "second": {
+        "type": "sfp",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": false
+    },
+    {
+      "first": {
+        "type": "power",
+        "role": "outlet"
+      },
+      "second": {
+        "type": "sfp28",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": false
+    },
+    {
+      "first": {
+        "type": "power",
+        "role": "outlet"
+      },
+      "second": {
+        "type": "qsfp",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": false
+    },
+    {
+      "first": {
+        "type": "power",
+        "role": "outlet"
+      },
+      "second": {
+        "type": "mgmt",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": false
+    },
+    {
+      "first": {
+        "type": "power",
+        "role": "outlet"
+      },
+      "second": {
+        "type": "console",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": false
+    },
+    {
+      "first": {
+        "type": "power",
+        "role": "outlet"
+      },
+      "second": {
+        "type": "power",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "power",
+        "role": "outlet"
+      },
+      "second": {
+        "type": "power",
+        "role": "inlet"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "power",
+        "role": "outlet"
+      },
+      "second": {
+        "type": "power",
+        "role": "outlet"
+      },
+      "referencePredicateAllows": false
+    },
+    {
+      "first": {
+        "type": "power",
+        "role": "outlet"
+      },
+      "second": {
+        "type": "usb_a",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": false
+    },
+    {
+      "first": {
+        "type": "power",
+        "role": "outlet"
+      },
+      "second": {
+        "type": "usb_c",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": false
+    },
+    {
+      "first": {
+        "type": "usb_a",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "rj45",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "usb_a",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "rj45_poe",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "usb_a",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "sfp",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "usb_a",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "sfp28",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "usb_a",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "qsfp",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "usb_a",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "mgmt",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "usb_a",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "console",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "usb_a",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "power",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": false
+    },
+    {
+      "first": {
+        "type": "usb_a",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "power",
+        "role": "inlet"
+      },
+      "referencePredicateAllows": false
+    },
+    {
+      "first": {
+        "type": "usb_a",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "power",
+        "role": "outlet"
+      },
+      "referencePredicateAllows": false
+    },
+    {
+      "first": {
+        "type": "usb_a",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "usb_a",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "usb_a",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "usb_c",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "usb_c",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "rj45",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "usb_c",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "rj45_poe",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "usb_c",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "sfp",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "usb_c",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "sfp28",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "usb_c",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "qsfp",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "usb_c",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "mgmt",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "usb_c",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "console",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "usb_c",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "power",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": false
+    },
+    {
+      "first": {
+        "type": "usb_c",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "power",
+        "role": "inlet"
+      },
+      "referencePredicateAllows": false
+    },
+    {
+      "first": {
+        "type": "usb_c",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "power",
+        "role": "outlet"
+      },
+      "referencePredicateAllows": false
+    },
+    {
+      "first": {
+        "type": "usb_c",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "usb_a",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    },
+    {
+      "first": {
+        "type": "usb_c",
+        "role": "unspecified"
+      },
+      "second": {
+        "type": "usb_c",
+        "role": "unspecified"
+      },
+      "referencePredicateAllows": true
+    }
+  ],
+  "poeEligibility": [
+    {
+      "type": "rj45",
+      "status": "free",
+      "poeInput": "missing",
+      "eligible": false
+    },
+    {
+      "type": "rj45",
+      "status": "free",
+      "poeInput": "false",
+      "eligible": false
+    },
+    {
+      "type": "rj45",
+      "status": "free",
+      "poeInput": "true",
+      "eligible": true
+    },
+    {
+      "type": "rj45",
+      "status": "free",
+      "poeInput": "null",
+      "eligible": false
+    },
+    {
+      "type": "rj45",
+      "status": "reserved",
+      "poeInput": "missing",
+      "eligible": false
+    },
+    {
+      "type": "rj45",
+      "status": "reserved",
+      "poeInput": "false",
+      "eligible": false
+    },
+    {
+      "type": "rj45",
+      "status": "reserved",
+      "poeInput": "true",
+      "eligible": true
+    },
+    {
+      "type": "rj45",
+      "status": "reserved",
+      "poeInput": "null",
+      "eligible": false
+    },
+    {
+      "type": "rj45",
+      "status": "disabled",
+      "poeInput": "missing",
+      "eligible": false
+    },
+    {
+      "type": "rj45",
+      "status": "disabled",
+      "poeInput": "false",
+      "eligible": false
+    },
+    {
+      "type": "rj45",
+      "status": "disabled",
+      "poeInput": "true",
+      "eligible": true
+    },
+    {
+      "type": "rj45",
+      "status": "disabled",
+      "poeInput": "null",
+      "eligible": false
+    },
+    {
+      "type": "rj45",
+      "status": "faulty",
+      "poeInput": "missing",
+      "eligible": false
+    },
+    {
+      "type": "rj45",
+      "status": "faulty",
+      "poeInput": "false",
+      "eligible": false
+    },
+    {
+      "type": "rj45",
+      "status": "faulty",
+      "poeInput": "true",
+      "eligible": true
+    },
+    {
+      "type": "rj45",
+      "status": "faulty",
+      "poeInput": "null",
+      "eligible": false
+    },
+    {
+      "type": "rj45_poe",
+      "status": "free",
+      "poeInput": "missing",
+      "eligible": true
+    },
+    {
+      "type": "rj45_poe",
+      "status": "free",
+      "poeInput": "false",
+      "eligible": false
+    },
+    {
+      "type": "rj45_poe",
+      "status": "free",
+      "poeInput": "true",
+      "eligible": true
+    },
+    {
+      "type": "rj45_poe",
+      "status": "free",
+      "poeInput": "null",
+      "eligible": true
+    },
+    {
+      "type": "rj45_poe",
+      "status": "reserved",
+      "poeInput": "missing",
+      "eligible": true
+    },
+    {
+      "type": "rj45_poe",
+      "status": "reserved",
+      "poeInput": "false",
+      "eligible": false
+    },
+    {
+      "type": "rj45_poe",
+      "status": "reserved",
+      "poeInput": "true",
+      "eligible": true
+    },
+    {
+      "type": "rj45_poe",
+      "status": "reserved",
+      "poeInput": "null",
+      "eligible": true
+    },
+    {
+      "type": "rj45_poe",
+      "status": "disabled",
+      "poeInput": "missing",
+      "eligible": true
+    },
+    {
+      "type": "rj45_poe",
+      "status": "disabled",
+      "poeInput": "false",
+      "eligible": false
+    },
+    {
+      "type": "rj45_poe",
+      "status": "disabled",
+      "poeInput": "true",
+      "eligible": true
+    },
+    {
+      "type": "rj45_poe",
+      "status": "disabled",
+      "poeInput": "null",
+      "eligible": true
+    },
+    {
+      "type": "rj45_poe",
+      "status": "faulty",
+      "poeInput": "missing",
+      "eligible": true
+    },
+    {
+      "type": "rj45_poe",
+      "status": "faulty",
+      "poeInput": "false",
+      "eligible": false
+    },
+    {
+      "type": "rj45_poe",
+      "status": "faulty",
+      "poeInput": "true",
+      "eligible": true
+    },
+    {
+      "type": "rj45_poe",
+      "status": "faulty",
+      "poeInput": "null",
+      "eligible": true
+    },
+    {
+      "type": "sfp",
+      "status": "free",
+      "poeInput": "missing",
+      "eligible": false
+    },
+    {
+      "type": "sfp",
+      "status": "free",
+      "poeInput": "false",
+      "eligible": false
+    },
+    {
+      "type": "sfp",
+      "status": "free",
+      "poeInput": "true",
+      "eligible": false
+    },
+    {
+      "type": "sfp",
+      "status": "free",
+      "poeInput": "null",
+      "eligible": false
+    },
+    {
+      "type": "sfp",
+      "status": "reserved",
+      "poeInput": "missing",
+      "eligible": false
+    },
+    {
+      "type": "sfp",
+      "status": "reserved",
+      "poeInput": "false",
+      "eligible": false
+    },
+    {
+      "type": "sfp",
+      "status": "reserved",
+      "poeInput": "true",
+      "eligible": false
+    },
+    {
+      "type": "sfp",
+      "status": "reserved",
+      "poeInput": "null",
+      "eligible": false
+    },
+    {
+      "type": "sfp",
+      "status": "disabled",
+      "poeInput": "missing",
+      "eligible": false
+    },
+    {
+      "type": "sfp",
+      "status": "disabled",
+      "poeInput": "false",
+      "eligible": false
+    },
+    {
+      "type": "sfp",
+      "status": "disabled",
+      "poeInput": "true",
+      "eligible": false
+    },
+    {
+      "type": "sfp",
+      "status": "disabled",
+      "poeInput": "null",
+      "eligible": false
+    },
+    {
+      "type": "sfp",
+      "status": "faulty",
+      "poeInput": "missing",
+      "eligible": false
+    },
+    {
+      "type": "sfp",
+      "status": "faulty",
+      "poeInput": "false",
+      "eligible": false
+    },
+    {
+      "type": "sfp",
+      "status": "faulty",
+      "poeInput": "true",
+      "eligible": false
+    },
+    {
+      "type": "sfp",
+      "status": "faulty",
+      "poeInput": "null",
+      "eligible": false
+    },
+    {
+      "type": "sfp28",
+      "status": "free",
+      "poeInput": "missing",
+      "eligible": false
+    },
+    {
+      "type": "sfp28",
+      "status": "free",
+      "poeInput": "false",
+      "eligible": false
+    },
+    {
+      "type": "sfp28",
+      "status": "free",
+      "poeInput": "true",
+      "eligible": false
+    },
+    {
+      "type": "sfp28",
+      "status": "free",
+      "poeInput": "null",
+      "eligible": false
+    },
+    {
+      "type": "sfp28",
+      "status": "reserved",
+      "poeInput": "missing",
+      "eligible": false
+    },
+    {
+      "type": "sfp28",
+      "status": "reserved",
+      "poeInput": "false",
+      "eligible": false
+    },
+    {
+      "type": "sfp28",
+      "status": "reserved",
+      "poeInput": "true",
+      "eligible": false
+    },
+    {
+      "type": "sfp28",
+      "status": "reserved",
+      "poeInput": "null",
+      "eligible": false
+    },
+    {
+      "type": "sfp28",
+      "status": "disabled",
+      "poeInput": "missing",
+      "eligible": false
+    },
+    {
+      "type": "sfp28",
+      "status": "disabled",
+      "poeInput": "false",
+      "eligible": false
+    },
+    {
+      "type": "sfp28",
+      "status": "disabled",
+      "poeInput": "true",
+      "eligible": false
+    },
+    {
+      "type": "sfp28",
+      "status": "disabled",
+      "poeInput": "null",
+      "eligible": false
+    },
+    {
+      "type": "sfp28",
+      "status": "faulty",
+      "poeInput": "missing",
+      "eligible": false
+    },
+    {
+      "type": "sfp28",
+      "status": "faulty",
+      "poeInput": "false",
+      "eligible": false
+    },
+    {
+      "type": "sfp28",
+      "status": "faulty",
+      "poeInput": "true",
+      "eligible": false
+    },
+    {
+      "type": "sfp28",
+      "status": "faulty",
+      "poeInput": "null",
+      "eligible": false
+    },
+    {
+      "type": "qsfp",
+      "status": "free",
+      "poeInput": "missing",
+      "eligible": false
+    },
+    {
+      "type": "qsfp",
+      "status": "free",
+      "poeInput": "false",
+      "eligible": false
+    },
+    {
+      "type": "qsfp",
+      "status": "free",
+      "poeInput": "true",
+      "eligible": false
+    },
+    {
+      "type": "qsfp",
+      "status": "free",
+      "poeInput": "null",
+      "eligible": false
+    },
+    {
+      "type": "qsfp",
+      "status": "reserved",
+      "poeInput": "missing",
+      "eligible": false
+    },
+    {
+      "type": "qsfp",
+      "status": "reserved",
+      "poeInput": "false",
+      "eligible": false
+    },
+    {
+      "type": "qsfp",
+      "status": "reserved",
+      "poeInput": "true",
+      "eligible": false
+    },
+    {
+      "type": "qsfp",
+      "status": "reserved",
+      "poeInput": "null",
+      "eligible": false
+    },
+    {
+      "type": "qsfp",
+      "status": "disabled",
+      "poeInput": "missing",
+      "eligible": false
+    },
+    {
+      "type": "qsfp",
+      "status": "disabled",
+      "poeInput": "false",
+      "eligible": false
+    },
+    {
+      "type": "qsfp",
+      "status": "disabled",
+      "poeInput": "true",
+      "eligible": false
+    },
+    {
+      "type": "qsfp",
+      "status": "disabled",
+      "poeInput": "null",
+      "eligible": false
+    },
+    {
+      "type": "qsfp",
+      "status": "faulty",
+      "poeInput": "missing",
+      "eligible": false
+    },
+    {
+      "type": "qsfp",
+      "status": "faulty",
+      "poeInput": "false",
+      "eligible": false
+    },
+    {
+      "type": "qsfp",
+      "status": "faulty",
+      "poeInput": "true",
+      "eligible": false
+    },
+    {
+      "type": "qsfp",
+      "status": "faulty",
+      "poeInput": "null",
+      "eligible": false
+    },
+    {
+      "type": "mgmt",
+      "status": "free",
+      "poeInput": "missing",
+      "eligible": false
+    },
+    {
+      "type": "mgmt",
+      "status": "free",
+      "poeInput": "false",
+      "eligible": false
+    },
+    {
+      "type": "mgmt",
+      "status": "free",
+      "poeInput": "true",
+      "eligible": false
+    },
+    {
+      "type": "mgmt",
+      "status": "free",
+      "poeInput": "null",
+      "eligible": false
+    },
+    {
+      "type": "mgmt",
+      "status": "reserved",
+      "poeInput": "missing",
+      "eligible": false
+    },
+    {
+      "type": "mgmt",
+      "status": "reserved",
+      "poeInput": "false",
+      "eligible": false
+    },
+    {
+      "type": "mgmt",
+      "status": "reserved",
+      "poeInput": "true",
+      "eligible": false
+    },
+    {
+      "type": "mgmt",
+      "status": "reserved",
+      "poeInput": "null",
+      "eligible": false
+    },
+    {
+      "type": "mgmt",
+      "status": "disabled",
+      "poeInput": "missing",
+      "eligible": false
+    },
+    {
+      "type": "mgmt",
+      "status": "disabled",
+      "poeInput": "false",
+      "eligible": false
+    },
+    {
+      "type": "mgmt",
+      "status": "disabled",
+      "poeInput": "true",
+      "eligible": false
+    },
+    {
+      "type": "mgmt",
+      "status": "disabled",
+      "poeInput": "null",
+      "eligible": false
+    },
+    {
+      "type": "mgmt",
+      "status": "faulty",
+      "poeInput": "missing",
+      "eligible": false
+    },
+    {
+      "type": "mgmt",
+      "status": "faulty",
+      "poeInput": "false",
+      "eligible": false
+    },
+    {
+      "type": "mgmt",
+      "status": "faulty",
+      "poeInput": "true",
+      "eligible": false
+    },
+    {
+      "type": "mgmt",
+      "status": "faulty",
+      "poeInput": "null",
+      "eligible": false
+    },
+    {
+      "type": "console",
+      "status": "free",
+      "poeInput": "missing",
+      "eligible": false
+    },
+    {
+      "type": "console",
+      "status": "free",
+      "poeInput": "false",
+      "eligible": false
+    },
+    {
+      "type": "console",
+      "status": "free",
+      "poeInput": "true",
+      "eligible": false
+    },
+    {
+      "type": "console",
+      "status": "free",
+      "poeInput": "null",
+      "eligible": false
+    },
+    {
+      "type": "console",
+      "status": "reserved",
+      "poeInput": "missing",
+      "eligible": false
+    },
+    {
+      "type": "console",
+      "status": "reserved",
+      "poeInput": "false",
+      "eligible": false
+    },
+    {
+      "type": "console",
+      "status": "reserved",
+      "poeInput": "true",
+      "eligible": false
+    },
+    {
+      "type": "console",
+      "status": "reserved",
+      "poeInput": "null",
+      "eligible": false
+    },
+    {
+      "type": "console",
+      "status": "disabled",
+      "poeInput": "missing",
+      "eligible": false
+    },
+    {
+      "type": "console",
+      "status": "disabled",
+      "poeInput": "false",
+      "eligible": false
+    },
+    {
+      "type": "console",
+      "status": "disabled",
+      "poeInput": "true",
+      "eligible": false
+    },
+    {
+      "type": "console",
+      "status": "disabled",
+      "poeInput": "null",
+      "eligible": false
+    },
+    {
+      "type": "console",
+      "status": "faulty",
+      "poeInput": "missing",
+      "eligible": false
+    },
+    {
+      "type": "console",
+      "status": "faulty",
+      "poeInput": "false",
+      "eligible": false
+    },
+    {
+      "type": "console",
+      "status": "faulty",
+      "poeInput": "true",
+      "eligible": false
+    },
+    {
+      "type": "console",
+      "status": "faulty",
+      "poeInput": "null",
+      "eligible": false
+    },
+    {
+      "type": "power",
+      "status": "free",
+      "poeInput": "missing",
+      "eligible": false
+    },
+    {
+      "type": "power",
+      "status": "free",
+      "poeInput": "false",
+      "eligible": false
+    },
+    {
+      "type": "power",
+      "status": "free",
+      "poeInput": "true",
+      "eligible": false
+    },
+    {
+      "type": "power",
+      "status": "free",
+      "poeInput": "null",
+      "eligible": false
+    },
+    {
+      "type": "power",
+      "status": "reserved",
+      "poeInput": "missing",
+      "eligible": false
+    },
+    {
+      "type": "power",
+      "status": "reserved",
+      "poeInput": "false",
+      "eligible": false
+    },
+    {
+      "type": "power",
+      "status": "reserved",
+      "poeInput": "true",
+      "eligible": false
+    },
+    {
+      "type": "power",
+      "status": "reserved",
+      "poeInput": "null",
+      "eligible": false
+    },
+    {
+      "type": "power",
+      "status": "disabled",
+      "poeInput": "missing",
+      "eligible": false
+    },
+    {
+      "type": "power",
+      "status": "disabled",
+      "poeInput": "false",
+      "eligible": false
+    },
+    {
+      "type": "power",
+      "status": "disabled",
+      "poeInput": "true",
+      "eligible": false
+    },
+    {
+      "type": "power",
+      "status": "disabled",
+      "poeInput": "null",
+      "eligible": false
+    },
+    {
+      "type": "power",
+      "status": "faulty",
+      "poeInput": "missing",
+      "eligible": false
+    },
+    {
+      "type": "power",
+      "status": "faulty",
+      "poeInput": "false",
+      "eligible": false
+    },
+    {
+      "type": "power",
+      "status": "faulty",
+      "poeInput": "true",
+      "eligible": false
+    },
+    {
+      "type": "power",
+      "status": "faulty",
+      "poeInput": "null",
+      "eligible": false
+    },
+    {
+      "type": "usb_a",
+      "status": "free",
+      "poeInput": "missing",
+      "eligible": false
+    },
+    {
+      "type": "usb_a",
+      "status": "free",
+      "poeInput": "false",
+      "eligible": false
+    },
+    {
+      "type": "usb_a",
+      "status": "free",
+      "poeInput": "true",
+      "eligible": false
+    },
+    {
+      "type": "usb_a",
+      "status": "free",
+      "poeInput": "null",
+      "eligible": false
+    },
+    {
+      "type": "usb_a",
+      "status": "reserved",
+      "poeInput": "missing",
+      "eligible": false
+    },
+    {
+      "type": "usb_a",
+      "status": "reserved",
+      "poeInput": "false",
+      "eligible": false
+    },
+    {
+      "type": "usb_a",
+      "status": "reserved",
+      "poeInput": "true",
+      "eligible": false
+    },
+    {
+      "type": "usb_a",
+      "status": "reserved",
+      "poeInput": "null",
+      "eligible": false
+    },
+    {
+      "type": "usb_a",
+      "status": "disabled",
+      "poeInput": "missing",
+      "eligible": false
+    },
+    {
+      "type": "usb_a",
+      "status": "disabled",
+      "poeInput": "false",
+      "eligible": false
+    },
+    {
+      "type": "usb_a",
+      "status": "disabled",
+      "poeInput": "true",
+      "eligible": false
+    },
+    {
+      "type": "usb_a",
+      "status": "disabled",
+      "poeInput": "null",
+      "eligible": false
+    },
+    {
+      "type": "usb_a",
+      "status": "faulty",
+      "poeInput": "missing",
+      "eligible": false
+    },
+    {
+      "type": "usb_a",
+      "status": "faulty",
+      "poeInput": "false",
+      "eligible": false
+    },
+    {
+      "type": "usb_a",
+      "status": "faulty",
+      "poeInput": "true",
+      "eligible": false
+    },
+    {
+      "type": "usb_a",
+      "status": "faulty",
+      "poeInput": "null",
+      "eligible": false
+    },
+    {
+      "type": "usb_c",
+      "status": "free",
+      "poeInput": "missing",
+      "eligible": false
+    },
+    {
+      "type": "usb_c",
+      "status": "free",
+      "poeInput": "false",
+      "eligible": false
+    },
+    {
+      "type": "usb_c",
+      "status": "free",
+      "poeInput": "true",
+      "eligible": false
+    },
+    {
+      "type": "usb_c",
+      "status": "free",
+      "poeInput": "null",
+      "eligible": false
+    },
+    {
+      "type": "usb_c",
+      "status": "reserved",
+      "poeInput": "missing",
+      "eligible": false
+    },
+    {
+      "type": "usb_c",
+      "status": "reserved",
+      "poeInput": "false",
+      "eligible": false
+    },
+    {
+      "type": "usb_c",
+      "status": "reserved",
+      "poeInput": "true",
+      "eligible": false
+    },
+    {
+      "type": "usb_c",
+      "status": "reserved",
+      "poeInput": "null",
+      "eligible": false
+    },
+    {
+      "type": "usb_c",
+      "status": "disabled",
+      "poeInput": "missing",
+      "eligible": false
+    },
+    {
+      "type": "usb_c",
+      "status": "disabled",
+      "poeInput": "false",
+      "eligible": false
+    },
+    {
+      "type": "usb_c",
+      "status": "disabled",
+      "poeInput": "true",
+      "eligible": false
+    },
+    {
+      "type": "usb_c",
+      "status": "disabled",
+      "poeInput": "null",
+      "eligible": false
+    },
+    {
+      "type": "usb_c",
+      "status": "faulty",
+      "poeInput": "missing",
+      "eligible": false
+    },
+    {
+      "type": "usb_c",
+      "status": "faulty",
+      "poeInput": "false",
+      "eligible": false
+    },
+    {
+      "type": "usb_c",
+      "status": "faulty",
+      "poeInput": "true",
+      "eligible": false
+    },
+    {
+      "type": "usb_c",
+      "status": "faulty",
+      "poeInput": "null",
+      "eligible": false
+    }
+  ],
+  "counts": {
+    "types": 10,
+    "presets": 33,
+    "categories": 7,
+    "groups": 84,
+    "presetPorts": 452,
+    "faceProbes": 1356,
+    "normalizedFaceRoleRows": 36,
+    "predicatePairs": 144,
+    "predicateAllowed": 88,
+    "poeEligibilityRows": 160
+  },
+  "serialization": {
+    "autoFace": "Editor omits rackclickFace for auto; not a second physical endpoint",
+    "unspecifiedRole": "Editor omits rackclickPowerRole; power input/output only",
+    "rawGn": "Restarts at1 for each definition, not a unique group or port identity"
+  },
+  "limits": [
+    "Predicate result is not physical medium/transceiver/circuit or power certification.",
+    "Only these10RC9types belong to this baseline; later server/catalogue extensions are separate.",
+    "No database, HTTP, browser click, connection persistence, Windows service, VM, installer or manual acceptance measured."
+  ],
+  "schemaVersion": 1,
+  "date": "2026-11-19",
+  "checkpoint": "I-03.01",
+  "status": "reference_enumerated_independently_reviewed",
+  "reference": {
+    "archiveSha256": "2c9fbe0ed44a10381a7c5d05eb0f665660acae0e561730e807b570e8b4893443",
+    "members": {
+      "RackClick-v0.9.0-rc9-Offline.html": "63a60c4b52360211e1ae90b2e38541dc76bf372007219868e7c203af9223ea96",
+      "evidence/integrated-source.jsx": "dda18f60915b0058a8d65329e04464599bb3b3d6e48532dc48efc213328fa7ad"
+    },
+    "rootHtmlUnchanged": true
+  },
+  "definitionGroupIndexIsPersistentId": false,
+  "newServerCompatibilityOrPersistenceClaims": false,
+  "otherCheckpointsCredited": false
+}

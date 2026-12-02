@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "observedAtUtc": "2026-12-01T08:22:34.253650+00:00",
+  "scope": "independent_network_backend_static_review_I07_options1plus2",
+  "status": "static_corrections_observed_runtime_validation_pending",
+  "functionalApproval": false,
+  "candidatePinned": false,
+  "ownership": "evidence/s1-20261201/i07-077-080-implementacion/review-network/",
+  "findings": [
+    {
+      "id": "I07-N01",
+      "severity": "P1",
+      "status": "corrected_in_source_not_built_by_reviewer",
+      "path": "development/server/src/RackClick.Server/InventoryInternalTopologyTransport.cs",
+      "line": 11,
+      "symbol": "InventoryDataDeviceProperties",
+      "title": "Tipo de retorno incompatible con Properties",
+      "observation": "La primera lectura declaraba JsonObject y devolvía Properties(ordinary), que devuelve string. El coordinador corrigió a string; la relectura actual lo confirma.",
+      "proposedVerification": [
+        "Compilar la misma candidata51 desde fuentes finales",
+        "Ejecutar archive-roundtrip para cubrir la llamada de validación de propiedades ordinarias"
+      ],
+      "executedByReviewer": false
+    },
+    {
+      "id": "I07-N02",
+      "severity": "P2",
+      "status": "corrected_in_source_runtime_retest_pending",
+      "path": "development/server/src/RackClick.Server/InventoryInternalTopologyTrace.cs",
+      "line": 134,
+      "symbol": "ProjectTrace",
+      "title": "Un final físico exactamente en256saltos se etiqueta como límite",
+      "observation": "state.Hops.Length>=256 se comprueba antes de calcular next y de clasificar el terminal. Un estado de256saltos sin continuación entra limit_reached aunque no se ha truncado una extensión.",
+      "reproductionProposed": [
+        "Crear128acopladores genéricos, dos puertosRJ45 cada uno, con nodo data1:1 manual.",
+        "Conectar interfaz activa a primer acoplador y cada salida al siguiente:128cables externos; dejar la última salida sin cable.",
+        "Trazar desde la interfaz activa:256saltos, final físico open_end. Trazar en sentido inverso:256saltos, final en interfaz activa documented_path.",
+        "Añadir otro cable desde el último terminal y verificar que una extensión257sí produce limit_reached. Comparar además255."
+      ],
+      "expected": "El límite inclusivo256 permite clasificar un final real de256saltos; sólo se declara límite si hace falta continuar.",
+      "observedBySource": "El guard anticipado devuelve limit_reached para ambos finales reales.",
+      "proposal": "Inspeccionar la ausencia de continuación antes de exigir presupuesto para otro salto, manteniendo cancelación y cotas de expansiones/rutas.",
+      "existingTestGap": "continuity-controls sólo comprueba <=256 en un ciclo; no prueba255/256/257.",
+      "executedByReviewer": false,
+      "initialObservationSourceSha256": "0b66b434a804e2750dbc6a1142435f2e8f79a52d4e02d9b3b7d62f34c9caf43f",
+      "correctedObservationSourceSha256": "c86d1636f98a2862cafce484669132d11f625d261cfde20a8585698c4ae7049e",
+      "correctionObserved": "Guard256 movido después de next.Length==0; terminal físico al límite se clasifica antes de intentar extender."
+    },
+    {
+      "id": "I07-N03",
+      "severity": "P2",
+      "status": "corrected_in_source_runtime_retest_pending",
+      "path": "development/server/src/RackClick.Server/InventoryDataAdministration.cs",
+      "line": 173,
+      "symbol": "ExecuteInventoryData",
+      "title": "Auditoría de archivo v2 registra siempre formato v1",
+      "observation": "El archivo y recibo seleccionan formato2/internalTopologyV1, pero metadata usa format=InventoryDataFormat constante v1 en backup/restore.",
+      "reproductionProposed": [
+        "Crear un mapa tipado por device.update y ejecutar backup administrativo.",
+        "Contrastar archive.format y formatVersion/features de los bytes con audit_event.after_json.format de operationId.",
+        "Restaurar ese archivo en una base/Systemhaus vacío y repetir la comparación para la auditoría restore.",
+        "Repetir control sin topología para conservar formato1."
+      ],
+      "expected": "Archivo, recibo y auditoría declaran RackClickInventoryBackup-v2 para el archivo tipado y v1 para el control legado.",
+      "observedBySource": "La auditoría se serializa con la constante RackClickInventoryBackup-v1 en ambos casos.",
+      "proposal": "Derivar metadata.format de artifact.Format o DataArchiveFormat(imported) y añadir la comparación de auditoría al caso archive-roundtrip.",
+      "executedByReviewer": false,
+      "initialObservationSourceSha256": "8db64a589480839c6afc24c60946ef0102440ef8d7733dc83bcc891a3e5cf8a7",
+      "correctedObservationSourceSha256": "46c6c2e5635efb0d36a0d29fc51c3fec9262be9b99b267c450f0e3a221319481",
+      "correctionObserved": "archiveFormat deriva de artifact.Format o DataArchiveFormat(imported); metadata usa archiveFormat."
+    }
+  ],
+  "openFindings": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 0
+  },
+  "staticCoverage": [
+    {
+      "topic": "Datos1:1/IDC",
+      "observation": "Terminal=UUID existente; dos puertos distintos, unicidad interna bilateral, mismo equipo/ámbito. Matriz interna separada de cable externo. Catálogo sólo por revisión sellada exacta; manual no permite hardware activo."
+    },
+    {
+      "topic": "Caras/no bridge/óptica",
+      "observation": "No hay deducción por face/gn/nombre. Sólo nodos explícitos generan aristas; óptica no materializable sin mapa. AP/switch sin mapa no recibe paso manual de hardware."
+    },
+    {
+      "topic": "AC",
+      "observation": "Inputs1-8 y outputs1-256, typepower/rolesopuestos, selectionunknown. Upstream salida→inputs y cable inlet→outlet; downstream input→outputs y cable outlet→inlet. No arista input→input; feed y energización desconocidos."
+    },
+    {
+      "topic": "Autorización",
+      "observation": "Trace usa ReadAuthorizedSnapshot, revisión If-Match, lockclienteFORSHARE, sesión/lectura antes y después de proyección; endpoint ETag. Snapshot filtrado Systemhaus/cliente y origen ajeno404."
+    },
+    {
+      "topic": "Reserved properties",
+      "observation": "Properties rechaza presencia de key reservada en patch, incluido null. device.update es entrada tipada; hardware limita demás cambios. Plantillas privadas/compartidas usan listas cerradas y no proyectan mapas de instancia."
+    },
+    {
+      "topic": "Transporte",
+      "observation": "Formato2 exige feature/version; legacy con key se rechaza; preview valida catálogo y mapa; inserción conserva IDs. Duplicado remapea nodos y todos sus terminales tras copiar puertos; hardware mantiene restricción previa."
+    },
+    {
+      "topic": "Ciclos/estados",
+      "observation": "Ciclo detectado por UUID visitado; estados y PoE son advertencias, no borrado de topología. Servicio siempre not_verified. Límite inclusivo de saltos necesita N02."
+    }
+  ],
+  "testsExecuted": 0,
+  "buildsExecuted": 0,
+  "runtimeFindingsReproduced": 0,
+  "checksExecuted": [
+    "Lectura directa de contrato/decisión y código/focos de tests",
+    "Razonamiento de dirección, pertenencia, presupuesto y flujos de autorización/transporte",
+    "check_index_coverage4rutas: ausentes del índice; sólo lectura directa, sin reindexar",
+    "Hashes de21fuentes observadas",
+    "Validación documental de informe/JSON/manifiesto"
+  ],
+  "notExecuted": [
+    "Git",
+    "build",
+    "CLR/Node suites",
+    "PostgreSQL",
+    "HTTP",
+    "browser",
+    "trace engine",
+    "VM",
+    "D",
+    "QA",
+    "installations",
+    "services",
+    "web refresh"
+  ],
+  "limitations": [
+    "Fuentes concurrentes observadas; no son manifiesto de candidata51.",
+    "P1 corregido sólo contrastado en fuente; no se atribuye compilación del coordinador.",
+    "P2 tienen ramas/valores deterministas por lectura y repro propuesto; no ejecución nueva.",
+    "SQL051 inspeccionado estáticamente, no prueba de constraints/concurrencia/restore.",
+    "No revisión de frontend ni aprobación de visuales, idiomas, informes o candidata completa.",
+    "Sin cambios de ledger, pesos, topología instalada o resultados de Wascar.",
+    "Los dos P2 se conservan como hallazgos de las fuentes iniciales pinadas. Correcciones posteriores observadas sólo por relectura dirigida; sin convertir TDD/API/PG del coordinador en ejecución del revisor."
+  ],
+  "accounting": {
+    "I07Weight": "0",
+    "creditAdded": "0",
+    "remainingClosureIndex": "43.50/100",
+    "globalEstimateChanged": false
+  },
+  "nextGate": "Reproducción/retests afectados por el coordinador sobre candidata final51 y revisión de sus resultados. No se detectó otro bloqueo network/auth estático; no se cierra80 por esta revisión.",
+  "pendingRetests": [
+    "P1: build de la misma candidata51",
+    "N02: frontera255/256/257 en ambos sentidos",
+    "N03: formato recibo/bytes/auditoría en backup y restorev2, controlv1"
+  ]
+}

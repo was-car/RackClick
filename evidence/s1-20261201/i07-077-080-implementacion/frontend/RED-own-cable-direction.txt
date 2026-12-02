@@ -1,0 +1,113 @@
+TAP version 13
+# (node:12708) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/RackClick_SVR/.local/github-installable-20261112/worktree/development/frontend/src/api.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\C:\\RackClick_SVR\\.local\\github-installable-20261112\\worktree\\development\\frontend\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: typed topology command preserves literal labels, identities and input snapshot
+ok 1 - typed topology command preserves literal labels, identities and input snapshot
+  ---
+  duration_ms: 1.5185
+  type: 'test'
+  ...
+# Subtest: rejects duplicate terminals in either orientation and terminal outside device
+ok 2 - rejects duplicate terminals in either orientation and terminal outside device
+  ---
+  duration_ms: 0.3994
+  type: 'test'
+  ...
+# Subtest: closed data matrix accepts internal RJ45 IDC but never optical analogy
+ok 3 - closed data matrix accepts internal RJ45 IDC but never optical analogy
+  ---
+  duration_ms: 0.267
+  type: 'test'
+  ...
+# Subtest: rejects schema extras, empty names, duplicate node IDs and excessive nodes
+ok 4 - rejects schema extras, empty names, duplicate node IDs and excessive nodes
+  ---
+  duration_ms: 0.2175
+  type: 'test'
+  ...
+# Subtest: removing a saved node requires explicit confirmation, rename preserves node ID
+ok 5 - removing a saved node requires explicit confirmation, rename preserves node ID
+  ---
+  duration_ms: 0.2863
+  type: 'test'
+  ...
+# Subtest: hardware cannot manufacture manual passive data map; catalog intent cannot replace existing map
+ok 6 - hardware cannot manufacture manual passive data map; catalog intent cannot replace existing map
+  ---
+  duration_ms: 0.265
+  type: 'test'
+  ...
+# Subtest: AC alternatives require actual inlet/outlet roles and remain unknown
+ok 7 - AC alternatives require actual inlet/outlet roles and remain unknown
+  ---
+  duration_ms: 0.3802
+  type: 'test'
+  ...
+# Subtest: trace validates current real IDs/routes, scope, revision and documentary status
+ok 8 - trace validates current real IDs/routes, scope, revision and documentary status
+  ---
+  duration_ms: 0.745
+  type: 'test'
+  ...
+# Subtest: trace transport binds actor/revision and discards late actor/abort responses
+ok 9 - trace transport binds actor/revision and discards late actor/abort responses
+  ---
+  duration_ms: 0.626
+  type: 'test'
+  ...
+# Subtest: EN DE ES have identical complete labels and explicit documentary limitations
+ok 10 - EN DE ES have identical complete labels and explicit documentary limitations
+  ---
+  duration_ms: 0.2653
+  type: 'test'
+  ...
+# Subtest: translation applies to face and role only, never user group or terminal labels
+ok 11 - translation applies to face and role only, never user group or terminal labels
+  ---
+  duration_ms: 0.1142
+  type: 'test'
+  ...
+# Subtest: AC trace preserves alternative inputs and rejects an inlet-to-inlet shortcut or claimed active feed
+ok 12 - AC trace preserves alternative inputs and rejects an inlet-to-inlet shortcut or claimed active feed
+  ---
+  duration_ms: 0.3318
+  type: 'test'
+  ...
+# Subtest: external cable hops respect data/AC class and upstream/downstream roles independently of endpoint order
+not ok 13 - external cable hops respect data/AC class and upstream/downstream roles independently of endpoint order
+  ---
+  duration_ms: 0.9114
+  type: 'test'
+  location: 'C:\\RackClick_SVR\\.local\\github-installable-20261112\\worktree\\development\\frontend\\tests\\inventory-internal-topology.test.mjs:26:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/RackClick_SVR/.local/github-installable-20261112/worktree/development/frontend/tests/inventory-internal-topology.test.mjs:26:1096)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 12
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 253.6898

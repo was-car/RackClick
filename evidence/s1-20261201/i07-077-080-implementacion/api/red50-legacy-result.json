@@ -1,0 +1,57 @@
+{
+  "result": "FAIL",
+  "schemaVersion": 50,
+  "startedUtcMeasured": "2026-12-01T08:02:51.523087+00:00",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "externalManifestSha256": "120919074a8b8591f16e3676d68838808bbc979183426edbcb9a3eff5fc1acb7",
+  "serverSha256": "e66b56d22ee7bec817474ca20a4951b8f3daf099972e63439ed47555737de3f2",
+  "frontendSha256": "5294fd87a263ec700a4901466535070f270b0db943f69997a62985cb128f4c0e",
+  "candidateFileCount": 78,
+  "sourcePins": {
+    "development/server/tests/test_i07_topology_api.py": "e654ed760d5bc7a2e418b86bb05a6908e7eb8eeee116e2f9308d677f390ffcea",
+    "development/server/tests/test_i03_faces_gui.py": "ee3d20a9de241d2d86f740de2df3253bf2bc152945ef83cdf2f7a0a2b82c8943",
+    "development/server/tests/test_i03_group_role_matrix.py": "125e84ad480c50ebadb9bd2c0a57edb12352a662d4f6b8d87a85e8eaadf3c92e",
+    "development/server/tests/test_inventory_postgres.py": "44cba628bed789f6c8a3581199d99308ccd29fbf4cf904f0cbb3ce4c32148394",
+    "development/server/tests/pg_support.py": "fa5da11b657660f5335b6b5aef17387f8d0ceca5a1b0b095d2b4a09c8cdb1de5",
+    "development/server/tests/test_postgres.py": "7d996c1dbea61f249fd2313fbeb9ebe4b76b40d19fc8ce4aed12dd0329127f3d"
+  },
+  "selectedCases": [
+    "legacy-reserved"
+  ],
+  "fixture": "New synthetic PG17 bootstrap; mutations and reads use real HTTP",
+  "freshCluster": true,
+  "restrictedRuntime": true,
+  "separateOwner": true,
+  "buildExecuted": false,
+  "productModified": false,
+  "installed": false,
+  "edgeStarted": false,
+  "dAccessed": false,
+  "vmAccessed": false,
+  "realQaAccessed": false,
+  "testsRun": 1,
+  "failures": 1,
+  "errors": 0,
+  "cases": [
+    {
+      "test": "__main__.TopologyApi.test_legacy_archive_must_reject_reserved_map_instead_of_promoting_it",
+      "status": "failed",
+      "elapsedSeconds": 6.703
+    }
+  ],
+  "observations": [
+    {
+      "case": "test_legacy_archive_must_reject_reserved_map_instead_of_promoting_it",
+      "legacyControlStatus": 200,
+      "reservedLegacyStatus": 200,
+      "fixtureSchema": 50,
+      "plausibleMapOnlyDifference": true
+    }
+  ],
+  "postgresql": "17.11",
+  "candidateUnchanged": true,
+  "labStopped": true,
+  "serversStopped": true,
+  "seconds": 17.0,
+  "testSourceSha256": "e654ed760d5bc7a2e418b86bb05a6908e7eb8eeee116e2f9308d677f390ffcea"
+}

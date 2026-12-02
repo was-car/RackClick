@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-01",
+  "reviewer": "i06_review_20261201",
+  "independentFromImplementers": true,
+  "verdict": "PASS_TECHNICAL_I06",
+  "openP0": 0,
+  "openP1": 0,
+  "openP2": 0,
+  "severityScope": "Only steps72-76 and external I06 technical closure; not a release or installation approval",
+  "checkpoints": [
+    {"id": "I-06.01", "step": 72, "verdict": "PASS", "evidence": ["docs/SOPORTE-OBJETOS-SALA-I06.json", "docs/SOPORTE-OBJETOS-SALA-I06.md", "evidence/s1-20261201/i06-072-076/SOPORTE-API50.json"]},
+    {"id": "I-06.03", "step": 73, "verdict": "PASS", "evidence": ["evidence/s1-20261201/i06-072-076/routes50/result.json", "evidence/s1-20261201/i06-072-076/review/route-oracle50-01.json"]},
+    {"id": "I-06.04", "step": 74, "verdict": "PASS", "evidence": ["docs/SOPORTE-OBJETOS-SALA-I06.json", "evidence/s1-20261201/i06-072-076/SOPORTE-API50.json"]},
+    {"id": "I-06.05", "step": 75, "verdict": "PASS", "reason": "No deferral proposed; external contracted scope preserved; I07 remains four pending checkpoints of zero weight"},
+    {"id": "I-06.06", "step": 76, "verdict": "PASS", "evidence": ["docs/PASOS-072-076-CIERRE-OBJETOS-SALA.md", "docs/QA-I06-LOCAL.json", "GUIA-QA-I06.html", "evidence/s1-20261201/i06-072-076/qa-entry/lifecycle.json", "evidence/s1-20261201/i06-072-076/review/accounting-proposed-01.json"]}
+  ],
+  "completeCriterion": {
+    "text": "Operaciones externas de Dose/final probadas como objetos de sala con topología/ámbitos exactos y QA; cualquier aplazamiento tiene decisión expresa.",
+    "verdict": "PASS_TECHNICAL",
+    "manualWascarAcceptance": false,
+    "installedIntegrationApproved": false,
+    "i0602Recredited": false,
+    "i07DecisionChanged": false
+  },
+  "candidate": {
+    "schema": 50,
+    "files": 78,
+    "serverSha256": "e66b56d22ee7bec817474ca20a4951b8f3daf099972e63439ed47555737de3f2",
+    "frontendSha256": "5294fd87a263ec700a4901466535070f270b0db943f69997a62985cb128f4c0e",
+    "manifestSha256": "120919074a8b8591f16e3676d68838808bbc979183426edbcb9a3eff5fc1acb7",
+    "sql050Sha256": "70d3d4eccb3d45b31c474f85f6863e6c5ee2c7d1a3a910b4b8f2924828a8638c"
+  },
+  "ownVerification": {
+    "runtimeProductTestsExecuted": false,
+    "postgresqlExecuted": false,
+    "edgeExecuted": false,
+    "buildExecuted": false,
+    "routeOracle50Checks": 20,
+    "routeOracle50RejectedMutations": 13,
+    "precreditAccountingChecks": 9,
+    "proposedAccountingChecks": 9,
+    "oldAndNewCandidateHashesMeasured": true,
+    "historical001To049Exact": true,
+    "ownArtifacts": ["route-oracle-01.json", "route-oracle50-01.json", "candidate-check-01.json", "candidate50-check-01.json", "accounting-precredit-02.json", "accounting-proposed-01.json"]
+  },
+  "receivedExecutions": {
+    "supportApi50": "8/8 PASS; PG17.11; 140.953s",
+    "routes50": "PASS; Edge/PG17.11; 48.672s; 14-table negative equality",
+    "fields50": "PASS; 16 GUI commits; 7 atomic negatives; 42.438s",
+    "nativeMigrationGrants50": "8/8 CLR PASS from source48; 32.891s",
+    "inverse50": "2/2 PASS; native preview/ACK Undo/Redo; 9 structural HTTP negatives; 50.984s",
+    "manualEntryLifecycle": "PASS; four scoped accounts; 14 tables exact; 65.5s; stopped with data retained"
+  },
+  "closedFindings": [
+    {"severity": "P1", "id": "I06-AP-MOVE", "resolution": "Original hardware guard and later journal49 guard corrected through narrow C# path plus additive050; final50 verified through commit, inverse and GUI"},
+    {"severity": "P2", "id": "I06-CANDIDATE-METADATA", "resolution": "Intermediate inherited date/build flag corrected before trials; original49 retained; final50 provenance and manifest measured"}
+  ],
+  "limits": [
+    "No native SQL forged-journal mutation matrix executed or credited; inverse receipt anticipatory annotation corrected by ACLARACIONES.md without changing frozen receipt",
+    "One U7 Outdoor profile tested, not every room hardware model or rack assembly",
+    "Two CSV and one complete customer HTML/es, not every report format/language",
+    "Previously read DOM cards/cables may remain until reload; downloaded files remain local; current protected requests denied",
+    "No internal terminal/pass-through decision, implicit Dose circuit or radio socket; I07 unchanged",
+    "Loopback laboratory MFA disabled only in its host; no installed HTTPS/MFA or Windows reboot",
+    "Installer and backup-reader paths still fixed49 not promoted; no complete restore50 or release approval",
+    "No Wascar manual acceptance, D/VM access, previous QA modification, commits, publication or installation by reviewer"
+  ],
+  "creditProposal": {
+    "eligibleForCoordinatorApplication": true,
+    "appliedByReviewer": false,
+    "checkpointIds": ["I-06.01", "I-06.03", "I-06.04", "I-06.05", "I-06.06"],
+    "eachOriginalWeight": "5/12",
+    "delta": "25/12",
+    "before": "497/12",
+    "proposedAfter": "87/2",
+    "closureRemainingIndexBefore": "41.42/100",
+    "closureRemainingIndexProposedAfter": "43.50/100",
+    "other52TasksExact": true,
+    "i0602Exact": true,
+    "i07Exact": true,
+    "allCheckpointTextsWeightsAndFingerprintExact": true,
+    "originalQaCasesExact": 195,
+    "newQaCasesPlanned": ["QA-196", "QA-197", "QA-198", "QA-199", "QA-200"],
+    "newGlobalProductPercentage": false
+  },
+  "postApplicationVerificationPending": true,
+  "report": "evidence/s1-20261201/i06-072-076/review/DICTAMEN-FINAL.md"
+}

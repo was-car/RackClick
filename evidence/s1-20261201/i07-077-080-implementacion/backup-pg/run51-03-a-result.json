@@ -1,0 +1,95 @@
+{
+  "result": "PASS",
+  "schemaVersion": 51,
+  "startedUtcMeasured": "2026-12-01T08:33:56.162462+00:00",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "externalManifestSha256": "643e7e53e911de5d32c0bae651e652322f471b5aded45e77fb6bb15d26ce322e",
+  "serverSha256": "43ab34fdd85af155fe4e3d6304596a87362e7de88bf2471ecd8d38059bdaef73",
+  "candidateFileCount": 79,
+  "selectedCases": [
+    "backup",
+    "concurrency"
+  ],
+  "sourcePins": {
+    "development/server/tests/test_i07_topology_backup_pg.py": "03ba6d87b49dbf61925f2aaa16a31771a1878763f3873a9b0075c65fc3e7159c",
+    "development/server/tests/test_i07_topology_api.py": "d221701f4599d1ff172169e3ef1a276bea93b463e9d3b5ceb156e1f5d938a032",
+    "development/server/tests/test_i03_faces_gui.py": "ee3d20a9de241d2d86f740de2df3253bf2bc152945ef83cdf2f7a0a2b82c8943",
+    "development/server/tests/test_i03_group_role_matrix.py": "125e84ad480c50ebadb9bd2c0a57edb12352a662d4f6b8d87a85e8eaadf3c92e",
+    "development/server/tests/test_inventory_postgres.py": "44cba628bed789f6c8a3581199d99308ccd29fbf4cf904f0cbb3ce4c32148394",
+    "development/server/tests/pg_support.py": "fa5da11b657660f5335b6b5aef17387f8d0ceca5a1b0b095d2b4a09c8cdb1de5",
+    "development/server/tests/test_postgres.py": "7d996c1dbea61f249fd2313fbeb9ebe4b76b40d19fc8ce4aed12dd0329127f3d"
+  },
+  "freshCluster": true,
+  "restrictedRuntime": true,
+  "separateOwner": true,
+  "buildExecuted": false,
+  "productModified": false,
+  "installed": false,
+  "edgeStarted": false,
+  "dAccessed": false,
+  "vmAccessed": false,
+  "realQaAccessed": false,
+  "testsRun": 2,
+  "failures": 0,
+  "errors": 0,
+  "cases": [
+    {
+      "test": "__main__.TopologyBackupPg.test_native_custom_dump_new_owner_restore_replay_undo_redo_and_trace",
+      "status": "passed",
+      "elapsedSeconds": 19.563
+    },
+    {
+      "test": "__main__.TopologyBackupPg.test_runtime_rc_owner_lock_and_rr_rejection_preserve_committed_state",
+      "status": "passed",
+      "elapsedSeconds": 10.391
+    }
+  ],
+  "observations": [
+    {
+      "case": "backup",
+      "customPgDump": true,
+      "newEmptyDatabaseAndOwner": true,
+      "noOwnerNoAclRestore": true,
+      "exactNonQueueTables": 70,
+      "exactRows": 5010,
+      "queueSourceRows": 20,
+      "queueRestoredRows": 0,
+      "journalParts": 132,
+      "schemaReceipts": 51,
+      "sourceDataSha256": "5950c5bbe596aadd4ec68904a4198b674f824cb92b09710633e2905b1de82a55",
+      "restoredDataSha256": "5950c5bbe596aadd4ec68904a4198b674f824cb92b09710633e2905b1de82a55",
+      "archiveBytes": 793254,
+      "archiveSha256": "8a9b433f8186cf4adcd616d2c16ab63d39672510236a4a786aa4901184d4288f",
+      "nativeValidation": {
+        "groups": 0,
+        "journals": 10,
+        "operations": 10,
+        "sources": 0,
+        "historicalConsents": 0
+      },
+      "restrictedRuntime": true,
+      "freshLogin": true,
+      "replayExact": true,
+      "undoRedoAfterRestore": true,
+      "traceAfterRestore": true,
+      "sourceUnchanged": true
+    },
+    {
+      "case": "concurrency",
+      "twoRestrictedRuntimeSessions": true,
+      "rcWaitObservedInPgStatActivity": true,
+      "rejectedRetypeSqlState": "23514",
+      "rrDeviceSqlState": "25001",
+      "rrChildSqlState": "25001",
+      "committedInventoryJournalExact": true,
+      "ownerXminUnchangedByChild": true,
+      "stateSha256": "6a4c7065bcf5ba4b90c2bc308b65b1b0a6cf3d0625b3ebfe44f4f86319cee04d"
+    }
+  ],
+  "postgresql": "17.11",
+  "candidateUnchanged": true,
+  "labStopped": true,
+  "serversStopped": true,
+  "seconds": 40.219,
+  "testSourceSha256": "03ba6d87b49dbf61925f2aaa16a31771a1878763f3873a9b0075c65fc3e7159c"
+}

@@ -105,15 +105,17 @@ public sealed partial class PostgresStore
         // Any pre-existing challenge must not straddle a recovery-code rotation.
         await MfaStore.RevokePendingChallenges(db, tx, actor.HouseId, actor.Id, ct);
         long next = checked(revision + 1);
-        await using (var update = Command(db, tx, "UPDATE systemhaus SET revision=@next WHERE id=@house", ("next", next), ("house", actor.HouseId)))
-            await update.ExecuteNonQueryAsync(ct);
+        long observedHouse;
+        await using (var update = Command(db, tx, "UPDATE systemhaus SET revision=@next WHERE id=@house RETURNING revision", ("next", next), ("house", actor.HouseId)))
+            observedHouse = (long)(await update.ExecuteScalarAsync(ct) ?? throw new InvalidOperationException("MFA Systemhaus missing."));
         var safe = new MfaRecoveryCodesGeneration(actor.Id, requestId, codes.Length, next, false, null);
         string receiptJson = JsonSerializer.Serialize(safe, Json);
         await using (var audit = Command(db, tx, """
             INSERT INTO audit_event(id,systemhaus_id,actor_id,request_id,action,resource_id,before_json,after_json)
             VALUES(@id,@house,@actor,@request,'auth.mfa.recovery_codes.generated',@actor,NULL,CAST(@after AS jsonb))
             """, ("id", Guid.NewGuid()), ("house", actor.HouseId), ("actor", actor.Id), ("request", requestId),
-            ("after", JsonSerializer.Serialize(new { remaining = codes.Length, invalidated }, Json))))
+            ("after", JsonSerializer.Serialize(new { remaining = codes.Length, invalidated,
+                revisionScope = "systemhaus", revisionBefore = revision, revisionAfter = observedHouse }, Json))))
             await audit.ExecuteNonQueryAsync(ct);
         await using (var receipt = Command(db, tx, """
             INSERT INTO operation(systemhaus_id,actor_id,request_id,request_hash,result_json)

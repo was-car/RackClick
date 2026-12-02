@@ -1,0 +1,4577 @@
+{
+  "deliveryDate": "2026-11-30",
+  "actualMeasuredUtc": "2026-11-30T22:23:20.357Z",
+  "nodeVersion": "v24.21.0",
+  "result": "PASS",
+  "sourcePins": {
+    "development/frontend/src/poe-budget.ts": "c077b04283b3d96213d3488eea4e55aa2e31d6b46b0868257db68fa84e4efa94",
+    "development/frontend/tests/poe-budget.test.mjs": "9aa996f3c84d8ff6bf6f66f992e0dee70394a98b4381ad6a6719c18406f079a0",
+    "development/frontend/src/PoeBudgetSummary.jsx": "a78b93082666ca533d517c6ee9778c8c9250eab501f1b6b88b61156b393fdc47",
+    "development/catalog/rc9-catalog.json": "764aa2d016057bc8232f86d4b82a5ef7c156667e906460d1b6bdef51ffcfcd92"
+  },
+  "referencePins": {
+    "adopted-source.jsx": "dda18f60915b0058a8d65329e04464599bb3b3d6e48532dc48efc213328fa7ad",
+    "adopted.html": "63a60c4b52360211e1ae90b2e38541dc76bf372007219868e7c203af9223ea96"
+  },
+  "ranges": [
+    {
+      "file": "adopted-source.jsx",
+      "startLine": 45,
+      "endLine": 47,
+      "sha256": "09436d5fe028bf3ef12af200360bc975e9a9d504453457c936cebe123801bb2e"
+    },
+    {
+      "file": "adopted.html",
+      "startLine": 494,
+      "endLine": 504,
+      "sha256": "c7e4acc7f62771381db92876e9fc216595603f8e1ac1b22f2af9e95f0909d998"
+    }
+  ],
+  "claims": {
+    "pureNodeOnly": true,
+    "browserExecuted": false,
+    "postgresqlExecuted": false,
+    "buildExecuted": false,
+    "installationExecuted": false,
+    "productModified": false,
+    "newDevelopmentTestFile": false
+  },
+  "counts": {
+    "boundaryScenarios": 19,
+    "eligibility": 368,
+    "rc9Eligibility": 160,
+    "modernAdditionalEligibility": 208,
+    "invalidScalars": 6,
+    "presetRows": 99
+  },
+  "rows": [
+    {
+      "id": "empty-null",
+      "device": {},
+      "ports": [],
+      "expected": {
+        "sum": 0,
+        "unknown": 0,
+        "eligible": 0,
+        "budget": null,
+        "exceeded": false,
+        "incomplete": true
+      },
+      "actual": {
+        "sum": 0,
+        "unknown": 0,
+        "eligible": 0,
+        "budget": null,
+        "exceeded": false,
+        "incomplete": true
+      },
+      "referenceStats": {
+        "sum": 0,
+        "unknown": 0,
+        "eligible": 0
+      },
+      "sameSumAsReference": true,
+      "inputsUnchanged": true
+    },
+    {
+      "id": "empty-zero",
+      "device": {
+        "poeBudget": 0
+      },
+      "ports": [],
+      "expected": {
+        "sum": 0,
+        "unknown": 0,
+        "eligible": 0,
+        "budget": 0,
+        "exceeded": false,
+        "incomplete": false
+      },
+      "actual": {
+        "sum": 0,
+        "unknown": 0,
+        "eligible": 0,
+        "budget": 0,
+        "exceeded": false,
+        "incomplete": false
+      },
+      "referenceStats": {
+        "sum": 0,
+        "unknown": 0,
+        "eligible": 0
+      },
+      "sameSumAsReference": true,
+      "inputsUnchanged": true
+    },
+    {
+      "id": "known-zero",
+      "device": {
+        "poeBudget": 0
+      },
+      "ports": [
+        {
+          "type": "rj45",
+          "poe": true,
+          "watts": 0
+        }
+      ],
+      "expected": {
+        "sum": 0,
+        "unknown": 0,
+        "eligible": 1,
+        "budget": 0,
+        "exceeded": false,
+        "incomplete": false
+      },
+      "actual": {
+        "sum": 0,
+        "unknown": 0,
+        "eligible": 1,
+        "budget": 0,
+        "exceeded": false,
+        "incomplete": false
+      },
+      "referenceStats": {
+        "sum": 0,
+        "unknown": 0,
+        "eligible": 1
+      },
+      "sameSumAsReference": true,
+      "inputsUnchanged": true
+    },
+    {
+      "id": "heterogeneous-at-limit",
+      "device": {
+        "poeBudget": 90
+      },
+      "ports": [
+        {
+          "type": "rj45",
+          "poe": true,
+          "watts": 0
+        },
+        {
+          "type": "rj45",
+          "poe": true,
+          "watts": 1.25
+        },
+        {
+          "type": "rj45",
+          "poe": true,
+          "watts": 2.5
+        },
+        {
+          "type": "rj45",
+          "poe": true,
+          "watts": 86.25
+        }
+      ],
+      "expected": {
+        "sum": 90,
+        "unknown": 0,
+        "eligible": 4,
+        "budget": 90,
+        "exceeded": false,
+        "incomplete": false
+      },
+      "actual": {
+        "sum": 90,
+        "unknown": 0,
+        "eligible": 4,
+        "budget": 90,
+        "exceeded": false,
+        "incomplete": false
+      },
+      "referenceStats": {
+        "sum": 90,
+        "unknown": 0,
+        "eligible": 4
+      },
+      "sameSumAsReference": true,
+      "inputsUnchanged": true
+    },
+    {
+      "id": "heterogeneous-excess",
+      "device": {
+        "poeBudget": 7
+      },
+      "ports": [
+        {
+          "type": "rj45",
+          "poe": true,
+          "watts": 5
+        },
+        {
+          "type": "rj45",
+          "poe": true,
+          "watts": 2.5
+        }
+      ],
+      "expected": {
+        "sum": 7.5,
+        "unknown": 0,
+        "eligible": 2,
+        "budget": 7,
+        "exceeded": true,
+        "incomplete": false
+      },
+      "actual": {
+        "sum": 7.5,
+        "unknown": 0,
+        "eligible": 2,
+        "budget": 7,
+        "exceeded": true,
+        "incomplete": false
+      },
+      "referenceStats": {
+        "sum": 7.5,
+        "unknown": 0,
+        "eligible": 2
+      },
+      "sameSumAsReference": true,
+      "inputsUnchanged": true
+    },
+    {
+      "id": "unknown-is-not-zero",
+      "device": {
+        "poeBudget": 0
+      },
+      "ports": [
+        {
+          "type": "rj45",
+          "poe": true,
+          "watts": null
+        },
+        {
+          "type": "rj45",
+          "poe": true,
+          "watts": 0
+        }
+      ],
+      "expected": {
+        "sum": 0,
+        "unknown": 1,
+        "eligible": 2,
+        "budget": 0,
+        "exceeded": false,
+        "incomplete": true
+      },
+      "actual": {
+        "sum": 0,
+        "unknown": 1,
+        "eligible": 2,
+        "budget": 0,
+        "exceeded": false,
+        "incomplete": true
+      },
+      "referenceStats": {
+        "sum": 0,
+        "unknown": 1,
+        "eligible": 2
+      },
+      "sameSumAsReference": true,
+      "inputsUnchanged": true
+    },
+    {
+      "id": "known-positive-zero-budget",
+      "device": {
+        "poeBudget": 0
+      },
+      "ports": [
+        {
+          "type": "rj45",
+          "poe": true,
+          "watts": 5
+        }
+      ],
+      "expected": {
+        "sum": 5,
+        "unknown": 0,
+        "eligible": 1,
+        "budget": 0,
+        "exceeded": true,
+        "incomplete": false
+      },
+      "actual": {
+        "sum": 5,
+        "unknown": 0,
+        "eligible": 1,
+        "budget": 0,
+        "exceeded": true,
+        "incomplete": false
+      },
+      "referenceStats": {
+        "sum": 5,
+        "unknown": 0,
+        "eligible": 1
+      },
+      "sameSumAsReference": true,
+      "inputsUnchanged": true
+    },
+    {
+      "id": "null-budget",
+      "device": {
+        "poeBudget": null
+      },
+      "ports": [
+        {
+          "type": "rj45",
+          "poe": true,
+          "watts": 5
+        }
+      ],
+      "expected": {
+        "sum": 5,
+        "unknown": 0,
+        "eligible": 1,
+        "budget": null,
+        "exceeded": false,
+        "incomplete": true
+      },
+      "actual": {
+        "sum": 5,
+        "unknown": 0,
+        "eligible": 1,
+        "budget": null,
+        "exceeded": false,
+        "incomplete": true
+      },
+      "referenceStats": {
+        "sum": 5,
+        "unknown": 0,
+        "eligible": 1
+      },
+      "sameSumAsReference": true,
+      "inputsUnchanged": true
+    },
+    {
+      "id": "mixed-poe-off-ac-disabled-faulty",
+      "device": {
+        "poeBudget": 7.5
+      },
+      "ports": [
+        {
+          "type": "rj45",
+          "poe": true,
+          "watts": null
+        },
+        {
+          "type": "rj45",
+          "poe": true,
+          "watts": 0
+        },
+        {
+          "type": "rj45",
+          "poe": false,
+          "watts": 9.5
+        },
+        {
+          "type": "power",
+          "poe": true,
+          "watts": 90
+        },
+        {
+          "type": "rj45",
+          "poe": true,
+          "watts": 5,
+          "status": "disabled"
+        },
+        {
+          "type": "rj45",
+          "poe": true,
+          "watts": 2.5,
+          "status": "faulty"
+        }
+      ],
+      "expected": {
+        "sum": 7.5,
+        "unknown": 1,
+        "eligible": 4,
+        "budget": 7.5,
+        "exceeded": false,
+        "incomplete": true
+      },
+      "actual": {
+        "sum": 7.5,
+        "unknown": 1,
+        "eligible": 4,
+        "budget": 7.5,
+        "exceeded": false,
+        "incomplete": true
+      },
+      "referenceStats": {
+        "sum": 7.5,
+        "unknown": 1,
+        "eligible": 4
+      },
+      "sameSumAsReference": true,
+      "inputsUnchanged": true
+    },
+    {
+      "id": "legacy-defaults",
+      "device": {
+        "poeBudget": 10
+      },
+      "ports": [
+        {
+          "type": "rj45_poe",
+          "watts": 2.5
+        },
+        {
+          "type": "rj45_poe",
+          "poe": null,
+          "watts": 2.5
+        },
+        {
+          "type": "rj45",
+          "watts": 90
+        },
+        {
+          "type": "rj45",
+          "poe": null,
+          "watts": 90
+        },
+        {
+          "type": "rj45_poe",
+          "poe": false,
+          "watts": 90
+        }
+      ],
+      "expected": {
+        "sum": 5,
+        "unknown": 0,
+        "eligible": 2,
+        "budget": 10,
+        "exceeded": false,
+        "incomplete": false
+      },
+      "actual": {
+        "sum": 5,
+        "unknown": 0,
+        "eligible": 2,
+        "budget": 10,
+        "exceeded": false,
+        "incomplete": false
+      },
+      "referenceStats": {
+        "sum": 5,
+        "unknown": 0,
+        "eligible": 2
+      },
+      "sameSumAsReference": true,
+      "inputsUnchanged": true
+    },
+    {
+      "id": "decimal-equality",
+      "device": {
+        "poeBudget": 0.3
+      },
+      "ports": [
+        {
+          "type": "rj45",
+          "poe": true,
+          "watts": 0.1
+        },
+        {
+          "type": "rj45",
+          "poe": true,
+          "watts": 0.2
+        }
+      ],
+      "expected": {
+        "sum": 0.3,
+        "unknown": 0,
+        "eligible": 2,
+        "budget": 0.3,
+        "exceeded": false,
+        "incomplete": false
+      },
+      "actual": {
+        "sum": 0.3,
+        "unknown": 0,
+        "eligible": 2,
+        "budget": 0.3,
+        "exceeded": false,
+        "incomplete": false
+      },
+      "referenceStats": {
+        "sum": 0.30000000000000004,
+        "unknown": 0,
+        "eligible": 2
+      },
+      "sameSumAsReference": false,
+      "inputsUnchanged": true
+    },
+    {
+      "id": "represented-decimal-excess",
+      "device": {
+        "poeBudget": 0.3
+      },
+      "ports": [
+        {
+          "type": "rj45",
+          "poe": true,
+          "watts": 0.1
+        },
+        {
+          "type": "rj45",
+          "poe": true,
+          "watts": 0.20000000000000004
+        }
+      ],
+      "expected": {
+        "sum": 0.30000000000000004,
+        "unknown": 0,
+        "eligible": 2,
+        "budget": 0.3,
+        "exceeded": true,
+        "incomplete": false
+      },
+      "actual": {
+        "sum": 0.30000000000000004,
+        "unknown": 0,
+        "eligible": 2,
+        "budget": 0.3,
+        "exceeded": true,
+        "incomplete": false
+      },
+      "referenceStats": {
+        "sum": 0.30000000000000004,
+        "unknown": 0,
+        "eligible": 2
+      },
+      "sameSumAsReference": true,
+      "inputsUnchanged": true
+    },
+    {
+      "id": "watts-upper-input-boundary",
+      "device": {
+        "poeBudget": 90
+      },
+      "ports": [
+        {
+          "type": "rj45",
+          "poe": true,
+          "watts": 90
+        }
+      ],
+      "expected": {
+        "sum": 90,
+        "unknown": 0,
+        "eligible": 1,
+        "budget": 90,
+        "exceeded": false,
+        "incomplete": false
+      },
+      "actual": {
+        "sum": 90,
+        "unknown": 0,
+        "eligible": 1,
+        "budget": 90,
+        "exceeded": false,
+        "incomplete": false
+      },
+      "referenceStats": {
+        "sum": 90,
+        "unknown": 0,
+        "eligible": 1
+      },
+      "sameSumAsReference": true,
+      "inputsUnchanged": true
+    },
+    {
+      "id": "budget-upper-server-boundary",
+      "device": {
+        "poeBudget": 999999
+      },
+      "ports": [
+        {
+          "type": "rj45",
+          "poe": true,
+          "watts": 90
+        }
+      ],
+      "expected": {
+        "sum": 90,
+        "unknown": 0,
+        "eligible": 1,
+        "budget": 999999,
+        "exceeded": false,
+        "incomplete": false
+      },
+      "actual": {
+        "sum": 90,
+        "unknown": 0,
+        "eligible": 1,
+        "budget": 999999,
+        "exceeded": false,
+        "incomplete": false
+      },
+      "referenceStats": {
+        "sum": 90,
+        "unknown": 0,
+        "eligible": 1
+      },
+      "sameSumAsReference": true,
+      "inputsUnchanged": true
+    },
+    {
+      "id": "above-watts-input-range-summary-is-not-validator",
+      "device": {
+        "poeBudget": 90
+      },
+      "ports": [
+        {
+          "type": "rj45",
+          "poe": true,
+          "watts": 90.1
+        }
+      ],
+      "expected": {
+        "sum": 90.1,
+        "unknown": 0,
+        "eligible": 1,
+        "budget": 90,
+        "exceeded": true,
+        "incomplete": false
+      },
+      "actual": {
+        "sum": 90.1,
+        "unknown": 0,
+        "eligible": 1,
+        "budget": 90,
+        "exceeded": true,
+        "incomplete": false
+      },
+      "referenceStats": {
+        "sum": 90.1,
+        "unknown": 0,
+        "eligible": 1
+      },
+      "sameSumAsReference": true,
+      "inputsUnchanged": true
+    },
+    {
+      "id": "above-budget-input-range-summary-is-not-validator",
+      "device": {
+        "poeBudget": 1000000
+      },
+      "ports": [
+        {
+          "type": "rj45",
+          "poe": true,
+          "watts": 90
+        }
+      ],
+      "expected": {
+        "sum": 90,
+        "unknown": 0,
+        "eligible": 1,
+        "budget": 1000000,
+        "exceeded": false,
+        "incomplete": false
+      },
+      "actual": {
+        "sum": 90,
+        "unknown": 0,
+        "eligible": 1,
+        "budget": 1000000,
+        "exceeded": false,
+        "incomplete": false
+      },
+      "referenceStats": {
+        "sum": 90,
+        "unknown": 0,
+        "eligible": 1
+      },
+      "sameSumAsReference": true,
+      "inputsUnchanged": true
+    },
+    {
+      "id": "scientific-equality",
+      "device": {
+        "poeBudget": 3e-7
+      },
+      "ports": [
+        {
+          "type": "rj45",
+          "poe": true,
+          "watts": 1e-7
+        },
+        {
+          "type": "rj45",
+          "poe": true,
+          "watts": 2e-7
+        }
+      ],
+      "expected": {
+        "sum": 3e-7,
+        "unknown": 0,
+        "eligible": 2,
+        "budget": 3e-7,
+        "exceeded": false,
+        "incomplete": false
+      },
+      "actual": {
+        "sum": 3e-7,
+        "unknown": 0,
+        "eligible": 2,
+        "budget": 3e-7,
+        "exceeded": false,
+        "incomplete": false
+      },
+      "referenceStats": {
+        "sum": 3e-7,
+        "unknown": 0,
+        "eligible": 2
+      },
+      "sameSumAsReference": true,
+      "inputsUnchanged": true
+    },
+    {
+      "id": "rounded-display-still-exact-comparison-outside-input-range",
+      "device": {
+        "poeBudget": 1e+308
+      },
+      "ports": [
+        {
+          "type": "rj45",
+          "poe": true,
+          "watts": 1e+308
+        },
+        {
+          "type": "rj45",
+          "poe": true,
+          "watts": 5e-324
+        }
+      ],
+      "expected": {
+        "sum": 1e+308,
+        "unknown": 0,
+        "eligible": 2,
+        "budget": 1e+308,
+        "exceeded": true,
+        "incomplete": false
+      },
+      "actual": {
+        "sum": 1e+308,
+        "unknown": 0,
+        "eligible": 2,
+        "budget": 1e+308,
+        "exceeded": true,
+        "incomplete": false
+      },
+      "referenceStats": {
+        "sum": 1e+308,
+        "unknown": 0,
+        "eligible": 2
+      },
+      "sameSumAsReference": true,
+      "inputsUnchanged": true
+    },
+    {
+      "id": "smallest-subnormal-equality",
+      "device": {
+        "poeBudget": 1e-323
+      },
+      "ports": [
+        {
+          "type": "rj45",
+          "poe": true,
+          "watts": 5e-324
+        },
+        {
+          "type": "rj45",
+          "poe": true,
+          "watts": 5e-324
+        }
+      ],
+      "expected": {
+        "sum": 1e-323,
+        "unknown": 0,
+        "eligible": 2,
+        "budget": 1e-323,
+        "exceeded": false,
+        "incomplete": false
+      },
+      "actual": {
+        "sum": 1e-323,
+        "unknown": 0,
+        "eligible": 2,
+        "budget": 1e-323,
+        "exceeded": false,
+        "incomplete": false
+      },
+      "referenceStats": {
+        "sum": 1e-323,
+        "unknown": 0,
+        "eligible": 2
+      },
+      "sameSumAsReference": true,
+      "inputsUnchanged": true
+    }
+  ],
+  "eligibility": [
+    {
+      "type": "rj45",
+      "status": "free",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "rj45",
+      "status": "free",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "rj45",
+      "status": "free",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "rj45",
+      "status": "free",
+      "poe": "true",
+      "expected": true,
+      "actual": true,
+      "definedInRc9": true
+    },
+    {
+      "type": "rj45",
+      "status": "reserved",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "rj45",
+      "status": "reserved",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "rj45",
+      "status": "reserved",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "rj45",
+      "status": "reserved",
+      "poe": "true",
+      "expected": true,
+      "actual": true,
+      "definedInRc9": true
+    },
+    {
+      "type": "rj45",
+      "status": "disabled",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "rj45",
+      "status": "disabled",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "rj45",
+      "status": "disabled",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "rj45",
+      "status": "disabled",
+      "poe": "true",
+      "expected": true,
+      "actual": true,
+      "definedInRc9": true
+    },
+    {
+      "type": "rj45",
+      "status": "faulty",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "rj45",
+      "status": "faulty",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "rj45",
+      "status": "faulty",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "rj45",
+      "status": "faulty",
+      "poe": "true",
+      "expected": true,
+      "actual": true,
+      "definedInRc9": true
+    },
+    {
+      "type": "rj45_poe",
+      "status": "free",
+      "poe": "missing",
+      "expected": true,
+      "actual": true,
+      "definedInRc9": true
+    },
+    {
+      "type": "rj45_poe",
+      "status": "free",
+      "poe": "null",
+      "expected": true,
+      "actual": true,
+      "definedInRc9": true
+    },
+    {
+      "type": "rj45_poe",
+      "status": "free",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "rj45_poe",
+      "status": "free",
+      "poe": "true",
+      "expected": true,
+      "actual": true,
+      "definedInRc9": true
+    },
+    {
+      "type": "rj45_poe",
+      "status": "reserved",
+      "poe": "missing",
+      "expected": true,
+      "actual": true,
+      "definedInRc9": true
+    },
+    {
+      "type": "rj45_poe",
+      "status": "reserved",
+      "poe": "null",
+      "expected": true,
+      "actual": true,
+      "definedInRc9": true
+    },
+    {
+      "type": "rj45_poe",
+      "status": "reserved",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "rj45_poe",
+      "status": "reserved",
+      "poe": "true",
+      "expected": true,
+      "actual": true,
+      "definedInRc9": true
+    },
+    {
+      "type": "rj45_poe",
+      "status": "disabled",
+      "poe": "missing",
+      "expected": true,
+      "actual": true,
+      "definedInRc9": true
+    },
+    {
+      "type": "rj45_poe",
+      "status": "disabled",
+      "poe": "null",
+      "expected": true,
+      "actual": true,
+      "definedInRc9": true
+    },
+    {
+      "type": "rj45_poe",
+      "status": "disabled",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "rj45_poe",
+      "status": "disabled",
+      "poe": "true",
+      "expected": true,
+      "actual": true,
+      "definedInRc9": true
+    },
+    {
+      "type": "rj45_poe",
+      "status": "faulty",
+      "poe": "missing",
+      "expected": true,
+      "actual": true,
+      "definedInRc9": true
+    },
+    {
+      "type": "rj45_poe",
+      "status": "faulty",
+      "poe": "null",
+      "expected": true,
+      "actual": true,
+      "definedInRc9": true
+    },
+    {
+      "type": "rj45_poe",
+      "status": "faulty",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "rj45_poe",
+      "status": "faulty",
+      "poe": "true",
+      "expected": true,
+      "actual": true,
+      "definedInRc9": true
+    },
+    {
+      "type": "sfp",
+      "status": "free",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "sfp",
+      "status": "free",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "sfp",
+      "status": "free",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "sfp",
+      "status": "free",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "sfp",
+      "status": "reserved",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "sfp",
+      "status": "reserved",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "sfp",
+      "status": "reserved",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "sfp",
+      "status": "reserved",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "sfp",
+      "status": "disabled",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "sfp",
+      "status": "disabled",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "sfp",
+      "status": "disabled",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "sfp",
+      "status": "disabled",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "sfp",
+      "status": "faulty",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "sfp",
+      "status": "faulty",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "sfp",
+      "status": "faulty",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "sfp",
+      "status": "faulty",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "sfp28",
+      "status": "free",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "sfp28",
+      "status": "free",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "sfp28",
+      "status": "free",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "sfp28",
+      "status": "free",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "sfp28",
+      "status": "reserved",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "sfp28",
+      "status": "reserved",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "sfp28",
+      "status": "reserved",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "sfp28",
+      "status": "reserved",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "sfp28",
+      "status": "disabled",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "sfp28",
+      "status": "disabled",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "sfp28",
+      "status": "disabled",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "sfp28",
+      "status": "disabled",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "sfp28",
+      "status": "faulty",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "sfp28",
+      "status": "faulty",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "sfp28",
+      "status": "faulty",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "sfp28",
+      "status": "faulty",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "qsfp",
+      "status": "free",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "qsfp",
+      "status": "free",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "qsfp",
+      "status": "free",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "qsfp",
+      "status": "free",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "qsfp",
+      "status": "reserved",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "qsfp",
+      "status": "reserved",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "qsfp",
+      "status": "reserved",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "qsfp",
+      "status": "reserved",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "qsfp",
+      "status": "disabled",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "qsfp",
+      "status": "disabled",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "qsfp",
+      "status": "disabled",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "qsfp",
+      "status": "disabled",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "qsfp",
+      "status": "faulty",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "qsfp",
+      "status": "faulty",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "qsfp",
+      "status": "faulty",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "qsfp",
+      "status": "faulty",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "mgmt",
+      "status": "free",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "mgmt",
+      "status": "free",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "mgmt",
+      "status": "free",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "mgmt",
+      "status": "free",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "mgmt",
+      "status": "reserved",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "mgmt",
+      "status": "reserved",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "mgmt",
+      "status": "reserved",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "mgmt",
+      "status": "reserved",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "mgmt",
+      "status": "disabled",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "mgmt",
+      "status": "disabled",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "mgmt",
+      "status": "disabled",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "mgmt",
+      "status": "disabled",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "mgmt",
+      "status": "faulty",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "mgmt",
+      "status": "faulty",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "mgmt",
+      "status": "faulty",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "mgmt",
+      "status": "faulty",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "console",
+      "status": "free",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "console",
+      "status": "free",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "console",
+      "status": "free",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "console",
+      "status": "free",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "console",
+      "status": "reserved",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "console",
+      "status": "reserved",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "console",
+      "status": "reserved",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "console",
+      "status": "reserved",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "console",
+      "status": "disabled",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "console",
+      "status": "disabled",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "console",
+      "status": "disabled",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "console",
+      "status": "disabled",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "console",
+      "status": "faulty",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "console",
+      "status": "faulty",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "console",
+      "status": "faulty",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "console",
+      "status": "faulty",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "power",
+      "status": "free",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "power",
+      "status": "free",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "power",
+      "status": "free",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "power",
+      "status": "free",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "power",
+      "status": "reserved",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "power",
+      "status": "reserved",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "power",
+      "status": "reserved",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "power",
+      "status": "reserved",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "power",
+      "status": "disabled",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "power",
+      "status": "disabled",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "power",
+      "status": "disabled",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "power",
+      "status": "disabled",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "power",
+      "status": "faulty",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "power",
+      "status": "faulty",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "power",
+      "status": "faulty",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "power",
+      "status": "faulty",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "usb_a",
+      "status": "free",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "usb_a",
+      "status": "free",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "usb_a",
+      "status": "free",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "usb_a",
+      "status": "free",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "usb_a",
+      "status": "reserved",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "usb_a",
+      "status": "reserved",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "usb_a",
+      "status": "reserved",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "usb_a",
+      "status": "reserved",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "usb_a",
+      "status": "disabled",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "usb_a",
+      "status": "disabled",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "usb_a",
+      "status": "disabled",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "usb_a",
+      "status": "disabled",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "usb_a",
+      "status": "faulty",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "usb_a",
+      "status": "faulty",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "usb_a",
+      "status": "faulty",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "usb_a",
+      "status": "faulty",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "usb_c",
+      "status": "free",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "usb_c",
+      "status": "free",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "usb_c",
+      "status": "free",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "usb_c",
+      "status": "free",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "usb_c",
+      "status": "reserved",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "usb_c",
+      "status": "reserved",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "usb_c",
+      "status": "reserved",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "usb_c",
+      "status": "reserved",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "usb_c",
+      "status": "disabled",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "usb_c",
+      "status": "disabled",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "usb_c",
+      "status": "disabled",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "usb_c",
+      "status": "disabled",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "usb_c",
+      "status": "faulty",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "usb_c",
+      "status": "faulty",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "usb_c",
+      "status": "faulty",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "usb_c",
+      "status": "faulty",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": true
+    },
+    {
+      "type": "sfp56",
+      "status": "free",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "sfp56",
+      "status": "free",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "sfp56",
+      "status": "free",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "sfp56",
+      "status": "free",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "sfp56",
+      "status": "reserved",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "sfp56",
+      "status": "reserved",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "sfp56",
+      "status": "reserved",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "sfp56",
+      "status": "reserved",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "sfp56",
+      "status": "disabled",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "sfp56",
+      "status": "disabled",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "sfp56",
+      "status": "disabled",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "sfp56",
+      "status": "disabled",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "sfp56",
+      "status": "faulty",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "sfp56",
+      "status": "faulty",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "sfp56",
+      "status": "faulty",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "sfp56",
+      "status": "faulty",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "qsfpdd",
+      "status": "free",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "qsfpdd",
+      "status": "free",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "qsfpdd",
+      "status": "free",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "qsfpdd",
+      "status": "free",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "qsfpdd",
+      "status": "reserved",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "qsfpdd",
+      "status": "reserved",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "qsfpdd",
+      "status": "reserved",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "qsfpdd",
+      "status": "reserved",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "qsfpdd",
+      "status": "disabled",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "qsfpdd",
+      "status": "disabled",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "qsfpdd",
+      "status": "disabled",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "qsfpdd",
+      "status": "disabled",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "qsfpdd",
+      "status": "faulty",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "qsfpdd",
+      "status": "faulty",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "qsfpdd",
+      "status": "faulty",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "qsfpdd",
+      "status": "faulty",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "idc",
+      "status": "free",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "idc",
+      "status": "free",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "idc",
+      "status": "free",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "idc",
+      "status": "free",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "idc",
+      "status": "reserved",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "idc",
+      "status": "reserved",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "idc",
+      "status": "reserved",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "idc",
+      "status": "reserved",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "idc",
+      "status": "disabled",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "idc",
+      "status": "disabled",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "idc",
+      "status": "disabled",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "idc",
+      "status": "disabled",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "idc",
+      "status": "faulty",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "idc",
+      "status": "faulty",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "idc",
+      "status": "faulty",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "idc",
+      "status": "faulty",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "ipc",
+      "status": "free",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "ipc",
+      "status": "free",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "ipc",
+      "status": "free",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "ipc",
+      "status": "free",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "ipc",
+      "status": "reserved",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "ipc",
+      "status": "reserved",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "ipc",
+      "status": "reserved",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "ipc",
+      "status": "reserved",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "ipc",
+      "status": "disabled",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "ipc",
+      "status": "disabled",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "ipc",
+      "status": "disabled",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "ipc",
+      "status": "disabled",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "ipc",
+      "status": "faulty",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "ipc",
+      "status": "faulty",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "ipc",
+      "status": "faulty",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "ipc",
+      "status": "faulty",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "fiber",
+      "status": "free",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "fiber",
+      "status": "free",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "fiber",
+      "status": "free",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "fiber",
+      "status": "free",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "fiber",
+      "status": "reserved",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "fiber",
+      "status": "reserved",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "fiber",
+      "status": "reserved",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "fiber",
+      "status": "reserved",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "fiber",
+      "status": "disabled",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "fiber",
+      "status": "disabled",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "fiber",
+      "status": "disabled",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "fiber",
+      "status": "disabled",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "fiber",
+      "status": "faulty",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "fiber",
+      "status": "faulty",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "fiber",
+      "status": "faulty",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "fiber",
+      "status": "faulty",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "sfpdd",
+      "status": "free",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "sfpdd",
+      "status": "free",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "sfpdd",
+      "status": "free",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "sfpdd",
+      "status": "free",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "sfpdd",
+      "status": "reserved",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "sfpdd",
+      "status": "reserved",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "sfpdd",
+      "status": "reserved",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "sfpdd",
+      "status": "reserved",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "sfpdd",
+      "status": "disabled",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "sfpdd",
+      "status": "disabled",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "sfpdd",
+      "status": "disabled",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "sfpdd",
+      "status": "disabled",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "sfpdd",
+      "status": "faulty",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "sfpdd",
+      "status": "faulty",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "sfpdd",
+      "status": "faulty",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "sfpdd",
+      "status": "faulty",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "cfp2",
+      "status": "free",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "cfp2",
+      "status": "free",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "cfp2",
+      "status": "free",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "cfp2",
+      "status": "free",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "cfp2",
+      "status": "reserved",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "cfp2",
+      "status": "reserved",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "cfp2",
+      "status": "reserved",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "cfp2",
+      "status": "reserved",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "cfp2",
+      "status": "disabled",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "cfp2",
+      "status": "disabled",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "cfp2",
+      "status": "disabled",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "cfp2",
+      "status": "disabled",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "cfp2",
+      "status": "faulty",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "cfp2",
+      "status": "faulty",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "cfp2",
+      "status": "faulty",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "cfp2",
+      "status": "faulty",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "sas",
+      "status": "free",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "sas",
+      "status": "free",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "sas",
+      "status": "free",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "sas",
+      "status": "free",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "sas",
+      "status": "reserved",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "sas",
+      "status": "reserved",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "sas",
+      "status": "reserved",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "sas",
+      "status": "reserved",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "sas",
+      "status": "disabled",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "sas",
+      "status": "disabled",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "sas",
+      "status": "disabled",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "sas",
+      "status": "disabled",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "sas",
+      "status": "faulty",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "sas",
+      "status": "faulty",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "sas",
+      "status": "faulty",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "sas",
+      "status": "faulty",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "dsl",
+      "status": "free",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "dsl",
+      "status": "free",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "dsl",
+      "status": "free",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "dsl",
+      "status": "free",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "dsl",
+      "status": "reserved",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "dsl",
+      "status": "reserved",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "dsl",
+      "status": "reserved",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "dsl",
+      "status": "reserved",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "dsl",
+      "status": "disabled",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "dsl",
+      "status": "disabled",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "dsl",
+      "status": "disabled",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "dsl",
+      "status": "disabled",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "dsl",
+      "status": "faulty",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "dsl",
+      "status": "faulty",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "dsl",
+      "status": "faulty",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "dsl",
+      "status": "faulty",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "telephony",
+      "status": "free",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "telephony",
+      "status": "free",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "telephony",
+      "status": "free",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "telephony",
+      "status": "free",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "telephony",
+      "status": "reserved",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "telephony",
+      "status": "reserved",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "telephony",
+      "status": "reserved",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "telephony",
+      "status": "reserved",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "telephony",
+      "status": "disabled",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "telephony",
+      "status": "disabled",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "telephony",
+      "status": "disabled",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "telephony",
+      "status": "disabled",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "telephony",
+      "status": "faulty",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "telephony",
+      "status": "faulty",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "telephony",
+      "status": "faulty",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "telephony",
+      "status": "faulty",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "isdn",
+      "status": "free",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "isdn",
+      "status": "free",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "isdn",
+      "status": "free",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "isdn",
+      "status": "free",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "isdn",
+      "status": "reserved",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "isdn",
+      "status": "reserved",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "isdn",
+      "status": "reserved",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "isdn",
+      "status": "reserved",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "isdn",
+      "status": "disabled",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "isdn",
+      "status": "disabled",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "isdn",
+      "status": "disabled",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "isdn",
+      "status": "disabled",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "isdn",
+      "status": "faulty",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "isdn",
+      "status": "faulty",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "isdn",
+      "status": "faulty",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "isdn",
+      "status": "faulty",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "expansion",
+      "status": "free",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "expansion",
+      "status": "free",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "expansion",
+      "status": "free",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "expansion",
+      "status": "free",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "expansion",
+      "status": "reserved",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "expansion",
+      "status": "reserved",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "expansion",
+      "status": "reserved",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "expansion",
+      "status": "reserved",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "expansion",
+      "status": "disabled",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "expansion",
+      "status": "disabled",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "expansion",
+      "status": "disabled",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "expansion",
+      "status": "disabled",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "expansion",
+      "status": "faulty",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "expansion",
+      "status": "faulty",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "expansion",
+      "status": "faulty",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "expansion",
+      "status": "faulty",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "power_dc",
+      "status": "free",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "power_dc",
+      "status": "free",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "power_dc",
+      "status": "free",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "power_dc",
+      "status": "free",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "power_dc",
+      "status": "reserved",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "power_dc",
+      "status": "reserved",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "power_dc",
+      "status": "reserved",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "power_dc",
+      "status": "reserved",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "power_dc",
+      "status": "disabled",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "power_dc",
+      "status": "disabled",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "power_dc",
+      "status": "disabled",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "power_dc",
+      "status": "disabled",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "power_dc",
+      "status": "faulty",
+      "poe": "missing",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "power_dc",
+      "status": "faulty",
+      "poe": "null",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "power_dc",
+      "status": "faulty",
+      "poe": "false",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    },
+    {
+      "type": "power_dc",
+      "status": "faulty",
+      "poe": "true",
+      "expected": false,
+      "actual": false,
+      "definedInRc9": false
+    }
+  ],
+  "invalid": [
+    {
+      "input": "missing",
+      "wattsResult": {
+        "sum": 0,
+        "unknown": 1,
+        "eligible": 1,
+        "budget": 90,
+        "exceeded": false,
+        "incomplete": true
+      },
+      "budgetResult": {
+        "sum": 0,
+        "unknown": 0,
+        "eligible": 1,
+        "budget": null,
+        "exceeded": false,
+        "incomplete": true
+      }
+    },
+    {
+      "input": "null",
+      "wattsResult": {
+        "sum": 0,
+        "unknown": 1,
+        "eligible": 1,
+        "budget": 90,
+        "exceeded": false,
+        "incomplete": true
+      },
+      "budgetResult": {
+        "sum": 0,
+        "unknown": 0,
+        "eligible": 1,
+        "budget": null,
+        "exceeded": false,
+        "incomplete": true
+      }
+    },
+    {
+      "input": "NaN",
+      "wattsResult": {
+        "sum": 0,
+        "unknown": 1,
+        "eligible": 1,
+        "budget": 90,
+        "exceeded": false,
+        "incomplete": true
+      },
+      "budgetResult": {
+        "sum": 0,
+        "unknown": 0,
+        "eligible": 1,
+        "budget": null,
+        "exceeded": false,
+        "incomplete": true
+      }
+    },
+    {
+      "input": "Infinity",
+      "wattsResult": {
+        "sum": 0,
+        "unknown": 1,
+        "eligible": 1,
+        "budget": 90,
+        "exceeded": false,
+        "incomplete": true
+      },
+      "budgetResult": {
+        "sum": 0,
+        "unknown": 0,
+        "eligible": 1,
+        "budget": null,
+        "exceeded": false,
+        "incomplete": true
+      }
+    },
+    {
+      "input": "negative",
+      "wattsResult": {
+        "sum": 0,
+        "unknown": 1,
+        "eligible": 1,
+        "budget": 90,
+        "exceeded": false,
+        "incomplete": true
+      },
+      "budgetResult": {
+        "sum": 0,
+        "unknown": 0,
+        "eligible": 1,
+        "budget": null,
+        "exceeded": false,
+        "incomplete": true
+      }
+    },
+    {
+      "input": "numeric-string",
+      "wattsResult": {
+        "sum": 0,
+        "unknown": 1,
+        "eligible": 1,
+        "budget": 90,
+        "exceeded": false,
+        "incomplete": true
+      },
+      "budgetResult": {
+        "sum": 0,
+        "unknown": 0,
+        "eligible": 1,
+        "budget": null,
+        "exceeded": false,
+        "incomplete": true
+      }
+    }
+  ],
+  "presetRows": [
+    {
+      "language": "en",
+      "key": "pp24",
+      "ports": 24,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "en",
+      "key": "pp48",
+      "ports": 48,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "en",
+      "key": "ppf24",
+      "ports": 24,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "en",
+      "key": "sw24",
+      "ports": 29,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "en",
+      "key": "sw24p",
+      "ports": 29,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "en",
+      "key": "sw48",
+      "ports": 55,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "en",
+      "key": "sw48p",
+      "ports": 55,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "en",
+      "key": "swsfp",
+      "ports": 28,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "en",
+      "key": "srv1u",
+      "ports": 7,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "en",
+      "key": "srv2u",
+      "ports": 9,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "en",
+      "key": "srv4u",
+      "ports": 9,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "en",
+      "key": "nas2u",
+      "ports": 7,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "en",
+      "key": "nas4u",
+      "ports": 9,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "en",
+      "key": "san",
+      "ports": 7,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "en",
+      "key": "rtr",
+      "ports": 9,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "en",
+      "key": "fw",
+      "ports": 12,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "en",
+      "key": "pdu",
+      "ports": 9,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "en",
+      "key": "ups",
+      "ports": 7,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "en",
+      "key": "mc",
+      "ports": 9,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "en",
+      "key": "bl1u",
+      "ports": 0,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "en",
+      "key": "bl2u",
+      "ports": 0,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "en",
+      "key": "sp1u",
+      "ports": 0,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "en",
+      "key": "sp2u",
+      "ports": 0,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "en",
+      "key": "cbl1u",
+      "ports": 0,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "en",
+      "key": "shelf",
+      "ports": 0,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "en",
+      "key": "sw8",
+      "ports": 10,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "en",
+      "key": "sw16",
+      "ports": 18,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "en",
+      "key": "sw8p",
+      "ports": 10,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "en",
+      "key": "rtr8",
+      "ports": 11,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "en",
+      "key": "fw4",
+      "ports": 5,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "en",
+      "key": "nas1u",
+      "ports": 4,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "en",
+      "key": "srv1u4",
+      "ports": 7,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "en",
+      "key": "ap",
+      "ports": 1,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "de",
+      "key": "pp24",
+      "ports": 24,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "de",
+      "key": "pp48",
+      "ports": 48,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "de",
+      "key": "ppf24",
+      "ports": 24,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "de",
+      "key": "sw24",
+      "ports": 29,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "de",
+      "key": "sw24p",
+      "ports": 29,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "de",
+      "key": "sw48",
+      "ports": 55,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "de",
+      "key": "sw48p",
+      "ports": 55,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "de",
+      "key": "swsfp",
+      "ports": 28,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "de",
+      "key": "srv1u",
+      "ports": 7,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "de",
+      "key": "srv2u",
+      "ports": 9,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "de",
+      "key": "srv4u",
+      "ports": 9,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "de",
+      "key": "nas2u",
+      "ports": 7,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "de",
+      "key": "nas4u",
+      "ports": 9,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "de",
+      "key": "san",
+      "ports": 7,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "de",
+      "key": "rtr",
+      "ports": 9,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "de",
+      "key": "fw",
+      "ports": 12,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "de",
+      "key": "pdu",
+      "ports": 9,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "de",
+      "key": "ups",
+      "ports": 7,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "de",
+      "key": "mc",
+      "ports": 9,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "de",
+      "key": "bl1u",
+      "ports": 0,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "de",
+      "key": "bl2u",
+      "ports": 0,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "de",
+      "key": "sp1u",
+      "ports": 0,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "de",
+      "key": "sp2u",
+      "ports": 0,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "de",
+      "key": "cbl1u",
+      "ports": 0,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "de",
+      "key": "shelf",
+      "ports": 0,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "de",
+      "key": "sw8",
+      "ports": 10,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "de",
+      "key": "sw16",
+      "ports": 18,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "de",
+      "key": "sw8p",
+      "ports": 10,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "de",
+      "key": "rtr8",
+      "ports": 11,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "de",
+      "key": "fw4",
+      "ports": 5,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "de",
+      "key": "nas1u",
+      "ports": 4,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "de",
+      "key": "srv1u4",
+      "ports": 7,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "de",
+      "key": "ap",
+      "ports": 1,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "es",
+      "key": "pp24",
+      "ports": 24,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "es",
+      "key": "pp48",
+      "ports": 48,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "es",
+      "key": "ppf24",
+      "ports": 24,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "es",
+      "key": "sw24",
+      "ports": 29,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "es",
+      "key": "sw24p",
+      "ports": 29,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "es",
+      "key": "sw48",
+      "ports": 55,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "es",
+      "key": "sw48p",
+      "ports": 55,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "es",
+      "key": "swsfp",
+      "ports": 28,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "es",
+      "key": "srv1u",
+      "ports": 7,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "es",
+      "key": "srv2u",
+      "ports": 9,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "es",
+      "key": "srv4u",
+      "ports": 9,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "es",
+      "key": "nas2u",
+      "ports": 7,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "es",
+      "key": "nas4u",
+      "ports": 9,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "es",
+      "key": "san",
+      "ports": 7,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "es",
+      "key": "rtr",
+      "ports": 9,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "es",
+      "key": "fw",
+      "ports": 12,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "es",
+      "key": "pdu",
+      "ports": 9,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "es",
+      "key": "ups",
+      "ports": 7,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "es",
+      "key": "mc",
+      "ports": 9,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "es",
+      "key": "bl1u",
+      "ports": 0,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "es",
+      "key": "bl2u",
+      "ports": 0,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "es",
+      "key": "sp1u",
+      "ports": 0,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "es",
+      "key": "sp2u",
+      "ports": 0,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "es",
+      "key": "cbl1u",
+      "ports": 0,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "es",
+      "key": "shelf",
+      "ports": 0,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "es",
+      "key": "sw8",
+      "ports": 10,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "es",
+      "key": "sw16",
+      "ports": 18,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "es",
+      "key": "sw8p",
+      "ports": 10,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "es",
+      "key": "rtr8",
+      "ports": 11,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "es",
+      "key": "fw4",
+      "ports": 5,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "es",
+      "key": "nas1u",
+      "ports": 4,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "es",
+      "key": "srv1u4",
+      "ports": 7,
+      "knownWatts": 0,
+      "allWattsNull": true
+    },
+    {
+      "language": "es",
+      "key": "ap",
+      "ports": 1,
+      "knownWatts": 0,
+      "allWattsNull": true
+    }
+  ],
+  "precision": {
+    "jsonLiteral": "0.123456789012345678901",
+    "parsedNumber": 0.12345678901234568,
+    "limit": "Digits lost when JSON becomes Number cannot be reconstructed by decimal summation."
+  },
+  "inputsUnchanged": true
+}

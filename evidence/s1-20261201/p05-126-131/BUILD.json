@@ -1,0 +1,88 @@
+{
+  "result": "PASS",
+  "configuration": "Release",
+  "sdk": "10.0.401",
+  "node": "24.21.0",
+  "schema": 51,
+  "candidateFiles": 79,
+  "serverFiles": 61,
+  "frontendFiles": 18,
+  "commands": [
+    {
+      "mode": "frontend-build",
+      "exitCode": 0,
+      "privateLogSha256": "00ee1597814da62db119187a3d0754162d3b7b85145e16e9af0340486a719e57"
+    },
+    {
+      "mode": "server-restore",
+      "exitCode": 0,
+      "privateLogSha256": "ec7fbd2f51a15b8bf0a30235021f81e9531bd10cdfe0b19b35312f2a6748acb7"
+    },
+    {
+      "mode": "server-publish",
+      "exitCode": 0,
+      "privateLogSha256": "fa9b66eddba3c8f3ffa17cf6eaa67dbb0e33ed40539cfc7a4aa40350f4e0d3f5"
+    }
+  ],
+  "candidateManifestSha256": "f89cc4872a2a080aa6926133ee799bc834998a9be85023a679704a6dc0a6b463",
+  "serverSha256": "04f3347e0c2ff265c77364e5679a40ac2d6042b2bfdf0cddf6b56330318f34fb",
+  "frontendSha256": "8eed1ef5bcf2b85ad29e12e19a0d0b0069b613c33a80f5293bc4bc3744d7f16e",
+  "cssSha256": "e6a3c8747c5ed9f3928a46cfa36c6c421b6676a8a1f963a4088ab316515bbbd4",
+  "changedProductFiles": [
+    "development/frontend/src/InventoryPanel.jsx",
+    "development/frontend/src/InventoryReadViews.jsx",
+    "development/frontend/src/ServerApp.jsx",
+    "development/frontend/src/inventory-read-words.ts",
+    "development/server/src/RackClick.Server/InventoryChanges.cs",
+    "development/server/src/RackClick.Server/InventoryDataAdministration.cs",
+    "development/server/src/RackClick.Server/InventoryReadViews.cs",
+    "development/server/src/RackClick.Server/InventoryStore.cs",
+    "development/server/src/RackClick.Server/OpenApiDocument.cs",
+    "development/server/src/RackClick.Server/PostgresStore.cs",
+    "development/server/src/RackClick.Server/Program.cs"
+  ],
+  "newProductSources": [
+    "development/server/src/RackClick.Server/InventoryClientImport.cs",
+    "development/server/src/RackClick.Server/InventoryClientImportEndpoints.cs",
+    "development/server/src/RackClick.Server/InventoryCsvImport.cs",
+    "development/server/src/RackClick.Server/InventoryCsvImportEndpoints.cs",
+    "development/server/src/RackClick.Server/InventoryRc9CsvExport.cs",
+    "development/server/src/RackClick.Server/InventoryRc9CsvExportEndpoints.cs",
+    "development/server/src/RackClick.Server/InventorySnapshots.cs",
+    "development/server/src/RackClick.Server/OpenApiInventoryClientImport.cs",
+    "development/server/src/RackClick.Server/OpenApiInventoryCsvImport.cs",
+    "development/server/src/RackClick.Server/OpenApiInventoryRc9CsvExport.cs",
+    "development/frontend/src/inventory-client-import-words.ts",
+    "development/frontend/src/inventory-client-import.ts",
+    "development/frontend/src/inventory-csv-import.ts",
+    "development/frontend/src/inventory-rc9-csv-export-words.ts",
+    "development/frontend/src/inventory-rc9-csv-export.ts",
+    "development/frontend/src/inventory-snapshots.ts",
+    "development/frontend/src/inventory-tools-journal.ts",
+    "development/frontend/src/inventory-tools-words.ts",
+    "development/frontend/src/InventoryClientImport.jsx",
+    "development/frontend/src/InventoryCsvImport.jsx",
+    "development/frontend/src/InventoryRc9CsvExport.jsx",
+    "development/frontend/src/InventorySnapshots.jsx",
+    "development/frontend/src/InventoryToolsBoundary.jsx",
+    "development/frontend/src/server-recovery-words.ts",
+    "development/frontend/src/server-recovery.ts",
+    "development/frontend/src/ServerRecoveryBoundary.jsx"
+  ],
+  "sql001to051Unchanged": true,
+  "dependenciesChanged": false,
+  "privateBinlogs": [
+    {
+      "name": "publish-20261201-230244--38120--kUBJO+.binlog",
+      "sha256": "af63488ec4e7667b3899c05e33cc84a45971bfec4a0bf55c0bfb88f548291522"
+    },
+    {
+      "name": "restore-20261201-230243--2776--swk7HH.binlog",
+      "sha256": "339134b7483d82bf8d6338788065af935176cb7602ccdf02c997d15cb7277d06"
+    }
+  ],
+  "defaultDistAndServerBinsNotUsedOrOverwritten": true,
+  "vmAccessed": false,
+  "dAccessed": false,
+  "installed": false
+}

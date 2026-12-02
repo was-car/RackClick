@@ -1,0 +1,31 @@
+{
+  "result": "PASS",
+  "node": "24.21.0",
+  "tests": 54,
+  "passed": 54,
+  "failed": 0,
+  "skipped": 0,
+  "newP03Tests": 24,
+  "existingCustomerTests": 6,
+  "existingImportTests": 24,
+  "executor": "independent p03_export_map reviewer",
+  "command": "node --test development/frontend/tests/inventory-rack-json-export.test.mjs development/frontend/tests/inventory-json-export.test.mjs development/frontend/tests/admin-inventory-import.test.mjs",
+  "capturedOutputSha256": "219e6a3a1fcff6ffeaf94d86f84e6887277b0604ee8b5870858facd2bd4ae3ca",
+  "capture": "Reviewer tool output captured in memory, not a new log file in the repository.",
+  "ownInputPinsUnchanged": 12,
+  "sourcePins": {
+    "development/frontend/src/InventoryPanel.jsx": "d34bbad969e3cefa3fab57bf03d771633bd30c6315e78a863c5d23ee184d6158",
+    "development/frontend/src/InventoryJsonExport.jsx": "4c400b1ea365a508c42323ff1b3c7eefc11b669d6fc29b18f14feb43e5973854",
+    "development/frontend/src/inventory-json-export.ts": "7f91feed50fb2f2b8ae5cd528d6887b713d6333db760af2de93a420bf821d3a4",
+    "development/frontend/src/inventory-json-export-words.ts": "a2d55d4809512d3b8ed7e3a920f5b7311669d6ef6c3790c5d8c263098b01af7f",
+    "development/frontend/src/admin-inventory-import.ts": "d5ed00291b2ae6ef36fa60bd4b0248a70e8f1b604867daf19f64733fb1a57657",
+    "development/frontend/src/InventoryRackJsonExport.jsx": "1b4e0a238725a6b786030dbaf73dd959243eff7f9445b0eb54405424f3c258df",
+    "development/frontend/src/inventory-rack-json-export.ts": "cfd08716619f6871ab100915ba3bed242f5cd3c6ec4afbe20c41fa750f73b4b7",
+    "development/frontend/src/inventory-rack-json-export-words.ts": "05b5b86a3d11bac0d841b3d4f9d3d3654af4c78abfbcc671e7289fe67bdff670",
+    "development/frontend/src/inventory-json-export-journal.ts": "d7759e0d81f0524993fd4b8158897b4ca0b8a3a2802f943026802726cf825e99"
+  },
+  "testPins": {
+    "development/frontend/tests/inventory-rack-json-export.test.mjs": "41d0d2f791fffbde79ce02b0910b0cc27cd35dba549624a15b7ad5b962cade12"
+  },
+  "notWholeFrontendSuite": true
+}

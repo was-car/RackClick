@@ -1,0 +1,23 @@
+--- first-fixture
++++ svg-event-fixture
+@@ -13,9 +13,10 @@
+  await infrastructure(first);
+  async function rack(tab,id){await tab.button('Gestionar infraestructura');await tab.wait(`document.querySelector('[data-hierarchy-details]')?.open===true`,'visible hierarchy');await tab.click(`[data-rack-id="${id}"] .rc-rack-open`);await tab.wait(`!!document.querySelector('#rack-detail-export')`,'rack')}
+  await rack(first,f.rackA);
++ const portClick=(tab,id)=>tab.evaluate(`document.querySelector('[data-vport="${id}"]').dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true}))`);
+  await first.click(`[data-devid="${f.a}"] input[type=checkbox]`);
+  assert.ok((await first.evaluate(`document.querySelector('[data-delete-selected]').textContent`)).includes('(1/64)'));
+- await first.click(`[data-vport="${f.pa2}"]`);
++ await portClick(first,f.pa2);
+  assert.ok((await first.evaluate(`document.querySelector('.ir-connect-hint').textContent`)).includes('Click-Click'));
+  const commandWrites=[];
+  first.ws.addEventListener('message',event=>{const d=JSON.parse(event.data),r=d.params?.request;if(d.method==='Network.requestWillBeSent'&&r?.method==='POST'&&/\/customers\/[^/]+\/commands$/.test(new URL(r.url).pathname))commandWrites.push(new URL(r.url).pathname)});
+@@ -24,7 +25,7 @@
+  assert.equal(await first.evaluate(`!!document.querySelector('[data-delete-selected]')||!!document.querySelector('.ir-connect-hint')`),false);
+  assert.equal(await first.evaluate(`!!document.querySelector('[data-rack-id="${f.rackA}"]')||!!document.querySelector('[data-rack-id="${f.rackB}"]')`),false);
+  await rack(first,f.otherRack);assert.equal(await first.evaluate(`document.querySelectorAll('[data-vport]').length`),2);
+- await first.click(`[data-vport="${f.otherPort}"]`);const hint=await first.evaluate(`document.querySelector('.ir-connect-hint').textContent`);
++ await portClick(first,f.otherPort);const hint=await first.evaluate(`document.querySelector('.ir-connect-hint').textContent`);
+  assert.ok(hint.includes(f.otherPortLabel));assert.ok(!hint.includes('Puerto a2'));
+  await first.button('Quitar selección');
+  assert.deepEqual(normalize(await project(first,f.customer)),normalize(originalA));assert.deepEqual(normalize(await project(first,f.other)),normalize(originalB));assert.deepEqual(commandWrites,[]);

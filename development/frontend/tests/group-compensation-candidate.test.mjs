@@ -78,7 +78,8 @@ test('lost response and committed cancellation reuse exact original requests and
  for(const kind of ['groupGrowth','groupReduction']){
   const f=fixture(kind),{operation,data}=undo(f),sent=[];f.api.sendMutation=async op=>{sent.push(op);if(sent.length===1)throw {uncertain:true};return data};
   await assert.rejects(executeCommand(f.api,operation));assert.deepEqual(await executeCommand(f.api,operation),data);assert.equal(sent[0],sent[1]);
-  f.api.sendMutation=async()=>({state:'committed',customerId:f.customer,requestId:operation.requestId,operation:data});assert.equal((await cancelPendingCommand(f.api,operation)).state,'committed');
+  f.api.sendMutation=async()=>({state:'committed',customerId:f.customer,requestId:operation.requestId,operation:data});await assert.rejects(cancelPendingCommand(f.api,operation),e=>e.code==='response_invalid'&&e.uncertain);
+  f.api.sendMutation=async()=>({state:'committed',customerId:f.customer,requestId:operation.requestId,revision:data.revision,operation:data});assert.equal((await cancelPendingCommand(f.api,operation)).state,'committed');
   data.result[kind==='groupGrowth'?'removedPortIds':'restoredPortIds']=[id(99)];await assert.rejects(cancelPendingCommand(f.api,operation),e=>e.uncertain);
   const saved=pendingRecord(operation,'undoGroups','reviewed IDs');assert.deepEqual(saved.operation,operation);assert.equal(JSON.stringify(saved).includes('groupEditEvidence'),false);
  }

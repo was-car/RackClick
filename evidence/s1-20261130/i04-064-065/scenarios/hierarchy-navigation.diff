@@ -1,0 +1,14 @@
+--- existing-scenario
++++ visible-navigation-adapter
+@@ -1,9 +1,9 @@
+ import assert from 'node:assert/strict';
+ import {writeFile} from 'node:fs/promises';
+ import path from 'node:path';
+-import {runScenario,infrastructure,snapshot,saved,submit,normalize} from './browser-quince-support.mjs';
++import {runScenario,infrastructure,snapshot,saved,submit,normalize} from "file:///C:/RackClick_SVR/.local/github-installable-20261112/worktree/development/frontend/tests/browser-quince-support.mjs";
+ await runScenario(async({first,session,checks,fixture:f,out,shot})=>{
+- await infrastructure(first);const initial=await snapshot(first);
++ await infrastructure(first);await first.button('Gestionar infraestructura');await first.wait(`document.querySelector('[data-hierarchy-details]')?.open===true&&document.querySelector('[data-hierarchy-details]').getBoundingClientRect().height>0`,'visible hierarchy disclosure');checks.push('Actual Manage infrastructure navigation opens a visible hierarchy disclosure before editing.');const initial=await snapshot(first);
+  const button=async(selector,text)=>first.evaluate(`(()=>{const e=document.querySelector(${JSON.stringify(selector)}),b=[...e.querySelectorAll(':scope > .rc-inline-buttons > button')].find(b=>b.textContent===${JSON.stringify(text)});if(!b)throw Error('Hierarchy button');b.click()})()`);
+  const edit=async(selector,name,parentKey,parent)=>{await button(selector,'Editar');await first.wait(`!!document.querySelector('dialog[open] [name=name]')`,'hierarchy edit');await first.field('[name=name]',name);if(parentKey)await first.field('[name='+parentKey+']',parent);await submit(first);await saved(first)};
+  await edit(`[data-site-id="${f.siteA}"]`,'Sede literal <img> Ω');await edit(`[data-building-id="${f.buildingA}"]`,'Edificio reasignado','siteId',f.siteB);await edit(`[data-room-id="${f.roomA}"]`,'Sala reasignada','buildingId',f.buildingB);await edit(`[data-rack-id="${f.rackA}"]`,'Rack asignado','roomId',f.roomA);

@@ -1,0 +1,23 @@
+{
+  "vmAccessed": false,
+  "dAccessed": false,
+  "installed": false,
+  "windowsServiceTested": false,
+  "tlsTested": false,
+  "browserTested": false,
+  "mfaProvider": "synthetic in TestServer only",
+  "nativeLogs": "actual ASP.NET stdout/stderr, login/password/audit failure/rejected DB password",
+  "mfaLogs": "real application ILogger events through test provider; formatter,state,scope,exception checked",
+  "universalAbsenceOfSecretsClaimed": false,
+  "portableKeyEnvelopeLoggedOrExported": false,
+  "manualWascarAcceptance": false,
+  "initialBuildIssues": [
+    "First publication lacked hash-guard inputs in private snapshot; copied pinned inputs without disabling guards.",
+    "Second publication lacked generator guard files; copied each ExpectedHash input and verified it.",
+    "Publication03 passed; finalizer initially assumed too few binary differences from different source path. Preserved artifacts, measured all five differences, checked all other files exact."
+  ],
+  "candidateOldPreserved": true,
+  "dependencyVersionsChanged": false,
+  "sqlChanged": false,
+  "frontendChanged": false
+}

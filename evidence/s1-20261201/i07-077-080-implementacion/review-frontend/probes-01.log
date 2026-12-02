@@ -1,0 +1,61 @@
+(node:46876) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/RackClick_SVR/.local/github-installable-20261112/worktree/development/frontend/src/inventory-internal-topology.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\RackClick_SVR\.local\github-installable-20261112\worktree\development\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ review: valid upstream external AC cable travels inlet to outlet (1.1075ms)
+✖ review: a reversed external AC cable cannot be represented as upstream (0.6974ms)
+✖ review: a data envelope cannot traverse an AC external cable (0.2204ms)
+✔ review: typed removal requires acknowledgement and does not mutate live snapshot (1.0623ms)
+✔ review: literal user labels survive all locale descriptors unchanged (0.1846ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 3
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 241.0681
+
+✖ failing tests:
+
+test at ..\..\..\evidence\s1-20261201\i07-077-080-implementacion\review-frontend\probes.mjs:14:1
+✖ review: a reversed external AC cable cannot be represented as upstream (0.6974ms)
+  AssertionError [ERR_ASSERTION]: outlet→inlet is downstream, not upstream
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///C:/RackClick_SVR/evidence/s1-20261201/i07-077-080-implementacion/review-frontend/probes.mjs:14:156)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ..\..\..\evidence\s1-20261201\i07-077-080-implementacion\review-frontend\probes.mjs:15:1
+✖ review: a data envelope cannot traverse an AC external cable (0.2204ms)
+  AssertionError [ERR_ASSERTION]: power cable is incompatible with a data trace
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///C:/RackClick_SVR/evidence/s1-20261201/i07-077-080-implementacion/review-frontend/probes.mjs:15:139)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

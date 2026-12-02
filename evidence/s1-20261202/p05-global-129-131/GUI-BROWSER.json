@@ -1,0 +1,775 @@
+{
+  "result": "PASS",
+  "browser": "Edg/158.0.4370.45",
+  "platform": "win32",
+  "checks": [
+    "G01: Populated same/new/absent UUID impact, names/counts/revisions and immutable rescue GUID/length/SHA verified. Preview does not alter inventory; explicit local close removes only its journal reference and preserves the historical server plan.",
+    "G02: An unsent preview survives reload as a valid opaque reference. Recovery uses GET only, notRecorded remains unknown, and the explicit server cancellation alone closes the reference without changing inventory.",
+    "G03: Actual commit200 was deliberately lost. The CAS commit reference contains only opaque IDs/hashes; reload recovers by GET, with no automatic POST/rescue. All eight collections, UUID union, names, causal customer revisions and House+1 match the complete source/empty result. Root navigation and existing effective authority refresh after the confirmed receipt.",
+    "G04: A different authenticated browser context sees the exact committed customer records, revisions and eight collections through real HTTP. This does not claim an ASP.NET restart or database security/history comparison.",
+    "G05: The integrated folded tool renders its EN/DE/ES title and security explanation using the existing GUI; source and current customer names remain literal and unchanged.",
+    "G06: Optional scoped technician retains ordinary inventory.edit but has no global restore action; direct global receipt GET is denied403."
+  ],
+  "responses": [
+    {
+      "path": "/",
+      "status": 200
+    },
+    {
+      "path": "/app.css",
+      "status": 200
+    },
+    {
+      "path": "/vendor/react.production.min.js",
+      "status": 200
+    },
+    {
+      "path": "/vendor/react-dom.production.min.js",
+      "status": 200
+    },
+    {
+      "path": "/app.js",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/ibm-plex-sans-latin-400-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/ibm-plex-mono-latin-400-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/space-grotesk-latin-600-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/ibm-plex-sans-latin-600-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 401
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 404
+    },
+    {
+      "path": "/api/v1/auth/login",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/systemhaus",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/mfa",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/category-colors",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/preferences",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/port-colors",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/systemhaus",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/f5aa90ab-5237-44be-bb46-a84aa848ebbd/project",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/61759781-35f7-4ef1-af28-68ddb38ddf67/project",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/users",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/users",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/users",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/users",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/users",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/inventory-data",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/inventory-data",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/inventory-data/replacement/preview",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/inventory-data/replacement/operations/a1624ba5-56e0-4080-9387-c18be795eccd",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/inventory-data/replacement/plans/a1624ba5-56e0-4080-9387-c18be795eccd/rescue",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/systemhaus",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/f5aa90ab-5237-44be-bb46-a84aa848ebbd/project",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/61759781-35f7-4ef1-af28-68ddb38ddf67/project",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/inventory-data",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/inventory-data/replacement/operations/a1624ba5-56e0-4080-9387-c18be795eccd",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/systemhaus",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/f5aa90ab-5237-44be-bb46-a84aa848ebbd/project",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/61759781-35f7-4ef1-af28-68ddb38ddf67/project",
+      "status": 200
+    },
+    {
+      "path": "/",
+      "status": 200
+    },
+    {
+      "path": "/app.css",
+      "status": 200
+    },
+    {
+      "path": "/vendor/react.production.min.js",
+      "status": 200
+    },
+    {
+      "path": "/vendor/react-dom.production.min.js",
+      "status": 200
+    },
+    {
+      "path": "/app.js",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/ibm-plex-sans-latin-400-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/space-grotesk-latin-600-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/ibm-plex-mono-latin-400-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/ibm-plex-sans-latin-600-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/systemhaus",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/mfa",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/category-colors",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/port-colors",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/preferences",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/users",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/users",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/users",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/users",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/users",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/inventory-data",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/inventory-data/replacement/operations/557d0a90-5786-4406-a7dd-8e46f04c833d",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/inventory-data",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/inventory-data/replacement/operations/557d0a90-5786-4406-a7dd-8e46f04c833d/cancel",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/inventory-data",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/inventory-data/replacement/operations/557d0a90-5786-4406-a7dd-8e46f04c833d",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/systemhaus",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/61759781-35f7-4ef1-af28-68ddb38ddf67/project",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/f5aa90ab-5237-44be-bb46-a84aa848ebbd/project",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/inventory-data/replacement/preview",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/inventory-data/replacement/operations/a0e533f0-5a27-447e-9bbb-3fccc0b07885",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/inventory-data/replacement/plans/a0e533f0-5a27-447e-9bbb-3fccc0b07885/rescue",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "path": "/",
+      "status": 200
+    },
+    {
+      "path": "/app.css",
+      "status": 200
+    },
+    {
+      "path": "/vendor/react.production.min.js",
+      "status": 200
+    },
+    {
+      "path": "/vendor/react-dom.production.min.js",
+      "status": 200
+    },
+    {
+      "path": "/app.js",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/ibm-plex-sans-latin-400-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/space-grotesk-latin-600-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/ibm-plex-sans-latin-600-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/ibm-plex-mono-latin-400-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/systemhaus",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/mfa",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/category-colors",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/port-colors",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/preferences",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/users",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/users",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/users",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/users",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/users",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/inventory-data",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/inventory-data/replacement/operations/219f4422-16fe-4ccd-8978-7cfc72eaaffd",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/inventory-data",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/systemhaus",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/inventory-data",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/inventory-data/replacement/operations/219f4422-16fe-4ccd-8978-7cfc72eaaffd",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/systemhaus",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/f5aa90ab-5237-44be-bb46-a84aa848ebbd/project",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/d7ce03b9-17af-4e08-976e-61da053cdca7/project",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/61759781-35f7-4ef1-af28-68ddb38ddf67/project",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "path": "/app.css",
+      "status": 200
+    },
+    {
+      "path": "/vendor/react.production.min.js",
+      "status": 200
+    },
+    {
+      "path": "/vendor/react-dom.production.min.js",
+      "status": 200
+    },
+    {
+      "path": "/app.js",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/ibm-plex-sans-latin-400-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/space-grotesk-latin-600-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/ibm-plex-sans-latin-600-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/ibm-plex-mono-latin-400-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/auth/login",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/systemhaus",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/mfa",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/category-colors",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/preferences",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/port-colors",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/systemhaus",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/f5aa90ab-5237-44be-bb46-a84aa848ebbd/project",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/61759781-35f7-4ef1-af28-68ddb38ddf67/project",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/d7ce03b9-17af-4e08-976e-61da053cdca7/project",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/preferences",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/preferences",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/users",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/users",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/users",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/inventory-data",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/inventory-data",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/users",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/users",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/preferences",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/preferences",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/users",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/users",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/users",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/users",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/users",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/inventory-data",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/inventory-data",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/preferences",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/preferences",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/users",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/users",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/users",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/users",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/users",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/inventory-data",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/inventory-data",
+      "status": 200
+    },
+    {
+      "path": "/",
+      "status": 200
+    },
+    {
+      "path": "/app.css",
+      "status": 200
+    },
+    {
+      "path": "/vendor/react.production.min.js",
+      "status": 200
+    },
+    {
+      "path": "/vendor/react-dom.production.min.js",
+      "status": 200
+    },
+    {
+      "path": "/app.js",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/ibm-plex-mono-latin-400-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/space-grotesk-latin-600-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/ibm-plex-sans-latin-600-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/ibm-plex-sans-latin-400-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/auth/login",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/systemhaus",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/mfa",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/port-colors",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/preferences",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/category-colors",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/inventory-data/replacement/operations/219f4422-16fe-4ccd-8978-7cfc72eaaffd",
+      "status": 403
+    }
+  ],
+  "jsExceptions": [],
+  "limits": [
+    "Synthetic isolated SQL fixtures and real HTTP/Edge only. No Wascar QA, Windows reboot or full RC9 parity."
+  ]
+}

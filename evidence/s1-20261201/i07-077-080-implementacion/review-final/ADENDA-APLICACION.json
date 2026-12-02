@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-01",
+  "checkedAtUtc": "2026-12-01T08:53:05.557004+00:00",
+  "verdict": "PASS_POST_APPLICATION_I07",
+  "previousVerdict": "PASS_TECHNICAL_I07",
+  "ownPostApplicationChecks": [
+    {
+      "id": "P1",
+      "result": "PASS",
+      "description": "Ledger ROOT/R/private proposed bytes exact and matches SHA pinned in prior pre-application C7",
+      "ledgerSha256": "9f52a859f160436221d16781bcca94ead1dad29a7c1ce48ca36baddfe8a20cc5"
+    },
+    {
+      "id": "P2",
+      "result": "PASS",
+      "description": "Applied I07 fourdone/weight0;5technical milestonesdone; acceptancepending;53tasks/280checkpoints/103done177pending;100weights;87/2points"
+    },
+    {
+      "id": "P3",
+      "result": "PASS",
+      "description": "Frozen fingerprint recomputed; criterion texts equal prior independent recommendation; next81/A-01.01pending equal ROOT/R"
+    },
+    {
+      "id": "P4",
+      "result": "PASS",
+      "description": "Five original review files unchanged; preservation/generator reports read and consistent, not rerun by reviewer"
+    }
+  ],
+  "accounting": {
+    "tasks": 53,
+    "checkpoints": 280,
+    "done": 103,
+    "pending": 177,
+    "i07Done": 4,
+    "i07Weight": "0",
+    "creditDelta": "0",
+    "pointsExact": "87/2",
+    "remainingClosure": "43.50/100",
+    "totalWeights": "100",
+    "acceptance": "pending",
+    "globalProductPercentage": null
+  },
+  "scopeFingerprint": "e7a85f3f5f95421bed4b4aecd190a2190910634be52f2208d3d8f59b101ae9ee",
+  "other52PreservationBasis": "Prior independent C7 compared all52tasks exactly; applied ledger now equals that pinned private proposal byte for byte. PRESERVACION.json also reports both trees exact.",
+  "nextStep": {
+    "number": 81,
+    "id": "A-01.01",
+    "ledgerStatus": "pending"
+  },
+  "readOnlyReports": {
+    "preservation": {
+      "path": "PRESERVACION.json",
+      "sha256": "4aa95bbfe770fe2ee127dc0a75916df589973a9db79c3624fd2823254f05b264",
+      "reportedHistorySuffixesExact": 6,
+      "reportedSql001to050Preserved": true,
+      "reportedOtherTasksExact": 52
+    },
+    "generators": {
+      "path": "GENERADORES.json",
+      "sha256": "8111964b1b7446aa59c592876cbfe1ce1f72c18a5dda6b4554303343bfb9cb91",
+      "reportedWriteCheckPairs": 8,
+      "reportedGeneralQaGuideChecks": 2,
+      "rerunByReviewer": false
+    }
+  },
+  "originalReviewHashesPreserved": {
+    "control_final.py": "331e5b0b165433e6fa6487e8a42ccc10da28a2f1a9497177ebf6aede6f185083",
+    "CONTROL-PROPIO.json": "df7c0b4132988fb97b9a7d10f99814e7a3d978d7df22428629b4b9742933f392",
+    "DICTAMEN.md": "d12ca3885bee9fb2e8f802bf5b97691a49842afa730ae11fb3bdfee9d38ef256",
+    "DICTAMEN.json": "fba32e88bd31415da4a1fa8a8f3adfcb6a359e53cdf0615cc8322f48e8d5c23a",
+    "REFERENCIAS.json": "1acea710a2a87133215bd7efbc12a661401bab25faec4da871d72ac30cfd190a"
+  },
+  "notExecuted": [
+    "pre-application control main",
+    "product regression",
+    "build",
+    "PostgreSQL",
+    "HTTP",
+    "Node suites",
+    "browser",
+    "VM",
+    "D",
+    "QA activity",
+    "Git",
+    "generators",
+    "ledger mutation"
+  ],
+  "limitations": [
+    "Only post-application read-only accounting/integrity assertions executed here.",
+    "PRESERVACION/GENERADORES results attributed to coordinator; no independent replay of their3072/2503file inventory or generator commands.",
+    "Original technical verdict, evidence attribution and product limitations remain unchanged.",
+    "No installed51/MFA/manual adoption claim."
+  ],
+  "writtenFiles": [
+    "ADENDA-APLICACION.json",
+    "ADENDA-APLICACION.md",
+    "SHA256SUMS"
+  ]
+}

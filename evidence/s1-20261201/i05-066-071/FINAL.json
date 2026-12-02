@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-01",
+  "result": "technical_complete",
+  "checkpoints": {
+    "66/I-05.01": "done",
+    "67/I-05.02": "done",
+    "68/I-05.03": "done",
+    "69/I-05.04": "done",
+    "70/I-05.05": "done",
+    "71/I-05.06": "done"
+  },
+  "review": {
+    "verdict": "favorable_technical",
+    "postApplicationChecked": true,
+    "manifest": "review/SHA256SUMS",
+    "manifestSha256": "09535696b326adc9bea47cbe6e05a78415a57cc4d7fe94fb312d9a6ec4c49944",
+    "frozenFiles": 16,
+    "ownPgOrGuiClaimed": false
+  },
+  "executed": {
+    "currentPg17EdgeFoci": 6,
+    "apiConcurrentRace": 1,
+    "allPass": true,
+    "ownAspNetRestarts": 6,
+    "wascarAcceptance": false
+  },
+  "reuse": {
+    "completeCandidate49Files": 77,
+    "historicalFilesReadOnlyPinned": 577,
+    "existingI04Entry": "ABRIR-QA-I04.cmd",
+    "newEntryOrSeed": false,
+    "existingEntryUnchanged": true
+  },
+  "preservation": {
+    "rootOldFiles": 2936,
+    "sourceWorktreeOldFiles": 2367,
+    "unexpectedChanges": 0,
+    "dAccessed": false,
+    "vmAccessed": false,
+    "oldHistorySixFilesExactlyPreserved": true,
+    "productSqlDependenciesOldHarnessesOrBuildsChanged": false
+  },
+  "qa": {
+    "guide": "GUIA-QA-I05.html",
+    "localCases": 5,
+    "globalCases": 195,
+    "previousCasesExactlyPreserved": 189,
+    "instructionOnlyUpdated": [
+      "QA-190"
+    ],
+    "newPlanned": [
+      "QA-191",
+      "QA-192",
+      "QA-193",
+      "QA-194",
+      "QA-195"
+    ],
+    "previousAvailabilityStatesPreserved": true,
+    "personalResultsWritten": false
+  },
+  "accounting": {
+    "beforeExact": "467/12",
+    "deltaExact": "5/2",
+    "afterExact": "497/12",
+    "remainingClosureIndex": "41.42/100",
+    "globalProductPercentage": null,
+    "done": 94,
+    "pending": 186,
+    "inProgress": 0,
+    "technicallyCompletedResults": 16,
+    "weightsAndCriteriaChanged": false
+  },
+  "secretScan": {
+    "receipt": "ESCANEO-SECRETOS.json",
+    "rawFindings": 0,
+    "unresolved": 0,
+    "scope": "Selected new I05 tests, guide, documentation and evidence plus complete updated closure documentation; not full repository or Git history scan"
+  },
+  "limits": [
+    "No installation or update of D/VM/installed QA",
+    "No Wascar manual pass or adoption attributed",
+    "Loopback HTTP labs with MFA explicitly disabled only for their own processes",
+    "Two GUI actors submitted in controlled order; actual concurrent API race measured separately",
+    "Four report outputs: one connections CSV and three client HTML EN/DE/ES; not every report family",
+    "No commit, push or release"
+  ],
+  "nextNumberedStep": "72/I-06.01"
+}

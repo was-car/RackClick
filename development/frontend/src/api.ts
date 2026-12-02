@@ -3,7 +3,27 @@ export type Session = {
   user: { id: string; houseId: string; userName: string }; csrf: string;
   permissions: { systemhausCapabilities: string[]; customers: { customerId: string; capabilities: string[] }[] };
 };
-export type Mutation = Readonly<{ path: string; method: 'POST' | 'PUT'; body: string; etag: string; requestId: string; actorId: string }>;
+export type CompensationV2Intent = Readonly<{previewId:string;originalOperationId:string;causalOperationId:string;direction:'undoV2'|'redoV2';evidenceRootSha256:string;impactCount?:number;requiredCapability?:'inventory.edit'|'inventory.delete'}>;
+export type Mutation = Readonly<{ path: string; method: 'POST' | 'PUT'; body: string; etag: string; requestId: string; actorId: string; consentId?:string; compensationV2?:CompensationV2Intent }>;
+const inverseUuid=(value:unknown):value is string=>typeof value==='string'&&/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(value)&&value!=='00000000-0000-0000-0000-000000000000';
+// Immutable operation metadata, never a session token or authority grant. Keep
+// this closed validator shared by transport and durable pending recovery.
+export function validCompensationBinding(operation:any):boolean {
+ try {
+  const body=JSON.parse(operation.body),meta=operation.compensationV2;
+  if(operation.consentId===undefined&&meta===undefined)return body.type!=='operations.redo';
+  if(!inverseUuid(operation.consentId)||!meta||typeof meta!=='object'||Array.isArray(meta))return false;
+  const keys=Object.keys(meta).filter(key=>key!=='impactCount'&&key!=='requiredCapability').sort().join();
+  return keys==='causalOperationId,direction,evidenceRootSha256,originalOperationId,previewId'
+   &&inverseUuid(meta.previewId)&&inverseUuid(meta.originalOperationId)&&inverseUuid(meta.causalOperationId)
+   &&typeof meta.evidenceRootSha256==='string'&&/^[a-f0-9]{64}$/.test(meta.evidenceRootSha256)
+   &&(meta.impactCount===undefined||Number.isSafeInteger(meta.impactCount)&&meta.impactCount>0)
+   &&(meta.requiredCapability===undefined||meta.requiredCapability==='inventory.edit'||meta.requiredCapability==='inventory.delete')
+   &&(meta.direction==='undoV2'||meta.direction==='redoV2')
+   &&body.type===(meta.direction==='undoV2'?'operations.compensate':meta.direction==='redoV2'?'operations.redo':'')
+   &&body.payload&&Object.keys(body.payload).join()==='operationId'&&body.payload.operationId===meta.causalOperationId;
+ }catch{return false;}
+}
 export type MfaChallenge = Readonly<{ purpose: 'enroll' | 'verify'; csrf: string; generation: number }>;
 export class ApiError extends Error {
   status: number; code: string; uncertain: boolean;
@@ -170,7 +190,8 @@ export class RackClickApi {
   async sendMutation(operation: Mutation) {
     if (!this.csrf) throw new ApiError(401, 'authentication_required');
     if (!this.actorId || this.actorId !== operation.actorId) throw new ApiError(409, 'actor_changed');
-    const { data } = await this.request(operation.path, { method: operation.method, headers: { 'Content-Type': 'application/json', 'X-RackClick-CSRF': this.csrf, 'X-RackClick-Actor': operation.actorId, 'If-Match': operation.etag, 'Idempotency-Key': operation.requestId }, body: operation.body });
+    if(!validCompensationBinding(operation))throw new ApiError(422,'compensation_request_invalid');
+    const { data } = await this.request(operation.path, { method: operation.method, headers: { 'Content-Type': 'application/json', 'X-RackClick-CSRF': this.csrf, 'X-RackClick-Actor': operation.actorId, 'If-Match': operation.etag, 'Idempotency-Key': operation.requestId, ...(operation.consentId?{'X-RackClick-Consent-Id':operation.consentId}:{}) }, body: operation.body });
     return data;
   }
   async execute(operation: Mutation): Promise<{ resource: Resource; systemhausRevision: number; requestId: string }> {

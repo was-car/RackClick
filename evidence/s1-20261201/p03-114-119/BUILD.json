@@ -1,0 +1,67 @@
+{
+  "result": "PASS",
+  "configuration": "Release",
+  "sdk": "10.0.401",
+  "node": "24.21.0",
+  "schema": 51,
+  "candidateFiles": 79,
+  "serverFiles": 61,
+  "frontendFiles": 18,
+  "commands": [
+    {
+      "mode": "frontend-build",
+      "exitCode": 0,
+      "privateLogSha256": "1c4d5d8215c3d17c31b45d93d320bbe19b659349415c9145122d92ea3bbf31b7"
+    },
+    {
+      "mode": "server-restore",
+      "exitCode": 0,
+      "privateLogSha256": "d2008e867a15745a8e17d9fab8e706ead5f8149884e338c11c5ff0efe633ef09"
+    },
+    {
+      "mode": "server-publish",
+      "exitCode": 0,
+      "privateLogSha256": "c81cf166a96be4e9c169b512f4f6014d59d2657605e3c3169e9a26a6304403fb"
+    }
+  ],
+  "candidateManifestSha256": "98622d91deb232255184b4b04c0f6c7561c119446bf283734c553628a08fd880",
+  "serverSha256": "7988dbf5f5761cef3a7050bb17a7d81f79e46e6c6e8c47a6dcc850a1956c0362",
+  "frontendSha256": "a15db10b797f5fd3a00dfe511a3c32c458859431ad3b4cfb9d23162999e0e47a",
+  "cssSha256": "e6a3c8747c5ed9f3928a46cfa36c6c421b6676a8a1f963a4088ab316515bbbd4",
+  "changedProductFiles": [
+    "development/frontend/src/InventoryJsonExport.jsx",
+    "development/frontend/src/InventoryPanel.jsx",
+    "development/frontend/src/admin-inventory-import.ts",
+    "development/frontend/src/inventory-json-export-words.ts",
+    "development/frontend/src/inventory-json-export.ts",
+    "development/server/src/RackClick.Server/InventoryImportSource.cs",
+    "development/server/src/RackClick.Server/InventoryJsonExportEndpoints.cs",
+    "development/server/src/RackClick.Server/OpenApiInventoryJsonExport.cs",
+    "development/server/src/RackClick.Server/PostgresStore.cs"
+  ],
+  "newProductSources": [
+    "development/server/src/RackClick.Server/InventoryRackJsonExport.cs",
+    "development/server/src/RackClick.Server/InventoryRackJsonExportEndpoints.cs",
+    "development/server/src/RackClick.Server/OpenApiInventoryRackJsonExport.cs",
+    "development/frontend/src/inventory-json-export-journal.ts",
+    "development/frontend/src/inventory-rack-json-export-words.ts",
+    "development/frontend/src/inventory-rack-json-export.ts",
+    "development/frontend/src/InventoryRackJsonExport.jsx"
+  ],
+  "sql001to051Unchanged": true,
+  "dependenciesChanged": false,
+  "privateBinlogs": [
+    {
+      "name": "publish-20261201-203106--24540--rxKd3d.binlog",
+      "sha256": "0e6ebe2f5d7cf1583fcf26b23be98d41e4bc6f8cc4d5eae89221a0ecbd9806c1"
+    },
+    {
+      "name": "restore-20261201-203105--23244--_STc+O.binlog",
+      "sha256": "3aff3b3cab0e2c67d4efbae5f7c030396fb5ab8a545017637ff4e4475b6d6f9e"
+    }
+  ],
+  "defaultDistAndServerBinsNotUsedOrOverwritten": true,
+  "vmAccessed": false,
+  "dAccessed": false,
+  "installed": false
+}

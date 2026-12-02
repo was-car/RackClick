@@ -7,7 +7,7 @@ namespace RackClick.Server;
 
 public sealed record CompensationRestoreValidation(long Groups,long Journals,long Operations,long Sources,long HistoricalConsents);
 
-/// <summary>Owner-only schema49 administration. Never an HTTP/runtime authority.
+/// <summary>Owner-only schema51 administration. Never an HTTP/runtime authority.
 /// The caller owns the transaction, deployment marker, recovery and commit.</summary>
 public static class CompensationSchemaAdministration
 {
@@ -30,25 +30,25 @@ public static class CompensationSchemaAdministration
           FROM pg_database d JOIN pg_roles r ON r.rolname=current_user WHERE d.datname=current_database()
           """);if(await cmd.ExecuteScalarAsync(ct)is not true)throw new DomainError(403,"compensation_owner_required");
     }
-    private static async Task Schema49(NpgsqlConnection db,NpgsqlTransaction tx,CancellationToken ct)
+    private static async Task Schema51(NpgsqlConnection db,NpgsqlTransaction tx,CancellationToken ct)
     {
         int registered=SchemaMigrations.LatestVersion;
-        if(registered!=49)throw new DomainError(409,"compensation_schema49_required");
+        if(registered!=51)throw new DomainError(409,"compensation_schema51_required");
         await using(var cmd=Cmd(db,tx,"SELECT version FROM public.schema_migration ORDER BY version"))
         await using(var rows=await cmd.ExecuteReaderAsync(ct))
         {
-            for(int i=1;i<=49;i++)if(!await rows.ReadAsync(ct)||rows.GetInt32(0)!=i)throw new DomainError(409,"compensation_schema49_required");
-            if(await rows.ReadAsync(ct))throw new DomainError(409,"compensation_schema49_required");
+            for(int i=1;i<=registered;i++)if(!await rows.ReadAsync(ct)||rows.GetInt32(0)!=i)throw new DomainError(409,"compensation_schema51_required");
+            if(await rows.ReadAsync(ct))throw new DomainError(409,"compensation_schema51_required");
         }
-        // All49 receipts were already proven present: Apply verifies their SQL
-        // digests only. It cannot bootstrap or silently upgrade a source48 here.
+        // All51 receipts were already proven present: Apply verifies their SQL
+        // digests only. It cannot bootstrap or silently upgrade an older source.
         await SchemaMigrations.Apply(db,tx,ct);
         await using var tables=Cmd(db,tx,"""
           SELECT count(*) FROM unnest(@tables) t(name) LEFT JOIN pg_namespace n ON n.nspname='public'
             LEFT JOIN pg_class c ON c.relnamespace=n.oid AND c.relname=t.name
           WHERE c.oid IS NULL OR c.relkind<>'r' OR c.relowner<>(SELECT oid FROM pg_roles WHERE rolname=current_user)
           """);tables.Parameters.AddWithValue("tables",NpgsqlDbType.Array|NpgsqlDbType.Text,Tables);
-        if(await tables.ExecuteScalarAsync(ct)is not 0L)throw new DomainError(409,"compensation_schema49_required");
+        if(await tables.ExecuteScalarAsync(ct)is not 0L)throw new DomainError(409,"compensation_schema51_required");
     }
     public static async Task GrantRuntimeAsync(NpgsqlConnection db,NpgsqlTransaction tx,string runtimeRole,CancellationToken ct)
     {
@@ -56,7 +56,7 @@ public static class CompensationSchemaAdministration
         if(runtimeRole is null||runtimeRole.Length!=43||!runtimeRole.StartsWith("rc_runtime_",StringComparison.Ordinal)
             ||!runtimeRole.AsSpan(11).ToString().All(c=>c is >= '0' and <= '9' or >= 'a' and <= 'f'))
             throw new DomainError(422,"compensation_runtime_role_invalid");
-        await Schema49(db,tx,ct);
+        await Schema51(db,tx,ct);
         await using(var role=Cmd(db,tx,"""
           SELECT r.oid<>d.datdba AND NOT r.rolsuper AND NOT r.rolcreatedb AND NOT r.rolcreaterole
             AND NOT r.rolbypassrls AND NOT r.rolreplication
@@ -103,11 +103,20 @@ public static class CompensationSchemaAdministration
     {await using var cmd=Cmd(db,tx,sql);return(long)(await cmd.ExecuteScalarAsync(ct)??throw Invalid());}
     public static async Task<CompensationRestoreValidation> ValidateRestoreAsync(NpgsqlConnection db,NpgsqlTransaction tx,CancellationToken ct)
     {
-        Active(db,tx,ct);await Owner(db,tx,ct);await Schema49(db,tx,ct);
+        Active(db,tx,ct);await Owner(db,tx,ct);await Schema51(db,tx,ct);
         foreach(string queue in CompensationBackupRestoreContract.ValidationQueueTables)
             if(await Count(db,tx,"SELECT count(*) FROM "+queue,ct)!=0)throw new DomainError(409,"compensation_restore_queue_not_empty");
         try
         {
+            // A native restore inserts device rows before their ports. Deferred
+            // triggers and this explicit final scan validate the restored map;
+            // receipt/digest checks alone do not prove JSON reference integrity.
+            await Require(db,tx,"""
+              SELECT NOT EXISTS(SELECT 1 FROM public.inventory_device d
+                WHERE d.properties ? 'rackclickInternalTopologyV1' AND
+                  (public.rc_internal_json_compact_size(d.properties-'rackclickInternalTopologyV1')>8192
+                    OR public.rc_internal_topology_valid(d.systemhaus_id,d.customer_id,d.id,d.properties->'rackclickInternalTopologyV1') IS NOT TRUE))
+              """,ct);
             // --no-acl restores a function's default ACL, including PUBLIC
             // EXECUTE. Validation diagnoses this; only the explicit owner grant
             // step may revoke it. Never repair permissions while validating.

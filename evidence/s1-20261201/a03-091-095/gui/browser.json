@@ -1,0 +1,441 @@
+{
+  "result": "PASS",
+  "browser": "Edg/158.0.4370.45",
+  "platform": "win32",
+  "checks": [
+    "Real list/detail/context GETs: metadata only for five explicit SQL external fixtures and one actual HTTP preference; detail unavailable, absent context notRecorded, arbitrary private JSON/canaries absent. All public tables identical across the read-only segment after both logins.",
+    "Current account name differs from the name present in private before/after JSON; historical actor UUID unchanged. Literal HTML/Unicode in current names, recorded names and unknown action are escaped. Selecting unavailable events removes the previously visible v1 names/revisions/context.",
+    "EN/DE/ES switched through the real settings control, with self preference persistence outside the read-only interval. New account/cancellation wording, generic typed-detail limitation and notRecorded context are visible; three sanitized desktop screenshots, no overflow.",
+    "CDP detail401 clears list, detail and context. Separately, a real membership-removal API200 from another live administrator causes real context-refresh403 and clears all displayed audit data; direct list/detail/context403, /me200. No claim to revoke the session or erase previously delivered data."
+  ],
+  "responses": [
+    {
+      "path": "/",
+      "status": 200
+    },
+    {
+      "path": "/app.css",
+      "status": 200
+    },
+    {
+      "path": "/vendor/react.production.min.js",
+      "status": 200
+    },
+    {
+      "path": "/vendor/react-dom.production.min.js",
+      "status": 200
+    },
+    {
+      "path": "/app.js",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/ibm-plex-sans-latin-400-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/ibm-plex-sans-latin-600-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/ibm-plex-mono-latin-400-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/space-grotesk-latin-600-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 401
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 404
+    },
+    {
+      "path": "/api/v1/auth/login",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/systemhaus",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/mfa",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/category-colors",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/port-colors",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/preferences",
+      "status": 200
+    },
+    {
+      "path": "/",
+      "status": 200
+    },
+    {
+      "path": "/app.css",
+      "status": 200
+    },
+    {
+      "path": "/vendor/react.production.min.js",
+      "status": 200
+    },
+    {
+      "path": "/vendor/react-dom.production.min.js",
+      "status": 200
+    },
+    {
+      "path": "/app.js",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/ibm-plex-sans-latin-400-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/space-grotesk-latin-600-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/ibm-plex-mono-latin-400-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/ibm-plex-sans-latin-600-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/auth/login",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/systemhaus",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/mfa",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/category-colors",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/port-colors",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/preferences",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/audit",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/audit",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/audit/aba425ca-3f82-4d27-8506-52cac4a95742",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/audit/aba425ca-3f82-4d27-8506-52cac4a95742/context",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/audit/f42ff3c5-9037-4e30-8648-b15702096141",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/audit/f42ff3c5-9037-4e30-8648-b15702096141/context",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/audit/ba38629c-975f-489d-bcd9-2762a8b6eb9d",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/audit/ba38629c-975f-489d-bcd9-2762a8b6eb9d/context",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/audit/07d185e0-fbc1-432b-919a-7402e93f2aee",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/audit/07d185e0-fbc1-432b-919a-7402e93f2aee/context",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/audit/259f6fde-4049-4470-9c6b-7baaef75183f",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/audit/259f6fde-4049-4470-9c6b-7baaef75183f/context",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/audit/3c714b9e-aaf7-4a4c-a0d5-0194ca20faed",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/audit/3c714b9e-aaf7-4a4c-a0d5-0194ca20faed/context",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/audit/650f2147-994a-4ff0-910c-0092a5c53548",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/audit/650f2147-994a-4ff0-910c-0092a5c53548/context",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/audit/00000000-0000-0000-0000-000000000068",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/audit/00000000-0000-0000-0000-000000000068/context",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/audit/aba425ca-3f82-4d27-8506-52cac4a95742",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/audit/aba425ca-3f82-4d27-8506-52cac4a95742/context",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/audit/f42ff3c5-9037-4e30-8648-b15702096141/context",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/audit/f42ff3c5-9037-4e30-8648-b15702096141",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/audit/ba38629c-975f-489d-bcd9-2762a8b6eb9d",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/audit/ba38629c-975f-489d-bcd9-2762a8b6eb9d/context",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/audit/07d185e0-fbc1-432b-919a-7402e93f2aee",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/audit/07d185e0-fbc1-432b-919a-7402e93f2aee/context",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/audit/259f6fde-4049-4470-9c6b-7baaef75183f",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/audit/259f6fde-4049-4470-9c6b-7baaef75183f/context",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/audit/3c714b9e-aaf7-4a4c-a0d5-0194ca20faed",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/audit/3c714b9e-aaf7-4a4c-a0d5-0194ca20faed/context",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/systemhaus",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/preferences",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/preferences",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/audit",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/audit/aba425ca-3f82-4d27-8506-52cac4a95742",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/audit/aba425ca-3f82-4d27-8506-52cac4a95742/context",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/systemhaus",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/preferences",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/preferences",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/audit",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/audit/aba425ca-3f82-4d27-8506-52cac4a95742",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/audit/aba425ca-3f82-4d27-8506-52cac4a95742/context",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/systemhaus",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/preferences",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/preferences",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/audit",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/audit/aba425ca-3f82-4d27-8506-52cac4a95742",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/audit/aba425ca-3f82-4d27-8506-52cac4a95742/context",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/audit/aba425ca-3f82-4d27-8506-52cac4a95742/context",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/audit/aba425ca-3f82-4d27-8506-52cac4a95742",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/admin/audit",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/audit/aba425ca-3f82-4d27-8506-52cac4a95742",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/audit/aba425ca-3f82-4d27-8506-52cac4a95742/context",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/systemhaus",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/user-groups/948c9069-5761-43aa-9baf-8c66c9ab3770/members",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/audit/aba425ca-3f82-4d27-8506-52cac4a95742/context",
+      "status": 403
+    },
+    {
+      "path": "/api/v1/admin/audit",
+      "status": 403
+    },
+    {
+      "path": "/api/v1/admin/audit/aba425ca-3f82-4d27-8506-52cac4a95742/context",
+      "status": 403
+    },
+    {
+      "path": "/api/v1/admin/audit/aba425ca-3f82-4d27-8506-52cac4a95742",
+      "status": 403
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200
+    }
+  ],
+  "jsExceptions": [],
+  "limits": [
+    "Synthetic isolated SQL fixtures and real HTTP/Edge only. No Wascar QA, Windows reboot or full RC9 parity."
+  ]
+}

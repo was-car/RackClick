@@ -1,0 +1,89 @@
+{
+  "utc": "2026-11-30T23:22:27.937755+00:00",
+  "pass_": true,
+  "checks": [
+    {
+      "name": "Accept exact isolated I04 directory syntax",
+      "passed": true
+    },
+    {
+      "name": "Reject previous QA before credential reads",
+      "passed": true
+    },
+    {
+      "name": "Reject nested path before credential reads",
+      "passed": true
+    },
+    {
+      "name": "Reject foreign lab before credential reads",
+      "passed": true
+    },
+    {
+      "name": "Reject different parent before credential reads",
+      "passed": true
+    },
+    {
+      "name": "Accept synthetic scoped runtime configuration",
+      "passed": true
+    },
+    {
+      "name": "Reject wrong scope",
+      "passed": true
+    },
+    {
+      "name": "Reject old profile",
+      "passed": true
+    },
+    {
+      "name": "Reject non-loopback host",
+      "passed": true
+    },
+    {
+      "name": "Reject boolean port",
+      "passed": true
+    },
+    {
+      "name": "Reject out-of-range port",
+      "passed": true
+    },
+    {
+      "name": "Reject foreign database",
+      "passed": true
+    },
+    {
+      "name": "Reject changed entry pin",
+      "passed": true
+    },
+    {
+      "name": "Reject foreign artifact directory",
+      "passed": true
+    },
+    {
+      "name": "Reject owner instead of runtime",
+      "passed": true
+    },
+    {
+      "name": "Reject remote connection host",
+      "passed": true
+    },
+    {
+      "name": "Reject connection database mismatch",
+      "passed": true
+    },
+    {
+      "name": "Verify all 77 real frozen candidate files with entry guard",
+      "passed": true
+    }
+  ],
+  "sourceSha256": "b6c0bcab1e5742c970e1cfa3123d3a871347fd64cb55eae7ca8044059157670a",
+  "execution": "Only pure guard functions extracted through AST and synthetic in-memory configs; real candidate read-only hashing.",
+  "notExecuted": [
+    "launcher",
+    "GUI",
+    "PostgreSQL",
+    "subprocess",
+    "installation"
+  ],
+  "credentialsRead": false,
+  "externalFilesWritten": false
+}

@@ -1,0 +1,55 @@
+{
+  "result": "FAIL",
+  "step": 69,
+  "criterion": "I-05.04",
+  "utc": "2026-11-30T23:41:56.122347+00:00",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "candidateServer": "92b5a962fddbf4dcf2c4e146e81d0d7f5dee6adcd76aa0902239160e490e735d",
+  "candidateFrontend": "5294fd87a263ec700a4901466535070f270b0db943f69997a62985cb128f4c0e",
+  "candidateFileCount": 77,
+  "schema": 49,
+  "tests": 1,
+  "buildExecuted": false,
+  "productModified": false,
+  "dAccessed": false,
+  "vmAccessed": false,
+  "realQaAccessed": false,
+  "fixtureCreatedBy": "SQL synthetic; not GUI creation",
+  "reportScope": [
+    "connections CSV (technical English columns)",
+    "client HTML en",
+    "client HTML de",
+    "client HTML es"
+  ],
+  "limits": [
+    "No PDF/SVG/Excel or all report families/languages.",
+    "Process restart is ASP.NET only; no Windows reboot.",
+    "No Wascar manual QA, adoption or physical hardware certification.",
+    "MFA explicitly disabled only in this source lab."
+  ],
+  "browserExitCode": 1,
+  "failureType": "AssertionError",
+  "failure": "Browser failed; private evidence retained",
+  "seconds": 40.031,
+  "labStopped": true,
+  "serversStopped": true,
+  "candidateUnchanged": true,
+  "testInputsUnchanged": true,
+  "inputs": {
+    "development/server/tests/test_i05_cable_literal_gui.py": "0a39ccab35b972ce5371e071b6df3bef4aea49f5aeace7e1374fe7aa7fbfa6e5",
+    "development/frontend/tests/browser-i05-cable-literal.mjs": "bc99f1a254cdadb95d8d3fa6014759df5e6e87bf3aafdf286c1372fc2363188e",
+    "development/frontend/tests/browser-quince-support.mjs": "24d230a582c896a75938f038b2c4438235d3bd252963724bbf8a566b8f40c6c4",
+    "development/server/tests/pg_support.py": "fa5da11b657660f5335b6b5aef17387f8d0ceca5a1b0b095d2b4a09c8cdb1de5",
+    "development/server/tests/test_i03_faces_gui.py": "ee3d20a9de241d2d86f740de2df3253bf2bc152945ef83cdf2f7a0a2b82c8943",
+    "development/server/tests/test_i03_group_role_matrix.py": "125e84ad480c50ebadb9bd2c0a57edb12352a662d4f6b8d87a85e8eaadf3c92e",
+    "development/server/tests/test_inventory_movement_gui.py": "1387fc84769a57addca0bad7da9aa974b659e84cbfc7f9a066386006ddfdae7e",
+    "development/server/tests/test_inventory_printable_reports_gui.py": "6f46247ba528fcf7e4fa24aceb3ba5ff4223a7d43dc5b9daa465a0dbbf1e4398",
+    "tools/windows/windows_job.py": "8c5d9bce9e394c7b6706b37d350db1b5a8bde9bf5ba1dd6b38e70b5c66d429ee"
+  },
+  "classification": "TEST_NAVIGATION",
+  "checksCompleted": [
+    "Five actual GUI commits: two literal port labels, one cable note/manual color edit, automatic creation from category palette and explicit creation overriding it. Exact entire snapshots/revisions after every commit.",
+    "Explicit port > cable > personal type palette; both stored cable colors survive changed category/type palettes, with original UUIDs, endpoint order and properties intact."
+  ],
+  "diagnosis": "Language settings exist on the clients home screen, not the physical rack screen. Test attempted a missing selector. Five inventory GUI commits and palette precedence completed before timeout; remaining scope not executed. Product unchanged."
+}

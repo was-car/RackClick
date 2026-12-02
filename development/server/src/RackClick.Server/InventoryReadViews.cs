@@ -25,6 +25,8 @@ public sealed record InventoryReadView(Guid CustomerId, long Revision, string Qu
 
 public sealed partial class InventoryStore
 {
+    private static readonly string[] SearchDeviceNoteFields = ["sn", "model", "ip", "firmware", "text"];
+    private static readonly string[] SearchDeviceIdentityFields = ["manufacturer", "family", "model", "sku"];
     private static string? ReadPhysicalConnector(JsonElement device, JsonElement port)
     {
         static string? TextOrNull(JsonElement value, string key) => value.ValueKind == JsonValueKind.Object &&
@@ -118,6 +120,19 @@ public sealed partial class InventoryStore
         }).ToArray();
         string needle = filter.Query.Normalize(NormalizationForm.FormC);
         bool Matches(params string[] texts) => texts.Any(t => t.Normalize(NormalizationForm.FormC).Contains(needle, StringComparison.OrdinalIgnoreCase));
+        bool DeviceMetadataMatches(JsonElement device)
+        {
+            if (!device.TryGetProperty("properties", out var properties) || properties.ValueKind != JsonValueKind.Object) return false;
+            bool FieldMatches(JsonElement owner, string key) => owner.TryGetProperty(key, out var value) &&
+                value.ValueKind == JsonValueKind.String && Matches(value.GetString()!);
+            // These are the persisted editor/catalogue fields. Never search serialized JSON,
+            // arbitrary extensions or archived global source metadata as though it belonged to this device.
+            if (FieldMatches(properties, "preset") || FieldMatches(properties, "vendor")) return true;
+            if (properties.TryGetProperty("notes", out var notes) && notes.ValueKind == JsonValueKind.Object &&
+                SearchDeviceNoteFields.Any(key => FieldMatches(notes, key))) return true;
+            return properties.TryGetProperty("hardwareIdentity", out var identity) && identity.ValueKind == JsonValueKind.Object &&
+                SearchDeviceIdentityFields.Any(key => FieldMatches(identity, key));
+        }
         bool PortMatches(InventoryPortView p) => Matches(p.Label, p.DeviceName, p.GroupName, p.Type, p.Status,
             p.Gn.ToString(CultureInfo.InvariantCulture), string.Join(" / ", p.Path.Select(n => n.Name)));
         bool CableMatches(InventoryConnectionView c) => Matches(c.Note, c.Patch) || PortMatches(c.From) || PortMatches(c.To);
@@ -134,7 +149,8 @@ public sealed partial class InventoryStore
                     if (filter.Kind != "all" && filter.Kind != kind) continue;
                     var path = Path(kind, id); var location = Location(path); var port = kind == "port" ? portViews[id] : null;
                     string name = path[^1].Name;
-                    if (!(port is not null ? PortMatches(port) : Matches(name, kind == "rack" ? S(entity, "location") : ""))) continue;
+                    if (!(port is not null ? PortMatches(port) : Matches(name, kind == "rack" ? S(entity, "location") : "")) &&
+                        !(kind == "device" && DeviceMetadataMatches(entity))) continue;
                     results.Add((id, new InventorySearchItem(customer, id, kind, name, path, location.Rack, location.Room,
                         port?.DeviceId ?? (kind == "device" ? id : null), port?.GroupId, port?.Type, port?.Gn, port?.Status)));
                 }

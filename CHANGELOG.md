@@ -1,3 +1,265 @@
+## 02.12.2026 · GitHub: fuentes51, Demo50 y primeros pasos ilustrados
+
+Actualización seleccionada desde clon separado para que una persona nueva entienda RackClick y pruebe las fuentes actuales. README y guía de primeros pasos EN/DE/ES,18 capturas reales con flechas y números, catálogo actual y50 clientes sintéticos sin seguridad. Nueva entrada `tools/start_demo50.py`: build privado con locks, base/roles/credenciales nuevos, carga nativa Demo50 una sola vez, HTTP sólo loopback y MFA explícitamente desactivado; cada ejecución crea otra demo. El lanzador histórico conserva sus perfiles15/45/48.
+
+Build51 completo79 archivos; las543 fuentes de producto son exactamente las de la candidata global04 revisada. Verificados25 controles propios del lanzador y3 negativos independientes,544 pruebas puras servidor y1632 frontend; smoke realPG17.11 con50clientes y rol restringido, y navegadorEdge en18capturas EN/DE/ES, descarga verificada y vista previa global sin commit ni cambios de inventario. Las313 pruebasPG del producto global04 se reutilizan por identidad de fuente; no se presentan como una nueva ejecución. Descargas oficiales de toolchain no repetidas: se reutilizaron cachés fijadas y verificadas.
+
+Windows Online20/schema48 y sus hashes/releases permanecen históricos y sin modificación; esta publicación no es un instalador51, una actualización de servidores, ensayoHTTPS/MFA nativo ni adopción. D,todaslasVM y laboratorio manual55018 conservados. Guías QA históricasI04/I05 son catálogos estáticos explícitamente revisados, no resultados personales. Los manifiestos históricos parciales siguen identificados como tales; este lote tendrá manifiesto propio de selección.
+
+Índice de cierre restante **55,07/100** (2423/44), sin crédito por documentación/publicación. Paso90aplazado sigue abierto. Evidencia: `evidence/s1-20261202/github-current-quickstart/`. El recibo del push y su commit se registra después, sin inventar de antemano el SHA.
+
+## 02.12.2026 · P-05 / pasos129–131: restauración global con inventario existente
+
+Wascar eligió incluir ahora el reemplazo global poblado;130ya no es una consulta pendiente.129–131se cierran técnicamente tras implementar, ensayar y revisar plan de impacto/rescate/commit atómico. Coincidentes recuperan nombre/inventario; nuevos se crean sin grants específicos; ausentes conservan ficha/nombre/seguridad e inventario vacío. Revisiones actuales crecientes e historia preservada; Undo/Redo/consents anteriores no reviven. La restauración por cliente sigue disponible con sus permisos actuales y las ediciones de técnicos siguen limitadas al cliente autorizado.
+
+Candidata completa51-P05-global-04,79archivos, manifest4685a42c…afaf3/DLL8e85c384…2824d/app6222583b…095a6.136/136focales y177/177regresión sobre misma DLL de pruebas;181/181Node, ceroomitidas. GUI05 completa Edge158/HTTP/PG17.11, datos sintéticos, backupv2/pasivos/montaje/cables, descargaGUID+SHA, commit200perdido y recargaGET-only, EN/DE/ES y otra sesión. Usuarios/MFA/grupos/grants e historia exactos; sesiones preexistentes preservadas, nuevas sesiones de login esperadas. RolGUI noowner/super/DDL/TEMP;21tablascompensaciónsóloSELECTINSERT. Persistencia tras reiniciar sóloASP.NET. No se afirma instalación Windows/TLS/token del servicio. Revisor distinto ejecutó sus negativosNode y verificó TRX/manifest/recibos de las ejecucionesPG/GUI del coordinador.
+
+Corregidos selecciónFileList, DTO de revisiónmáxima y lista vacía de parámetrosOpenAPI; rojos/guiones fallidos conservados, sin ocultarlos como éxitos. GUI04completó navegador pero su oráculo comparaba todas las sesiones después de nuevos logins deliberados: GUI05corrige el oráculo y endurece los permisos. EvidenciaE5anterior intacta; este lote amplía el alcance elegido, sin reescribir decisiones históricas.
+
+Sólo129/130/131: +15/22;2393/44→2423/44≈**55,07/100 del cierre restante**.153done/127pending/0in_progress,25resultados puntuados completos.53tareas/280subpasos/100puntos y fingerprintv5 conservados; otras52tareas exactas. No porcentaje global nuevo del producto ni aceptación final deWascar. Paso90aplazado sigue pendiente. QA231–233planned porque la candidata no está instalada.
+
+D,todaslasVM y laboratorio manualP01/Demo50/puerto55018 conservados; sin instalación, commits,push o publicación. SQL001–051,dependencias,CSS y defaultbuilds intactos. ROOT recibe sólo deltas propios y callback/guardia necesarios; builddesdeR/snapshot, no compilación completa deROOT. Siguiente trabajo según plan numerado; adopción/ensayo deWascar se registra aparte.
+
+[Manual y límites](docs/P05-RESTAURACION-GLOBAL-Y-POR-CLIENTE.md).
+
+## 02.12.2026 · Pasos 126–131 / P-05: herramientas RC9 y alcance pendiente
+
+Se cierran técnicamente las definiciones 126–128. Los pasos 129 y 131 siguen en progreso; el 130 requiere una decisión expresa de Wascar. La matriz finita contiene 33 acciones del catálogo RC10, sin O245 ni pesos nuevos. Se implementaron append y reemplazo de inventario del cliente con plan, UUID/revisión actual, impacto y rescate previo, conservando seguridad y otros clientes. El CSV local resuelve extremos y normaliza su efecto al lote canónico para reutilizar Undo/Redo. Hay instantáneas SQL propias, veinte por página con historia retenida; búsqueda por metadatos conocidos y apertura de puerto por UUID/cara real. Se añadió exportación CSV integrada del cliente/unión autorizada y recuperación de render con identidad actual, export SQL y referencias acotadas.
+
+Candidata completa 51-P05-05: 79 archivos, manifiesto f89cc487…6b463, DLL04f3347e…34fb, app8eed1ef5…f16e. Pasan 96/96 pruebas nuevas, 177/177 de regresión pertinente sobre la misma DLL de pruebas y 142/142 Node, sin omitidas. En Edge158 se comprobaron core/CSV, navegación y recuperación en tres laboratorios PG17.11 nuevos, con la misma candidata. Se aceptan las subfases que terminaron en PASS; no se presenta una corrida completa predeterminada en verde ni continuidad de datos entre los tres clústeres. Los fallos globales de los intentos previos se conservan: eran expectativas/llamadas erróneas de los guiones, corregidas sin modificar producto. Recuperación se ensayó mediante composición del boundary real y un fallo sintético explícito, no una avería espontánea ni QA personal. El revisor distinto ejecutó sus controles Node/oráculos y revisión estática; no se le atribuyen las ejecuciones PG/GUI del coordinador.
+
+No se acepta silenciosamente una exclusión: el restore global sólo admite inventario vacío. Sigue sin respuesta la elección de Wascar entre aceptar esa adaptación junto al reemplazo por cliente, o implementar el reemplazo global controlado de una instalación poblada. El 130 no recibe crédito; 129/131 no se cierran completamente hasta resolverlo. S-50 continúa en S5 por el contrato previo.
+
+Sólo 126–128 pasan a done: +15/22; **2363/44 → 2393/44 ≈ 54,39/100 del cierre restante**. Hay 150 done, 128 pending y 2 in_progress; 24 resultados puntuados completos. Se conservan 53 tareas, 280 subpasos, 100 puntos y fingerprintv5; las otras 52 tareas son exactas. No se calcula otro porcentaje global del producto. La aceptación final de Wascar y el paso90 aplazado siguen pendientes.
+
+D, todas las VM y el laboratorio manual P01/Demo50, sus cuentas y resultados se conservan. No hubo acceso a VM o al puerto55018, commits, push, publicación o instalación. SQL001–051, dependencias, CSS y construcciones predeterminadas permanecen intactos. QA225–230 se añaden como planned; los 224 casos anteriores se conservan. ROOT mantiene sus diferencias previas: se aplicó sólo el delta propio en ServerApp/PostgresStore, sin afirmar compilación completa de ROOT. Siguiente: decidir el alcance130 y conciliar129/131 reutilizando estas pruebas.
+
+[Contrato, matriz y manual](docs/P05-HERRAMIENTAS-RC9-126-131.md).
+
+## 01.12.2026 · Pasos120–125 / P-04: ida/vuelta JSON y extensiones
+
+Se cierran técnicamente los seis subpasos reutilizando P01/P02/P03. Matriz de9perfiles: tres formasRC9 y seis nativos cliente/rack/backup v1/v2; informes CSV/XLS/HTML/SVG separados.48/48nuevas (21HTTP/PG17 y27puras),118/118regresión pertinente sobre la misma DLLtestfinal, sin omitidas. El revisor distinto ejecutó27puras y13sondas propias del comparador, no pruebasPG/HTTP adicionales. Dos bases independientes por ciclo en el mismo clúster sintético:6nativos,2restoreglobal y9RC9/alcance, homónimos, gnrepetido, topología/legacyIDs y extensiones anidadas. Ediciones sitio/equipo/puerto/conexión, límites y rollback auditado contrastados.
+
+La importación normal remapea sólo identidades/relaciones tipadas con identityMap explícito; restoreglobal en destino vacío conservaUUID. No se normalizan indiscriminadamente IDs/fechas/arrays desconocidos. Corregidas colisiónrc9OriginalId y conservación del hintlocal rackclickLocation (sin autoridad). Los metadatos globales RC9 siguen sólo archivados: copiarlos a cada rack filtraría información de otros clientes. Protocolo completo=JSONactual+Noriginales pertinentes con recibos/hashes/mapas/etapas explícitos; el original se archiva y vuelve a descargar byteexacto en destino, sin segundo commit ni vínculoSQL automático. El JSONactual solo no transporta esa raíz global. No se anuncia un nuevo formato/cápsulaP06 ni reconstrucciónRC9.
+
+Candidata completa51-P04-01 de79archivos; manifiesto5a88ef6e…f82f, DLL9df91cb5…7cd. Sólo InventoryImportSource.cs cambia en producto; frontend byteidéntico deP03, SQL001–051/deps/CSS intactos. SDK10.0.401/PG17.11, Windows11, WAF y cuentaSQLrestringida; no VM/servicio/TLS/reinicioWindows/QA personal. Primer intento44/47 explicó3errores de fixtures; conservado con rojo corregido16/6PASS10FAIL y control positivo añadido. La corrección de producto no se amplió para hacer pasar pruebas erróneas.
+
+Sólo P04 pending→done: +15/11; **2303/44→2363/44≈53,70/100 del cierre restante**,147done/133pending/0in_progress,24resultados puntuados.53tareas/280subpasos/100puntos y fingerprintv5 conservados; otras52tareas exactas. No porcentaje global nuevo del producto. Aceptación final deWascar y paso90 aplazado pendientes.
+
+D,VM y laboratorio manualP01/Demo50/cuentas/resultados conservados; candidata no instalada. QA223–224planned y222casos anteriores exactos. ROOT conserva sus divergencias previas; no afirmar compilación completa deROOT. Sin commits/push/publicación. Siguiente126/P-05.01.
+
+[Informe y procedimiento](docs/P04-ROUNDTRIP-JSON-120-125.md).
+
+## 01.12.2026 · Pasos 114–119 / P-03: export actual y original exacto
+
+Se cierran técnicamente los seis subpasos. Reutilizados el export actual del cliente, copia global de inventario y descarga original P01/P02; añadido rack y componente conectado con sus cables, montajes, puertos y antecesores completos desde Snapshot SQL autorizado. UUID exportables estables, extensiones conservadas, límites explícitos y ninguna elección arbitraria de cable. Cliente4MiB, rack salida4MiB/fuente32MiB, global32MiB/500clientes;100000 filas. No es backup PostgreSQL/Windows/cuentas/MFA ni reconstrucción RC9. Importación nativa del rack en clientes nuevos con mapeo explícito; P04 entero sigue pendiente.
+
+Diario opaco antes del POST, recuperación GET-only tras recarga, listado propio de referencias de racks borrados y aviso históricoN/M junto a descarga. Recibo/auditoría idempotentes, permisos actuales y bytes/perfil validados; original persiste idéntico tras editar y reiniciar host. Tres defectos de cierre/perfil reproducidos y corregidos; errores de fixtures diferenciados. Nueva acción inventory.rack.json.export probada aquí sin reescribir el censo A03.
+
+Candidata completa51-P03-02 de79archivos (61servidor/18frontend), manifiesto98622d91…fd880, DLL7988dbf5…c0362, appa15db10b…0e47a. SQL001–051, dependencias, CSS y construcciones predeterminadas conservados. Windows11/SDK10.0.401/Node24.21.0/PG17.11:32/32nuevas (17puras15HTTP),97/97regresión (30P01+38P02+18Datos+11Compensación),54/54Node (24P03+6cliente+24P01). Cliente histórico repetido sobre51 con snapshot/permisos/hash/rollback/reinicioPASS. GUI real Edge158 final03:7GUIDcompleted y6rutas medidas, componente19filas, EN/DE/ES, original exacto, respuesta perdida/GET-only, históricoN/M, actual cambiado/originaligual y rack eliminado/recibo recuperado. ReinicioASP.NET PIDdistinto:4recibos/dosoriginales exactos. No fue reinicio Windows, TLS/MFA/servicio nativo o QA personal.
+
+Sólo P03 pending→done: +15/11; **2243/44→2303/44 =52,34/100 del cierre restante**,141done/139pending/0in_progress,23resultados puntuados.53tareas/280subpasos/100puntos y fingerprintv5 conservados; otras52tareas exactas. No porcentaje global nuevo del producto. Paso90 aplazado y aceptación objetivoP03 pendientes deWascar.
+
+D,VM y laboratorio manualP01/Demo50/cuentas/resultados conservados; P03 no instalado allí. QA220–222planned y219casos anteriores exactos. ROOT conserva diferencia previa de PostgresStore y otras divergencias: sólo delta propio, candidata desde worktree completo privado. ObservaciónP3 de barra lateral con literal largo diferida, sin diagnóstico de regresión/responsive. Sin commits/push/publicación. Siguiente120/P-04.01.
+
+[Informe y procedimiento](docs/P03-EXPORTACION-ACTUAL-Y-ORIGINAL-114-119.md).
+
+## 01.12.2026 · Pasos 108–113 / P-02: inspección de fuentes incompatibles
+
+Los seis subpasos quedan cerrados técnicamente. Se reutilizan originales, autorización, planes y commit atómico de P01. El nuevo visor de sólo lectura conserva cada aparición y presenta todos los registros, enlaces, extremos, propietarios y usos, paginados; permite consultar el texto/hex completo y descargar los bytes originales. No elige cables ni normaliza datos implícitamente. Las fuentes incompatibles quedan pendientes: se corrige el origen y se sube una etapa nueva. Una revisión distinta retira la confirmación y exige otro plan; el servidor revalida actor y permisos.
+
+Tres defectos reproducidos y corregidos: filas null que evitaban guardar el original (tres casos HTTP503), alias diagnóstico entre literal Unicode inválido y cadena válida, y claves de cliente nativo duplicadas que bloqueaban el visor/recuperación. Los recibos históricos se proyectan sin reescribir su almacenamiento. Dos fallos de fixture se documentan aparte. Candidata completa 51-P02-02:79 archivos,61 servidor/18 frontend; manifiesto8759547a…31a6a, DLLf8640694…ac664. SQL001–051 y dependencias conservados. Candidata01 preservada como referencia de defectos, no instalada.
+
+Verificación final en Windows11/SDK10.0.401/Node24.21.0/PG17.11:38/38 nuevas (22 puras,16 HTTP),59/59 de regresión pertinente (30 P01,18 datos,11 compensación),54/54 Node (14 P02,40 existentes). GUI real Edge158:35 registros,30 conexiones,58 grupos y todas sus páginas;2 propietarios/3 usos, originales UTF-8/BOM y hex, EN/DE/ES, XSS, plan obsoleto412 y actor sin transferencia403. Cuatro etapas y un plan;0 commits en GUI, commit positivo sólo en HTTP. Carga Demo50 en una base nueva del ensayo, no en el laboratorio de Wascar. Revisión independiente favorable con ejecuciones propias y recibos ajenos diferenciados. No afirmar prueba MFA/TLS/servicio nativo ni QA personal.
+
+Sólo P02 pending→done: +15/11 puntos; **2183/44→2243/44 =50,98/100 del cierre restante**.135 done/145 pending/0 in_progress,22 resultados puntuados.53 tareas/280 subpasos/100 puntos, criterios/pesos/fingerprint v5 conservados; otras52 tareas exactas. No es un porcentaje global nuevo del producto. Paso90 aplazado y aceptación objetivo de P02 pendientes de Wascar.
+
+D, VM, instalaciones, laboratorio manual P01/Demo50, cuentas y resultados de Wascar conservados. Candidata P02 no instalada ni activada en ese laboratorio. QA217–219 planned;216 casos anteriores exactos. Observación P3 diferida: barra horizontal con contenido largo a1440px; sin atribuir origen/regresión ni respuesta a390px. Fuentes propias reflejadas entre árboles; diferencias previas conservadas. Sin commits/push/publicación. Siguiente114/P-03.01.
+
+[Informe y procedimiento](docs/P02-PREVISUALIZACION-108-113.md).
+
+## 01.12.2026 · Última candidata P01 disponible con50clientes para pruebas
+
+Wascar pidió levantar la última versión. Preparado laboratorio local persistente P01/Demo50 propio, candidata51-P01-02 completa79archivos exactos, sin build/instalación/cambio de producto. Base/roles/admin nuevos y runtime restringido preparado porCLI. Demo50 nativa víaAPI una vez,50clientes/180racks/1563equipos-objetos/20665puertos/2207conexiones; empresasEN/DE/ES. Arranque y parada/reapertura comprobados: nueve conteos y tres jerarquías mismas,API P01 y frontend exactos. Revisión acotada independiente del wrapper favorable; no pruebaGUI nueva atribuida. Navegador integrado no disponible; lanzadorEdge ejecutado con salida0 y acceso privado abierto.
+
+ABRIR-RACKCLICK-ACTUAL.cmd y DETENER-RACKCLICK-ACTUAL.cmd sólo actúan en ese laboratorio y conservan sus datos. Se deja en ejecución para las pruebas. HTTP loopback/MFAfalse sólo del laboratorio; D/VM/QA previa no se tocaron. Sin claves en documentación, commits/push/publicación o crédito nuevo. Índice49,61/100del cierre restante; paso90 y aceptaciónP01 permanecen pendientes.
+
+[Abrir y conservar las pruebas](LEEME-RACKCLICK-ACTUAL.md).
+
+## 01.12.2026 · Pasos101–107 / P-01: importación normal cerrada técnicamente
+
+Reutilizados el panel de copias nativas, el validador/inserción parametrizada y la conversión RC9 de laboratorio. Nuevo flujo de producto: archivo→original exacto y diagnóstico→asignaciones/plan por identidad→confirmación→commit atómico→recarga. RC9full/cliente0.8 comparten forma y no se adivina alcance; rack y nativosv1/v2 explícitos. Sólo clientes nuevos, sin unión por nombres o aplanamiento nativo. Metadatos de seguridad/House/preferencias no se importan. Original/plan privados enoperation; auditoría sólo metadatos. Consulta/cancelación durable de los tres pasos, no repetición automática tras respuesta perdida.
+
+Candidata completa51-P01-02,79archivos (61server/18frontend), esquema001–051 y dependencias conservados. Manifest2b9c00eb…a5cf,DLLe2ac336b…528c2,appb02b312b…253d. Dos construcciones justificadas por defectos reproducidos;01preservada,noinstalada. SDK10.0.401/Node24.21;30/30nuevas (16puras14HTTP),29/29regresiónfinal (18datos11compensación),Node40/40. Fallos previos de fixture/GRANT/JSONorden y errores de producto diferenciados. GUIEdge158/PG17.11 restringido:10clientes,jerarquías/racks,9colecciones/140UUID/20extremos exactos,EN/DE/ES,SVG escapado,BOMexacto,stagefence409 ycommit respuesta perdida recuperado porGET sin otroPOST. Revisión independiente favorable. No afirmar pruebaMFA/TLS/servicio ni QA personal.
+
+Sólo101–107pending→done,+15/11: **193/4→2183/44=49,61/100 del cierre restante**,129done/151pending/0in_progress,21resultados puntuados.53tareas/280subpasos/100puntos y fingerprintv5 conservados;otras52tareas exactas. No porcentaje global nuevo. Paso90aplazado y P01.aceptacion_objetivo pendientes.
+
+D,VM,instalaciones,resultados personales,candidatas/entregas anteriores conservados. QA214–216planned y213casos anteriores exactos. Fuentes propias reflejadas entre árboles; diferencias previas deROOT/worktree conservadas, sin afirmar compilación completa deROOT. Sin commits/push/publicación/instalación. Siguiente108/P-02.01: revisión de vista previa y rechazos del plan, reutilizando lo probado aquí.
+
+[Informe y procedimiento](docs/P01-IMPORTACION-NORMAL-101-107.md).
+
+## 01.12.2026 · Pasos 96–100 / A-04: conservación y operación verificadas
+
+Concretado contrato30d como conservación mínima, sin TTL ni purga automática de recibos, fences, auditoría o evidencia de compensación. La pérdida total de testigos o una restauración anterior al commit no permite garantizar antireplay histórico; se documenta parada y contraste autorizado. TTL de previews/consentimientos distinto del recibo confirmado. Logs privados del runtime y diagnóstico limitado de servicio se distinguen de auditoría transaccional.
+
+Reutilizada candidata completa 51-A03-01 exacta, sin build ni cambios de producto/SQL/dependencias. Siete focos distintos de PG17.11, con ejecuciones y fallos de fixture atribuidos; edades antes/en/después30d y365d respecto a anclaPGUTC, elapsedHTTP explícito. Exportador offline nuevo de UUID/UTC,9pruebas, sensibilidad y exportación de páginasHTTP reales; sin nombres/textos libres/rawJSON/logs, sin endpoint nuevo ni snapshot multipágina. traceId sólo enlaza503/log observado; no vínculo universal con request/event. Revisión independiente favorable y manual fiel.
+
+Sólo96–100 pending→done, +5/4: **47,00→48,25/100 del cierre restante**,122done/158pending/0in_progress,20resultados puntuados.53tareas/280subpasos/100puntos y fingerprintv5 conservados; otras52tareas exactas. No porcentaje global nuevo. Paso90 aplazado y aceptación final de A04 pendientes.
+
+D, VM, instalaciones, resultados personales, candidatas y entregas antiguas conservados. Nuevo guionQA213planned;212casos anteriores exactos, sin resultados personales escritos. Sin commits/push/publicación/instalación. Continuar con el siguiente paso numerado del registro regenerado.
+
+[Informe y evidencia](docs/PASOS-096-100-RETENCION-OPERATIVA.md).
+
+## 01.12.2026 · Pasos 91–95 / A-03: auditoría mínima externa conciliada
+
+Censo de 75 etiquetas fuera de las 21 formas administrativas: se separan captura interna, metadatos publicados, desconocidos y no aplicables. Corregidas pérdidas de UUID de intención y revisiones observadas MFA/recuperación tras rojos reales; JSON interno finito, máximo 256 UUID con truncado explícito. No cambian DTO/recibos, políticas, permisos, SQL 001–051 ni perfil v1: fuera21 el contexto sigue notRecorded, sin reconstrucción de histórico o rawJSON público. Textos EN/DE/ES distinguen eventos/cancelaciones y cuenta registrada/nombre actual/operador no acreditado.
+
+Candidata completa 51-A03-01: 79 archivos, manifest c878d27c…cf00, DLL 1b00ac5f…59f9, app 92c305be…333a. Build privado SDK10.0.401/Node24.21; PG17.11, 165/165 seleccionadas incluidos6nuevos, Node185/185, GUI trilingüe y 12 focos de inventario distintos (11+1). Fallo histórico06 diagnosticado:73tablas/filas exactas y dos órdenes/hashlegacy; sólo ese foco se repitió con mapa estable, sin alterar fixtures antiguos.401GUI inyectadoCDP/403real diferenciados. Cuatro capturas inspeccionadas; revisión independiente favorable. Tres casos externos excluidos por selección no se atribuyen como ejecutados. C1/MFA/backup anteriores conservan su atribución; no doblecrédito C2/C3/C5.
+
+Sólo91–95 pending→done, +5/4: **183/4→47,00/100 del cierre restante**,117done/163pending/0in_progress,19resultados puntuados.53tareas/280subpasos/100puntos, fingerprintv5 y otras52tareas exactos. A03.target_acceptance siguepending; paso90 aplazado por Wascar. No porcentaje global nuevo.
+
+D, VM, QA instalada, resultados personales, candidatas y entregas antiguas conservados. QA212planned con211anteriores exactos; guía regenerada sin escribir resultados. Sin commits/push/publicación/instalación. Siguiente96/A-04.01: retención/correlación y operaciones antiguas, reutilizando lo existente.
+
+[Informe y evidencia](docs/PASOS-091-095-AUDITORIA-EXTERNA.md).
+
+## 01.12.2026 · Paso90 abierto por aplazamiento de Wascar
+
+Wascar deja90/A-02.05 para probarlo cuando tenga tiempo, sin fecha fija. Estado y aceptación objetivo A-02 siguenpending; no es aprobación ni bloqueo del desarrollo.86–89 conservan pruebas/revisiones y puede continuarse91/A-03.01. No repetir pruebas por este aplazamiento ni escribir resultados personales. D/VM/instalaciones conservados. Índice **45,75/100del cierre restante**, delta0; sin porcentaje global nuevo.
+
+[Decisión registrada](docs/DECISION-A02-90-APLAZAMIENTO-20261201.md).
+
+## 01.12.2026 · A-02.01 / paso86: recorrido delegado a Codex, aceptación90pendiente
+
+Wascar pidió que Codex hiciera las pruebas. Se concilia v4→v5 cambiando sólo el actor permitido de86; recorrido, peso1/4, otros279criterios y cierre final de Wascar intactos. Copia/hashes v4 conservados en evidencia nueva; rebase0puntos.
+
+Foco86 adicional PASS en Edge158/Windows11/PG17.11, candidata51-A01-01 exacta y sin reconstruir.17punterosCDP,7selecciones y4enlacesu1→cg1→u2→cg1→u1 con tipo/UUID/foco verificados; homónimos, cuatro orígenes efectivos ycg2sinherencia. Runtime distinto sinDDL y rechazoDDLreal, ocho tablas relacionales exactas,ceroescriturasadministrativas. Seis capturas revisadas por trabajador/coordinador y revisión distinta favorable. Laboratorio nuevo detenido;87–89 no repetidos ni puntuados otra vez. Son pruebas por protocolo, con loginsetupDOM declarado, no una sesión manual de Wascar. Intento ComputerUse incompleto porguarddeentrada, sinbypass ni login atribuido.
+
+Sólo86in_progress→done: **91/2→183/4=45,75/100del cierre restante**,112done/168pending/0in_progress,18resultados puntuados.53tareas/280subpasos/100puntos;90 y A02.target_acceptance permanecenpending. No porcentaje global nuevo ni Pass personal de Wascar. La aceptación final no impide continuar91/A-03.01 por sus dependencias existentes; no hay que repetir ahora el recorrido por parte de Wascar.
+
+D, VM, QA previa, guías/resultados personales, fuentes/SQL/dependencias/candidata y evidencia anterior sellada conservados. Sin commits/push/publicación/instalación. Nuevo foco, conciliación y evidencia separados.
+
+[Conciliación y evidencia](docs/CONCILIACION-A02-DELEGACION-V5.md).
+
+## 01.12.2026 · Pasos86–90 / A-02: verificación técnica y aceptación preparada
+
+Reutilizada candidata completa51-A01-01 (manifestcb7ba29a…,79archivos) sin modificar producto, SQL o dependencias. Cuatro recorridos Edge158/PG17.11 actuales: relaciones con homónimos/UUID y ambos tipos, efectivos, navegación14destinos y ciclo de altas/estado/contraseña/sesiones/auditoría. Retirada separada con misma sesión: edición403, última lectura/escritura404 y /me200, caminos restaurados; no push universal ni borrado de datos recibidos. Runners antiguos adaptados sólo en copias privadas, intentos fallidos conservados; no siete legados declaradosPASS. C1/MFA A01 se reutiliza sin repetir.
+
+Guía propiaGUIA-QA-A02 y ABRIR/DETENER-QA-A02; cuatro cuentas privadas independientes, runtime restringido, laboratorio persistente con73tablas exactas tras stop/start. EN/DE/ES, Enter14destinos/Tab y390px, sin afirmar WCAG o voz universal. Auxiliares QA corregidos con negativos previos: importación diferida, despachoopen y aviso de idioma;11controles del coordinador pasan. QA207–211planned y206casos anteriores exactos, sin resultados personales escritos. Wascar confirma ratón/teclado y que aún no ha hecho el recorrido. Guía abierta, laboratorio disponible;86en progreso y90pendiente de su aceptación, no se marcanPass por disponibilidad.
+
+Revisión independiente favorable para87–89 técnico. ObservaciónP3 de título parcialmente recortado en capturaEN390 tras scroll artificial queda localizada para contraste manual, sin rediseño por conjetura. D, VM, QA previa, RC9, candidatas y entregas antiguas conservadas; sin commits/push/publicación/despliegue.
+
+Sólo87–89pending→done (+3/4);86pending→in_progress crédito0. **179/4→91/2=45,50/100 del cierre restante**,111done/168pending/1in_progress,18resultados puntuados.53tareas/280subpasos/100puntos, fingerprintv4, criterios/pesos y otras52tareas exactos; A02.target_acceptance siguepending. No porcentaje global nuevo del producto. Siguiente: Wascar recorre/acepta86–89 y registra90; no reinstalar ni repetir pruebas por inercia.
+
+[Informe y guía](docs/PASOS-086-090-ACEPTACION-ADMINISTRATIVA.md).
+
+## 01.12.2026 · Pasos81–85 / A-01: C1 actual y revocación de desafíos al desactivar
+
+Se reutilizaron C1 S38–42 y sus pruebas, identificando candidata/DDL/GUI actuales en vez de contar resultados históricos. Referencia51-04 conservada. Dos negativos nuevos reprodujeron que desactivar/reactivar dejaba canjear desafíos MFA anteriores. Una llamada en la transacción existente de AdminUserState consume ahora esos desafíos junto con la revocación de sesiones; no cambia factores, gracia45 ni permisos.
+
+Candidata completa51-A01-01:79archivos, manifestcb7ba29a212a77fed45b4a8c6a74cd07f446e3f5e9ec15bacf30474796c6f618, DLL7e5fab714915a74a972dfd94bb938706e8f18e074aea07a6da902abc1a0d1b80. SQL001–051 y frontend18 exactos a51-04; sólo1fuente producto cambia. Publicación desde copia privada; cinco binarios recompilados identificados, sin presumir igualdad binaria del Domain. Quality se compiló aparte contra DLL/SQL congelados.
+
+Finales Windows11/SDK10.0.401/PG17.11: C1TCP15/15 y MFA/HTTP59/59,0omitidos; rollbackaudit/recibo, replay y sesión nueva comprobados. Rojo2/2fallidos original conservado. Primer intento58/59 era una expectativa de texto JSON del test; se corrigió a igualdad semántica y se repitió59/59 sobre hashes finales. Capturas nativas stdout/stderr y eventosILogger MFA/recuperación con marcadores sintéticos y controles contaminados; canales/límites separados, sin ausencia universal de secretos. TestServerDI no es TLS/DPAPI/servicioWindows.
+
+Revisión de seguridad distinta favorable; revisión propia de hashes,79archivos, código/locks, recibos y métricas. QA206planned y205anteriores exactos, guía regenerada, sin resultados personales escritos. D, VM, QA instalada, RC9, candidatas y entregas antiguas conservadas; sin commits, push, publicación o despliegue. Aceptación visual administrativa sigue A-02, desde86/A-02.01.
+
+Sólo81–85pending→done,5×1/4=1,25: **87/2→179/4=44,75/100del cierre restante**,108done/172pending/0in_progress,18resultados puntuados.53tareas/280subpasos/100puntos, fingerprintv4 y otras52tareas exactos. No es un porcentaje global nuevo del producto.
+
+[Informe y evidencia](docs/PASOS-081-085-C1-ADMINISTRACION.md).
+
+## 01.12.2026 · Pasos77–80 / I-07 cerrados técnicamente: datos y AC
+
+Wascar eligió1+2: ruta pasiva completa de datos y dependencias internasAC en la primera entrega. La decisión supera la preparación anterior que decía «pendiente», conservada como historia. Contrato previo de terminalUUID/paso separado, ocupación/Click-Click, mapa explícito y catálogo sellado; sin circuitos, fuenteATS activa, servicio o PoE inferidos.
+
+Implementación en candidata técnica51-04 completa79archivos; SQL051 aditiva,001–050 exactos. Panel/trazado EN/DE/ES, rutas con cables/pasos distintos, límites/ciclos, retirada confirmada, duplicación remapeada, import/exportv2 y validación de restore. API14/14final, Node1478/1478final y Edge real de dos guardados, otras cuentas/recarga/idiomas/390px.37controles nativos, ACL/preflight y23CLR en51-02; cambio posterior del materializadorUUID probado por dos focos51-03 yAPI final51-04. BackupPG51-03 (mismaDLL/SQL que04):70tablas/132partes exactas, nuevoowner/base, login/replay/UndoRedo/trace; RC/RR y ausencia de UPDATE artificial contrastados. No atribuir todas las pruebas a un binario distinto del registrado.
+
+Defectos de integración reproducidos y conservados con sus correcciones: SQLCASE/triggerpor tabla, frontera256, guard de comando, auditoría de formatov2, UUID del catálogo y validación cliente de direcciónAC. Revisiones distintas DB/network/frontend y dictamen final favorables dentro del alcance; no se sustituyen por conteos de tests.
+
+Entrada ABRIR-QA-I07.cmd y guía GUIA-QA-I07.html propias: tres cuentas privadas independientes, runtime restringido, datos persistentes, stop/start con14tablas exactas y finaldetenido. Cinco guionesEN/DE/ES; QA201–205planned y200anteriores exactos, sin escribir resultados deWascar. Los mapas demostrados se conservan; reabrir no reinicia. HTTPloopback/MFAfalse sólo del laboratorio, no HTTPS/servicioWindows instalado.
+
+Sólo77–80pending→done, cuatro pesos0: **87/2→87/2,43,50/100 del cierre restante**,103done/177pending/0in_progress,17resultados puntuados. Fingerprintv4, criterios/pesos y otras52tareas exactos; aceptación_objetivoI07siguepending. No porcentaje global nuevo. D, las VM, QA previa, RC9, candidatas49/50 y entregas antiguas conservados; sin instalación, commits, push o publicación. Instalador51, traslado entre hosts y aceptación final no se acreditan. Próximo numerado:81/A-01.01.
+
+[Informe y QA local](docs/PASOS-077-080-CIERRE-TRAZADO.md).
+
+## 01.12.2026 · Pasos77–80 / I-07: diseño preparado, decisión de alcance pendiente
+
+Reutilizados contrato I-06, identidades/ocupación externas y catálogo de correspondencias. hardware_passthrough y declaredPassthrough siguen siendo documentación, no un motor multisal to. Preparada propuesta de terminal UUID y relación interna1:1 separada, con ejemplos de acoplador, panel RJ45/IDC y Dose genérica de dos terminales, AP/PoE documental, óptica sin mapa y AC separado. Un cambio de cara o dos puertos distintos no crean continuidad. Contraste conceptual con documentación oficial NetBox/METZ, sin copiar código ni adoptar dependencias.
+
+Revisión de diseño independiente: lista para decidir alcance, no aprobación funcional. Concretadas compatibilidad interna frente a cable externo, unicidad de terminal en ambos ordinales bajo concurrencia, autoridad sellada/declaración explícita, resultados/ciclos/límites y ausencia de certificación PoE/servicio. Dos diagramas escritos verificados;0pruebas de producto, builds, PostgreSQL, navegador, instalación o cambio de SQL. La óptica sin mapa termina como continuidad no documentada; no se retira su alcance por silencio.
+
+Los pasos77 y79 reservan a Wascar acordar los ejemplos y qué promete la primera entrega. Se le ha presentado la opción de ruta pasiva completa de datos, con PoE documental y sin inferir circuitos AC, frente a ampliar AC o aplazar pasos internos. No hay respuesta trazable todavía.77–80 siguen pending;80escondicional, I-06 y otras52tareas conservados. No atribuir cierre por producir un diseño.
+
+D, VM, QA previa, resultados personales, producto, fuentes/SQL001–050, candidatas y pesos conservados. Sin commits/push/despliegue. **Índice de cierre restante43,50/100**,99done/181pending, delta0; I-07 pesa0 y no genera una estimación global nueva. Próximo: recoger la decisión y terminar el contrato del alcance elegido antes de implementar80.
+
+[Propuesta para decidir](docs/PROPUESTA-I07-TERMINALES-Y-PASOS-INTERNOS.md).
+
+## 01.12.2026 · Pasos72–76 / I-06 cerrados técnicamente
+
+Reutilizada la evidencia anterior; matriz de Dose/final, BASE AP, plantillas privadas/compartidas y perfiles físicos. Ocho focos API PostgreSQL17.11, ocho CLR de migración/administración y dos de compensación nativa PASS. Rutas Edge: dos traslados GUI, dos CSV/HTML español, avisos por DOM y15 rechazos tras revocación con14 tablas exactas. Regresión de edición:16 commits GUI, siete negativos y reinicio propio. Una ocupación por UUID; frente/trasera no crea un terminal.
+
+Defecto de AP comercial reproducido antes de corregir. Traslado independiente acotado y migración050 aditiva; SQL001–049, frontend y dependencias conservados. Candidata técnica50 completa de78archivos, distinta de los instaladores/lectores todavía fijados a49, cuya propagación sigue pendiente. Los intentos fallidos y límites se conservan; no se atribuye una matriz de journals falsificados por SQL.
+
+Entrada ABRIR-QA-I06.cmd y guía GUIA-QA-I06.html nuevas: cuatro cuentas privadas, AP real de catálogo creado por HTTP, traslado GUI, stop/start con14 tablas exactas y final detenido con datos conservados. Cinco guiones; QA196–200 planned y195 casos previos exactos. HTTP loopback/MFAfalse sólo del laboratorio. Revocar impide nuevas lecturas, no elimina archivos o páginas ya recibidos. Revisión independiente favorable por los cinco checkpoints y el criterio completo; sin aceptación de Wascar ni instalación atribuida.
+
+Sólo72/73/74/75/76 pending→done: +25/12,497/12→87/2, **41,42→43,50/100 del cierre restante**;99done/181pending/0in_progress,17 resultados técnicos. I-06.02, otras52tareas, pesos, textos y fingerprintv4 exactos. No se propone aplazamiento externo; I-07 conserva cuatro pendientes de peso0 y decisión física. No porcentaje global nuevo. Próximo: **77/I-07.01**. D, las VM, QA previa, RC9 y candidatas48/49 intactos; sin commits/push/despliegue.
+
+[Informe y QA local](docs/PASOS-072-076-CIERRE-OBJETOS-SALA.md).
+
+## 01.12.2026 · Pasos66–71 / I-05 cerrados técnicamente
+
+Reutilizadas implementación y evidencia anteriores antes de completar la cobertura. Misma candidata técnica49 de77archivos que I03/I04, sin build nuevo. Seis focos actuales Edge/PostgreSQL17.11 PASS: matriz Click-Click local/cross-rack/sala/frente/trasera y reservedcancel/confirm; origenfree→disabled revalidado; reconexión cancelada/ocupado/disabled/faulty/reserved/ajeno con cable/vecino íntegros; dos técnicos scoped con formulariosGUI, un ganador/conflicto412/borrador/revisión explícita; precedencia color manual y literales UI/CSV/HTML; lote57/edición58 con replay exacto, cinco patch y desconexión. Carrera API concurrente actual1/1PASS. Seis reinicios propiosASP.NET, otras cuentas/recargas, comparaciónSQL y negativos atómicos. Los controles independientes y los intentos no generan puntos.
+
+69 ejecutó unCSVconexiones y tresHTMLclienteEN/DE/ES: descargas/bytes/DOM/recibos exactos, sin código activo; no se acredita todoformato×idioma. Las siete tablas estables de66–68 se contrastan nativamente, aceptando el único cambio previsto de estado de puerto; conexiones/extremos se contrastan porDTOcompleto.69deriva9tablas. Intentos de fixture/observador conservados; ningún fallo de producto identificado en el alcance ni cambios de aplicación/SQL/dependencias/compilación. No se convierte orden GUI controlado en simultaneidad del kernel; la carreraAPI es otro foco.
+
+Guía GUIA-QA-I05.html con5recorridos, reutilizando ABRIR-QA-I04.cmd/DETENER-QA-I04.cmd y laboratorio persistente49 previamente verificado, sin iniciarlo ni regenerarlo enI05. Mismos77archivos/roles y entrada; claves sólo privadas. QA191–195planned;189casos previos exactos,QA190sólo corrige Abrir por el nombre de la tarjeta y todos los estados anteriores conservados. Guías generales regeneradas sin escribir resultados personales. HTTPloopback/MFAfalse sólo del laboratorio, no HTTPS/MFA instalado ni aceptación de Wascar. Revisión independiente favorable por cada checkpoint/criterio completo. D, todas lasVM, QA anterior, RC9, candidatas48/49 y fuentes/artefactos previos conservados; sin instalación/commits/push.
+
+Sólo66–71 pending→done, seis pesos5/12, +5/2:467/12→497/12, **38,92→41,42/100 del cierre restante**;94done/186pending/0in_progress,16resultados técnicos completos. Fingerprintv4, criterios, pesos y otras52tareas intactos. No porcentaje global nuevo. Próximo: **72/I-06.01**. IntegraciónWindows49 y aceptación deWascar/E07 pendientes.
+
+[Informe y QA local](docs/PASOS-066-071-CIERRE-CONEXIONES.md).
+
+## 01.12.2026 · Pasos 64–65 / I-04 cerrados técnicamente
+
+Reutilizados 19 familias/23 comandos históricos y sus109 archivos de evidencia, más227 referencias actuales de integración49, exactas. Nueve focos Edge/PG17.11 PASS sobre la misma candidata completa77archivos: jerarquía, rack/equipo, duplicado, orden/drag/touchcancel, impacto, permisos, lote/replay, homónimos de clientes/rename/cambio con selección y traslado Dose/final. Nueve reinicios propios, otra cuenta/recarga y comparaciones SQL con rechazos atómicos. Los arneses antiguos se conservan; adaptadores nuevos corrigen sólo esperado de cuatro columnas hardware, visibilidad/idioma y eventoSVG. No cambios de producto, SQL, dependencias o build.
+
+Se cierra el hueco de QA visible mediante entrada local separada reanudable, no sólo guiones planned. ABRIR-QA-I04.cmd/DETENER-QA-I04.cmd y GUIA-QA-I04.html: dos clientes homónimos, cuatro cuentas privadas independientes, runtime restringido, marcador GUI confirmado, stop/start y snapshotSQL14tablas exacto. Queda detenido, datos conservados. Ocho guardas PASS en ROOT yR, Edge real; open de ventanas sólo probado con mocks. MFA desactivado sólo en este host HTTP de loopback. No es instalador49, HTTPS/MFA nativo, reinicioWindows ni aceptación manual de Wascar.
+
+Cuatro guiones generales corregidos conservando planned, QA-190 añadido planned,185casos anteriores exactos y todos los estados conservados. Guías regeneradas sin resultados personales. Revisión independiente favorable64/65:19+18+93controles propios PASS, sin atribuirse PG/GUI del autor. D, VM, QA anterior, RC9, candidata48, fuentes/artefactos previos y HEADs conservados. Sin instalación, servicios/cuentas ajenos, commits o push.
+
+Sólo64/65 pending→done, +5/7:3209/84→467/12, **38,20→38,92/100 del cierre restante**;88done/192pending/0in_progress,15resultados técnicos completos. No porcentaje global nuevo ni pesos/criterios alterados. Primeros cinco I04 y otras52tareas exactos; baselinev4/fingerprint intactos. Próximo: **66/I-05.01**, reutilizando evidencia anterior antes de implementar. Integración instalada49 y aceptación de Wascar/E07 siguen pendientes.
+
+[Informe y QA local](docs/PASOS-064-065-CIERRE-VARIANTES-INVENTARIO.md).
+
+## 30.11.2026 · Pasos 59–63 / I-03 cerrados técnicamente
+
+Reutilizada la referencia RC9 y la evidencia previa antes de ampliar pruebas. Matriz de 23 tipos: 10 de RC9 y 13 extensiones; 529 parejas de tipo, 729 de tipo/rol y 225 de sistema DC/rol clasificadas por definición. No son ejecuciones HTTP exhaustivas. Pasan 21 CLR y 14 Node focales; grupos/roles: seis casos distintos PG17.11, 33 comprobaciones HTTP y comparación de 33 tablas. PoE: 8 tests y matriz de 19 escenarios, 368 elegibilidades, 6 inválidos y 99 filas; reproducción numérica por revisor distinto.
+
+Candidata técnica final49 completa y pinada, sin build nuevo: tres recorridos Edge/HTTP/PG17.11 PASS.92 guardados GUI para 23 tipos, 33 presets con 452 puertos de referencia (27 con puertos, 6 sin ellos) y 46 puertos genéricos; 24 cables intactos. Otra cuenta, recarga, 9 tablas exactas, errores atómicos y persistencia al reiniciar el proceso de laboratorio. No es reinicio Windows ni distribución instalada49. Fallos de expectativas de fixture conservados, sin cambios de producto para conseguir los verdes. Revisión independiente favorable por cada checkpoint y por el criterio completo.
+
+L59-02 se conserva: la ruta de plantillas privadas no permite dirección para power_dc; soporte parcial explícito, sin declarar implementacion_completa. La ruta HTTP de puertos genéricos interpreta sistema DC ausente dentro de properties={} como dc; no confundirlo con la llamada pura con null. No se certifican medio, transceptor, circuito, polaridad o suministro. Integración instalada49 y aceptación de Wascar/E07 siguen pendientes. Catálogo/guía/resultados QA, producto, SQL, dependencias, referencias, candidata48, D y todas las VM conservados. Sin instalación, servicios/cuentas ajenos, commits o push.
+
+Sólo59–63 pending→done, +25/12 puntos:1517/42→3209/84, **36,12→38,20/100 del cierre restante**; 86 done,194 pending,0 in_progress y14 resultados técnicos completos. No porcentaje global del producto ni pesos nuevos. Próximo paso numerado: **64/I-04.06**, focos afectados en candidata final con segunda cuenta/reinicio, revisión y guiones faltantes; reutilizar sus evidencias anteriores.
+
+[Informe y límites](docs/PASOS-059-063-MATRIZ-CONECTORES-CARAS-POE.md).
+
+## 2026-11-19 · Paso58: referencia RC9 de conectores/caras/roles
+
+Enumeración de la RC9 adoptada: 10 tipos, 33 presets, 7 categorías, 84 definiciones de grupos y 452 puertos. JSX y HTML pinados producen la misma matriz de 36 combinaciones normalizadas tipo/cara/rol; 1356 evaluaciones de cara, 144 parejas del predicado y 160 observaciones PoE. Reproducción idéntica y dos negativos de pin; revisión independiente. PDU9/UPS5 finales, presets sin power y semántica auto/unspecified/gn conservados. Las 13 ampliaciones actuales del servidor se distinguen de RC9. Es definición de referencia: no prueba nueva de PG/HTTP/GUI, persistencia o compatibilidad física. Producto, SQL, dependencias, referencias adoptadas, QA, D y VM conservados; sin builds, instalación, commits o push.
+
+Sólo 58 pending→done, peso fijo 5/12:2999/84→1517/42 =35,70→36,12/100 del cierre restante; 81 done/199 pending/0 in_progress y 13 resultados técnicos completos. No es porcentaje global del producto. Siguiente:59/I-03.02, soporte/rechazo/límites; el resto de I03 y sus hitos permanecen pendientes. [Informe](docs/PASO-058-MATRIZ-RC9-CONECTORES.md).
+
+## 2026-11-19 · Paso57 cierre técnico I02
+
+Catálogo33comandos/8variantes completo, sin recorte. Reutilizadas pruebas55/56 por hash: 28manifiestos/346entradas ROOT/R y227referencias de fuente exactas. La revisión detectó un hueco de cambio ajeno: se añadió sólo una matriz PG17.11 de82/82 (Undo/Redo por cada comando/variante, incluido controlC20 tipado), con commit real de otroactor,412 y estado exacto. Build0errores/avisos; producto/SQL/dependencias sin cambios. Tabla actual soportado/no soportado y revisión independiente registradas. QA187–189 planned; instaladorWindows49, aceptación manual y adopciónE07 pendientes. D y todas lasVM conservadas, sin acceso, instalación, commits o push.
+
+Sólo57 pending→done, peso fijo5/12:247/7→2999/84 =35,29→35,70/100del cierre restante; 80done/200pending/0in_progress y13resultados técnicos completos. No es porcentaje global del producto. Siguiente:58/I-03.01; reutilizar evidencia RC9 de conectores/caras/roles/PoE. [Expediente](docs/PASO-057-CIERRE-COMPENSACION-COLABORATIVA.md).
+
+## 2026-11-18 · I-02.05 GUI y pruebas completado
+
+Deshacer/Rehacer49 con alcance/consentimiento explícitos y journal exacto; EN/DE/ES y compatibilidad48. Matriz33/8, PG40, frontend1461 y revisión111; foco final de preparaciónACK sin falsa persistencia. Manual/QA planned y evidencia de fallos de fixture/deltas conservados. D/VM/paquetes48 sin cambios, sin publicación. Sólo56 obtiene5/12: cierre restante35,29/100;57 pendiente. Ver docs/PASO-056-GUI-Y-PRUEBAS.md.
+
+## 2026-11-18 · GitHub actualizado y verificado · dbcade1d6a6a
+
+Publicadas fuentes y documentación revisadas hasta el paso 55: [dbcade1d6a6a](https://github.com/was-car/RackClick/commit/dbcade1d6a6a83b8907483078063654667a3c701). 661 archivos contrastados con el remoto; 122 archivos de ejemplo conservados. Sin nueva Release, instalador 49, despliegue ni cambio de visibilidad. Online20 permanece 48. Cierre restante 34,87/100; próximo paso 56.
+
 ## 2026-11-18 · Publicación de fuentes hasta55
 
 Preparada selección revisada para GitHub: fuentes49, evidencia/pruebas, README EN/DE/ES y conservación de Demo50/catálogo. Sin nueva Release Windows, despliegue o cambio de visibilidad. Ver docs/PUBLICACION-GITHUB-18-11-2026.md. Índice34,87/100 del cierre restante, sin crédito por publicar.

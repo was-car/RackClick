@@ -1,0 +1,82 @@
+{
+  "result": "PASS",
+  "startedUtc": "2026-12-01T19:54:00.611813+00:00",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "candidateManifestSha256": "8759547a33a0f60928c2ddc9b02cfccd75c7c7c51a51fe28d865bad78be31a6a",
+  "serverSha256": "f86406945808a5cf82ec38bf4b7e6de85fc2a73af4eb3a6de5795786d74ac664",
+  "frontendSha256": "053219318a194307eb061b687b819169a39c9774ccdb2150e5ace96fbaae53b4",
+  "sourcePins": {
+    "development/server/tests/test_p02_import_inspection_gui.py": "dd1cad8188ff4148d77dbf16b41d0ddcb4d74bf190e1a7e4096a89af4d46ab2e",
+    "development/frontend/tests/browser-p02-import-inspection.mjs": "dba9f2e9a08b65ddab4834d905a8d148163a15bd655c411c4d7462e8a593a73d",
+    "development/frontend/tests/browser-client-changes-support.mjs": "116d706090677ca384ad8a89a5213077e0b4deff48567d558dcf1983bd0f5327",
+    "development/server/tests/pg_support.py": "fa5da11b657660f5335b6b5aef17387f8d0ceca5a1b0b095d2b4a09c8cdb1de5",
+    "development/server/tests/test_i03_faces_gui.py": "ee3d20a9de241d2d86f740de2df3253bf2bc152945ef83cdf2f7a0a2b82c8943",
+    "development/server/tests/test_i03_group_role_matrix.py": "125e84ad480c50ebadb9bd2c0a57edb12352a662d4f6b8d87a85e8eaadf3c92e",
+    "development/server/tests/test_i07_topology_api.py": "d221701f4599d1ff172169e3ef1a276bea93b463e9d3b5ceb156e1f5d938a032",
+    "development/server/tests/test_inventory_postgres.py": "44cba628bed789f6c8a3581199d99308ccd29fbf4cf904f0cbb3ce4c32148394",
+    "development/server/tests/test_postgres.py": "7d996c1dbea61f249fd2313fbeb9ebe4b76b40d19fc8ce4aed12dd0329127f3d",
+    "development/server/tests/test_p01_import_gui.py": "61b7bcbe980fbd38b450f00168b1289d9c3df4ed2bf4b22e02aecc2ab6715149",
+    "tools/windows/windows_job.py": "8c5d9bce9e394c7b6706b37d350db1b5a8bde9bf5ba1dd6b38e70b5c66d429ee"
+  },
+  "schema": 51,
+  "buildExecuted": false,
+  "installed": false,
+  "vmAccessed": false,
+  "dAccessed": false,
+  "manualWascarAcceptance": false,
+  "developerGuiTest": true,
+  "limits": [
+    "Synthetic fixtures on a new developer PG17 lab; no installed QA, VM, D, real backup or adoption.",
+    "Preferences, logins, four stages and a preview are intentional writes. Real Demo50 load intentionally invalidates the plan.",
+    "HTTP matrix covers independent rollback/locking/current-authority cases; this GUI run does not re-credit them."
+  ],
+  "browserExitCode": 0,
+  "browser": "Edg/158.0.4370.45",
+  "measured": {
+    "result": "PASS",
+    "records": 35,
+    "connections": 30,
+    "occupations": 58,
+    "allPagesRendered": true,
+    "ambiguousOwners": 2,
+    "ambiguousUses": 3,
+    "allEndpointsLiteral": true,
+    "completeTextAndHex": true,
+    "exactOriginalDownload": true,
+    "noXss": true,
+    "locales": [
+      "en",
+      "de",
+      "es"
+    ],
+    "unsupportedPending": true,
+    "newCorrectedStage": true,
+    "actualInventoryLoadRevisionChanged": true,
+    "confirmationWithdrawn": true,
+    "staleApiStatuses": [
+      412,
+      412
+    ],
+    "noTransferApi403": true,
+    "noImportCommit": true,
+    "manualWascarAcceptance": false,
+    "storedOriginalsExact": 4,
+    "inventoryImportCommits": 0,
+    "importCommitAudits": 0,
+    "stageReceipts": 4,
+    "planReceipts": 1,
+    "onlyActualDemo50ChangedInventory": true,
+    "realStaleApiStatuses": [
+      412,
+      412
+    ]
+  },
+  "securityConfigurationUnchanged": true,
+  "houseNameUnchanged": true,
+  "restrictedRuntimeVerified": true,
+  "postgresql": "17.11",
+  "labStopped": true,
+  "serversStopped": true,
+  "candidateUnchanged": true,
+  "sourcesUnchanged": true
+}

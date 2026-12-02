@@ -68,7 +68,8 @@ public sealed partial class MfaStore
               key_version=EXCLUDED.key_version,last_time_step=-1,created_at=now(),confirmed_at=NULL
             """, ("systemhaus", state.Systemhaus), ("user", state.User), ("cipher", cipher), ("version", version)))
             await upsert.ExecuteNonQueryAsync(ct);
-        await WriteAudit(db, tx, state.Systemhaus, state.User, "auth.mfa.enrollment_started", ct);
+        await WriteAudit(db, tx, state.Systemhaus, state.User, "auth.mfa.enrollment_started",
+            state.CurrentRevision, state.CurrentRevision, ct);
         await tx.CommitAsync(ct);
 
         string base32 = Base32Encoding.ToString(secret);
@@ -132,11 +133,12 @@ public sealed partial class MfaStore
             """, ("step", matchedStep), ("systemhaus", state.Systemhaus), ("user", state.User)))
             await activate.ExecuteNonQueryAsync(ct);
         // Cambia la revisión de la política: los desafíos emitidos antes quedan invalidados.
+        long observedPolicy;
         await using (var policy = Command(db, tx, """
             UPDATE app_mfa_user SET enrollment_pending=false,revision=revision+1,changed_at=now()
-            WHERE systemhaus_id=@systemhaus AND user_id=@user
+            WHERE systemhaus_id=@systemhaus AND user_id=@user RETURNING revision
             """, ("systemhaus", state.Systemhaus), ("user", state.User)))
-            await policy.ExecuteNonQueryAsync(ct);
+            observedPolicy = (long)(await policy.ExecuteScalarAsync(ct) ?? throw new InvalidOperationException("MFA enrollment policy missing."));
         await Burn(db, tx, tokenHash, ct);
 
         string token = Secrets.Token();
@@ -146,17 +148,21 @@ public sealed partial class MfaStore
             VALUES(@token,@user,@csrf,now()+interval '8 hours',now())
             """, ("token", Secrets.Digest(token)), ("user", state.User), ("csrf", Secrets.Digest(csrf))))
             await session.ExecuteNonQueryAsync(ct);
-        await WriteAudit(db, tx, state.Systemhaus, state.User, "auth.mfa.enrollment_confirmed", ct);
+        await WriteAudit(db, tx, state.Systemhaus, state.User, "auth.mfa.enrollment_confirmed",
+            state.CurrentRevision, observedPolicy, ct);
         await tx.CommitAsync(ct);
         return (token, csrf);
     }
 
-    private static async Task WriteAudit(NpgsqlConnection db, NpgsqlTransaction tx, Guid systemhaus, Guid user, string action, CancellationToken ct)
+    private static async Task WriteAudit(NpgsqlConnection db, NpgsqlTransaction tx, Guid systemhaus, Guid user, string action,
+        long revisionBefore, long revisionAfter, CancellationToken ct)
     {
         await using var audit = Command(db, tx, """
             INSERT INTO audit_event(id,systemhaus_id,actor_id,request_id,action,resource_id,before_json,after_json)
-            VALUES(@id,@systemhaus,@user,@request,@action,@user,NULL,'{"result":"ok"}'::jsonb)
-            """, ("id", Guid.NewGuid()), ("systemhaus", systemhaus), ("user", user), ("request", Guid.NewGuid()), ("action", action));
+            VALUES(@id,@systemhaus,@user,@request,@action,@user,NULL,
+                jsonb_build_object('result','ok','revisionScope','mfaPolicy','revisionBefore',@before,'revisionAfter',@after))
+            """, ("id", Guid.NewGuid()), ("systemhaus", systemhaus), ("user", user), ("request", Guid.NewGuid()), ("action", action),
+            ("before", revisionBefore), ("after", revisionAfter));
         await audit.ExecuteNonQueryAsync(ct);
     }
 

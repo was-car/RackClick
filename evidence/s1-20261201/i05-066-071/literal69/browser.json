@@ -1,0 +1,682 @@
+{
+  "result": "PASS",
+  "browser": "Edg/158.0.4370.45",
+  "platform": "win32",
+  "checks": [
+    "Five actual GUI commits: two literal port labels, one cable note/manual color edit, automatic creation from category palette and explicit creation overriding it. Exact entire snapshots/revisions after every commit.",
+    "Explicit port > cable > personal type palette; both stored cable colors survive changed category/type palettes, with original UUIDs, endpoint order and properties intact.",
+    "Notes and labels remain exact literal HTML/Unicode in UI/tooltips EN/DE/ES, after reload and for a distinct account with empty own palettes; no injected image, handler, script or executed sentinel.",
+    "One connections CSV generated/downloaded through real GUI; exact server byteLength/SHA256 retained. Technical English CSV columns are language-neutral, not three translated CSV formats.",
+    "Three client HTML reports EN/DE/ES generated/downloaded and parsed in separate Edge file tabs. Notes/labels remain exact text; UUIDs/endpoints/colors preserved, translated headings verified, no active payload or remote requests."
+  ],
+  "responses": [
+    {
+      "path": "/",
+      "status": 200
+    },
+    {
+      "path": "/vendor/react.production.min.js",
+      "status": 200
+    },
+    {
+      "path": "/app.css",
+      "status": 200
+    },
+    {
+      "path": "/vendor/react-dom.production.min.js",
+      "status": 200
+    },
+    {
+      "path": "/app.js",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/ibm-plex-sans-latin-400-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/space-grotesk-latin-600-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/ibm-plex-mono-latin-400-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/ibm-plex-sans-latin-600-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 401
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 404
+    },
+    {
+      "path": "/api/v1/auth/login",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/systemhaus",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/category-colors",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/mfa",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/port-colors",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/preferences",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/project",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/mfa",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/mfa",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/port-colors",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/port-colors",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/mfa",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/mfa",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/port-colors",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/mfa",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/mfa",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/category-colors",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/category-colors",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/mfa",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/mfa",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/category-colors",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/project",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/mfa",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/compensation/eligibility",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/changes/details",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/commands",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/project",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/compensation/eligibility",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/project",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/commands",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/project",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/compensation/eligibility",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/project",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/commands",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/project",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/compensation/eligibility",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/project",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/commands",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/project",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/compensation/eligibility",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/project",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/commands",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/project",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/compensation/eligibility",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/project",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/mfa",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/mfa",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/port-colors",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/port-colors",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/mfa",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/mfa",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/port-colors",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/mfa",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/mfa",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/category-colors",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/category-colors",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/mfa",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/mfa",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/category-colors",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/mfa",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/project",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/compensation/eligibility",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/changes/details",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/project",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/preferences",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/preferences",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/project",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/compensation/eligibility",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/changes/details",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/project",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/preferences",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/preferences",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/project",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/changes/details",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/compensation/eligibility",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/project",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/preferences",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/preferences",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/project",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/changes/details",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/compensation/eligibility",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/project",
+      "status": 200
+    },
+    {
+      "path": "/",
+      "status": 200
+    },
+    {
+      "path": "/app.css",
+      "status": 200
+    },
+    {
+      "path": "/vendor/react.production.min.js",
+      "status": 200
+    },
+    {
+      "path": "/vendor/react-dom.production.min.js",
+      "status": 200
+    },
+    {
+      "path": "/app.js",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/ibm-plex-sans-latin-400-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/space-grotesk-latin-600-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/ibm-plex-mono-latin-400-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/ibm-plex-sans-latin-600-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/systemhaus",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/mfa",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/port-colors",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/category-colors",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/preferences",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/project",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/compensation/eligibility",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/changes/details",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/project",
+      "status": 200
+    },
+    {
+      "path": "/",
+      "status": 200
+    },
+    {
+      "path": "/app.css",
+      "status": 200
+    },
+    {
+      "path": "/vendor/react.production.min.js",
+      "status": 200
+    },
+    {
+      "path": "/vendor/react-dom.production.min.js",
+      "status": 200
+    },
+    {
+      "path": "/app.js",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/ibm-plex-sans-latin-400-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/space-grotesk-latin-600-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/ibm-plex-mono-latin-400-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/ibm-plex-sans-latin-600-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/auth/login",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/systemhaus",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/mfa",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/category-colors",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/port-colors",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/preferences",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/project",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/compensation/eligibility",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/changes/details",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/project",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/port-colors",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/category-colors",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/inventory/search",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/inventory/connections",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/reports/csv",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/reports/operations/c966742e-b3e5-4b34-ba06-a8767efb890b",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/project",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/reports/printable",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/reports/printable/operations/2eae10e0-5a1a-4534-a878-e9fcf951b896",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/project",
+      "status": 200
+    },
+    {
+      "path": "/C:/RackClick_SVR/.local/github-installable-20261112/worktree/.local/i05-6671-20261201/literal69-04/downloads/rackclick-client-67f8497b-3207-400a-bb9a-034821c08176-r6-en.html",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/mfa",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/changes/details",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/reports/printable",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/reports/printable/operations/2ab9cbe7-8f37-4c56-8558-8fa414149961",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/project",
+      "status": 200
+    },
+    {
+      "path": "/C:/RackClick_SVR/.local/github-installable-20261112/worktree/.local/i05-6671-20261201/literal69-04/downloads/rackclick-client-67f8497b-3207-400a-bb9a-034821c08176-r6-de.html",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/mfa",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/changes/details",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/reports/printable",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/reports/printable/operations/fba83b29-f055-4b2a-9946-eb3ad361e816",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/project",
+      "status": 200
+    },
+    {
+      "path": "/C:/RackClick_SVR/.local/github-installable-20261112/worktree/.local/i05-6671-20261201/literal69-04/downloads/rackclick-client-67f8497b-3207-400a-bb9a-034821c08176-r6-es.html",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/mfa",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/changes/details",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/project",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers/67f8497b-3207-400a-bb9a-034821c08176/project",
+      "status": 200
+    }
+  ],
+  "jsExceptions": [],
+  "limits": [
+    "Synthetic isolated SQL fixtures and real HTTP/Edge only. No Wascar QA, Windows reboot or full RC9 parity."
+  ]
+}

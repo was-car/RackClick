@@ -1,0 +1,119 @@
+{
+  "result": "PASS",
+  "schema": 50,
+  "candidateManifestSha256": "120919074a8b8591f16e3676d68838808bbc979183426edbcb9a3eff5fc1acb7",
+  "serverSha256": "e66b56d22ee7bec817474ca20a4951b8f3daf099972e63439ed47555737de3f2",
+  "frontendSha256": "5294fd87a263ec700a4901466535070f270b0db943f69997a62985cb128f4c0e",
+  "candidateFiles": 78,
+  "selectedCases": [
+    "migration50",
+    "generic",
+    "base-ap",
+    "private",
+    "shared",
+    "occupancy",
+    "native-constraints",
+    "hardware-move"
+  ],
+  "fixtureCreatedBy": "New synthetic SQL/bootstrap; actions under test use real HTTP",
+  "buildExecuted": false,
+  "dAccessed": false,
+  "vmAccessed": false,
+  "testsRun": 8,
+  "failures": 0,
+  "errors": 0,
+  "cases": [
+    {
+      "test": "__main__.RoomSupport.test_i06_migration50_preserves49_and_requires_explicit_upgrade",
+      "status": "passed",
+      "elapsedSeconds": 10.797
+    },
+    {
+      "test": "test_inventory_postgres.InventoryPostgres.test_dose_and_end_device_have_room_without_fictitious_rack_u",
+      "status": "passed",
+      "elapsedSeconds": 7.266
+    },
+    {
+      "test": "__main__.RoomSupport.test_i06_base_ap_room_and_exact_catalog_ports",
+      "status": "passed",
+      "elapsedSeconds": 19.921
+    },
+    {
+      "test": "test_private_device_templates.PrivateDeviceTemplatesPostgres.test_05_instantiate_three_kinds_new_ids_private_reset_and_change_feed",
+      "status": "passed",
+      "elapsedSeconds": 13.157
+    },
+    {
+      "test": "test_shared_device_templates.SharedDeviceTemplatesPostgres.test_05_instantiation_three_kinds_second_actor_reset_changes_and_retirement_race",
+      "status": "passed",
+      "elapsedSeconds": 13.468
+    },
+    {
+      "test": "__main__.RoomSupport.test_i06_dose_one_logical_occupancy_and_distinct_external_ports",
+      "status": "passed",
+      "elapsedSeconds": 12.969
+    },
+    {
+      "test": "test_inventory_postgres.InventoryPostgres.test_postgres_constraints_enforce_scope_group_placement_and_two_endpoints",
+      "status": "passed",
+      "elapsedSeconds": 8.078
+    },
+    {
+      "test": "__main__.RoomSupport.test_i06_fixed_room_hardware_move_preserves_profile_ports_cables",
+      "status": "passed",
+      "elapsedSeconds": 33.969
+    }
+  ],
+  "observations": [
+    {
+      "case": "test_i06_migration50_preserves49_and_requires_explicit_upgrade",
+      "sourceSchema": 49,
+      "targetSchema": 50,
+      "first49ReceiptsAndUserRowsExact": true,
+      "oldFunctionBodyPreserved": true,
+      "repeatMigrationIdempotent": true,
+      "preparation49RejectedWithoutUpgrade": true,
+      "nativeOwnerGrantAndValidation50": true
+    },
+    {
+      "case": "test_i06_base_ap_room_and_exact_catalog_ports",
+      "languages": [
+        "en",
+        "de",
+        "es"
+      ],
+      "baseApCreates": 3,
+      "kind": "endDevice",
+      "noRackOrU": true,
+      "placementNegatives": 6,
+      "allFourteenTablesUnchangedOnRejection": true
+    },
+    {
+      "case": "test_i06_dose_one_logical_occupancy_and_distinct_external_ports",
+      "externalCables": 2,
+      "explicitDosePortUuids": 2,
+      "automaticInternalEdge": false,
+      "faceChangeSameUuidAndOccupancy": true,
+      "duplicateApi409": "port_occupied",
+      "directSqlConstraint": "unique_violation",
+      "allFourteenRowsExactOnRejections": true
+    },
+    {
+      "case": "test_i06_fixed_room_hardware_move_preserves_profile_ports_cables",
+      "profileKey": "selected-nb-bd9d2291941ee640",
+      "profileVersion": "selected506l-20261101-v1",
+      "sameDevicePortsGroupsCableAndMetadata": true,
+      "roomMoves": 1,
+      "closedPayloadNegatives": 7,
+      "foreignAndMissing404": 2,
+      "reader403": 1,
+      "processRestartPersistence": true
+    }
+  ],
+  "postgresql": "17.11",
+  "candidateUnchanged": true,
+  "labStopped": true,
+  "serversStopped": true,
+  "seconds": 140.953,
+  "testSourceSha256": "54a22346036b019c398b8b27e6ef1d681671318908fd8b5683dc06e64df297fe"
+}

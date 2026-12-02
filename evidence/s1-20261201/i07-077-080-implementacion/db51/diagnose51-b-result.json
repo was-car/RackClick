@@ -1,0 +1,54 @@
+{
+  "result": "PASS",
+  "productionChanged": false,
+  "candidate50Changed": false,
+  "buildExecuted": false,
+  "dVmQaAccessed": false,
+  "oldSqlSha256": "7bd9ef0e8f83599ef7695be94e53ad69229ff0c15af269485db57ec540774905",
+  "checks": [
+    {
+      "name": "minimal-red",
+      "result": "EXPECTED_42601",
+      "error": "ERROR:  42601: syntax error at end of input"
+    },
+    {
+      "name": "minimal-parentheses",
+      "result": "PASS"
+    },
+    {
+      "name": "exact051-red",
+      "result": "EXPECTED_42601",
+      "error": "ERROR:  42601: syntax error at end of input"
+    },
+    {
+      "name": "red-transaction-rollback",
+      "result": "PASS"
+    },
+    {
+      "name": "exact051-memory-correction",
+      "result": "PASS",
+      "sqlSha256": "003cd13ae6b0422ddb263ef8ecd07dfb7a692bd45b5f5f8449c81bfb7544e42d"
+    },
+    {
+      "name": "native-owner",
+      "result": "PASS"
+    },
+    {
+      "name": "runtime-runtime-acl.sql",
+      "result": "PASS"
+    },
+    {
+      "name": "runtime-native.sql",
+      "result": "PASS"
+    },
+    {
+      "name": "preflight-three-collisions-clean-upgrade-outer-rollback",
+      "result": "PASS"
+    }
+  ],
+  "postgresql": "17.11",
+  "labStopped": true,
+  "seconds": 18.172,
+  "sourceUnchanged": true,
+  "candidate50DllUnchanged": true
+}

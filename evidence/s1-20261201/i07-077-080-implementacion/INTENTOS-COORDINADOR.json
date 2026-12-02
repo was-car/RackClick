@@ -1,0 +1,58 @@
+{
+  "attempts": [
+    {
+      "run": "transport frontend red",
+      "result": "3fail1pass",
+      "reason": "v2 not supported before adapter change"
+    },
+    {
+      "run": "native-quality51-01",
+      "result": "bootstrap_failed",
+      "reason": "SQL051 CASE parser; no feature tests"
+    },
+    {
+      "run": "trace-red",
+      "result": "compile_failed",
+      "reason": "Own transport-test raw interpolated JSON fixture; not a valid red"
+    },
+    {
+      "run": "trace-red2",
+      "result": "2fail2pass",
+      "reason": "Exactly256 terminal falsely reported as truncated"
+    },
+    {
+      "run": "trace-green",
+      "result": "6pass",
+      "reason": "Inclusive boundary fixed plus two remap tests"
+    },
+    {
+      "run": "capture51-04",
+      "result": "harness_failed",
+      "reason": "Private Node ESM capture import lacked file URL, no browser/feature mutation"
+    },
+    {
+      "run": "capture51-04-02",
+      "result": "pass",
+      "reason": "Read-only targeted panel capture"
+    },
+    {
+      "run": "closure generators R first",
+      "result": "documentation_generator_rejected",
+      "reason": "Completed evidence existed in ROOT but was not yet mirrored into R; validator refused missing evidence. Mirror first, then regenerate. No product/test failure or extra credit."
+    },
+    {
+      "run": "closure resume auxiliary",
+      "result": "auxiliary_failed",
+      "reason": "Private resume helper initially lacked its metric module variable. Corrected initialization; all generators and preservation checks then passed. No product mutations or tests affected."
+    }
+  ],
+  "apiAttempts": "api/",
+  "databaseAttempts": "db51/",
+  "frontendAttempts": "frontend/",
+  "candidatesPreserved": [
+    "51-01",
+    "51-02",
+    "51-03",
+    "51-04"
+  ]
+}

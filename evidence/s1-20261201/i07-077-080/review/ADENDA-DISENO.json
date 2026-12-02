@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-01",
+  "status": "ready_for_scope_decision",
+  "reviewKind": "design_addendum_only",
+  "implementationApproved": false,
+  "scopeAgreementReceived": false,
+  "findingStatus": [
+    {
+      "id": "I07-D01",
+      "state": "concretized_in_design_not_implemented",
+      "detail": "E2: panel Panduit y Dose sintética de dos terminales explícitos; E4: no paso sin mapa, control negativo sin exclusión de fibra."
+    },
+    {
+      "id": "I07-D02",
+      "state": "concretized_in_design_not_implemented",
+      "detail": "Matriz interna propia RJ45-RJ45/RJ45-IDC, validada por mapa físico autorizado; el validador de cable externo conserva sus rechazos."
+    },
+    {
+      "id": "I07-D03",
+      "state": "concretized_in_design_not_implemented",
+      "detail": "Cabecera y dos extremos ordinal0/1; unicidad de puerto a través de ambos ordinales, FK/constraint diferido, carrera(A,B)+(B,C) y orientación inversa."
+    },
+    {
+      "id": "I07-D04",
+      "state": "concretized_in_design_not_implemented",
+      "detail": "Revisión/saltos/motivo tipados, estados como advertencias sin borrar topología, serviceVerification:not_verified y límites sin fingir ruta completa. Roles PSE/PD sólo tipados y respaldados; no inferir por color, alias rj45_poe o nombre AP; desconocido permanece sin dato."
+    }
+  ],
+  "checkCount": 5,
+  "checks": [
+    {
+      "id": "C1",
+      "result": "PASS",
+      "kind": "documentary",
+      "description": "Propuesta MD y ejemplos JSON idénticos byte a byte ROOT/R",
+      "paths": [
+        "docs/PROPUESTA-I07-TERMINALES-Y-PASOS-INTERNOS.md",
+        "docs/I07-EJEMPLOS-Y-CONTRATO-PROPUESTO.json"
+      ]
+    },
+    {
+      "id": "C2",
+      "result": "PASS",
+      "kind": "documentary",
+      "description": "Declaraciones E1=2 cables+1 paso, E2=3+2, Dose sintética y E4 sin mapa fail-closed; evidencia de dos diagramas reutilizada, sin motor"
+    },
+    {
+      "id": "C3",
+      "result": "PASS",
+      "kind": "documentary",
+      "description": "D01–D04 concretadas en texto y ejemplos: matriz interna, autoridad, unicidad, DTO/estados, alcance aún propuesto"
+    },
+    {
+      "id": "C4",
+      "result": "PASS",
+      "kind": "documentary",
+      "description": "I07 cuatro checkpoints y seis milestones pending, peso0; tres archivos originales exactos y ledger sólo leído"
+    },
+    {
+      "id": "C5",
+      "result": "PASS",
+      "kind": "documentary",
+      "description": "Adenda JSON parseable, Markdown20 líneas y manifiesto SHA256SUMS vigente de cinco archivos review y tres fuentes; originales preservados"
+    }
+  ],
+  "engineeringClarification": "E4 fail-closed sin mapa es ingeniería; no retira fibra, no requiere que Wascar elija polaridad/cotas/HTTP.",
+  "remainingWascarDecisions": [
+    "Ejemplos físicos necesarios",
+    "Ruta pasiva en primera entrega o límite externo expreso",
+    "Alcance adicional AC"
+  ],
+  "remainingEngineeringBeforeImplementation": [
+    "Contrato exacto de comandos/DTO y presupuestos de saltos/tiempo",
+    "Reglas de configuración/retirada de mapa sellado frente a genérico",
+    "Esquema/migración aditiva y consumidores coherentes"
+  ],
+  "checkpointState": {
+    "I-07.01": "pending",
+    "I-07.02": "pending",
+    "I-07.03": "pending",
+    "I-07.04": "pending"
+  },
+  "milestones": {
+    "definicion": "pending",
+    "implementacion_completa": "pending",
+    "pruebas_mismo_alcance": "pending",
+    "revision_distinta": "pending",
+    "integracion_candidata_actual": "pending",
+    "aceptacion_objetivo": "pending"
+  },
+  "accounting": {
+    "weight": "0",
+    "credit": "0",
+    "remainingClosure": "43.50/100",
+    "globalEstimateChanged": false
+  },
+  "sourceHashes": [
+    {
+      "path": "docs/PROPUESTA-I07-TERMINALES-Y-PASOS-INTERNOS.md",
+      "rootSha256": "f1a484c08601458e40db4e16ca388420909ad08250a1ba6cd8aba7d0d1f491b0",
+      "worktreeSha256": "f1a484c08601458e40db4e16ca388420909ad08250a1ba6cd8aba7d0d1f491b0",
+      "byteIdentical": true
+    },
+    {
+      "path": "docs/I07-EJEMPLOS-Y-CONTRATO-PROPUESTO.json",
+      "rootSha256": "6061bbff6cb0cfb7adfbb2b7ba4fc6eea8e28f7f53a9951226d0b7b7b41918fd",
+      "worktreeSha256": "6061bbff6cb0cfb7adfbb2b7ba4fc6eea8e28f7f53a9951226d0b7b7b41918fd",
+      "byteIdentical": true
+    },
+    {
+      "path": "evidence/s1-20261201/i07-077-080/COMPROBACION-EJEMPLOS.json",
+      "sha256": "08d3e98330fd184eb2b225e23353e1b52caa477734109971227be9725d5bc031",
+      "attribution": "coordinator_documentary_diagrams_not_reexecuted_product_tests"
+    }
+  ],
+  "originalReviewHashes": {
+    "DICTAMEN-DISENO.md": "0771ea4455f122e5c295e950d124fa91206efe96096a23d1c0276a28153e9193",
+    "DICTAMEN-DISENO.json": "4e7e985afcc6f3f2615d2a5ffa175876838591e5df8cc98c63b452657b1b590b",
+    "VERIFICACION.json": "09aa22d3aa18137decb02a6dbee02a3cddc0d4b914010ecc1e62dc20fc6dad58"
+  },
+  "ledgerSha256ReadOnly": "8c5c32712ee01a7f1c4bb4ec083827016035115e3a3503c214572fa20502ec99",
+  "notExecuted": [
+    "product suites",
+    "build",
+    "PostgreSQL",
+    "HTTP",
+    "browser",
+    "trace engine",
+    "VM",
+    "D",
+    "QA",
+    "installations",
+    "services",
+    "web refresh"
+  ],
+  "contextLimits": [
+    "Sólo dos documentos actuales tienen igualdad ROOT/R comprobada por este revisor.",
+    "Grupo K histórico difiere binariamente por finales de línea según evidencia del coordinador; no se modificó ni normalizó.",
+    "La propuesta final se fija por el hash de esta adenda. VERIFICACION.json original conserva su hash histórico, sin reescribirse.",
+    "Cambio concurrente de hash del ledger detectado durante C4/C5. Relectura actual: criterios I07, peso0, checkpoints y milestones pending conservados; ningún cambio de ledger realizado por el revisor."
+  ],
+  "writtenFiles": [
+    "ADENDA-DISENO.md",
+    "ADENDA-DISENO.json",
+    "SHA256SUMS"
+  ],
+  "frozen": true,
+  "proposalVersion": {
+    "originalVerificationSha256": "f5b2fc24e6ce85339a565b9a809efa5bf24fd81dadcd1e7d3f667b5e0473fa4c",
+    "addendumSha256": "f1a484c08601458e40db4e16ca388420909ad08250a1ba6cd8aba7d0d1f491b0",
+    "changedSinceOriginalVerification": true
+  },
+  "previousLedgerSha256ReadOnly": "3b11b1bdc9c2737603d969aa984894ebeaf12eb54c7617c797b26a1a412696b0"
+}

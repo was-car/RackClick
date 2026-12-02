@@ -1,0 +1,47 @@
+{
+  "result": "PASS",
+  "author": "independent reviewer; execution by coordinator, then TRX/pins verified independently",
+  "testSourceSha256": "a5e403839bb56b88ed35c1d331a037dd6409c9bd414ec7dc1c29ef0f2aa1cf6f",
+  "testCount": 7,
+  "cases": [
+    {
+      "name": "RackClick.Quality.Tests.InventoryGlobalRestoreReviewTests.SuccessfulGlobalCommitInvalidatesActualPendingUndoOrRedoAndKeepsThePersistentCausalFence(redo: True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "RackClick.Quality.Tests.InventoryGlobalRestoreReviewTests.CurrentAuthorityAndExpiryAreRecheckedAfterAnObservedHouseLockWait(step: \"commit\", expireSession: False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "RackClick.Quality.Tests.InventoryGlobalRestoreReviewTests.CurrentAuthorityAndExpiryAreRecheckedAfterAnObservedHouseLockWait(step: \"preview\", expireSession: False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "RackClick.Quality.Tests.InventoryGlobalRestoreReviewTests.FailedGlobalCommitLeavesAnActualPreviouslyIssuedUndoConsentUsable",
+      "outcome": "Passed"
+    },
+    {
+      "name": "RackClick.Quality.Tests.InventoryGlobalRestoreReviewTests.CurrentAuthorityAndExpiryAreRecheckedAfterAnObservedHouseLockWait(step: \"preview\", expireSession: True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "RackClick.Quality.Tests.InventoryGlobalRestoreReviewTests.CurrentAuthorityAndExpiryAreRecheckedAfterAnObservedHouseLockWait(step: \"commit\", expireSession: True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "RackClick.Quality.Tests.InventoryGlobalRestoreReviewTests.SuccessfulGlobalCommitInvalidatesActualPendingUndoOrRedoAndKeepsThePersistentCausalFence(redo: False)",
+      "outcome": "Passed"
+    }
+  ],
+  "originalTrxSha256": "3c26f5a2f47bbd94e58e08984d78f170f5581f5a2e119bb0d4bd642157f08ae9",
+  "runReceiptSha256": "690a53b88dae94f2544ada7e34a5209b78dc789fb60794ab4c287310bb985120",
+  "qualitySha256": "12fbc5a1b221fdbb28423cce317c5dcf00aa686018463f7bc14b954a4b7975c8",
+  "serverSha256": "f026ce75ad5f271f1166ac075ff920cd6e86dd6ef62fc60b1d319e2313977233",
+  "candidateManifestSha256": "247f1175678a85f37d5186e886aedc404de2e4d0ebc29741abe4c3ae3cb6e5cd",
+  "candidateFilesVerified": 79,
+  "inputPinsVerified": 105,
+  "vmAccessedByReviewer": false,
+  "dAccessedByReviewer": false,
+  "buildExecutedByReviewer": false,
+  "databaseRunExecutedByReviewer": false
+}

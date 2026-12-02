@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-01",
+  "checkedAtUtc": "2026-12-01T08:50:03.495303+00:00",
+  "verdict": "PASS_TECHNICAL_I07",
+  "reviewer": "independent network/backend reviewer; final cross-evidence review, no product implementation",
+  "scope": "Technical closure of steps77–80, options1+2; no manual acceptance or installed release",
+  "checkpoints": [
+    {
+      "id": "I-07.01",
+      "step": 77,
+      "criterion": "Acordar ejemplos físicos requeridos, separando datos/PoE/AC.",
+      "recommendDone": true,
+      "reason": "Decisión expresa1+2 y contrato distinguen datos1:1, PoE documental y dependenciasAC dirigidas; sin inferencia por cara ni fuente activa.",
+      "evidence": [
+        "docs/DECISION-I07-DATOS-Y-AC-01-12-2026.md",
+        "docs/CONTRATO-I07-DATOS-Y-AC-v1.md"
+      ]
+    },
+    {
+      "id": "I-07.02",
+      "step": 78,
+      "criterion": "Definir identidades de terminal/paso, ocupación y Click-Click antes de código.",
+      "recommendDone": true,
+      "reason": "Contrato previo, dictamen de persistencia y fuentes finales fijan UUID del terminal, relación interna tipada separada de cable, ocupación/autoridad y Click-Click; SQL051 aditiva lo valida.",
+      "evidence": [
+        "docs/CONTRATO-I07-DATOS-Y-AC-v1.md",
+        "evidence/s1-20261201/i07-077-080-implementacion/architecture/DICTAMEN-PERSISTENCIA.md",
+        "evidence/s1-20261201/i07-077-080-implementacion/FUENTES-FINALES.json"
+      ]
+    },
+    {
+      "id": "I-07.03",
+      "step": 79,
+      "criterion": "Decidir si la primera entrega promete ruta pasante o límite expreso; separado de Dose/final ya requerido.",
+      "recommendDone": true,
+      "reason": "Wascar eligió incluir datos y AC; límites de primera entrega explícitos: trazado documental, óptica sin mapa desconocida y servicio/suministro no verificados. No se retira Dose/final externo.",
+      "evidence": [
+        "docs/DECISION-I07-DATOS-Y-AC-01-12-2026.md",
+        "docs/PASOS-077-080-CIERRE-TRAZADO.md"
+      ]
+    },
+    {
+      "id": "I-07.04",
+      "step": 80,
+      "criterion": "Sólo si incluido: diseño/migración y pruebas dos enlaces externos+paso interno sin doble ocupación ambigua; revisión network/arquitectura.",
+      "recommendDone": true,
+      "reason": "Implementación completa en candidata51-04, fuentes/artefactos verificados; evidencia API14final, native37/CLR23, backupPG/concurrencia, GUI/QA local y revisiones independientes cubren los criterios y defectos corregidos.",
+      "evidence": [
+        "evidence/s1-20261201/i07-077-080-implementacion/api/51-04-result.json",
+        "evidence/s1-20261201/i07-077-080-implementacion/MIGRACION-NATIVA-Y-CLR.json",
+        "evidence/s1-20261201/i07-077-080-implementacion/backup-pg/RESULTADOS.md",
+        "evidence/s1-20261201/i07-077-080-implementacion/GUI-EDGE.json",
+        "evidence/s1-20261201/i07-077-080-implementacion/QA-LIFECYCLE.json"
+      ]
+    }
+  ],
+  "recommendedMilestones": {
+    "definicion": "done",
+    "implementacion_completa": "done",
+    "pruebas_mismo_alcance": "done",
+    "revision_distinta": "done",
+    "integracion_candidata_actual": "done",
+    "aceptacion_objetivo": "pending"
+  },
+  "candidate": {
+    "manifestSha256": "f8a21c0c47342543f2f86d3d32ef155ca33f8b771dc6a0799644eb4b37cfad97",
+    "schema": 51,
+    "filesPerCopy": 79,
+    "copiesChecked": [
+      "ROOT",
+      "R"
+    ],
+    "serverSha256": "43ab34fdd85af155fe4e3d6304596a87362e7de88bf2471ecd8d38059bdaef73",
+    "frontendSha256": "edbf01df528315d56f91a9318d90f60c71e46124f6ea58aa81952fa939c3191f",
+    "isWindowsInstaller": false,
+    "adoptedByWascar": false
+  },
+  "ownExecution": {
+    "type": "read-only artifact/source/evidence/accounting assertions",
+    "result": "PASS",
+    "controlCount": 7,
+    "controlReport": "CONTROL-PROPIO.json",
+    "script": "control_final.py",
+    "candidateFileHashes": 158,
+    "sourcePins": 41,
+    "historicalSqlPins": 50,
+    "otherTasksExactlyPreserved": 52,
+    "productTests": 0,
+    "builds": 0,
+    "pgExecutions": 0,
+    "browserExecutions": 0,
+    "imageVisuallyInspected": "images/panel-ac.png"
+  },
+  "readOnlyEvidenceAttribution": [
+    {
+      "evidence": "api/51-04-result.json",
+      "executedBy": "QA runner agent",
+      "result": "14/14PASS",
+      "candidate": "51-04",
+      "reviewerReran": false
+    },
+    {
+      "evidence": "MIGRACION-NATIVA-Y-CLR.json",
+      "executedBy": "coordinator/native laboratory",
+      "result": "23CLR+37native+ACL/preflight PASS",
+      "candidate": "51-02",
+      "reviewerReran": false,
+      "reuseBasis": "SQL051 exacta en02/04; fuenteTrace sin cambio; materializador UUID corregido después y cubierto por API final."
+    },
+    {
+      "evidence": "backup-pg/run51-03-a-result.json and run51-03-b-result.json",
+      "executedBy": "backup/PG agent",
+      "result": "70tables/5010rows/132parts/51receipts exact; replay/UndoRedo/trace and RC/RR PASS",
+      "candidate": "51-03",
+      "reviewerReran": false,
+      "reuseBasis": "Todos los archivosserver de03/04 idénticos; sólo frontend/app.js cambia."
+    },
+    {
+      "evidence": "GUI-EDGE.json + GUI-RECIBO.json + QA-LIFECYCLE.json",
+      "executedBy": "coordinator Edge/isolated QA laboratory",
+      "result": "5realGUIcontrols+2commits;14tablesexact after stop/start",
+      "candidate": "51-04 pinned local entry",
+      "reviewerReran": false
+    },
+    {
+      "evidence": "FRONTEND-REGRESION.json",
+      "executedBy": "coordinator Node regression",
+      "result": "1478/1478PASS",
+      "candidate": "51-04",
+      "reviewerReran": false
+    },
+    {
+      "evidence": "review-db/ADENDA-02.md + review-frontend/ADENDA-02.md + review-network/DICTAMEN.json",
+      "executedBy": "independent specialized reviewers",
+      "result": "Corrections reviewed; own static/probe results attributed separately",
+      "reviewerReran": false
+    }
+  ],
+  "previousFindings": [
+    {
+      "id": "I07-N01",
+      "severity": "P1",
+      "finalState": "closed_for_technical_scope",
+      "basis": "Firma string observada en fuente; BUILD51-04 PASS y API de transporte final."
+    },
+    {
+      "id": "I07-N02",
+      "severity": "P2",
+      "finalState": "closed_for_technical_scope",
+      "basis": "Guard de256 posterior a terminal;4casosCLR255/256/257PASS en51-02, fuenteTrace exacta actual."
+    },
+    {
+      "id": "I07-N03",
+      "severity": "P2",
+      "finalState": "closed_for_technical_scope",
+      "basis": "archiveFormat corregido; API51-04 archive-roundtrip declara backupAndRestoreAuditFormatMatchesArtifact=true."
+    },
+    {
+      "id": "DB-reorder",
+      "severity": "P2",
+      "finalState": "closed_for_technical_scope",
+      "basis": "AdendaDB+API51-04 typedFieldOnReorderRejected=true."
+    },
+    {
+      "id": "frontend-cable-direction",
+      "severity": "P2",
+      "finalState": "closed_for_technical_scope",
+      "basis": "Adendafrontend22NodePASS;helperhash final y Edge51-04."
+    },
+    {
+      "id": "catalog-UUID-materializer",
+      "severity": "functional_defect",
+      "finalState": "closed_for_technical_scope",
+      "basis": "UUID D strings sin relajar parser; API51-04 dos adopciones/UndoRedo de24paresPASS."
+    }
+  ],
+  "openBlockingFindings": [],
+  "accounting": {
+    "ledgerEditedByReviewer": false,
+    "recommendOnlyI07Change": true,
+    "checkpointsPendingToDone": 4,
+    "weight": "0",
+    "creditDelta": "0",
+    "beforeExact": "87/2",
+    "afterExact": "87/2",
+    "remainingClosure": "43.50/100",
+    "proposedDone": 103,
+    "proposedPending": 177,
+    "otherTasksUnchanged": 52,
+    "frozenFingerprint": "e7a85f3f5f95421bed4b4aecd190a2190910634be52f2208d3d8f59b101ae9ee",
+    "manualAcceptancePending": true,
+    "globalProductPercentage": null
+  },
+  "limitations": [
+    "No product suites, API, PG, build, Node or Edge rerun by final reviewer; only7independent read-only controls and visual inspection of existing panel image.",
+    "Native/CLR measured51-02; backup/concurrency51-03; final API/GUI/frontend51-04. Versions are explicitly distinct, with verified reuse links, not one invented execution.",
+    "Limits256/64/4096 are documented; hop boundary255/256/257 covered, not exhaustive tests of all route/expansion limits.",
+    "Backup restore used another database/owner in same cluster/host; no cross-host, portable MFA, NAS/retention or Windows installer51 claim.",
+    "Manual Wascar acceptance remains pending;5new QA casesplanned and200prior cases/personal results preserved.",
+    "No VM/D/QA activity, Git, ledger modification, installation, publication or deployment by reviewer.",
+    "No end-to-end live service, PoE/energization, circuit safety, active feed, optical-map universality or all-report-format tracing claim."
+  ],
+  "nextGate": "Coordinator may reconcile only I07 technical statuses/evidence using this review; retain acceptance pending and all frozen weights/scope."
+}

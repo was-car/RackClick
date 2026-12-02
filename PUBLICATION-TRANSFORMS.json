@@ -1,42 +1,42 @@
 {
-  "date": "2026-11-18",
-  "scope": "private schema48 source update plus reviewed inventory-only trilingual Demo50",
-  "originalWorkspaceEdited": true,
+  "date": "2026-12-02",
+  "scope": "Public reviewed schema51 sources, original Demo50 and illustrated quickstart; no native installer update",
+  "originalWorkspaceEdited": false,
   "transforms": [
     {
       "path": "development/server/tests/RackClick.Quality.Tests/MfaActiveKeyTests.cs",
-      "sourceSha256": "8ecd5956bb49cf9718220a611909c7fa0756738a89292f144fbaee84266ec521",
+      "sourceSha256": "da220cb451caf174bb3474a6b7e897897a5a27f8091927ce79340ca4ff2bbccb",
       "exportedSha256": "da220cb451caf174bb3474a6b7e897897a5a27f8091927ce79340ca4ff2bbccb",
       "change": "Fixed fixture password replaced with local runtime CSPRNG; no product source change"
     },
     {
       "path": "development/server/tests/RackClick.Quality.Tests/MfaEnrollmentTests.cs",
-      "sourceSha256": "c06b2bc3d5b70344a3551f2db06703e86d410add27fd1fd02bb681eba0365a54",
+      "sourceSha256": "e8231a0a993a2ac345cc9ce5fda5898612201d7ab7a379d9855d0b127c25cad4",
       "exportedSha256": "e8231a0a993a2ac345cc9ce5fda5898612201d7ab7a379d9855d0b127c25cad4",
       "change": "Fixed fixture password replaced with local runtime CSPRNG; no product source change"
     },
     {
       "path": "development/server/tests/RackClick.Quality.Tests/MfaHttpTests.cs",
-      "sourceSha256": "6131b00cbe9394a15e76f0f53e08dccbd51b93add7da76337cddc40b1d747ada",
+      "sourceSha256": "69233cfa84ec6313b17aadb7d4e4be8309faa10275e90990b8d343179301878d",
       "exportedSha256": "69233cfa84ec6313b17aadb7d4e4be8309faa10275e90990b8d343179301878d",
       "change": "Fixed fixture password replaced with local runtime CSPRNG; no product source change"
     },
     {
       "path": "development/server/tests/RackClick.Quality.Tests/MfaStoreTests.cs",
-      "sourceSha256": "5a58b1ed5be2a61339fdd5094cc791d62b42320308b8f90309243b512b2666a0",
+      "sourceSha256": "7a7eb77c4ba77e5b0bbf6ef975ab28381012761b8ae93acb7d9498f51f8c333f",
       "exportedSha256": "7a7eb77c4ba77e5b0bbf6ef975ab28381012761b8ae93acb7d9498f51f8c333f",
       "change": "Fixed fixture password replaced with local runtime CSPRNG; no product source change"
     },
     {
       "path": "development/server/tests/RackClick.Quality.Tests/MfaWindowsHostHttpTests.cs",
-      "sourceSha256": "82786bdd8bccf6e65900025290d982daaad0563b6a52178fa352f934850a55e0",
+      "sourceSha256": "837b51f23c0808eee47da34c0d42c5204d8a844fafc0d179120ae9dd082d7fe2",
       "exportedSha256": "837b51f23c0808eee47da34c0d42c5204d8a844fafc0d179120ae9dd082d7fe2",
       "change": "Fixed fixture password replaced with local runtime CSPRNG; no product source change"
     },
     {
       "path": "development/server/tests/RackClick.Quality.Tests/RecoveryChallengeTests.cs",
-      "sourceSha256": "d1bb6d2f0509ceffaab6480171e7457a24afd305927d19919f20fe23ceed15ba",
-      "exportedSha256": "7d20bac5ec16c15d6da08fe6c5f4098773ce0e4e78dd8d1611afac9f60ae326e",
+      "sourceSha256": "7d20bac5ec16c15d6da08fe6c5f4098773ce0e4e78dd8d1611afac9f60ae326e",
+      "exportedSha256": "0b03c169d4a10c10652f9f8e760d7e77a03709439ad53cf93d97a278bb1b3342",
       "change": "Fixed fixture password replaced with local runtime CSPRNG; no product source change"
     }
   ],
@@ -56,8 +56,8 @@
     "Five Quality test classes reconcile closed historical projections/schema counts; no product change"
   ],
   "fixtureTransformOriginalsEdited": false,
-  "workspaceChanges": "Selected source/documentation publication; no VM operations",
-  "previousPublicationCommit": "25c6226e0c82696e496e483e506035cd7cade4fa",
+  "workspaceChanges": "Selection from complete R into independent clone; D/VM/manual labs untouched",
+  "previousPublicationCommit": "dbcade1d6a6a83b8907483078063654667a3c701",
   "nativeBinariesPublished": false,
   "additionalFixtureTransforms": [
     {
@@ -82,7 +82,7 @@
     }
   ],
   "historicalFrozenInputsVerified20261103": 413,
-  "currentProductSourceFiles": 478,
+  "currentProductSourceFiles": 543,
   "checkoutBytePolicy": {
     "unchangedBaselineFilesPreserved": 144,
     "hashedDocsTextConversionDisabled": true,
@@ -106,5 +106,62 @@
     "labSecretsOrDatabaseDataIncluded": false,
     "legacyDemoLauncherGuardPreserved": true
   },
-  "previousPublicationDate": "2026-11-12"
+  "previousPublicationDate": "2026-11-12",
+  "publicEvidenceLogExceptions": [
+    {
+      "path": "evidence/s1-20261201/i07-077-080-implementacion/review-frontend/existing-focus-01.log",
+      "sha256": "3b84c00aa9d41ec158b55dff3fa496cacb713e9c1adba57e2b277ef6d1dc509f",
+      "classification": "Reviewed synthetic Node test output; no application, credential or environment dump"
+    },
+    {
+      "path": "evidence/s1-20261201/i07-077-080-implementacion/review-frontend/existing-focus-02.log",
+      "sha256": "5c913fab0c5ea4b55bdf2800c93f0df580f680bba8066cb74a246c13607dbb0c",
+      "classification": "Reviewed synthetic Node test output; no application, credential or environment dump"
+    },
+    {
+      "path": "evidence/s1-20261201/i07-077-080-implementacion/review-frontend/probes-01.log",
+      "sha256": "5a2e4081295ae041ee612f7c1fae455dfa651db7fd07427cb2c2500b7ccdc9c4",
+      "classification": "Reviewed synthetic Node test output; no application, credential or environment dump"
+    },
+    {
+      "path": "evidence/s1-20261201/i07-077-080-implementacion/review-frontend/probes-02.log",
+      "sha256": "840ec25d69b0661143ef97c084f9b74d65cd429dd3a423e39d56d171d45b9e20",
+      "classification": "Reviewed synthetic Node test output; no application, credential or environment dump"
+    }
+  ],
+  "excludedPrivateQaConfigurations": [
+    "docs/QA-A02-LOCAL.json",
+    "docs/QA-I06-LOCAL.json",
+    "docs/QA-I07-LOCAL.json"
+  ],
+  "publicHistoricalQaCatalogueDependencies": [
+    {
+      "path": "GUIA-QA-I04.html",
+      "sourceSha256": "5a3b516b216c0bb8cba1e9951c9c8eff902efb380aff51c5682d32fc75d5ea8b",
+      "exportedSha256": "5a3b516b216c0bb8cba1e9951c9c8eff902efb380aff51c5682d32fc75d5ea8b",
+      "bytes": 15145,
+      "transform": "reviewed_historical_static_test_catalogue_not_user_results_or_live_configuration"
+    },
+    {
+      "path": "GUIA-QA-I05.html",
+      "sourceSha256": "d683cb48256de9884625243b5ae7818e549b045f427ba92f084d598e49543ea4",
+      "exportedSha256": "d683cb48256de9884625243b5ae7818e549b045f427ba92f084d598e49543ea4",
+      "bytes": 9886,
+      "transform": "reviewed_historical_static_test_catalogue_not_user_results_or_live_configuration"
+    },
+    {
+      "path": "docs/QA-I04-LOCAL.json",
+      "sourceSha256": "4d2e144e14a630f81a4ed810c4c90ea0cdd15e75cee4611f20cd3ed8908f1fa9",
+      "exportedSha256": "4d2e144e14a630f81a4ed810c4c90ea0cdd15e75cee4611f20cd3ed8908f1fa9",
+      "bytes": 13176,
+      "transform": "reviewed_historical_static_test_catalogue_not_user_results_or_live_configuration"
+    },
+    {
+      "path": "docs/QA-I05-LOCAL.json",
+      "sourceSha256": "f5d7fc724eb46e0f4af5bf349362d32cab9cb7d462a6dacdcfd2ce8a49569a7e",
+      "exportedSha256": "f5d7fc724eb46e0f4af5bf349362d32cab9cb7d462a6dacdcfd2ce8a49569a7e",
+      "bytes": 8956,
+      "transform": "reviewed_historical_static_test_catalogue_not_user_results_or_live_configuration"
+    }
+  ]
 }

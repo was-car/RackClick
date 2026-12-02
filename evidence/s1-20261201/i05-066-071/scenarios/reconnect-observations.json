@@ -1,0 +1,73 @@
+{
+  "scenario": "reconnect",
+  "commits": 3,
+  "steps": [
+    {
+      "label": "cancel reconnect mode",
+      "unchanged": true,
+      "noPost": true
+    },
+    {
+      "label": "reconnect target pc",
+      "unchanged": true,
+      "noPost": false
+    },
+    {
+      "label": "reconnect target c3",
+      "unchanged": true,
+      "noPost": true
+    },
+    {
+      "label": "reconnect target c4",
+      "unchanged": true,
+      "noPost": true
+    },
+    {
+      "label": "reserved target reconnect cancelled",
+      "unchanged": true,
+      "noPost": true
+    },
+    {
+      "label": "reserved target reconnect confirmed",
+      "sameCableAndMetadata": true,
+      "revisionDelta": 1
+    },
+    {
+      "label": "reserved retained endpoint requires confirmation",
+      "unchanged": true,
+      "noPost": true
+    },
+    {
+      "label": "reserved retained endpoint confirmed",
+      "sameCableAndMetadata": true,
+      "revisionDelta": 1
+    },
+    {
+      "label": "other customer target absent from GUI",
+      "notExposed": true
+    }
+  ],
+  "guiActors": [
+    "i05-technician-a",
+    "i05-technician-b"
+  ],
+  "raceOrdering": "Two GUI drafts on same revision; first committed before second submission; actual concurrent API race reused separately",
+  "sentCommandTypes": [
+    {
+      "actor": "technician-a",
+      "type": "connections.reconnect"
+    },
+    {
+      "actor": "technician-a",
+      "type": "connections.reconnect"
+    },
+    {
+      "actor": "technician-b",
+      "type": "ports.update"
+    },
+    {
+      "actor": "technician-a",
+      "type": "connections.reconnect"
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "result": "PASS",
+  "uniqueFocusesPassed": 7,
+  "counting": "Five unchanged focus methods from run-02 plus two final changed methods from run-03; audit is counted once.",
+  "creditedCases": [
+    {
+      "case": "test_committed_receipts_and_status_survive_30d_boundaries_and_365d",
+      "status": "passed",
+      "run": "run-02"
+    },
+    {
+      "case": "test_cancelled_tombstones_survive_boundaries_and_reject_late_or_changed_body",
+      "status": "passed",
+      "run": "run-02"
+    },
+    {
+      "case": "test_not_recorded_is_unknown_and_old_cancel_fence_blocks_delayed_write",
+      "status": "passed",
+      "run": "run-02"
+    },
+    {
+      "case": "test_old_intact_journal_compensation_and_redo_use_native_v2_consent",
+      "status": "passed",
+      "run": "run-02"
+    },
+    {
+      "case": "test_forced_audit_503_rolls_back_trace_correlates_privately_then_cancel_fences",
+      "status": "passed",
+      "run": "run-02"
+    },
+    {
+      "case": "test_missing_original_journal_manifest_rejects_without_reconstruction_or_execution",
+      "status": "passed",
+      "run": "run-03"
+    },
+    {
+      "case": "test_old_transactional_audit_paginates_correlates_scope_and_keeps_actor_identity",
+      "status": "passed",
+      "run": "run-03"
+    }
+  ],
+  "currentTestSha256": "3bed099e322ebdd20cdf5308d72098dbdafcd8c9505978f6770716cf7d2735fa",
+  "baselineTestSha256": "cd51f93e5eb3b33a1802a4c48f3950513f208a7680a50b8f9ab481cc30118e3f",
+  "astOnlyChangedMethods": [
+    "test_missing_original_journal_manifest_rejects_without_reconstruction_or_execution",
+    "test_old_transactional_audit_paginates_correlates_scope_and_keeps_actor_identity"
+  ],
+  "allOtherClassHelpersAndMethodsAstUnchanged": true,
+  "reusedFixturePinsUnchanged": true,
+  "recordsWereNewExecutions": true,
+  "historicalExecutionsCounted": 0,
+  "candidateManifestSha256": "c878d27c0e5f1814e1ea5c67615b34fa17431c85d1deab86767cc74292c7cf00",
+  "candidateUnchanged": true,
+  "executions": [
+    {
+      "run": "run-02",
+      "testsRun": 7,
+      "failures": 1,
+      "errors": 0,
+      "result": "FAIL",
+      "labStopped": true,
+      "serversStopped": true,
+      "resultSha256": "9ce377ea8a8fbb65c0e31765809a6779714584de8ae0abeafdd4c7464a05b09e"
+    },
+    {
+      "run": "run-03",
+      "testsRun": 2,
+      "failures": 0,
+      "errors": 0,
+      "result": "PASS",
+      "labStopped": true,
+      "serversStopped": true,
+      "resultSha256": "3c72a6d0ab897b4830889d1b093bcee63cebf053c4df3afdb27d6dd7a602191a"
+    }
+  ],
+  "excludedDiagnosticRun": {
+    "run": "run-01",
+    "result": "FAIL",
+    "testsRun": 7,
+    "errors": 12,
+    "reason": "Runner parsed psql SET command tag as JSON; no retention failure inferred."
+  },
+  "run02Failure": "Random consent returned404 before evidence lookup; strengthened with real prior consent in run-03, yielding409 compensation_evidence_missing.",
+  "wireRepresentation": "Initial compact response differs from jsonb replay formatting; receipt content is exact. Replay and status bytes are stable before/after aging.",
+  "boundaryPrecision": "30d +/-60s and365d, exact at a PG UTC fixture anchor; HTTP elapsed separately recorded; no OS clock changed.",
+  "buildExecuted": false,
+  "productModified": false,
+  "mfaProvider": false,
+  "realQaAccessed": false,
+  "vmAccessed": false,
+  "dAccessed": false,
+  "allOwnProcessesStopped": true,
+  "aggregateIsSingleRun": false,
+  "aggregateLabel": "7 distinct focuses evidenced across two runs; no single combined7/7 execution claimed",
+  "finalTestFrozen": true,
+  "sourcePins": {
+    "development/server/tests/pg_support.py": "fa5da11b657660f5335b6b5aef17387f8d0ceca5a1b0b095d2b4a09c8cdb1de5",
+    "development/server/tests/test_a04_operation_retention.py": "3bed099e322ebdd20cdf5308d72098dbdafcd8c9505978f6770716cf7d2735fa",
+    "development/server/tests/test_i03_faces_gui.py": "ee3d20a9de241d2d86f740de2df3253bf2bc152945ef83cdf2f7a0a2b82c8943",
+    "development/server/tests/test_i03_group_role_matrix.py": "125e84ad480c50ebadb9bd2c0a57edb12352a662d4f6b8d87a85e8eaadf3c92e",
+    "development/server/tests/test_i07_topology_api.py": "d221701f4599d1ff172169e3ef1a276bea93b463e9d3b5ceb156e1f5d938a032",
+    "development/server/tests/test_inventory_postgres.py": "44cba628bed789f6c8a3581199d99308ccd29fbf4cf904f0cbb3ce4c32148394",
+    "development/server/tests/test_postgres.py": "7d996c1dbea61f249fd2313fbeb9ebe4b76b40d19fc8ce4aed12dd0329127f3d"
+  },
+  "serverSha256": "1b00ac5f887cad91e63a2dbe62e713814d186f6227e819b9178046f696b159f9",
+  "frontendSha256": "92c305bed921b749a3183391bd5c8471cb51c9fd0dad02e59e7ca72939a1333a",
+  "candidateFiles": 79,
+  "fiveUnrepeatedMethodAstSha256": {
+    "test_committed_receipts_and_status_survive_30d_boundaries_and_365d": "0347ec53f6de52ad8b6964c2f33de778ffe407963cddf6ecea76675b93b0b813",
+    "test_cancelled_tombstones_survive_boundaries_and_reject_late_or_changed_body": "8b02a706214478269cb5166b81b77d52bda40c4c5dd99f071f613b12c4862646",
+    "test_not_recorded_is_unknown_and_old_cancel_fence_blocks_delayed_write": "7d92fad4fb63a5bb2156c30040d5df8d0116ded1468193e30d4238041cd8e6f2",
+    "test_old_intact_journal_compensation_and_redo_use_native_v2_consent": "9d98f1b81d26d09314a7110fc48d456995d08f6195a37e948d79ce7b54eba1f8",
+    "test_forced_audit_503_rolls_back_trace_correlates_privately_then_cancel_fences": "73c738ef251d68685c0bf831dec38a299b8f13367a1f26b3995098f82d57b5d2"
+  },
+  "sourcesUnchangedDuringEachRun": true,
+  "candidateUnchangedDuringEachRun": true,
+  "restrictedRuntimeEachRun": true,
+  "mfaProviderEachRun": [
+    false,
+    false
+  ],
+  "actualRunAccounting": {
+    "run-02": {
+      "methodsExecuted": 7,
+      "passedMethods": 6,
+      "failedMethods": 1,
+      "errors": 0
+    },
+    "run-03": {
+      "methodsExecuted": 2,
+      "passedMethods": 2,
+      "failedMethods": 0,
+      "errors": 0
+    },
+    "creditedDistinctFocuses": 7,
+    "repeatedAuditFocusCountedOnce": true
+  }
+}

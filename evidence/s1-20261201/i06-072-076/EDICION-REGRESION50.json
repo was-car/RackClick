@@ -1,0 +1,78 @@
+{
+  "utc": "2026-12-01T00:23:58.609184+00:00",
+  "result": "PASS",
+  "realQaAccessed": false,
+  "fixtureCreatedBy": "SQL synthetic room inventory; all field changes through Edge GUI",
+  "limits": [
+    "Spanish, one selected RJ45 and one selected power port per room object.",
+    "Power ports unconnected: no physical circuit or voltage/power safety claim.",
+    "No VM, Windows reboot, installer or actual QA."
+  ],
+  "browserExitCode": 0,
+  "postgresql": "17.11",
+  "allOfferedRoomFieldsVerified": true,
+  "repeatedGnSeparatedByGroupAndType": true,
+  "sqlOnlyIntendedChanges": true,
+  "inventoryOperations": 16,
+  "auditCommits": {
+    "device.update": 2,
+    "ports.update": 14
+  },
+  "negativeChecks": [
+    {
+      "case": "role_on_rj45",
+      "status": 422,
+      "atomicStateUnchanged": true
+    },
+    {
+      "case": "poe_on_power",
+      "status": 422,
+      "atomicStateUnchanged": true
+    },
+    {
+      "case": "mixed_groups_rollback",
+      "status": 422,
+      "atomicStateUnchanged": true
+    },
+    {
+      "case": "watts_over_limit",
+      "status": 422,
+      "atomicStateUnchanged": true
+    },
+    {
+      "case": "foreign_port",
+      "status": 404,
+      "atomicStateUnchanged": true
+    },
+    {
+      "case": "move-reader",
+      "status": 403,
+      "atomicStateUnchanged": true
+    },
+    {
+      "case": "notice-outsider",
+      "status": 404,
+      "atomicStateUnchanged": true
+    }
+  ],
+  "serverRestartPersistence": true,
+  "sqlRowCounts": {
+    "inventory_site": 3,
+    "inventory_building": 3,
+    "inventory_room": 3,
+    "inventory_rack": 2,
+    "inventory_device": 7,
+    "inventory_port_group": 8,
+    "inventory_port": 15,
+    "inventory_connection": 2,
+    "inventory_connection_endpoint": 4
+  },
+  "seconds": 42.438,
+  "labStopped": true,
+  "serversStopped": true,
+  "inputsUnchanged": true,
+  "binding": "Unchanged historical field assertions; MatrixLab native runtime50 and externally pinned complete candidate",
+  "schemaVersion": 50,
+  "candidateFileCount": 78,
+  "externalManifestSha256": "120919074a8b8591f16e3676d68838808bbc979183426edbcb9a3eff5fc1acb7"
+}

@@ -1,0 +1,285 @@
+--- before/development/server/src/RackClick.Server/InventoryDevices.cs
++++ after/development/server/src/RackClick.Server/InventoryDevices.cs
+@@ -51,6 +51,7 @@
+         if (before?["hardware_profile_key"] is not null)
+         {
+             if (type == "device.update") return await UpdateHardware(db, tx, actor, customer, payload, before, ct);
++            if (move) return await MoveRoomHardware(db, tx, actor, customer, payload, before, ct);
+             RequireLegacyMutableDevice(before);
+         }
+         if (payload.Any(field => field.Key is "hardwareProfileKey" or "profileKey" or "mountParentId" or "mountSlotKey"))
+--- before/development/server/src/RackClick.Server/InventoryHardwareRoomMove.cs
++++ after/development/server/src/RackClick.Server/InventoryHardwareRoomMove.cs
+@@ -0,0 +1,36 @@
++using System.Text.Json.Nodes;
++using Npgsql;
++using RackClick.Domain;
++using static RackClick.Server.InventoryJson;
++
++namespace RackClick.Server;
++
++public sealed partial class InventoryStore
++{
++    // A standalone room object can change its documented room without changing
++    // its fixed physical profile. Rack assemblies retain their existing guard.
++    private static async Task<Change> MoveRoomHardware(NpgsqlConnection db, NpgsqlTransaction tx,
++        Actor actor, Guid customer, JsonObject payload, JsonObject before, CancellationToken ct)
++    {
++        if (payload.Count != 2 || payload.Any(field => field.Key is not ("id" or "roomId"))
++            || String(before, "kind") != "endDevice" || before["room_id"] is null
++            || before["rack_id"] is not null || before["size_u"] is not null
++            || before["mount_parent_id"] is not null || before["mount_slot_key"] is not null)
++            throw new DomainError(422, "hardware_operation_unsupported");
++
++        string? revision = before["properties"]?["hardwareProfileVersion"] is JsonValue recorded
++            && recorded.TryGetValue<string>(out var value) ? value : null;
++        var compiled = InventoryHardwareProfiles.Find(String(before, "hardware_profile_key"), revision)
++            ?? throw new DomainError(422, "hardware_revision_unknown");
++        var profile = await ReadHardwareDefinition(db, tx, compiled, ct);
++        if (!FamilyLRules.IsRoom(profile.Kind)) throw new DomainError(422, "hardware_operation_unsupported");
++
++        Guid id = Id(before, "id"), room = Id(payload, "roomId");
++        await Row(db, tx, actor, customer, "inventory_room", room, ct);
++        int order = await NextOrder(db, tx, actor, customer, null, room, ct);
++        await Exec(db, tx,
++            "UPDATE inventory_device SET room_id=@room,sort_order=@order WHERE systemhaus_id=@house AND customer_id=@customer AND id=@id",
++            ct, ("room", room), ("order", order), ("house", actor.HouseId), ("customer", customer), ("id", id));
++        return new(id, before, await Row(db, tx, actor, customer, "inventory_device", id, ct), new { resourceId = id });
++    }
++}
+--- before/development/server/src/RackClick.Server/SchemaMigrations.cs
++++ after/development/server/src/RackClick.Server/SchemaMigrations.cs
+@@ -5,8 +5,8 @@
+ 
+ public static class SchemaMigrations
+ {
+-    public const int LatestVersion = 49;
+-    private static readonly string[] Files = ["001-foundation.sql", "002-inventory.sql", "003-operation-cancellation.sql", "004-session-identity.sql", "005-audit-context.sql", "006-audit-state-intent.sql", "007-audit-context-families.sql", "008-user-catalog-favorites.sql", "009-private-device-templates.sql", "010-customer-shared-device-templates.sql", "011-user-preferences.sql", "012-user-port-colors.sql", "013-user-category-colors.sql", "014-mfa.sql", "015-mfa-account-policy.sql", "016-hardware-mounting.sql", "017-hardware-catalog.sql", "018-commercial-hardware.sql", "019-aruba-hardware.sql", "020-fortinet-hardware.sql", "021-synology-hardware.sql", "022-diskstation-hardware.sql", "023-qnap-hardware.sql", "024-batch50-hardware.sql", "025-batch50b-hardware.sql", "026-batch100-hardware.sql", "027-batch100b-hardware.sql", "028-batch100c-hardware.sql", "029-selected506a-hardware.sql", "030-selected506b-hardware.sql", "031-selected506c-hardware.sql", "032-selected506d-hardware.sql", "033-selected506e-hardware.sql", "034-selected506f-hardware.sql", "035-selected506g-hardware.sql", "036-physical-media.sql", "037-selected506h-hardware.sql", "038-selected506i-hardware.sql", "039-selected506j-hardware.sql", "040-hardware-families.sql", "041-selected506k-hardware.sql", "042-hardware-family-l.sql", "043-selected506l-hardware.sql", "044-german-cpe-hardware.sql", "045-german-repeaters-hardware.sql", "046-mfa-key-rotation.sql", "047-mfa-loss-reset.sql", "048-mfa-loss-startup.sql", "049-inventory-compensation-v2.sql"];
++    public const int LatestVersion = 50;
++    private static readonly string[] Files = ["001-foundation.sql", "002-inventory.sql", "003-operation-cancellation.sql", "004-session-identity.sql", "005-audit-context.sql", "006-audit-state-intent.sql", "007-audit-context-families.sql", "008-user-catalog-favorites.sql", "009-private-device-templates.sql", "010-customer-shared-device-templates.sql", "011-user-preferences.sql", "012-user-port-colors.sql", "013-user-category-colors.sql", "014-mfa.sql", "015-mfa-account-policy.sql", "016-hardware-mounting.sql", "017-hardware-catalog.sql", "018-commercial-hardware.sql", "019-aruba-hardware.sql", "020-fortinet-hardware.sql", "021-synology-hardware.sql", "022-diskstation-hardware.sql", "023-qnap-hardware.sql", "024-batch50-hardware.sql", "025-batch50b-hardware.sql", "026-batch100-hardware.sql", "027-batch100b-hardware.sql", "028-batch100c-hardware.sql", "029-selected506a-hardware.sql", "030-selected506b-hardware.sql", "031-selected506c-hardware.sql", "032-selected506d-hardware.sql", "033-selected506e-hardware.sql", "034-selected506f-hardware.sql", "035-selected506g-hardware.sql", "036-physical-media.sql", "037-selected506h-hardware.sql", "038-selected506i-hardware.sql", "039-selected506j-hardware.sql", "040-hardware-families.sql", "041-selected506k-hardware.sql", "042-hardware-family-l.sql", "043-selected506l-hardware.sql", "044-german-cpe-hardware.sql", "045-german-repeaters-hardware.sql", "046-mfa-key-rotation.sql", "047-mfa-loss-reset.sql", "048-mfa-loss-startup.sql", "049-inventory-compensation-v2.sql", "050-room-hardware-move-journal.sql"];
+ 
+     public static async Task Apply(NpgsqlConnection db, NpgsqlTransaction tx, CancellationToken ct)
+     {
+--- before/development/server/src/RackClick.Server/CompensationSchemaAdministration.cs
++++ after/development/server/src/RackClick.Server/CompensationSchemaAdministration.cs
+@@ -7,7 +7,7 @@
+ 
+ public sealed record CompensationRestoreValidation(long Groups,long Journals,long Operations,long Sources,long HistoricalConsents);
+ 
+-/// <summary>Owner-only schema49 administration. Never an HTTP/runtime authority.
++/// <summary>Owner-only schema50 administration. Never an HTTP/runtime authority.
+ /// The caller owns the transaction, deployment marker, recovery and commit.</summary>
+ public static class CompensationSchemaAdministration
+ {
+@@ -30,25 +30,25 @@
+           FROM pg_database d JOIN pg_roles r ON r.rolname=current_user WHERE d.datname=current_database()
+           """);if(await cmd.ExecuteScalarAsync(ct)is not true)throw new DomainError(403,"compensation_owner_required");
+     }
+-    private static async Task Schema49(NpgsqlConnection db,NpgsqlTransaction tx,CancellationToken ct)
++    private static async Task Schema50(NpgsqlConnection db,NpgsqlTransaction tx,CancellationToken ct)
+     {
+         int registered=SchemaMigrations.LatestVersion;
+-        if(registered!=49)throw new DomainError(409,"compensation_schema49_required");
++        if(registered!=50)throw new DomainError(409,"compensation_schema50_required");
+         await using(var cmd=Cmd(db,tx,"SELECT version FROM public.schema_migration ORDER BY version"))
+         await using(var rows=await cmd.ExecuteReaderAsync(ct))
+         {
+-            for(int i=1;i<=49;i++)if(!await rows.ReadAsync(ct)||rows.GetInt32(0)!=i)throw new DomainError(409,"compensation_schema49_required");
+-            if(await rows.ReadAsync(ct))throw new DomainError(409,"compensation_schema49_required");
+-        }
+-        // All49 receipts were already proven present: Apply verifies their SQL
+-        // digests only. It cannot bootstrap or silently upgrade a source48 here.
++            for(int i=1;i<=registered;i++)if(!await rows.ReadAsync(ct)||rows.GetInt32(0)!=i)throw new DomainError(409,"compensation_schema50_required");
++            if(await rows.ReadAsync(ct))throw new DomainError(409,"compensation_schema50_required");
++        }
++        // All50 receipts were already proven present: Apply verifies their SQL
++        // digests only. It cannot bootstrap or silently upgrade an older source.
+         await SchemaMigrations.Apply(db,tx,ct);
+         await using var tables=Cmd(db,tx,"""
+           SELECT count(*) FROM unnest(@tables) t(name) LEFT JOIN pg_namespace n ON n.nspname='public'
+             LEFT JOIN pg_class c ON c.relnamespace=n.oid AND c.relname=t.name
+           WHERE c.oid IS NULL OR c.relkind<>'r' OR c.relowner<>(SELECT oid FROM pg_roles WHERE rolname=current_user)
+           """);tables.Parameters.AddWithValue("tables",NpgsqlDbType.Array|NpgsqlDbType.Text,Tables);
+-        if(await tables.ExecuteScalarAsync(ct)is not 0L)throw new DomainError(409,"compensation_schema49_required");
++        if(await tables.ExecuteScalarAsync(ct)is not 0L)throw new DomainError(409,"compensation_schema50_required");
+     }
+     public static async Task GrantRuntimeAsync(NpgsqlConnection db,NpgsqlTransaction tx,string runtimeRole,CancellationToken ct)
+     {
+@@ -56,7 +56,7 @@
+         if(runtimeRole is null||runtimeRole.Length!=43||!runtimeRole.StartsWith("rc_runtime_",StringComparison.Ordinal)
+             ||!runtimeRole.AsSpan(11).ToString().All(c=>c is >= '0' and <= '9' or >= 'a' and <= 'f'))
+             throw new DomainError(422,"compensation_runtime_role_invalid");
+-        await Schema49(db,tx,ct);
++        await Schema50(db,tx,ct);
+         await using(var role=Cmd(db,tx,"""
+           SELECT r.oid<>d.datdba AND NOT r.rolsuper AND NOT r.rolcreatedb AND NOT r.rolcreaterole
+             AND NOT r.rolbypassrls AND NOT r.rolreplication
+@@ -103,7 +103,7 @@
+     {await using var cmd=Cmd(db,tx,sql);return(long)(await cmd.ExecuteScalarAsync(ct)??throw Invalid());}
+     public static async Task<CompensationRestoreValidation> ValidateRestoreAsync(NpgsqlConnection db,NpgsqlTransaction tx,CancellationToken ct)
+     {
+-        Active(db,tx,ct);await Owner(db,tx,ct);await Schema49(db,tx,ct);
++        Active(db,tx,ct);await Owner(db,tx,ct);await Schema50(db,tx,ct);
+         foreach(string queue in CompensationBackupRestoreContract.ValidationQueueTables)
+             if(await Count(db,tx,"SELECT count(*) FROM "+queue,ct)!=0)throw new DomainError(409,"compensation_restore_queue_not_empty");
+         try
+--- before/development/server/src/RackClick.Server/CompensationSchemaCommand.cs
++++ after/development/server/src/RackClick.Server/CompensationSchemaCommand.cs
+@@ -71,7 +71,7 @@
+         catch(Rejected error){return await Reject(output,error.Code);}
+         catch(DomainError error)
+         {
+-            string code=error.Code is "compensation_owner_required" or "compensation_schema49_required"
++            string code=error.Code is "compensation_owner_required" or "compensation_schema49_required" or "compensation_schema50_required"
+                 or "compensation_runtime_role_invalid" or "compensation_runtime_role_rejected" or "compensation_restore_invalid"
+                 or "compensation_restore_queue_not_empty" or "migration_digest_mismatch" or "schema_version_unsupported"
+                 ?error.Code:"compensation_schema_failed";
+--- before/development/server/database/050-room-hardware-move-journal.sql
++++ after/development/server/database/050-room-hardware-move-journal.sql
+@@ -0,0 +1,55 @@
++-- Additive I06 correction. Keep migration049 and its effect validator intact.
++-- PG17 ALTER FUNCTION preserves the old function under an explicit version name;
++-- the wrapper only adds the standalone room-hardware move signature below.
++-- https://www.postgresql.org/docs/17/sql-alterfunction.html
++-- https://www.postgresql.org/docs/17/functions-json.html
++ALTER FUNCTION public.rc_comp_journal_effect_valid(uuid)
++ RENAME TO rc_comp_journal_effect_valid_v49;
++
++CREATE FUNCTION public.rc_comp_journal_effect_valid(operation uuid) RETURNS boolean
++LANGUAGE plpgsql SECURITY INVOKER SET search_path=pg_catalog,public AS $$
++DECLARE j public.inventory_compensation_journal_document%ROWTYPE;
++        e public.inventory_compensation_journal_event%ROWTYPE;
++BEGIN
++ -- Every effect already accepted by49 retains its historical behavior.
++ IF public.rc_comp_journal_effect_valid_v49(operation) IS TRUE THEN RETURN true; END IF;
++ SELECT * INTO j FROM public.inventory_compensation_journal_document WHERE operation_id=operation;
++ IF NOT FOUND OR j.command IS DISTINCT FROM 'device.move' OR j.direction IS DISTINCT FROM 'original'
++    OR j.capture_kind IS DISTINCT FROM 'original'
++    OR public.rc_comp_journal_storage_valid(operation) IS NOT TRUE THEN RETURN false; END IF;
++
++ -- One physical UPDATE only: no extra keys, cascades or net-cancelled events.
++ -- With one U event, these are also the reducer's complete first/last images.
++ IF (SELECT count(*) FROM public.inventory_compensation_journal_event WHERE operation_id=operation)<>1 THEN RETURN false; END IF;
++ SELECT * INTO e FROM public.inventory_compensation_journal_event WHERE operation_id=operation;
++ IF NOT FOUND OR e.table_name IS DISTINCT FROM 'inventory_device' OR e.event_kind IS DISTINCT FROM 'U'
++    OR e.row_id IS DISTINCT FROM j.resource_id OR e.row_ordinal IS DISTINCT FROM -1
++    OR e.old_json IS NULL OR e.new_json IS NULL
++    OR (e.old_json-ARRAY['room_id','sort_order']) IS DISTINCT FROM (e.new_json-ARRAY['room_id','sort_order'])
++    OR e.old_json->>'kind' IS DISTINCT FROM 'endDevice'
++    OR e.old_json->>'room_id' IS NULL OR e.new_json->>'room_id' IS NULL
++    OR e.old_json->'rack_id' IS DISTINCT FROM 'null'::jsonb
++    OR e.old_json->'size_u' IS DISTINCT FROM 'null'::jsonb
++    OR e.old_json->'mount_parent_id' IS DISTINCT FROM 'null'::jsonb
++    OR e.old_json->'mount_slot_key' IS DISTINCT FROM 'null'::jsonb
++    OR e.old_json->>'hardware_profile_key' IS NULL
++    OR e.old_json->>'hardware_profile_revision' IS NULL THEN RETURN false; END IF;
++
++ -- Same sealed physical definition/revision as before. Room kinds mirror
++ -- FamilyLRules.IsRoom and SQL042/045; desktop/rack assemblies stay excluded.
++ IF NOT EXISTS(SELECT 1 FROM public.hardware_definition h
++   WHERE h.profile_key=e.old_json->>'hardware_profile_key'
++     AND h.revision=e.old_json->>'hardware_profile_revision' AND h.sealed
++     AND h.mount_kind IN ('wall','pole','din','floor','tabletop') AND h.rack_units=0)
++    OR NOT EXISTS(SELECT 1 FROM public.inventory_room r
++      WHERE r.systemhaus_id=j.systemhaus_id AND r.customer_id=j.customer_id AND r.id=(e.old_json->>'room_id')::uuid)
++    OR NOT EXISTS(SELECT 1 FROM public.inventory_room r
++      WHERE r.systemhaus_id=j.systemhaus_id AND r.customer_id=j.customer_id AND r.id=(e.new_json->>'room_id')::uuid)
++ THEN RETURN false; END IF;
++
++ -- Reuse the complete native scope/row frame and exact current post-image.
++ -- No bypass of receipts, anchor selection, permissions or physical guards.
++ RETURN public.rc_comp_journal_scope_valid(operation) IS TRUE;
++EXCEPTION WHEN data_exception THEN RETURN false;
++END;
++$$;
+--- before/development/server/tests/RackClick.Quality.Tests/CompensationMigration49Tests.cs
++++ after/development/server/tests/RackClick.Quality.Tests/CompensationMigration49Tests.cs
+@@ -11,7 +11,8 @@
+ 
+ // Runner: NEW inventory48 database, WITHOUT laboratory components applied.
+ // The runtime role is generated rc_runtime_<32hex>. Each owner test rolls back
+-// migration49, preserving a reusable source48 between test methods/classes.
++// migrations49+50, preserving a reusable source48 between test methods/classes.
++// The class/collection names retain the original49 identity for shared fixtures.
+ [Collection("CompensationSchema49")]
+ public sealed class CompensationMigration49Tests
+ {
+@@ -26,21 +27,26 @@
+     }
+     internal static async Task<object?> Sql(NpgsqlConnection db,NpgsqlTransaction? tx,string text,params(string,object)[]values)
+     {await using var cmd=new NpgsqlCommand(text,db,tx);foreach(var(n,v)in values)cmd.Parameters.AddWithValue(n,v);return await cmd.ExecuteScalarAsync(Ct);}
+-    internal static Task Apply49(NpgsqlConnection db,NpgsqlTransaction tx)
+-    {Assert.Equal(49,SchemaMigrations.LatestVersion);return SchemaMigrations.Apply(db,tx,Ct);}
++    internal static Task Apply49And50(NpgsqlConnection db,NpgsqlTransaction tx)
++    {Assert.Equal(50,SchemaMigrations.LatestVersion);return SchemaMigrations.Apply(db,tx,Ct);}
++    // Historical helper name used by CompensationBackupRestoreTests. It applies
++    // the complete current registry (49+50), never a fabricated49-only receipt.
++    internal static Task Apply49(NpgsqlConnection db,NpgsqlTransaction tx)=>Apply49And50(db,tx);
+     [Fact]
+-    public void RegisteredMigration49IncludesEveryComponentAndPreservesThe48Bytes()
++    public void Registered49And50IncludeEveryComponentAndPreserveHistorical48And49Bytes()
+     {
+-        Assert.Equal(49,SchemaMigrations.LatestVersion);
++        Assert.Equal(50,SchemaMigrations.LatestVersion);
+         string folder=Path.Combine(AppContext.BaseDirectory,"database");
+         Assert.Equal("e730ac80059aac986a086aa6c7737bdd0c3f8a24c3c653cc365c2ea9c3d7e210",Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(Path.Combine(folder,"048-mfa-loss-startup.sql")))));
++        Assert.Equal("4790a72d31470e40a883a150f6a7c5d4008725ceaf951d8cd7fef5c567dba058",Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(Path.Combine(folder,"049-inventory-compensation-v2.sql")))));
++        Assert.True(File.Exists(Path.Combine(folder,"050-room-hardware-move-journal.sql")));
+         string sql=File.ReadAllText(Path.Combine(folder,"049-inventory-compensation-v2.sql"));
+         Assert.Equal(15,sql.Split("-- BEGIN COMPONENT ",StringSplitOptions.None).Length-1);
+         Assert.Contains("-- BEGIN COMPONENT compensation-inverse-admission-v2.sql",sql,StringComparison.Ordinal);
+         Assert.Contains("-- BEGIN COMPONENT compensation-journal-legacy-ports-v2.sql",sql,StringComparison.Ordinal);
+     }
+     [Fact]
+-    public async Task Migration49IsAdditiveAndDoesNotFabricateEvidenceForAnOldOperation()
++    public async Task Migrations49And50AreAdditiveAndDoNotFabricateEvidenceForAnOldOperation()
+     {
+         await using var db=await Open();await using var tx=await db.BeginTransactionAsync(Ct);
+         Assert.Equal(48L,await Sql(db,tx,"SELECT count(*) FROM schema_migration"));
+@@ -51,24 +57,30 @@
+             FROM systemhaus h JOIN app_user u ON u.systemhaus_id=h.id ORDER BY u.id LIMIT 1;
+           """,("old",old),("request",request));
+         object? bytes=await Sql(db,tx,"SELECT before_json::text||'|'||after_json::text FROM audit_event WHERE id=@id",("id",old));
+-        await Apply49(db,tx);Assert.Equal(49L,await Sql(db,tx,"SELECT count(*) FROM schema_migration"));
++        await Apply49And50(db,tx);Assert.Equal(50L,await Sql(db,tx,"SELECT count(*) FROM schema_migration"));
++        Assert.Equal(Secrets.Digest(File.ReadAllText(Path.Combine(AppContext.BaseDirectory,"database","050-room-hardware-move-journal.sql"))),
++            await Sql(db,tx,"SELECT digest FROM schema_migration WHERE version=50"));
+         Assert.Equal(21L,await Sql(db,tx,"SELECT count(*) FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='public' AND c.relkind='r' AND c.relname LIKE 'inventory_compensation_%'"));
+         Assert.Equal(bytes,await Sql(db,tx,"SELECT before_json::text||'|'||after_json::text FROM audit_event WHERE id=@id",("id",old)));
+         Assert.Equal(0L,await Sql(db,tx,"SELECT count(*) FROM inventory_compensation_operation_metadata"));await tx.RollbackAsync(Ct);
+     }
+     [Fact]
+-    public async Task ApplyingTheRegistered49AgainIsIdempotentInTheCallerTransaction()
++    public async Task ApplyingTheRegistered49And50AgainIsIdempotentInTheCallerTransaction()
+     {
+-        await using var db=await Open();await using var tx=await db.BeginTransactionAsync(Ct);await Apply49(db,tx);
+-        object? digest=await Sql(db,tx,"SELECT digest FROM schema_migration WHERE version=49");await SchemaMigrations.Apply(db,tx,Ct);
+-        Assert.Equal(digest,await Sql(db,tx,"SELECT digest FROM schema_migration WHERE version=49"));Assert.Equal(49L,await Sql(db,tx,"SELECT count(*) FROM schema_migration"));await tx.RollbackAsync(Ct);
++        await using var db=await Open();await using var tx=await db.BeginTransactionAsync(Ct);await Apply49And50(db,tx);
++        object? digest49=await Sql(db,tx,"SELECT digest FROM schema_migration WHERE version=49");
++        object? digest50=await Sql(db,tx,"SELECT digest FROM schema_migration WHERE version=50");await SchemaMigrations.Apply(db,tx,Ct);
++        Assert.Equal(digest49,await Sql(db,tx,"SELECT digest FROM schema_migration WHERE version=49"));
++        Assert.Equal(digest50,await Sql(db,tx,"SELECT digest FROM schema_migration WHERE version=50"));
++        Assert.Equal(50L,await Sql(db,tx,"SELECT count(*) FROM schema_migration"));await tx.RollbackAsync(Ct);
+     }
+     [Fact]
+-    public async Task CallerRollbackRemoves49ObjectsAndItsReceiptTogether()
++    public async Task CallerRollbackRemoves49And50ObjectsAndTheirReceiptsTogether()
+     {
+-        await using var db=await Open();await using(var tx=await db.BeginTransactionAsync(Ct)){await Apply49(db,tx);await tx.RollbackAsync(Ct);}
++        await using var db=await Open();await using(var tx=await db.BeginTransactionAsync(Ct)){await Apply49And50(db,tx);await tx.RollbackAsync(Ct);}
+         Assert.Equal(48L,await Sql(db,null,"SELECT count(*) FROM schema_migration"));
+         Assert.Equal(true,await Sql(db,null,"SELECT to_regclass('public.inventory_compensation_operation_metadata') IS NULL"));
++        Assert.Equal(true,await Sql(db,null,"SELECT to_regprocedure('public.rc_comp_journal_effect_valid(uuid)') IS NULL AND to_regprocedure('public.rc_comp_journal_effect_valid_v49(uuid)') IS NULL"));
+     }
+     [Fact]
+     public async Task AChangedHistorical48DigestIsRejectedBeforeAny49ObjectIsCreated()
+@@ -81,7 +93,7 @@
+     [Fact]
+     public async Task RuntimeGrantsRemoveBroadAndColumnWritesButKeepInventoryAndTheNarrowLock()
+     {
+-        await using var db=await Open();await using var tx=await db.BeginTransactionAsync(Ct);await Apply49(db,tx);
++        await using var db=await Open();await using var tx=await db.BeginTransactionAsync(Ct);await Apply49And50(db,tx);
+         string role=new NpgsqlCommandBuilder().QuoteIdentifier(RuntimeRole);
+         await Sql(db,tx,$"GRANT SELECT,INSERT,UPDATE,DELETE ON public.inventory_compensation_operation_metadata TO {role}; GRANT UPDATE(request_sha256) ON public.inventory_compensation_operation_metadata TO {role};");
+         object? inventoryRights=await Sql(db,tx,"SELECT has_table_privilege(@role,'public.inventory_port','UPDATE,DELETE')",("role",RuntimeRole));

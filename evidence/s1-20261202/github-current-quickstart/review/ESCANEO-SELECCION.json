@@ -1,0 +1,661 @@
+{
+  "mode": "staged",
+  "reportSha256": "b37f6b813d252c162e2acad6843ffe1e8171ee9c3c152fc44b6d42b232adaaf3",
+  "findingCount": 91,
+  "reviewedFindings": 91,
+  "confirmedRealCredentials": 0,
+  "reasonCounts": {
+    "reauthentication_expression_uses_user_input_variable_no_literal_secret": 2,
+    "synthetic_fixture_runtime_csprng_password_not_shared_credential": 1,
+    "markdown_module_and_api_names_not_key_value": 1,
+    "source_file_integrity_sha256_not_credential": 87
+  },
+  "reviewerReadMatchOrSecretFields": false,
+  "scannerRulesChanged": false,
+  "allFindingFilesEqualCurrentIndex": true,
+  "findings": [
+    {
+      "path": "development/frontend/src/OperationDialog.jsx",
+      "sha256": "498098a85cf18b97e52d4c10bba36660ec61621f92ef9c7080b38a85c77eeb38",
+      "line": 71,
+      "lineSha256WithoutTerminator": "7c1c0460e0ecfec64a5afbcd8ea68f2974c48673c79eb35d9081fe6e1d0fb5e5",
+      "reason": "reauthentication_expression_uses_user_input_variable_no_literal_secret"
+    },
+    {
+      "path": "development/frontend/src/ServerApp.jsx",
+      "sha256": "ce484f6e508a95334a6fd5522ae9c6e0f00c1ede8dec4c9fee4e1c563b9a18ac",
+      "line": 83,
+      "lineSha256WithoutTerminator": "c9e56647d95c5416620d167e86acf22aa995d36a1c57c81d76631d682ca42dc9",
+      "reason": "reauthentication_expression_uses_user_input_variable_no_literal_secret"
+    },
+    {
+      "path": "development/server/tests/test_a01_c1_attribution.py",
+      "sha256": "0ba182fdb276ae274dd6a5b6630678524c2ac393e7d41608ba381c25bd4cfae0",
+      "line": 84,
+      "lineSha256WithoutTerminator": "821b1cca3e2c4c2ee20297ee6234e9e6198b4cf72151bfd7a830fcc08c2425e8",
+      "reason": "synthetic_fixture_runtime_csprng_password_not_shared_credential"
+    },
+    {
+      "path": "docs/PLAN-I0205-GUI-49.md",
+      "sha256": "cc87ea9b34b5d02ead66a6dd7c7e80583af3b2fec4cee320f20e45834f04a0ee",
+      "line": 28,
+      "lineSha256WithoutTerminator": "8ef4727b637cb0530d8df4300cf09aa81765cb8f9e1fd38d1984efa26f604ac1",
+      "reason": "markdown_module_and_api_names_not_key_value"
+    },
+    {
+      "path": "evidence/s1-20261130/i03-05-gui/legacy-face-receipt.json",
+      "sha256": "52f5e4de881187307dfad437484e63f28512e6099419c7cfef969f414cd9193e",
+      "line": 59,
+      "lineSha256WithoutTerminator": "6eb26fb0702abe1e167438b405e89b2c1219871f35b983de694f995a47268700",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261130/i03-05-gui/legacy-face-receipt.json",
+      "sha256": "52f5e4de881187307dfad437484e63f28512e6099419c7cfef969f414cd9193e",
+      "line": 203,
+      "lineSha256WithoutTerminator": "6eb26fb0702abe1e167438b405e89b2c1219871f35b983de694f995a47268700",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261130/i03-05-gui/poe-summary-receipt.json",
+      "sha256": "cc2ee3c57759d488e3f9e8a94c488497e8faad85813c09f4040f558cd56e38bf",
+      "line": 61,
+      "lineSha256WithoutTerminator": "6eb26fb0702abe1e167438b405e89b2c1219871f35b983de694f995a47268700",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261130/i03-05-gui/poe-summary-receipt.json",
+      "sha256": "cc2ee3c57759d488e3f9e8a94c488497e8faad85813c09f4040f558cd56e38bf",
+      "line": 164,
+      "lineSha256WithoutTerminator": "6eb26fb0702abe1e167438b405e89b2c1219871f35b983de694f995a47268700",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261201/a01-081-085/C1-REFERENCIA.json",
+      "sha256": "26732f77d4040faf319fc818ed8bbbb4066616e27df20772ef99e27cf59bb5af",
+      "line": 19,
+      "lineSha256WithoutTerminator": "924e2a6cf195414652ea40bffcba2b87b5c533e907728bee0756717dbad70bcd",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261201/a01-081-085/C1-REFERENCIA.json",
+      "sha256": "26732f77d4040faf319fc818ed8bbbb4066616e27df20772ef99e27cf59bb5af",
+      "line": 21,
+      "lineSha256WithoutTerminator": "713541dd9beefdeeea9ece7d6d42fa0800ceb73cbbc5ccc4b6a7e37380275ad0",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261201/a01-081-085/C1-REFERENCIA.json",
+      "sha256": "26732f77d4040faf319fc818ed8bbbb4066616e27df20772ef99e27cf59bb5af",
+      "line": 24,
+      "lineSha256WithoutTerminator": "02ed1f871f1046ede20f09bf8a310acb6e0c52bd1e34f5d6e64c349b3588a8eb",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261201/a01-081-085/C1-FINAL.json",
+      "sha256": "9cb8e6cfbca7edf52cdc1cfe9c8ad464440fff66b08a77d2bc671fceac9b54ab",
+      "line": 19,
+      "lineSha256WithoutTerminator": "924e2a6cf195414652ea40bffcba2b87b5c533e907728bee0756717dbad70bcd",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261201/a01-081-085/C1-FINAL.json",
+      "sha256": "9cb8e6cfbca7edf52cdc1cfe9c8ad464440fff66b08a77d2bc671fceac9b54ab",
+      "line": 21,
+      "lineSha256WithoutTerminator": "713541dd9beefdeeea9ece7d6d42fa0800ceb73cbbc5ccc4b6a7e37380275ad0",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261201/a01-081-085/C1-FINAL.json",
+      "sha256": "9cb8e6cfbca7edf52cdc1cfe9c8ad464440fff66b08a77d2bc671fceac9b54ab",
+      "line": 24,
+      "lineSha256WithoutTerminator": "02ed1f871f1046ede20f09bf8a310acb6e0c52bd1e34f5d6e64c349b3588a8eb",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261201/a02-086-090/INTENTO-01-original-legacy.json",
+      "sha256": "7c2404437e4a4579f27aecf7eb1663ff775f9c3840f7ebdd6538352ea790e532",
+      "line": 41,
+      "lineSha256WithoutTerminator": "3fc5af3af11f4e26459796268b9cade2c15e6f9cd9a643094854bcb0a83c0898",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261201/a02-086-090/INTENTO-01-original-legacy.json",
+      "sha256": "7c2404437e4a4579f27aecf7eb1663ff775f9c3840f7ebdd6538352ea790e532",
+      "line": 49,
+      "lineSha256WithoutTerminator": "02ed1f871f1046ede20f09bf8a310acb6e0c52bd1e34f5d6e64c349b3588a8eb",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261201/a02-086-090/GUI-FINAL.json",
+      "sha256": "1761fb2cbd3e026c47dc773a8ed5b5ca6e8796cf8bd8917e26eb1b986c626a36",
+      "line": 72,
+      "lineSha256WithoutTerminator": "3fc5af3af11f4e26459796268b9cade2c15e6f9cd9a643094854bcb0a83c0898",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261201/a02-086-090/GUI-FINAL.json",
+      "sha256": "1761fb2cbd3e026c47dc773a8ed5b5ca6e8796cf8bd8917e26eb1b986c626a36",
+      "line": 80,
+      "lineSha256WithoutTerminator": "02ed1f871f1046ede20f09bf8a310acb6e0c52bd1e34f5d6e64c349b3588a8eb",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261201/a02-086-090/INTENTO-03-shared-selector.json",
+      "sha256": "1b1a24de3e4843202c2859293df5cbbcecdf524accf4061ecf63aa216d6f9863",
+      "line": 52,
+      "lineSha256WithoutTerminator": "3fc5af3af11f4e26459796268b9cade2c15e6f9cd9a643094854bcb0a83c0898",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261201/a02-086-090/INTENTO-03-shared-selector.json",
+      "sha256": "1b1a24de3e4843202c2859293df5cbbcecdf524accf4061ecf63aa216d6f9863",
+      "line": 60,
+      "lineSha256WithoutTerminator": "02ed1f871f1046ede20f09bf8a310acb6e0c52bd1e34f5d6e64c349b3588a8eb",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261201/a02-086-090/INTENTO-02-click-navigation.json",
+      "sha256": "266bb343b42f325c4074c811514ca2e788f75441b75587cfd88106858795a205",
+      "line": 50,
+      "lineSha256WithoutTerminator": "3fc5af3af11f4e26459796268b9cade2c15e6f9cd9a643094854bcb0a83c0898",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261201/a02-086-090/INTENTO-02-click-navigation.json",
+      "sha256": "266bb343b42f325c4074c811514ca2e788f75441b75587cfd88106858795a205",
+      "line": 58,
+      "lineSha256WithoutTerminator": "02ed1f871f1046ede20f09bf8a310acb6e0c52bd1e34f5d6e64c349b3588a8eb",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261201/a02-086-090/INTENTO-04-legacy-state.json",
+      "sha256": "8a62772982368416ffe87accccd3b49303046b200b5c3aa0ca85037ce5d1c391",
+      "line": 53,
+      "lineSha256WithoutTerminator": "3fc5af3af11f4e26459796268b9cade2c15e6f9cd9a643094854bcb0a83c0898",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261201/a02-086-090/INTENTO-04-legacy-state.json",
+      "sha256": "8a62772982368416ffe87accccd3b49303046b200b5c3aa0ca85037ce5d1c391",
+      "line": 61,
+      "lineSha256WithoutTerminator": "02ed1f871f1046ede20f09bf8a310acb6e0c52bd1e34f5d6e64c349b3588a8eb",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261201/a02-086-090/INTENTO-06-pending-intent.json",
+      "sha256": "259880b3c39778e39239e08af5e997d6b98593460bc8c7c6f542c7aced31f5ae",
+      "line": 43,
+      "lineSha256WithoutTerminator": "3fc5af3af11f4e26459796268b9cade2c15e6f9cd9a643094854bcb0a83c0898",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261201/a02-086-090/INTENTO-06-pending-intent.json",
+      "sha256": "259880b3c39778e39239e08af5e997d6b98593460bc8c7c6f542c7aced31f5ae",
+      "line": 51,
+      "lineSha256WithoutTerminator": "02ed1f871f1046ede20f09bf8a310acb6e0c52bd1e34f5d6e64c349b3588a8eb",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261201/a02-086-090/gui/relations/fixture.json",
+      "sha256": "773e4254d30bf1e54dc9c74739cada67c538beb8596796f49837a59a1c5ab5b7",
+      "line": 64,
+      "lineSha256WithoutTerminator": "6dac1096a35b2751ee340be7dfe9842948b6fd1c0313305a9253c3ecb68508df",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261201/a02-086-090/gui/relations/fixture.json",
+      "sha256": "773e4254d30bf1e54dc9c74739cada67c538beb8596796f49837a59a1c5ab5b7",
+      "line": 155,
+      "lineSha256WithoutTerminator": "6dac1096a35b2751ee340be7dfe9842948b6fd1c0313305a9253c3ecb68508df",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261201/a04-096-100/AST-ATRIBUCION.json",
+      "sha256": "db70fa90494c95b4757d7ed4d8fb5dc5afff6e8a9042b6cc3a84073751c5d331",
+      "line": 102,
+      "lineSha256WithoutTerminator": "02ed1f871f1046ede20f09bf8a310acb6e0c52bd1e34f5d6e64c349b3588a8eb",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261201/a02-086-090/gui/navigation/fixture.json",
+      "sha256": "f9d76083a12c30bde1f087c22ddab4b0d7a7283c4745008a5e281f845db1b8f3",
+      "line": 60,
+      "lineSha256WithoutTerminator": "6eb26fb0702abe1e167438b405e89b2c1219871f35b983de694f995a47268700",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261201/a02-086-090/gui/navigation/fixture.json",
+      "sha256": "f9d76083a12c30bde1f087c22ddab4b0d7a7283c4745008a5e281f845db1b8f3",
+      "line": 159,
+      "lineSha256WithoutTerminator": "6eb26fb0702abe1e167438b405e89b2c1219871f35b983de694f995a47268700",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261201/a04-096-100/RUN-03.json",
+      "sha256": "484ce0f01af94f86e015846ffc0dc90dabdd66a384c6c3439cf25e070b2a5bc6",
+      "line": 15,
+      "lineSha256WithoutTerminator": "02ed1f871f1046ede20f09bf8a310acb6e0c52bd1e34f5d6e64c349b3588a8eb",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261201/a02-delegado-086/browser/result.json",
+      "sha256": "c424629abe90e1863ac350e50ab1eae1edc5183428c09ba5367ddd27edd897eb",
+      "line": 23,
+      "lineSha256WithoutTerminator": "02ed1f871f1046ede20f09bf8a310acb6e0c52bd1e34f5d6e64c349b3588a8eb",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261201/a04-096-100/RUN-02.json",
+      "sha256": "ec73cf4769bed0196e3d7820a44a16664816453716292f0d4a43a86e562c9c11",
+      "line": 15,
+      "lineSha256WithoutTerminator": "02ed1f871f1046ede20f09bf8a310acb6e0c52bd1e34f5d6e64c349b3588a8eb",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261201/a03-091-095/gui/RESULTADO-GUI.json",
+      "sha256": "84eac21330dbe4c2608084d92fed8ec72592507c309fffc95accd3d186456146",
+      "line": 16,
+      "lineSha256WithoutTerminator": "02ed1f871f1046ede20f09bf8a310acb6e0c52bd1e34f5d6e64c349b3588a8eb",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261201/a02-086-090/INTENTO-05-stale-password.json",
+      "sha256": "ecc6f66237557330085f2f30ff194f9208f2d3d668fddcc8200174d1da6c7688",
+      "line": 43,
+      "lineSha256WithoutTerminator": "3fc5af3af11f4e26459796268b9cade2c15e6f9cd9a643094854bcb0a83c0898",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261201/a02-086-090/INTENTO-05-stale-password.json",
+      "sha256": "ecc6f66237557330085f2f30ff194f9208f2d3d668fddcc8200174d1da6c7688",
+      "line": 51,
+      "lineSha256WithoutTerminator": "02ed1f871f1046ede20f09bf8a310acb6e0c52bd1e34f5d6e64c349b3588a8eb",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261201/i06-072-076/routes50/source-artifact-hashes.json",
+      "sha256": "9e808c5bf175fb4c1c8aefaa2d4c549d22212d6580d88bc8404c9272fed0ace8",
+      "line": 7,
+      "lineSha256WithoutTerminator": "dd79eeaf0f36c4da94ff55f925c87238c2ed848a0361644f29a2bf4014c31247",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261201/i06-072-076/routes50/source-artifact-hashes.json",
+      "sha256": "9e808c5bf175fb4c1c8aefaa2d4c549d22212d6580d88bc8404c9272fed0ace8",
+      "line": 62,
+      "lineSha256WithoutTerminator": "27a97a9643d39c203c7155216a3aa2902eb7cce21e642de95cc6ffc8fb5e7fc4",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261201/i06-072-076/routes50/result.json",
+      "sha256": "58b55da606b2f2d7d712f2188977096378fd9ef572edadd035813c0cb7f6cf8e",
+      "line": 12,
+      "lineSha256WithoutTerminator": "dd79eeaf0f36c4da94ff55f925c87238c2ed848a0361644f29a2bf4014c31247",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261201/i07-077-080-implementacion/api/red50-result.json",
+      "sha256": "779b80721d96e2fc9d70703e7614d7d3acf46249eb57d988bd97835e0030387c",
+      "line": 11,
+      "lineSha256WithoutTerminator": "31b32413cb79d7ec74a9b3c03d4c0894778a897e8ff763e8f59b8b692245198b",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261201/i06-072-076/routes73/source-artifact-hashes.json",
+      "sha256": "8c2150a587576a84e0bc4f2649753af72cac1c93bb160f76271a65af319cf1b7",
+      "line": 7,
+      "lineSha256WithoutTerminator": "dd79eeaf0f36c4da94ff55f925c87238c2ed848a0361644f29a2bf4014c31247",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261201/i06-072-076/routes73/source-artifact-hashes.json",
+      "sha256": "8c2150a587576a84e0bc4f2649753af72cac1c93bb160f76271a65af319cf1b7",
+      "line": 62,
+      "lineSha256WithoutTerminator": "27a97a9643d39c203c7155216a3aa2902eb7cce21e642de95cc6ffc8fb5e7fc4",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261201/i06-072-076/routes73/result.json",
+      "sha256": "44ba25c980f5b83dea44f27f388b144f3c2fefcaa11906266ac5770db03fc597",
+      "line": 12,
+      "lineSha256WithoutTerminator": "dd79eeaf0f36c4da94ff55f925c87238c2ed848a0361644f29a2bf4014c31247",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261201/i07-077-080-implementacion/api/51-02-result.json",
+      "sha256": "269b0e9ae2ef670f79fe681286b05758a3250c7b658cfaad4de5cd668e4e394e",
+      "line": 11,
+      "lineSha256WithoutTerminator": "02ed1f871f1046ede20f09bf8a310acb6e0c52bd1e34f5d6e64c349b3588a8eb",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261201/i07-077-080-implementacion/api/51-01-result.json",
+      "sha256": "882116c0d043125c3d20cc3e6417377f60e924628601c78f8e5d12ce977b59c5",
+      "line": 11,
+      "lineSha256WithoutTerminator": "835666a858ef1d51a2600b77a493192fb02cf75d11d84ce838539f421264fb1c",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261201/i07-077-080-implementacion/api/51-03-result.json",
+      "sha256": "9f60813bd75dc2a32f78ea4260c5e63430537be3ee3f4f4e45285dae2236dd8d",
+      "line": 11,
+      "lineSha256WithoutTerminator": "02ed1f871f1046ede20f09bf8a310acb6e0c52bd1e34f5d6e64c349b3588a8eb",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261201/i07-077-080-implementacion/api/51-04-result.json",
+      "sha256": "57ed470d7fa150bfdd02d48a750eca6e72e0756f9e30b0ab52977497a27953b2",
+      "line": 11,
+      "lineSha256WithoutTerminator": "02ed1f871f1046ede20f09bf8a310acb6e0c52bd1e34f5d6e64c349b3588a8eb",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261201/i07-077-080-implementacion/api/red50-legacy-result.json",
+      "sha256": "e808c336cd2a63f11fdb884d990f7ae1e99920bb0bc1d7512404db506fdc68c2",
+      "line": 11,
+      "lineSha256WithoutTerminator": "6a895fbebaa9bdbf8a78a63956db96fe4f137f2cd04803638e70f5c24949600a",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261201/i07-077-080-implementacion/backup-pg/run51-03-a-result.json",
+      "sha256": "b5db3df102ac4165b4a97cd930a8897ae0fc80db40be5252b04d041775072108",
+      "line": 15,
+      "lineSha256WithoutTerminator": "02ed1f871f1046ede20f09bf8a310acb6e0c52bd1e34f5d6e64c349b3588a8eb",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261201/i07-077-080-implementacion/backup-pg/run51-03-b-result.json",
+      "sha256": "ef9bdfc8def90dedc6ffe06c8b888af01b5fa3274348b167c0f496d1c99b69fa",
+      "line": 14,
+      "lineSha256WithoutTerminator": "02ed1f871f1046ede20f09bf8a310acb6e0c52bd1e34f5d6e64c349b3588a8eb",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261201/p02-108-113/gui/result.json",
+      "sha256": "6cf73b7800ec58254eb58603d21d25380e26b5f33b5b9919cc15e6c9f0fb8949",
+      "line": 15,
+      "lineSha256WithoutTerminator": "02ed1f871f1046ede20f09bf8a310acb6e0c52bd1e34f5d6e64c349b3588a8eb",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261201/p01-101-107/gui/result.json",
+      "sha256": "b659e83184617226a0667ce43dffbbea247c6dfc453be76181bd3137ad717482",
+      "line": 15,
+      "lineSha256WithoutTerminator": "02ed1f871f1046ede20f09bf8a310acb6e0c52bd1e34f5d6e64c349b3588a8eb",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261201/p03-114-119/GUI-INTENTOS.json",
+      "sha256": "b47a42fc468f513f6bbf958aba06021ed7039f4d2f6d9e6a19a043fa8f363742",
+      "line": 14,
+      "lineSha256WithoutTerminator": "e82b5760f25e5ee9641410d9ecc8e586657f0852f596faca3a2e8edffe66e3d8",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261201/p03-114-119/GUI-INTENTOS.json",
+      "sha256": "b47a42fc468f513f6bbf958aba06021ed7039f4d2f6d9e6a19a043fa8f363742",
+      "line": 37,
+      "lineSha256WithoutTerminator": "e82b5760f25e5ee9641410d9ecc8e586657f0852f596faca3a2e8edffe66e3d8",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261201/p03-114-119/gui/result.json",
+      "sha256": "8ef5cdab26330bfd5f9cc914f99338eb384bb178afdb319db1e0c7aadc3b145d",
+      "line": 15,
+      "lineSha256WithoutTerminator": "02ed1f871f1046ede20f09bf8a310acb6e0c52bd1e34f5d6e64c349b3588a8eb",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261202/github-current-quickstart/BUILD.json",
+      "sha256": "9e514620b980923c317065a76e9b2f103648ad73c69e745e5d6ec4b55ba6fa95",
+      "line": 81,
+      "lineSha256WithoutTerminator": "1c146262fa9a3fb1c0f8cc85c47618d146ac9f94536932eac783248ff0725ec3",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261202/github-current-quickstart/IDENTIDAD-FUENTES.json",
+      "sha256": "4ee6fc78034f811b642e41c3fab36ac379800570871e92417c6654556ed8ed78",
+      "line": 22,
+      "lineSha256WithoutTerminator": "af42eeefa744a3ca823eb2fd7f8725683760674b2a24aa78b7c71fe2061c4b71",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261202/github-current-quickstart/IDENTIDAD-FUENTES.json",
+      "sha256": "4ee6fc78034f811b642e41c3fab36ac379800570871e92417c6654556ed8ed78",
+      "line": 142,
+      "lineSha256WithoutTerminator": "18afe8bb34bbd3178343ca21fef2f475d6e79c17c9dff517ac517877f278d477",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261202/github-current-quickstart/IDENTIDAD-FUENTES.json",
+      "sha256": "4ee6fc78034f811b642e41c3fab36ac379800570871e92417c6654556ed8ed78",
+      "line": 144,
+      "lineSha256WithoutTerminator": "96f93c8df41998666bc3d9d72d20a923ff5fb4a268962ca2418f3177ad6c7ccf",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261202/github-current-quickstart/IDENTIDAD-FUENTES.json",
+      "sha256": "4ee6fc78034f811b642e41c3fab36ac379800570871e92417c6654556ed8ed78",
+      "line": 145,
+      "lineSha256WithoutTerminator": "0d0e4df28e0d7925e387958d5d9bb75f285b83afdfec17f25940e912575ef67f",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261202/github-current-quickstart/IDENTIDAD-FUENTES.json",
+      "sha256": "4ee6fc78034f811b642e41c3fab36ac379800570871e92417c6654556ed8ed78",
+      "line": 146,
+      "lineSha256WithoutTerminator": "5f46390334efffc0405626ccfa5304a9984df5a14b45e5b2d66b6520c8ed4540",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261202/github-current-quickstart/IDENTIDAD-FUENTES.json",
+      "sha256": "4ee6fc78034f811b642e41c3fab36ac379800570871e92417c6654556ed8ed78",
+      "line": 148,
+      "lineSha256WithoutTerminator": "b51dd4e09eddd31d538c9777011204dd697bcb0e7e4806a4fb48083256528762",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261202/github-current-quickstart/IDENTIDAD-FUENTES.json",
+      "sha256": "4ee6fc78034f811b642e41c3fab36ac379800570871e92417c6654556ed8ed78",
+      "line": 163,
+      "lineSha256WithoutTerminator": "20383e6dde0659113586795c2aac8b4b0d53df461c8a386d40fc4431f9fb420a",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261202/github-current-quickstart/IDENTIDAD-FUENTES.json",
+      "sha256": "4ee6fc78034f811b642e41c3fab36ac379800570871e92417c6654556ed8ed78",
+      "line": 170,
+      "lineSha256WithoutTerminator": "9316b7a2d401fd0be7dcc5984dfa6f5f213bf67fbde301fafce8503b3a42dcce",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261202/github-current-quickstart/IDENTIDAD-FUENTES.json",
+      "sha256": "4ee6fc78034f811b642e41c3fab36ac379800570871e92417c6654556ed8ed78",
+      "line": 171,
+      "lineSha256WithoutTerminator": "dd659ffa117e036aca13db3142edc66e74445ee2cecefa0ace8c4bd833b54698",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261202/github-current-quickstart/IDENTIDAD-FUENTES.json",
+      "sha256": "4ee6fc78034f811b642e41c3fab36ac379800570871e92417c6654556ed8ed78",
+      "line": 172,
+      "lineSha256WithoutTerminator": "ef6c6c05c075050597ba86df0a7b3bf8cb42a7358faf74c926affa31212c8584",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261202/github-current-quickstart/IDENTIDAD-FUENTES.json",
+      "sha256": "4ee6fc78034f811b642e41c3fab36ac379800570871e92417c6654556ed8ed78",
+      "line": 173,
+      "lineSha256WithoutTerminator": "1b885782d78c8c4ba33e891ec18181d6d85c17a6133a4581e298e30e3de8f06f",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261202/github-current-quickstart/IDENTIDAD-FUENTES.json",
+      "sha256": "4ee6fc78034f811b642e41c3fab36ac379800570871e92417c6654556ed8ed78",
+      "line": 174,
+      "lineSha256WithoutTerminator": "5e4863cdfd7092143a448e3e13ebf235d6bf7b2a1373cef73f0c34a7c1c490f0",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261202/github-current-quickstart/IDENTIDAD-FUENTES.json",
+      "sha256": "4ee6fc78034f811b642e41c3fab36ac379800570871e92417c6654556ed8ed78",
+      "line": 175,
+      "lineSha256WithoutTerminator": "d052d57f819a9ea0cf8689e6ab217992be5e0c7a98a8f70d58f781f565f12036",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261202/github-current-quickstart/IDENTIDAD-FUENTES.json",
+      "sha256": "4ee6fc78034f811b642e41c3fab36ac379800570871e92417c6654556ed8ed78",
+      "line": 179,
+      "lineSha256WithoutTerminator": "c779dab7d7f044c744e9cdc59989657781ca7e18eeaa657b14cf357276d0620d",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261202/github-current-quickstart/IDENTIDAD-FUENTES.json",
+      "sha256": "4ee6fc78034f811b642e41c3fab36ac379800570871e92417c6654556ed8ed78",
+      "line": 186,
+      "lineSha256WithoutTerminator": "334f0fd0fde4572327ae914363d62865471bd99a6b26b3ca45fa65a7af3aa138",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261202/github-current-quickstart/IDENTIDAD-FUENTES.json",
+      "sha256": "4ee6fc78034f811b642e41c3fab36ac379800570871e92417c6654556ed8ed78",
+      "line": 188,
+      "lineSha256WithoutTerminator": "266a9d4d7eb89fe80fe414be79546063375f5204ca3b2c6679142e74356baf46",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261202/github-current-quickstart/IDENTIDAD-FUENTES.json",
+      "sha256": "4ee6fc78034f811b642e41c3fab36ac379800570871e92417c6654556ed8ed78",
+      "line": 189,
+      "lineSha256WithoutTerminator": "d77336c473d6522c573b7602be660fe13636dfcb6536e7dc93b084f584499394",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261202/github-current-quickstart/IDENTIDAD-FUENTES.json",
+      "sha256": "4ee6fc78034f811b642e41c3fab36ac379800570871e92417c6654556ed8ed78",
+      "line": 190,
+      "lineSha256WithoutTerminator": "67e25f9c63122488b1b6f2c337514ac21683116ebf2d201b2f7bfe7f6148242e",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261202/github-current-quickstart/IDENTIDAD-FUENTES.json",
+      "sha256": "4ee6fc78034f811b642e41c3fab36ac379800570871e92417c6654556ed8ed78",
+      "line": 192,
+      "lineSha256WithoutTerminator": "c3c33731f1a850332f39439503ec70e24d4df5e358418e616f6dcb679e8460b0",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261202/github-current-quickstart/IDENTIDAD-FUENTES.json",
+      "sha256": "4ee6fc78034f811b642e41c3fab36ac379800570871e92417c6654556ed8ed78",
+      "line": 196,
+      "lineSha256WithoutTerminator": "b6b0ecc1b50f5d64399e9f2e27fd71874aecadd227a8b33ba0a1887cdad33296",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261202/github-current-quickstart/IDENTIDAD-FUENTES.json",
+      "sha256": "4ee6fc78034f811b642e41c3fab36ac379800570871e92417c6654556ed8ed78",
+      "line": 197,
+      "lineSha256WithoutTerminator": "6cb8ec007e3eda851b326f7e18ed9e1d20747aafec68365e8d6257d542a6878a",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261202/github-current-quickstart/IDENTIDAD-FUENTES.json",
+      "sha256": "4ee6fc78034f811b642e41c3fab36ac379800570871e92417c6654556ed8ed78",
+      "line": 200,
+      "lineSha256WithoutTerminator": "27d7cdd33fd7ed7789f782dc70a09feddd0f47890009adc2d76cd4fc4e13791f",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261202/github-current-quickstart/IDENTIDAD-FUENTES.json",
+      "sha256": "4ee6fc78034f811b642e41c3fab36ac379800570871e92417c6654556ed8ed78",
+      "line": 210,
+      "lineSha256WithoutTerminator": "3837ff761d1fc00c74df23b4a3a734b93643867e4884464f06f66a01df29f496",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261202/github-current-quickstart/IDENTIDAD-FUENTES.json",
+      "sha256": "4ee6fc78034f811b642e41c3fab36ac379800570871e92417c6654556ed8ed78",
+      "line": 236,
+      "lineSha256WithoutTerminator": "865b1c1e3c08d9d5efede01d25ba873ef616e6f4c7c4917f266c10e94d763a68",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261202/github-current-quickstart/IDENTIDAD-FUENTES.json",
+      "sha256": "4ee6fc78034f811b642e41c3fab36ac379800570871e92417c6654556ed8ed78",
+      "line": 244,
+      "lineSha256WithoutTerminator": "7bad23e2e6589f02eeb22bd9028ead56a745132d8a92c223bf9de986921d1a0d",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261202/github-current-quickstart/IDENTIDAD-FUENTES.json",
+      "sha256": "4ee6fc78034f811b642e41c3fab36ac379800570871e92417c6654556ed8ed78",
+      "line": 245,
+      "lineSha256WithoutTerminator": "1ca276eeabd3f8ceeaf8239f4cc704f3b459b072908275d434f4499f01e1f1af",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261202/github-current-quickstart/IDENTIDAD-FUENTES.json",
+      "sha256": "4ee6fc78034f811b642e41c3fab36ac379800570871e92417c6654556ed8ed78",
+      "line": 246,
+      "lineSha256WithoutTerminator": "f52008ecdd5db353087633fec3bc205248b6cec3fea9144e00cf0473b428df02",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261202/github-current-quickstart/IDENTIDAD-FUENTES.json",
+      "sha256": "4ee6fc78034f811b642e41c3fab36ac379800570871e92417c6654556ed8ed78",
+      "line": 247,
+      "lineSha256WithoutTerminator": "e54aae5a17088908311114519b48888053ceb86fc698c9d4626d8a5c95ab8818",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261202/github-current-quickstart/IDENTIDAD-FUENTES.json",
+      "sha256": "4ee6fc78034f811b642e41c3fab36ac379800570871e92417c6654556ed8ed78",
+      "line": 254,
+      "lineSha256WithoutTerminator": "44cbafad4e0f43a061e1a26be5791015764bcb87e3347f9698704803745c0af8",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261202/github-current-quickstart/IDENTIDAD-FUENTES.json",
+      "sha256": "4ee6fc78034f811b642e41c3fab36ac379800570871e92417c6654556ed8ed78",
+      "line": 300,
+      "lineSha256WithoutTerminator": "4ca4831fdf252480218ce27d1ddb5fc04c0296431bbd6bae2cabb638abbb959a",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261202/github-current-quickstart/IDENTIDAD-FUENTES.json",
+      "sha256": "4ee6fc78034f811b642e41c3fab36ac379800570871e92417c6654556ed8ed78",
+      "line": 339,
+      "lineSha256WithoutTerminator": "068fd035b2b5e7caabd583c3be8c6f41a5d3f2c6d476a9e370324f86bb0274c8",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261202/github-current-quickstart/IDENTIDAD-FUENTES.json",
+      "sha256": "4ee6fc78034f811b642e41c3fab36ac379800570871e92417c6654556ed8ed78",
+      "line": 359,
+      "lineSha256WithoutTerminator": "6bcc98035cf18ecf6dd4aa9612689e94fdafd4c85d3e986a1d1a9402d92b5f1f",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261202/github-current-quickstart/IDENTIDAD-FUENTES.json",
+      "sha256": "4ee6fc78034f811b642e41c3fab36ac379800570871e92417c6654556ed8ed78",
+      "line": 363,
+      "lineSha256WithoutTerminator": "dd79eeaf0f36c4da94ff55f925c87238c2ed848a0361644f29a2bf4014c31247",
+      "reason": "source_file_integrity_sha256_not_credential"
+    },
+    {
+      "path": "evidence/s1-20261202/github-current-quickstart/IDENTIDAD-FUENTES.json",
+      "sha256": "4ee6fc78034f811b642e41c3fab36ac379800570871e92417c6654556ed8ed78",
+      "line": 429,
+      "lineSha256WithoutTerminator": "bc3fd615a0b5a190a0360160cd56cf71d826f81b65277ff20206308cc977b3a5",
+      "reason": "source_file_integrity_sha256_not_credential"
+    }
+  ],
+  "historySeparate": {
+    "findingCount": 2490,
+    "allClassified": false,
+    "cleanHistoryClaimed": false
+  },
+  "result": "reviewed_false_positives_for_this_selection_only"
+}

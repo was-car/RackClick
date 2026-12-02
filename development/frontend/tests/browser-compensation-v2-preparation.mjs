@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict';
+import {writeFile} from 'node:fs/promises';
+import path from 'node:path';
+import {runScenario,infrastructure,snapshot,submit,normalize,fixture as ids,poll} from './browser-quince-support.mjs';
+import {compensationUiWords} from '../src/inventory-compensation-ui.ts';
+const state=project=>{const p=normalize(project);p.revision=0;return p;};
+await runScenario(async({first,checks,shot,out,origin})=>{
+ await infrastructure(first);const original=await snapshot(first);
+ await first.evaluate(`(async()=>{const me=await fetch('/api/v1/me').then(r=>r.json()),p=await fetch('/api/v1/customers/${ids.customer}/project').then(r=>r.json());const r=await fetch('/api/v1/customers/${ids.customer}/commands',{method:'POST',headers:{'Content-Type':'application/json','X-RackClick-CSRF':me.csrf,'X-RackClick-Actor':me.user.id,'If-Match':'"'+p.revision+'"','Idempotency-Key':crypto.randomUUID()},body:JSON.stringify({type:'rack.update',payload:{id:'${ids.rackA}',name:'Synthetic preparation flow'}})});if(!r.ok)throw Error('original '+r.status)})()`);
+ await first.evaluate(`[...document.querySelectorAll('.rc-inventory-toolbar button')].find(b=>b.textContent.trim()==='Actualizar').click()`);
+ await first.wait(`!!document.querySelector('[data-compensation-undo]')&&!document.querySelector('[data-compensation-undo]').disabled`,'own inverse');
+ await first.click('[data-compensation-undo]');await first.wait(`!!document.querySelector('[data-compensation-v2-scope]')`,'scope');await first.click('[data-confirm-v2-impact]');
+ const before=await snapshot(first);
+ await first.send('Fetch.enable',{patterns:[{urlPattern:origin+'/api/v1/customers/'+ids.customer+'/compensation/previews/*/ack',requestStage:'Request'}]});
+ await submit(first);const paused=await poll(()=>first.paused?.shift(),'ACK request');
+ await first.send('Fetch.fulfillRequest',{requestId:paused.requestId,responseCode:503,responseHeaders:[{name:'Content-Type',value:'application/json'}],body:Buffer.from(JSON.stringify({error:'service_unavailable'})).toString('base64')});
+ await first.send('Fetch.disable');await first.wait(`document.querySelector('dialog [role=alert]')?.textContent===${JSON.stringify(compensationUiWords.es.failed)}`,'preparation error without a pending claim');
+ const records=await first.evaluate(`new Promise((resolve,reject)=>{const r=indexedDB.open('RackClick.PendingOperations.v1',1);r.onerror=()=>reject(Error('journal'));r.onsuccess=()=>{const db=r.result,q=db.transaction('pending').objectStore('pending').getAll();q.onsuccess=()=>{db.close();resolve(q.result)}}})`);
+ assert.deepEqual(records,[]);assert.deepEqual(await snapshot(first),before);
+ assert.equal(await first.evaluate(`!!document.querySelector('[data-query-pending]')`),false);
+ await shot(first,'compensation49-preparation-unconfirmed.png');
+ await submit(first);await first.wait(`!document.querySelector('dialog[open]')&&!document.querySelector('[data-compensation-refresh]').disabled`,'explicit new ACK then one inverse');
+ const final=await snapshot(first);assert.equal(final.revision,before.revision+1);assert.deepEqual(state(final),state(original));
+ checks.push('ACK503 before intention: truthful preparation error, no journal/command/project change; explicit retry confirms exactly one inverse and restores original state.');
+ await writeFile(path.join(out,'expected-project.json'),JSON.stringify(final)+'\n');
+});

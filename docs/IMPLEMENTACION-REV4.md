@@ -1,3 +1,7 @@
+## Continuación de C.14 · 01.12.2026
+
+A-04 concreta conservación sin purga, consulta/correlación limitada y exportación local saneada de metadatos. Reutiliza ILogger y la API paginada; no añade Serilog, endpoint o nuevo contexto universal. [Política y procedimiento](POLITICA-A04-RETENCION-Y-CORRELACION.md) y [resultado técnico](PASOS-096-100-RETENCION-OPERATIVA.md). El estado histórico de C.14 que aparece más abajo se conserva; no implica que esta candidata esté instalada o aceptada por Wascar.
+
 # Aplicación de las propuestas de revisión 4
 
 21.10.2026. Rama local `improvements/rev4-security-foundation`, base `e162398`.

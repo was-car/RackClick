@@ -1,0 +1,259 @@
+{
+  "result": "FAIL",
+  "startedUtc": "2026-12-01T10:43:29.400312+00:00",
+  "schema": 51,
+  "candidateManifestSha256": "cb7ba29a212a77fed45b4a8c6a74cd07f446e3f5e9ec15bacf30474796c6f618",
+  "dllSha256": "7e5fab714915a74a972dfd94bb938706e8f18e074aea07a6da902abc1a0d1b80",
+  "frontendSha256": "edbf01df528315d56f91a9318d90f60c71e46124f6ea58aa81952fa939c3191f",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cases": [
+    {
+      "case": "effective",
+      "result": "PASS",
+      "exitCode": 0,
+      "monitorErrors": [],
+      "postgresql": "17.11",
+      "runtimePrepared": true,
+      "labStopped": true,
+      "serversStopped": true
+    },
+    {
+      "case": "state",
+      "result": "FAIL",
+      "exitCode": 1,
+      "monitorErrors": [],
+      "postgresql": "17.11",
+      "runtimePrepared": true,
+      "failureType": "RuntimeError",
+      "labStopped": true,
+      "serversStopped": true
+    }
+  ],
+  "sourcePins": {
+    "development/server/tests/test_a02_admin_gui.py": "01f7f73a9acc77dcc64c03add4f1f70ebbdf336a6e03956e5d10bb414f120e8a",
+    "development/frontend/tests/browser-admin-audit-administration.mjs": "ef28e9e31c24e65357c828b2756b175d7b7ca63437ec827286c55988f802d890",
+    "development/frontend/tests/browser-admin-audit-detail.mjs": "bc50389b70295c9d98dc26795ef1f856003749622341eba131f66af6f9e1ba2c",
+    "development/frontend/tests/browser-admin-audit.mjs": "5da422c41bac458f8758d03cfd489763624a12d3e90ab52334641795a40ca3d8",
+    "development/frontend/tests/browser-admin-context55.mjs": "fcc0afa526333bf2f4419cd87d517d819def14d904f52ff4ab7791455989495d",
+    "development/frontend/tests/browser-admin-customer-members.mjs": "a324d4e5413e7c06fdf30dd363eacc6ff65ff99e99eb85e25a9fee4c275b3abc",
+    "development/frontend/tests/browser-admin-effective-permissions.mjs": "67df324f4e1af4eaf20f6c2e03b8edb757f3068d95e7217d5baab6a0424d5614",
+    "development/frontend/tests/browser-admin-grants.mjs": "75ebd647e240d8e49bf530585c4074dc93ea62734537e695425293a32322c8ab",
+    "development/frontend/tests/browser-admin-group-relations.mjs": "7054494a0e3492e48ebda160a465fb40d6d8f3fa5da2d7573ed4986e0ff42e0b",
+    "development/frontend/tests/browser-admin-groups.mjs": "179f1ef1d5e5564bd81e4a571dea1e8b739b5f4ecb2badb73eb5e3365fc4459f",
+    "development/frontend/tests/browser-admin-inventory-data-journal.mjs": "59bd9d7b442efb33f2ff89e6207a4c4438f64871e3b0992e8c608dae5eb933ae",
+    "development/frontend/tests/browser-admin-inventory-data-recovery.mjs": "4ff0f3851d58c184e856f615dfa805867701068bb9af668eb5e1c47842b62b64",
+    "development/frontend/tests/browser-admin-inventory-data-root.mjs": "f5267fb9a3e414bd614bfd571236033788db32e7e35bd9da7de159d7224fc280",
+    "development/frontend/tests/browser-admin-inventory-data.mjs": "ca9562a98a32868bf915e1714b15a0aea2bfd9954bf44cd304a01ced91b93164",
+    "development/frontend/tests/browser-admin-inventory-restore.mjs": "57152ba6424953a587e03c867a27f474dfa6e5edfe1d6640a6bb34415d5cafef",
+    "development/frontend/tests/browser-admin-links1329.mjs": "7171e681b8705df8b456774f08df8bf4dbb4bfd7f251ae16aa5ed4e2a569bb11",
+    "development/frontend/tests/browser-admin-members.mjs": "0f942efe5502b41d6dab3f93aa8a15116065897c8b792ff51e77d1e47a5cbf81",
+    "development/frontend/tests/browser-admin-membership56.mjs": "953e050e7ec97f5eadbd1f1345b0342dc81bc3e47e124925e0ebffd64a03574d",
+    "development/frontend/tests/browser-admin-navigation.mjs": "63b7c8cf7ea01613c1a23f9a2bd6fbc26db587d0e60be9b5cc5ce683906bf91c",
+    "development/frontend/tests/browser-admin-onboarding1209.mjs": "9f873b6956f8f4ad8e9f7d2d52f3945625fe29e1bb099b9fc0a283fa53aa4661",
+    "development/frontend/tests/browser-admin-password.mjs": "0d8a373a98c5246cc7fba531518d220d9d2759774f570a90ea624562f1a3b3f6",
+    "development/frontend/tests/browser-admin-receipt1449.mjs": "23b6c12547a7d53c4dca39888f59649f2361aa5b6d8bfba4013192faa40ff92e",
+    "development/frontend/tests/browser-admin-sessions.mjs": "93e9d651e7ec092f7e49e0bc33a8d45f93e090e62dd98e9ddcd120f1f7da961b",
+    "development/frontend/tests/browser-admin-state.mjs": "49e6066d89b20ab61ddc55510fe70ea9cf5b325c0a41bcd33a8e028eedf85355",
+    "development/frontend/tests/browser-admin-user-selection.mjs": "bc4f8d6f6046a68e6752a5a4ad54b9ca42db15ff1b7512345c956ee274e30796",
+    "development/server/tests/pg_support.py": "fa5da11b657660f5335b6b5aef17387f8d0ceca5a1b0b095d2b4a09c8cdb1de5",
+    "development/server/tests/test_i03_faces_gui.py": "ee3d20a9de241d2d86f740de2df3253bf2bc152945ef83cdf2f7a0a2b82c8943",
+    "development/server/tests/test_i03_group_role_matrix.py": "125e84ad480c50ebadb9bd2c0a57edb12352a662d4f6b8d87a85e8eaadf3c92e",
+    "development/server/tests/test_i07_topology_api.py": "d221701f4599d1ff172169e3ef1a276bea93b463e9d3b5ceb156e1f5d938a032",
+    "development/server/tests/test_admin_navigation_gui.py": "1096c88df215219a1ead0c66f62a33323d2650db6ec7374afe777059e63273ab",
+    "development/server/tests/test_admin_group_relations_gui.py": "9ee1d0cfbb18b0281ccffd7b6b12558c4bda15a706c68103dbbc7633a1a68e6d",
+    "development/server/tests/test_admin_effective_permissions_gui.py": "19ab55a0ea99b914d098f70271a69304b92148697a344ef3dd8b54e412db2589",
+    "development/server/tests/test_admin_audit_gui.py": "06e8026e1455c59903cbcca32eff86142e37ea22bcf511a42b39515d5362082f",
+    "development/server/tests/audit_administration_fixture.py": "8be4355b8424bc1e54cdc4f0693abd9c45e8d0b269dc78787c82ec932cf473a7"
+  },
+  "developerGuiTest": true,
+  "manualWascarAcceptance": false,
+  "vmAccessed": false,
+  "dAccessed": false,
+  "mfaProvider": false,
+  "installed": false,
+  "scenarioAdapters": [
+    {
+      "name": "browser-admin-audit-administration.mjs",
+      "originalSha256": "ef28e9e31c24e65357c828b2756b175d7b7ca63437ec827286c55988f802d890",
+      "executedSha256": "0b6d86a52a96d545684c38645b56033f4389c82c829b32833491003ebe159b9c",
+      "adaptations": []
+    },
+    {
+      "name": "browser-admin-audit-detail.mjs",
+      "originalSha256": "bc50389b70295c9d98dc26795ef1f856003749622341eba131f66af6f9e1ba2c",
+      "executedSha256": "ab97871a315e51fc70e8be32e8d4c1e4df876f461d57d435933f13ace61fbfd2",
+      "adaptations": []
+    },
+    {
+      "name": "browser-admin-audit.mjs",
+      "originalSha256": "5da422c41bac458f8758d03cfd489763624a12d3e90ab52334641795a40ca3d8",
+      "executedSha256": "4efacf7f1e49b85d64ae023daf04fb95af30e7d0d371873d1abcd1cab7c56f4d",
+      "adaptations": [
+        "Wait for effective enabled state including ancestor fieldsets before existing click"
+      ]
+    },
+    {
+      "name": "browser-admin-context55.mjs",
+      "originalSha256": "fcc0afa526333bf2f4419cd87d517d819def14d904f52ff4ab7791455989495d",
+      "executedSha256": "fcc0afa526333bf2f4419cd87d517d819def14d904f52ff4ab7791455989495d",
+      "adaptations": []
+    },
+    {
+      "name": "browser-admin-customer-members.mjs",
+      "originalSha256": "a324d4e5413e7c06fdf30dd363eacc6ff65ff99e99eb85e25a9fee4c275b3abc",
+      "executedSha256": "c932e1dca06c282f51e5a0225afe05aa021b33d850cc54ceb722a59380404b48",
+      "adaptations": [
+        "Wait for effective enabled state including ancestor fieldsets before existing click"
+      ]
+    },
+    {
+      "name": "browser-admin-effective-permissions.mjs",
+      "originalSha256": "67df324f4e1af4eaf20f6c2e03b8edb757f3068d95e7217d5baab6a0424d5614",
+      "executedSha256": "0fb8943d6427a3042fb6866c98e9f635b07ad1cff3947e79a25d91c8b798b9c9",
+      "adaptations": [
+        "Wait for effective enabled state including ancestor fieldsets before existing click",
+        "Use the current shared, visible adminSelectedUser selector; dependent user selectors are deliberately locked and must not be set programmatically"
+      ]
+    },
+    {
+      "name": "browser-admin-grants.mjs",
+      "originalSha256": "75ebd647e240d8e49bf530585c4074dc93ea62734537e695425293a32322c8ab",
+      "executedSha256": "dfb4c3c4323a4ca26ef5cf6e8270557ce8ec85a5d9315be443bf7164fe56700b",
+      "adaptations": [
+        "Wait for effective enabled state including ancestor fieldsets before existing click"
+      ]
+    },
+    {
+      "name": "browser-admin-group-relations.mjs",
+      "originalSha256": "7054494a0e3492e48ebda160a465fb40d6d8f3fa5da2d7573ed4986e0ff42e0b",
+      "executedSha256": "cd24c5030c37283de2fd0aebd27b4c24a52a387ec70ae52d71cf8d4a5edd7784",
+      "adaptations": [
+        "Wait for effective enabled state including ancestor fieldsets before existing click"
+      ]
+    },
+    {
+      "name": "browser-admin-groups.mjs",
+      "originalSha256": "179f1ef1d5e5564bd81e4a571dea1e8b739b5f4ecb2badb73eb5e3365fc4459f",
+      "executedSha256": "527c9d2b012ffee7cd9398c98feec117e41b71a0eaf5b95212b33c97de2c8946",
+      "adaptations": [
+        "Wait for effective enabled state including ancestor fieldsets before existing click"
+      ]
+    },
+    {
+      "name": "browser-admin-inventory-data-journal.mjs",
+      "originalSha256": "59bd9d7b442efb33f2ff89e6207a4c4438f64871e3b0992e8c608dae5eb933ae",
+      "executedSha256": "59bd9d7b442efb33f2ff89e6207a4c4438f64871e3b0992e8c608dae5eb933ae",
+      "adaptations": []
+    },
+    {
+      "name": "browser-admin-inventory-data-recovery.mjs",
+      "originalSha256": "4ff0f3851d58c184e856f615dfa805867701068bb9af668eb5e1c47842b62b64",
+      "executedSha256": "4ff0f3851d58c184e856f615dfa805867701068bb9af668eb5e1c47842b62b64",
+      "adaptations": []
+    },
+    {
+      "name": "browser-admin-inventory-data-root.mjs",
+      "originalSha256": "f5267fb9a3e414bd614bfd571236033788db32e7e35bd9da7de159d7224fc280",
+      "executedSha256": "f5267fb9a3e414bd614bfd571236033788db32e7e35bd9da7de159d7224fc280",
+      "adaptations": []
+    },
+    {
+      "name": "browser-admin-inventory-data.mjs",
+      "originalSha256": "ca9562a98a32868bf915e1714b15a0aea2bfd9954bf44cd304a01ced91b93164",
+      "executedSha256": "f1ab5d6d3ce80e8e9bbe1b3e07eb045956cb82e3ce1a9cd012d50361a403f086",
+      "adaptations": []
+    },
+    {
+      "name": "browser-admin-inventory-restore.mjs",
+      "originalSha256": "57152ba6424953a587e03c867a27f474dfa6e5edfe1d6640a6bb34415d5cafef",
+      "executedSha256": "bd7b7c62e72590681718edb02f09ca5f8945da4dcae239cba15c47717c11bc55",
+      "adaptations": []
+    },
+    {
+      "name": "browser-admin-links1329.mjs",
+      "originalSha256": "7171e681b8705df8b456774f08df8bf4dbb4bfd7f251ae16aa5ed4e2a569bb11",
+      "executedSha256": "7eacf94aa6b093acda1661813cccc5a9c8a8dc158936cb88afc6623292f19b72",
+      "adaptations": [
+        "Wait for effective enabled state including ancestor fieldsets before existing click"
+      ]
+    },
+    {
+      "name": "browser-admin-members.mjs",
+      "originalSha256": "0f942efe5502b41d6dab3f93aa8a15116065897c8b792ff51e77d1e47a5cbf81",
+      "executedSha256": "fc5f12a0f6ff3c7217d44413cfcf26742b74c603b2dae5d912bc9848d2630282",
+      "adaptations": [
+        "Wait for effective enabled state including ancestor fieldsets before existing click"
+      ]
+    },
+    {
+      "name": "browser-admin-membership56.mjs",
+      "originalSha256": "953e050e7ec97f5eadbd1f1345b0342dc81bc3e47e124925e0ebffd64a03574d",
+      "executedSha256": "953e050e7ec97f5eadbd1f1345b0342dc81bc3e47e124925e0ebffd64a03574d",
+      "adaptations": []
+    },
+    {
+      "name": "browser-admin-navigation.mjs",
+      "originalSha256": "63b7c8cf7ea01613c1a23f9a2bd6fbc26db587d0e60be9b5cc5ce683906bf91c",
+      "executedSha256": "1e3a9d8d9ac83f4a363e5498fbc6999a7a88034bfa7b1afc4f61ba94cbf3d1e3",
+      "adaptations": [
+        "Wait for effective enabled state including ancestor fieldsets before existing click",
+        "Current navigation has 14 existing targets, including MFA and inventory-data, rather than historical12",
+        "Retain and report current POST /me/preferences locale persistence separately; preserve rejection of every other unexpected write"
+      ]
+    },
+    {
+      "name": "browser-admin-onboarding1209.mjs",
+      "originalSha256": "9f873b6956f8f4ad8e9f7d2d52f3945625fe29e1bb099b9fc0a283fa53aa4661",
+      "executedSha256": "982cdddfd68faa8ae2e974b6b87761fc03c089b31b905a98030eaed7553a39e1",
+      "adaptations": [
+        "Wait for effective enabled state including ancestor fieldsets before existing click"
+      ]
+    },
+    {
+      "name": "browser-admin-password.mjs",
+      "originalSha256": "0d8a373a98c5246cc7fba531518d220d9d2759774f570a90ea624562f1a3b3f6",
+      "executedSha256": "5ddccdf32d8e85493512ce5fbe7cf0dd8ba7e6fcbbad51e0303ac1adf9211be2",
+      "adaptations": [
+        "Wait for effective enabled state including ancestor fieldsets before existing click",
+        "Use the current shared, visible adminSelectedUser selector; dependent user selectors are deliberately locked and must not be set programmatically"
+      ]
+    },
+    {
+      "name": "browser-admin-receipt1449.mjs",
+      "originalSha256": "23b6c12547a7d53c4dca39888f59649f2361aa5b6d8bfba4013192faa40ff92e",
+      "executedSha256": "47f0fb7803d741d72d67bb7ed91dda2536fae55f4c020569129215fc1275caf7",
+      "adaptations": [
+        "Wait for effective enabled state including ancestor fieldsets before existing click"
+      ]
+    },
+    {
+      "name": "browser-admin-sessions.mjs",
+      "originalSha256": "93e9d651e7ec092f7e49e0bc33a8d45f93e090e62dd98e9ddcd120f1f7da961b",
+      "executedSha256": "25a529027747b9913701fc06720c741fef42a950d575c506aae5d8148bfe0814",
+      "adaptations": [
+        "Wait for effective enabled state including ancestor fieldsets before existing click",
+        "Use the current shared, visible adminSelectedUser selector; dependent user selectors are deliberately locked and must not be set programmatically"
+      ]
+    },
+    {
+      "name": "browser-admin-state.mjs",
+      "originalSha256": "49e6066d89b20ab61ddc55510fe70ea9cf5b325c0a41bcd33a8e028eedf85355",
+      "executedSha256": "c01ed5c9ddd842199566e39fc4320dafd34a9760404e8cc00efd9f5eed5fa1be",
+      "adaptations": [
+        "Wait for effective enabled state including ancestor fieldsets before existing click",
+        "Use the current shared, visible adminSelectedUser selector; dependent user selectors are deliberately locked and must not be set programmatically"
+      ]
+    },
+    {
+      "name": "browser-admin-user-selection.mjs",
+      "originalSha256": "bc4f8d6f6046a68e6752a5a4ad54b9ca42db15ff1b7512345c956ee274e30796",
+      "executedSha256": "5ded9633c6a69c394412bd67696b00f5ef738f53563fa99c5524e0404b86ab07",
+      "adaptations": [
+        "Wait for effective enabled state including ancestor fieldsets before existing click"
+      ]
+    }
+  ],
+  "candidateUnchanged": true,
+  "sourcesUnchanged": true,
+  "executedScenariosUnchanged": true
+}

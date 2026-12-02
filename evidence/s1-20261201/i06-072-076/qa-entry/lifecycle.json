@@ -1,0 +1,178 @@
+{
+  "result": "PASS",
+  "startedUtcMeasured": "2026-12-01T00:25:19.484465+00:00",
+  "pins": {
+    "manifest": "120919074a8b8591f16e3676d68838808bbc979183426edbcb9a3eff5fc1acb7",
+    "dll": "e66b56d22ee7bec817474ca20a4951b8f3daf099972e63439ed47555737de3f2",
+    "frontend": "5294fd87a263ec700a4901466535070f270b0db943f69997a62985cb128f4c0e",
+    "files": 78
+  },
+  "openTestedWithMocksOnly": true,
+  "realHeadlessBrowser": true,
+  "credentialsPublished": false,
+  "installerOrVmD": false,
+  "mfa": "Disabled only for this loopback laboratory host",
+  "restrictedRuntime": {
+    "actualRuntimeDdlDenied": true,
+    "roleFlags": "f|f|f|f",
+    "createOrOwnedTables": "f|f",
+    "schemaVersion": 50
+  },
+  "write": {
+    "phase": "write",
+    "roles": [
+      {
+        "account": "move-admin",
+        "capabilities": [
+          "inventory.delete",
+          "inventory.edit",
+          "inventory.read"
+        ],
+        "otherCustomerVisible": true,
+        "editButton": true,
+        "deleteButton": true
+      },
+      {
+        "account": "move-second",
+        "capabilities": [
+          "inventory.edit",
+          "inventory.read"
+        ],
+        "otherCustomerVisible": true,
+        "editButton": true,
+        "deleteButton": false
+      },
+      {
+        "account": "move-reader",
+        "capabilities": [
+          "inventory.read"
+        ],
+        "otherCustomerVisible": false,
+        "editButton": false,
+        "deleteButton": false
+      },
+      {
+        "account": "move-technician",
+        "capabilities": [
+          "inventory.delete",
+          "inventory.read"
+        ],
+        "otherCustomerVisible": false,
+        "editButton": false,
+        "deleteButton": true
+      }
+    ],
+    "forbiddenStatuses": [
+      403,
+      403,
+      403
+    ],
+    "revision": 4,
+    "ap": {
+      "deviceId": "3beb1754-589b-4c5c-b285-3b4ccc91283b",
+      "portId": "061a89f2-defa-4352-8614-2d264933bc3f",
+      "groupId": "80aa7945-c75a-4beb-90ed-c813830d62f9",
+      "cableId": "9d7d8432-c5a9-43bd-aa3b-87b09349a782",
+      "peerPortId": "687af3ea-fc42-4275-b775-4a3b0536164c",
+      "profileKey": "selected-nb-bd9d2291941ee640",
+      "profileVersion": "selected506l-20261101-v1",
+      "roomId": "dc9087b7-32f9-4a42-910d-e4a310476b7d"
+    },
+    "checks": [
+      "Four independent UI logins and /me confirm full, edit-only, read-only and delete-only roles; two homonymous customers visible only to first two accounts.",
+      "Scoped editor delete403 and read/delete-only AP moves403; correct actor/CSRF/revision requests preserve project/revision.",
+      "Native catalogue U7 Outdoor moved with visible GUI room form A\u2192B; complete snapshot proves same device/group/single-RJ45/cable/UUIDs/metadata and generic Dose/final remain unchanged."
+    ],
+    "browser": "Edg/158.0.4370.45",
+    "result": "PASS"
+  },
+  "resume": {
+    "phase": "resume",
+    "roles": [
+      {
+        "account": "move-admin",
+        "capabilities": [
+          "inventory.delete",
+          "inventory.edit",
+          "inventory.read"
+        ],
+        "otherCustomerVisible": true,
+        "editButton": true,
+        "deleteButton": true
+      },
+      {
+        "account": "move-second",
+        "capabilities": [
+          "inventory.edit",
+          "inventory.read"
+        ],
+        "otherCustomerVisible": true,
+        "editButton": true,
+        "deleteButton": false
+      },
+      {
+        "account": "move-reader",
+        "capabilities": [
+          "inventory.read"
+        ],
+        "otherCustomerVisible": false,
+        "editButton": false,
+        "deleteButton": false
+      },
+      {
+        "account": "move-technician",
+        "capabilities": [
+          "inventory.delete",
+          "inventory.read"
+        ],
+        "otherCustomerVisible": false,
+        "editButton": false,
+        "deleteButton": true
+      }
+    ],
+    "forbiddenStatuses": [
+      403,
+      403,
+      403
+    ],
+    "revision": 4,
+    "ap": {
+      "deviceId": "3beb1754-589b-4c5c-b285-3b4ccc91283b",
+      "portId": "061a89f2-defa-4352-8614-2d264933bc3f",
+      "groupId": "80aa7945-c75a-4beb-90ed-c813830d62f9",
+      "cableId": "9d7d8432-c5a9-43bd-aa3b-87b09349a782",
+      "peerPortId": "687af3ea-fc42-4275-b775-4a3b0536164c",
+      "profileKey": "selected-nb-bd9d2291941ee640",
+      "profileVersion": "selected506l-20261101-v1",
+      "roomId": "dc9087b7-32f9-4a42-910d-e4a310476b7d"
+    },
+    "checks": [
+      "Four independent UI logins and /me confirm full, edit-only, read-only and delete-only roles; two homonymous customers visible only to first two accounts.",
+      "Scoped editor delete403 and read/delete-only AP moves403; correct actor/CSRF/revision requests preserve project/revision.",
+      "Same four accounts and exact AP/Dose/final project including UUIDs/cable/metadata/revision survive PostgreSQL and server stop/start."
+    ],
+    "browser": "Edg/158.0.4370.45",
+    "result": "PASS"
+  },
+  "origin": "http://127.0.0.1:59306",
+  "i06Scope": "i06-072-076-schema50-20261201",
+  "profile": "i06-7276",
+  "finalRunning": false,
+  "dataDirectoryPreserved": true,
+  "sqlBeforeAndAfterIdentical": true,
+  "sqlSha256": "4c11a9af2f5dff6c68c95ba06304dcb135e9e7228c59f694527cd61d61591562",
+  "sqlTablesCompared": 14,
+  "fourUniquePrivatePasswords": true,
+  "pointerAccountsConfigBytesUnchanged": true,
+  "apCreatedOnlyByHttp": {
+    "method": "HTTP device.createHardware + connections.create",
+    "profileKey": "selected-nb-bd9d2291941ee640",
+    "profileVersion": "selected506l-20261101-v1",
+    "deviceId": "3beb1754-589b-4c5c-b285-3b4ccc91283b",
+    "portId": "061a89f2-defa-4352-8614-2d264933bc3f",
+    "cableId": "9d7d8432-c5a9-43bd-aa3b-87b09349a782",
+    "hardwareOperationId": "d52f94a7-924f-471b-bffe-84adee916039",
+    "connectionOperationId": "d16f29b7-b3ba-424b-b6e6-ff8c7579bb7d"
+  },
+  "seconds": 65.5
+}

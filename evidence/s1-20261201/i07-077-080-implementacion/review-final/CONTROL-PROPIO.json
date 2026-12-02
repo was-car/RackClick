@@ -1,0 +1,111 @@
+{
+  "result": "PASS",
+  "checkedAtUtc": "2026-12-01T08:47:55.560200+00:00",
+  "checker": "independent network/final reviewer",
+  "checkCount": 7,
+  "checks": [
+    {
+      "id": "C1",
+      "result": "PASS",
+      "candidateFilesPerCopy": 79,
+      "copies": 2,
+      "fileHashesChecked": 158,
+      "internalManifestsChecked": 2,
+      "externalManifestSha256": "f8a21c0c47342543f2f86d3d32ef155ca33f8b771dc6a0799644eb4b37cfad97"
+    },
+    {
+      "id": "C2",
+      "result": "PASS",
+      "historicalSqlPinsPreserved": 50,
+      "sql51Sha256": "003cd13ae6b0422ddb263ef8ecd07dfb7a692bd45b5f5f8449c81bfb7544e42d",
+      "server03Equals04": true,
+      "manifest03to04Changes": [
+        "frontend/app.js"
+      ],
+      "dependencyArtifactsUnchanged": 4
+    },
+    {
+      "id": "C3",
+      "result": "PASS",
+      "sourcePinsChecked": 41,
+      "copies": 2,
+      "sourceManifestSha256": "374795c8def1bb3f9bb85e4b68637b5bda159177d473ac8089d4751c62e34e82",
+      "imageSha256": "2ecc58fd91fec3d1579c372e99385af6945c49d11260e164f24eba27c9e61f06",
+      "localQaCases": 5,
+      "manualAcceptance": false
+    },
+    {
+      "id": "C4",
+      "result": "PASS",
+      "kind": "static_source_predicates_not_runtime_tests",
+      "topics": [
+        "catalog UUID D strings/sealed server resolution",
+        "member uniqueness",
+        "trace authorization/ETag",
+        "inclusive hop boundary",
+        "cycle UUID",
+        "directed AC alternatives",
+        "reserved properties",
+        "duplicate remap",
+        "legacy archive boundary"
+      ]
+    },
+    {
+      "id": "C5",
+      "result": "PASS",
+      "kind": "third_party_evidence_consistency_only",
+      "apiFinalCases": 14,
+      "clrCasesMeasured51_02": 23,
+      "nativeChecksMeasured51_02": 37,
+      "backupMeasured51_03": {
+        "tables": 70,
+        "rows": 5010,
+        "journalParts": 132
+      },
+      "nativeSql02EqualsFinal": true
+    },
+    {
+      "id": "C6",
+      "result": "PASS",
+      "kind": "third_party_gui_qa_evidence_consistency_only",
+      "guiControls": 5,
+      "guiCommits": 2,
+      "lifecycleTablesCompared": 14,
+      "previousQaCases": 200,
+      "newPlannedQaCases": 5,
+      "frontendCases": 1478,
+      "manualAcceptance": false
+    },
+    {
+      "id": "C7",
+      "result": "PASS",
+      "otherTasksExactlyPreserved": 52,
+      "scopeFingerprint": "e7a85f3f5f95421bed4b4aecd190a2190910634be52f2208d3d8f59b101ae9ee",
+      "before": {
+        "statusCounts": {
+          "done": 99,
+          "pending": 181
+        },
+        "points": "87/2"
+      },
+      "proposed": {
+        "statusCounts": {
+          "done": 103,
+          "pending": 177
+        },
+        "points": "87/2"
+      },
+      "acceptancePending": true,
+      "ledgerActualSha256": "8c5c32712ee01a7f1c4bb4ec083827016035115e3a3503c214572fa20502ec99",
+      "ledgerProposedSha256": "9f52a859f160436221d16781bcca94ead1dad29a7c1ce48ca36baddfe8a20cc5"
+    }
+  ],
+  "productTestExecutions": 0,
+  "buildsExecuted": 0,
+  "labExecutions": 0,
+  "limits": [
+    "Read-only artifact/source/accounting controls only.",
+    "API/CLR/PG/Node/Edge results were read and attributed, not rerun by this reviewer.",
+    "No Windows installation, MFA acceptance, VM/D/QA activity or ledger mutation."
+  ]
+}

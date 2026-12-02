@@ -1,0 +1,15 @@
+# Entrada QA I06 · candidata 50
+
+**PASS técnico de entrada reabrible**. Cinco fuentes nuevas idénticas en ROOT/R: Qa-I06.py, test_i06_manual_qa.py, browser-i06-manual-qa.mjs y ABRIR/DETENER-QA-I06.cmd. Reutiliza Qa-I04 y Qa-Local sin editarlos; mantiene home, puntero, scope, locks y Windows job propios. Candidata 50 completa de 78 archivos, manifiesto120919…acb7 / DLLe66b…e3f2 / frontend5294…4c0e.
+
+12 guardas PASS tanto en ROOT como en R: pines y conjunto completo, identidad de perfil/scope/puntero/home, origen y runtime de loopback, rechazo antes de credenciales y reapertura sin reset. La preparación intermedia49 nunca se arrancó y conserva su significado histórico.
+
+**Lifecycle nativo nuevo:65,5s PASS**, Edge158.0.4370.45 y PostgreSQL17 de la cadena local. Bootstrap y fixture Dose/final sintéticos. AP Ubiquiti U7 Outdoor wall del perfil selected-nb-bd9d2291941ee640 / revisión selected506l-20261101-v1 creado mediante HTTPdevice.createHardware: un RJ45 real y sus metadatos de catálogo. Un cable creado mediante HTTPconnections.create lo conecta al puerto libre de un equipo de rack. No se usó SQL para inventar hardware, puertos o radios. Cuatro contraseñas nuevas distintas permanecen en archivos privados con ACL restringidas.
+
+Dos fases Edge reales, antes y después de stop/start, con cuatro logins por fase: administrador completo, editor sin borrado, sólo lectura y lectura/borrado sin edición. Tres negativos403 por fase conservan proyecto y revisión. El AP se mueve de A a B mediante formulario GUI visible. El snapshot completo prueba que sólo cambian roomId y orden4; conserva dispositivo, grupo, puerto, cable, extremos, propiedades y UUID. Dose y final genéricos permanecen en A. La captura i06-write.png inspeccionada muestra AP en B y Dose/final en A dentro del viewport, con nombres literales y representación frontal del AP.
+
+Stop/start conserva14tablas exactas, SHA4c11a9af2f5dff6c68c95ba06304dcb135e9e7228c59f694527cd61d61591562. Puntero, configuración y cuentas mantienen bytes idénticos. Runtime sin superusuario, CREATE ni propiedad; CREATE TABLE real denegado. Final detenido y datos conservados para ABRIR-QA-I06.cmd. **El AP queda en salaB** después del smoke; puede volver a A o moverse desde su ubicación actual. No se hizo reset.
+
+El métodoopen se comprobó con la guía ROOT real y mocks de Popen/os.startfile: argumentos separados para guía y origen, perfil Edge privado y archivo de acceso propio. No se abrió una ventana visible. Login, navegación, movimiento y DOM headless sí fueron reales. ACL observadas en home y salida privada: herencia bloqueada, dos reglas explícitas y ninguna heredada.
+
+Evidencia seleccionada: result/lifecycle, write/resume-browser, write/resume-sql (sólo hashes y recuentos), unit-guards50, open-real-guide-mocked y dos PNG sintéticos. Logs, conexiones, claves y filasSQL permanecen privados en ROOT/.local/i06-7276-20261201/qa-entry y el laboratorio identificado por current.json. Sin VM/D/QA anterior, instalación, MFA/HTTPS nativos, datos reales ni aceptación de Wascar. Fuentes congeladas después de PASS; revisión independiente corresponde al coordinador.

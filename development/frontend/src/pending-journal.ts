@@ -1,20 +1,20 @@
-import { ApiError, type Mutation } from './api.ts';
+import { ApiError, validCompensationBinding, type Mutation } from './api.ts';
 export type PendingRecord = { requestId: string; actorId: string; customerId?: string; operation: Mutation & { customerId?: string }; label: string; summary: string; createdAt: string };
 const name = 'RackClick.PendingOperations.v1';
 const uuid = (value: unknown) => typeof value === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value);
 export function validPendingRecord(value: any, actorId: string): value is PendingRecord {
  if (!value || value.actorId !== actorId || !uuid(value.requestId) || value.operation?.actorId !== actorId || value.operation?.requestId !== value.requestId || typeof value.label !== 'string' || typeof value.summary !== 'string' || typeof value.createdAt !== 'string') return false;
  const op = value.operation;
- if (!/^"[1-9][0-9]*"$/.test(op.etag) || typeof op.body !== 'string') return false;
+ if (!/^"[1-9][0-9]*"$/.test(op.etag) || typeof op.body !== 'string' || !validCompensationBinding(op)) return false;
  try {
   const body = JSON.parse(op.body);
-  if (value.customerId) return uuid(value.customerId) && op.customerId === value.customerId && op.method === 'POST' && op.path === '/customers/' + value.customerId + '/commands' && typeof body.type === 'string' && body.payload && typeof body.payload === 'object' && !Array.isArray(body.payload);
+  if (value.customerId) return uuid(value.customerId) && op.customerId === value.customerId && op.method === 'POST' && op.path === '/customers/' + value.customerId + '/commands' && typeof body.type === 'string' && body.payload && typeof body.payload === 'object' && !Array.isArray(body.payload) && validCompensationBinding(op);
   return !op.customerId && typeof body.name === 'string' && ((op.method === 'PUT' && (op.path === '/systemhaus' || /^\/customers\/[0-9a-f-]{36}$/i.test(op.path))) || (op.method === 'POST' && op.path === '/customers'));
  } catch { return false; }
 }
 // This journal contains only commands awaiting confirmation, never an inventory snapshot or credentials.
 export function pendingRecord(operation: Mutation & { customerId?: string }, label: string, summary: string): PendingRecord {
- const clean = { path: operation.path, method: operation.method, body: operation.body, etag: operation.etag, requestId: operation.requestId, actorId: operation.actorId, ...(operation.customerId ? { customerId: operation.customerId } : {}) };
+ const clean = { path: operation.path, method: operation.method, body: operation.body, etag: operation.etag, requestId: operation.requestId, actorId: operation.actorId, ...(operation.customerId ? { customerId: operation.customerId } : {}), ...(operation.consentId!==undefined?{consentId:operation.consentId}:{}), ...(operation.compensationV2!==undefined?{compensationV2:{...operation.compensationV2}}:{}) };
  return { requestId: clean.requestId, actorId: clean.actorId, ...(operation.customerId ? { customerId: operation.customerId } : {}), operation: clean, label, summary, createdAt: new Date().toISOString() };
 }
 async function open(): Promise<IDBDatabase> {

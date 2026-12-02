@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "result": "PASS",
+  "interpretation": "Twelve distinct focuses verified on one unchanged complete candidate; initial run was 11/12 and is preserved as FAIL. Only historical06 rerun after proving unstable unordered legacy hash; no new joint12/12 run is claimed.",
+  "candidateManifestSha256": "c878d27c0e5f1814e1ea5c67615b34fa17431c85d1deab86767cc74292c7cf00",
+  "serverSha256": "1b00ac5f887cad91e63a2dbe62e713814d186f6227e819b9178046f696b159f9",
+  "frontendSha256": "92c305bed921b749a3183391bd5c8471cb51c9fd0dad02e59e7ca72939a1333a",
+  "candidateFiles": 79,
+  "schema": 51,
+  "postgresql": "17.11",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "red": {
+    "testsRun": 8,
+    "failures": 16,
+    "errors": 0,
+    "skipped": 0,
+    "candidateUnchanged": true,
+    "sourcesUnchanged": true,
+    "labStopped": true,
+    "serversStopped": true,
+    "seconds": 79.969
+  },
+  "initialGreen": {
+    "result": "FAIL",
+    "testsRun": 12,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0,
+    "candidateUnchanged": true,
+    "sourcesUnchanged": true,
+    "labStopped": true,
+    "serversStopped": true,
+    "seconds": 121.266,
+    "rawTestLogSha256": "702f3ce5319aaf77b8035de1d8ad37bb7f45dd02ade2cb87471fc8805a2fa491"
+  },
+  "historical06Rerun": {
+    "result": "PASS",
+    "testsRun": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "candidateUnchanged": true,
+    "sourcesUnchanged": true,
+    "labStopped": true,
+    "serversStopped": true,
+    "seconds": 20.531,
+    "rawTestLogSha256": "9ab02cfe93bedad204f4f068d8c462f6f6e807160cd69da4969e022d8a58d7f9"
+  },
+  "uniqueFocusesVerified": 12,
+  "newFocusesVerified": 8,
+  "historicalFocusesVerified": 4,
+  "noHistoricalTestMethodChanged": true,
+  "newTestMethodAstsUnchanged": true,
+  "legacyHashDiagnosis": {
+    "allPublicTablesAndRowsIncluded": true,
+    "tables": 73,
+    "snapshots": 6,
+    "identicalFullRowsAllPairs": true,
+    "samePerTableHashMultisetAllQueries": true,
+    "orderingCauseProven": true,
+    "distinctLegacyHashesOnIdenticalRows": {
+      "cbfedca7eac18b6e1554617dec1950cfb647986c3af7e7d5eba040a586c09b43": 2
+    }
+  },
+  "cases": [
+    {
+      "test": "__main__.cases.<locals>.InventoryAudit.test_authority_and_historical_absent_context_remain_honest",
+      "status": "passed",
+      "elapsedSeconds": 6.515
+    },
+    {
+      "test": "__main__.cases.<locals>.InventoryAudit.test_capture_source_uuid_and_noop_keep_public_contract",
+      "status": "passed",
+      "elapsedSeconds": 6.454
+    },
+    {
+      "test": "__main__.cases.<locals>.InventoryAudit.test_failures_after_real_audit_insert_roll_back_all_families",
+      "status": "passed",
+      "elapsedSeconds": 13.734
+    },
+    {
+      "test": "__main__.cases.<locals>.InventoryAudit.test_generic_cancel_closed_uuid_map_and_replay",
+      "status": "passed",
+      "elapsedSeconds": 13.141
+    },
+    {
+      "test": "__main__.cases.<locals>.InventoryAudit.test_generic_cancel_limits_and_malformed_uuid_do_not_change_acceptance",
+      "status": "passed",
+      "elapsedSeconds": 5.421
+    },
+    {
+      "test": "__main__.cases.<locals>.InventoryAudit.test_private_cancel_known_uuid_intent_and_replay",
+      "status": "passed",
+      "elapsedSeconds": 6.782
+    },
+    {
+      "test": "__main__.cases.<locals>.InventoryAudit.test_shared_cancel_known_uuid_intent_stays_internal",
+      "status": "passed",
+      "elapsedSeconds": 5.984
+    },
+    {
+      "test": "__main__.cases.<locals>.InventoryAudit.test_v2_cancel_records_validated_causal_uuid_replay_and_rollback",
+      "status": "passed",
+      "elapsedSeconds": 8.125
+    },
+    {
+      "test": "test_private_device_templates.PrivateDeviceTemplatesPostgres.test_06_concurrency_atomic_rollback_and_audit",
+      "status": "failed",
+      "elapsedSeconds": 10.125
+    },
+    {
+      "test": "test_private_template_rename.PrivateTemplateRenamePostgres.test_03_lost_reply_replay_cancel_digest_concurrency_rollback_and_audit",
+      "status": "passed",
+      "elapsedSeconds": 10.11
+    },
+    {
+      "test": "test_shared_device_templates.SharedDeviceTemplatesPostgres.test_04_atomic_publication_retirement_fence_and_inventory_rollback",
+      "status": "passed",
+      "elapsedSeconds": 8.906
+    },
+    {
+      "test": "test_inventory_postgres.InventoryPostgres.test_concurrent_execute_cancel_only_one_terminal_state",
+      "status": "passed",
+      "elapsedSeconds": 4.969
+    },
+    {
+      "test": "__main__.cases.<locals>.PrivateTemplateAuditRegression.test_06_concurrency_atomic_rollback_and_audit",
+      "status": "passed",
+      "elapsedSeconds": 11.328
+    }
+  ],
+  "rawLogsPublic": false,
+  "syntheticOnly": true,
+  "buildExecuted": false,
+  "installed": false,
+  "dAccessed": false,
+  "vmAccessed": false,
+  "limits": [
+    "Internal UUID intent is not proof of target existence.",
+    "Generic cancellation retains at most256 UUIDs across all nested fields; explicit idLimit/limited on truncation.",
+    "Public context21 v1 and deliberate exclusion of private source from shared DTO remain unchanged; old records remain notRecorded.",
+    "No backfill, SQL001-051 edits, new endpoints/DTOs/dependencies, installed QA/VM/D or Wascar acceptance.",
+    "This worker did not build application or execute full suite, backup, restore, SCM or manual QA."
+  ],
+  "readySourcePins": {
+    "development/server/src/RackClick.Server/PrivateDeviceTemplates.cs": "227202cbd650276101e84a3bbf5f89520f823701e88d751e28e44f57269c2a19",
+    "development/server/src/RackClick.Server/SharedDeviceTemplates.cs": "d36c1ed6d2733a4d5a78efc03ee55b11e7f2fa759601fb68d56d043eaa44a6b0",
+    "development/server/src/RackClick.Server/OperationCancellation.cs": "99097e95d6e0c1ce576308a61ee484200cccc5f9b4da6f8811ff0aa526f5daff",
+    "development/server/src/RackClick.Server/InventoryCompensationCancellationV2.cs": "2a238bc0a84f672d757df52aecda378a2023744b414645baefb8f3db978493a8",
+    "development/server/src/RackClick.Server/CancellationAuditIntent.cs": "5dae8aa072537795ceb4e4ffe3258fda797baf15a28d441328a43b28fa114ff0",
+    "development/server/tests/test_a03_inventory_audit.py": "0af3d08578d8d4c611842d6935883e25408a1c21d21b804433213c71bd0f0df1"
+  }
+}

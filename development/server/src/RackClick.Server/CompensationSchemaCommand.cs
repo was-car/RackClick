@@ -71,7 +71,7 @@ public static class CompensationSchemaCommand
         catch(Rejected error){return await Reject(output,error.Code);}
         catch(DomainError error)
         {
-            string code=error.Code is "compensation_owner_required" or "compensation_schema49_required"
+            string code=error.Code is "compensation_owner_required" or "compensation_schema49_required" or "compensation_schema50_required" or "compensation_schema51_required"
                 or "compensation_runtime_role_invalid" or "compensation_runtime_role_rejected" or "compensation_restore_invalid"
                 or "compensation_restore_queue_not_empty" or "migration_digest_mismatch" or "schema_version_unsupported"
                 ?error.Code:"compensation_schema_failed";

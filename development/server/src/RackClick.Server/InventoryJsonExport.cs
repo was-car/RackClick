@@ -19,7 +19,7 @@ public sealed record InventoryJsonExportStatus(string State, Guid CustomerId, Gu
 
 public sealed partial class InventoryStore
 {
-    private const string InventoryJsonFormat = "RackClickInventory-v1", InventoryJsonContentType = "application/json; charset=utf-8";
+    private const string InventoryJsonFormat = "RackClickInventory-v1", InventoryJsonTopologyFormat = "RackClickInventory-v2", InventoryJsonContentType = "application/json; charset=utf-8";
     private const int InventoryJsonMaximumBytes = 4 * 1024 * 1024, InventoryJsonMaximumRows = 100000;
     private static readonly string[] InventoryJsonCollections = ["sites", "buildings", "rooms", "racks", "devices", "portGroups", "ports", "connections"];
 
@@ -51,8 +51,10 @@ public sealed partial class InventoryStore
             if (rowCount > InventoryJsonMaximumRows) throw new DomainError(422, "report_too_large");
             inventory[name] = items.DeepClone();
         }
-        var archive = new JsonObject { ["formatVersion"] = 1, ["kind"] = "RackClickInventory", ["scope"] = "customer",
+        bool topology = inventory["devices"]!.AsArray().Any(d => d!["properties"]!.AsObject().ContainsKey(InternalTopologyKey));
+        var archive = new JsonObject { ["formatVersion"] = topology ? 2 : 1, ["kind"] = "RackClickInventory", ["scope"] = "customer",
             ["customerId"] = customer.ToString("D"), ["revision"] = revision, ["inventory"] = inventory };
+        if (topology) archive["features"] = new JsonArray("internalTopologyV1");
         byte[] bytes = JsonSerializer.SerializeToUtf8Bytes(archive, Json);
         if (bytes.Length > InventoryJsonMaximumBytes) throw new DomainError(422, "report_too_large");
         return bytes;
@@ -65,7 +67,7 @@ public sealed partial class InventoryStore
             var result = JsonSerializer.Deserialize<InventoryJsonExportResult>(json, Json);
             if (result is null || result.Kind != "inventoryExport" || result.CustomerId != customer || result.RequestId != request ||
                 result.OperationId == Guid.Empty || result.Revision < 1 || result.Archive is not { } archive ||
-                archive.Format != InventoryJsonFormat || archive.Scope != "customer" || archive.ContentType != InventoryJsonContentType ||
+                archive.Format is not (InventoryJsonFormat or InventoryJsonTopologyFormat) || archive.Scope != "customer" || archive.ContentType != InventoryJsonContentType ||
                 archive.Encoding != "utf-8" || archive.RowCount is < 0 or > InventoryJsonMaximumRows ||
                 archive.ByteLength is < 1 or > InventoryJsonMaximumBytes ||
                 archive.Filename != InventoryJsonFilename(customer, result.Revision)) throw new DomainError(404, "not_found");
@@ -110,10 +112,11 @@ public sealed partial class InventoryStore
             Revisions.Require(expected, revision);
             byte[] bytes = BuildInventoryJson(customer, revision, await Snapshot(db, tx, actor, customer, ct), out int rows);
             Guid operation = Guid.NewGuid();
-            var artifact = new InventoryJsonArchive(InventoryJsonFormat, "customer", InventoryJsonFilename(customer, revision),
+            string format = JsonNode.Parse(bytes)!["formatVersion"]!.GetValue<int>() == 2 ? InventoryJsonTopologyFormat : InventoryJsonFormat;
+            var artifact = new InventoryJsonArchive(format, "customer", InventoryJsonFilename(customer, revision),
                 InventoryJsonContentType, "utf-8", rows, bytes.Length, Convert.ToHexStringLower(SHA256.HashData(bytes)), Convert.ToBase64String(bytes));
             var result = new InventoryJsonExportResult("inventoryExport", customer, revision, requestId, operation, artifact);
-            string metadata = JsonSerializer.Serialize(new { customerId = customer, sourceRevision = revision, format = InventoryJsonFormat,
+            string metadata = JsonSerializer.Serialize(new { customerId = customer, sourceRevision = revision, format,
                 scope = "customer", rowCount = rows, artifact.ByteLength, artifact.Sha256 }, Json);
             await Exec(db, tx, "INSERT INTO audit_event(id,systemhaus_id,actor_id,request_id,action,resource_id,before_json,after_json) VALUES(@id,@house,@actor,@request,'inventory.json.export',@customer,NULL,CAST(@metadata AS jsonb))", ct,
                 ("id", operation), ("house", actor.HouseId), ("actor", actor.Id), ("request", requestId), ("customer", customer), ("metadata", metadata));

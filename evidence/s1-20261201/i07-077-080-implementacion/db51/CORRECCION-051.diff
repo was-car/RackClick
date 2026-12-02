@@ -1,0 +1,25 @@
+--- 051-before-7bd9ef.sql
++++ 051-corrected-003cd1.sql
+@@ -111,7 +111,7 @@
+      IF NOT FOUND THEN RETURN false; END IF;
+      IF node_kind='ac' THEN
+        IF port_row.type IS DISTINCT FROM 'power'
+-          OR port_row.power_role IS DISTINCT FROM CASE WHEN member_index<=jsonb_array_length(node->'inputs') THEN 'inlet' ELSE 'outlet' END
++          OR port_row.power_role IS DISTINCT FROM (CASE WHEN member_index<=jsonb_array_length(node->'inputs') THEN 'inlet' ELSE 'outlet' END)
+        THEN RETURN false; END IF;
+      ELSIF member_index=1 THEN first_port:=port_row;
+      ELSE second_port:=port_row;
+@@ -190,9 +190,10 @@
+  IF TG_OP<>'DELETE' THEN
+    IF TG_TABLE_NAME='inventory_device' THEN new_id:=NEW.id; ELSE new_id:=NEW.device_id; END IF;
+    new_house:=NEW.systemhaus_id; new_customer:=NEW.customer_id;
+-   IF TG_TABLE_NAME='inventory_device' AND NEW.properties ? 'rackclickInternalTopologyV1'
+-      AND current_setting('transaction_isolation')<>'read committed' THEN
+-     RAISE EXCEPTION 'Internal topology mutations require READ COMMITTED' USING ERRCODE='25001'; END IF;
++   IF TG_TABLE_NAME='inventory_device' THEN
++     IF NEW.properties ? 'rackclickInternalTopologyV1' AND current_setting('transaction_isolation')<>'read committed' THEN
++       RAISE EXCEPTION 'Internal topology mutations require READ COMMITTED' USING ERRCODE='25001'; END IF;
++   END IF;
+  END IF;
+  FOR d IN SELECT owner.id,owner.properties FROM public.inventory_device owner
+    WHERE (owner.id=old_id AND owner.systemhaus_id=old_house AND owner.customer_id=old_customer)

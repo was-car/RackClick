@@ -121,14 +121,15 @@ public sealed class OperationCancellation(NpgsqlDataSource source)
             """, ("house", actor.HouseId), ("actor", actor.Id), ("request", requestId), ("customer", customer),
             ("hash", requestHash), ("operation", operationId), ("result", result)))
             await command.ExecuteNonQueryAsync(ct);
-        // No command body, password, token or CSRF in audit. The digest binds the immutable original.
+        // Only a closed UUID intent projection, never the command body or free text.
+        // It does not confirm existence, and must not change cancellation acceptance.
         await using (var command = Command(db, tx, """
             INSERT INTO audit_event(id,systemhaus_id,actor_id,request_id,action,resource_id,before_json,after_json)
             VALUES(@id,@house,@actor,@request,'operation.cancel',@customer,CAST(@before AS jsonb),CAST(@after AS jsonb))
             """, ("id", operationId), ("house", actor.HouseId), ("actor", actor.Id), ("request", requestId),
             ("customer", customer), ("before", JsonSerializer.Serialize(new { state = "notRecorded", customerId = customer }, Json)),
             ("after", JsonSerializer.Serialize(new { state = "cancelled", customerId = customer, requestHash,
-                originalType = original.Type, revision }, Json))))
+                originalType = original.Type, revision, intent = CancellationAuditIntent.Capture(original.Type, original.Payload) }, Json))))
             await command.ExecuteNonQueryAsync(ct);
         await Authorize();await tx.CommitAsync(ct);
         return result;

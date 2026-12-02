@@ -1,0 +1,176 @@
+{
+  "schema": "rackclick-i03.03-groups-roles-v1",
+  "userDate": "2026-11-30",
+  "startedUtcMeasured": "2026-11-30T22:22:13.037884+00:00",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.3",
+  "serverSha256": "92b5a962fddbf4dcf2c4e146e81d0d7f5dee6adcd76aa0902239160e490e735d",
+  "sourcePins": {
+    "development/server/tests/test_i03_group_role_matrix.py": "125e84ad480c50ebadb9bd2c0a57edb12352a662d4f6b8d87a85e8eaadf3c92e",
+    "development/server/tests/pg_support.py": "fa5da11b657660f5335b6b5aef17387f8d0ceca5a1b0b095d2b4a09c8cdb1de5",
+    "development/server/tests/test_inventory_postgres.py": "44cba628bed789f6c8a3581199d99308ccd29fbf4cf904f0cbb3ce4c32148394",
+    "development/server/tests/test_hardware_fixed_power_role.py": "15061ac0cbf2c3c9d8d1af5b3be63400f6554ba5269331c836f024602a7afa6d",
+    "development/server/src/RackClick.Server/InventoryImpact.cs": "db7ce87c71978901e8ed70227c72b65474f59f0f610760236f14f120174802b7",
+    "development/server/src/RackClick.Server/InventoryDevices.cs": "c1ffee953f32087ebbcb62e9851b2f9344cc0017de08093a62457413dfd4977c",
+    "development/server/src/RackClick.Server/InventoryConnections.cs": "84f041a0db9791d3050b8bd2aa8fe5cc0ecad94e6d19319e31bbcf3596415786",
+    "development/server/src/RackClick.Server/InventoryInversePhysicalValidation.cs": "75611cc05d12d8326f8d484d345083b10c6cb58234c4b976a83354ed288d48c7",
+    "development/server/src/RackClick.Server/InventoryStore.cs": "0c492463912c16cf78c88ba50d9740c213a3225e8f8c60b9e3a694bbcaea31b5",
+    "development/server/src/RackClick.Domain/InventoryRules.cs": "14e34ce9bca5b414ebeb096855413a12e3d07df11e522aef2573860418bc0c71",
+    "development/server/src/RackClick.Domain/FamilyLRules.cs": "9a612906077dfbcc51d2d235693ad1cb879cd00dff5747b344381b30b24aa534"
+  },
+  "binaryPins": {
+    "RackClick.Domain.dll": "ad819ab7de06617e5b9c92a5713aa814efea6705ce9bcba304b1fff2c4cc03a2",
+    "RackClick.Server.dll": "92b5a962fddbf4dcf2c4e146e81d0d7f5dee6adcd76aa0902239160e490e735d"
+  },
+  "configurationPins": {},
+  "toolchainLockSha256": "8c4942bd9078c59692915481774955ff033ab9497f03238e5fa3ce7dc7340865",
+  "globalJsonSha256": "4aac93707b8c388e75e091fbc60da769735b508884e77fc405fff8f1c43b9a26",
+  "historicalResultsReusedAsNew": false,
+  "buildExecuted": false,
+  "transport": "Development loopback HTTP; no production HTTPS claim",
+  "mfa": "MfaKeyStore__Enabled=false only for each new laboratory process",
+  "fixture": "InventoryPostgres helpers plus original pg_support; new cluster/database/roles per run/case",
+  "excluded": [
+    "GUI",
+    "Windows installer/QA",
+    "VM",
+    "D",
+    "existing databases",
+    "MFA acceptance"
+  ],
+  "postgresVersion": "17.11",
+  "sdkVersion": "10.0.401",
+  "testsRun": 1,
+  "failures": 0,
+  "errors": 0,
+  "successful": true,
+  "cases": [
+    {
+      "test": "__main__.GroupRoleMatrix.test_i03_customer_scope_and_read_only_capability",
+      "status": "passed",
+      "elapsedSeconds": 10.703
+    }
+  ],
+  "observations": [
+    {
+      "case": "test_i03_customer_scope_and_read_only_capability",
+      "database": "rc_db_995fe9b6baaa48d0aaabc7962ab11ac1",
+      "checks": [
+        {
+          "check": "runtime_restricted",
+          "roleFlags": "f|f|f|f|f",
+          "ddlRights": "f|f|f",
+          "actualRuntimeDdlDenied": true,
+          "schemaVersion": 49,
+          "schema49EvidencePrivileges": {
+            "tables": 21,
+            "selectInsertOnly": true
+          },
+          "prepareRuntime": {
+            "schemaVersion": 1,
+            "status": "prepared",
+            "code": "compensation_runtime_prepared",
+            "validation": {
+              "groups": 0,
+              "journals": 0,
+              "operations": 0,
+              "sources": 0,
+              "historicalConsents": 0
+            }
+          }
+        },
+        {
+          "check": "scoped editor own customer",
+          "httpStatus": 200,
+          "error": null,
+          "revisionBefore": 6,
+          "revisionAfter": 7,
+          "requestId": "f06c197d-c276-4075-9f5b-a886d445678b",
+          "operationId": "b8be4a9f-d19e-45b0-9c3d-5a30cec6eb74",
+          "auditId": "b8be4a9f-d19e-45b0-9c3d-5a30cec6eb74",
+          "operationDelta": 1,
+          "auditDelta": 1,
+          "rowSha256Before": "c6c9978e919628f49f56e1726be91c942bde3e4208f3a72eb507dce5a26d2585",
+          "rowSha256After": "0b92aa45ad2c72a7c08304b7e9ade8654b3fd45b3f09ad744db756edc4e4e747"
+        },
+        {
+          "check": "reader lacks edit capability",
+          "httpStatus": 403,
+          "error": "forbidden",
+          "unchangedRows": true,
+          "rowSha256": "0b92aa45ad2c72a7c08304b7e9ade8654b3fd45b3f09ad744db756edc4e4e747"
+        },
+        {
+          "check": "editor cannot write foreign customer",
+          "httpStatus": 404,
+          "error": "not_found",
+          "unchangedRows": true,
+          "rowSha256": "0b92aa45ad2c72a7c08304b7e9ade8654b3fd45b3f09ad744db756edc4e4e747"
+        },
+        {
+          "check": "foreign UUID second rolls back first",
+          "httpStatus": 404,
+          "error": "not_found",
+          "unchangedRows": true,
+          "rowSha256": "0b92aa45ad2c72a7c08304b7e9ade8654b3fd45b3f09ad744db756edc4e4e747"
+        },
+        {
+          "check": "group edit cannot retain foreign UUID",
+          "httpStatus": 404,
+          "error": "not_found",
+          "unchangedRows": true,
+          "rowSha256": "0b92aa45ad2c72a7c08304b7e9ade8654b3fd45b3f09ad744db756edc4e4e747"
+        },
+        {
+          "check": "foreign_customer_read_denied",
+          "httpStatus": 404
+        },
+        {
+          "check": "final_rows",
+          "sha256": "0b92aa45ad2c72a7c08304b7e9ade8654b3fd45b3f09ad744db756edc4e4e747",
+          "counts": {
+            "customer": 2,
+            "operation": 13,
+            "audit_event": 13,
+            "inventory_port": 12,
+            "inventory_rack": 2,
+            "inventory_room": 2,
+            "inventory_site": 2,
+            "inventory_device": 2,
+            "inventory_building": 2,
+            "inventory_connection": 0,
+            "inventory_port_group": 3,
+            "inventory_connection_endpoint": 0,
+            "inventory_compensation_consent": 0,
+            "inventory_compensation_preview": 0,
+            "inventory_compensation_group_row": 0,
+            "inventory_compensation_native_ack": 0,
+            "inventory_compensation_consent_use": 0,
+            "inventory_compensation_evidence_part": 396,
+            "inventory_compensation_journal_event": 26,
+            "inventory_compensation_group_document": 0,
+            "inventory_compensation_group_row_part": 0,
+            "inventory_compensation_native_preview": 0,
+            "inventory_compensation_native_reserved": 0,
+            "inventory_compensation_group_validation": 0,
+            "inventory_compensation_journal_document": 11,
+            "inventory_compensation_journal_rows_row": 95,
+            "inventory_compensation_operation_source": 0,
+            "inventory_compensation_evidence_manifest": 396,
+            "inventory_compensation_journal_rows_part": 95,
+            "inventory_compensation_journal_validation": 11,
+            "inventory_compensation_operation_metadata": 11,
+            "inventory_compensation_journal_rows_document": 11,
+            "inventory_compensation_journal_rows_validation": 11
+          },
+          "customerRevision": 7
+        }
+      ]
+    }
+  ],
+  "databaseCount": 1,
+  "finishedUtcMeasured": "2026-11-30T22:22:33.744710+00:00",
+  "labStopped": true,
+  "serversStopped": true,
+  "serverPinUnchanged": true
+}

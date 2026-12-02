@@ -1,0 +1,53 @@
+--- attempt01
++++ final
+@@ -33,10 +33,11 @@
+         commands.append(f"INSERT INTO inventory_rack(id,systemhaus_id,customer_id,name,size_u,location,properties) VALUES('{value}','{house}','{ids['customer']}',{lit(name)},{size},'I03 synthetic','{{}}');")
+         return value
+     definition=json.loads((ROOT/'docs/MATRIZ-RC9-CONECTORES-CARAS-ROLES-I03.json').read_text('utf-8-sig'))
+-    stock=[];current=rack('I03 reference A');used=0
++    stock=[];preset_devices=[];current=rack('I03 reference A');used=0
+     for order,preset in enumerate(definition['presets']):
+         if used+preset['rackUnits']>36:current=rack('I03 reference B');used=0
+         used+=preset['rackUnits'];device=str(uuid.uuid4());props=json.dumps({'preset':preset['label'],'i03Reference':preset['key']})
++        preset_devices.append(dict(id=device,preset=preset['key'],rackId=current))
+         commands.append(f"INSERT INTO inventory_device(id,systemhaus_id,customer_id,kind,rack_id,name,size_u,sort_order,properties) VALUES('{device}','{house}','{ids['customer']}','rackEquipment','{current}',{lit('I03 '+preset['label'])},{preset['rackUnits']},{order},{lit(props)}::jsonb);")
+         sequence=0;power=0
+         for g in preset['groups']:
+@@ -64,7 +65,7 @@
+             commands.append(f"INSERT INTO inventory_port(id,systemhaus_id,customer_id,device_id,group_id,type,gn,sort_order,label,status,poe,watts,face,power_role,properties) VALUES('{port}','{house}','{ids['customer']}','{device}','{group}','{type_}',{n},{n-1},{lit('I03 '+type_+' '+str(n))},'free',{'true' if type_=='rj45_poe' else 'false'},NULL,'auto','{role}','{{}}');")
+         type_values.append(dict(type=type_,device=device,group=group,first=first,second=second,rack=types))
+     commands.append('COMMIT;');lab.sql(db,'\n'.join(commands),sensitive=True)
+-    ids['i03']=dict(racks=racks,stock=stock,types=type_values,typesRack=types)
++    ids['i03']=dict(racks=racks,stock=stock,presetDevices=preset_devices,types=type_values,typesRack=types)
+     return ids,password
+ 
+ def main():
+@@ -91,13 +92,16 @@
+             db=lab.create_database('matrix');ids,password=matrix_fixture(lab,db,dll);lab.grant_runtime(db)
+             assert lab.sql(db,'SELECT max(version) FROM schema_migration')=='49'
+             server=lab.start_server(db,dll=dll,frontend=frontend);client=pg.Client(server);assert client.login('move-admin',password).status==200
+-            actor=lab.sql(db,"SELECT id FROM app_user WHERE username='move-admin'");created=[];refused=[]
++            actor=lab.sql(db,"SELECT id FROM app_user WHERE username='move-admin'");created=[]
+             for row in ids['i03']['types']:
+                 project=client.request('GET',f"/api/v1/customers/{ids['customer']}/project").json()
+                 response=client.request('POST',f"/api/v1/customers/{ids['customer']}/commands",{'type':'connections.create','payload':{'fromPortId':row['first'],'toPortId':row['second'],'note':'I03 same-family documented cable'}},
+                     {'If-Match':f'"{project["revision"]}"','Idempotency-Key':str(uuid.uuid4()),'X-RackClick-Actor':actor})
+-                if row['type']=='power_dc':assert response.status==409;refused.append(row['type'])
+-                else:assert response.status==200,(row['type'],response.status);created.append(row['type'])
++                # HTTP PowerSystem maps absent generic classification to dc;
++                # FamilyL's pure null-rejection is a different entry boundary.
++                assert response.status==200,(row['type'],response.status)
++                created.append(row['type'])
++            record.update(sameFamilyConnectionsCreated=created,dcDefaultClassification='dc via HTTP PowerSystem; not supply certification')
+             before=durable(lab,db)
+             private_fixture=ROOT/'.local'/('i03-gui62-'+uuid.uuid4().hex);private_fixture.mkdir();pg.protect_directory(private_fixture)
+             fixture_file=private_fixture/'fixture.private.json';fixture_file.write_text(json.dumps(ids),'utf-8')
+@@ -120,7 +124,7 @@
+             assert response.status==200 and project_by_id(response.json())==project_by_id(expected)
+             assert canon(durable(lab,db))==canon(after)
+             record.update(result='PASS',schema=49,postgresql=lab.sql('postgres','SHOW server_version'),types=23,presets=33,stockPorts=452,
+-                sameFamilyConnectionsCreated=created,dcUnknownPowerSystemRejected=refused,sqlNineTablesExact=True,persistenceAfterProcessRestart=True)
++                sameFamilyConnectionsCreated=created,dcDefaultClassification='dc via HTTP PowerSystem; not supply certification',sqlNineTablesExact=True,persistenceAfterProcessRestart=True)
+     except Exception as error:
+         import traceback
+         (args.output/'failure.private.log').write_text(traceback.format_exc(),'utf-8');record['failureType']=type(error).__name__

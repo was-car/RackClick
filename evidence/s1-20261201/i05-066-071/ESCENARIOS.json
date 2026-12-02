@@ -1,0 +1,86 @@
+{
+  "result": "PASS",
+  "guiFoci": 6,
+  "apiRaceTests": 1,
+  "scenarios": [
+    {
+      "scenario": "matrix",
+      "result": "PASS",
+      "run": "matrix-04",
+      "receipt": "scenarios/matrix-receipt.json",
+      "browser": "scenarios/matrix-browser.json",
+      "seconds": 59.766,
+      "postgresql": "17.11",
+      "restart": true,
+      "schema": 49,
+      "sourceNew": true
+    },
+    {
+      "scenario": "reconnect",
+      "result": "PASS",
+      "run": "reconnect-03",
+      "receipt": "scenarios/reconnect-receipt.json",
+      "browser": "scenarios/reconnect-browser.json",
+      "seconds": 37.61,
+      "postgresql": "17.11",
+      "restart": true,
+      "schema": 49,
+      "sourceNew": true
+    },
+    {
+      "scenario": "race",
+      "result": "PASS",
+      "run": "race-02",
+      "receipt": "scenarios/race-receipt.json",
+      "browser": "scenarios/race-browser.json",
+      "seconds": 40.532,
+      "postgresql": "17.11",
+      "restart": true,
+      "schema": 49,
+      "sourceNew": true
+    },
+    {
+      "scenario": "batch",
+      "result": "PASS",
+      "run": "batch-01",
+      "receipt": "scenarios/batch-receipt.json",
+      "browser": "scenarios/batch-browser.json",
+      "seconds": 34.234,
+      "postgresql": "17.11",
+      "restart": true,
+      "schema": 49,
+      "sourceNew": false
+    },
+    {
+      "scenario": "edit",
+      "result": "PASS",
+      "run": "edit-01",
+      "receipt": "scenarios/edit-receipt.json",
+      "browser": "scenarios/edit-browser.json",
+      "seconds": 38.422,
+      "postgresql": "17.11",
+      "restart": true,
+      "schema": 49,
+      "sourceNew": false
+    },
+    {
+      "scenario": "literal69",
+      "result": "PASS",
+      "receipt": "literal69/result.json",
+      "browser": "literal69/browser.json",
+      "seconds": 54.25,
+      "postgresql": "17.11",
+      "restart": true,
+      "schema": 49,
+      "sourceNew": true
+    }
+  ],
+  "apiRace": "API-CARRERA.json",
+  "candidateFiles": 77,
+  "buildExecuted": false,
+  "ownProcessRestarts": 6,
+  "windowsRestart": false,
+  "wascarAcceptance": false,
+  "dAccessed": false,
+  "vmAccessed": false
+}

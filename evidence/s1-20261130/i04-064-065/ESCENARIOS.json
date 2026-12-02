@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-01",
+  "result": "PASS",
+  "scenarios": [
+    {
+      "scenario": "rack",
+      "result": "PASS",
+      "receipt": "scenarios/rack-receipt.json",
+      "browser": "scenarios/rack-browser.json",
+      "seconds": 27.485,
+      "postgresql": "17.11",
+      "processRestart": true
+    },
+    {
+      "scenario": "hierarchy",
+      "result": "PASS",
+      "receipt": "scenarios/hierarchy-receipt.json",
+      "browser": "scenarios/hierarchy-browser.json",
+      "seconds": 29.344,
+      "postgresql": "17.11",
+      "processRestart": true
+    },
+    {
+      "scenario": "duplicate",
+      "result": "PASS",
+      "receipt": "scenarios/duplicate-receipt.json",
+      "browser": "scenarios/duplicate-browser.json",
+      "seconds": 29.172,
+      "postgresql": "17.11",
+      "processRestart": true
+    },
+    {
+      "scenario": "order",
+      "result": "PASS",
+      "receipt": "scenarios/order-receipt.json",
+      "browser": "scenarios/order-browser.json",
+      "seconds": 33.0,
+      "postgresql": "17.11",
+      "processRestart": true
+    },
+    {
+      "scenario": "delete-impact",
+      "result": "PASS",
+      "receipt": "scenarios/delete-impact-receipt.json",
+      "browser": "scenarios/delete-impact-browser.json",
+      "seconds": 38.453,
+      "postgresql": "17.11",
+      "processRestart": true
+    },
+    {
+      "scenario": "delete-permission",
+      "result": "PASS",
+      "receipt": "scenarios/delete-permission-receipt.json",
+      "browser": "scenarios/delete-permission-browser.json",
+      "seconds": 28.94,
+      "postgresql": "17.11",
+      "processRestart": true
+    },
+    {
+      "scenario": "delete-batch",
+      "result": "PASS",
+      "receipt": "scenarios/delete-batch-receipt.json",
+      "browser": "scenarios/delete-batch-browser.json",
+      "seconds": 33.922,
+      "postgresql": "17.11",
+      "processRestart": true
+    },
+    {
+      "scenario": "customers",
+      "result": "PASS",
+      "receipt": "scenarios/customers-receipt.json",
+      "browser": "scenarios/customers-browser.json",
+      "seconds": 31.031,
+      "postgresql": "17.11",
+      "processRestart": true
+    },
+    {
+      "scenario": "room-move",
+      "result": "PASS",
+      "receipt": "scenarios/room-move-receipt.json",
+      "browser": "scenarios/room-move-browser.json",
+      "seconds": 35.89,
+      "postgresql": "17.11",
+      "processRestart": true
+    }
+  ],
+  "scenarioCount": 9,
+  "sameCandidate": "CANDIDATA-LAB49.json",
+  "labsStopped": true,
+  "serversStopped": true,
+  "dAccessed": false,
+  "vmAccessed": false,
+  "productChanged": false,
+  "buildExecuted": false
+}

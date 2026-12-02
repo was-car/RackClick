@@ -1,0 +1,191 @@
+{
+  "schema": "rackclick-i03-independent-review-controls-v1",
+  "executedUtc": "2026-11-30T22:41:51.151046+00:00",
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "23 exact unique types: 10 RC9 + 13 extensions",
+      "pass": true
+    },
+    {
+      "check": "13 exact extension types agree with source",
+      "pass": true
+    },
+    {
+      "check": "529 unique type pairs, no gaps",
+      "pass": true
+    },
+    {
+      "check": "529 connector results recomputed independently",
+      "pass": true,
+      "evidenceKind": "definition analysis against read C#; not CLR execution"
+    },
+    {
+      "check": "729 unique endpoint pairs, no gaps",
+      "pass": true
+    },
+    {
+      "check": "729 role-composed results recomputed independently",
+      "pass": true,
+      "evidenceKind": "definition analysis; DC systems both dc"
+    },
+    {
+      "check": "225 DC role/system rows complete",
+      "pass": true
+    },
+    {
+      "check": "225 direct DC predicate rows agree; null/default layer separate",
+      "pass": true
+    },
+    {
+      "check": "DC source boundary: properties object required, missing metadata defaults to dc",
+      "pass": true
+    },
+    {
+      "check": "templateRows unique complete cardinality",
+      "pass": true
+    },
+    {
+      "check": "descriptorRows unique complete cardinality",
+      "pass": true
+    },
+    {
+      "check": "poeEligibilityRows unique complete cardinality",
+      "pass": true
+    },
+    {
+      "check": "33 RC9 presets conserved field-for-field",
+      "pass": true
+    },
+    {
+      "check": "59 all 28 real R source pins current",
+      "pass": true
+    },
+    {
+      "check": "62 frozen candidate files all match public pins",
+      "pass": true,
+      "count": 77
+    },
+    {
+      "check": "same Domain/Server binaries 59/60/62",
+      "pass": true
+    },
+    {
+      "check": "60 accurate 5 pass + focused retry = 6 distinct",
+      "pass": true
+    },
+    {
+      "check": "60 receipt integrity, exact rejection rows, positive commit deltas and restricted runtime",
+      "pass": true,
+      "evidenceKind": "independent receipt and runner inspection; no PG replay"
+    },
+    {
+      "check": "61 independent matrix identical to author beyond timestamp",
+      "pass": true
+    },
+    {
+      "check": "61 final manifest all current",
+      "pass": true,
+      "files": 25,
+      "authorTests": 8,
+      "distinctReviewerTests": 8
+    },
+    {
+      "check": "62 three actual final PASS receipts, no installation/adoption inferred",
+      "pass": true
+    },
+    {
+      "check": "62 all three pair pins/restart/DOM receipts coherent",
+      "pass": true,
+      "evidenceKind": "read original receipts/runners; reviewer did not run GUI"
+    },
+    {
+      "check": "62 atomic422/403/404 unchanged rows recorded",
+      "pass": true
+    },
+    {
+      "check": "62 33 presets, 452+46 ports and 92 face commits reported",
+      "pass": true
+    },
+    {
+      "check": "62 new test mirrors ROOT/R: development/server/tests/test_i03_faces_gui.py",
+      "pass": true
+    },
+    {
+      "check": "62 new test mirrors ROOT/R: development/frontend/tests/browser-i03-faces.mjs",
+      "pass": true
+    },
+    {
+      "check": "62 all 11 runner/helper sources current",
+      "pass": true
+    },
+    {
+      "check": "63 all eight axes have nonempty evidence, execution kind and explicit limit",
+      "pass": true
+    },
+    {
+      "check": "63 all eight evidence links resolve to exact declared hash in ROOT/R",
+      "pass": true
+    },
+    {
+      "check": "63 scope, physical/HTTP/installed/acceptance boundaries unchanged",
+      "pass": true
+    }
+  ],
+  "consultedSha256": {
+    "C:\\RackClick_SVR\\.local\\github-installable-20261112\\worktree\\docs\\I03-SOPORTE-RECHAZOS-Y-LIMITES.json": "b1894b894aef793abb28fc119c249ea01d555b737a9ddb20d95090fb4cb0b1fe",
+    "C:\\RackClick_SVR\\.local\\github-installable-20261112\\worktree\\docs\\MATRIZ-RC9-CONECTORES-CARAS-ROLES-I03.json": "fb3441fa81ddb1114596f04411c771f52b64e49f93677a5c1ed4e6c0897e8ba2",
+    "C:\\RackClick_SVR\\.local\\github-installable-20261112\\worktree\\development\\server\\src\\RackClick.Domain\\InventoryRules.cs": "14e34ce9bca5b414ebeb096855413a12e3d07df11e522aef2573860418bc0c71",
+    "C:\\RackClick_SVR\\.local\\github-installable-20261112\\worktree\\development\\server\\src\\RackClick.Domain\\FamilyLRules.cs": "9a612906077dfbcc51d2d235693ad1cb879cd00dff5747b344381b30b24aa534",
+    "C:\\RackClick_SVR\\.local\\github-installable-20261112\\worktree\\development\\server\\src\\RackClick.Server\\InventoryConnections.cs": "84f041a0db9791d3050b8bd2aa8fe5cc0ecad94e6d19319e31bbcf3596415786",
+    "C:\\RackClick_SVR\\.local\\github-installable-20261112\\worktree\\evidence\\s1-20261130\\i03-02-soporte\\FUENTES-PINADAS.json": "6e8f5ea63bf16324aeab555d96dfa5846b62cd2bb9c52cbdf902a9969649c3f4",
+    "C:\\RackClick_SVR\\.local\\github-installable-20261112\\worktree\\development\\server\\src\\RackClick.Domain\\PhysicalConnectors.cs": "0c84f63fb797b03406e24f066b6a8bac078e43b947955f3d4420b5ded0c9e513",
+    "C:\\RackClick_SVR\\.local\\github-installable-20261112\\worktree\\development\\server\\src\\RackClick.Server\\InventoryDevices.cs": "c1ffee953f32087ebbcb62e9851b2f9344cc0017de08093a62457413dfd4977c",
+    "C:\\RackClick_SVR\\.local\\github-installable-20261112\\worktree\\development\\server\\src\\RackClick.Server\\InventoryStore.cs": "0c492463912c16cf78c88ba50d9740c213a3225e8f8c60b9e3a694bbcaea31b5",
+    "C:\\RackClick_SVR\\.local\\github-installable-20261112\\worktree\\development\\server\\src\\RackClick.Server\\InventoryInversePhysicalValidation.cs": "75611cc05d12d8326f8d484d345083b10c6cb58234c4b976a83354ed288d48c7",
+    "C:\\RackClick_SVR\\.local\\github-installable-20261112\\worktree\\development\\server\\src\\RackClick.Server\\InventoryRc9Catalog.cs": "7cbe99610210746f69068569e34a2bd0cef925570976b9577755ad8c5bf12f33",
+    "C:\\RackClick_SVR\\.local\\github-installable-20261112\\worktree\\development\\server\\src\\RackClick.Server\\InventoryRc9CatalogData.g.cs": "727ce9894a616860409bee6f7ed0e8a6a9b4674cb67f5a9a35c0fe6028116b1a",
+    "C:\\RackClick_SVR\\.local\\github-installable-20261112\\worktree\\development\\server\\src\\RackClick.Server\\PrivateDeviceTemplates.cs": "4b35c571ba1bdb58e20dc673b552cfed7a40143dfca117ee04d0d5bfed5a45ff",
+    "C:\\RackClick_SVR\\.local\\github-installable-20261112\\worktree\\development\\server\\src\\RackClick.Server\\InventoryDataAdministrationArchive.cs": "dac1651afdf9f19391c2607e9545aa15d0ba0921a74d91950e427da1e5c16ff5",
+    "C:\\RackClick_SVR\\.local\\github-installable-20261112\\worktree\\development\\server\\tests\\RackClick.Quality.Tests\\PhysicalMediaRulesTests.cs": "046008a979b0fb75d1410dedce6ad0752dacddca71d29ffd4263d369c85514c8",
+    "C:\\RackClick_SVR\\.local\\github-installable-20261112\\worktree\\development\\server\\tests\\RackClick.Quality.Tests\\HardwareFamilyRulesTests.cs": "e74e24e733a9a70cb9d4c56c661ff15460c2395f9cf273851e80f639e10dd9c4",
+    "C:\\RackClick_SVR\\.local\\github-installable-20261112\\worktree\\development\\server\\tests\\RackClick.Quality.Tests\\FamilyLRulesTests.cs": "6385733ea4ebfd5e3423447acab6c65d09b20859dda79926464fb04ed95ac783",
+    "C:\\RackClick_SVR\\.local\\github-installable-20261112\\worktree\\development\\frontend\\src\\connector-contract7.mjs": "92404044e997588be6cb937b229f5342f77db79c8014613c138760dbb1bc0451",
+    "C:\\RackClick_SVR\\.local\\github-installable-20261112\\worktree\\development\\frontend\\src\\connector-contract-family.mjs": "572060d1ac6b2f432b7cf825b27937ea41bed8852563ab76dcccc80b32d70be0",
+    "C:\\RackClick_SVR\\.local\\github-installable-20261112\\worktree\\development\\frontend\\src\\connector-contract-l.mjs": "c0ef270ac3aaeaefb024e32af2ccdb308c65216d9dee1d2640b149c43ad9c9ab",
+    "C:\\RackClick_SVR\\.local\\github-installable-20261112\\worktree\\development\\frontend\\src\\hardware-connector-classification.mjs": "92a94afcc53744ebeb4f94dbaf2d52d143a2ad795c7b5db7d81ee2dd0c69799c",
+    "C:\\RackClick_SVR\\.local\\github-installable-20261112\\worktree\\development\\frontend\\src\\hardware-connector-family-l.mjs": "5ad1f8340d8352f881fc41444a62ba85dabb66601f4703ffd7130e10e111dc99",
+    "C:\\RackClick_SVR\\.local\\github-installable-20261112\\worktree\\development\\frontend\\src\\inventory-model.ts": "2d06226bede49d6b102ee34c69928006c70e7bcc251e95ff6ffda0ece9d16f7e",
+    "C:\\RackClick_SVR\\.local\\github-installable-20261112\\worktree\\development\\frontend\\src\\private-templates.ts": "8ae0fcf0ac29afc566e8d8ae09986752a2d719c28c981f2bf2c25b293cfe3cd6",
+    "C:\\RackClick_SVR\\.local\\github-installable-20261112\\worktree\\development\\frontend\\src\\private-template-config-editor.ts": "146cd8fb229d009f4f8d4a60f09a65fa6f649a1d4d91c4dfaf4cfc456b1136a1",
+    "C:\\RackClick_SVR\\.local\\github-installable-20261112\\worktree\\development\\frontend\\src\\poe-budget.ts": "c077b04283b3d96213d3488eea4e55aa2e31d6b46b0868257db68fa84e4efa94",
+    "C:\\RackClick_SVR\\.local\\github-installable-20261112\\worktree\\development\\frontend\\src\\inventory-catalog.ts": "2ff8ed35a77c0c3c863c4a4e142a6b59cc6010cbf550f8ba3cf997a5116960b4",
+    "C:\\RackClick_SVR\\.local\\github-installable-20261112\\worktree\\development\\frontend\\build.mjs": "ad671231d67453ed14efa4203272bbf66716fb13d021ec9e221caa92406085e0",
+    "C:\\RackClick_SVR\\.local\\github-installable-20261112\\worktree\\development\\frontend\\tests\\connector-contract7.test.mjs": "8ed45089ebcccaa758e014a54c8d4b038ad9473374d3b75d0861903df8d8ed3e",
+    "C:\\RackClick_SVR\\.local\\github-installable-20261112\\worktree\\development\\frontend\\tests\\connector-family-reports.test.mjs": "31e1654e570dd7f15cf37d8db7d6a1f1bc18a9de7ca15b47265aef55f8414ff0",
+    "C:\\RackClick_SVR\\evidence\\s1-20261130\\i03-05-gui\\CANDIDATA-LAB49.json": "b0135e39cdbbc98d6730f0f1c6e308d49a112fa42915e00df2b0b6d15a875a4e",
+    "C:\\RackClick_SVR\\evidence\\s1-20261130\\i03-03-grupos-roles\\SUMMARY.json": "41957f0479829142adcbd8ceb4e1312ed11088b505aaadd89480ec0b0fec6870",
+    "C:\\RackClick_SVR\\evidence\\s1-20261130\\i03-03-grupos-roles\\author-01.json": "124a0bdd9d979fe9974a4023cbfd06e737596da7df3384b5419eb247e7a7e55b",
+    "C:\\RackClick_SVR\\evidence\\s1-20261130\\i03-03-grupos-roles\\author-02-scope.json": "bb1aa7d89fffda86f443e87ecb33d40b9b195dfc094c83e5617fb94446d5065a",
+    "C:\\RackClick_SVR\\.local\\github-installable-20261112\\worktree\\evidence\\s1-20261130\\i03-04-poe\\VERIFICACION-FINAL.json": "1fe6483d5fa693eb532289e9a0b5a3c2b482cf0d826ebf785e89239834d4038f",
+    "C:\\RackClick_SVR\\.local\\github-installable-20261112\\worktree\\evidence\\s1-20261130\\i03-04-poe\\focus01\\MATRIZ-CASOS.json": "5d64f60b64159440aef562cda6ac4574053ab82f4055004e475138b09cf1ff4d",
+    "C:\\RackClick_SVR\\.local\\github-installable-20261112\\worktree\\evidence\\s1-20261130\\i03-04-poe\\review\\MATRIZ-CASOS.json": "8bec5ff2db9021db5fb4603d38798e1928ee07a5aa1aba063dba6bdced476f9f",
+    "C:\\RackClick_SVR\\.local\\github-installable-20261112\\worktree\\evidence\\s1-20261130\\i03-04-poe\\SHA256SUMS": "a314884d8cf3dc4f98e0f98a71b2ac2c90088dffd6eee7a018ff92c83b97554c",
+    "C:\\RackClick_SVR\\evidence\\s1-20261130\\i03-05-gui\\RESULTADOS.json": "a80731740fa91291fabc6d6e48f8240290ff33c7e7d64bb80ea7d5feaed1ea0b",
+    "C:\\RackClick_SVR\\evidence\\s1-20261130\\i03-05-gui\\legacy-face-receipt.json": "52f5e4de881187307dfad437484e63f28512e6099419c7cfef969f414cd9193e",
+    "C:\\RackClick_SVR\\evidence\\s1-20261130\\i03-05-gui\\legacy-face-browser.json": "db764a4c72b7fa03546c600edf90dacbbf97a9207f2123556b02e6212e0e5661",
+    "C:\\RackClick_SVR\\evidence\\s1-20261130\\i03-05-gui\\poe-summary-receipt.json": "cc2ee3c57759d488e3f9e8a94c488497e8faad85813c09f4040f558cd56e38bf",
+    "C:\\RackClick_SVR\\evidence\\s1-20261130\\i03-05-gui\\poe-summary-browser.json": "cb8be205829c4ea3b64dcf37b6c3e22f591596fe732a29693795ebdf8614a4ca",
+    "C:\\RackClick_SVR\\evidence\\s1-20261130\\i03-05-gui\\matrix-receipt.json": "8a01509982f8dc5483e118e4d4ae5cb07c76f67caeebf03143e2f70bea89d7fe",
+    "C:\\RackClick_SVR\\evidence\\s1-20261130\\i03-05-gui\\matrix-browser.json": "31fc3b900452268b125778ef7dc13edd0d9d94406cad59c6cf4f6b594b4097d1",
+    "C:\\RackClick_SVR\\evidence\\s1-20261130\\i03-05-gui\\matrix-checks.json": "8f4ea647edc9cb645727c7df5324a31fc62b5f1c68d3a3e1e0ca7ff1a9483f44",
+    "C:\\RackClick_SVR\\evidence\\s1-20261130\\i03-05-gui\\FUENTES-Y-COMANDOS.json": "9f86742a7a4f4e612730b712de2c5cdb2bb099e47ed1d619983f6697b0989774",
+    "C:\\RackClick_SVR\\evidence\\s1-20261130\\i03-059-063-cierre\\COBERTURA.json": "6d6fc978a8d4925e7977b42f1ba96e780abd69f4ace4f439b9ad5b1dfad44e28"
+  },
+  "limits": [
+    "No product edits, PostgreSQL/HTTP/GUI/CLR/build/install/QA/D/VM executed by this reviewer.",
+    "Definition tables are read C# analysis, not new CLR executions.",
+    "GUI evidence and six partial viewport screenshots read/inspected; not a new reviewer GUI run.",
+    "Technical checkpoint verdict separate from installed integration and Wascar acceptance."
+  ]
+}

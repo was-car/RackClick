@@ -1,0 +1,165 @@
+{
+  "result": "PASS",
+  "browser": "Edg/158.0.4370.45",
+  "platform": "win32",
+  "checks": [
+    "Selected user UUID → User memberships: both homonymous user groups remain distinct options; shared target is the selected user, no assignment submitted.",
+    "Same selected user → Effective permissions: actual query shows four explicit source grants, two user-group UUIDs, one customer and global read without global administration; no cg2 inheritance.",
+    "Four trusted native pointer link clicks traverse u1→cg1→u2→cg1→u1; every destination UUID/type and focus on relationGroupId are asserted. Both homonymous groups retain their own members/grants.",
+    "Two homonymous customer groups share the same literal client UUID; cg2 has zero source/grant entries, cg1 has exactly two. Type changes clear selection; literal markup never creates DOM elements; zero administrative writes."
+  ],
+  "responses": [
+    {
+      "path": "/",
+      "status": 200
+    },
+    {
+      "path": "/app.css",
+      "status": 200
+    },
+    {
+      "path": "/vendor/react.production.min.js",
+      "status": 200
+    },
+    {
+      "path": "/vendor/react-dom.production.min.js",
+      "status": 200
+    },
+    {
+      "path": "/app.js",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/ibm-plex-sans-latin-400-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/space-grotesk-latin-600-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/ibm-plex-mono-latin-400-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/assets/fonts/ibm-plex-sans-latin-600-normal.woff2",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 401
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 404
+    },
+    {
+      "path": "/api/v1/auth/login",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/systemhaus",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/customers",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/port-colors",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/mfa",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/preferences",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/me/category-colors",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/users",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/users",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/users",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/users",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/users",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/inventory-data",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/users",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/customers",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/capabilities",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/user-groups",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/customer-groups",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/users/d18a5644-c8a0-4ce9-ba57-896c4e3b6fad/mfa",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/users",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/customer-groups",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/customers",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/user-groups",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/users/d18a5644-c8a0-4ce9-ba57-896c4e3b6fad/effective-permissions",
+      "status": 200
+    }
+  ],
+  "jsExceptions": [],
+  "limits": [
+    "Synthetic isolated SQL fixtures and real HTTP/Edge only. No Wascar QA, Windows reboot or full RC9 parity."
+  ]
+}

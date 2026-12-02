@@ -55,7 +55,7 @@ public sealed partial class InventoryStore
         var body=Object(input);DataKeys(body,"contentBase64");var archive=DecodeInventoryData(String(body,"contentBase64"));
         await ValidateDataCatalog(db,tx,archive,ct);
         await DataAuthority(db,tx,actor,"preview",ct);await tx.CommitAsync(ct);
-        return new { archiveSha256=archive.Sha256,byteLength=archive.Bytes.Length,counts=archive.Counts,format=InventoryDataFormat,schemaVersion=48 };
+        return new { archiveSha256=archive.Sha256,byteLength=archive.Bytes.Length,counts=archive.Counts,format=DataArchiveFormat(archive),schemaVersion=archive.HasTopology?51:48 };
     }
     private static async Task ValidateDataCatalog(NpgsqlConnection db,NpgsqlTransaction tx,ParsedInventoryData archive,CancellationToken ct)
     {
@@ -84,9 +84,9 @@ public sealed partial class InventoryStore
                 result.Action is not ("backup" or "restore" or "demo50") || (result.Action=="backup")!=(result.Archive is not null)) throw new DomainError(404,"not_found");
             if(result.Archive is {} archive)
             {
-                if(archive.Format!=InventoryDataFormat || archive.Filename!=$"rackclick-inventory-backup-{result.OperationId:D}.json" || archive.ContentType!="application/json; charset=utf-8" || archive.Encoding!="utf-8" || archive.ByteLength is <1 or >InventoryDataMaximumBytes) throw new DomainError(404,"not_found");
+                if(archive.Format is not (InventoryDataFormat or InventoryDataTopologyFormat) || archive.Filename!=$"rackclick-inventory-backup-{result.OperationId:D}.json" || archive.ContentType!="application/json; charset=utf-8" || archive.Encoding!="utf-8" || archive.ByteLength is <1 or >InventoryDataMaximumBytes) throw new DomainError(404,"not_found");
                 var parsed=DecodeInventoryData(archive.ContentBase64);
-                if(parsed.Sha256!=archive.Sha256 || parsed.Bytes.Length!=archive.ByteLength || parsed.Counts!=result.Counts) throw new DomainError(404,"not_found");
+                if(DataArchiveFormat(parsed)!=archive.Format || parsed.Sha256!=archive.Sha256 || parsed.Bytes.Length!=archive.ByteLength || parsed.Counts!=result.Counts) throw new DomainError(404,"not_found");
             }
             return result;
         }
@@ -142,22 +142,8 @@ public sealed partial class InventoryStore
             if(action=="backup")
             {
                 // All existing customer revisions remain shared-locked through snapshot, audit and commit.
-                var rowCounts=await DataCounts(db,tx,actor,ct);
-                long rows=(long)rowCounts.Customers+rowCounts.Sites+rowCounts.Buildings+rowCounts.Rooms+rowCounts.Racks+rowCounts.Devices+rowCounts.PortGroups+rowCounts.Ports+rowCounts.Connections;
-                if(rows>InventoryDataMaximumRows) throw new DomainError(422,"inventory_archive_too_large");
-                var exported=new JsonArray();int snapshotBytes=0;
-                foreach(var customer in customers)
-                {
-                    string text=await Snapshot(db,tx,actor,customer.Id,ct);
-                    snapshotBytes=checked(snapshotBytes+System.Text.Encoding.UTF8.GetByteCount(text));
-                    if(snapshotBytes>InventoryDataMaximumBytes) throw new DomainError(422,"inventory_archive_too_large");
-                    var snapshot=JsonNode.Parse(text)!.AsObject();var inventory=new JsonObject();
-                    foreach(string collection in DataCollections) inventory[collection]=snapshot[collection]!.DeepClone();
-                    exported.Add(new JsonObject { ["id"]=customer.Id.ToString("D"),["name"]=customer.Name,["revision"]=customer.Revision,["inventory"]=inventory });
-                }
-                var archive=new JsonObject { ["formatVersion"]=1,["kind"]="RackClickInventoryBackup",["schemaVersion"]=48,["createdAt"]=DateTimeOffset.UtcNow.ToString("O"),["customers"]=exported };
-                var parsed=ParseInventoryData(JsonSerializer.SerializeToUtf8Bytes(archive,Json));counts=parsed.Counts;
-                artifact=new(InventoryDataFormat,$"rackclick-inventory-backup-{operation:D}.json","application/json; charset=utf-8","utf-8",parsed.Bytes.Length,parsed.Sha256,Convert.ToBase64String(parsed.Bytes));
+                var backup=await BuildInventoryDataBackup(db,tx,actor,customers,operation,ct);
+                counts=backup.Data.Counts;artifact=backup.Archive;
             }
             else
             {
@@ -168,7 +154,8 @@ public sealed partial class InventoryStore
                 await Exec(db,tx,"UPDATE systemhaus SET revision=@next WHERE id=@house",ct,("next",next),("house",actor.HouseId));
             }
             var result=new InventoryDataResult("inventoryData",action,requestId,operation,next,counts,artifact);
-            var metadata=JsonSerializer.Serialize(new { action,sourceRevision=revision,systemhausRevision=next,counts,format=InventoryDataFormat,byteLength=artifact?.ByteLength ?? imported?.Bytes.Length,sha256=artifact?.Sha256 ?? imported?.Sha256 },Json);
+            string archiveFormat = artifact?.Format ?? (imported is null ? InventoryDataFormat : DataArchiveFormat(imported));
+            var metadata=JsonSerializer.Serialize(new { action,sourceRevision=revision,systemhausRevision=next,counts,format=archiveFormat,byteLength=artifact?.ByteLength ?? imported?.Bytes.Length,sha256=artifact?.Sha256 ?? imported?.Sha256 },Json);
             await Exec(db,tx,"INSERT INTO audit_event(id,systemhaus_id,actor_id,request_id,action,resource_id,before_json,after_json) VALUES(@operation,@house,@actor,@request,@action,@house,NULL,CAST(@metadata AS jsonb))",ct,
                 ("operation",operation),("house",actor.HouseId),("actor",actor.Id),("request",requestId),("action","inventory.data."+action),("metadata",metadata));
             await Exec(db,tx,"INSERT INTO operation(systemhaus_id,actor_id,request_id,request_hash,result_json) VALUES(@house,@actor,@request,@hash,CAST(@result AS jsonb))",ct,
@@ -183,7 +170,30 @@ public sealed partial class InventoryStore
         { throw new DomainError(409,"inventory_data_conflict"); }
     }
 
-    private static async Task InsertInventoryData(NpgsqlConnection db,NpgsqlTransaction tx,Actor actor,ParsedInventoryData archive,CancellationToken ct)
+    private static async Task<(ParsedInventoryData Data,InventoryDataArchive Archive)> BuildInventoryDataBackup(
+        NpgsqlConnection db,NpgsqlTransaction tx,Actor actor,IReadOnlyList<(Guid Id,string Name,long Revision)> customers,Guid operation,CancellationToken ct)
+    {
+        var rowCounts=await DataCounts(db,tx,actor,ct);
+        long rows=(long)rowCounts.Customers+rowCounts.Sites+rowCounts.Buildings+rowCounts.Rooms+rowCounts.Racks+rowCounts.Devices+rowCounts.PortGroups+rowCounts.Ports+rowCounts.Connections;
+        if(rows>InventoryDataMaximumRows) throw new DomainError(422,"inventory_archive_too_large");
+        var exported=new JsonArray();int snapshotBytes=0;
+        foreach(var customer in customers)
+        {
+            string text=await Snapshot(db,tx,actor,customer.Id,ct);
+            snapshotBytes=checked(snapshotBytes+System.Text.Encoding.UTF8.GetByteCount(text));
+            if(snapshotBytes>InventoryDataMaximumBytes) throw new DomainError(422,"inventory_archive_too_large");
+            var snapshot=JsonNode.Parse(text)!.AsObject();var inventory=new JsonObject();
+            foreach(string collection in DataCollections) inventory[collection]=snapshot[collection]!.DeepClone();
+            exported.Add(new JsonObject { ["id"]=customer.Id.ToString("D"),["name"]=customer.Name,["revision"]=customer.Revision,["inventory"]=inventory });
+        }
+        bool hasTopology=exported.Any(c=>c!["inventory"]!["devices"]!.AsArray().Any(d=>d!["properties"]!.AsObject().ContainsKey(InternalTopologyKey)));
+        var archive=new JsonObject { ["formatVersion"]=hasTopology?2:1,["kind"]="RackClickInventoryBackup",["schemaVersion"]=hasTopology?51:48,["createdAt"]=DateTimeOffset.UtcNow.ToString("O"),["customers"]=exported };
+        if(hasTopology) archive["features"]=new JsonArray("internalTopologyV1");
+        var parsed=ParseInventoryData(JsonSerializer.SerializeToUtf8Bytes(archive,Json));
+        return(parsed,new(DataArchiveFormat(parsed),$"rackclick-inventory-backup-{operation:D}.json","application/json; charset=utf-8","utf-8",parsed.Bytes.Length,parsed.Sha256,Convert.ToBase64String(parsed.Bytes)));
+    }
+
+    private static async Task InsertInventoryData(NpgsqlConnection db,NpgsqlTransaction tx,Actor actor,ParsedInventoryData archive,CancellationToken ct,bool createCustomers=true)
     {
         // The mapping is closed source code. External identifiers, values and JSON are exclusively parameters.
         (string Collection,string Table,string[] Fields)[] mapping=[
@@ -199,7 +209,7 @@ public sealed partial class InventoryStore
         foreach(var node in archive.Customers)
         {
             var customer=node!.AsObject();Guid id=Id(customer,"id");
-            await Exec(db,tx,"INSERT INTO customer(id,systemhaus_id,name,revision) VALUES(@id,@house,@name,@revision)",ct,("id",id),("house",actor.HouseId),("name",String(customer,"name")),("revision",DataRevision(customer)));
+            if(createCustomers) await Exec(db,tx,"INSERT INTO customer(id,systemhaus_id,name,revision) VALUES(@id,@house,@name,@revision)",ct,("id",id),("house",actor.HouseId),("name",String(customer,"name")),("revision",DataRevision(customer)));
             var inventory=customer["inventory"]!.AsObject();
             foreach(var item in mapping)
             {

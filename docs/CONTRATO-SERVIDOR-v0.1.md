@@ -1,3 +1,7 @@
+## Aclaración técnica vigente · 01.12.2026 · §6 / A-04
+
+Los30d de operaciones son conservación mínima, no TTL de borrado. La candidata actual no purga recibos, fences, auditoría ni evidencias de compensación. Consulta/replay sujetos a autorización actual mientras existan registros íntegros; una futura reducción requiere protocolo antireplay y revisión de conservación. No hay garantía histórica tras pérdida total de testigos o restauración anterior al commit. [Política y manual](POLITICA-A04-RETENCION-Y-CORRELACION.md). El contrato histórico de abajo se conserva.
+
 # RackClick · Contrato del servidor v0.1
 
 **Implementación180–185:** [compensaciónPoE/watts](API-COMPENSACION-POE-S1.md) amplía exclusivamente último ports.update propio. Inversa exacta por fila de seis campos y aliasRJ45 derivado, incluidas combinaciones legacy; familia/roles/properties/cables inmutables. Misma autorización/revisión/igualdad completa y validaciónpower. [GUI/QA59](GUI-COMPENSACION-POE-S1.md), [pruebas](../evidence/s1-20261017/seis-tandas-180-185/CIERRE.md). Undo/redo general sigue pendiente. Registros siguientes históricos.
