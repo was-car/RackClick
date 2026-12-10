@@ -217,3 +217,24 @@
 .rc-internal-topology [data-internal-saved] { padding-inline-start:1.3rem; }
 .rc-internal-topology [data-internal-trace-path] { padding:.6rem; margin-block:.6rem; border-inline-start:3px solid var(--accent,#38bdf8); }
 .rc-internal-topology [data-internal-hop] { margin-block:.6rem; }
+.ir-client-tree button { overflow-wrap:anywhere; }
+.rc-port-description { margin: 0 12px 12px; color: var(--ir-text); }
+.rc-port-description summary { cursor: pointer; }
+.rc-port-description p { white-space: pre-line; overflow-wrap: anywhere; }
+/* HTTPS certificate inspection in the existing administration dashboard. */
+.rc-https-certificates header{flex-wrap:wrap;gap:12px}
+.rc-https-certificates header h1{margin-inline-end:auto}
+.rc-https-content{display:grid;max-width:1120px;gap:16px;align-items:start}
+.rc-https-content>.rc-detail{max-width:none;min-width:0}
+.rc-https-content dl{display:grid;grid-template-columns:minmax(8rem,38%) minmax(0,1fr);gap:14px 12px}
+.rc-https-content dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.rc-https-fields:not([hidden]){display:grid;gap:12px}
+.rc-https-fields label{display:grid;gap:4px}
+.rc-https-fields input{min-width:0;max-width:100%;width:100%;box-sizing:border-box}
+.rc-https-upload h2,.rc-https-upload h3{margin:0 0 12px}
+.rc-https-upload dl{margin:0}
+.rc-https-upload code{overflow-wrap:anywhere}
+.rc-https-help summary{cursor:pointer;font-weight:600}
+.rc-https-help li{margin-block:8px;overflow-wrap:anywhere}
+@media(min-width:1200px){.rc-https-content{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.rc-https-info{grid-area:1 / 1}.rc-https-help,.rc-https-upload{grid-area:1 / 2}}
+@media(max-width:600px){.rc-https-content dl{grid-template-columns:minmax(0,1fr);gap:2px}.rc-https-content dd+dt{margin-top:10px}}

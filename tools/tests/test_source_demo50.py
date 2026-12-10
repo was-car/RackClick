@@ -1,4 +1,4 @@
-"""Pure checks for the schema51 source preview; never starts PostgreSQL or Edge."""
+"""Pure checks for the schema52 source preview; never starts PostgreSQL or Edge."""
 import importlib.util
 import json
 import os
@@ -18,21 +18,21 @@ if spec:spec.loader.exec_module(demo)
 
 class PreviewTests(unittest.TestCase):
     def api(self):
-        self.assertIsNotNone(demo,'A schema51 source-demo50 entrypoint must exist')
+        self.assertIsNotNone(demo,'A schema52 source-demo50 entrypoint must exist')
         return demo
 
     def fixture(self,root):
         d=self.api()
         for folder in ('development/server/database','development/frontend','development/hardware','development/examples/demo50-trilingual03','tools','reference'):
             (root/folder).mkdir(parents=True,exist_ok=True)
-        for n in range(1,52):(root/'development/server/database'/f'{n:03}-fixture.sql').write_text('-- fixture\n')
+        for n in range(1,53):(root/'development/server/database'/f'{n:03}-fixture.sql').write_text('-- fixture\n')
         (root/'global.json').write_text('{}');(root/'development/toolchain.lock.json').write_text('{}')
         (root/'tools/start_demo50.py').write_text('# synthetic launcher\n');(root/'reference'/d.REFERENCE).write_text('synthetic reference')
         source={p.relative_to(root).as_posix():d.digest(p) for p in root.rglob('*') if p.is_file()}
         build=root/'.local/source-demo50/builds'/('a'*32);build.mkdir(parents=True)
         for name in d.expected_output_paths(root):
             p=build/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(('fixture '+name).encode())
-        receipt={'kind':'RackClickSourceDemo50Build','schemaVersion':1,'schema':51,
+        receipt={'kind':'RackClickSourceDemo50Build','schemaVersion':1,'schema':52,
                  'files':{n:d.digest(build/n) for n in d.expected_output_paths(root)},'sourceFiles':source}
         (build/'BUILD.json').write_text(json.dumps(receipt))
         return build,receipt
@@ -76,14 +76,22 @@ class PreviewTests(unittest.TestCase):
                 else:(root/'development/server/NewFeature.cs').write_text('// new compiled source\n')
                 with self.assertRaisesRegex(RuntimeError,'source_changed'):d.validate_build(build,root)
 
-    def test_exact_complete_profile_has_79_files_and_51_sql(self):
+    def test_exact_complete_profile_has_80_files_and_52_sql(self):
         d=self.api()
         with tempfile.TemporaryDirectory() as tmp:
             build,_=self.fixture(Path(tmp));names=d.expected_output_paths(Path(tmp))
-            self.assertEqual(len(names),79)
-            self.assertEqual(sum(n.startswith('server/database/') for n in names),51)
+            self.assertEqual(len(names),80)
+            self.assertEqual(sum(n.startswith('server/database/') for n in names),52)
             self.assertIn('server/RackClick.Server.exe',names)
-            self.assertEqual(d.validate_build(build,Path(tmp))['schema'],51)
+            self.assertEqual(d.validate_build(build,Path(tmp))['schema'],52)
+
+    def test_schema51_sources_cannot_produce_a_current_preview(self):
+        d=self.api()
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);self.fixture(root)
+            (root/'development/server/database/052-fixture.sql').unlink()
+            with self.assertRaisesRegex(RuntimeError,'source_schema52_required'):
+                d.expected_output_paths(root)
 
     def test_missing_and_modified_output_are_rejected_before_lab(self):
         d=self.api()
@@ -131,7 +139,7 @@ class PreviewTests(unittest.TestCase):
 
     def test_manifest_schema_and_top_level_contract_are_closed(self):
         d=self.api()
-        for key,value in (('schema',48),('schemaVersion',999),('kind','other'),('unexpected',True)):
+        for key,value in (('schema',51),('schema',48),('schemaVersion',999),('kind','other'),('unexpected',True)):
             with self.subTest(key=key),tempfile.TemporaryDirectory() as tmp:
                 root=Path(tmp);build,receipt=self.fixture(root);receipt[key]=value;(build/'BUILD.json').write_text(json.dumps(receipt))
                 with self.assertRaisesRegex(RuntimeError,'build_manifest'):d.validate_build(build,root)

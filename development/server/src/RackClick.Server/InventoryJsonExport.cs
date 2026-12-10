@@ -19,7 +19,7 @@ public sealed record InventoryJsonExportStatus(string State, Guid CustomerId, Gu
 
 public sealed partial class InventoryStore
 {
-    private const string InventoryJsonFormat = "RackClickInventory-v1", InventoryJsonTopologyFormat = "RackClickInventory-v2", InventoryJsonContentType = "application/json; charset=utf-8";
+    private const string InventoryJsonFormat = "RackClickInventory-v1", InventoryJsonTopologyFormat = "RackClickInventory-v2", InventoryJsonProfileFormat="RackClickInventory-v3", InventoryJsonContentType = "application/json; charset=utf-8";
     private const int InventoryJsonMaximumBytes = 4 * 1024 * 1024, InventoryJsonMaximumRows = 100000;
     private static readonly string[] InventoryJsonCollections = ["sites", "buildings", "rooms", "racks", "devices", "portGroups", "ports", "connections"];
 
@@ -35,7 +35,7 @@ public sealed partial class InventoryStore
         { throw new DomainError(422, "request_invalid"); }
     }
 
-    private static byte[] BuildInventoryJson(Guid customer, long revision, string snapshot, out int rowCount)
+    private static byte[] BuildInventoryJson(Guid customer, long revision, string snapshot, out int rowCount,CustomerDocumentProfile? profile=null)
     {
         if (Encoding.UTF8.GetByteCount(snapshot) > InventoryJsonMaximumBytes) throw new DomainError(422, "report_too_large");
         var source = JsonNode.Parse(snapshot)!.AsObject();
@@ -54,7 +54,13 @@ public sealed partial class InventoryStore
         bool topology = inventory["devices"]!.AsArray().Any(d => d!["properties"]!.AsObject().ContainsKey(InternalTopologyKey));
         var archive = new JsonObject { ["formatVersion"] = topology ? 2 : 1, ["kind"] = "RackClickInventory", ["scope"] = "customer",
             ["customerId"] = customer.ToString("D"), ["revision"] = revision, ["inventory"] = inventory };
-        if (topology) archive["features"] = new JsonArray("internalTopologyV1");
+        if(profile is not null)
+        {
+            archive["formatVersion"]=3;
+            archive["documentProfile"]=JsonSerializer.SerializeToNode(profile,Json);
+            archive["features"]=DocumentArchiveFeatures(topology);
+        }
+        else if (topology) archive["features"] = new JsonArray("internalTopologyV1");
         byte[] bytes = JsonSerializer.SerializeToUtf8Bytes(archive, Json);
         if (bytes.Length > InventoryJsonMaximumBytes) throw new DomainError(422, "report_too_large");
         return bytes;
@@ -67,7 +73,7 @@ public sealed partial class InventoryStore
             var result = JsonSerializer.Deserialize<InventoryJsonExportResult>(json, Json);
             if (result is null || result.Kind != "inventoryExport" || result.CustomerId != customer || result.RequestId != request ||
                 result.OperationId == Guid.Empty || result.Revision < 1 || result.Archive is not { } archive ||
-                archive.Format is not (InventoryJsonFormat or InventoryJsonTopologyFormat) || archive.Scope != "customer" || archive.ContentType != InventoryJsonContentType ||
+                archive.Format is not (InventoryJsonFormat or InventoryJsonTopologyFormat or InventoryJsonProfileFormat) || archive.Scope != "customer" || archive.ContentType != InventoryJsonContentType ||
                 archive.Encoding != "utf-8" || archive.RowCount is < 0 or > InventoryJsonMaximumRows ||
                 archive.ByteLength is < 1 or > InventoryJsonMaximumBytes ||
                 archive.Filename != InventoryJsonFilename(customer, result.Revision)) throw new DomainError(404, "not_found");
@@ -110,9 +116,10 @@ public sealed partial class InventoryStore
                 return prior;
             }
             Revisions.Require(expected, revision);
-            byte[] bytes = BuildInventoryJson(customer, revision, await Snapshot(db, tx, actor, customer, ct), out int rows);
+            var profile=await CustomerDocumentProfile.ReadStored(db,tx,actor.HouseId,customer,ct);
+            byte[] bytes = BuildInventoryJson(customer, revision, await Snapshot(db, tx, actor, customer, ct), out int rows,profile);
             Guid operation = Guid.NewGuid();
-            string format = JsonNode.Parse(bytes)!["formatVersion"]!.GetValue<int>() == 2 ? InventoryJsonTopologyFormat : InventoryJsonFormat;
+            string format = "RackClickInventory-v"+JsonNode.Parse(bytes)!["formatVersion"]!.GetValue<int>();
             var artifact = new InventoryJsonArchive(format, "customer", InventoryJsonFilename(customer, revision),
                 InventoryJsonContentType, "utf-8", rows, bytes.Length, Convert.ToHexStringLower(SHA256.HashData(bytes)), Convert.ToBase64String(bytes));
             var result = new InventoryJsonExportResult("inventoryExport", customer, revision, requestId, operation, artifact);

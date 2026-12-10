@@ -1,7 +1,7 @@
 ﻿#requires -Version 5.1
 [CmdletBinding()]
-param([string]$InstallationId='', [string]$BindAddress='', [string]$AllowedSubnet='', [string]$PublicHost='', [int]$HttpsPort=0, [int]$PostgresPort=0, [switch]$EnsureRunning, [switch]$CheckOnly, [switch]$FunctionsOnly)
-# Standalone maintenance of an explicitly identified frozen 05 installation.
+param([string]$InstallationId='', [string]$BindAddress='', [string]$AllowedSubnet='', [string]$PublicHost='', [int]$HttpsPort=0, [int]$PostgresPort=0, [switch]$EnsureRunning, [switch]$CheckOnly, [switch]$FunctionsOnly, [switch]$RenewCertificate)
+# Standalone maintenance of an explicitly identified, pinned installation.
 # Original and restored instances are validated independently. No Windows network,
 # PostgreSQL credentials, database content, or installed product-code changes.
 function Stop-RcNetwork([string]$Code){throw (New-Object InvalidOperationException($Code))}
@@ -65,26 +65,41 @@ function Assert-RcNetworkReceipt($Receipt,$Plan){
 }
 function Assert-RcNetworkInstanceBinding($Receipt,$Profile,$Installation,$Deployment,$Instance,$Plan){
     Assert-RcNetworkReceipt $Receipt $Plan
+    $currentDeployment=(Get-RcNetworkExpectedSchema $Receipt) -eq 48
+    $instanceVersion=if($currentDeployment){3}else{1}
     $deploymentPath=Join-Path $Receipt.instancePath 'deployment';$instancePath=Join-Path $deploymentPath 'instance'
     if($Installation.schemaVersion-cnotin@(1,2)-or$Installation.kind-cne'RackClickPrivateInstallation'-or$Installation.state-cne'prepared'-or
        $Installation.rootPath-cne$Receipt.instancePath-or$Installation.deploymentId-cne$Deployment.id-or$Installation.deploymentSha256-cne$Profile.deploymentSha256-or
        $Deployment.schemaVersion-ne1-or$Deployment.kind-cne'RackClickPrivateDeployment'-or$Deployment.state-cne'prepared'-or
        $Deployment.rootPath-cne$deploymentPath-or$Profile.deploymentPath-cne$deploymentPath-or$Instance.rootPath-cne$instancePath-or
        $Instance.stagePath-cne(Join-Path $deploymentPath 'distribution')-or$Instance.id-cne$Deployment.instanceId-or
-       $Instance.schemaVersion-ne1-or$Instance.kind-cne'RackClickLabInstance'-or$Instance.state-cne'initialized'-or
+       $Instance.schemaVersion-isnot[int]-or$Instance.schemaVersion-ne$instanceVersion-or$Instance.kind-cne'RackClickLabInstance'-or$Instance.state-cne'initialized'-or
        $Instance.stageManifestSha256-cne$Deployment.stageManifestSha256-or$Instance.stageReceiptSha256-cne$Deployment.stageReceiptSha256){Stop-RcNetwork 'network_installation_hash_mismatch'}
+    if($currentDeployment -and $Instance.backupRole -cne ('rc_backup_'+$Instance.id.Replace('-',''))){Stop-RcNetwork 'network_installation_hash_mismatch'}
     if(($Instance.httpPort-isnot[int]-and$Instance.httpPort-isnot[long])-or($Instance.postgresPort-isnot[int]-and$Instance.postgresPort-isnot[long])-or
        $Instance.httpPort-ne$Plan.httpsPort-or$Instance.postgresPort-ne$Plan.postgresPort-or([uri]$Profile.publicOrigin).Port-ne$Plan.httpsPort){Stop-RcNetwork 'network_ports_not_supported'}
 }
 function Get-RcNetworkExpectedSchema($Receipt){
     if($null-eq$Receipt.PSObject.Properties['applicationSchemaVersion']){return 14}
-    if($Receipt.applicationSchemaVersion-isnot[int]-or$Receipt.applicationSchemaVersion-notin@(14,15,43)){Stop-RcNetwork 'network_configuration_binding_invalid'}
+    if($Receipt.applicationSchemaVersion-isnot[int]-or$Receipt.applicationSchemaVersion-notin@(14,15,43,48)){Stop-RcNetwork 'network_configuration_binding_invalid'}
     return $Receipt.applicationSchemaVersion
+}
+function Assert-RcNetworkPayloadProfile([string]$Digest,$Receipt){
+    $schema=Get-RcNetworkExpectedSchema $Receipt
+    if($schema -eq 48){
+        # Exact manifests for Online19, Online20, and the W-03 laboratory build.
+        if($Digest -cin @(
+            'bc10fe083d590c619e53b6ccf9a6ea115f5617ae5bddb0e59fb837b459b75854',
+            '0667f953c705e4089d605ced2ae7c541f960120965ddbe08fa2fcf856e71382a',
+            '14ae8f2a5a09c9c2ac1e7ab4d5db8b837727811d8a77ea49f3884147371f13e3'
+        )){return}
+    }elseif($Digest -ceq '112e902e11f8ef3826bc938f8a0c23fcd9bff9dac5ec1a60bc2dc7f0248cca17'){return}
+    Stop-RcNetwork 'network_frozen_payload_mismatch'
 }
 function Assert-RcNetworkMfaProfile($Profile,$Receipt){
     . (Join-Path $PSScriptRoot 'RackClick.MfaRuntime.ps1')
     try{$mfa=Get-ServerMfaProfile -Manifest $Profile -InstallationId $Receipt.installationId}catch{Stop-RcNetwork 'network_configuration_binding_invalid'}
-    if((Get-RcNetworkExpectedSchema $Receipt)-in@(15,43)-and-not$mfa.enabled){Stop-RcNetwork 'network_configuration_binding_invalid'}
+    if((Get-RcNetworkExpectedSchema $Receipt)-in@(15,43,48)-and-not$mfa.enabled){Stop-RcNetwork 'network_configuration_binding_invalid'}
 }
 function ConvertTo-RcNetworkConfiguration($Profile,$Config,$Receipt,$Tls,$Plan){
     Assert-RcNetworkMfaProfile $Profile $Receipt
@@ -111,7 +126,7 @@ function Import-RcNetworkHelpers($Context){
     $root=$Context.receipt.codeRoot;Assert-RcNetworkCodeAcl $root;$payload=Join-Path $root 'payload.json';Assert-RcNetworkCodeAcl $payload
     $stream=[IO.File]::Open($payload,'Open','Read','Read');$Context.codeLocks.Add($stream)|Out-Null
     $bytes=[IO.File]::ReadAllBytes($payload)
-    if((Get-RcNetworkHash $bytes)-cne'112e902e11f8ef3826bc938f8a0c23fcd9bff9dac5ec1a60bc2dc7f0248cca17'){Stop-RcNetwork 'network_frozen_payload_mismatch'}
+    Assert-RcNetworkPayloadProfile (Get-RcNetworkHash $bytes) $Context.receipt
     $manifest=[Text.Encoding]::UTF8.GetString($bytes)|ConvertFrom-Json;$seen=@{}
     foreach($file in $manifest.files){if($file.path-cmatch'^operators/[A-Za-z0-9_./-]+\.ps1$'-or$file.path-cmatch'^service/[A-Za-z0-9_.-]+\.dll$'){
         if($file.path-match'(^|/)\.\.?(/|$)'-or$seen.ContainsKey($file.path)){Stop-RcNetwork 'network_payload_path_invalid'};$seen[$file.path]=$true
@@ -195,6 +210,36 @@ function Suspend-RcNetwork($Context){
     if($Context.serviceWasRunning){$Context.stopRequested=$true;Stop-Service -Name $Context.receipt.serviceName -ErrorAction Stop;(Get-Service -Name $Context.receipt.serviceName).WaitForStatus('Stopped',[TimeSpan]::FromSeconds(110))}
     Test-RcNetworkStopped $Context
 }
+function Get-RcNetworkCertificateAddresses($Context){
+    $receipt=$Context['receipt']
+    $historicInstance='606b8c29-41de-4dc0-b63d-ade836000d9e'
+    $historicAddresses=@('192.168.178.141','192.168.250.78')
+    if($Context.plan.installationId -ceq $historicInstance -and $Context.plan.bindAddress -cin $historicAddresses -and
+       $null -ne $receipt -and $receipt.PSObject.Properties['installationId'] -and $receipt.installationId -ceq $historicInstance -and
+       $null -eq $receipt.PSObject.Properties['applicationSchemaVersion']){
+        return $historicAddresses
+    }
+    return $Context.plan.bindAddress
+}
+function Test-RcNetworkCertificateNames($Certificate,$Context){
+    $san=@($Certificate.Extensions|Where-Object {$_.Oid.Value -ceq '2.5.29.17'})
+    if($san.Count -ne 1){return $false}
+    $bytes=$san[0].RawData
+    $sequence=Get-HttpsDerElement $bytes 0 48
+    if($sequence.total -ne $bytes.Length){return $false}
+    $addresses=@(Get-RcNetworkCertificateAddresses $Context)
+    for($offset=$sequence.content;$offset -lt $bytes.Length;$offset+=$entry.total){
+        $tag=[int]$bytes[$offset]
+        $entry=Get-HttpsDerElement $bytes $offset $tag
+        $value=New-Object byte[] $entry.length
+        [Array]::Copy($bytes,$entry.content,$value,0,$value.Length)
+        if($tag -eq 135 -and $value.Length -eq 4 -and ([Net.IPAddress]::new($value)).ToString() -cin $addresses){continue}
+        if($tag -eq 130 -and $Context.plan.publicHost -cne $Context.plan.bindAddress -and
+           [Text.Encoding]::ASCII.GetString($value).Equals($Context.plan.publicHost,[StringComparison]::OrdinalIgnoreCase)){continue}
+        return $false
+    }
+    return $true
+}
 function New-RcNetworkTls($Context){
     $caKey=$null;$key=$null;$ca=$null;$server=$null;$unsigned=$null
     try{
@@ -206,9 +251,7 @@ function New-RcNetworkTls($Context){
         $req.CertificateExtensions.Add((New-Object Security.Cryptography.X509Certificates.X509BasicConstraintsExtension($false,$false,0,$true)));$req.CertificateExtensions.Add((New-Object Security.Cryptography.X509Certificates.X509KeyUsageExtension([Security.Cryptography.X509Certificates.X509KeyUsageFlags]160,$true)))
         $oids=New-Object Security.Cryptography.OidCollection;$null=$oids.Add((New-Object Security.Cryptography.Oid('1.3.6.1.5.5.7.3.1')));$req.CertificateExtensions.Add((New-Object Security.Cryptography.X509Certificates.X509EnhancedKeyUsageExtension($oids,$false)))
         $san=New-Object Security.Cryptography.X509Certificates.SubjectAlternativeNameBuilder
-        # These are the two VM addresses explicitly used by Wascar. Covering
-        # both once avoids rotating the local CA on every home/work switch.
-        $addresses=if($Context.plan.bindAddress-cin@('192.168.178.141','192.168.250.78')){@('192.168.178.141','192.168.250.78')}else{@($Context.plan.bindAddress)}
+        $addresses=Get-RcNetworkCertificateAddresses $Context
         foreach($address in $addresses){$san.AddIpAddress([Net.IPAddress]::Parse($address))}
         if($Context.plan.publicHost-cne$Context.plan.bindAddress){$san.AddDnsName($Context.plan.publicHost)};$req.CertificateExtensions.Add($san.Build($false))
         $serial=New-Object byte[] 16;$rng=[Security.Cryptography.RandomNumberGenerator]::Create();try{$rng.GetBytes($serial)}finally{$rng.Dispose()};$serial[0]=($serial[0]-band127)-bor1
@@ -223,6 +266,7 @@ function Test-RcNetworkRootTrusted([string]$Thumbprint,[string]$RootHash){
     try{$store.Open('ReadOnly');return @($store.Certificates|Where-Object{$_.Thumbprint-ceq$Thumbprint-and(Get-RcNetworkHash $_.RawData)-ceq$RootHash}).Count-eq1}finally{$store.Close()}
 }
 function Get-RcNetworkReusableTls($Context){
+    if ($Context['renewCertificate']) { return $null }
     $server=$null;$root=$null;$public=$null;$chain=$null;$password=$null
     try{
         $data=@{};foreach($pair in @(@('root','RootCA.cer'),@('public','server.cer'),@('pfx','server.pfx'))){$matches=@($Context.entries|Where-Object{$_.key-ceq$pair[0]});if($matches.Count-ne1){return $null};$data[$pair[1]]=$matches[0].snapshot.Bytes}
@@ -230,6 +274,7 @@ function Get-RcNetworkReusableTls($Context){
         $server=New-Object Security.Cryptography.X509Certificates.X509Certificate2($data['server.pfx'],$password,([Security.Cryptography.X509Certificates.X509KeyStorageFlags]::EphemeralKeySet))
         $root=New-Object Security.Cryptography.X509Certificates.X509Certificate2(,$data['RootCA.cer']);$public=New-Object Security.Cryptography.X509Certificates.X509Certificate2(,$data['server.cer'])
         $metadata=Assert-ServerCertificate $server $Context.plan.publicHost
+        if(!(Test-RcNetworkCertificateNames $server $Context)){return $null}
         if($root.HasPrivateKey-or$root.Thumbprint-cne$Context.receipt.trustedCaThumbprint-or$metadata.sha256-cne$Context.profile.certificate.certificateSha256-or$metadata.thumbprint-cne$Context.profile.certificate.thumbprint-or$metadata.expiresUtc-cne$Context.profile.certificate.expiresUtc-or(Get-RcNetworkHash $public.RawData)-cne$metadata.sha256){return $null}
         $constraints=@($root.Extensions|Where-Object{$_.Oid.Value-ceq'2.5.29.19'});if($constraints.Count-ne1-or-not(New-Object Security.Cryptography.X509Certificates.X509BasicConstraintsExtension($constraints[0],$constraints[0].Critical)).CertificateAuthority){return $null}
         $chain=New-Object Security.Cryptography.X509Certificates.X509Chain;$null=$chain.ChainPolicy.ExtraStore.Add($root)
@@ -374,7 +419,10 @@ function Find-RcNetworkPendingJournal($Context){
     }
     return ''
 }
-function Test-RcNetworkAlreadyConfigured($Context){return ($Context.profile.bindAddress-ceq$Context.plan.bindAddress-and$Context.profile.publicOrigin-ceq$Context.plan.publicOrigin-and$Context.receipt.publicOrigin-ceq$Context.plan.publicOrigin-and(Test-RcNetworkFirewallAddresses @($Context.firewall.local) @($Context.plan.bindAddress))-and(Test-RcNetworkFirewallAddresses @($Context.firewall.remote) @($Context.plan.allowedSubnet)))}
+function Test-RcNetworkAlreadyConfigured($Context){
+    if ($Context['renewCertificate']) { return $false }
+    return ($Context.profile.bindAddress-ceq$Context.plan.bindAddress-and$Context.profile.publicOrigin-ceq$Context.plan.publicOrigin-and$Context.receipt.publicOrigin-ceq$Context.plan.publicOrigin-and(Test-RcNetworkFirewallAddresses @($Context.firewall.local) @($Context.plan.bindAddress))-and(Test-RcNetworkFirewallAddresses @($Context.firewall.remote) @($Context.plan.allowedSubnet)))
+}
 function Assert-RcNetworkServiceUnchanged($Context){
     $observed=@(Get-CimInstance Win32_Service -Filter ("Name='"+$Context.receipt.serviceName+"'"))
     if($observed.Count-ne1-or$observed[0].PathName-cne$Context.serviceBinary-or
@@ -405,6 +453,9 @@ if($FunctionsOnly){return}
 # WinPS 5.1 serializes progress (including module first-use progress) as CLIXML
 # on redirected stderr. The launcher requires JSON stdout and empty stderr.
 $ProgressPreference='SilentlyContinue'
+# Stop-Service may emit localized waiting messages while SCM is stopping.
+# The command's only public output is its JSON receipt, including failures.
+$WarningPreference='SilentlyContinue'
 $ErrorActionPreference='Stop';Set-StrictMode -Version Latest
 $result=[ordered]@{schemaVersion=1;valid=$false;success=$false;exitCode=2;code='network_change_failed';stage='preflight';installationId=$InstallationId;databaseCredentialsChanged=$false;windowsNetworkChanged=$false;rollbackStatus='not_needed';productAdopted=$false}
 $context=$null;$operationLock=$null;$script:rcNetworkContext=$null;$originalModulePath=$env:PSModulePath
@@ -415,6 +466,7 @@ try{
     if(-not$CheckOnly){$operationLock=[IO.File]::Open((Join-Path $management 'network-maintenance.lock'),'OpenOrCreate','ReadWrite','None')}
     $pending=Find-RcNetworkPendingJournal @{plan=$plan;receipt=@{managementPath=$management}};if($pending){$result.journalDirectory=$pending;Stop-RcNetwork 'network_recovery_required'}
     $context=Get-RcNetworkContext $plan
+    $context.renewCertificate=[bool]$RenewCertificate
     $result.serviceName=$context.receipt.serviceName;$result.httpsPort=$plan.httpsPort;$result.postgresPort=$plan.postgresPort
     if($CheckOnly){$result.valid=$true;$result.exitCode=0;$result.code='network_check_passed';$result.stage='checked';$result.readiness='not_checked'}
     elseif(Test-RcNetworkAlreadyConfigured $context){
@@ -426,6 +478,7 @@ try{
         Assert-RcNetworkServiceUnchanged $context
         $context.credential=Read-SetupServiceCredential $context.receipt.managementPath;if((Resolve-RcNetworkSid $context.credential.UserName)-cne$context.receipt.serviceSid){Stop-RcNetwork 'network_account_unresolved'}
         $null=Invoke-RcNetworkTransaction $context;$result.valid=$true;$result.success=$true;$result.exitCode=0;$result.code='network_change_verified';$result.stage='committed';$result.publicOrigin=$plan.publicOrigin;$result.backupManifestSha256=$context.verifiedBackup.manifestSha256;$result.journalDirectory=$context.transactionDirectory;$result.rootCaChanged=-not$context.tls.reused;$result.readiness='ready'
+        if ($RenewCertificate) { $result.code='certificate_renewal_verified'; $result.certificateExpiresUtc=$context.tls.expiresUtc }
     }
 }catch{if($_.Exception.Message-cin(Get-RcNetworkCodes)){$result.code=$_.Exception.Message};if(-not$context){$context=$script:rcNetworkContext};if($context){$result.stage=$context.stage;$result.rollbackStatus=$context.rollbackStatus;if($context.ContainsKey('failureStage')){$result.failureStage=$context.failureStage};if($context.ContainsKey('rollbackErrors')){$result.rollbackErrors=$context.rollbackErrors};if($context.ContainsKey('transactionDirectory')){$result.journalDirectory=$context.transactionDirectory}};$cause=$_.Exception;for($n=0;$n-lt8-and$null-ne$cause.InnerException;$n++){$cause=$cause.InnerException};$result.errorHResult=$cause.HResult;if($cause-is[ComponentModel.Win32Exception]){$result.nativeErrorCode=$cause.NativeErrorCode};if($cause.GetType().FullName-cin@('System.InvalidOperationException','System.ArgumentException','System.IO.IOException','System.UnauthorizedAccessException','System.ComponentModel.Win32Exception','System.Security.SecurityException')){$result.errorType=$cause.GetType().FullName};$result.failureLine=$_.InvocationInfo.ScriptLineNumber}
 finally{if($context){Release-RcNetworkLocks $context;foreach($h in $context.codeLocks){$h.Dispose()};if($context.credential){$context.credential.Password.Dispose()};foreach($e in $context.entries){if($e.key-cin@('tls-password','pfx')){[Array]::Clear($e.snapshot.Bytes,0,$e.snapshot.Bytes.Length)}}};if($operationLock){$operationLock.Dispose()};[Environment]::SetEnvironmentVariable('PSModulePath',$originalModulePath,'Process')}

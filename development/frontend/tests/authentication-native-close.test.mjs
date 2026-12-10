@@ -8,21 +8,21 @@ const source=await readFile(new URL('../src/ServerApp.jsx',import.meta.url),'utf
 const start=source.indexOf(' function cancelMfa('),end=source.indexOf('\n }',start)+3;
 assert.ok(start>=0&&end>start);const body=source.slice(start,end);
 function harness(current){
- const calls=[],mfaPendingRef={current};
- const env={mfaPendingRef,setMfaPending:value=>calls.push(['visible',value]),api:{cancelAuthentication:()=>calls.push(['cancel'])},forget:()=>calls.push(['forget']),setError:value=>calls.push(['error',value]),ApiError:class extends Error{constructor(status,code){super(code);this.code=code;}}};
+ const calls=[],mfaPendingRef={current},returnToPassword={current:false};
+ const env={mfaPendingRef,returnToPassword,setMfaPending:value=>calls.push(['visible',value]),api:{cancelAuthentication:()=>calls.push(['cancel'])},forget:()=>calls.push(['forget']),setError:value=>calls.push(['error',value]),ApiError:class extends Error{constructor(status,code){super(code);this.code=code;}}};
  const fn=new Function('env','const {'+Object.keys(env).join(',')+'}=env;'+body+';return cancelMfa;')(env);
- return{invoke:fn,calls,mfaPendingRef};
+ return{invoke:fn,calls,mfaPendingRef,returnToPassword};
 }
 test('a late native close from an older dialog cannot cancel a newer challenge',()=>{
  const old={reject(){assert.fail('Old challenge already handled');}},next={reject(){assert.fail('New challenge must remain');}};
- const h=harness(next);h.invoke(old);assert.equal(h.mfaPendingRef.current,next);assert.deepEqual(h.calls,[]);
+ const h=harness(next);h.invoke(old);assert.equal(h.mfaPendingRef.current,next);assert.equal(h.returnToPassword.current,false);assert.deepEqual(h.calls,[]);
 });
 test('a close delivered after successful completion cannot clear the authenticated application',()=>{
  const h=harness(null);h.invoke({reject(){assert.fail('Completed challenge must not be rejected');}});assert.deepEqual(h.calls,[]);
 });
 test('cancelling the current dialog rejects only its challenge and returns to an unauthenticated view',()=>{
  let rejected;const current={reject:error=>{rejected=error;}};const h=harness(current);h.invoke(current);
- assert.equal(h.mfaPendingRef.current,null);assert.equal(rejected.code,'mfa_cancelled');assert.ok(h.calls.some(x=>x[0]==='cancel'));assert.ok(h.calls.some(x=>x[0]==='forget'));
+ assert.equal(h.mfaPendingRef.current,null);assert.equal(h.returnToPassword.current,true);assert.equal(rejected.code,'mfa_cancelled');assert.ok(h.calls.some(x=>x[0]==='cancel'));assert.ok(h.calls.some(x=>x[0]==='forget'));
 });
 
 function nameEffect(opener){

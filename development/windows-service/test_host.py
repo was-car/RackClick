@@ -1,9 +1,14 @@
 """Native Windows fixtures, private isolated directory; no SCM, elevation or PostgreSQL."""
-import hashlib, json, os, pathlib, subprocess, tempfile, time, sys
-focus = '--focus-immediate' in sys.argv
+import argparse, hashlib, json, os, pathlib, subprocess, tempfile, time
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--focus-immediate', action='store_true')
+parser.add_argument('--configuration', choices=('Debug', 'Release'), default='Debug')
+args = parser.parse_args()
+focus = args.focus_immediate
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-HOST = ROOT / 'development/windows-service/bin/Debug/net10.0-windows/RackClick.WindowsService.dll'
+HOST = ROOT / 'development/windows-service/bin' / args.configuration / 'net10.0-windows/RackClick.WindowsService.dll'
 DOTNET = ROOT / '.local/dotnet-10.0.401/dotnet.exe'
 work = pathlib.Path(tempfile.mkdtemp(prefix='rackclick-service-', dir=ROOT / '.local'))
 sid = subprocess.check_output(['whoami', '/user', '/fo', 'csv', '/nh'], text=True).strip().split(',')[1].strip('"')
@@ -91,6 +96,8 @@ for log in logs.glob('host-*.jsonl'):
     assert len({row['runId'] for row in rows}) == 1
     assert all(set(row) == {'timestamp','code','runId','exitCode'} for row in rows)
 if not focus: assert len(list(logs.glob('host-*.jsonl'))) >= 3
-report = dict(platform='Windows', scmInstalled=False, postgresExecuted=False, fixturePath=str(work), cases=results, limits=['SCM start/stop under real standard service account not executed'])
+report = dict(platform='Windows', configuration=args.configuration, hostSha256=hashlib.sha256(HOST.read_bytes()).hexdigest(),
+              scmInstalled=False, postgresExecuted=False, fixturePath=str(work), cases=results,
+              limits=['SCM start/stop under real standard service account not executed'])
 (work / 'result.json').write_text(json.dumps(report, indent=2), encoding='utf-8')
 print(json.dumps(report, indent=2))

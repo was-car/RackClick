@@ -10,7 +10,7 @@ namespace RackClick.Server;
 /// <summary>Pure, inventory-only conversion. Exact uploaded bytes belong to durable staging, never to this projection.</summary>
 public sealed partial class InventoryStore
 {
-    private sealed record ImportSource(string Format, JsonArray Sources, string[] BlockingCodes);
+    private sealed record ImportSource(string Format, JsonArray Sources, string[] BlockingCodes,JsonArray DocumentSources);
     private sealed record PreparedImport(ParsedInventoryData Archive, JsonArray CustomerPlan, JsonArray IdentityMap, string Format);
     private const string ImportEpoch = "1970-01-01T00:00:00Z";
     private static readonly string[] Rc9ImportTypes = ["rj45", "rj45_poe", "sfp", "sfp28", "qsfp", "mgmt", "console", "power", "usb_a", "usb_c"];
@@ -30,7 +30,7 @@ public sealed partial class InventoryStore
         {
             string kind = String(root, "kind");
             if (kind is not ("RackClickInventoryBackup" or "RackClickInventory" or "RackClickInventoryRack")) throw new DomainError(422, "import_source_kind_unsupported");
-            if (root["formatVersion"] is not JsonValue version || !version.TryGetValue<int>(out int number) || number is < 1 or > 2)
+            if (root["formatVersion"] is not JsonValue version || !version.TryGetValue<int>(out int number) || number is < 1 or > 3 || number==3 && kind=="RackClickInventoryRack")
                 throw new DomainError(422, "import_source_version_unsupported");
             return kind + "-v" + number;
         }
@@ -69,22 +69,22 @@ public sealed partial class InventoryStore
     {
         if (format.StartsWith("RackClickInventoryBackup-", StringComparison.Ordinal))
             return ParseInventoryData(JsonSerializer.SerializeToUtf8Bytes(root, Json));
-        bool topology = format.EndsWith("-v2", StringComparison.Ordinal);
+        int version=Integer(root,"formatVersion",1,3);
+        bool topology = ArchiveTopology(root,version);
         bool rack = format.StartsWith("RackClickInventoryRack-", StringComparison.Ordinal);
         string[] fields = rack ? ["formatVersion", "kind", "scope", "customerId", "rackId", "revision", "closure", "inventory"]
             : ["formatVersion", "kind", "scope", "customerId", "revision", "inventory"];
-        DataKeys(root, topology ? [.. fields, "features"] : fields);
+        DataKeys(root, version==3 ? [..fields,"features","documentProfile"] : version==2 ? [.. fields, "features"] : fields);
         if (String(root, "scope") != (rack ? "rack" : "customer")) throw new DomainError(422, "import_source_scope_unsupported");
         if (rack && (String(root, "closure") != InventoryRackClosure || root["inventory"] is not JsonObject rackInventory ||
             !Array(rackInventory, "racks", InventoryDataMaximumRows).Any(item => item is JsonObject row && Id(row, "id") == Id(root, "rackId"))))
-            throw new DomainError(422, "inventory_archive_invalid");
-        if (topology && !JsonNode.DeepEquals(root["features"], new JsonArray("internalTopologyV1")))
             throw new DomainError(422, "inventory_archive_invalid");
         var customers = new JsonArray(new JsonObject
         {
             ["id"] = Id(root, "customerId").ToString("D"), ["name"] = "Imported inventory", ["revision"] = DataRevision(root),
             ["inventory"] = root["inventory"]?.DeepClone()
         });
+        if(version==3)customers[0]!["documentProfile"]=root["documentProfile"]?.DeepClone();
         var parsed = ParseInventoryData(ImportArchiveBytes(customers, topology));
         if (rack)
         {
@@ -101,9 +101,22 @@ public sealed partial class InventoryStore
 
     private static byte[] ImportArchiveBytes(JsonArray customers, bool topology)
     {
-        var archive = new JsonObject { ["formatVersion"] = topology ? 2 : 1, ["kind"] = "RackClickInventoryBackup",
-            ["schemaVersion"] = topology ? 51 : 48, ["createdAt"] = ImportEpoch, ["customers"] = customers };
-        if (topology) archive["features"] = new JsonArray("internalTopologyV1");
+        return BuildPortableArchive(customers,topology,ImportEpoch);
+    }
+
+    private static byte[] BuildPortableArchive(JsonArray customers,bool topology,string createdAt)
+    {
+        bool profiles=customers.Any(row=>row!.AsObject().ContainsKey("documentProfile"));
+        return SerializePortableArchive(customers,topology,profiles,createdAt);
+    }
+
+    private static byte[] SerializePortableArchive(JsonArray customers,bool topology,bool profiles,string createdAt)
+    {
+        int version=profiles?3:topology?2:1;
+        var archive = new JsonObject { ["formatVersion"] = version, ["kind"] = "RackClickInventoryBackup",
+            ["schemaVersion"] = DataSchemaVersion(version), ["createdAt"] = createdAt, ["customers"] = customers };
+        if(version==3)archive["features"]=DocumentArchiveFeatures(topology);
+        else if (topology) archive["features"] = new JsonArray("internalTopologyV1");
         return JsonSerializer.SerializeToUtf8Bytes(archive, Json);
     }
 
@@ -135,7 +148,7 @@ public sealed partial class InventoryStore
 
     private static ImportSource InspectImportSource(byte[] bytes)
     {
-        var units = new JsonArray(); string format = "unsupported"; var codes = new HashSet<string>(StringComparer.Ordinal);
+        var units = new JsonArray();var documentSources=new JsonArray(); string format = "unsupported"; var codes = new HashSet<string>(StringComparer.Ordinal);
         try
         {
             var root = ImportObject(bytes); format = ImportFormat(root);
@@ -169,6 +182,8 @@ public sealed partial class InventoryStore
             }
             else
             {
+                foreach(var field in OfflineDocumentSources(root,format))
+                    documentSources.Add(new JsonObject{["key"]=field.Key,["label"]=field.Label});
                 var racks = ImportRc9Racks(root, format);
                 for (int index = 0; index < racks.Count; index++)
                 {
@@ -197,7 +212,7 @@ public sealed partial class InventoryStore
         catch (Exception error) when (error is JsonException or InvalidOperationException or ArgumentException or FormatException or OverflowException or KeyNotFoundException)
         { codes.Add("import_source_invalid"); }
         if (ImportDistinctNativeSourceKeys(units)) codes.Add("import_original_id_duplicate");
-        return new(format, units, codes.Order(StringComparer.Ordinal).ToArray());
+        return new(format, units, codes.Order(StringComparer.Ordinal).ToArray(),documentSources);
     }
 
     private static PreparedImport PrepareImportSource(byte[] bytes, Guid planId, JsonObject mapping)
@@ -262,7 +277,8 @@ public sealed partial class InventoryStore
             var build = new ImportBuild(planId); var customers = Array(mapping, "customers", 500); var assignments = Array(mapping, "assignments", InventoryDataMaximumRows);
             foreach (var item in customers)
             {
-                var row = item as JsonObject ?? throw new DomainError(422, "import_mapping_invalid"); DataKeys(row, "key", "name");
+                var row = item as JsonObject ?? throw new DomainError(422, "import_mapping_invalid");
+                DataKeys(row,!native && row.ContainsKey("documentSource") ? ["key","name","documentSource"] : ["key","name"]);
                 string key = Key(row, "key"), name = Names.Validate(String(row, "name"));
                 string id = build.Identity("customers", "destinationcustomer:" + key, key); var inventory = new JsonObject();
                 foreach (string collection in DataCollections) inventory[collection] = new JsonArray();
@@ -294,9 +310,21 @@ public sealed partial class InventoryStore
     {
         bool native = format.StartsWith("RackClickInventory", StringComparison.Ordinal);
         var build = ImportMapping(planId, mapping, units, native);
-        if (native) ImportNativeRows(ImportNativeArchive(root, format), build);
-        else ImportRc9Rows(root, ImportRc9Racks(root, format), build);
-        bool topology = native && format.EndsWith("-v2", StringComparison.Ordinal);
+        bool topology=false;
+        if (native)
+        {
+            var source=ImportNativeArchive(root, format);
+            topology=source.HasTopology;
+            ImportNativeRows(source, build);
+        }
+        else
+        {
+            ImportRc9Rows(root, ImportRc9Racks(root, format), build);
+            MapOfflineDocumentProfiles(root,format,mapping,build);
+        }
+        var destinationsWithProfile=build.Customers.Where(c=>c!["documentProfile"] is not null).Select(c=>Id(c!.AsObject(),"id")).ToHashSet();
+        foreach(var customer in build.CustomerPlan)
+            if(destinationsWithProfile.Contains(Id(customer!.AsObject(),"id")))customer["writesDocumentProfile"]=true;
         var validated = ParseInventoryData(ImportArchiveBytes(build.Customers, topology));
         return new(validated, build.CustomerPlan, build.IdentityMap, format);
     }
@@ -307,6 +335,7 @@ public sealed partial class InventoryStore
         {
             var source = item!.AsObject(); string sourceKey = "nativecustomer:" + Id(source, "id").ToString("D");
             var destination = build.Destinations[String(build.Assignments[sourceKey], "customerKey")];
+            if(source["documentProfile"] is {} profile)destination["documentProfile"]=profile.DeepClone();
             build.AddIdentity("customers", sourceKey, Id(source, "id").ToString("D"), String(destination, "id"));
             var inventory = source["inventory"]!.AsObject();
             foreach (string collection in DataCollections)

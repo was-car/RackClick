@@ -83,6 +83,11 @@ try {
  const actor=await currentIdentity();assert.ok(actor);
  checks.push('Synthetic actor completes initial enrollment before any operation.');
 
+ if (process.env.RACKCLICK_TEST_P09_NOTICES==='1') {
+  stage='p09_change_channel';
+  const {verifyExpiredNoticeSession}=await import('./p09-expired-notice.mjs');
+  await verifyExpiredNoticeSession({tab,username,password,currentIdentity,confirmFactor,actor,checks,responses,out});
+ } else {
  stage='user_creation';await tab.click('[data-admin-users]');
  await tab.wait(`(()=>{const n=document.querySelector('[name=newUsername]');return n&&!n.matches(':disabled')&&!n.form.querySelector('button[type=submit]').matches(':disabled')})()`,'user creation initial load complete');
  await tab.field('[name=newUsername]','reauth.synthetic.pending');await tab.field('[name=newPassword]',password);
@@ -125,6 +130,12 @@ try {
  assert.equal(postCount('/api/v1/me/preferences'),initialPreferences);
  assert.ok(await privateStorageCheck(tab,secret));assert.equal(exceptions.length,0);
  checks.push('Expired preferences reauth waits for MFA, retains same actor and pending intention, performs no automatic setting write and allows explicit lookup/cancel.');
+ if(process.env.RACKCLICK_TEST_P08_FAVORITE==='1'){
+  stage='p08_favorite_mfa';
+  const {verifyFavoriteThroughMfa}=await import('./p08-favorite-mfa-focus.mjs');
+  await verifyFavoriteThroughMfa({tab,password,currentIdentity,logoutCookie,confirmFactor,loseBeforeCommit,postCount,actor,checks});
+ }
+ }
  const report={result:'PASS',checks,requests,responses,provider:'synthetic-test-DI',transport:'real-Kestrel-loopback-HTTP',serviceTokenTested:false,productionOrQaEnabled:false};
  await writeFile(path.join(out,'browser-mfa-reauthentication-result.json'),JSON.stringify(report,null,2)+'\n');
  console.log(JSON.stringify({result:'PASS',checks:checks.length}));

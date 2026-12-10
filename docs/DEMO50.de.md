@@ -1,4 +1,4 @@
-> **Aktuelle Vorschau mit Schema51:** die [bebilderte Anleitung](ERSTE-SCHRITTE.de.md) und den neuen Demo50-Starter verwenden. Der unten beschriebene eigenständige ältere Lader bleibt historisch und wird nicht auf51 erweitert. Die ursprünglichen Inventardateien bleiben unverändert.
+> **Aktuelle Vorschau mit Schema52:** die [bebilderte Anleitung](ERSTE-SCHRITTE.de.md) und den neuen Demo50-Starter verwenden. Der unten beschriebene eigenständige ältere Lader bleibt historisch und wird nicht auf51 erweitert. Die ursprünglichen Inventardateien bleiben unverändert.
 
 # Optionale Inventarsammlung mit 50 synthetischen Kunden
 

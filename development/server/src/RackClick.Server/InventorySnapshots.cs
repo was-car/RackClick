@@ -85,8 +85,9 @@ public sealed partial class InventoryStore
                 await RequireReportAuthorization(db,tx,actor,customer,ct);await tx.CommitAsync(ct);return prior;
             }
             await OperationCancellation.EnsureNotCanceled(db,tx,actor,request,digest,ct);Revisions.Require(expected,revision);
-            byte[] bytes=BuildInventoryJson(customer,revision,await Snapshot(db,tx,actor,customer,ct),out int rows);
-            string format=JsonNode.Parse(bytes)!["formatVersion"]!.GetValue<int>()==2?InventoryJsonTopologyFormat:InventoryJsonFormat;
+            var profile=await CustomerDocumentProfile.ReadStored(db,tx,actor.HouseId,customer,ct);
+            byte[] bytes=BuildInventoryJson(customer,revision,await Snapshot(db,tx,actor,customer,ct),out int rows,profile);
+            string format="RackClickInventory-v"+JsonNode.Parse(bytes)!["formatVersion"]!.GetValue<int>();
             var artifact=new InventoryJsonArchive(format,"customer",InventoryJsonFilename(customer,revision),InventoryJsonContentType,"utf-8",rows,bytes.Length,Convert.ToHexStringLower(SHA256.HashData(bytes)),Convert.ToBase64String(bytes));
             Guid operation=Guid.NewGuid();var receipt=new JsonObject{["kind"]="inventorySnapshot",["customerId"]=customer.ToString("D"),["revision"]=revision,["requestId"]=request.ToString("D"),["operationId"]=operation.ToString("D"),["label"]=label,["createdAt"]=DateTimeOffset.UtcNow.ToString("O",CultureInfo.InvariantCulture),["archive"]=JsonSerializer.SerializeToNode(artifact,Json),["retired"]=false};
             await SaveClientInventoryOperation(db,tx,actor,customer,request,digest,operation,"inventory.snapshot.create",receipt,new JsonObject{["customerId"]=customer.ToString("D"),["sourceRevision"]=revision,["label"]=label,["format"]=format,["rowCount"]=rows,["byteLength"]=bytes.Length,["sha256"]=artifact.Sha256},ct);

@@ -1,4 +1,6 @@
-# Erste Schritte mit RackClick · Quellen 51
+# Erste Schritte mit RackClick · Quellen 52
+
+Falls Windows PowerShell 5.1 beim Entpacken der RC9-Referenz an einem langen Pfad scheitert, verwende einen kurzen Pfad für den Klon, etwa `C:\src\RackClick`.
 
 **[English](FIRST-STEPS.en.md) · [Deutsch](ERSTE-SCHRITTE.de.md) · [Español](PRIMEROS-PASOS.es.md)**
 
@@ -8,8 +10,8 @@
 
 | Sie möchten | Verwenden Sie |
 |---|---|
-| Die aktuellen Schema-51-Änderungen und 50 Kunden erkunden | Diese Windows-x64-Quellcode-Demo aus einer normalen Benutzersitzung. |
-| Den historischen Windows-Server-Installer Online20 testen | Seine [eigene Anleitung](INSTALACION20-PASO-A-PASO.md), Schema 48. Nicht alle neuen Schema-51-Funktionen sind dort enthalten. |
+| Die aktuellen Schema-52-Änderungen und 50 Kunden erkunden | Diese Windows-x64-Quellcode-Demo aus einer normalen Benutzersitzung. |
+| Den historischen Windows-Server-Installer Online20 testen | Seine [eigene Anleitung](INSTALACION20-PASO-A-PASO.md), Schema 48. Nicht alle neuen Schema-52-Funktionen sind dort enthalten. |
 | Einen Server mit Daten aktualisieren oder produktiv bereitstellen | Ein für diese Installation geprüftes Paket und Vorgehen. Diese Demo aktualisiert keine Server. |
 
 Die Demo stellt HTTP nur auf `127.0.0.1` bereit, deaktiviert MFA ausdrücklich, installiert keine Dienste und öffnet keinen Firewallzugriff. Die Adresse nur auf demselben Rechner verwenden. Native MFA benötigt die Windows-Bereitstellung, HTTPS und ihren Schlüsselspeicher; das wird hier nicht geprüft.
@@ -30,7 +32,7 @@ py -3 --version
 
 ```powershell
 $ErrorActionPreference = 'Stop'
-$rackClickOrdner = Join-Path $env:USERPROFILE 'RackClick_Test51'
+$rackClickOrdner = Join-Path $env:USERPROFILE 'RackClick_Test52'
 if (Test-Path -LiteralPath $rackClickOrdner) {
     throw 'Der Ordner existiert bereits. Behalten Sie ihn und verwenden Sie einen neuen Namen.'
 }

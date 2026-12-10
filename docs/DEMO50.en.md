@@ -1,4 +1,4 @@
-> **Current schema51 preview:** follow the [illustrated current-source guide](FIRST-STEPS.en.md) and its new Demo50 launcher. The dated standalone loader described below remains historical and is not extended to51. Original inventory bytes and names are preserved.
+> **Current schema52 preview:** follow the [illustrated current-source guide](FIRST-STEPS.en.md) and its new Demo50 launcher. The dated standalone loader described below remains historical and is not extended to51. Original inventory bytes and names are preserved.
 
 # Optional50-customer synthetic inventory
 

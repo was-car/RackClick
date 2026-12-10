@@ -16,6 +16,7 @@ if (!rawOrigin || !username || !password || !output) throw Error('Explicit isola
 const originUri = new URL(rawOrigin);
 if (originUri.hostname !== '127.0.0.1' || originUri.protocol !== 'http:' || originUri.username || originUri.password || originUri.search || originUri.hash || originUri.pathname !== '/') throw Error('Explicit isolated MFA dashboard laboratory required.');
 const origin = originUri.origin;
+const localeTest = process.env.RACKCLICK_TEST_P10_LANGUAGE ? await import('./p10-recorridos-recovery.mjs') : null;
 await mkdir(output, { recursive: true });
 const root = path.resolve('../..'), profile = path.join(root, '.local', 'browser-mfa-dashboard', randomUUID());
 await mkdir(profile, { recursive: true });
@@ -108,6 +109,7 @@ async function context() {
  const tab = await CDP.connect(entry.webSocketDebuggerUrl);
  for (const domain of ['Runtime', 'Network', 'Page']) await tab.send(domain + '.enable');
  await tab.wait(`!!document.querySelector('[name=username]')`, 'login form');
+ await localeTest?.anonymous(tab);
  return tab;
 }
 async function login(tab, name) {
@@ -117,6 +119,7 @@ async function login(tab, name) {
 }
 async function ownPanel(tab) {
  await tab.wait(`!!document.querySelector('[data-mfa-settings-open]')`, 'security navigation');
+ await localeTest?.ownLanguage(tab);
  await tab.click('[data-mfa-settings-open]');
  await tab.wait(`!!document.querySelector('.rc-mfa-security-page [data-mfa-account-target]')`, 'own account status');
 }
@@ -151,18 +154,55 @@ try {
  stage='initial_enrollment';const first=await context();await login(first,username);secretAdmin=await enroll(first);checks.push('first_enrollment_required_before_session');
  await ownPanel(first);await first.wait(`!!document.querySelector('[data-mfa-recovery-panel]')`,'recovery panel');await first.click('[data-mfa-recovery-panel] summary');
  await first.wait(`!!document.querySelector('[data-mfa-recovery-password]')`,'verified session can generate');
+ await localeTest?.recoveryPanel(first);
  assert.equal(await first.evaluate(`document.querySelector('[data-mfa-recovery-generate]').disabled`),true);
- stage='generate_codes';await first.field('[data-mfa-recovery-password]',password);await first.click('[data-mfa-recovery-ack]');await first.click('[data-mfa-recovery-generate]');
+ stage='generate_codes';await first.field('[data-mfa-recovery-password]',password);await first.click('[data-mfa-recovery-ack]');
+ await first.wait("document.querySelector('[data-mfa-recovery-generate]')?.disabled === false",'generation ready');
+ await first.click('[data-mfa-recovery-generate]');
  await first.wait(`document.querySelectorAll('[data-mfa-recovery-values] li code').length===10`,'ten codes after server confirmation');
  const codes=await first.evaluate(`([...document.querySelectorAll('[data-mfa-recovery-values] li code')]).map(e=>e.textContent)`);assert.equal(new Set(codes).size,10);assert.ok(codes.every(c=>/^(?:[A-F0-9]{4}-){7}[A-F0-9]{4}$/.test(c)));
  recoveryCode=codes[0];
  assert.equal(await first.evaluate(`(()=>{const codes=${JSON.stringify(codes)};return[localStorage,sessionStorage].every(s=>Object.values(s).every(v=>codes.every(c=>!v.includes(c))))})()`),true);
- await first.click('[data-mfa-recovery-hide]');assert.equal(await first.evaluate(`!!document.querySelector('[data-mfa-recovery-values]')`),false);checks.push('ten_private_one_time_values_never_in_browser_storage');
+ stage='hide_codes';await first.wait("!document.querySelector('[data-mfa-recovery-panel] [role=status]:not([data-mfa-recovery-outcome])')",'server readback finished');
+ await first.click('[data-mfa-recovery-hide]');await first.wait("!document.querySelector('[data-mfa-recovery-values]')",'codes hidden');checks.push('ten_private_one_time_values_never_in_browser_storage');
  stage='lost_authenticator';const second=await context();await login(second,username);await second.wait(`!!document.querySelector('[data-mfa-purpose="verify"]')`,'verify challenge');await second.click('[data-mfa-use-recovery]');
- await second.wait(`!!document.querySelector('[data-mfa-recovery-code="true"]')`,'recovery input');await second.field('[data-mfa-code]',recoveryCode);await second.click('[data-mfa-submit]');
+ await second.wait(`!!document.querySelector('[data-mfa-recovery-code="true"]')`,'recovery input');
+ if(localeTest) {
+  await localeTest.emptyRecoveryForm(second,output);
+  await localeTest.wrongCode(second,first,codes);
+  checks.push('translated_recovery_form_and_real_rejection_preserve_old_session');
+ }
+ await second.field('[data-mfa-code]',recoveryCode);await second.click('[data-mfa-submit]');
  await second.wait(`!!document.querySelector('[data-mfa-purpose="enroll"]')`,'fresh enrollment challenge');assert.equal(await second.evaluate(`fetch('/api/v1/me').then(r=>r.status)`),401);assert.equal(await first.evaluate(`fetch('/api/v1/me').then(r=>r.status)`),401);checks.push('recovery_revokes_old_session_and_grants_no_api_authority');
+ const replacementHasName=await second.evaluate(`(() => {
+  const dialog=document.querySelector('dialog[open]');
+  const heading=document.getElementById(dialog.getAttribute('aria-labelledby'));
+  return !!heading && heading===dialog.querySelector('h2') && !!heading.textContent.trim();
+ })()`);
  stage='new_factor';secretOrdinary=await enroll(second);assert.notEqual(secretAdmin,secretOrdinary);await ownPanel(second);await second.click('[data-mfa-recovery-panel] summary');await second.wait(`document.querySelector('[data-mfa-recovery-remaining]')?.textContent.includes('0')`,'old codes retired');
  assert.equal(await second.evaluate(`fetch('/api/v1/me').then(r=>r.status)`),200);assert.equal(exceptions.length,0);checks.push('only_confirmed_new_authenticator_restores_full_access');
+ stage='keyboard_and_dialog_name';
+ const third=await context();await login(third,username);
+ await third.wait(`!!document.querySelector('dialog[open] [data-mfa-code]')`,'fresh verification dialog');
+ const startsOnCode=await third.evaluate(`document.activeElement===document.querySelector('[data-mfa-code]')`);
+ await third.send('Page.bringToFront');
+ stage='tab_to_cancel';
+ const cancelFocused=()=>third.evaluate("document.activeElement?.matches('[data-mfa-cancel]')");
+ for(let i=0;i<8 && !(await cancelFocused());i++){
+  for(const type of ['keyDown','keyUp'])await third.send('Input.dispatchKeyEvent',{type,key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
+ }
+ assert.ok(await cancelFocused(),'Cancel is reachable by Tab');
+ stage='activate_cancel';
+ await third.send('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13,text:'\r',unmodifiedText:'\r'});
+ await third.send('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
+ await third.wait("!document.querySelector('dialog[open]')",'keyboard cancel returns to login');
+ const cancelled=await third.evaluate(`!document.querySelector('dialog[open]') && !!document.querySelector('input[name=password]')`);
+ const loginFocused=await third.evaluate(`document.activeElement?.name==='username' || document.activeElement?.name==='password'`);
+ const unauthorized=await third.evaluate(`fetch('/api/v1/me').then(r=>r.status)`)===401;
+ const focusResult={replacementHasName,startsOnCode,cancelled,loginFocused,unauthorized};
+ await writeFile(path.join(output,'mfa-dialog-focus.json'),JSON.stringify(focusResult,null,2)+'\n');
+ assert.ok(Object.values(focusResult).every(Boolean),'MFA keyboard and dialog contract');
+ checks.push('replacement_heading_and_keyboard_cancellation_restore_focus_without_session');
  await writeFile(path.join(output,'browser-mfa-recovery-result.json'),JSON.stringify({result:'PASS',checks,responses,browser:info.Browser,provider:'synthetic-test-DI',transport:'Kestrel-loopback-HTTP',serviceTokenTested:false,productionOrQaEnabled:false,runtimeExceptions:exceptions.length},null,2)+'\n');
  console.log(JSON.stringify({result:'PASS',checks:checks.length}));
 } catch {

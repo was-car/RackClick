@@ -1,4 +1,6 @@
-# First steps with RackClick · sources 51
+# First steps with RackClick · sources 52
+
+On Windows PowerShell 5.1, choose a short clone path such as `C:\src\RackClick` if extracting the RC9 reference fails on a long path.
 
 **[English](FIRST-STEPS.en.md) · [Deutsch](ERSTE-SCHRITTE.de.md) · [Español](PRIMEROS-PASOS.es.md)**
 
@@ -8,8 +10,8 @@
 
 | You want to | Use |
 |---|---|
-| Explore the latest schema 51 changes and 50 customers | This Windows x64 source demo, from a normal user session. |
-| Test the historical Windows Server Online20 installer | Its [own guide](INSTALACION20-PASO-A-PASO.md), schema 48. It does not contain every new schema 51 feature. |
+| Explore the latest schema 52 changes and 50 customers | This Windows x64 source demo, from a normal user session. |
+| Test the historical Windows Server Online20 installer | Its [own guide](INSTALACION20-PASO-A-PASO.md), schema 48. It does not contain every new schema 52 feature. |
 | Upgrade a server with data or deploy to production | A reviewed package and procedure for that installation. This demo does not update servers. |
 
 The demo serves HTTP only on `127.0.0.1`, explicitly disables MFA, installs no services and opens no firewall access. Keep its address on the same computer. Native MFA needs the Windows deployment, HTTPS and its key store; it is not exercised here.
@@ -30,7 +32,7 @@ py -3 --version
 
 ```powershell
 $ErrorActionPreference = 'Stop'
-$rackClickFolder = Join-Path $env:USERPROFILE 'RackClick_Trial51'
+$rackClickFolder = Join-Path $env:USERPROFILE 'RackClick_Trial52'
 if (Test-Path -LiteralPath $rackClickFolder) {
     throw 'The folder already exists. Keep it and choose a different name.'
 }

@@ -98,10 +98,10 @@ internal static class MfaBackupInventoryCommand
         await using var rows = await command.ExecuteReaderAsync(token);
         for (var version = 1; version <= 45; version++)
             if (!await rows.ReadAsync(token) || rows.GetInt32(0) != version) throw new Rejected("mfa_backup_identity_rejected");
-        // Closed contiguous tails45..51:50/51 retain the native journal row shape.
-        // Never infer acceptance of52+ from the compiled product version.
+        // Closed contiguous tails45..52. Migration 52 adds only customer document profiles.
+        // Never infer acceptance of53+ from the compiled product version.
         for (var version = 46; await rows.ReadAsync(token); version++)
-            if (version > 51 || rows.GetInt32(0) != version)
+            if (version > 52 || rows.GetInt32(0) != version)
                 throw new Rejected("mfa_backup_identity_rejected");
     }
 

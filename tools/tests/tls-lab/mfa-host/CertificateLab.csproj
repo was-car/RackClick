@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <!-- Compile against the existing test-only friend contract. This host is never included in the server. -->
+    <AssemblyName>RackClick.Quality.Tests</AssemblyName>
+    <LabServer>$(LOCALAPPDATA)\RackClick\EnsayoHTTPS\app\server</LabServer>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="[10.0.12]" />
+    <Reference Include="RackClick.Server" HintPath="$(LabServer)\RackClick.Server.dll" />
+    <Reference Include="RackClick.Domain" HintPath="$(LabServer)\RackClick.Domain.dll" />
+    <Reference Include="Npgsql" HintPath="$(LabServer)\Npgsql.dll" />
+    <Reference Include="Otp.NET" HintPath="$(LabServer)\Otp.NET.dll" />
+  </ItemGroup>
+</Project>

@@ -1,5 +1,7 @@
 # RackClick
 
+The source snapshot includes customer document profiles, rack QR/exports, multilingual display preferences and HTTPS certificate administration for the separate Windows lab. [Certificate administration and availability](docs/HTTPS-CERTIFICATES-STATUS.md) · [Numbered development plan](docs/PLAN-PUBLICO-271.html).
+
 **[English](README.md) · [Deutsch](README.de.md) · [Español](README.es.md)**
 
 **Detailed HTML manual by profile:** [download ZIP](https://github.com/was-car/RackClick/raw/refs/heads/main/docs/manual/RackClick-Manual-EN-DE-ES-03.zip) · [how to open it](docs/manual/README.md). Installation, administrator, technician, customer-scoped user and MFA: 62 chapters, 215 steps per language and illustrated screenshots.
@@ -14,7 +16,7 @@ The server stores shared inventory in PostgreSQL and checks each user's customer
 
 Follow **[First steps: download, run and explore](docs/FIRST-STEPS.en.md)**. The illustrated guide covers opening PowerShell, prerequisites, building the current sources, reading your locally generated login, and the first rack, device and backup operations.
 
-The current source version uses **schema 51**. Its new `tools/start_demo50.py` launcher prepares a separate local laboratory with **50 synthetic customers**, 180 racks, 1,563 devices, 20,665 ports and 2,207 connections. The fictitious companies have 17 English, 17 German and 16 Spanish names. There are no shared demo passwords or imported user accounts.
+The current source version uses **schema 52**. Its new `tools/start_demo50.py` launcher prepares a separate local laboratory with **50 synthetic customers**, 180 racks, 1,563 devices, 20,665 ports and 2,207 connections. The fictitious companies have 17 English, 17 German and 16 Spanish names. There are no shared demo passwords or imported user accounts.
 
 This is a Windows x64 **source demo**, not a Windows service installation. It uses HTTP on loopback, explicitly disables MFA, creates a new database and random credentials for each run, and stops only its own processes. The guide explains how to preserve an inventory export before leaving. Initial compilation and downloads can take longer than the first tour of the interface.
 
@@ -33,7 +35,7 @@ Native MFA and its administration exist in the Windows deployment path. The poli
 
 The existing **[Windows Online20 release](https://github.com/was-car/RackClick/releases/tag/windows-online20-schema48-admin-data)** is a historical **schema 48** test installer. Its [installation guide](docs/INSTALACION20-PASO-A-PASO.md) requires a fresh Windows Server 2025 x64 with Desktop Experience, Internet and Windows administrator access; domain controllers are excluded.
 
-**Online20 does not contain all current schema 51 features**, including the new populated global-inventory replacement. Updating this repository does not replace that ZIP, update installed servers or certify a new Windows installer. Use the current source-demo guide to see the latest interface; retain Online20's own checksum and instructions if testing that older installer.
+**Online20 does not contain all current schema 52 features**, including the new populated global-inventory replacement. Updating this repository does not replace that ZIP, update installed servers or certify a new Windows installer. Use the current source-demo guide to see the latest interface; retain Online20's own checksum and instructions if testing that older installer.
 
 ## Status and source layout · 2 December 2026
 

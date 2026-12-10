@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><title>RackClick · ensayo de instalación W-02</title>
+<main><h1>Instalar RackClick en una VM de prueba</h1>
+<p>Esta candidata privada del esquema 48 usa la aplicación y las dependencias de Online20. Está preparada para comprobar Windows 11 x64 y Windows Server 2025 x64 con escritorio. La aceptación de una familia de Windows requiere instalar y reiniciar esa VM.</p>
+<ol><li>Usa una VM limpia de laboratorio con Internet y compara la huella SHA-256 del ZIP con la entregada por el coordinador. Extrae el ZIP en una carpeta nueva.</li>
+<li>Abre Windows PowerShell de 64 bits en la carpeta extraída. Ejecuta <code>.\Install-RackClickOnline.ps1 -Mode Check</code> si las directivas de tu equipo lo permiten. El resultado esperado es <code>online_checked</code>. Si falla, conserva el código.</li>
+<li>Para empezar el ensayo, abre <strong>INICIAR-RACKCLICK.cmd</strong> con el botón derecho y «Ejecutar como administrador». Comprueba las condiciones de los proveedores antes de aceptar las descargas.</li>
+<li>En el asistente elige <strong>New</strong> y utiliza los datos de red de esa VM. Comprueba el servicio y el acceso HTTPS. Reinicia Windows. En el escritorio abre el verificador de la instalación y registra el resultado, el backup y el acceso posterior. Conserva los informes sin incluir credenciales.</li></ol>
+<p>La <a href="REFERENCIA-ONLINE20.html">referencia de Online20</a> describe las pantallas de la aplicación y los proveedores. Su enlace de descarga corresponde a la edición histórica. Para el ensayo usa el ZIP privado ya verificado.</p></main></html>

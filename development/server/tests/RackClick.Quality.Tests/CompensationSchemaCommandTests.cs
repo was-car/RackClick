@@ -200,8 +200,8 @@ public sealed class CompensationSchemaCommandTests
 public sealed class CompensationSchemaBackupVersionTests
 {
     [Theory]
-    [InlineData(44,false)][InlineData(45,true)][InlineData(46,true)][InlineData(47,true)][InlineData(48,true)][InlineData(49,true)][InlineData(50,true)][InlineData(51,true)][InlineData(52,false)]
-    public async Task BackupVersionReaderAcceptsOnlyTheClosedContiguousFortyFiveToFiftyOneMatrix(int last,bool accepted)
+    [InlineData(44,false)][InlineData(45,true)][InlineData(46,true)][InlineData(47,true)][InlineData(48,true)][InlineData(49,true)][InlineData(50,true)][InlineData(51,true)][InlineData(52,true)][InlineData(53,false)]
+    public async Task BackupVersionReaderAcceptsOnlyTheClosedContiguousFortyFiveToFiftyTwoMatrix(int last,bool accepted)
     {
         var ct=TestContext.Current.CancellationToken;await using var db=await CompensationMigration49Tests.Open();await using var tx=await db.BeginTransactionAsync(ct);
         await CompensationMigration49Tests.Sql(db,tx,"DELETE FROM schema_migration WHERE version>@last; INSERT INTO schema_migration(version,digest) SELECT n,repeat('A',64) FROM generate_series(1,@last)n ON CONFLICT DO NOTHING",("last",last));

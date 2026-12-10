@@ -25,7 +25,7 @@ export function HardwareShellFace({layout,renderPort,label,words}) {
     {[9,82].flatMap(y=>[9,1051].map(x=><rect key={x+'-'+y} x={x} y={y} width="28" height="9" rx="4.5" fill="#090b0e" stroke="#a1a2a6" strokeWidth="1.2"/>))}
     <rect x="5" y="40" width="39" height="13" rx="4" fill="none" stroke="#e0e0e3"/>
     <text x="24.5" y="49" textAnchor="middle" fill="#f0f0f1" fontSize="6.4" fontFamily="Arial,sans-serif">StarTech.com</text>
-    <text x="1063" y="48" textAnchor="middle" fill="#ececef" fontSize="6.4" fontWeight="700" fontFamily="Arial,sans-serif">CAT 6 Â· UTP</text>
+    <text x="1063" y="48" textAnchor="middle" fill="#ececef" fontSize="6.4" fontWeight="700" fontFamily="Arial,sans-serif">CAT 6 · UTP</text>
     {layout.blocks.map((ports,index)=>{
      const x=54+index*245;
      return <g key={index} data-shell-block={index+1}>

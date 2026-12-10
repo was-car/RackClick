@@ -1,4 +1,6 @@
-# Primeros pasos con RackClick · fuentes 51
+# Primeros pasos con RackClick · fuentes 52
+
+Si Windows PowerShell 5.1 falla al extraer la referencia RC9 en una ruta larga, elige una carpeta corta para el clon, por ejemplo `C:\src\RackClick`.
 
 **[English](FIRST-STEPS.en.md) · [Deutsch](ERSTE-SCHRITTE.de.md) · [Español](PRIMEROS-PASOS.es.md)**
 
@@ -8,8 +10,8 @@
 
 | Quieres | Usa |
 |---|---|
-| Ver los cambios actuales del esquema 51 y recorrer 50 clientes | Esta demo de fuentes en Windows x64, en una sesión normal. |
-| Probar el instalador Windows Server histórico Online20 | Su [manual propio](INSTALACION20-PASO-A-PASO.md), esquema 48. No incluye todas las funciones nuevas del 51. |
+| Ver los cambios actuales del esquema 52 y recorrer 50 clientes | Esta demo de fuentes en Windows x64, en una sesión normal. |
+| Probar el instalador Windows Server histórico Online20 | Su [manual propio](INSTALACION20-PASO-A-PASO.md), esquema 48. No incluye todas las funciones nuevas del 52. |
 | Actualizar un servidor con datos o desplegar en producción | Un paquete y procedimiento de actualización revisados para esa instalación. Esta demo no actualiza servidores. |
 
 La demo usa HTTP sólo en `127.0.0.1`, desactiva expresamente MFA y no instala servicios ni abre el cortafuegos. Mantén su dirección en el propio equipo. El MFA nativo requiere el despliegue Windows, HTTPS y su almacén de claves; aquí no se ensaya.
@@ -30,7 +32,7 @@ py -3 --version
 
 ```powershell
 $ErrorActionPreference = 'Stop'
-$carpetaRackClick = Join-Path $env:USERPROFILE 'RackClick_Prueba51'
+$carpetaRackClick = Join-Path $env:USERPROFILE 'RackClick_Prueba52'
 if (Test-Path -LiteralPath $carpetaRackClick) {
     throw 'La carpeta ya existe. Consérvala y elige otro nombre.'
 }

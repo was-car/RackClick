@@ -57,7 +57,8 @@ physical = physical.replace(endpointAnchor, endpointAnchor + "if(project?.server
 // Optional mounted-device row hook: legacy rows and all RC9 wire/face/interaction
 // code remain intact. Only a bound hardware root delegates its own row rendering.
 for (const [before,after] of [
- ['onFaces,onFace}){','onFaces,onFace,renderHardware}){'],
+ ['onFaces,onFace}){','onFaces,onFace,renderHardware,portInspectorId}){'],
+ ['data-vport={p.id} role="button"', 'data-vport={p.id} role="button" aria-details={portInspectorId}'],
  ['const devices=rack.devs;','const devices=renderHardware?rack.devs.filter(d=>!d.mountParentId):rack.devs;'],
  ["window.addEventListener('resize',positions);return()=>{ro.disconnect();window.removeEventListener('resize',positions);", "window.addEventListener('resize',positions);const scrollRoot=root.current;if(renderHardware)scrollRoot?.addEventListener('scroll',positions,true);return()=>{ro.disconnect();window.removeEventListener('resize',positions);scrollRoot?.removeEventListener('scroll',positions,true);"],
  ["return <div className={'ir-device-row '","if(renderHardware&&d.hardwareProfileKey)return renderHardware(d,start);return <div className={'ir-device-row '"]
@@ -82,7 +83,11 @@ await writeFile('dist/app.css', css);
 for (const name of ['react.production.min.js', 'react-dom.production.min.js']) await writeFile('dist/vendor/' + name, await adopted('vendor/' + name));
 const qrPin = JSON.parse(await readFile('src/vendor/qrcodegen.sources.json', 'utf8'));
 if (hash(await readFile('src/vendor/qrcodegen.source.ts')) !== qrPin.upstreamSourceSha256 || hash(await readFile('src/vendor/qrcodegen.mjs')) !== qrPin.moduleSha256) throw Error('QR vendor integrity mismatch');
-await build({ entryPoints: ['src/ServerApp.jsx'], bundle: true, outfile: 'dist/app.js', target: 'es2020', minify: false, legalComments: 'inline' });
+await adopted('vendor/html2canvas.min.js');
+const canvasLicense=await readFile('src/RackPngExport-LICENSE.txt','utf8');
+if(hash(Buffer.from(canvasLicense.replace(/\r\n/g,'\n')))!=='86200ce4e92d9a22c41c8647a55f7a5fddff304ff89b4d36ecc699ed8c123d2c') throw Error('html2canvas license integrity mismatch');
+await build({ entryPoints: ['src/ServerApp.jsx'], bundle: true, outfile: 'dist/app.js', target: 'es2020', minify: false, legalComments: 'inline',
+  footer:{js:'/*! html2canvas 1.4.1 · MIT\n'+canvasLicense+'\n*/'} });
 await writeFile('dist/index.html', '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><title>RackClick Server</title><link rel="stylesheet" href="/app.css"><script defer src="/vendor/react.production.min.js"></script><script defer src="/vendor/react-dom.production.min.js"></script><script defer src="/app.js"></script></head><body><div id="root"></div></body></html>');
 await mkdir('dist/licenses', { recursive: true });
 for (const name of ['react-LICENSE.txt', 'react-dom-LICENSE.txt', 'ibm-plex-mono-LICENSE.txt', 'ibm-plex-sans-LICENSE.txt', 'space-grotesk-LICENSE.txt']) await copyFile(reference + '/licenses/' + name, 'dist/licenses/' + name);

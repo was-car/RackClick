@@ -21,7 +21,7 @@ export function Aruba1930Face({layout,renderPort,label,words}) {
      </g>)}
     </>:<>
      <text x="42" y="111" fill="#585e66" fontSize="12" fontFamily="Arial">aruba</text>
-     <text x="1100" y="13" fill="#444b53" fontSize="8" fontFamily="Arial">Instant On Â· 1930 Â· JL682A</text>
+     <text x="1100" y="13" fill="#444b53" fontSize="8" fontFamily="Arial">Instant On · 1930 · JL682A</text>
      {[625,877].map(x=><rect key={x} x={x} y="24" width="242" height="87" fill="#999fa4" stroke="#565d65"/>)}
      <rect x="1129" y="24" width="87" height="87" fill="#b5b9bf" stroke="#565d65"/>
      {layout.ports.map(p=>{

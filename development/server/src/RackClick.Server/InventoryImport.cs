@@ -56,6 +56,7 @@ public sealed partial class InventoryStore
         };
         if(String(receipt,"kind")!=kind||fields.Any(f=>!receipt.ContainsKey(f)))throw new DomainError(404,"not_found");
         var projected=new JsonObject(fields.Select(f=>KeyValuePair.Create(f,receipt[f]?.DeepClone())));
+        if(kind=="inventoryImportStage" && receipt["documentSources"] is JsonArray choices)projected["documentSources"]=choices.DeepClone();
         // Historical P01 stages may contain repeated native source keys. Repair only this public clone;
         // its original bytes, stored receipt, request hash and idempotent operation remain unchanged.
         if(kind=="inventoryImportStage"&&projected["sources"] is JsonArray sources&&ImportDistinctNativeSourceKeys(sources))
@@ -84,6 +85,7 @@ public sealed partial class InventoryStore
         // A compatibility diagnosis never removes the authorized original.
         var inspection=InspectImportSource(bytes);Guid operation=Guid.NewGuid();
         var receipt=new JsonObject{["kind"]="inventoryImportStage",["requestId"]=request.ToString("D"),["stageId"]=request.ToString("D"),["operationId"]=operation.ToString("D"),["systemhausRevision"]=revision,["originalSha256"]=hash,["byteLength"]=bytes.Length,["format"]=inspection.Format,["sources"]=ImportSafeDiagnostic(inspection.Sources),["blockingCodes"]=JsonSerializer.SerializeToNode(inspection.BlockingCodes,Json)};
+        if(inspection.DocumentSources.Count>0)receipt["documentSources"]=ImportSafeDiagnostic(inspection.DocumentSources);
         var envelope=new JsonObject{["kind"]="inventoryImportStage",["version"]=1,["receipt"]=receipt.DeepClone(),["originalBase64"]=Convert.ToBase64String(bytes)};
         await SaveImport(db,tx,actor,request,digest,operation,"inventory.import.stage",envelope,new JsonObject{["stageId"]=request.ToString("D"),["originalSha256"]=hash,["byteLength"]=bytes.Length,["format"]=inspection.Format,["sourceRevision"]=revision},ct);
         await ImportAuthority(db,tx,actor,ct);await tx.CommitAsync(ct);return receipt;
@@ -105,7 +107,7 @@ public sealed partial class InventoryStore
         if(String(stage,"kind")!="inventoryImportStage")throw new DomainError(404,"not_found");
         byte[] bytes=ImportBytes(String(stage,"originalBase64"));var stageReceipt=ImportReceipt(stage,stageId);
         if(ImportBytesHash(bytes)!=String(stageReceipt,"originalSha256"))throw new DomainError(409,"import_original_invalid");
-        var prepared=PrepareImportSource(bytes,request,mapping);await ValidateDataCatalog(db,tx,prepared.Archive,ct);
+        var prepared=PrepareImportSource(bytes,request,mapping);await RequireDocumentTransfer(db,tx,actor,prepared.Archive,ct);await ValidateDataCatalog(db,tx,prepared.Archive,ct);
         var counts=JsonSerializer.SerializeToNode(prepared.Archive.Counts,Json);
         var document=new JsonObject{["planId"]=request.ToString("D"),["stageId"]=stageId.ToString("D"),["actorId"]=actor.Id.ToString("D"),["houseId"]=actor.HouseId.ToString("D"),["expectedRevision"]=revision,["originalSha256"]=ImportBytesHash(bytes),["archiveSha256"]=prepared.Archive.Sha256,["mapping"]=mapping.DeepClone(),["counts"]=counts?.DeepClone(),["customers"]=prepared.CustomerPlan.DeepClone(),["identityMap"]=prepared.IdentityMap.DeepClone(),["format"]=prepared.Format};
         string planHash=ImportHash(document);Guid operation=Guid.NewGuid();
@@ -150,7 +152,7 @@ public sealed partial class InventoryStore
         Guid operation=Guid.NewGuid();var receipt=new JsonObject{["kind"]="inventoryImport",["requestId"]=request.ToString("D"),["operationId"]=operation.ToString("D"),["planId"]=planId.ToString("D"),["stageId"]=stageId.ToString("D"),["systemhausRevision"]=next,["counts"]=JsonSerializer.SerializeToNode(archive.Counts,Json),["customers"]=doc["customers"]!.DeepClone(),["originalSha256"]=String(intent,"originalSha256"),["planSha256"]=String(intent,"planSha256")};
         var envelope=new JsonObject{["kind"]="inventoryImport",["version"]=1,["receipt"]=receipt.DeepClone()};
         await SaveImport(db,tx,actor,request,digest,operation,"inventory.import.commit",envelope,new JsonObject{["stageId"]=stageId.ToString("D"),["planId"]=planId.ToString("D"),["originalSha256"]=String(intent,"originalSha256"),["planSha256"]=String(intent,"planSha256"),["counts"]=receipt["counts"]!.DeepClone(),["sourceRevision"]=revision,["systemhausRevision"]=next},ct);
-        await ConsentIssuer.CommitRestoreAsync(token=>ImportAuthority(db,tx,actor,token),token=>tx.CommitAsync(token),ct);return receipt;
+        await ConsentIssuer.CommitRestoreAsync(async token=>{await RequireDocumentTransfer(db,tx,actor,archive,token);await ImportAuthority(db,tx,actor,token);},token=>tx.CommitAsync(token),ct);return receipt;
     }
     public async Task<object> InventoryImportOperation(Actor actor,Guid request,CancellationToken ct)
     {

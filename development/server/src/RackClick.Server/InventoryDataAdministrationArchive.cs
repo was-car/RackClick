@@ -21,10 +21,21 @@ public sealed partial class InventoryStore
     internal const int InventoryDataMaximumBytes = 32 * 1024 * 1024;
     private const int InventoryDataMaximumRows = 100000;
     private const long InventoryDataMaximumRevision = 9007199254740991L;
-    private const string InventoryDataFormat = "RackClickInventoryBackup-v1", InventoryDataTopologyFormat = "RackClickInventoryBackup-v2";
+    private const string InventoryDataFormat = "RackClickInventoryBackup-v1", InventoryDataTopologyFormat = "RackClickInventoryBackup-v2", InventoryDataProfileFormat = "RackClickInventoryBackup-v3";
     private static readonly string[] DataCollections = ["sites", "buildings", "rooms", "racks", "devices", "portGroups", "ports", "connections"];
-    private sealed record ParsedInventoryData(byte[] Bytes, string Sha256, JsonArray Customers, InventoryDataCounts Counts, bool HasTopology);
-    private static string DataArchiveFormat(ParsedInventoryData archive) => archive.HasTopology ? InventoryDataTopologyFormat : InventoryDataFormat;
+    private sealed record ParsedInventoryData(byte[] Bytes, string Sha256, JsonArray Customers, InventoryDataCounts Counts, bool HasTopology, int Version);
+    private static string DataArchiveFormat(ParsedInventoryData archive) => archive.Version switch { 3 => InventoryDataProfileFormat, 2 => InventoryDataTopologyFormat, _ => InventoryDataFormat };
+    private static int DataSchemaVersion(int version) => version switch { 3 => 52, 2 => 51, _ => 48 };
+    private static JsonArray DocumentArchiveFeatures(bool topology) => topology
+        ? new JsonArray("customerDocumentProfileV1","internalTopologyV1") : new JsonArray("customerDocumentProfileV1");
+    private static bool ArchiveTopology(JsonObject root,int version)
+    {
+        if(version==1)return false;
+        if(version==2&&JsonNode.DeepEquals(root["features"],new JsonArray("internalTopologyV1")))return true;
+        if(version==3&&JsonNode.DeepEquals(root["features"],DocumentArchiveFeatures(false)))return false;
+        if(version==3&&JsonNode.DeepEquals(root["features"],DocumentArchiveFeatures(true)))return true;
+        throw new DomainError(422,"inventory_archive_invalid");
+    }
     private static readonly Lazy<ParsedInventoryData> DemoInventoryData = new(LoadDemoInventoryData);
 
     private static void DataKeys(JsonObject value, params string[] keys)
@@ -70,11 +81,11 @@ public sealed partial class InventoryStore
         {
             using var document = JsonDocument.Parse(bytes);
             var root = Object(document.RootElement);
-            bool topology = Integer(root, "formatVersion", 1, 2) == 2;
-            DataKeys(root, topology ? ["formatVersion", "kind", "schemaVersion", "createdAt", "customers", "features"] : ["formatVersion", "kind", "schemaVersion", "createdAt", "customers"]);
-            if (topology && !JsonNode.DeepEquals(root["features"], new JsonArray("internalTopologyV1"))) throw new DomainError(422, "inventory_archive_invalid");
+            int version = Integer(root, "formatVersion", 1, 3);
+            bool topology = ArchiveTopology(root,version);
+            DataKeys(root, version>=2 ? ["formatVersion", "kind", "schemaVersion", "createdAt", "customers", "features"] : ["formatVersion", "kind", "schemaVersion", "createdAt", "customers"]);
             if (String(root, "kind") != "RackClickInventoryBackup" ||
-                Integer(root, "schemaVersion", topology ? 51 : 48, topology ? 51 : 48) != (topology ? 51 : 48) ||
+                Integer(root, "schemaVersion", 48, 52) != DataSchemaVersion(version) ||
                 !DateTimeOffset.TryParse(String(root, "createdAt"), System.Globalization.CultureInfo.InvariantCulture,
                     System.Globalization.DateTimeStyles.None, out var created) || created.Offset != TimeSpan.Zero)
                 throw new DomainError(422, "inventory_archive_invalid");
@@ -83,7 +94,12 @@ public sealed partial class InventoryStore
             foreach (var node in customers)
             {
                 var customer = node as JsonObject ?? throw new DomainError(422, "inventory_archive_invalid");
-                DataKeys(customer, "id", "name", "revision", "inventory");
+                if(version==3 && customer.ContainsKey("documentProfile"))
+                {
+                    DataKeys(customer, "id", "name", "revision", "inventory","documentProfile");
+                    _=CustomerDocumentProfile.Parse(JsonSerializer.SerializeToElement(customer["documentProfile"],Json));
+                }
+                else DataKeys(customer, "id", "name", "revision", "inventory");
                 if (!unique.Add(Id(customer, "id"))) throw new DomainError(422, "inventory_archive_invalid");
                 _ = Names.Validate(String(customer, "name")); _ = DataRevision(customer);
                 var inventory = customer["inventory"] as JsonObject ?? throw new DomainError(422, "inventory_archive_invalid");
@@ -110,7 +126,7 @@ public sealed partial class InventoryStore
                 ValidateInventoryDataCustomer(sets);
             }
             return new(bytes, Convert.ToHexStringLower(SHA256.HashData(bytes)), customers,
-                new(counts[0], counts[1], counts[2], counts[3], counts[4], counts[5], counts[6], counts[7], counts[8]), topology);
+                new(counts[0], counts[1], counts[2], counts[3], counts[4], counts[5], counts[6], counts[7], counts[8]), topology,version);
         }
         catch (Exception error) when (error is JsonException or InvalidOperationException or ArgumentException or FormatException or OverflowException)
         { throw new DomainError(422, "inventory_archive_invalid"); }

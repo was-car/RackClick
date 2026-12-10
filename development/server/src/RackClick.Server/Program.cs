@@ -166,11 +166,16 @@ if (origin.Scheme != "https" && !developmentHttp)
     throw new InvalidOperationException("HTTPS is required; development HTTP requires an explicit loopback opt-in.");
 if (developmentHttp) builder.WebHost.UseUrls(origin.GetLeftPart(UriPartial.Authority));
 string publicOrigin = origin.GetLeftPart(UriPartial.Authority);
+bool certificateLabOperator = builder.Configuration.GetValue<bool>("CertificateLab:LocalOperatorEnabled");
+var certificateWebOperator = new LabCertificateOperator(builder.Configuration);
 const string cookie = "RackClick.Session";
 const string mfaCookie = "RackClick.MfaChallenge";
 builder.Services.AddRateLimiter(options =>
 {
     options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    options.AddPolicy("certificateUpload", context => RateLimitPartition.GetFixedWindowLimiter(
+        (context.Items["session"] as SessionIdentity)?.Actor.Id.ToString("D") ?? "unauthenticated",
+        _ => new FixedWindowRateLimiterOptions { PermitLimit = 12, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
     options.AddPolicy("login", context => RateLimitPartition.GetFixedWindowLimiter(
         context.Connection.RemoteIpAddress?.ToString() ?? "unknown", _ => new FixedWindowRateLimiterOptions
         { PermitLimit = 10, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
@@ -267,7 +272,9 @@ app.Use(async (context, next) =>
             !string.Equals(context.Request.Headers.Origin.ToString(), publicOrigin, StringComparison.Ordinal))
             throw new DomainError(403, "origin_invalid");
         long? bodyLimit = InventoryCompensationEndpoints.IsAcknowledgementRequest(context.Request) ? null
+            : context.GetEndpoint()?.Metadata.GetMetadata<HttpsCertificateImport.BodyLimit>() is not null ? CertificateUpload.MaximumBodyBytes
             : InventoryCompensationEndpoints.IsCommandRequest(context.Request) ? CompensationRequestProtocol.GroupBodyBytes
+            : context.GetEndpoint()?.Metadata.GetMetadata<DocumentProfileBodyLimit>() is not null ? DocumentProfileBodyLimit.Bytes
             : InventoryRc9CsvExportEndpoints.IsRc9CsvExportRequest(context.Request) ? InventoryRc9CsvExportEndpoints.MaximumBodyBytes
             : InventoryGlobalRestoreEndpoints.IsLargeInventoryGlobalRestoreRequest(context.Request) ? InventoryGlobalRestoreEndpoints.MaximumBodyBytes
             : InventoryClientImportEndpoints.IsLargeClientImportRequest(context.Request) ? InventoryClientImportEndpoints.MaximumBodyBytes
@@ -403,6 +410,13 @@ app.MapGet("/api/v1/me", async Task<IResult> (HttpContext c) => Results.Ok(new
     permissions = await store.ReadPermissions(Identity(c).Actor, c.RequestAborted)
 }));
 app.MapGet("/api/v1/openapi.json", () => Results.Json(OpenApiDocument.Create()));
+app.MapGet("/api/v1/admin/https-certificate", async (HttpContext context, CancellationToken ct) =>
+{
+    await store.RequireHttpsCertificateAdmin(Identity(context).Actor, ct);
+    var status = HttpsCertificateStatus.FromRequest(context.Request, origin, certificateLabOperator);
+    return TypedResults.Ok(status with { CertificateUploadAvailable = status.LabOperatorAvailable && certificateWebOperator.Available });
+}).WithName("ReadHttpsCertificate").WithSummary("Read the server leaf negotiated on this connection.");
+app.MapCertificateImports(store, origin, certificateLabOperator, certificateWebOperator, new CertificateJournal(source,publicOrigin));
 app.MapMfaAccounts(store, mfa is not null);
 app.MapMfaRecoveryCodes(store, mfa is not null);
 app.MapInventoryJsonExports(inventory);
@@ -516,6 +530,18 @@ app.MapPost("/api/v1/customers", async (NameRequest input, HttpContext c) =>
     Results.Content(await store.CreateCustomer(MutationActor(c), input.Name, Revision(c), RequestId(c), c.RequestAborted), "application/json", statusCode: 201));
 app.MapPut("/api/v1/customers/{id:guid}", async (Guid id, NameRequest input, HttpContext c) =>
     Results.Content(await store.RenameCustomer(MutationActor(c), id, input.Name, Revision(c), RequestId(c), c.RequestAborted), "application/json"));
+app.MapGet("/api/v1/customers/{id:guid}/document-profile", async (Guid id, HttpContext c) =>
+{
+    var result = await store.ReadDocumentProfile(Identity(c).Actor, id, c.RequestAborted);
+    c.Response.Headers.ETag = Revisions.ETag(result.Revision);
+    return Results.Ok(result);
+});
+app.MapPut("/api/v1/customers/{id:guid}/document-profile", async (Guid id, JsonElement input, HttpContext c) =>
+{
+    var result = await store.SetDocumentProfile(InventoryActor(c), id, input, Revision(c), RequestId(c), c.RequestAborted);
+    c.Response.Headers.ETag = Revisions.ETag(result.Revision);
+    return Results.Ok(result);
+}).WithMetadata(new DocumentProfileBodyLimit());
 app.MapGet("/api/v1/customers/{id:guid}/project", async Task<IResult> (Guid id, HttpContext c) =>
 {
     var result = await inventory.Read(Identity(c).Actor, id, c.RequestAborted);

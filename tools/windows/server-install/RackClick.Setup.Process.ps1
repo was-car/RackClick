@@ -46,6 +46,28 @@ function Get-SetupChildProcessExitCode($Handle) {
     if(-not[RackClick.Setup.ChildProcessNative]::GetExitCodeProcess($Handle,[ref]$nativeExitCode)){throw 'setup_child_exit_code_unavailable'}
     return $nativeExitCode
 }
+function Start-SetupUiTrackedProcess([string[]]$Arguments,[string]$WorkingDirectory,[string]$StandardOutput,[string]$StandardError) {
+    Initialize-SetupChildProcessNative
+    $process=Start-Process -FilePath "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -ArgumentList $Arguments -WorkingDirectory $WorkingDirectory -RedirectStandardOutput $StandardOutput -RedirectStandardError $StandardError -PassThru -WindowStyle Hidden
+    $tracked=@{process=$process;handle=$null;trackingFailed=$false}
+    try{$tracked.handle=Open-SetupChildProcess $process.Id}catch{$tracked.trackingFailed=$true}
+    return $tracked
+}
+function Test-SetupUiTrackedProcessComplete($Tracked) {
+    if($null-eq$Tracked-or$null-eq$Tracked.process){return $true}
+    if($null-ne$Tracked.handle){return (Wait-SetupChildProcess $Tracked.handle 0)}
+    # Never infer a success code from this fallback. It only avoids losing a
+    # running process if the immediate native-handle request was denied.
+    try{return $Tracked.process.HasExited}catch{return $false}
+}
+function Get-SetupUiTrackedExitCode($Tracked) {
+    if($null-eq$Tracked-or$null-eq$Tracked.handle){throw 'installer_native_exit_unavailable'}
+    return (Get-SetupChildProcessExitCode $Tracked.handle)
+}
+function Close-SetupUiTrackedProcess($Tracked) {
+    if($null-eq$Tracked){return}
+    try{if($null-ne$Tracked.handle){$Tracked.handle.Dispose();$Tracked.handle=$null}}finally{if($null-ne$Tracked.process){$Tracked.process.Dispose();$Tracked.process=$null}}
+}
 function Read-SetupChildResult([string]$Path) {
     if(-not[IO.File]::Exists($Path)){throw 'setup_child_result_missing'}
     # Read at most1MiB plus one byte even if the file grows after opening it.

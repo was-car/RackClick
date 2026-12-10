@@ -68,11 +68,36 @@ public sealed partial class InventoryStore
             var old=before.GetValueOrDefault(id);var next=after.GetValueOrDefault(id);long? revision=old is null?null:DataRevision(old.AsObject());
             if(revision>=InventoryDataMaximumRevision)throw new DomainError(409,"inventory_revision_exhausted");
             result.Add(new JsonObject{["customerId"]=id.ToString("D"),["disposition"]=old is null?"create":next is null?"empty":"replace",["nameBefore"]=old?["name"]?.DeepClone(),["nameAfter"]=(next??old)!["name"]!.DeepClone(),["revisionBefore"]=revision,["revisionAfter"]=revision is null?1:checked(revision.Value+1),["beforeCounts"]=GlobalCustomerCounts(old),["incomingCounts"]=GlobalCustomerCounts(next)});
+            if(next?["documentProfile"] is not null)result[^1]!["writesDocumentProfile"]=true;
         }
         return result;
     }
     private static JsonObject GlobalResultCounts(ParsedInventoryData incoming,int customers)
     {var result=GlobalCounts(incoming.Counts);result["customers"]=customers;return result;}
+
+    // At preview, incoming SQL timestamps/numerics/optional columns can still normalize.
+    // The projected customer envelope and its effective profile are already exact.
+    // Omitting inventory rows here gives a guaranteed lower bound, including when
+    // a large old rack or document profile will be replaced and must not be counted.
+    private static void CheckGlobalDocumentCapacity(ParsedInventoryData rescue,ParsedInventoryData incoming,JsonArray impact,int limit)
+    {
+        var old=rescue.Customers.ToDictionary(n=>Id(n!.AsObject(),"id"));
+        var next=incoming.Customers.ToDictionary(n=>Id(n!.AsObject(),"id"));
+        var empty=new JsonObject(DataCollections.Select(c=>KeyValuePair.Create(c,(JsonNode?)new JsonArray())));
+        bool topology=incoming.Customers.Any(c=>c!["inventory"]!["devices"]!.AsArray().Any(d=>d!["properties"]!.AsObject().ContainsKey(InternalTopologyKey)));
+        bool profiles=false;
+        long bytes=Math.Max(0,impact.Count-1);
+        foreach(var item in impact)
+        {
+            var change=item!.AsObject();Guid id=Id(change,"customerId");
+            var row=new JsonObject{["id"]=id.ToString("D"),["name"]=String(change,"nameAfter"),["revision"]=change["revisionAfter"]!.DeepClone(),["inventory"]=empty.DeepClone()};
+            var profile=next.GetValueOrDefault(id)?["documentProfile"]??old.GetValueOrDefault(id)?["documentProfile"];
+            if(profile is not null){row["documentProfile"]=profile.DeepClone();profiles=true;}
+            bytes+=JsonSerializer.SerializeToUtf8Bytes(row,Json).Length;
+            if(bytes>limit)throw new DomainError(422,"inventory_archive_too_large");
+        }
+        if(bytes+SerializePortableArchive([],topology,profiles,DateTimeOffset.UtcNow.ToString("O")).Length>limit)throw new DomainError(422,"inventory_archive_too_large");
+    }
     private static JsonObject GlobalPlanReceipt(JsonObject document)=>new()
     {
         ["kind"]="inventoryGlobalRestorePlan",["requestId"]=document["planId"]!.DeepClone(),["planId"]=document["planId"]!.DeepClone(),["operationId"]=document["operationId"]!.DeepClone(),["systemhausRevision"]=document["expectedRevision"]!.DeepClone(),["archiveSha256"]=document["archiveSha256"]!.DeepClone(),["planSha256"]=ImportHash(document),["incomingCounts"]=document["incomingCounts"]!.DeepClone(),["currentCounts"]=document["currentCounts"]!.DeepClone(),["resultCounts"]=document["resultCounts"]!.DeepClone(),["impact"]=document["impact"]!.DeepClone(),["rescue"]=document["rescue"]!.DeepClone()
@@ -167,14 +192,20 @@ public sealed partial class InventoryStore
         await OperationCancellation.EnsureNotCanceled(db,tx,actor,request,digest,ct);Revisions.Require(expected,revision);
         if(customers.Count>500)throw new DomainError(422,"inventory_archive_too_large");
         if(revision>=InventoryDataMaximumRevision)throw new DomainError(409,"inventory_revision_exhausted");
-        await ValidateDataCatalog(db,tx,incoming,ct);await CheckGlobalCollisions(db,tx,actor,incoming,ct);Guid operation=Guid.NewGuid();var backup=await BuildInventoryDataBackup(db,tx,actor,customers,operation,ct);var impact=GlobalImpact(backup.Data,incoming);
+        await RequireDocumentTransfer(db,tx,actor,incoming,ct);
+        await ValidateDataCatalog(db,tx,incoming,ct);await CheckGlobalCollisions(db,tx,actor,incoming,ct);Guid operation=Guid.NewGuid();var backup=await BuildInventoryDataBackup(db,tx,actor,customers,operation,ct,ProfileTargets(incoming));var impact=GlobalImpact(backup.Data,incoming);
+        CheckGlobalDocumentCapacity(backup.Data,incoming,impact,InventoryDataMaximumBytes);
         var document=new JsonObject{["version"]=1,["houseId"]=actor.HouseId.ToString("D"),["actorId"]=actor.Id.ToString("D"),["planId"]=request.ToString("D"),["operationId"]=operation.ToString("D"),["expectedRevision"]=revision,["archiveSha256"]=hash,["incomingCounts"]=GlobalCounts(incoming.Counts),["currentCounts"]=GlobalCounts(backup.Data.Counts),["resultCounts"]=GlobalResultCounts(incoming,impact.Count),["currentVector"]=GlobalVector(customers),["impact"]=impact,["rescue"]=GlobalRescueMetadata(backup.Archive)};
         var receipt=GlobalPlanReceipt(document);var envelope=new JsonObject{["kind"]="inventoryGlobalRestorePlan",["version"]=1,["receipt"]=receipt.DeepClone(),["document"]=document,["archiveBase64"]=Convert.ToBase64String(incoming.Bytes),["rescueBase64"]=backup.Archive.ContentBase64};
         await SaveImport(db,tx,actor,request,digest,operation,"inventory.global.restore.preview",envelope,new JsonObject{["planId"]=request.ToString("D"),["sourceRevision"]=revision,["systemhausRevision"]=revision,["archiveSha256"]=hash,["planSha256"]=String(receipt,"planSha256"),["currentCounts"]=receipt["currentCounts"]!.DeepClone(),["resultCounts"]=receipt["resultCounts"]!.DeepClone(),["rescue"]=receipt["rescue"]!.DeepClone(),["impact"]=impact.DeepClone()},ct);
         await GlobalRestoreAuthority(db,tx,actor,ct);await tx.CommitAsync(ct);return receipt;
     }
-    public async Task<JsonObject> CommitGlobalInventoryRestore(Actor actor,Guid planId,JsonElement input,long expected,Guid request,CancellationToken ct)
+    public Task<JsonObject> CommitGlobalInventoryRestore(Actor actor,Guid planId,JsonElement input,long expected,Guid request,CancellationToken ct)
+        => CommitGlobalInventoryRestoreWithinLimit(actor,planId,input,expected,request,ct,InventoryDataMaximumBytes);
+
+    internal async Task<JsonObject> CommitGlobalInventoryRestoreWithinLimit(Actor actor,Guid planId,JsonElement input,long expected,Guid request,CancellationToken ct,int resultLimit)
     {
+        if(resultLimit<1||resultLimit>InventoryDataMaximumBytes)throw new ArgumentOutOfRangeException(nameof(resultLimit));
         if(request==Guid.Empty||planId==Guid.Empty)throw new DomainError(422,"request_id_invalid");var body=Object(input);DataKeys(body,"planSha256","archiveSha256","rescueSha256","confirmation");
         if(String(body,"confirmation")!="REPLACE GLOBAL INVENTORY")throw new DomainError(422,"confirmation_required");var intent=GlobalCommitIntent(planId,body);string digest=GlobalDigest(actor,"commit",expected,intent);
         await using var db=await source.OpenConnectionAsync(ct);await using var tx=await db.BeginTransactionAsync(ct);
@@ -194,6 +225,7 @@ public sealed partial class InventoryStore
             Revisions.Require(expected,plan.Document["expectedRevision"]!.GetValue<long>());
             if(!JsonNode.DeepEquals(GlobalVector(customers),plan.Document["currentVector"]))throw new DomainError(412,"revision_conflict");
             if(revision>=InventoryDataMaximumRevision||customers.Any(c=>c.Revision>=InventoryDataMaximumRevision))throw new DomainError(409,"inventory_revision_exhausted");
+            await RequireDocumentTransfer(db,tx,actor,plan.Incoming,ct);
             await ValidateDataCatalog(db,tx,plan.Incoming,ct);await CheckGlobalCollisions(db,tx,actor,plan.Incoming,ct);
             // Only the eight closed inventory tables are cleared; endpoints cascade from connections.
             await Exec(db,tx,"DELETE FROM inventory_connection WHERE systemhaus_id=@h",ct,("h",actor.HouseId));
@@ -205,10 +237,13 @@ public sealed partial class InventoryStore
                 else await Exec(db,tx,"UPDATE customer SET name=@name,revision=@revision WHERE systemhaus_id=@h AND id=@c",ct,("c",customer),("h",actor.HouseId),("name",name),("revision",next));
             }
             await InsertInventoryData(db,tx,actor,plan.Incoming,ct,createCustomers:false);await Exec(db,tx,"UPDATE systemhaus SET revision=@n WHERE id=@h",ct,("n",checked(revision+1)),("h",actor.HouseId));
+            // Measure actual rows in this still-uncommitted transaction, under the same
+            // house/customer locks, after every SQL normalization and before recording success.
+            await MeasurePortableInventory(db,tx,actor,await DataCustomers(db,tx,actor,ct),ct,resultLimit);
             Guid operation=Guid.NewGuid();var receipt=GlobalCommitReceipt(plan,request,operation);var document=new JsonObject{["houseId"]=actor.HouseId.ToString("D"),["actorId"]=actor.Id.ToString("D"),["requestId"]=request.ToString("D"),["operationId"]=operation.ToString("D"),["planId"]=planId.ToString("D"),["receiptSha256"]=ImportHash(receipt)};
             var envelope=new JsonObject{["kind"]="inventoryGlobalRestore",["version"]=1,["receipt"]=receipt.DeepClone(),["document"]=document};
             await SaveImport(db,tx,actor,request,digest,operation,"inventory.global.restore.commit",envelope,new JsonObject{["sourceRevision"]=revision,["systemhausRevision"]=revision+1,["planId"]=planId.ToString("D"),["archiveSha256"]=plan.Incoming.Sha256,["planSha256"]=String(plan.Receipt,"planSha256"),["rescue"]=GlobalRescueMetadata(plan.RescueArchive),["counts"]=receipt["counts"]!.DeepClone(),["impact"]=plan.Receipt["impact"]!.DeepClone(),["customers"]=receipt["customers"]!.DeepClone()},ct);
-            await ConsentIssuer.CommitRestoreAsync(token=>GlobalRestoreAuthority(db,tx,actor,token),token=>tx.CommitAsync(token),ct);return receipt;
+            await ConsentIssuer.CommitRestoreAsync(async token=>{await RequireDocumentTransfer(db,tx,actor,plan.Incoming,token);await GlobalRestoreAuthority(db,tx,actor,token);},token=>tx.CommitAsync(token),ct);return receipt;
         }
         catch(PostgresException error)when(error.SqlState is "23503" or "23505" or "23514" or "22001" or "22003" or "22007" or "22P02"){throw new DomainError(409,"inventory_global_restore_conflict");}
     }

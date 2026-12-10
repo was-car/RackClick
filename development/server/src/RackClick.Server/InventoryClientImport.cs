@@ -71,6 +71,17 @@ public sealed partial class InventoryStore
             }
         }
         var customers=new JsonArray(new JsonObject{["id"]=customer.ToString("D"),["name"]="Selected customer",["revision"]=1,["inventory"]=inventory});
+        if(mode=="replace")
+        {
+            // A native multi-customer backup cannot choose one identity for this target.
+            // Offline profiles, when present, have already been selected by positional source key.
+            var profiles=projected.Customers.Where(c=>c!["documentProfile"] is not null).ToList();
+            if(profiles.Count>0 && (!prepared.Format.StartsWith("RackClickInventory",StringComparison.Ordinal) || projected.Customers.Count==1))
+            {
+                if(profiles.Count!=1)throw new DomainError(422,"import_mapping_invalid");
+                customers[0]!["documentProfile"]=profiles[0]!["documentProfile"]!.DeepClone();
+            }
+        }
         var archive=ParseInventoryData(ImportArchiveBytes(customers,projected.HasTopology));
         return new(archive,new JsonArray(new JsonObject{["id"]=customer.ToString("D"),["identityPolicy"]=preserve?"preserveNativeTarget":"fresh"}),identity,prepared.Format);
     }
@@ -168,21 +179,26 @@ public sealed partial class InventoryStore
         }
         await OperationCancellation.EnsureNotCanceled(db,tx,actor,request,digest,ct);Revisions.Require(expected,houseRevision);Revisions.Require(wanted,customerRevision);
         var inventory=new JsonObject();foreach(string collection in DataCollections)inventory[collection]=new JsonArray();
-        var identities=new JsonArray();var descriptions=new JsonArray();bool topology=false;string policy="fresh";long totalBytes=0;
+        var identities=new JsonArray();var descriptions=new JsonArray();bool topology=false;string policy="fresh";long totalBytes=0;JsonNode? documentProfile=null;
         foreach(var file in files)
         {
             byte[] bytes=await ClientImportOriginal(db,tx,actor,file,ct);totalBytes+=bytes.Length;if(totalBytes>InventoryDataMaximumBytes)throw new DomainError(422,"inventory_archive_too_large");
             var prepared=ProjectClientImportSource(bytes,request,file.StageId,customer,mode,file.Mapping);topology|=prepared.Archive.HasTopology;
             if(String(prepared.CustomerPlan[0]!.AsObject(),"identityPolicy")=="preserveNativeTarget")policy="preserveNativeTarget";
+            if(prepared.Archive.Customers[0]!["documentProfile"] is {} profile)documentProfile=profile.DeepClone();
             foreach(string collection in DataCollections)foreach(var row in prepared.Archive.Customers[0]!["inventory"]![collection]!.AsArray())inventory[collection]!.AsArray().Add(row!.DeepClone());
             foreach(var row in prepared.IdentityMap){if(identities.Count>=InventoryDataMaximumRows)throw new DomainError(422,"import_mapping_too_large");identities.Add(row!.DeepClone());}
             descriptions.Add(new JsonObject{["stageId"]=file.StageId.ToString("D"),["originalSha256"]=file.OriginalSha256,["mappingSha256"]=file.MappingSha256,["format"]=prepared.Format,["byteLength"]=bytes.Length});
+            if(documentProfile is not null)descriptions[^1]!["writesDocumentProfile"]=true;
         }
         var customers=new JsonArray(new JsonObject{["id"]=customer.ToString("D"),["name"]="Selected customer",["revision"]=customerRevision,["inventory"]=inventory});
+        if(documentProfile is not null)customers[0]!["documentProfile"]=documentProfile;
         var archive=ParseInventoryData(ImportArchiveBytes(customers,topology));await ValidateDataCatalog(db,tx,archive,ct);await CheckClientImportCollisions(db,tx,actor,customer,archive,mode=="replace",ct);
+        await RequireDocumentTransfer(db,tx,actor,archive,ct);
         string current=await Snapshot(db,tx,actor,customer,ct);var currentNode=JsonNode.Parse(current)!.AsObject();
         var impact=mode=="replace"?ClientInventoryCounts(currentNode):new JsonObject(DataCollections.Select(name=>KeyValuePair.Create(name,(JsonNode?)JsonValue.Create(0))));impact["customers"]=0;
-        byte[]? rescue=mode=="replace"?BuildInventoryJson(customer,customerRevision,current,out _):null;
+        CustomerDocumentProfile? storedProfile=mode=="replace"?await CustomerDocumentProfile.ReadStored(db,tx,actor.HouseId,customer,ct):null;
+        byte[]? rescue=mode=="replace"?BuildInventoryJson(customer,customerRevision,current,out _,storedProfile??(documentProfile is null?null:CustomerDocumentProfile.Empty)):null;
         var rescueMetadata=new JsonObject{["available"]=rescue is not null,["sha256"]=rescue is null?null:ImportBytesHash(rescue),["byteLength"]=rescue?.Length??0};
         var counts=JsonSerializer.SerializeToNode(archive.Counts,Json)!;
         var document=new JsonObject{["version"]=1,["planId"]=request.ToString("D"),["houseId"]=actor.HouseId.ToString("D"),["actorId"]=actor.Id.ToString("D"),["customerId"]=customer.ToString("D"),["mode"]=mode,["expectedRevision"]=houseRevision,["customerRevision"]=customerRevision,["sourcesSha256"]=sourcesHash,["sources"]=descriptions.DeepClone(),["archiveSha256"]=archive.Sha256,["counts"]=counts.DeepClone(),["impact"]=impact.DeepClone(),["identityPolicy"]=policy,["identityMap"]=identities.DeepClone(),["rescue"]=rescueMetadata.DeepClone()};
@@ -230,6 +246,7 @@ public sealed partial class InventoryStore
             var archive=ParseInventoryData(ImportBytes(String(plan,"archiveBase64")));
             if(archive.Sha256!=String(doc,"archiveSha256")||archive.Customers.Count!=1||Id(archive.Customers[0]!.AsObject(),"id")!=customer)throw new DomainError(409,"import_plan_invalid");
             if(houseRevision>=InventoryDataMaximumRevision||customerRevision>=InventoryDataMaximumRevision)throw new DomainError(409,"inventory_revision_exhausted");
+            await RequireDocumentTransfer(db,tx,actor,archive,ct);
             string mode=String(doc,"mode");await ClientImportAuthority(db,tx,actor,customer,ct,replacing:mode=="replace");await ValidateDataCatalog(db,tx,archive,ct);await CheckClientImportCollisions(db,tx,actor,customer,archive,mode=="replace",ct);
             if(mode=="replace")
             {
@@ -249,7 +266,7 @@ public sealed partial class InventoryStore
             await SaveClientInventoryOperation(db,tx,actor,customer,request,digest,operation,"inventory.client.import.commit",envelope,new JsonObject{["customerId"]=customer.ToString("D"),["revision"]=nextCustomer,["data"]=receipt["counts"]!.DeepClone(),["planId"]=planId.ToString("D"),["mode"]=mode,["sourcesSha256"]=String(intent,"sourcesSha256"),["planSha256"]=String(intent,"planSha256"),["sourceRevision"]=customerRevision,["customerRevision"]=nextCustomer,["systemhausRevision"]=nextHouse,["counts"]=receipt["counts"]!.DeepClone(),["impact"]=receipt["impact"]!.DeepClone()},ct,new JsonObject{["customerId"]=customer.ToString("D"),["revision"]=customerRevision});
             // House UPDATE excludes I02's House SHARE and the monotonically increased customer revision
             // invalidates old Undo/Redo/consents even when a native snapshot recreates the exact same UUID/values.
-            await ClientImportAuthority(db,tx,actor,customer,ct,replacing:mode=="replace");await tx.CommitAsync(ct);return receipt;
+            await RequireDocumentTransfer(db,tx,actor,archive,ct);await ClientImportAuthority(db,tx,actor,customer,ct,replacing:mode=="replace");await tx.CommitAsync(ct);return receipt;
         }
         catch(PostgresException error)when(error.SqlState is "23503" or "23505" or "23514"){throw new DomainError(409,"import_conflict");}
     }

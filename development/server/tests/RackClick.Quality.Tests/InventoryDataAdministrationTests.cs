@@ -18,6 +18,22 @@ namespace RackClick.Quality.Tests;
 public sealed class InventoryDataAdministrationTests
 {
     [Fact]
+    public async Task DocumentProfileRestoresIntoAnEmptyInstallationWithLiteralTextAndNoLogo()
+    {
+        await using var h=await Harness.Create();
+        Guid customer=Guid.NewGuid();
+        var empty=Array.Empty<object>();
+        var profile=new{technician="Techniker Ω",projectTitle="Proyecto",notes="Línea 1\nLínea 2",logoPngBase64=(string?)null};
+        var bytes=JsonSerializer.SerializeToUtf8Bytes(new{kind="RackClickInventoryBackup",formatVersion=3,schemaVersion=52,
+            createdAt="2026-12-02T00:00:00Z",features=new[]{"customerDocumentProfileV1"},customers=new[]{new{id=customer,name="Literal",revision=1,documentProfile=profile,
+            inventory=new{sites=empty,buildings=empty,rooms=empty,racks=empty,devices=empty,portGroups=empty,ports=empty,connections=empty}}}});
+        using var restore=await h.Send("POST","/restore",new{contentBase64=Convert.ToBase64String(bytes),archiveSha256=Convert.ToHexStringLower(SHA256.HashData(bytes)),confirmation="RESTORE INVENTORY"},await h.Revision());
+        Assert.True(restore.IsSuccessStatusCode,await restore.Content.ReadAsStringAsync(TestContext.Current.CancellationToken));
+        Assert.Equal(1,await h.Lab.Count("SELECT count(*) FROM customer_document_profile WHERE customer_id=@c AND technician=@t AND project_title=@p AND notes=@n AND logo_png IS NULL",
+            ("c",customer),("t",profile.technician),("p",profile.projectTitle),("n",profile.notes)));
+    }
+
+    [Fact]
     public async Task EmptyInventoryAdministrationIsAuthorizedAndDoesNotChangeSecurity()
     {
         await using var h = await Harness.Create();

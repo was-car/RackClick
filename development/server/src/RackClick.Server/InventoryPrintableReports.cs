@@ -19,7 +19,7 @@ public sealed partial class InventoryStore
 {
     private sealed record PrintableFilter(string ReportKind, string Language, Guid[] RackIds);
     private const string PrintableContentType = "text/html; charset=utf-8", PrintableEncoding = "utf-8",
-        PrintableTemplateVersion = "rackclick-print-v1";
+        PrintableTemplateVersion = "rackclick-print-v1", PrintableClientLogoTemplate = "rackclick-print-client-logo-v2";
     private const string PrintableCsp = "default-src 'none'; script-src 'none'; style-src 'unsafe-inline'; img-src 'none'; " +
         "font-src 'none'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'";
 
@@ -55,7 +55,8 @@ public sealed partial class InventoryStore
                 result.Report is null || result.Report.ReportKind is not ("rack" or "client" or "rackLabels") ||
                 result.Report.Language is not ("en" or "de" or "es") || result.Report.RackIds is null ||
                 result.Report.ContentType != PrintableContentType || result.Report.Encoding != PrintableEncoding ||
-                result.Report.TemplateVersion != PrintableTemplateVersion)
+                !(result.Report.TemplateVersion == PrintableTemplateVersion ||
+                  result.Report.ReportKind == "client" && result.Report.TemplateVersion == PrintableClientLogoTemplate))
                 throw new DomainError(404, "not_found");
             return result;
         }
@@ -102,16 +103,17 @@ public sealed partial class InventoryStore
             }
             Revisions.Require(expected, revision);
             string snapshot = await Snapshot(db, tx, actor, customer, ct);
-            var (html, rows) = BuildPrintableReport(customer, customerName, revision, filter, snapshot);
+            var profile = await CustomerDocumentProfile.Read(db, tx, actor.HouseId, customer, ct, includeLogo: filter.ReportKind == "client");
+            var (html, rows, template) = BuildPrintableReport(customer, customerName, revision, filter, snapshot, profile, DateTimeOffset.UtcNow);
             Guid operationId = Guid.NewGuid();
             var report = new InventoryPrintableReport(filter.ReportKind, filter.Language, filter.RackIds,
                 $"rackclick-{filter.ReportKind}-{customer:D}-r{revision.ToString(CultureInfo.InvariantCulture)}-{filter.Language}.html",
-                PrintableContentType, PrintableEncoding, PrintableTemplateVersion, rows, html.Length,
+                PrintableContentType, PrintableEncoding, template, rows, html.Length,
                 Convert.ToHexStringLower(SHA256.HashData(html)), Convert.ToBase64String(html));
             var result = new InventoryPrintableResult("report", customer, revision, requestId, operationId, report);
             string metadata = JsonSerializer.Serialize(new { customerId = customer, sourceRevision = revision,
                 filter.ReportKind, filter.Language, filter.RackIds, report.RowCount, report.ByteLength, report.Sha256,
-                templateVersion = PrintableTemplateVersion }, Json);
+                templateVersion = template }, Json);
             await Exec(db, tx, "INSERT INTO audit_event(id,systemhaus_id,actor_id,request_id,action,resource_id,before_json,after_json) VALUES(@id,@house,@actor,@request,'reports.printable.generate',@customer,NULL,CAST(@metadata AS jsonb))", ct,
                 ("id", operationId), ("house", actor.HouseId), ("actor", actor.Id), ("request", requestId), ("customer", customer), ("metadata", metadata));
             await Exec(db, tx, "INSERT INTO operation(systemhaus_id,actor_id,request_id,request_hash,result_json) VALUES(@house,@actor,@request,@hash,CAST(@result AS jsonb))", ct,
@@ -204,7 +206,8 @@ public sealed partial class InventoryStore
         public void Dispose() => output.Dispose();
     }
 
-    private static (byte[] Bytes, int Rows) BuildPrintableReport(Guid customer, string customerName, long revision, PrintableFilter filter, string snapshot)
+    private static (byte[] Bytes, int Rows, string Template) BuildPrintableReport(Guid customer, string customerName, long revision,
+        PrintableFilter filter, string snapshot, CustomerDocumentProfile profile, DateTimeOffset generatedAt)
     {
         using var document = JsonDocument.Parse(snapshot);
         var root = document.RootElement;
@@ -237,13 +240,26 @@ public sealed partial class InventoryStore
             "rack" => L("Rack report · tables", "Rackbericht · Tabellen", "Informe de rack · tablas"),
             "client" => L("Customer report · tables", "Kundenbericht · Tabellen", "Informe de cliente · tablas"),
             _ => L("Rack labels", "Rack-Etiketten", "Etiquetas de racks") };
+        string? logo = filter.ReportKind == "client" ? profile.LogoPngBase64 : null;
+        string template = logo is null ? PrintableTemplateVersion : PrintableClientLogoTemplate;
+        string csp = logo is null ? PrintableCsp : PrintableCsp.Replace("img-src 'none'", "img-src data:", StringComparison.Ordinal);
+        string subject = filter.ReportKind == "rack" ? customerName + " · " + S(racks[filter.RackIds[0]], "name") : customerName;
+        string technician = L("Technician", "Techniker", "Técnico") + ": " + (profile.Technician.Length == 0 ? "—" : profile.Technician);
         using var html = new PrintableWriter();
         html.Raw("<!doctype html><html lang=\""); html.Text(filter.Language); html.Raw("\"><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"");
-        html.Text(PrintableCsp); html.Raw("\"><meta name=\"rackclick-template\" content=\""); html.Text(PrintableTemplateVersion);
+        html.Text(csp); html.Raw("\"><meta name=\"rackclick-template\" content=\""); html.Text(template);
         html.Raw("\"><meta name=\"referrer\" content=\"no-referrer\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>");
-        html.Text(title + " · " + customerName); html.Raw("</title><style>"); html.Raw(PrintableCss); html.Raw("</style></head><body data-report-kind=\"");
-        html.Text(filter.ReportKind); html.Raw("\"><main class=\"ir-client-report\"><header><b>RackClick</b><h1>");
-        html.Text(title); html.Raw("</h1><p>"); html.Text(customerName); html.Raw("</p><p>");
+        html.Text(title + " · " + subject); html.Raw("</title><style>"); html.Raw(PrintableCss);
+        if (logo is not null) html.Raw(".ir-report-client-logo{max-width:180px;max-height:72px;object-fit:contain}");
+        html.Raw("</style></head><body data-report-kind=\""); html.Text(filter.ReportKind); html.Raw("\"><main class=\"ir-client-report\"><header>");
+        if (logo is not null)
+        {
+            // Read validated the PNG and encoded its bytes as canonical Base64.
+            html.Raw("<img class=\"ir-report-client-logo\" src=\"data:image/png;base64,"); html.Raw(logo);
+            html.Raw("\" alt=\""); html.Text(L("Customer logo", "Kundenlogo", "Logo del cliente")); html.Raw("\">");
+        }
+        html.Raw("<b>RackClick</b><h1>"); html.Text(title); html.Raw("</h1><p>"); html.Text(subject); html.Raw("</p><p>");
+        if (filter.ReportKind != "rackLabels") { html.Text(technician); html.Raw("</p><p>"); }
         html.Text(L("Customer", "Kunde", "Cliente") + ": " + customer.ToString("D") + " · " +
             L("Source revision", "Quellrevision", "Revisión fuente") + ": " + revision.ToString(CultureInfo.InvariantCulture));
         html.Raw("</p></header>");
@@ -273,7 +289,8 @@ public sealed partial class InventoryStore
                 html.Raw("</span><span>"); html.Text(Number(rack, "sizeU") + " U"); html.Raw("</span><span>");
                 html.Text(cables.ToString(CultureInfo.InvariantCulture) + " " + L("Connections", "Verbindungen", "Conexiones"));
                 html.Raw("</span></div><div class=\"ir-label-id\">"); html.Text(rackId.ToString("D"));
-                html.Raw("</div><div class=\"ir-label-footer\">"); html.Text("RackClick | " + customerName + " | " + customer.ToString("D") + " | " +
+                html.Raw("</div><div class=\"ir-label-footer\">"); html.Text("RackClick | " + customerName + " | " + technician + " | " +
+                    generatedAt.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) + " UTC | " + customer.ToString("D") + " | " +
                     L("Source revision", "Quellrevision", "Revisión fuente") + " " + revision.ToString(CultureInfo.InvariantCulture));
                 html.Raw("</div></section>");
             }
@@ -336,7 +353,7 @@ public sealed partial class InventoryStore
             }
             EndTable();
         }
-        html.Raw("<footer><small>"); html.Text(PrintableTemplateVersion); html.Raw("</small></footer></main></body></html>");
-        return (html.Bytes(), html.Rows);
+        html.Raw("<footer><small>"); html.Text(template); html.Raw("</small></footer></main></body></html>");
+        return (html.Bytes(), html.Rows, template);
     }
 }

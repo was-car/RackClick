@@ -15,7 +15,7 @@ public static partial class OpenApiDocument
         schemas["ClientInventoryImportCancelInput"]=Obj(("oneOf",new[]{
             Closed(["step","mode","customerRevision","sourcesSha256"],("step",Obj(("type","string"),("enum",new[]{"preview"}))),("mode",mode),("customerRevision",revision),("sourcesSha256",hash)),
             Closed(["step","planId","planSha256","sourcesSha256","customerRevision","mode"],("step",Obj(("type","string"),("enum",new[]{"commit"}))),("planId",uuid),("planSha256",hash),("sourcesSha256",hash),("customerRevision",revision),("mode",mode))}));
-        schemas["ClientInventoryImportSource"]=Closed(["stageId","originalSha256","mappingSha256","format","byteLength"],("stageId",uuid),("originalSha256",hash),("mappingSha256",hash),("format",Text()),("byteLength",integer));
+        schemas["ClientInventoryImportSource"]=Closed(["stageId","originalSha256","mappingSha256","format","byteLength"],("stageId",uuid),("originalSha256",hash),("mappingSha256",hash),("format",Text()),("byteLength",integer),("writesDocumentProfile",Obj(("type","boolean"))));
         schemas["ClientInventoryImportIdentity"]=Closed(["stageId","kind","sourceKey","sourceId","targetId"],("stageId",uuid),("kind",Text()),("sourceKey",Text()),("sourceId",Text()),("targetId",uuid));
         schemas["ClientInventoryImportRescue"]=Closed(["available","sha256","byteLength"],("available",Obj(("type","boolean"))),("sha256",Obj(("anyOf",new[]{hash,Obj(("type","null"))}))),("byteLength",integer));
         schemas["ClientInventoryImportReceipt"]=Closed(["kind","requestId","planId","operationId","customerId","mode","systemhausRevision","customerRevision","sourcesSha256","planSha256","counts","impact","identityPolicy","sources","identityMap","rescue"],

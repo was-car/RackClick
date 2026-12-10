@@ -61,6 +61,9 @@ async function harness(file, name, mode) {
  const read = async () => { assert.equal(api.actorId, actor); effects.push('read'); return true; };
  const journal = async action => { assert.equal(action, 'read', 'Reauthentication must not mutate the journal or operation'); effects.push('journal-read'); return intention; };
  const env = {
+  authorityLoss:'expired',queryContext:{current:{invalidated:false}},queryAlive:{current:true},
+  requireCurrent:()=>scope.live&&api.actorId===actor,
+  onReauthenticate:async identity=>{assert.equal(identity.user.id,actor);assert.equal(api.csrf,identity.csrf);await read();},
   api, actor, actorId: actor, userName: 'Synthetic', password: 'ephemeral-only', reauthPassword: 'ephemeral-only', session: { user: { id: actor, userName: 'Synthetic' } }, draft: { actorId: actor, userName: 'Synthetic' },
   scope, scopeRef, requestLock, locked: { current: false }, ApiError, busy: false,
   inContext: () => scope.live && api.actorId === actor,
@@ -90,7 +93,7 @@ for (const [label, file, name] of families) for (const mode of ['same', 'other',
  assert.equal(h.calls.filter(x => !['/api/v1/auth/login', '/api/v1/auth/mfa/verify', '/api/v1/me', '/api/v1/auth/logout'].includes(x.path)).length, 0);
  if (mode === 'same') {
   assert.equal(h.errors.length, 0); assert.equal(h.api.actorId, actor);
-  if (!['base operation', 'inventory operation'].includes(label)) assert.ok(h.effects.includes('read'));
+  if (label !== 'base operation') assert.ok(h.effects.includes('read'));
  } else {
   assert.equal(h.api.actorId, ''); assert.equal(h.api.csrf, '');
   assert.equal(h.effects.some(x => x === 'read' || x === 'journal-read'), false);

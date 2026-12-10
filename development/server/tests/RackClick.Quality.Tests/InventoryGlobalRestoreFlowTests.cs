@@ -1,8 +1,11 @@
 using System.Net;
 using System.Security.Cryptography;
 using System.Text;
+using System.Text.Json;
 using System.Text.Json.Nodes;
 using Npgsql;
+using RackClick.Domain;
+using RackClick.Server;
 using Xunit;
 using Harness = RackClick.Quality.Tests.InventoryDataAdministrationTests.Harness;
 
@@ -56,6 +59,91 @@ public sealed class InventoryGlobalRestoreFlowTests
     private static Task<string> Inventory(Harness h) => Rows(h,"systemhaus","customer","inventory_site","inventory_building","inventory_room","inventory_rack","inventory_device","inventory_port_group","inventory_port","inventory_connection","inventory_connection_endpoint");
     private static async Task<string> All(Harness h) => await Inventory(h)+"\n"+await Rows(h,"operation","audit_event","inventory_compensation_operation_metadata","inventory_compensation_consent_use");
     private static void Fields(JsonObject value,params string[] names) => Assert.Equal(names.Order(StringComparer.Ordinal),value.Select(x=>x.Key).Order(StringComparer.Ordinal));
+
+    [Fact]
+    public async Task GlobalDocumentProfileCapacityChecksExactFinalBytesAndRollsBackBeforeRecording()
+    {
+        await using var h=await Harness.Create();var f=await Seed(h);
+        // Old B survives the restore. A and C receive new profiles. Either original
+        // file fits our smaller test boundary; their effective combination does not.
+        await h.Lab.Execute("INSERT INTO customer_document_profile(systemhaus_id,customer_id,technician,project_title,notes) VALUES(@h,@c,'','',@notes)",("h",h.Lab.House),("c",f.Absent),("notes",new string('b',1800)));
+        f.Archive["formatVersion"]=3;f.Archive["schemaVersion"]=52;f.Archive["features"]=new JsonArray("customerDocumentProfileV1");
+        foreach(var c in f.Archive["customers"]!.AsArray())
+            c!["documentProfile"]=new JsonObject{["technician"]="Ω",["projectTitle"]="",["notes"]=new string('x',1800),["logoPngBase64"]=null};
+        var plan=await Preview(h,f);
+        var store=new InventoryStore(h.Lab.RuntimeSource);
+        async Task Apply(JsonObject p,int limit)
+        {
+            await store.CommitGlobalInventoryRestoreWithinLimit(h.Lab.Admin,Guid.Parse(S(p,"planId")),
+                JsonSerializer.SerializeToElement(CommitBody(p)),p["systemhausRevision"]!.GetValue<long>(),Guid.NewGuid(),Ct,limit);
+        }
+        async Task AssertRejected(JsonObject p,int limit)
+        {
+            string before=await All(h)+"\n"+await Rows(h,"customer_document_profile");
+            var error=await Assert.ThrowsAsync<DomainError>(()=>Apply(p,limit));
+            Assert.Equal(422,error.Status);Assert.Equal("inventory_archive_too_large",error.Code);
+            Assert.Equal(before,await All(h)+"\n"+await Rows(h,"customer_document_profile"));
+        }
+        int rescueLength=plan["rescue"]!["byteLength"]!.GetValue<int>();
+        await AssertRejected(plan,Math.Max(Encoding.UTF8.GetByteCount(f.Archive.ToJsonString()),rescueLength));
+        using var commit=await Commit(h,plan);Assert.True(commit.IsSuccessStatusCode,await commit.Content.ReadAsStringAsync(Ct));
+        using var backup=await h.Send("POST","/backup",new{},await h.Revision());
+        int expectedBytes=(await h.Json(backup))["archive"]!["byteLength"]!.GetValue<int>();
+        // These large outgoing sites belong to A and disappear on replacement. The
+        // rescue grows, while the actual projected backup keeps exactly the same length.
+        await h.Lab.Execute("INSERT INTO inventory_site(id,systemhaus_id,customer_id,name,properties) SELECT gen_random_uuid(),@h,@c,'Outgoing '||n,jsonb_build_object('literal',repeat('q',512)) FROM generate_series(1,20) n",("h",h.Lab.House),("c",f.Matching));
+        var again=await Preview(h,f);
+        Assert.True(again["rescue"]!["byteLength"]!.GetValue<int>()>expectedBytes);
+        await AssertRejected(again,expectedBytes-1);
+        await Apply(again,expectedBytes);
+        using var finalBackup=await h.Send("POST","/backup",new{},await h.Revision());
+        Assert.Equal(expectedBytes,(await h.Json(finalBackup))["archive"]!["byteLength"]!.GetValue<int>());
+    }
+
+    [Fact]
+    public async Task DocumentProfilesRestoreByUuidPreserveAbsentCustomersAndRoundTripThroughScopedAndGlobalExports()
+    {
+        await using var h=await Harness.Create();
+        var f=await Seed(h);
+        const string logo="iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGMQMgn7DwAClAGcHVtGXwAAAABJRU5ErkJggg==";
+        JsonObject Profile(string technician)=>new(){["technician"]=technician,["projectTitle"]="Projekt Ω",["notes"]="line 1\nline 2",["logoPngBase64"]=logo};
+        await h.Lab.Execute("INSERT INTO customer_document_profile(systemhaus_id,customer_id,technician,project_title,notes) VALUES(@h,@c,'Untouched','','')",("h",h.Lab.House),("c",f.Absent));
+        f.Archive["formatVersion"]=3;f.Archive["schemaVersion"]=52;f.Archive["features"]=new JsonArray("customerDocumentProfileV1");
+        foreach(var customer in f.Archive["customers"]!.AsArray())
+            customer!["documentProfile"]=Profile(S(customer,"id")==f.Matching.ToString("D")?"A literal":"C literal");
+        var plan=await Preview(h,f);
+        Assert.Equal(2,plan["impact"]!.AsArray().Count(c=>c!["writesDocumentProfile"]?.GetValue<bool>()==true));
+        using var rescued=await h.Send("GET",Root+"/plans/"+S(plan,"planId")+"/rescue");
+        var rescuedDoc=await ArchiveDocument(rescued);
+        var rescuedA=rescuedDoc["customers"]!.AsArray().Single(c=>S(c!,"id")==f.Matching.ToString("D"))!;
+        Assert.Equal("",S(rescuedA["documentProfile"]!,"technician"));
+        Guid request=Guid.NewGuid();
+        using var commit=await Commit(h,plan,request);Assert.Equal(HttpStatusCode.OK,commit.StatusCode);
+        using var replay=await Commit(h,plan,request);Assert.True(JsonNode.DeepEquals(await h.Json(commit),await h.Json(replay)));
+        using var backup=await h.Send("POST","/backup",new{},await h.Revision());
+        var actual=await ArchiveDocument(backup);Assert.Equal(3,actual["formatVersion"]!.GetValue<int>());
+        var profiles=actual["customers"]!.AsArray().ToDictionary(c=>Guid.Parse(S(c!,"id")),c=>c!["documentProfile"]!);
+        Assert.True(JsonNode.DeepEquals(Profile("A literal"),profiles[f.Matching]));
+        Assert.True(JsonNode.DeepEquals(Profile("C literal"),profiles[f.Added]));
+        Assert.Equal("Untouched",S(profiles[f.Absent],"technician"));
+        using var one=await h.Send("POST",$"/api/v1/customers/{f.Matching}/exports/inventory-json",new{formatVersion=1,scope="customer"},8);
+        var scoped=await ArchiveDocument(one);Assert.True(JsonNode.DeepEquals(profiles[f.Matching],scoped["documentProfile"]));
+        Assert.DoesNotContain("C literal",scoped.ToJsonString());
+
+        var staleAuthority=await Preview(h,f);
+        await h.Lab.Execute("DELETE FROM permission_grant WHERE systemhaus_id=@h AND capability='customer.manage'",("h",h.Lab.House));
+        var before=await Rows(h,"customer_document_profile","customer","inventory_rack");
+        using var rejectedCommit=await Commit(h,staleAuthority);Assert.Equal(HttpStatusCode.Forbidden,rejectedCommit.StatusCode);
+        Assert.Equal(before,await Rows(h,"customer_document_profile","customer","inventory_rack"));
+        using var denied=await h.Send("POST",Root+"/preview",PreviewBody(f),await h.Revision());
+        Assert.Equal(HttpStatusCode.Forbidden,denied.StatusCode);
+
+        async Task<JsonObject> ArchiveDocument(HttpResponseMessage response)
+        {
+            Assert.True(response.IsSuccessStatusCode,await response.Content.ReadAsStringAsync(Ct));
+            var body=await h.Json(response);return JsonNode.Parse(Convert.FromBase64String(S(body["archive"]!,"contentBase64")))!.AsObject();
+        }
+    }
 
     [Fact]
     public async Task PreviewListsReplacementEmptyAndNewCustomersAndCapturesExactGlobalRescueWithoutMutation()

@@ -1,5 +1,7 @@
 # RackClick
 
+Der Quellstand enthält Dokumentprofile pro Kunde, QR-Codes und Exporte für Racks, mehrsprachige Anzeigeeinstellungen und die HTTPS-Zertifikatsverwaltung für das separate Windows-Labor. [Zertifikatsverwaltung und Verfügbarkeit](docs/HTTPS-CERTIFICATES-STATUS.md) · [Nummerierter Entwicklungsplan](docs/PLAN-PUBLICO-271.html).
+
 **[English](README.md) · [Deutsch](README.de.md) · [Español](README.es.md)**
 
 **Detailliertes HTML-Handbuch nach Profil:** [ZIP herunterladen](https://github.com/was-car/RackClick/raw/refs/heads/main/docs/manual/RackClick-Manual-EN-DE-ES-03.zip) · [so öffnen](docs/manual/README.md). Installation, Administration, Technik, kundenspezifischer Zugriff und MFA: 62 Kapitel, 215 Schritte je Sprache und bebilderte Anleitungen.
@@ -14,7 +16,7 @@ Der Server speichert das gemeinsame Inventar in PostgreSQL und prüft Kundenzugr
 
 Die bebilderte Anleitung **[Erste Schritte: herunterladen, starten und erkunden](docs/ERSTE-SCHRITTE.de.md)** zeigt PowerShell, Voraussetzungen, den Build der aktuellen Quellen, den lokal erzeugten Zugang sowie erste Rack-, Geräte- und Sicherungsaktionen.
 
-Die aktuellen Quellen verwenden **Schema 51**. Der neue Starter `tools/start_demo50.py` erzeugt ein getrenntes lokales Labor mit **50 synthetischen Kunden**, 180 Racks, 1563 Geräten, 20665 Ports und 2207 Verbindungen. Die fiktiven Unternehmen haben 17 englische, 17 deutsche und 16 spanische Namen. Es gibt kein gemeinsames Demopasswort und keine importierten Benutzerkonten.
+Die aktuellen Quellen verwenden **Schema 52**. Der neue Starter `tools/start_demo50.py` erzeugt ein getrenntes lokales Labor mit **50 synthetischen Kunden**, 180 Racks, 1563 Geräten, 20665 Ports und 2207 Verbindungen. Die fiktiven Unternehmen haben 17 englische, 17 deutsche und 16 spanische Namen. Es gibt kein gemeinsames Demopasswort und keine importierten Benutzerkonten.
 
 Dies ist eine **Quellcode-Demo für Windows x64**, keine Installation als Windows-Dienst. Sie verwendet HTTP ausschließlich auf Loopback, deaktiviert MFA ausdrücklich, erzeugt bei jedem Start eine neue Datenbank und zufällige Zugangsdaten und beendet nur ihre eigenen Prozesse. Die Anleitung erklärt, wie ein Inventarexport vor dem Beenden erhalten bleibt. Der erste Download und Build kann länger dauern als der anschließende Rundgang.
 
@@ -33,7 +35,7 @@ Native MFA und ihre Verwaltung gehören zum Windows-Bereitstellungsweg. Regulär
 
 Die vorhandene **[Windows-Online20-Release](https://github.com/was-car/RackClick/releases/tag/windows-online20-schema48-admin-data)** ist ein historischer Testinstaller mit **Schema 48**. Ihre [Installationsanleitung](docs/INSTALACION20-PASO-A-PASO.md) setzt einen frischen Windows Server 2025 x64 mit Desktopdarstellung, Internet und Windows-Administratorrechten voraus; Domänencontroller sind ausgeschlossen.
 
-**Online20 enthält nicht alle aktuellen Schema-51-Funktionen**, insbesondere nicht den neuen globalen Ersatz eines bereits gefüllten Inventars. Eine Repository-Aktualisierung ersetzt dieses ZIP nicht, aktualisiert keine installierten Server und bestätigt keinen neuen Windows-Installer. Die aktuelle Oberfläche ist über die Quellcode-Demo erreichbar; für Online20 gelten weiterhin dessen eigene Anleitung und Prüfsumme.
+**Online20 enthält nicht alle aktuellen Schema-52-Funktionen**, insbesondere nicht den neuen globalen Ersatz eines bereits gefüllten Inventars. Eine Repository-Aktualisierung ersetzt dieses ZIP nicht, aktualisiert keine installierten Server und bestätigt keinen neuen Windows-Installer. Die aktuelle Oberfläche ist über die Quellcode-Demo erreichbar; für Online20 gelten weiterhin dessen eigene Anleitung und Prüfsumme.
 
 ## Stand und Verzeichnisse · 2. Dezember 2026
 

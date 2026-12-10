@@ -52,6 +52,8 @@ await runScenario(async({first,session,checks,shot,out,origin,fixture,password})
  checks.push('Respuesta de propietario ajeno rechazada y carga fallida bloquea edición; Recargar exige GET propio.');
 
  const admin=await session('move-admin');await admin.evaluate(`localStorage.setItem('rackclick_group_colors',JSON.stringify({'Patch Panel↔Switch':'#000000','Patch Panel↔Server':'#ffffff'}));true`);await open(admin);const adminPalette={[pk]:'#ef4444',[ps]:'#06b6d4',[ss]:'#f97316'};for(const [k,c] of Object.entries(adminPalette))await swatch(admin,k,c);await save(admin,adminPalette);await close(admin);await rack(admin);
+ // A rack can be visible while the actor's three operation journals are still loading.
+ await admin.wait("document.querySelector('[data-open-connection-batch]')?.disabled===false",'inventory can accept commands');
  // Capture real GUI commands to prove automatic color is still null in the request.
  const commands=[];admin.ws.addEventListener('message',event=>{const d=JSON.parse(event.data);if(d.method==='Network.requestWillBeSent'&&new URL(d.params.request.url).pathname.endsWith('/commands')&&d.params.request.postData)commands.push(JSON.parse(d.params.request.postData))});
  await admin.evaluate(`document.querySelector('[data-vport="${fixture.pa2}"]').dispatchEvent(new MouseEvent('click',{bubbles:true}));true`);await admin.evaluate(`document.querySelector('[data-vport="${fixture.pb2}"]').dispatchEvent(new MouseEvent('click',{bubbles:true}));true`);await saved(admin);let current=await snapshot(admin);assert.equal(current.connections.find(c=>c.fromPortId===fixture.pa2||c.toPortId===fixture.pa2).color,'#ef4444');assert.equal(current.connections.find(c=>c.id===fixture.cable).color,'#abcdef');

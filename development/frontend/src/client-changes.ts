@@ -4,7 +4,8 @@ export const changeActions=new Set([
  ...['site','building','room'].flatMap(entity=>['create','update','delete'].map(action=>'inventory.'+entity+'.'+action)),
  ...['create','createHardware','update','assignRoom','delete','duplicate'].map(action=>'inventory.rack.'+action),
  ...['create','createHardware','createFromCatalog','createFromPrivateTemplate','createFromSharedTemplate','update','move','reorder','delete','editPortGroups'].map(action=>'inventory.device.'+action),
- 'inventory.devices.delete','inventory.operations.compensate','inventory.ports.update',...['create','createBatch','update','disconnect','reconnect'].map(action=>'inventory.connections.'+action)
+ 'inventory.devices.delete','inventory.operations.compensate','inventory.ports.update','inventory.client.import.commit',
+ ...['create','createBatch','importCsv','update','disconnect','reconnect'].map(action=>'inventory.connections.'+action)
 ]);
 const portTypes=new Set(['rj45','rj45_poe','sfp','sfp28','qsfp','mgmt','console','power','usb_a','usb_c','sfp56','qsfpdd','idc','ipc','fiber','sfpdd','cfp2','sas','dsl','telephony','isdn','expansion','power_dc']);
 export type ChangePort={id:string;deviceId:string;groupId:string;type:string;gn:number};
@@ -32,7 +33,9 @@ function contextValid(event:ClientChange):boolean{
  }
  if(c.beforePorts.length||c.afterPorts.length)return false;
  const before=c.beforeConnections,after=c.afterConnections,action=event.action;
- if(action==='inventory.connections.create'||action==='inventory.connections.createBatch')return !before.length&&after.length>0&&(action.endsWith('createBatch')||after.length===1)&&same(after[0].id,event.resourceId);
+ if(['inventory.connections.create','inventory.connections.createBatch','inventory.connections.importCsv'].includes(action)){
+  return before.length===0 && after.length>0 && (action!=='inventory.connections.create'||after.length===1) && same(after[0].id,event.resourceId);
+ }
  if(action==='inventory.connections.disconnect')return before.length===1&&!after.length&&same(before[0].id,event.resourceId);
  if(!['inventory.connections.update','inventory.connections.reconnect'].includes(action)||before.length!==1||after.length!==1||!same(before[0].id,after[0].id)||!same(before[0].id,event.resourceId))return false;
  const from=same(before[0].fromPortId,after[0].fromPortId),to=same(before[0].toPortId,after[0].toPortId);

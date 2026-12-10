@@ -112,7 +112,22 @@ public static partial class OpenApiDocument
                 ("post", Operation("createCustomer", "Requires global customer.create and current Systemhaus revision. Duplicate names keep separate IDs.", "201", Ref("CustomerMutation"), "NameRequest", mutation: true, revision: true)))),
             ("/api/v1/customers/{id}", Obj(("put", Operation("renameCustomer", "Requires inventory.read and customer.manage for this customer, and its current revision. Foundation writes currently serialize on Systemhaus.",
                 "200", Ref("CustomerMutation"), "NameRequest", mutation: true, revision: true, customer: true)))));
+        schemas["HttpsCertificateStatus"] = Shape(["origin", "status", "certificate", "labOperatorAvailable", "certificateUploadAvailable"],
+            ("origin", Text("uri")),
+            ("certificateUploadAvailable", Obj(("type","boolean"), ("description","This host has the enabled HTTPS import operator for this origin."))),
+            ("labOperatorAvailable", Obj(("type", "boolean"), ("description", "Explicit local laboratory operator enabled at its configured origin https://127.0.0.1:43872, with a loopback peer."))),
+            ("status", Obj(("type", "string"), ("enum", new[] { "valid", "expired", "notYetValid", "unavailable", "http" }))),
+            ("certificate", Obj(("type", "object"), ("nullable", true),
+                ("required", new[] { "subject", "issuer", "notBeforeUtc", "notAfterUtc", "fingerprintSha256", "keyAlgorithm" }),
+                ("properties", Obj(("subject", Text()), ("issuer", Text()), ("notBeforeUtc", Text("date-time")),
+                    ("notAfterUtc", Text("date-time")), ("fingerprintSha256", Obj(("type", "string"), ("pattern", "^[0-9A-F]{64}$"))),
+                    ("keyAlgorithm", Text()))))));
+        paths["/api/v1/admin/https-certificate"] = Obj(("get", Operation("readHttpsCertificate",
+            "Requires current global security.manage and systemhaus.manage. Returns the configured public origin and the public server leaf negotiated on this connection. The status tests the validity interval only. Certificate is null for cleartext or if the transport cannot expose its leaf.",
+            "200", Ref("HttpsCertificateStatus"))));
         AddInventory(paths, schemas);
+        AddHttpsCertificateImports(paths, schemas);
+        AddCustomerDocumentProfile(paths, schemas);
         AddInventorySpreadsheetReports(paths, schemas);
         AddRc9ExcelReports(paths, schemas);
         AddInventoryRackSvgReports(paths, schemas);

@@ -1,4 +1,4 @@
-"""Build and try the current schema51 sources with 50 fictitious customers.
+"""Build and try the current schema52 sources with 50 fictitious customers.
 
 Windows x64, normal non-administrator account. First --build-only, then --smoke
 or no mode for the interactive preview. Each run creates another private local
@@ -31,7 +31,10 @@ from urllib.parse import urlsplit
 import uuid
 import xml.etree.ElementTree as ET
 
-ROOT=Path(__file__).resolve().parents[1]
+# Keep the operator's short drive path for Windows PowerShell 5.1 extraction.
+# _plain checks the selected root, and source_inputs resolves every pinned path.
+ROOT=Path(__file__).absolute().parents[1]
+SCHEMA_VERSION = 52
 EXPECTED={'customers':50,'sites':66,'buildings':88,'rooms':226,'racks':180,'devices':1563,'portGroups':2869,'ports':20665,'connections':2207}
 REFERENCE='RackClick-v0.9.0-rc9-Adoptada-2026-09-28.zip'
 NO_WINDOW=getattr(subprocess,'CREATE_NO_WINDOW',0)
@@ -152,8 +155,8 @@ def source_inputs(root=ROOT):
 
 def expected_output_paths(root=ROOT):
     sql=sorted((Path(root)/'development/server/database').glob('*.sql'))
-    if len(sql)!=51 or {int(p.name[:3]) for p in sql if re.match(r'^\d{3}-',p.name)}!=set(range(1,52)):
-        raise RuntimeError('source_schema51_required')
+    if len(sql)!=SCHEMA_VERSION or {int(p.name[:3]) for p in sql if re.match(r'^\d{3}-',p.name)}!=set(range(1,SCHEMA_VERSION+1)):
+        raise RuntimeError(f'source_schema{SCHEMA_VERSION}_required')
     return {'server/'+n for n in SERVER_FILES}|{'frontend/'+n for n in FRONTEND_FILES}|{'server/database/'+p.name for p in sql}
 
 
@@ -221,7 +224,7 @@ def validate_build(directory,root=ROOT):
     except (OSError,ValueError):raise RuntimeError('build_manifest_invalid') from None
     keys={'kind','schemaVersion','schema','files','sourceFiles'}
     if (not isinstance(manifest,dict) or set(manifest)!=keys or manifest['kind']!='RackClickSourceDemo50Build'
-            or manifest['schemaVersion']!=1 or manifest['schema']!=51):raise RuntimeError('build_manifest_invalid')
+            or manifest['schemaVersion']!=1 or manifest['schema']!=SCHEMA_VERSION):raise RuntimeError('build_manifest_invalid')
     expected_inputs=source_inputs(root);pinned_extras=frozenset(pinned_build_inputs(root))
     for field in ('files','sourceFiles'):
         if not isinstance(manifest[field],dict) or not manifest[field]:raise RuntimeError('build_manifest_invalid')
@@ -279,12 +282,12 @@ def build(root=ROOT):
     files={p.relative_to(directory).as_posix():digest(p) for folder in ('server','frontend') for p in _outputs(directory/folder)}
     if set(files)!=expected:raise RuntimeError('build_layout_invalid')
     if source_inputs(root)!=source_pins:raise RuntimeError('source_changed_during_build')
-    receipt={'kind':'RackClickSourceDemo50Build','schemaVersion':1,'schema':51,'files':files,'sourceFiles':source_pins}
+    receipt={'kind':'RackClickSourceDemo50Build','schemaVersion':1,'schema':SCHEMA_VERSION,'files':files,'sourceFiles':source_pins}
     (directory/'BUILD.json').write_text(json.dumps(receipt,sort_keys=True,indent=2)+'\n','utf-8')
     validate_build(directory,root)
     temporary=home/('current-'+uuid.uuid4().hex+'.tmp');temporary.write_text(json.dumps({'buildId':directory.name})+'\n','utf-8')
     os.replace(temporary,home/'CURRENT.json')
-    print('Build51 ready: '+str(directory))
+    print(f'Build{SCHEMA_VERSION} ready: '+str(directory))
     print('Private build logs and binlogs remain inside that directory; do not publish them.')
     return directory
 
@@ -338,12 +341,13 @@ def _start_build(smoke,directory,pg,MatrixLab,tools,root):
     lab=PreviewLab('source-demo50');server=None
     try:
         if lab.port==55018:raise RuntimeError('excluded_port_selected')
-        lab.start();database=lab.create_database('new-schema51-demo50');username='demo-admin';password=secrets.token_urlsafe(32)
+        lab.start();database=lab.create_database(f'new-schema{SCHEMA_VERSION}-demo50');username='demo-admin';password=secrets.token_urlsafe(32)
         boot=lab.bootstrap(database,username,password,dll=pg.DEFAULT_DLL)
         (database.directory/'bootstrap.stdout.private.txt').write_text(boot.stdout,'utf-8')
         (database.directory/'bootstrap.stderr.private.txt').write_text(boot.stderr,'utf-8')
         if boot.returncode:raise RuntimeError('preview_bootstrap_failed')
-        if lab.sql(database,'SELECT count(*),max(version) FROM schema_migration')!='51|51':raise RuntimeError('preview_schema51_required')
+        if lab.sql(database,'SELECT count(*),max(version) FROM schema_migration')!=f'{SCHEMA_VERSION}|{SCHEMA_VERSION}':
+            raise RuntimeError(f'preview_schema{SCHEMA_VERSION}_required')
         lab.grant_runtime(database)
         server=lab.start_server(database,dll=pg.DEFAULT_DLL,frontend=directory/'frontend');validate_origin(server.origin)
         client=pg.Client(server)
@@ -362,7 +366,7 @@ def _start_build(smoke,directory,pg,MatrixLab,tools,root):
         access=lab.directory/'ACCESO-PRIVADO.json'
         access.write_text(json.dumps({'url':server.origin,'usuario':username,'password':password,'mfaEnabled':False,
                                       'scope':'New synthetic loopback development preview; not an installation'},indent=2)+'\n','utf-8')
-        result={'success':True,'schema':51,'counts':dict(EXPECTED),'frontend':'served','mfaEnabled':False,
+        result={'success':True,'schema':SCHEMA_VERSION,'counts':dict(EXPECTED),'frontend':'served','mfaEnabled':False,
                 'runtimePrepared':database.name in lab.runtime_preparations,'inventoryRequestId':receipt['requestId'],
                 'buildManifestSha256':digest(directory/'BUILD.json'),'installed':False,'automaticRetry':False}
         (lab.directory/'preview-result.json').write_text(json.dumps(result,indent=2)+'\n','utf-8');print(json.dumps(result))

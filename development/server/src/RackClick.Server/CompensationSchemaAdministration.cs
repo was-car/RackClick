@@ -7,7 +7,7 @@ namespace RackClick.Server;
 
 public sealed record CompensationRestoreValidation(long Groups,long Journals,long Operations,long Sources,long HistoricalConsents);
 
-/// <summary>Owner-only schema51 administration. Never an HTTP/runtime authority.
+/// <summary>Owner-only schema51/52 administration. Never an HTTP/runtime authority.
 /// The caller owns the transaction, deployment marker, recovery and commit.</summary>
 public static class CompensationSchemaAdministration
 {
@@ -30,19 +30,16 @@ public static class CompensationSchemaAdministration
           FROM pg_database d JOIN pg_roles r ON r.rolname=current_user WHERE d.datname=current_database()
           """);if(await cmd.ExecuteScalarAsync(ct)is not true)throw new DomainError(403,"compensation_owner_required");
     }
-    private static async Task Schema51(NpgsqlConnection db,NpgsqlTransaction tx,CancellationToken ct)
+    private static async Task VerifySupportedSchema(NpgsqlConnection db,NpgsqlTransaction tx,CancellationToken ct)
     {
-        int registered=SchemaMigrations.LatestVersion;
-        if(registered!=51)throw new DomainError(409,"compensation_schema51_required");
-        await using(var cmd=Cmd(db,tx,"SELECT version FROM public.schema_migration ORDER BY version"))
-        await using(var rows=await cmd.ExecuteReaderAsync(ct))
-        {
-            for(int i=1;i<=registered;i++)if(!await rows.ReadAsync(ct)||rows.GetInt32(0)!=i)throw new DomainError(409,"compensation_schema51_required");
-            if(await rows.ReadAsync(ct))throw new DomainError(409,"compensation_schema51_required");
-        }
-        // All51 receipts were already proven present: Apply verifies their SQL
-        // digests only. It cannot bootstrap or silently upgrade an older source.
-        await SchemaMigrations.Apply(db,tx,ct);
+        await using var head=Cmd(db,tx,"SELECT max(version) FROM public.schema_migration");
+        if(await head.ExecuteScalarAsync(ct) is not int version || version is not (51 or 52))
+            throw new DomainError(409,"compensation_schema51_required");
+        // Both known layouts have the same compensation tables. Check every receipt against
+        // its original SQL without installing migration 52 on a historical restoration.
+        try { await SchemaMigrations.Verify(db,tx,version,ct); }
+        catch(DomainError error) when(error.Code=="migration_history_invalid")
+        { throw new DomainError(409,"compensation_schema51_required"); }
         await using var tables=Cmd(db,tx,"""
           SELECT count(*) FROM unnest(@tables) t(name) LEFT JOIN pg_namespace n ON n.nspname='public'
             LEFT JOIN pg_class c ON c.relnamespace=n.oid AND c.relname=t.name
@@ -56,7 +53,7 @@ public static class CompensationSchemaAdministration
         if(runtimeRole is null||runtimeRole.Length!=43||!runtimeRole.StartsWith("rc_runtime_",StringComparison.Ordinal)
             ||!runtimeRole.AsSpan(11).ToString().All(c=>c is >= '0' and <= '9' or >= 'a' and <= 'f'))
             throw new DomainError(422,"compensation_runtime_role_invalid");
-        await Schema51(db,tx,ct);
+        await VerifySupportedSchema(db,tx,ct);
         await using(var role=Cmd(db,tx,"""
           SELECT r.oid<>d.datdba AND NOT r.rolsuper AND NOT r.rolcreatedb AND NOT r.rolcreaterole
             AND NOT r.rolbypassrls AND NOT r.rolreplication
@@ -103,7 +100,7 @@ public static class CompensationSchemaAdministration
     {await using var cmd=Cmd(db,tx,sql);return(long)(await cmd.ExecuteScalarAsync(ct)??throw Invalid());}
     public static async Task<CompensationRestoreValidation> ValidateRestoreAsync(NpgsqlConnection db,NpgsqlTransaction tx,CancellationToken ct)
     {
-        Active(db,tx,ct);await Owner(db,tx,ct);await Schema51(db,tx,ct);
+        Active(db,tx,ct);await Owner(db,tx,ct);await VerifySupportedSchema(db,tx,ct);
         foreach(string queue in CompensationBackupRestoreContract.ValidationQueueTables)
             if(await Count(db,tx,"SELECT count(*) FROM "+queue,ct)!=0)throw new DomainError(409,"compensation_restore_queue_not_empty");
         try

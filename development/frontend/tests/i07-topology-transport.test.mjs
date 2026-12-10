@@ -26,7 +26,9 @@ test('I07 global archive v2 is accepted as its own format without changing opera
  const intent={actorId:actor,houseId:house,origin:'http://127.0.0.1:49500',requestId,action:'backup',revision:7};
  const result={kind:'inventoryData',action:'backup',requestId,operationId,systemhausRevision:7,counts,archive};
  assert.equal(confirmedInventoryData(result,intent).archive.format,'RackClickInventoryBackup-v2');
- assert.throws(()=>confirmedInventoryData({...result,archive:{...archive,format:'RackClickInventoryBackup-v3'}},intent));
+ const profileArchive={...archive,format:'RackClickInventoryBackup-v3'};
+ assert.equal(confirmedInventoryData({...result,archive:profileArchive},intent).archive.format,profileArchive.format);
+ assert.throws(()=>confirmedInventoryData({...result,archive:{...archive,format:'RackClickInventoryBackup-v999'}},intent));
 });
 test('I07 preview admits only the explicit format2/schema51 pair, preserving the legacy48 pair',async()=>{
  const input=await readInventoryDataFile(new Blob(['{}']),33554432),context={actorId:actor,houseId:house,origin:'http://127.0.0.1:49500'};

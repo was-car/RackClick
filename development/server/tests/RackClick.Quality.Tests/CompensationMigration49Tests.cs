@@ -11,7 +11,7 @@ public sealed class CompensationSchema49Collection;
 
 // Runner: NEW inventory48 database, WITHOUT laboratory components applied.
 // The runtime role is generated rc_runtime_<32hex>. Each owner test rolls back
-// migrations49+50+51, preserving a reusable source48 between test methods/classes.
+// migrations49+50+51+52, preserving a reusable source48 between test methods/classes.
 // The class/collection names retain the original49 identity for shared fixtures.
 [Collection("CompensationSchema49")]
 public sealed class CompensationMigration49Tests
@@ -28,20 +28,21 @@ public sealed class CompensationMigration49Tests
     internal static async Task<object?> Sql(NpgsqlConnection db,NpgsqlTransaction? tx,string text,params(string,object)[]values)
     {await using var cmd=new NpgsqlCommand(text,db,tx);foreach(var(n,v)in values)cmd.Parameters.AddWithValue(n,v);return await cmd.ExecuteScalarAsync(Ct);}
     internal static Task Apply49And50(NpgsqlConnection db,NpgsqlTransaction tx)
-    {Assert.Equal(51,SchemaMigrations.LatestVersion);return SchemaMigrations.Apply(db,tx,Ct);}
+    {Assert.Equal(52,SchemaMigrations.LatestVersion);return SchemaMigrations.Apply(db,tx,Ct);}
     // Historical helper name used by CompensationBackupRestoreTests. It applies
-    // the complete current registry (49+50+51), never a fabricated49-only receipt.
+    // the complete current registry (49+50+51+52), never a fabricated49-only receipt.
     internal static Task Apply49(NpgsqlConnection db,NpgsqlTransaction tx)=>Apply49And50(db,tx);
     [Fact]
     public void Registered49And50IncludeEveryComponentAndPreserveHistorical48And49Bytes()
     {
-        Assert.Equal(51,SchemaMigrations.LatestVersion);
+        Assert.Equal(52,SchemaMigrations.LatestVersion);
         string folder=Path.Combine(AppContext.BaseDirectory,"database");
         Assert.Equal("e730ac80059aac986a086aa6c7737bdd0c3f8a24c3c653cc365c2ea9c3d7e210",Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(Path.Combine(folder,"048-mfa-loss-startup.sql")))));
         Assert.Equal("4790a72d31470e40a883a150f6a7c5d4008725ceaf951d8cd7fef5c567dba058",Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(Path.Combine(folder,"049-inventory-compensation-v2.sql")))));
         Assert.True(File.Exists(Path.Combine(folder,"050-room-hardware-move-journal.sql")));
         Assert.Equal("70d3d4eccb3d45b31c474f85f6863e6c5ee2c7d1a3a910b4b8f2924828a8638c",Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(Path.Combine(folder,"050-room-hardware-move-journal.sql")))));
         Assert.True(File.Exists(Path.Combine(folder,"051-inventory-internal-topology.sql")));
+        Assert.True(File.Exists(Path.Combine(folder,"052-customer-document-profile.sql")));
         string sql=File.ReadAllText(Path.Combine(folder,"049-inventory-compensation-v2.sql"));
         Assert.Equal(15,sql.Split("-- BEGIN COMPONENT ",StringSplitOptions.None).Length-1);
         Assert.Contains("-- BEGIN COMPONENT compensation-inverse-admission-v2.sql",sql,StringComparison.Ordinal);
@@ -59,7 +60,7 @@ public sealed class CompensationMigration49Tests
             FROM systemhaus h JOIN app_user u ON u.systemhaus_id=h.id ORDER BY u.id LIMIT 1;
           """,("old",old),("request",request));
         object? bytes=await Sql(db,tx,"SELECT before_json::text||'|'||after_json::text FROM audit_event WHERE id=@id",("id",old));
-        await Apply49And50(db,tx);Assert.Equal(51L,await Sql(db,tx,"SELECT count(*) FROM schema_migration"));
+        await Apply49And50(db,tx);Assert.Equal(52L,await Sql(db,tx,"SELECT count(*) FROM schema_migration"));
         Assert.Equal(Secrets.Digest(File.ReadAllText(Path.Combine(AppContext.BaseDirectory,"database","050-room-hardware-move-journal.sql"))),
             await Sql(db,tx,"SELECT digest FROM schema_migration WHERE version=50"));
         Assert.Equal(21L,await Sql(db,tx,"SELECT count(*) FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='public' AND c.relkind='r' AND c.relname LIKE 'inventory_compensation_%'"));
@@ -74,7 +75,7 @@ public sealed class CompensationMigration49Tests
         object? digest50=await Sql(db,tx,"SELECT digest FROM schema_migration WHERE version=50");await SchemaMigrations.Apply(db,tx,Ct);
         Assert.Equal(digest49,await Sql(db,tx,"SELECT digest FROM schema_migration WHERE version=49"));
         Assert.Equal(digest50,await Sql(db,tx,"SELECT digest FROM schema_migration WHERE version=50"));
-        Assert.Equal(51L,await Sql(db,tx,"SELECT count(*) FROM schema_migration"));await tx.RollbackAsync(Ct);
+        Assert.Equal(52L,await Sql(db,tx,"SELECT count(*) FROM schema_migration"));await tx.RollbackAsync(Ct);
     }
     [Fact]
     public async Task CallerRollbackRemoves49And50ObjectsAndTheirReceiptsTogether()

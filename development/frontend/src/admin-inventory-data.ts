@@ -7,7 +7,7 @@ export type InventoryDataContext = { actorId: string; houseId: string; origin: s
 export type InventoryDataAction = 'backup' | 'demo50' | 'restore';
 export type InventoryDataIntent = InventoryDataContext & { requestId: string; action: InventoryDataAction; revision: number; archiveSha256?: string; byteLength?: number };
 export type InventoryDataFile = { archiveSha256: string; byteLength: number; contentBase64: string };
-export type InventoryDataArchive = { format: 'RackClickInventoryBackup-v1' | 'RackClickInventoryBackup-v2'; filename: string; contentType: 'application/json; charset=utf-8'; encoding: 'utf-8'; byteLength: number; sha256: string; contentBase64: string };
+export type InventoryDataArchive = { format: 'RackClickInventoryBackup-v1' | 'RackClickInventoryBackup-v2' | 'RackClickInventoryBackup-v3'; filename: string; contentType: 'application/json; charset=utf-8'; encoding: 'utf-8'; byteLength: number; sha256: string; contentBase64: string };
 export type InventoryDataResult = { kind: 'inventoryData'; action: InventoryDataAction; requestId: string; operationId: string; systemhausRevision: number; counts: Counts; archive: InventoryDataArchive | null };
 export type InventoryDataCancelled = { state: 'cancelled'; requestId: string; operation: null };
 const path = '/admin/inventory-data';
@@ -78,11 +78,11 @@ export async function previewInventoryData(api: RackClickApi, context: Inventory
  if (!api.csrf) throw new ApiError(401,'authentication_required');
  const {data} = await api.request(path + '/preview',{method:'POST',headers:{'Content-Type':'application/json','X-RackClick-CSRF':api.csrf,'X-RackClick-Actor':context.actorId},body:JSON.stringify({contentBase64:input.contentBase64})});
  requireContext(api,context);
- if (data?.archiveSha256 !== input.archiveSha256 || data?.byteLength !== input.byteLength || !((data?.format === 'RackClickInventoryBackup-v1' && data.schemaVersion === 48) || (data?.format === 'RackClickInventoryBackup-v2' && data.schemaVersion === 51)) || !validCounts(data.counts)) throw new ApiError(200,'response_invalid');
+ if (data?.archiveSha256 !== input.archiveSha256 || data?.byteLength !== input.byteLength || !((data?.format === 'RackClickInventoryBackup-v1' && data.schemaVersion === 48) || (data?.format === 'RackClickInventoryBackup-v2' && data.schemaVersion === 51) || (data?.format === 'RackClickInventoryBackup-v3' && data.schemaVersion === 52)) || !validCounts(data.counts)) throw new ApiError(200,'response_invalid');
  return data;
 }
 function validArchive(archive: any, operationId: string): archive is InventoryDataArchive {
- return ['RackClickInventoryBackup-v1','RackClickInventoryBackup-v2'].includes(archive?.format) && archive.filename === `rackclick-inventory-backup-${operationId}.json` && archive.contentType === 'application/json; charset=utf-8' && archive.encoding === 'utf-8' && positive(archive.byteLength) && archive.byteLength <= INVENTORY_ARCHIVE_MAX_BYTES && digest(archive.sha256) && typeof archive.contentBase64 === 'string' && archive.contentBase64.length === 4 * Math.ceil(archive.byteLength / 3);
+ return ['RackClickInventoryBackup-v1','RackClickInventoryBackup-v2','RackClickInventoryBackup-v3'].includes(archive?.format) && archive.filename === `rackclick-inventory-backup-${operationId}.json` && archive.contentType === 'application/json; charset=utf-8' && archive.encoding === 'utf-8' && positive(archive.byteLength) && archive.byteLength <= INVENTORY_ARCHIVE_MAX_BYTES && digest(archive.sha256) && typeof archive.contentBase64 === 'string' && archive.contentBase64.length === 4 * Math.ceil(archive.byteLength / 3);
 }
 export function confirmedInventoryData(data: any, intent: InventoryDataIntent): InventoryDataResult {
  if (!validInventoryDataIntent(intent) || data?.kind !== 'inventoryData' || data.action !== intent.action || data.requestId !== intent.requestId || !uuid(data.operationId) || data.systemhausRevision !== intent.revision + (intent.action === 'backup' ? 0 : 1) || !validCounts(data.counts) || (intent.action === 'backup' ? !validArchive(data.archive,data.operationId) : data.archive !== null)) throw new ApiError(200,'response_invalid',true);

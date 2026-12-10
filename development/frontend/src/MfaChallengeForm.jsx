@@ -97,8 +97,8 @@ export default function MfaChallengeForm({ api, challenge, lang, onComplete, onC
  const ready = sameChallenge && !restart && (!enroll || !!visibleEnrollment);
  if(replacement&&sameChallenge)return <MfaChallengeForm api={api} challenge={replacement} lang={lang} onComplete={onComplete} onCancel={onCancel}/>;
  return <section data-mfa-challenge data-mfa-purpose={challenge.purpose} className="rc-mfa-challenge" aria-labelledby={titleId}>
-  <h2 id={titleId}>{enroll ? w.enrollTitle : w.verifyTitle}</h2>
-  <p className="rc-muted">{enroll ? w.enrollHelp : w.verifyHelp}</p>
+  <h2 id={titleId}>{enroll ? w.enrollTitle : recoveryMode ? rw.recoverTitle : w.verifyTitle}</h2>
+  <p className="rc-muted">{enroll ? w.enrollHelp : recoveryMode ? rw.recoverHelp : w.verifyHelp}</p>
   {enroll && !started && !restart && <button data-mfa-start ref={startButton} className="rc-mfa-start" type="button" disabled={busy || !sameChallenge} onClick={beginEnrollment}>{w.start}</button>}
   {visibleEnrollment && <div className="rc-mfa-setup"><p>{w.setupHelp}</p><AuthenticatorQr otpauth={visibleEnrollment.otpauth} label={w.qr} unavailable={w.qrUnavailable}/><details className="rc-mfa-manual"><summary>{w.manual}</summary><code data-mfa-secret>{visibleEnrollment.secret}</code><p className="rc-muted">{w.manualHelp}</p></details><p className="rc-muted rc-mfa-memory">{w.memoryHelp}</p></div>}
   <form className="rc-form" onSubmit={submit}>

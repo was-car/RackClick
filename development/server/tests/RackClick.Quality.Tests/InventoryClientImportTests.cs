@@ -64,4 +64,19 @@ public sealed class InventoryClientImportTests
         Assert.Equal(originalPort, replace["customers"]![0]!["inventory"]!["ports"]![0]!["id"]!.GetValue<string>());
         Assert.NotEqual(originalPort, append["customers"]![0]!["inventory"]!["ports"]![0]!["id"]!.GetValue<string>());
     }
+
+    [Fact]
+    public void ScopedNativeAppendAndLegacyReplaceKeepProfileWhileVersionThreeReplacesIt()
+    {
+        var source=Archive(Project(Rack(),Guid.NewGuid(),"append",Mapping()));
+        var mapping=Mapping("nativecustomer:"+Target.ToString("D"),true);
+        JsonNode? Profile(string mode) => Archive(Project(JsonSerializer.SerializeToUtf8Bytes(source),Guid.NewGuid(),mode,mapping))["customers"]![0]!["documentProfile"];
+        Assert.Null(Profile("replace"));
+        var profile=new JsonObject{["technician"]="Literal",["projectTitle"]="",["notes"]="",["logoPngBase64"]=null};
+        source["formatVersion"]=3;source["schemaVersion"]=52;source["features"]=new JsonArray("customerDocumentProfileV1");
+        source["customers"]![0]!["documentProfile"]=profile;
+        Assert.Null(Profile("append"));Assert.True(JsonNode.DeepEquals(profile,Profile("replace")));
+        source["features"]=new JsonArray("customerDocumentProfileV1","unknown");
+        Assert.Throws<RackClick.Domain.DomainError>(()=>Profile("replace"));
+    }
 }

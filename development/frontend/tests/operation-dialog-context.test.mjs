@@ -22,7 +22,7 @@ async function harness(options={}){
  const useRef=initial=>{const index=cursor++;return slots[index]??={current:index===0&&initial===null?{showModal(){}}:initial}};
  const useEffect=(callback,deps)=>{const index=cursor++,previous=slots[index];if(!previous||deps.some((d,i)=>d!==previous.deps[i]))effects.push(()=>{previous?.cleanup?.();slots[index]={deps,cleanup:callback()}})};
  const result={customerId:customer,revision:5,requestId:operation.requestId,operationId:id(4),result:{resourceId:id(5)}};
- const env={useState,useRef,useEffect,inventoryWords,operationStatusWords,mutationRemainsUnconfirmed,pendingRecord,prepareCommand,
+ const env={useState,useRef,useEffect,React:{useLayoutEffect:useEffect},inventoryWords,operationStatusWords,mutationRemainsUnconfirmed,pendingRecord,prepareCommand,
   window:{confirm:()=>true,addEventListener(){},removeEventListener(){}},
   pendingJournal:{async put(record){records.set(record.requestId,structuredClone(record));await options.put?.()},async remove(key,actor){events.push('remove:'+actor);await options.remove?.();records.delete(key)}},
   async executeCommand(_api,op){events.push('send');await options.send?.();return {...result,requestId:op.requestId}},

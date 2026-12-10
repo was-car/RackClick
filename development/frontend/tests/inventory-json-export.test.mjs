@@ -12,6 +12,22 @@ async function result(operation,change=()=>{}){
  return {kind:'inventoryExport',customerId:customer,revision:7,requestId:operation.requestId,operationId:id(8),archive:{format:'RackClickInventory-v1',scope:'customer',filename:`rackclick-inventory-${customer}-r7.json`,contentType:'application/json; charset=utf-8',encoding:'utf-8',rowCount,byteLength:bytes.length,sha256:Buffer.from(await crypto.subtle.digest('SHA-256',bytes)).toString('hex'),contentBase64:Buffer.from(bytes).toString('base64')}};
 }
 
+test('customer archive v3 accepts a typed profile and rejects unknown features, keys and malformed image data',async()=>{
+ const {operation}=setup();
+ const make=async update=>{
+  const data=await result(operation,doc=>{
+   doc.formatVersion=3;doc.features=['customerDocumentProfileV1'];
+   doc.documentProfile={technician:'Δ',projectTitle:'Titel',notes:'one\ntwo',logoPngBase64:null};
+   update?.(doc);
+  });
+  data.archive.format='RackClickInventory-v3';return data;
+ };
+ assert.equal((await validateInventoryJsonExport(await make(),operation)).document.documentProfile.technician,'Δ');
+ for(const change of [d=>d.features.push('unknown'),d=>d.documentProfile.extra='x',d=>d.documentProfile.logoPngBase64='not png',d=>delete d.documentProfile]){
+  await assert.rejects(validateInventoryJsonExport(await make(change),operation));
+ }
+});
+
 test('actual archive preserves inventory identities, user data, mounts and typed metadata without security collections',async()=>{
  const {operation}=setup();const data=await result(operation,d=>d.inventory.devices.push({id:id(9),name:'Shared child',kind:'rackEquipment',rackId:id(3),roomId:null,sizeU:0,sortOrder:1,poeBudget:null,hardwareProfileKey:'selected-nb-5bb0012c11525238',mountParentId:id(4),mountSlotKey:'shared',properties:{hardwareProfileVersion:'selected506l-20261101-v1'}}));
  const valid=await validateInventoryJsonExport(data,operation);assert.equal(valid.document.inventory.devices[1].mountParentId,id(4));assert.equal(valid.document.inventory.devices[1].mountSlotKey,'shared');assert.equal(valid.document.inventory.racks[0].name,'Ω <img> original');assert.equal(valid.document.inventory.ports[0].properties.hardwarePortKey,'front-lan:1');

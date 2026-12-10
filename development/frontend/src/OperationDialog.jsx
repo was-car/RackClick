@@ -37,7 +37,7 @@ export function Fields({ fields, form, setForm, disabled, w }) {
   return <label key={field.key}>{w[field.label || field.key] || field.label || field.key}{field.type === 'select' ? <select name={field.key} value={form[field.key] ?? ''} title={selected?.title} disabled={disabled || field.disabled} required={field.required} onChange={e => setForm(field.change ? field.change(form, e.target.value) : { ...form, [field.key]: e.target.value })}>{options.map(option => <option key={option.value} value={option.value} title={option.title}>{inventoryOptionLabel(option,w)}</option>)}</select> : field.type === 'textarea' ? <textarea name={field.key} value={form[field.key] ?? ''} disabled={disabled} rows={3} onChange={e => setForm({ ...form, [field.key]: e.target.value })}/> : <input name={field.key} type={field.type || 'text'} min={field.min} max={field.max} step={field.step} required={field.required} disabled={disabled || field.disabled} value={form[field.key] ?? ''} onChange={e => setForm({ ...form, [field.key]: e.target.value })}/>}</label>;
  });
 }
-export function OperationDialog({ api, session, project, draft, recovery, lang, onClose, onCommit, onRefresh, onPendingChange, knownRevision=project.revision, writeAllowed=true, authorityLost=false }) {
+export function OperationDialog({ api, session, project, draft, recovery, lang, onClose, onCommit, onRefresh, onPendingChange, onReauthenticate, knownRevision=project.revision, writeAllowed=true, authorityLost=false, authorityLoss=null }) {
  const w = inventoryWords[lang], ref = useRef(null), [form, setForm] = useState(draft?.initial || {}), [snapshot, setSnapshot] = useState(project), [operation, setOperation] = useState(recovery?.operation || null), [unconfirmed, setUnconfirmed] = useState(!!recovery), [busy, setBusy] = useState(false), [error, setError] = useState(null), [preview, setPreview] = useState(null), [password, setPassword] = useState('');
  const origin=useRef({api,actorId:recovery?.actorId||session.user.id,customerId:project.customerId});
  const actorId = origin.current.actorId;
@@ -48,6 +48,27 @@ export function OperationDialog({ api, session, project, draft, recovery, lang, 
  function requireCurrent(){if(!queryAlive.current)return false;if(!inContext())throw {status:409,code:'actor_changed'};return true;}
  function requireWrite(current,checkRevision){if(!requireCurrent())return false;const context=queryContext.current;if(!context.writeAllowed)throw {status:403,code:'permission_changed',uncertain:!!current};if(checkRevision&&context.knownRevision>snapshot.revision)throw {status:412,code:'revision_conflict',uncertain:!!current};return true;}
  useEffect(() => { queryAlive.current=true;ref.current.showModal(); const warn = e => { if (!operation) { e.preventDefault(); e.returnValue = ''; } }; window.addEventListener('beforeunload', warn); return () => {queryAlive.current=false;queryController.current?.abort();window.removeEventListener('beforeunload', warn);}; }, []);
+ const wasBusy = useRef(false), lastAuthorityLoss = useRef(authorityLoss), lastDialogFocus = useRef(null);
+ React.useLayoutEffect(() => {
+  const finished = wasBusy.current && !busy;
+  const expired = lastAuthorityLoss.current !== 'expired' && authorityLoss === 'expired';
+  wasBusy.current = busy;
+  lastAuthorityLoss.current = authorityLoss;
+  const dialog = ref.current;
+  if (!dialog?.open || (!finished && !expired)) return;
+  const previous = lastDialogFocus.current, active = document.activeElement;
+  const lostField = previous && (!previous.isConnected || previous.matches(':disabled'));
+  if (!finished && !lostField) return;
+  if (active !== document.body && active !== dialog && !(active === previous && lostField)) return;
+  if ([...document.querySelectorAll('dialog:modal')].some(other => other !== dialog)) return;
+  // Finishing a request or losing authority through the poll can disable the focused control.
+  const next = dialog.querySelector('input[type=password]:enabled')
+   || dialog.querySelector('[data-operation-reload]:enabled')
+   || dialog.querySelector('[data-query-pending]:enabled')
+   || dialog.querySelector('input[name]:not([type=hidden]):enabled, select[name]:enabled, textarea[name]:enabled')
+   || dialog.querySelector('footer button:enabled');
+  next?.focus();
+ }, [busy, authorityLoss]);
  async function queryPending() {
   if(!operation||busy||completed)return;
   const controller=new AbortController();queryController.current=controller;setBusy(true);setError(null);setQueryNotice(null);
@@ -68,11 +89,29 @@ export function OperationDialog({ api, session, project, draft, recovery, lang, 
   finally{if(queryAlive.current)setBusy(false);if(queryController.current===controller)queryController.current=null;}
  }
  async function authenticate() {
-  setBusy(true); try { const identity = await api.login(session.user.userName, password); setPassword(''); if (identity.user.id !== actorId) { const rejectedActor=api.actorId,rejectedCsrf=api.csrf;try { await api.logout(); } catch {}if((api.actorId||api.csrf)&&(api.actorId!==rejectedActor||api.csrf!==rejectedCsrf))return;api.csrf = ''; api.actorId = ''; throw { code: 'actor_changed', status: 409 }; } setError(null); } catch (e) { setError(e); } finally { setBusy(false); }
+  if(busy||!password||queryContext.current.invalidated||authorityLoss==='denied')return;
+  const secret=password;setPassword('');setBusy(true);
+  try {
+   const identity=await api.login(session.user.userName,secret);
+   if (!queryAlive.current) return;
+   if(identity.user.id!==actorId){
+    queryContext.current.invalidated=true;
+    if(api.actorId===identity.user.id&&api.csrf===identity.csrf){
+     try { await api.logout(); }
+     catch { if(api.actorId===identity.user.id&&api.csrf===identity.csrf)api.cancelAuthentication(); }
+    }
+    throw {code:'actor_changed',status:409};
+   }
+   if(!requireCurrent())return;
+   await onReauthenticate(identity);
+   if(requireCurrent())setError(null);
+  } catch(e){if(queryAlive.current)setError(e);}
+  finally{if(queryAlive.current)setBusy(false);}
  }
+ const needsSignIn=authorityLoss!=='denied'&&(authorityLoss==='expired'||error?.status===401||error?.code==='actor_changed');
  async function submit(e) {
   e.preventDefault(); if (busy || completed) return;
-  if ((error?.status === 401 || error?.code === 'actor_changed') && password) { if(!queryContext.current.invalidated)await authenticate(); return; }
+  if (needsSignIn) { if(password)await authenticate(); return; }
   setBusy(true); setError(null); let current = operation, confirmed = false;const firstDispatch=!operation;
   try {
    if(!requireWrite(current,firstDispatch))return;
@@ -129,5 +168,5 @@ export function OperationDialog({ api, session, project, draft, recovery, lang, 
  const writeBlocked=!queryContext.current.writeAllowed,staleDraft=!operation&&!completed&&queryContext.current.knownRevision>snapshot.revision;
  const locked = busy || completed || contextLost || writeBlocked || staleDraft || !!operation || !!preview;
  const destructive = draft && (typeof draft.destructive === 'function' ? draft.destructive(draft.build(form, snapshot)) : draft.destructive);
- return <dialog ref={ref} className="ir-dialog rc-operation-dialog" onCancel={e => { if (busy) e.preventDefault(); else onClose(); }} aria-labelledby="operation-title"><form className="rc-form" onSubmit={submit}><header><h2 id="operation-title">{draft?.title || ((draft?.label || recovery?.label) === "undoInventory" ? compensationUiWords[lang].undo : (draft?.label || recovery?.label) === "redoInventory" ? compensationUiWords[lang].redo : null) || w[draft?.label || recovery?.label] || draft?.label || recovery?.label || w.pending}</h2></header>{recovery && <p>{recovery.summary}</p>}{draft && <><Fields fields={draft.fields || []} form={form} setForm={value => { setForm(value); setPreview(null); setError(null); }} disabled={locked} w={w}/>{draft.render && draft.render(form, setForm, locked, w, snapshot, refreshRevision)}</>}{preview && <section><h3>{w.affected}</h3><p>{w.deleteImpact}</p><ul>{impactSections(preview.impact, snapshot, w).map(section => <li key={section.kind} data-impact-kind={section.kind}>{section.label}: {section.entries.length}<details open><summary>{w.preview}</summary>{section.entries.map(entry => <div key={entry.id} data-impact-id={entry.id} title={entry.id}>{entry.label}</div>)}</details></li>)}</ul></section>}{error && <div role="alert" className="rc-error">{inventoryError(error, w)}</div>}{!error&&(writeBlocked||staleDraft)&&<div role="alert" className="rc-error">{writeBlocked?w.denied:w.conflict}</div>}{operation && <p className="rc-muted">{w.pendingHelp}</p>}{queryNotice&&<p role="status" data-operation-query-status={queryNotice}>{qw[queryNotice]}</p>}{(error?.status === 401 || error?.code === 'actor_changed') && <div className="rc-form"><label>{w.password}<input type="password" autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)}/></label><button type="button" onClick={authenticate} disabled={busy || contextLost || !password}>{w.signIn}</button></div>}<footer>{completed && <button type="button" disabled={busy} onClick={refreshRevision}>{w.refresh}</button>}{operation && !completed && <button type="button" data-query-pending onClick={queryPending} disabled={busy||contextLost}>{qw.query}</button>}{operation && !completed && <button type="button" onClick={cancelPending} disabled={busy||contextLost}>{w.cancelPending}</button>}{!contextLost&&!writeBlocked&&(staleDraft||error?.status === 412 && !unconfirmed) && <button type="button" onClick={refreshRevision} disabled={busy}>{w.reload}</button>}<button type="button" onClick={onClose} disabled={busy}>{operation ? w.close : w.cancel}</button><button type="submit" disabled={busy || completed || contextLost || writeBlocked || staleDraft || (error?.status === 412 && !unconfirmed)}>{busy ? w.saving : operation ? w.retry : draft?.submitLabel || (preview ? w.confirmDelete : destructive ? w.preview : w.save)}</button></footer></form></dialog>;
+ return <dialog ref={ref} className="ir-dialog rc-operation-dialog" onFocusCapture={event=>{if(event.target!==ref.current)lastDialogFocus.current=event.target;}} onCancel={e => { if (busy) e.preventDefault(); else onClose(); }} aria-labelledby="operation-title"><form className="rc-form" onSubmit={submit}><header><h2 id="operation-title">{draft?.title || ((draft?.label || recovery?.label) === "undoInventory" ? compensationUiWords[lang].undo : (draft?.label || recovery?.label) === "redoInventory" ? compensationUiWords[lang].redo : null) || w[draft?.label || recovery?.label] || draft?.label || recovery?.label || w.pending}</h2></header>{recovery && <p>{recovery.summary}</p>}{draft && <><Fields fields={draft.fields || []} form={form} setForm={value => { setForm(value); setPreview(null); setError(null); }} disabled={locked} w={w}/>{draft.render && draft.render(form, setForm, locked, w, snapshot, refreshRevision)}</>}{preview && <section><h3>{w.affected}</h3><p>{w.deleteImpact}</p><ul>{impactSections(preview.impact, snapshot, w).map(section => <li key={section.kind} data-impact-kind={section.kind}>{section.label}: {section.entries.length}<details open><summary>{w.preview}</summary>{section.entries.map(entry => <div key={entry.id} data-impact-id={entry.id} title={entry.id}>{entry.label}</div>)}</details></li>)}</ul></section>}{error && <div id="operation-error" role="alert" className="rc-error">{inventoryError(error, w)}</div>}{!error&&(writeBlocked||staleDraft)&&<div id="operation-error" role="alert" className="rc-error">{authorityLoss==='expired'?w.expired:writeBlocked?w.denied:w.conflict}</div>}{operation && <p className="rc-muted">{w.pendingHelp}</p>}{queryNotice&&<p role="status" data-operation-query-status={queryNotice}>{qw[queryNotice]}</p>}{needsSignIn && <div className="rc-form"><label>{w.password}<input type="password" aria-describedby="operation-error" autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)}/></label><button type="button" onClick={authenticate} disabled={busy || contextLost || !password}>{w.signIn}</button></div>}<footer>{completed && <button type="button" disabled={busy} onClick={refreshRevision}>{w.refresh}</button>}{operation && !completed && <button type="button" data-query-pending onClick={queryPending} disabled={busy||contextLost}>{qw.query}</button>}{operation && !completed && <button type="button" onClick={cancelPending} disabled={busy||contextLost}>{w.cancelPending}</button>}{!contextLost&&!writeBlocked&&(staleDraft||error?.status === 412 && !unconfirmed) && <button data-operation-reload aria-describedby="operation-error" type="button" onClick={refreshRevision} disabled={busy}>{w.reload}</button>}<button type="button" onClick={onClose} disabled={busy}>{operation ? w.close : w.cancel}</button><button type="submit" disabled={busy || completed || contextLost || needsSignIn || writeBlocked || staleDraft || (error?.status === 412 && !unconfirmed)}>{busy ? w.saving : operation ? w.retry : draft?.submitLabel || (preview ? w.confirmDelete : destructive ? w.preview : w.save)}</button></footer></form></dialog>;
 }

@@ -5,6 +5,33 @@ $ErrorActionPreference='Stop'
 . (Join-Path $PSScriptRoot 'RackClick.Setup.ps1')
 . (Join-Path $PSScriptRoot 'RackClick.Setup.Security.ps1')
 . (Join-Path $PSScriptRoot 'RackClick.Setup.Lifecycle.ps1')
+
+function Get-PostbootBoundService([string]$Name,[string]$ExpectedBinary) {
+    $service = Get-CimInstance Win32_Service -Filter ("Name='" + $Name + "'")
+    if ($null -eq $service -or $service.PathName -cne $ExpectedBinary) { throw 'postboot_service_binary_changed' }
+    return $service
+}
+
+function Get-PostbootHealth([uri]$Uri) {
+    $watch = [Diagnostics.Stopwatch]::StartNew()
+    for ($attempt = 1; $attempt -le 60; $attempt++) {
+        $remaining = [math]::Floor(120 - $watch.Elapsed.TotalSeconds)
+        if ($remaining -lt 1) { break }
+        try {
+            # Validate TLS against the configured origin on every request.
+            return Invoke-RestMethod -Uri $Uri -UseBasicParsing -MaximumRedirection 0 -TimeoutSec ([int][math]::Min(5,$remaining))
+        } catch [Net.WebException] {
+            $failure = $_.Exception
+            $starting = $failure.Status -in @('ConnectFailure','Timeout') -or
+                ($failure.Status -eq 'ProtocolError' -and $null -ne $failure.Response -and [int]$failure.Response.StatusCode -eq 503)
+            if ($null -ne $failure.Response) { $failure.Response.Close() }
+            if (!$starting) { throw 'postboot_https_health_failed' }
+        } catch { throw 'postboot_https_health_failed' }
+        if ($attempt -lt 60 -and $watch.Elapsed.TotalSeconds -lt 118) { Start-Sleep -Seconds 2 } else { break }
+    }
+    throw 'postboot_https_health_failed'
+}
+
 $postbootResult=[ordered]@{schemaVersion=1;valid=$false;success=$false;exitCode=1;code='postboot_failed';checkedUtc=[DateTime]::UtcNow.ToString('o');rebootVerified=$false;productAdopted=$false}
 $postbootWritable=$false;$postbootStream=$null
 try {
@@ -23,9 +50,8 @@ try {
     $postbootSha=[Security.Cryptography.SHA256]::Create()
     try{$postbootDigest=([BitConverter]::ToString($postbootSha.ComputeHash($postbootBytes))).Replace('-','').ToLowerInvariant()}finally{$postbootSha.Dispose()}
     if($postbootDigest-cne$postbootReceipt.manifestSha256){throw 'postboot_manifest_changed'}
-    $postbootService=Get-CimInstance Win32_Service -Filter ("Name='"+$postbootReceipt.serviceName+"'")
     $postbootExpectedBinary=(ConvertTo-SetupArgument (Join-Path $postbootReceipt.instancePath 'content\dependencies\dotnet\dotnet.exe'))+' '+(ConvertTo-SetupArgument (Join-Path $postbootReceipt.codeRoot 'service\RackClick.WindowsService.dll'))+' --config '+(ConvertTo-SetupArgument (Join-Path $postbootReceipt.instancePath 'service-config.json'))
-    if($null-eq$postbootService-or$postbootService.PathName-cne$postbootExpectedBinary){throw 'postboot_service_binary_changed'}
+    $null=Get-PostbootBoundService $postbootReceipt.serviceName $postbootExpectedBinary
     $postbootTask=Get-ScheduledTask -TaskName $postbootReceipt.backupTaskName -ErrorAction Stop
     $postbootTaskInfo=Get-ScheduledTaskInfo -TaskName $postbootReceipt.backupTaskName -ErrorAction Stop
     if(@($postbootTask.Triggers).Count-ne1){throw 'postboot_backup_schedule_changed'}
@@ -35,8 +61,8 @@ try {
     if($postbootReceipt.scheduledBackupVerified-ne$true-or$postbootTask.Principal.LogonType-ne'Password'-or$postbootTask.Principal.RunLevel-ne'Limited'-or@($postbootTask.Actions).Count-ne1-or$postbootTask.Actions[0].Execute-cne$postbootReceipt.backupExecutable-or$postbootTask.Actions[0].Arguments-cne$postbootReceipt.backupArguments-or$postbootTaskInfo.LastRunTime.ToUniversalTime()-lt([DateTime]::Parse($postbootReceipt.installedUtc,[Globalization.CultureInfo]::InvariantCulture).ToUniversalTime().AddSeconds(-2))){throw 'postboot_backup_task_changed_or_never_ran'}
     $postbootUri=$null
     if(-not[Uri]::TryCreate($postbootReceipt.publicOrigin,[UriKind]::Absolute,[ref]$postbootUri)-or$postbootUri.Scheme-cne'https'-or$postbootUri.UserInfo-ne''-or$postbootUri.AbsolutePath-ne'/'-or$postbootUri.Query-ne''-or$postbootUri.Fragment-ne''){throw 'postboot_https_origin_invalid'}
-    # Normal Windows TLS validation; never bypass certificate or hostname checks.
-    try{$postbootHealth=Invoke-RestMethod -Uri ($postbootReceipt.publicOrigin+'/health/ready') -TimeoutSec 10 -UseBasicParsing}catch{throw 'postboot_https_health_failed'}
+    $postbootHealth=Get-PostbootHealth ([uri]::new($postbootUri,'/health/ready'))
+    $postbootService=Get-PostbootBoundService $postbootReceipt.serviceName $postbootExpectedBinary
     $postbootSnapshot=@{bootCurrent=(Get-CimInstance Win32_OperatingSystem).LastBootUpTime.ToUniversalTime().ToString('o');bootAtInstall=$postbootReceipt.bootAtInstall;serviceState=$postbootService.State;serviceStartMode=$postbootService.StartMode;serviceSid=(Resolve-SetupAccountSid $postbootService.StartName);expectedSid=$postbootReceipt.serviceSid;healthStatus=$postbootHealth.status;schemaVersion=$postbootHealth.schemaVersion;backupTaskState=[string]$postbootTask.State;backupTaskSid=(Resolve-SetupAccountSid $postbootTask.Principal.UserId);backupLastResult=$postbootTaskInfo.LastTaskResult;backupScheduleVerified=$postbootSchedule}
     if($null-ne$postbootReceipt.PSObject.Properties['applicationSchemaVersion']){$postbootSnapshot.expectedSchemaVersion=$postbootReceipt.applicationSchemaVersion}
     $postbootVerdict=Test-SetupPostbootSnapshot $postbootSnapshot

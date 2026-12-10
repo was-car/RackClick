@@ -244,8 +244,10 @@ class InventoryChangeDetailsPostgres(InventoryChangesPostgres):
         self.server.close(); self.server = self.lab.start_server(self.db, dll=self.dll, frontend=self.frontend)
         self.admin.server = self.server; second.server = self.server
         self.assertEqual(self.details_poll(revision, client=second), page)
-        self.lab.sql(self.db, f"DELETE FROM audit_event WHERE id='{page['events'][0]['id']}'")
-        missing = self.details_poll(revision); self.assertTrue(missing['refreshRequired']); self.assertEqual(missing['events'], [])
+        before_gap = self.simulate_revision_without_event()
+        missing = self.details_poll(before_gap)
+        self.assertTrue(missing['refreshRequired']); self.assertEqual(missing['events'], [])
+        self.assertFalse(missing['hasMore']); self.assertEqual(missing['nextRevision'], before_gap + 1)
         # Bounded actual persistence fixture: 32 devices plus 32 groups copied and audited in one real command.
         _, _, _, rack = self.hierarchy(); devices = []
         for i in range(32): devices.append(self.device('Scale ' + str(i), rack=rack['id'], groups=[{'type': 'rj45', 'count': 2}])[0])

@@ -1,3 +1,11 @@
+## 2026-12-11 · Source update · Actualización de fuentes · Quellcode-Aktualisierung
+
+**EN** · Development sources now include schema 52 and the HTTPS certificate dashboard. A Windows lab verified PFX/P12 replacement and personal MFA. The Windows Online20 download still installs schema 48. [Scope and guides](docs/HTTPS-CERTIFICATES-STATUS.md)
+
+**ES** · Las fuentes de desarrollo incluyen el esquema 52 y el panel de certificados HTTPS. Un laboratorio Windows verificó la sustitución de un PFX/P12 y la activación personal de MFA. La descarga Windows Online20 instala el esquema 48. [Alcance y guías](docs/HTTPS-CERTIFICATES-STATUS.md)
+
+**DE** · Der Entwicklungsstand enthält Schema 52 und das Dashboard für HTTPS-Zertifikate. In einem Windows-Labor wurden der Zertifikatwechsel mit einer PFX-/P12-Datei und die persönliche MFA-Aktivierung geprüft. Das Windows-Paket Online20 installiert weiterhin Schema 48. [Funktionsumfang und Anleitungen](docs/HTTPS-CERTIFICATES-STATUS.md)
+
 ## 02.12.2026 · Manual03: correcciones semánticas con revisión Astra Ultra
 
 Se separan efectos reales de botones que la referencia02 agrupaba incorrectamente, y el tutorial de parejas distingue sus dos selectores por lado.87fichas/255campos/441acciones/248estados;68fichas operativas,146códigos o estados y265citas. Exportación, cancelación, fallo/recibo y namespaces de wrappers/CLI quedan separados. ProcedenciaOnline20 por miembro:13idénticos+1plantilla con5sustituciones;17fuentes noincluidas sin inferir ausencia deDLL.

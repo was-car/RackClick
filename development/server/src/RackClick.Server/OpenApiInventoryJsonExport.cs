@@ -11,7 +11,7 @@ public static partial class OpenApiDocument
             ("scope", Obj(("type", "string"), ("enum", new[] { "customer" }))));
         ((Dictionary<string, object?>)schemas["InventoryJsonExportRequest"]!)["additionalProperties"] = false;
         schemas["InventoryJsonArchive"] = Shape(["format", "scope", "filename", "contentType", "encoding", "rowCount", "byteLength", "sha256", "contentBase64"],
-            ("format", Obj(("type", "string"), ("enum", new[] { "RackClickInventory-v1", "RackClickInventory-v2" }))),
+            ("format", Obj(("type", "string"), ("enum", new[] { "RackClickInventory-v1", "RackClickInventory-v2", "RackClickInventory-v3" }))),
             ("scope", Obj(("type", "string"), ("enum", new[] { "customer" }))), ("filename", text),
             ("contentType", Obj(("type", "string"), ("enum", new[] { "application/json; charset=utf-8" }))),
             ("encoding", Obj(("type", "string"), ("enum", new[] { "utf-8" }))),
@@ -25,7 +25,7 @@ public static partial class OpenApiDocument
             ("state", Obj(("type", "string"), ("enum", new[] { "committed", "notRecorded" }))), ("customerId", uuid), ("requestId", uuid),
             ("operation", Obj(("anyOf", new[] { Ref("InventoryJsonExportResult"), Obj(("type", "null")) }))));
         var generate = (Dictionary<string, object?>)Operation("generateInventoryJsonExport",
-            "Export current complete customer inventory as RackClickInventory-v1. Requires current inventory.read AND reports.export; actor, CSRF, revision and idempotency guards. Includes notes/metadata entered in inventory, excludes security/account tables. Closed eight inventory collections; UUID, hardware revision, mounts and port metadata preserved. UTF8 without BOM, at most4MiB/100000records, no truncation. Audit contains metadata only. Receipt is a historical immutable artifact; this is not a PostgreSQL backup, original RC9 download, import or merge.",
+            "Export current complete customer inventory as RackClickInventory (v3 when carrying a customer document profile). Requires current inventory.read AND reports.export; actor, CSRF, revision and idempotency guards. Includes notes/metadata entered in inventory, excludes security/account tables. Closed eight inventory collections; UUID, hardware revision, mounts and port metadata preserved. UTF8 without BOM, at most4MiB/100000records, no truncation. Audit contains metadata only. Receipt is a historical immutable artifact; this is not a PostgreSQL backup, original RC9 download, import or merge.",
             "200", Ref("InventoryJsonExportResult"), "InventoryJsonExportRequest", mutation: true, revision: true, customer: true, etag: true);
         foreach (var parameter in ((List<object>)generate["parameters"]!).OfType<Dictionary<string, object?>>())
             if (parameter["name"] is "X-RackClick-Actor") parameter["required"] = true;

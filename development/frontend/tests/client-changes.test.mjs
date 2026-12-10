@@ -11,7 +11,7 @@ const read=value=>readClientChanges(api(value),customer,4,actor);
 const portRef=()=>({id:port,deviceId:device,groupId:group,type:'rj45_poe',gn:1});
 const conn=()=>({id:cable,fromPortId:port,toPortId:id(8)});
 test('GET autenticado sin escritura ni CSRF; cursor inicial explícito cubre carrera',async()=>assert.deepEqual(await read(page()),page()));
-test('33 acciones finitas yorden por revisión, no por fechas',async()=>{assert.equal(changeActions.size,33);assert.equal(changeActions.has('inventory.device.createFromCatalog'),true);const p=page();p.events=[event(4),event(5)];p.events[0].action='inventory.device.createFromCatalog';assert.deepEqual(p.events[0].context,unavailable());p.events[1].occurredAt='2020-01-01T00:00:00Z';p.currentRevision=p.nextRevision=6;assert.deepEqual(await read(p),p);const captured=structuredClone(p);captured.events[0].context.status='captured';await assert.rejects(()=>read(captured),{code:'response_invalid'})});
+test('35 acciones finitas y orden por revisión, no por fechas',async()=>{assert.equal(changeActions.size,35);assert.equal(changeActions.has('inventory.device.createFromCatalog'),true);const p=page();p.events=[event(4),event(5)];p.events[0].action='inventory.device.createFromCatalog';assert.deepEqual(p.events[0].context,unavailable());p.events[1].occurredAt='2020-01-01T00:00:00Z';p.currentRevision=p.nextRevision=6;assert.deepEqual(await read(p),p);const captured=structuredClone(p);captured.events[0].context.status='captured';await assert.rejects(()=>read(captured),{code:'response_invalid'})});
 test('inicialización sin after ygap/afterfuturo no inventan eventos',async()=>{const p=page();p.events=[];p.refreshRequired=true;assert.deepEqual(await read(p),p);const init={...p,refreshRequired:false};const a=api(init);a.fetcher=async(url)=>{assert.equal(url,'/api/v1/customers/'+customer+'/changes?limit=50');return new Response(JSON.stringify(init),{headers:{ETag:'"5"'}})};assert.deepEqual(await readClientChanges(a,customer,null),init)});
 test('puertos por UUID/grupo/tipo ygn repetible enotrogrupo; cambioPoE preservaidentidad',async()=>{const p=page(),e=p.events[0];e.action='inventory.ports.update';e.context={...unavailable(),status:'captured',beforePorts:[portRef()],afterPorts:[{...portRef(),type:'rj45'}]};assert.deepEqual(await read(p),p)});
 for(const action of ['create','createBatch','update','disconnect','reconnect'])test('forma conexióntipada '+action,async()=>{const p=page(),e=p.events[0];e.action='inventory.connections.'+action;e.resourceId=cable;e.context={...unavailable(),status:'captured',beforeConnections:['create','createBatch'].includes(action)?[]:[conn()],afterConnections:action==='disconnect'?[]:[{...conn(),...(action==='reconnect'?{toPortId:id(9)}:{})}]};assert.deepEqual(await read(p),p)});
@@ -35,4 +35,30 @@ test('private template creation publishes current actor/revision/resource withou
  const p=page(),e=p.events[0];e.action='inventory.device.createFromPrivateTemplate';assert.deepEqual(await read(p),p);assert.deepEqual(e.context,unavailable());
  const box=new ChangeInbox(4);assert.equal(box.accept(p,4,actor),true);assert.equal(box.events[0].actor.id,other);assert.equal(box.events[0].resourceId,device);assert.equal(box.events[0].revisionAfter,5);
  for(const mutate of [x=>x.events[0].action='inventory.device.createFromPublicTemplate',x=>x.events[0].actor.id='unknown',x=>x.events[0].revisionAfter=6,x=>x.events[0].context.definition={secret:'unpublished'}]){const bad=structuredClone(p);mutate(bad);await assert.rejects(()=>read(bad),{code:'response_invalid'})}
+});
+
+test('CSV import accepts the recorded endpoints of multiple distinct cables', async () => {
+  const value = page();
+  const entry = value.events[0];
+  entry.action = 'inventory.connections.importCsv';
+  entry.resourceId = cable;
+  entry.context = {...unavailable(), status: 'captured', afterConnections: [
+    conn(), {id: id(20), fromPortId: id(21), toPortId: id(22)}
+  ]};
+  assert.deepEqual(await read(value), value);
+  entry.context.afterConnections[1].toPortId = port;
+  await assert.rejects(() => read(value), {code: 'response_invalid'});
+});
+
+test('customer import commit is visible without inventing cable details', async () => {
+  const value = page();
+  const entry = value.events[0];
+  entry.action = 'inventory.client.import.commit';
+  entry.resourceId = customer;
+  assert.deepEqual(await read(value), value);
+  entry.context = {...unavailable(), status: 'captured', afterConnections: [conn()]};
+  await assert.rejects(() => read(value), {code: 'response_invalid'});
+  entry.action = 'inventory.client.import.unknown';
+  entry.context = unavailable();
+  await assert.rejects(() => read(value), {code: 'response_invalid'});
 });

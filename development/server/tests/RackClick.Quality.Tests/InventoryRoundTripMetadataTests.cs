@@ -73,6 +73,27 @@ public sealed class InventoryRoundTripMetadataTests
     { ["version"] = "0.8", ["racks"] = new JsonArray(racks.Select(rack => (JsonNode)rack).ToArray()), ["crossConns"] = new JsonArray() };
 
     private static JsonObject Inventory(JsonObject archive) => archive["customers"]![0]!["inventory"]!.AsObject();
+
+    [Fact]
+    public void DocumentProfilesRequireExplicitOfflineOccurrenceAndRejectMulticlientRoot()
+    {
+        var project=Project(Rack());project["technician"]="Private root";
+        project["rackclickClientMeta"]=new JsonArray(new JsonObject{["client"]="Twin",["technician"]="Wrong occurrence"},
+            new JsonObject{["client"]="Twin",["technician"]="Chosen occurrence"});
+        var mapping=Map(project);
+        Assert.Null(Prepare(project,mapping)["customers"]![0]!["documentProfile"]);
+        mapping["customers"]![0]!["documentSource"]="root";
+        Assert.Throws<DomainError>(()=>Prepare(project,mapping));
+        mapping["customers"]![0]!["documentSource"]="meta:1";
+        var projected=Prepare(project,mapping);Assert.Equal(3,projected["formatVersion"]!.GetValue<int>());
+        Assert.Equal("Chosen occurrence",projected["customers"]![0]!["documentProfile"]!["technician"]!.GetValue<string>());
+        Assert.DoesNotContain("Private root",projected.ToJsonString());Assert.DoesNotContain("Wrong occurrence",projected.ToJsonString());
+        project["rackclickClientMeta"]![1]!["logo"]="data:image/svg+xml;base64,PHN2Zy8+";
+        Assert.Equal("document_logo_invalid",Assert.Throws<DomainError>(()=>Prepare(project,mapping)).Code);
+        project.Remove("rackclickClientMeta");project["name"]="Projekt Ω";mapping["customers"]![0]!["documentSource"]="root";
+        var legacy=Prepare(project,mapping)["customers"]![0]!["documentProfile"]!;
+        Assert.Equal("Projekt Ω",legacy["projectTitle"]!.GetValue<string>());Assert.Equal("Private root",legacy["technician"]!.GetValue<string>());
+    }
     private static JsonObject SourceRow(JsonObject project, string collection) => collection switch
     {
         "racks" => project["racks"]![0]!.AsObject(),

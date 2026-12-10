@@ -4,9 +4,11 @@ import {readFile} from 'node:fs/promises';
 import {RackClickApi} from '../src/api.ts';
 
 // Literal callback + real API generation/actor/CSRF checks; no React mounting.
-const source=await readFile(new URL('../src/OperationDialog.jsx',import.meta.url),'utf8');
+const source=(await readFile(new URL('../src/OperationDialog.jsx',import.meta.url),'utf8')).replace(/\r\n/g,'\n');
 const start=source.indexOf(' async function authenticate()');
-const callback=source.slice(start,source.indexOf('\n async function submit(',start));
+const end=source.indexOf('\n }\n',start);
+assert.ok(end>start,'inventory reauthentication callback must have a closing brace');
+const callback=source.slice(start,end+3);
 assert.ok(start>=0&&callback.includes('await api.login'));
 const id=n=>'43000000-0000-4000-8000-'+String(n).padStart(12,'0');
 function gate(){let release,entered;return{waiting:new Promise(r=>{entered=r}),result:new Promise(r=>{release=r}),enter:()=>entered(),release:value=>release(value)}}
@@ -22,9 +24,16 @@ function scenario({first=id(2),next=id(1)}={}){
   assert.fail('No inventory mutation or other request is allowed');
  });
  api.actorId=id(1);api.csrf='synthetic-expired';
- const errors=[],passwords=[],environment={api,session:{user:{userName:'Synthetic operator'}},password:'synthetic-password',actorId:id(1),setBusy(){},setPassword:value=>passwords.push(value),setError:value=>{if(value)errors.push(value)}};
+ const errors=[],passwords=[],revalidated=[];
+ const queryContext={current:{invalidated:false}};
+ const environment={api,session:{user:{userName:'Synthetic operator'}},password:'synthetic-password',actorId:id(1),busy:false,
+  authorityLoss:'expired',queryContext,queryAlive:{current:true},
+  requireCurrent:()=>!queryContext.current.invalidated&&api.actorId===id(1),
+  onReauthenticate:async identity=>{
+   assert.equal(identity.user.id,id(1));assert.equal(identity.csrf,api.csrf);revalidated.push(identity.user.id);
+  },setBusy(){},setPassword:value=>passwords.push(value),setError:value=>{if(value)errors.push(value)}};
  const authenticate=new Function('environment','const {'+Object.keys(environment).join(',')+'}=environment;'+callback+';return authenticate;')(environment);
- return{api,logout,events,errors,passwords,authenticate};
+ return{api,logout,events,errors,passwords,revalidated,authenticate};
 }
 
 for(const [label,next] of [['original actor',id(1)],['another actor',id(3)],['rejected actor with renewed CSRF',id(2)]]){
@@ -35,6 +44,7 @@ for(const [label,next] of [['original actor',id(1)],['another actor',id(3)],['re
   h.logout.release('success');await pending;
   assert.equal(h.api.actorId,next);assert.equal(h.api.csrf,'synthetic-next');
   assert.ok(h.events.every(path=>!path.includes('/commands')));
+  assert.deepEqual(h.revalidated,[]);
  });
 }
 test('failed old inventory logout also preserves a replacement login',async()=>{
@@ -47,4 +57,5 @@ test('wrong identity without replacement still loses local authority after a fai
 });
 test('ordinary same-actor inventory reauth clears only the ephemeral password and sends no write',async()=>{
  const h=scenario({first:id(1)});await h.authenticate();assert.equal(h.api.actorId,id(1));assert.equal(h.api.csrf,'synthetic-first');assert.deepEqual(h.errors,[]);assert.deepEqual(h.passwords,['']);assert.equal(h.events.length,2);
+ assert.deepEqual(h.revalidated,[id(1)]);
 });

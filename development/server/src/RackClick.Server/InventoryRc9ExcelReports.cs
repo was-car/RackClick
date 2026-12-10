@@ -94,7 +94,9 @@ public sealed partial class InventoryStore
                 if (await check.ExecuteScalarAsync(ct) is true) throw new DomainError(422, "report_source_invalid");
             string snapshot = await Snapshot(db, tx, actor, customer, ct);
             string generatedAt = DateTimeOffset.UtcNow.ToString("yyyy-MM-dd'T'HH:mm:ss.fff'Z'", CultureInfo.InvariantCulture);
-            var (html, deviceCount, connectionCount) = BuildRc9ExcelReport(customer, customerName, revision, rack, generatedAt, snapshot);
+            var profile = await CustomerDocumentProfile.Read(db, tx, actor.HouseId, customer, ct, includeLogo: false);
+            string project = profile.ProjectTitle.Length == 0 ? customerName : profile.ProjectTitle;
+            var (html, deviceCount, connectionCount) = BuildRc9ExcelReport(customer, project, revision, rack, generatedAt, snapshot, profile.Technician);
             Guid operationId = Guid.NewGuid();
             var report = new InventoryRc9ExcelReport(Rc9ExcelFormat, Rc9ExcelCells, rack, generatedAt,
                 $"rackclick-rack-{rack:D}-r{revision.ToString(CultureInfo.InvariantCulture)}.xls", Rc9ExcelMime,
@@ -194,8 +196,8 @@ public sealed partial class InventoryStore
         public void Dispose() => output.Dispose();
     }
 
-    private static (byte[] Bytes, int Devices, int Connections) BuildRc9ExcelReport(Guid customer, string customerName,
-        long revision, Guid rackId, string generatedAt, string snapshot)
+    private static (byte[] Bytes, int Devices, int Connections) BuildRc9ExcelReport(Guid customer, string project,
+        long revision, Guid rackId, string generatedAt, string snapshot, string technician)
     {
         try
         {
@@ -287,7 +289,7 @@ public sealed partial class InventoryStore
             html.EndTable(); html.Table("Summary", ["Property", "Value"]);
             long capacity = rack.GetProperty("sizeU").GetInt64();
             string[] values = [S(rack, "name"), S(rack, "location"), Num(capacity) + "U", Num(used) + "U", Num(checked(capacity - used)) + "U",
-                Num(selected.Length), Num(cables.Length), customerName, "", generatedAt];
+                Num(selected.Length), Num(cables.Length), project, technician, generatedAt];
             for (int i = 0; i < Rc9SummaryKeys.Length; i++) { html.Raw("<tr>"); html.Cell(Rc9SummaryKeys[i]); html.Cell(values[i]); html.Raw("</tr>"); }
             html.EndTable(); html.Raw("</body></html>");
             return (html.Bytes(), selected.Length, cables.Length);

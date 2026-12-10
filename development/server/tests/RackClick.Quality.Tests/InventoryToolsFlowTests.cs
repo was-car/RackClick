@@ -246,6 +246,29 @@ public sealed class InventoryToolsFlowTests
         using var r=await h.Send("POST",Base(f.Customer)+"/imports/preview",new{mode="replace",customerRevision=await Rev(h,f.Customer),sources=new[]{new{stageId=S(source.Receipt,"stageId"),originalSha256=Hash(source.Bytes),mapping}}},await h.Revision());Assert.True(r.StatusCode==HttpStatusCode.OK,await r.Content.ReadAsStringAsync(Ct));return await h.Json(r);
     }
 
+    [Fact]
+    public async Task DocumentProfileScopedRestoreRequiresAnExplicitOfflineMappingAndRescuesPreviousProfile()
+    {
+        await using var h=await Harness.Create();var f=await Seed(h);
+        await h.Lab.Execute("INSERT INTO customer_document_profile(systemhaus_id,customer_id,technician,project_title,notes) VALUES(@h,@c,'Prior','',''),(@h,@other,'Other customer','','')",("h",h.Lab.House),("c",f.Customer),("other",f.Other));
+        var source=await Stage(h,"""{"version":"0.8","name":"Root secret","technician":"Do not assign","rackclickClientMeta":[{"client":"Same","technician":"Wrong"},{"client":"Same","technician":"Chosen"}],"racks":[{"id":"r","name":"One","size":24,"devs":[],"conns":[]}]}""");
+        Assert.Equal(2,source.Receipt["documentSources"]!.AsArray().Count);
+        var appended=await Preview(h,f,source,"append");
+        using var appendResult=await Commit(h,f,appended);Assert.Equal(HttpStatusCode.OK,appendResult.StatusCode);
+        Assert.Equal(1,await h.Lab.Count("SELECT count(*) FROM customer_document_profile WHERE customer_id=@c AND technician='Prior'",("c",f.Customer)));
+
+        var mapping=Mapping();mapping["customers"]![0]!["documentSource"]="meta:1";
+        using var preview=await h.Send("POST",Base(f.Customer)+"/imports/preview",new{mode="replace",customerRevision=await Rev(h,f.Customer),sources=new[]{new{stageId=S(source.Receipt,"stageId"),originalSha256=Hash(source.Bytes),mapping}}},await h.Revision());
+        Assert.True(preview.IsSuccessStatusCode,await preview.Content.ReadAsStringAsync(Ct));
+        var plan=await h.Json(preview);Assert.True(plan["sources"]![0]!["writesDocumentProfile"]!.GetValue<bool>());
+        using var rescue=await h.Send("GET",Base(f.Customer)+"/imports/"+S(plan,"planId")+"/rescue");Assert.Equal(HttpStatusCode.OK,rescue.StatusCode);
+        var old=JsonNode.Parse(await rescue.Content.ReadAsByteArrayAsync(Ct))!;
+        Assert.Equal("Prior",S(old["documentProfile"]!,"technician"));
+        using var result=await Commit(h,f,plan);Assert.True(result.IsSuccessStatusCode,await result.Content.ReadAsStringAsync(Ct));
+        Assert.Equal(1,await h.Lab.Count("SELECT count(*) FROM customer_document_profile WHERE customer_id=@c AND technician='Chosen'",("c",f.Customer)));
+        Assert.Equal(1,await h.Lab.Count("SELECT count(*) FROM customer_document_profile WHERE customer_id=@c AND technician='Other customer'",("c",f.Other)));
+    }
+
     [Theory]
     [InlineData("systemhaus.manage")]
     [InlineData("security.manage")]

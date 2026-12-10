@@ -81,6 +81,15 @@ function New-InstanceNetworkFixture([string]$Identity,[string]$Service,[int]$Web
  return @{receipt=$fixtureReceipt;profile=$fixtureProfile;config=$fixtureConfig;installation=$fixtureInstallation;deployment=$fixtureDeployment;instance=$fixtureInstance;plan=(Get-RcNetworkPlan $Identity '192.168.178.141' '192.168.178.0/24' '' $WebPort $PgPort)}
 }
 $fixtures=@((New-InstanceNetworkFixture $id 'RackClick' 5443 55441 $false),(New-InstanceNetworkFixture '22222222-2222-4222-8222-222222222222' 'RackClick-Recovery-cb52d279' 5444 55442 $true))
+$current=New-InstanceNetworkFixture $id 'RackClick' 5443 55441 $false
+$current.receipt|Add-Member NoteProperty applicationSchemaVersion 48
+Assert-InstanceNetworkRejected {Assert-RcNetworkInstanceBinding $current.receipt $current.profile $current.installation $current.deployment $current.instance $current.plan} 'network_installation_hash_mismatch' 'Schema 48 rejects the legacy instance format'
+$current.instance.schemaVersion=3
+$current.instance|Add-Member NoteProperty backupRole ('rc_backup_'+$current.instance.id.Replace('-',''))
+Assert-RcNetworkInstanceBinding $current.receipt $current.profile $current.installation $current.deployment $current.instance $current.plan
+Assert-NetworkTest $true 'Schema 48 accepts the current instance format and bound backup role'
+$current.instance.backupRole='rc_backup_00000000000000000000000000000000'
+Assert-InstanceNetworkRejected {Assert-RcNetworkInstanceBinding $current.receipt $current.profile $current.installation $current.deployment $current.instance $current.plan} 'network_installation_hash_mismatch' 'Schema 48 rejects a backup role belonging to another database'
 foreach($fixture in $fixtures){
  $label=$fixture.receipt.serviceName
  Assert-RcNetworkReceipt $fixture.receipt $fixture.plan
@@ -120,9 +129,9 @@ foreach($selection in @(@{file='RackClick.ServerRuntime.ps1';names=@('Stop-Serve
 $script:instanceNetworkRootTrust=$true
 function Test-RcNetworkRootTrusted([string]$Thumbprint,[string]$RootHash){return $script:instanceNetworkRootTrust}
 $fixturePasswordBytes=[Text.Encoding]::UTF8.GetBytes(('fixture-only-'+[guid]::NewGuid().ToString('N')))
-$tlsContext=@{plan=$fixtures[0].plan;entries=@(@{key='tls-password';snapshot=@{Bytes=$fixturePasswordBytes}})}
+$tlsContext=@{plan=$fixtures[0].plan;receipt=(Copy-InstanceNetworkFixture $fixtures[0].receipt);entries=@(@{key='tls-password';snapshot=@{Bytes=$fixturePasswordBytes}})}
 $generated=New-RcNetworkTls $tlsContext
-$tlsContext.receipt=[pscustomobject]@{trustedCaThumbprint=$generated.rootThumbprint}
+$tlsContext.receipt.trustedCaThumbprint=$generated.rootThumbprint
 $tlsContext.profile=[pscustomobject]@{certificate=[pscustomobject]@{certificateSha256=$generated.certificateSha256;thumbprint=$generated.thumbprint;expiresUtc=$generated.expiresUtc;files=[pscustomobject]$generated.files}}
 foreach($pair in @(@('root','RootCA.cer'),@('public','server.cer'),@('pfx','server.pfx'))){$tlsContext.entries+=@(@{key=$pair[0];snapshot=@{Bytes=$generated.data[$pair[1]]}})}
 $reusable=Get-RcNetworkReusableTls $tlsContext
@@ -154,7 +163,7 @@ function Get-CimInstance([string]$ClassName,[string]$Filter){$script:instanceNet
 function Start-Service([string]$Name){$script:instanceNetworkMock.calls.Add('start:'+$Name);$script:instanceNetworkMock.state='Running'}
 function Stop-Service([string]$Name){$script:instanceNetworkMock.calls.Add('stop:'+$Name);$script:instanceNetworkMock.state='Stopped'}
 function Get-Service([string]$Name){$mockService=[pscustomobject]@{Status=$(if($script:instanceNetworkMock.ready){$script:instanceNetworkMock.state}else{'Stopped'})};$mockService|Add-Member ScriptMethod WaitForStatus {param($Status,$Timeout)};return $mockService}
-function Invoke-RestMethod([string]$Uri,[int]$TimeoutSec,[switch]$UseBasicParsing){$script:instanceNetworkMock.calls.Add('https:'+$Uri);return [pscustomobject]@{status='ready';schemaVersion=$(if($script:instanceNetworkMock.ready){13}else{12})}}
+function Invoke-RestMethod([string]$Uri,[int]$TimeoutSec,[switch]$UseBasicParsing){$script:instanceNetworkMock.calls.Add('https:'+$Uri);return [pscustomobject]@{status='ready';schemaVersion=$(if($script:instanceNetworkMock.ready){14}else{12})}}
 foreach($fixture in $fixtures){
  $script:instanceNetworkMock.calls.Clear();$script:instanceNetworkMock.ready=$true;$script:instanceNetworkMock.badBinary=$false;$script:instanceNetworkMock.state='Stopped'
  $context=@{receipt=$fixture.receipt;plan=$fixture.plan;serviceWasRunning=$false;serviceBinary=$script:instanceNetworkMock.binary;rollbackStatus='not_needed'}

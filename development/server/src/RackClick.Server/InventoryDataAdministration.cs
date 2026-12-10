@@ -53,9 +53,10 @@ public sealed partial class InventoryStore
         await using var db=await source.OpenConnectionAsync(ct);await using var tx=await db.BeginTransactionAsync(ct);
         _=await DataHouseRevision(db,tx,actor,false,ct);await DataAuthority(db,tx,actor,"preview",ct);
         var body=Object(input);DataKeys(body,"contentBase64");var archive=DecodeInventoryData(String(body,"contentBase64"));
+        await RequireDocumentTransfer(db,tx,actor,archive,ct);
         await ValidateDataCatalog(db,tx,archive,ct);
         await DataAuthority(db,tx,actor,"preview",ct);await tx.CommitAsync(ct);
-        return new { archiveSha256=archive.Sha256,byteLength=archive.Bytes.Length,counts=archive.Counts,format=DataArchiveFormat(archive),schemaVersion=archive.HasTopology?51:48 };
+        return new { archiveSha256=archive.Sha256,byteLength=archive.Bytes.Length,counts=archive.Counts,format=DataArchiveFormat(archive),schemaVersion=DataSchemaVersion(archive.Version) };
     }
     private static async Task ValidateDataCatalog(NpgsqlConnection db,NpgsqlTransaction tx,ParsedInventoryData archive,CancellationToken ct)
     {
@@ -84,7 +85,7 @@ public sealed partial class InventoryStore
                 result.Action is not ("backup" or "restore" or "demo50") || (result.Action=="backup")!=(result.Archive is not null)) throw new DomainError(404,"not_found");
             if(result.Archive is {} archive)
             {
-                if(archive.Format is not (InventoryDataFormat or InventoryDataTopologyFormat) || archive.Filename!=$"rackclick-inventory-backup-{result.OperationId:D}.json" || archive.ContentType!="application/json; charset=utf-8" || archive.Encoding!="utf-8" || archive.ByteLength is <1 or >InventoryDataMaximumBytes) throw new DomainError(404,"not_found");
+                if(archive.Format is not (InventoryDataFormat or InventoryDataTopologyFormat or InventoryDataProfileFormat) || archive.Filename!=$"rackclick-inventory-backup-{result.OperationId:D}.json" || archive.ContentType!="application/json; charset=utf-8" || archive.Encoding!="utf-8" || archive.ByteLength is <1 or >InventoryDataMaximumBytes) throw new DomainError(404,"not_found");
                 var parsed=DecodeInventoryData(archive.ContentBase64);
                 if(DataArchiveFormat(parsed)!=archive.Format || parsed.Sha256!=archive.Sha256 || parsed.Bytes.Length!=archive.ByteLength || parsed.Counts!=result.Counts) throw new DomainError(404,"not_found");
             }
@@ -163,7 +164,7 @@ public sealed partial class InventoryStore
             if(action=="backup")
             {await DataAuthority(db,tx,actor,action,ct);await tx.CommitAsync(ct);}
             else
-                await ConsentIssuer.CommitRestoreAsync(token=>DataAuthority(db,tx,actor,action,token),token=>tx.CommitAsync(token),ct);
+                await ConsentIssuer.CommitRestoreAsync(async token=>{await RequireDocumentTransfer(db,tx,actor,imported!,token);await DataAuthority(db,tx,actor,action,token);},token=>tx.CommitAsync(token),ct);
             return result;
         }
         catch(PostgresException error) when(error.SqlState is "23503" or "23505" or "23514" or "22001" or "22003" or "22007" or "22P02")
@@ -171,30 +172,50 @@ public sealed partial class InventoryStore
     }
 
     private static async Task<(ParsedInventoryData Data,InventoryDataArchive Archive)> BuildInventoryDataBackup(
-        NpgsqlConnection db,NpgsqlTransaction tx,Actor actor,IReadOnlyList<(Guid Id,string Name,long Revision)> customers,Guid operation,CancellationToken ct)
+        NpgsqlConnection db,NpgsqlTransaction tx,Actor actor,IReadOnlyList<(Guid Id,string Name,long Revision)> customers,Guid operation,CancellationToken ct,HashSet<Guid>? rescueProfiles=null)
+    {
+        var exported=new JsonArray();
+        var layout=await MeasurePortableInventory(db,tx,actor,customers,ct,InventoryDataMaximumBytes,exported,rescueProfiles);
+        var parsed=ParseInventoryData(SerializePortableArchive(exported,layout.Topology,layout.Profiles,layout.CreatedAt));
+        return(parsed,new(DataArchiveFormat(parsed),$"rackclick-inventory-backup-{operation:D}.json","application/json; charset=utf-8","utf-8",parsed.Bytes.Length,parsed.Sha256,Convert.ToBase64String(parsed.Bytes)));
+    }
+
+    // Measure the exact UTF-8 bytes emitted by SerializePortableArchive. The empty
+    // envelope already includes both array brackets; the only separators are commas.
+    private static async Task<(bool Topology,bool Profiles,string CreatedAt)> MeasurePortableInventory(
+        NpgsqlConnection db,NpgsqlTransaction tx,Actor actor,IReadOnlyList<(Guid Id,string Name,long Revision)> customers,
+        CancellationToken ct,int limit,JsonArray? exported=null,HashSet<Guid>? rescueProfiles=null)
     {
         var rowCounts=await DataCounts(db,tx,actor,ct);
         long rows=(long)rowCounts.Customers+rowCounts.Sites+rowCounts.Buildings+rowCounts.Rooms+rowCounts.Racks+rowCounts.Devices+rowCounts.PortGroups+rowCounts.Ports+rowCounts.Connections;
         if(rows>InventoryDataMaximumRows) throw new DomainError(422,"inventory_archive_too_large");
-        var exported=new JsonArray();int snapshotBytes=0;
+        bool topology=false,profiles=false;
+        long bytes=Math.Max(0,customers.Count-1);
         foreach(var customer in customers)
         {
             string text=await Snapshot(db,tx,actor,customer.Id,ct);
-            snapshotBytes=checked(snapshotBytes+System.Text.Encoding.UTF8.GetByteCount(text));
-            if(snapshotBytes>InventoryDataMaximumBytes) throw new DomainError(422,"inventory_archive_too_large");
             var snapshot=JsonNode.Parse(text)!.AsObject();var inventory=new JsonObject();
             foreach(string collection in DataCollections) inventory[collection]=snapshot[collection]!.DeepClone();
-            exported.Add(new JsonObject { ["id"]=customer.Id.ToString("D"),["name"]=customer.Name,["revision"]=customer.Revision,["inventory"]=inventory });
+            topology|=inventory["devices"]!.AsArray().Any(d=>d!["properties"]!.AsObject().ContainsKey(InternalTopologyKey));
+            var row=new JsonObject { ["id"]=customer.Id.ToString("D"),["name"]=customer.Name,["revision"]=customer.Revision,["inventory"]=inventory };
+            var profile=await CustomerDocumentProfile.ReadStored(db,tx,actor.HouseId,customer.Id,ct);
+            if(profile is not null || rescueProfiles?.Contains(customer.Id)==true)
+            {
+                row["documentProfile"]=JsonSerializer.SerializeToNode(profile??CustomerDocumentProfile.Empty,Json);
+                profiles=true;
+            }
+            bytes+=JsonSerializer.SerializeToUtf8Bytes(row,Json).Length;
+            if(bytes>limit)throw new DomainError(422,"inventory_archive_too_large");
+            exported?.Add(row);
         }
-        bool hasTopology=exported.Any(c=>c!["inventory"]!["devices"]!.AsArray().Any(d=>d!["properties"]!.AsObject().ContainsKey(InternalTopologyKey)));
-        var archive=new JsonObject { ["formatVersion"]=hasTopology?2:1,["kind"]="RackClickInventoryBackup",["schemaVersion"]=hasTopology?51:48,["createdAt"]=DateTimeOffset.UtcNow.ToString("O"),["customers"]=exported };
-        if(hasTopology) archive["features"]=new JsonArray("internalTopologyV1");
-        var parsed=ParseInventoryData(JsonSerializer.SerializeToUtf8Bytes(archive,Json));
-        return(parsed,new(DataArchiveFormat(parsed),$"rackclick-inventory-backup-{operation:D}.json","application/json; charset=utf-8","utf-8",parsed.Bytes.Length,parsed.Sha256,Convert.ToBase64String(parsed.Bytes)));
+        string createdAt=DateTimeOffset.UtcNow.ToString("O");
+        if(bytes+SerializePortableArchive([],topology,profiles,createdAt).Length>limit)throw new DomainError(422,"inventory_archive_too_large");
+        return(topology,profiles,createdAt);
     }
 
     private static async Task InsertInventoryData(NpgsqlConnection db,NpgsqlTransaction tx,Actor actor,ParsedInventoryData archive,CancellationToken ct,bool createCustomers=true)
     {
+        await RequireDocumentTransfer(db,tx,actor,archive,ct);
         // The mapping is closed source code. External identifiers, values and JSON are exclusively parameters.
         (string Collection,string Table,string[] Fields)[] mapping=[
             ("sites","inventory_site",["name","properties"]),
@@ -210,6 +231,8 @@ public sealed partial class InventoryStore
         {
             var customer=node!.AsObject();Guid id=Id(customer,"id");
             if(createCustomers) await Exec(db,tx,"INSERT INTO customer(id,systemhaus_id,name,revision) VALUES(@id,@house,@name,@revision)",ct,("id",id),("house",actor.HouseId),("name",String(customer,"name")),("revision",DataRevision(customer)));
+            if(customer["documentProfile"] is {} nodeProfile)
+                await CustomerDocumentProfile.Parse(JsonSerializer.SerializeToElement(nodeProfile,Json)).Save(db,tx,actor.HouseId,id,ct);
             var inventory=customer["inventory"]!.AsObject();
             foreach(var item in mapping)
             {

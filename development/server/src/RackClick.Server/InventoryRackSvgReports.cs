@@ -92,7 +92,8 @@ public sealed partial class InventoryStore
             }
             Revisions.Require(expected, revision);
             string snapshot = await Snapshot(db, tx, actor, customer, ct);
-            var (svg, rows) = BuildRackSvg(customer, customerName, revision, filter, snapshot);
+            var profile = await CustomerDocumentProfile.Read(db, tx, actor.HouseId, customer, ct, includeLogo: false);
+            var (svg, rows) = BuildRackSvg(customer, customerName, revision, filter, snapshot, profile.Technician);
             Guid operationId = Guid.NewGuid();
             var report = new InventoryRackSvgReport("rackSvg", filter.RackId, filter.Face, filter.Language,
                 $"rackclick-rackSvg-{customer:D}-{filter.RackId:D}-r{revision.ToString(CultureInfo.InvariantCulture)}-{filter.Face}-{filter.Language}.svg",
@@ -208,7 +209,7 @@ public sealed partial class InventoryStore
         return new(device, top, Math.Max(device.GetProperty("sizeU").GetInt32() * 70, bottom + 12), family, ports.ToArray());
     }
 
-    private static (byte[] Bytes, int Rows) BuildRackSvg(Guid customer, string customerName, long revision, RackSvgFilter filter, string snapshot)
+    private static (byte[] Bytes, int Rows) BuildRackSvg(Guid customer, string customerName, long revision, RackSvgFilter filter, string snapshot, string technician)
     {
         using var document = JsonDocument.Parse(snapshot);
         var root = document.RootElement;
@@ -299,6 +300,7 @@ public sealed partial class InventoryStore
             Label(12, 76, SvgString(rack, "name"), 16, width: 590);
             Label(620, 76, L(filter.Face == "front" ? "Front" : "Rear", filter.Face == "front" ? "Vorderseite" : "Rückseite", filter.Face == "front" ? "Frontal" : "Trasera") + " · " + rack.GetProperty("sizeU").GetInt32() + " U", 14, width: 328);
             Label(12, 98, RoomPath(rack)); Label(12, 119, $"{customer:D} · r{revision} · {filter.RackId:D}", 10);
+            Label(12, 138, L("Technician", "Techniker", "Técnico") + ": " + (technician.Length == 0 ? "—" : technician));
             Row("rack", filter.RackId); Text("desc", SvgString(rack, "name") + "\n" + RoomPath(rack) + "\n" + SvgString(rack, "location") + $"\nsizeU:{rack.GetProperty("sizeU").GetInt32()}"); xml.WriteEndElement();
             foreach (var block in blocks)
             {

@@ -30,28 +30,6 @@ function Test-SetupUiAdmin {
     $p=New-Object Security.Principal.WindowsPrincipal([Security.Principal.WindowsIdentity]::GetCurrent())
     return $p.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 }
-function Start-SetupUiTrackedProcess([string[]]$Arguments,[string]$WorkingDirectory,[string]$StandardOutput,[string]$StandardError) {
-    Initialize-SetupChildProcessNative
-    $process=Start-Process -FilePath "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -ArgumentList $Arguments -WorkingDirectory $WorkingDirectory -RedirectStandardOutput $StandardOutput -RedirectStandardError $StandardError -PassThru -WindowStyle Hidden
-    $tracked=@{process=$process;handle=$null;trackingFailed=$false}
-    try{$tracked.handle=Open-SetupChildProcess $process.Id}catch{$tracked.trackingFailed=$true}
-    return $tracked
-}
-function Test-SetupUiTrackedProcessComplete($Tracked) {
-    if($null-eq$Tracked-or$null-eq$Tracked.process){return $true}
-    if($null-ne$Tracked.handle){return (Wait-SetupChildProcess $Tracked.handle 0)}
-    # Never infer a success code from this fallback. It only avoids losing a
-    # running process if the immediate native-handle request was denied.
-    try{return $Tracked.process.HasExited}catch{return $false}
-}
-function Get-SetupUiTrackedExitCode($Tracked) {
-    if($null-eq$Tracked-or$null-eq$Tracked.handle){throw 'installer_native_exit_unavailable'}
-    return (Get-SetupChildProcessExitCode $Tracked.handle)
-}
-function Close-SetupUiTrackedProcess($Tracked) {
-    if($null-eq$Tracked){return}
-    try{if($null-ne$Tracked.handle){$Tracked.handle.Dispose();$Tracked.handle=$null}}finally{if($null-ne$Tracked.process){$Tracked.process.Dispose();$Tracked.process=$null}}
-}
 function Get-SetupUiBrokerOutcome($Result,[uint32]$NativeExitCode) {
     if($null-eq$Result-or$Result.valid-isnot[bool]-or-not$Result.valid-or$Result.exitCode-isnot[int]-or$Result.exitCode-ne$NativeExitCode){return 'failed'}
     if($NativeExitCode-eq0-and$Result.success-is[bool]-and$Result.success-and$Result.rebootVerified-is[bool]-and$Result.rebootVerified){return 'verified'}
@@ -141,7 +119,7 @@ $fields=[ordered]@{
  postgresPort=@('Puerto PostgreSQL local','55441')
  allowedSubnet=@('Red autorizada (propuesta editable)',$defaultSubnet)
  systemhaus=@('Nombre de Systemhaus','Systemhaus')
- bootstrapUser=@('Administrador de RackClick','RackClickAdmin')
+ bootstrapUser=@('Administrador de RackClick','Wascar')
  serviceName=@('Nombre del servicio Windows','RackClick')
  accountName=@('Cuenta Windows estandar del servicio','RackClickSvc')
 }

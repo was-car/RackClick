@@ -1,4 +1,4 @@
-> **Vista previa actual del esquema51:** seguir la [guía ilustrada](PRIMEROS-PASOS.es.md) y el nuevo lanzador Demo50. El cargador independiente fechado que se describe debajo es histórico y no se amplía al51. Los archivos y nombres originales se conservan.
+> **Vista previa actual del esquema52:** seguir la [guía ilustrada](PRIMEROS-PASOS.es.md) y el nuevo lanzador Demo50. El cargador independiente fechado que se describe debajo es histórico y no se amplía al51. Los archivos y nombres originales se conservan.
 
 # Inventario opcional de 50 clientes sintéticos
 

@@ -31,14 +31,14 @@ function capture(api:RackClickApi,context:InventoryDataContext,ref?:GlobalRestor
  const check=(uncertain=false)=>{if(!validContext(context)||api.actorId!==context.actorId||!csrf||api.csrf!==csrf||ref&&(!validInventoryGlobalRestoreIntent(ref)||!same(ref,context)))throw new ApiError(409,'actor_changed',uncertain);};check();return check;
 }
 function rescueMetadata(v:any,operationId?:string){
- if(!exact(v,['format','filename','contentType','encoding','byteLength','sha256'])||!['RackClickInventoryBackup-v1','RackClickInventoryBackup-v2'].includes(v.format)||v.contentType!=='application/json; charset=utf-8'||v.encoding!=='utf-8'||!positive(v.byteLength)||v.byteLength>INVENTORY_ARCHIVE_MAX_BYTES||!hash(v.sha256))return false;
+ if(!exact(v,['format','filename','contentType','encoding','byteLength','sha256'])||!['RackClickInventoryBackup-v1','RackClickInventoryBackup-v2','RackClickInventoryBackup-v3'].includes(v.format)||v.contentType!=='application/json; charset=utf-8'||v.encoding!=='utf-8'||!positive(v.byteLength)||v.byteLength>INVENTORY_ARCHIVE_MAX_BYTES||!hash(v.sha256))return false;
  const match=/^rackclick-inventory-backup-([a-f0-9-]{36})\.json$/.exec(v.filename);return !!match&&uuid(match[1])&&(!operationId||match[1]===operationId);
 }
 function validImpact(list:any,incoming:any,current:any,result:any){
  if(!Array.isArray(list)||list.length>500)return false;
  const before=emptyCounts(),source=emptyCounts();let last='';
  for(const x of list){
-  if(!exact(x,['customerId','disposition','nameBefore','nameAfter','revisionBefore','revisionAfter','beforeCounts','incomingCounts'])||!uuid(x.customerId)||x.customerId<=last||!['replace','empty','create'].includes(x.disposition)||!name(x.nameAfter)||!positive(x.revisionAfter)||!counts(x.beforeCounts)||!counts(x.incomingCounts))return false;
+  if(!exact(x,['customerId','disposition','nameBefore','nameAfter','revisionBefore','revisionAfter','beforeCounts','incomingCounts',...(x.writesDocumentProfile===true&&x.disposition!=='empty'?['writesDocumentProfile']:[])])||!uuid(x.customerId)||x.customerId<=last||!['replace','empty','create'].includes(x.disposition)||!name(x.nameAfter)||!positive(x.revisionAfter)||!counts(x.beforeCounts)||!counts(x.incomingCounts))return false;
   last=x.customerId;
   if(x.disposition==='create'){
    if(x.nameBefore!==null||x.revisionBefore!==null||x.revisionAfter!==1||!equalCounts(x.beforeCounts,emptyCounts())||x.incomingCounts.customers!==1)return false;

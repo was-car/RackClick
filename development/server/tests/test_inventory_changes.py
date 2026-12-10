@@ -60,6 +60,20 @@ class InventoryChangesPostgres(InventoryPostgres):
         self.assertEqual(value['nextRevision'], value['currentRevision'])
         return value
 
+    def simulate_revision_without_event(self):
+        # Older/imported history can have no matching inventory audit row. Keep
+        # genuine receipts intact; compensation evidence references their UUIDs.
+        before = self.snapshot()['revision']
+        after = self.lab.sql(self.db, f"""
+            WITH bumped AS (
+                UPDATE customer SET revision=revision+1
+                WHERE id={literal(self.customer_id)} AND revision={before}
+                RETURNING revision
+            ) SELECT revision FROM bumped
+        """)
+        self.assertEqual(int(after), before + 1)
+        return before
+
     def metadata(self, event, before, after, action, resource):
         self.assertEqual(set(event), {'id', 'actor', 'action', 'resourceId', 'revisionBefore', 'revisionAfter', 'occurredAt', 'context'})
         self.assertEqual(event['actor'], {'id': self.admin_id, 'userNameCurrent': 'qa-inventory-admin'})
@@ -128,8 +142,8 @@ class InventoryChangesPostgres(InventoryPostgres):
         self.expect(self.admin.request('PUT', f'/api/v1/customers/{self.customer_id}', {'name': 'Renamed customer'},
             {'If-Match': '"2"', 'Idempotency-Key': uid()}), 200)
         self.refresh(1); self.assertEqual(self.poll()['nextRevision'], 3)
-        self.lab.sql(self.db, f"DELETE FROM audit_event WHERE id='{event}'")
-        self.refresh(1)
+        before_gap = self.simulate_revision_without_event()
+        self.refresh(before_gap)
 
     def test_changes_current_reader_scope_and_cursor_authority(self):
         hidden = self.customer('Hidden client')['id']

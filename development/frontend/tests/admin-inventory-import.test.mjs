@@ -23,6 +23,16 @@ test('all five global grants required, scoped grants do not authorize import',()
  for(const cap of caps)assert.equal(inventoryImportAllowed(session(caps.filter(x=>x!==cap))),false);
  const scoped=session([]);scoped.permissions.customers=[{customerId,capabilities:caps}];assert.equal(inventoryImportAllowed(scoped),false);
 });
+test('equal RC9 labels never select a document profile until the operator chooses its source key',()=>{
+ const {confirmedInventoryImport,suggestInventoryImportMapping,validateInventoryImportMapping}=subject();
+ const archived=confirmedInventoryImport({...stage,documentSources:[{key:'meta:0',label:'Same'},{key:'meta:1',label:'Same'}]},intent());
+ const mapping=suggestInventoryImportMapping(archived);
+ assert.equal(mapping.customers[0].documentSource,undefined);
+ mapping.customers[0].documentSource='meta:1';
+ assert.equal(validateInventoryImportMapping(archived,mapping),true);
+ mapping.customers[0].documentSource='root';
+ assert.equal(validateInventoryImportMapping(archived,mapping),false);
+});
 test('suggested groups are separate stable keys; homonyms can be split and native names require confirmation',()=>{
  const {suggestInventoryImportMapping,validateInventoryImportMapping}=subject();const mapping=suggestInventoryImportMapping(stage);
  assert.equal(mapping.customers.length,1);const key=mapping.customers[0].key;

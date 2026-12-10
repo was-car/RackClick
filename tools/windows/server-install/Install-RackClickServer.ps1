@@ -144,6 +144,10 @@ try {
     New-SetupInstanceParent -Path $setupParent -ServiceSid $setupAccount.SID.Value
     Set-SetupProgress 'mfa_keys' 60 'Preparando custodia MFA privada; politica de 45 dias sin bloquear cuentas existentes.'
     Set-SetupMfaContentAdministrativeRead -InstancePath $setupInstance -ServiceSid $setupAccount.SID.Value
+    $setupAccess = Invoke-SetupServiceChild (Join-Path $setupCode 'operators\server-install\Test-RackClickServiceFileAccess.ps1') @('-InstallationId',$setupPlan.id,'-ExpectedSid',$setupAccount.SID.Value) 'service-file-access'
+    if ($setupAccess.code -cne 'service_file_access_measured' -or $setupAccess.installationId -cne $setupPlan.id -or $setupAccess.serviceSid -cne $setupAccount.SID.Value -or @($setupAccess.decisions).Count -ne 10) { throw 'setup_service_file_access_receipt_invalid' }
+    Write-SetupJson (Join-Path $ReportDirectory 'service-file-access.json') $setupAccess
+    if ($setupAccess.passed -isnot [bool] -or -not $setupAccess.passed -or @($setupAccess.decisions | Where-Object { $_.matched -isnot [bool] -or -not $_.matched }).Count -ne 0) { throw 'setup_service_file_access_mismatch' }
     $setupMfaResult=Initialize-SetupMfaStore -InstancePath $setupInstance -CodeRoot $setupCode -InstallationId $setupPlan.id -ServiceSid $setupAccount.SID.Value -ExpectedManifestSha256 $setupPrepared.manifestSha256 -ExpectedBundleSha256 $setupPayload.bundleArchiveSha256
     if($setupMfaResult.applicationSchemaVersion -isnot [int] -or $setupMfaResult.applicationSchemaVersion -notin @(15,43,45,48)){throw 'setup_mfa_schema_receipt_invalid'}
     $setupApplicationSchema=$setupMfaResult.applicationSchemaVersion

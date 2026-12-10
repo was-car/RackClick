@@ -47,7 +47,7 @@ export function parseRc9ExcelHtml(html:string,operation:Rc9ExcelRequest,report:a
   const from=endpoint('from'),to=endpoint('to');take('>');if(!deviceIds.has(from.deviceId)&&!deviceIds.has(to.deviceId))invalid();const cells=rc9ExcelHeaders.Connections.map(()=>cell('td'));take('</tr>');connections.push({id,from,to,cells});
  }take('</tbody></table>');
  table('Summary');for(const property of rc9ExcelSummaryKeys){take('<tr>');const row=[cell('td'),cell('td')];if(row[0]!==property)invalid();take('</tr>');summary.push(row);}take('</tbody></table></body></html>');
- if(cursor!==html.length||summary[5][1]!==String(report.deviceCount)||summary[6][1]!==String(report.connectionCount)||summary[8][1]!==''||summary[9][1]!==report.generatedAt)invalid();
+ if(cursor!==html.length||summary[5][1]!==String(report.deviceCount)||summary[6][1]!==String(report.connectionCount)||Array.from(summary[8][1]).length>160||/[\t\r\n]/.test(summary[8][1])||summary[9][1]!==report.generatedAt)invalid();
  return {devices,connections,summary};
 }
 export async function validateRc9ExcelResult(data:any,operation:Rc9ExcelRequest){

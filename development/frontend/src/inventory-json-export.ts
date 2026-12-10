@@ -1,4 +1,5 @@
 import {ApiError,allows,type RackClickApi,type Session} from './api.ts';
+import {validDocumentProfile} from './customer-document-profile.ts';
 import {validProject} from './inventory-model.ts';
 export type InventoryJsonExportRequest=Readonly<{actorId:string;customerId:string;revision:number;requestId:string;body:string}>;
 export const inventoryJsonFormat='RackClickInventory-v1';
@@ -23,18 +24,26 @@ export function validateInventoryJsonCollections(inventory:any,customerId:string
  }
  if(rows!==rowCount||rows>100000||!validProject({customerId,revision,...inventory},customerId))invalid();
 }
+export function validateCustomerArchive(document:any,customerId:string,revision:number,rowCount:number){
+ const version=document?.formatVersion;
+ const base='formatVersion,kind,scope,customerId,revision,inventory';
+ if(![1,2,3].includes(version)||!keys(document,base+(version>=2?',features':'')+(version===3?',documentProfile':''))||document.kind!=='RackClickInventory'||document.scope!=='customer'||document.customerId!==customerId||document.revision!==revision||!keys(document.inventory,inventoryJsonCollections.join(',')))invalid();
+ const topology=version===2||version===3&&document.features?.[1]==='internalTopologyV1';
+ const features=version===3?['customerDocumentProfileV1',...(topology?['internalTopologyV1']:[])]:['internalTopologyV1'];
+ if(version>=2&&JSON.stringify(document.features)!==JSON.stringify(features)||version===3&&!validDocumentProfile(document.documentProfile))invalid();
+ validateInventoryJsonCollections(document.inventory,customerId,revision,rowCount,topology);
+}
 export async function validateInventoryJsonExport(data:any,operation:InventoryJsonExportRequest){
  const a=data?.archive;
- if(!keys(data,'kind,customerId,revision,requestId,operationId,archive')||data.kind!=='inventoryExport'||data.customerId!==operation.customerId||data.revision!==operation.revision||data.requestId!==operation.requestId||!uuid(data.operationId)||!keys(a,'format,scope,filename,contentType,encoding,rowCount,byteLength,sha256,contentBase64')||![inventoryJsonFormat,'RackClickInventory-v2'].includes(a.format)||a.scope!=='customer'||a.filename!==`rackclick-inventory-${operation.customerId}-r${operation.revision}.json`||a.contentType!=='application/json; charset=utf-8'||a.encoding!=='utf-8'||!Number.isSafeInteger(a.rowCount)||a.rowCount<0||a.rowCount>100000||!Number.isSafeInteger(a.byteLength)||a.byteLength<1||a.byteLength>4194304||typeof a.sha256!=='string'||!/^[a-f0-9]{64}$/.test(a.sha256)||typeof a.contentBase64!=='string'||a.contentBase64.length>5592408||a.contentBase64.length%4!==0||!/^[A-Za-z0-9+/]*={0,2}$/.test(a.contentBase64))invalid();
+ if(!keys(data,'kind,customerId,revision,requestId,operationId,archive')||data.kind!=='inventoryExport'||data.customerId!==operation.customerId||data.revision!==operation.revision||data.requestId!==operation.requestId||!uuid(data.operationId)||!keys(a,'format,scope,filename,contentType,encoding,rowCount,byteLength,sha256,contentBase64')||![inventoryJsonFormat,'RackClickInventory-v2','RackClickInventory-v3'].includes(a.format)||a.scope!=='customer'||a.filename!==`rackclick-inventory-${operation.customerId}-r${operation.revision}.json`||a.contentType!=='application/json; charset=utf-8'||a.encoding!=='utf-8'||!Number.isSafeInteger(a.rowCount)||a.rowCount<0||a.rowCount>100000||!Number.isSafeInteger(a.byteLength)||a.byteLength<1||a.byteLength>4194304||typeof a.sha256!=='string'||!/^[a-f0-9]{64}$/.test(a.sha256)||typeof a.contentBase64!=='string'||a.contentBase64.length>5592408||a.contentBase64.length%4!==0||!/^[A-Za-z0-9+/]*={0,2}$/.test(a.contentBase64))invalid();
  let bytes:Uint8Array;
  try{const text=atob(a.contentBase64);if(btoa(text)!==a.contentBase64)invalid();bytes=Uint8Array.from(text,c=>c.charCodeAt(0));}catch{invalid();}
  if(bytes!.length!==a.byteLength||bytes![0]===239&&bytes![1]===187&&bytes![2]===191)invalid();
  const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes!)),n=>n.toString(16).padStart(2,'0')).join('');if(digest!==a.sha256)invalid();
  let document:any;
  try{document=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes!));}catch{invalid();}
- const topology=document?.formatVersion===2;
- if(!keys(document,topology?'formatVersion,kind,scope,customerId,revision,inventory,features':'formatVersion,kind,scope,customerId,revision,inventory')||(!topology&&document.formatVersion!==1)||a.format!=='RackClickInventory-v'+document.formatVersion||(topology&&(!Array.isArray(document.features)||document.features.length!==1||document.features[0]!=='internalTopologyV1'))||document.kind!=='RackClickInventory'||document.scope!=='customer'||document.customerId!==operation.customerId||document.revision!==operation.revision||!keys(document.inventory,inventoryJsonCollections.join(',')))invalid();
- validateInventoryJsonCollections(document.inventory,operation.customerId,document.revision,a.rowCount,topology);
+ if(a.format!=='RackClickInventory-v'+document?.formatVersion)invalid();
+ validateCustomerArchive(document,operation.customerId,operation.revision,a.rowCount);
  return {result:data,bytes:bytes!,document};
 }
 function current(api:RackClickApi,operation:InventoryJsonExportRequest,signal?:AbortSignal){if(signal?.aborted||api.actorId!==operation.actorId)throw new ApiError(409,'actor_changed')}

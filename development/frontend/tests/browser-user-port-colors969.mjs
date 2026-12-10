@@ -16,7 +16,9 @@ await runScenario(async({first,session,checks,shot,out,origin,fixture,password})
  const strokes=tab=>tab.evaluate(`Object.fromEntries(${JSON.stringify([fixture.pa,fixture.pb,fixture.pa2,fixture.pb2,fixture.pc2])}.map(id=>[id,[...document.querySelectorAll('[data-vport="'+id+'"] [stroke]')].map(e=>e.getAttribute('stroke'))]))`);
  const palette={rj45:'#123456',rj45_poe:'#654abc'};
  await open(first);assert.deepEqual((await read(first)).colors,{});
- assert.equal(await first.evaluate(`document.querySelectorAll('[data-port-colors-input]').length`),10);
+ const keys=await first.evaluate(`[...document.querySelectorAll('[data-port-colors-input]')].map(e=>e.dataset.portColorsInput).sort()`);
+ if(fixture.paletteKeys)assert.deepEqual(keys,[...fixture.paletteKeys].sort());
+ else assert.equal(keys.length,10);
  await color(first,'rj45',palette.rj45);await color(first,'rj45_poe',palette.rj45_poe);
  assert.deepEqual((await read(first)).colors,{},'draft is not a database write');
  await save(first,palette);await shot(first,'palette-reader-desktop.png');await close(first);

@@ -1,5 +1,7 @@
 # RackClick
 
+Las fuentes incluyen perfiles documentales por cliente, QR y exportación de racks, preferencias de visualización multilingües y administración de certificados HTTPS para el laboratorio Windows dedicado. [Administración de certificados y disponibilidad](docs/HTTPS-CERTIFICATES-STATUS.md) · [Plan de desarrollo numerado](docs/PLAN-PUBLICO-271.html).
+
 **[English](README.md) · [Deutsch](README.de.md) · [Español](README.es.md)**
 
 **Manual detallado HTML por perfiles:** [descargar ZIP](https://github.com/was-car/RackClick/raw/refs/heads/main/docs/manual/RackClick-Manual-EN-DE-ES-03.zip) · [cómo abrirlo](docs/manual/README.md). Incluye instalación, administrador, técnico, usuario de cliente y MFA: 62 capítulos, 215 pasos por idioma e imágenes con indicaciones.
@@ -14,7 +16,7 @@ El servidor guarda el inventario compartido en PostgreSQL y comprueba los permis
 
 Sigue **[Primeros pasos: descargar, iniciar y recorrer](docs/PRIMEROS-PASOS.es.md)**. La guía ilustrada explica cómo abrir PowerShell, preparar requisitos, compilar las fuentes actuales, consultar el acceso generado localmente y realizar las primeras operaciones de rack, equipo y copia de inventario.
 
-Las fuentes actuales usan **esquema 51**. El nuevo lanzador `tools/start_demo50.py` prepara un laboratorio local separado con **50 clientes sintéticos**, 180 racks, 1563 equipos, 20665 puertos y 2207 conexiones. Las empresas ficticias tienen 17 nombres ingleses, 17 alemanes y 16 españoles. No se distribuye una contraseña común ni se importan cuentas de usuarios.
+Las fuentes actuales usan **esquema 52**. El nuevo lanzador `tools/start_demo50.py` prepara un laboratorio local separado con **50 clientes sintéticos**, 180 racks, 1563 equipos, 20665 puertos y 2207 conexiones. Las empresas ficticias tienen 17 nombres ingleses, 17 alemanes y 16 españoles. No se distribuye una contraseña común ni se importan cuentas de usuarios.
 
 Es una **demo desde fuentes para Windows x64**, no una instalación como servicio Windows. Usa HTTP sólo en loopback, desactiva expresamente MFA, crea una base nueva y credenciales aleatorias por ejecución y detiene únicamente sus propios procesos. La guía explica cómo conservar una exportación antes de terminar. La primera compilación y descarga puede tardar más que el recorrido inicial de la interfaz.
 
@@ -33,7 +35,7 @@ MFA nativo y su administración existen en el despliegue Windows. La política c
 
 La **[Release Windows Online20 existente](https://github.com/was-car/RackClick/releases/tag/windows-online20-schema48-admin-data)** es un instalador histórico de pruebas con **esquema 48**. Su [manual de instalación](docs/INSTALACION20-PASO-A-PASO.md) requiere Windows Server 2025 x64 limpio con Escritorio, Internet y administrador de Windows; excluye controladores de dominio.
 
-**Online20 no contiene todas las funciones actuales del esquema 51**, incluido el nuevo reemplazo global de inventario con datos. Actualizar el repositorio no reemplaza ese ZIP, no actualiza servidores instalados ni certifica otro instalador Windows. Para ver la interfaz más reciente sigue la demo de fuentes; si pruebas Online20, conserva sus instrucciones y checksum propios.
+**Online20 no contiene todas las funciones actuales del esquema 52**, incluido el nuevo reemplazo global de inventario con datos. Actualizar el repositorio no reemplaza ese ZIP, no actualiza servidores instalados ni certifica otro instalador Windows. Para ver la interfaz más reciente sigue la demo de fuentes; si pruebas Online20, conserva sus instrucciones y checksum propios.
 
 ## Estado y carpetas · 2 de diciembre de 2026
 

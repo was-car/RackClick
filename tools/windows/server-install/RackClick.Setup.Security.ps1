@@ -153,7 +153,7 @@ function Assert-SetupMutablePaths {
 }
 function Assert-SetupPreparedRelativePath {
     param([string]$RelativePath)
-    if($RelativePath -cnotin @('runtime/server-profile.json','runtime/RootCA.cer','deployment/instance/private/admin-login.json','runtime/control/latest-backup.json')){throw 'setup_prepared_path_not_allowed'}
+    if($RelativePath -cnotin @('runtime/server-profile.json','runtime/RootCA.cer','runtime/server.cer','deployment/instance/private/admin-login.json','runtime/control/latest-backup.json')){throw 'setup_prepared_path_not_allowed'}
 }
 function Read-SetupPreparedFile {
     param([string]$InstancePath,[string]$RelativePath,[string]$ServiceSid)
