@@ -6,6 +6,8 @@
 
 **DE** · Der Entwicklungsstand enthält Schema 52 und das Dashboard für HTTPS-Zertifikate. In einem Windows-Labor wurden der Zertifikatwechsel mit einer PFX-/P12-Datei und die persönliche MFA-Aktivierung geprüft. Das Windows-Paket Online20 installiert weiterhin Schema 48. [Funktionsumfang und Anleitungen](docs/HTTPS-CERTIFICATES-STATUS.md)
 
+**QA** · The schema 48 regression runs readable PowerShell files under the configured execution policy. La prueba del esquema 48 ejecuta archivos PowerShell legibles con la política de ejecución configurada. Der Test für Schema 48 führt lesbare PowerShell-Dateien mit der konfigurierten Ausführungsrichtlinie aus.
+
 ## 02.12.2026 · Manual03: correcciones semánticas con revisión Astra Ultra
 
 Se separan efectos reales de botones que la referencia02 agrupaba incorrectamente, y el tutorial de parejas distingue sus dos selectores por lado.87fichas/255campos/441acciones/248estados;68fichas operativas,146códigos o estados y265citas. Exportación, cancelación, fallo/recibo y namespaces de wrappers/CLI quedan separados. ProcedenciaOnline20 por miembro:13idénticos+1plantilla con5sustituciones;17fuentes noincluidas sin inferir ausencia deDLL.
